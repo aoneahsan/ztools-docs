@@ -1,6 +1,6 @@
 # ZTools docs — project guide (AGENTS.md)
 
-**Last updated:** 2026-11-21. Claude Code reads `CLAUDE.md`; other agents read `AGENTS.md`. The two are
+**Last updated:** 2026-12-03. Claude Code reads `CLAUDE.md`; other agents read `AGENTS.md`. The two are
 identical except this heading. Change both together. Fleet law auto-loads from `~/.claude/rules/`.
 
 ## Repository and publication
@@ -11,6 +11,8 @@ and a controlled-browser check — publish `build/` to the `gh-pages` branch (Pa
 `ztools-docs.zaions.com`) through a worktree in the workspace `temp/`; `docusaurus deploy` fails because it looks
 for a remote named `origin`.
 No secrets or private repository links belong here.
+
+<!-- fleet:dependency-currency-2026-12 v1 --> Node 26.14.0, Yarn 4.19.0 and latest stable direct packages are recorded in `docs/PACKAGES.md`. Compatible transitive refresh reduced recursive high/critical audit entries from 89 to 27; the remaining entries are Docusaurus build/development dependencies. The local build and controlled-browser release gates must pass before `main` or `gh-pages` is pushed.
 
 The private app is the sibling `../ztools/`. Its fresh build emits `../ztools/dist/tools-registry.json`.
 The docs generator combines that registry with the app's rich tool content and commits the generated MDX.
