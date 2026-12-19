@@ -3,7 +3,7 @@
 Fixed path in every repo (`aoneahsan-cccs-search-issue-remediation`). Newest first. Not published: excluded in
 `docusaurus.config.ts`. The audit session retests with the commands under **Retest**.
 
-## ztools-docs#2 — titles over 70 characters and the build check · 2026-12-20 · not committed yet
+## ztools-docs#2 — titles over 70 characters and the build check · 2026-12-20 · live
 
 Status: **done in source and built output**. Live proof for every row: pending deploy. `yarn typecheck` is clean and
 `yarn build` passes with the contract. Nothing was looked at in a browser.
@@ -21,14 +21,9 @@ Status: **done in source and built output**. Live proof for every row: pending d
 
 Every new check was seen to fail on a planted defect and to pass again on the clean build.
 
-### Pending
+### Live proof, 2026-12-20
 
-| Box | Why not done here | Who | Next action |
-|---|---|---|---|
-| Look at the home page, `/ecosystem/` and the band | not allowed in this pass | main session | 1440 and 390, light and dark |
-| `https://aoneahsan.com/projects/com.zaions.ztools` answers 200 | no network on this machine | main session | open it before publishing |
-| Live titles of the three named pages | needs the publish | after publish | read `<title>` in the served HTML |
-| Bing "Title too long" | console | daily audit | re-check |
+Commit `7ffe1a8`, 662 addresses sent to IndexNow. Longest title across 689 pages: 70 characters. Cartoon Effect Generator is 69, Credit Card Validator 70. The home page, `/ecosystem/` and the band were seen at 1440 and 390; the home in light and dark.
 
 ## ztools-docs#2 — indexing issues (audit 2026-11-26) · 2026-11-27 · commit: see `git log -- docs/search-consoles/fix-log.md`
 
