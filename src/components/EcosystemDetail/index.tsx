@@ -8,13 +8,13 @@ import Link from '@docusaurus/Link';
 import Layout from '@theme/Layout';
 import Heading from '@theme/Heading';
 import {Logo, Visit} from '@site/src/components/Ecosystem';
-import {OWNER_PERSON, WEB_ORIGIN, copy, type EcosystemProduct} from '@site/src/components/Ecosystem/data';
+import {WEB_ORIGIN, copy, productNode, type EcosystemProduct} from '@site/src/components/Ecosystem/data';
 import styles from '@site/src/components/Ecosystem/styles.module.css';
 
 export default function EcosystemDetail({product}: {product: EcosystemProduct}): ReactNode {
   const url = `${WEB_ORIGIN}/ecosystem/${product.id}`;
   const jsonLd = [
-    {'@context': 'https://schema.org', '@type': 'SoftwareApplication', name: product.name, url: product.url, description: product.card, applicationCategory: 'UtilitiesApplication', operatingSystem: product.platforms.join(', '), creator: OWNER_PERSON},
+    {'@context': 'https://schema.org', ...productNode(product)},
     {'@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
       {'@type': 'ListItem', position: 1, name: 'ZTools', item: WEB_ORIGIN},
       {'@type': 'ListItem', position: 2, name: copy('ecosystem.page.title'), item: `${WEB_ORIGIN}/ecosystem`},
@@ -22,7 +22,7 @@ export default function EcosystemDetail({product}: {product: EcosystemProduct}):
     ]},
   ];
   return (
-    <Layout title={`${product.title} · ZTools`} description={product.intro}>
+    <Layout title={product.title} description={product.intro}>
       <Head>
         <link rel="canonical" href={url} />
         <script type="application/ld+json">{JSON.stringify(jsonLd)}</script>

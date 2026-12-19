@@ -3,6 +3,33 @@
 Fixed path in every repo (`aoneahsan-cccs-search-issue-remediation`). Newest first. Not published: excluded in
 `docusaurus.config.ts`. The audit session retests with the commands under **Retest**.
 
+## ztools-docs#2 — titles over 70 characters and the build check · 2026-12-20 · not committed yet
+
+Status: **done in source and built output**. Live proof for every row: pending deploy. `yarn typecheck` is clean and
+`yarn build` passes with the contract. Nothing was looked at in a browser.
+
+| Box | SA | What was wrong (evidence) | Root fix (file:line) | Contract | Live proof |
+|---|---|---|---|---|---|
+| Titles of 70 characters or less | P35 | " \| ZTools Documentation" pushed long titles over the limit | `src/theme/ThemeProvider/TitleFormatter/index.tsx:13`: the site name is shortened, then dropped. 689 pages, longest 70 | `plugins/seo-contract.ts:67` | pending deploy |
+| cartoon-effect-generator · credit-card-validator · code-decoder | P35 | 78, 86 and 80 characters | same | same | pending deploy |
+| Build check | P35 | none | the contract fails on a title over 70 and on two pages with one title | `plugins/seo-contract.ts:67`, `:163` | — |
+| found · thin docs home | P34 | a hero and link tiles, little to read | `src/pages/index.tsx`, words in `src/data/home.ts`: introduction, Start here, Popular guides, questions with FAQPage, date; 664 words | `plugins/seo-contract.ts:106` | pending deploy |
+| found · Zaions band and `/ecosystem` | — | old roster and order; `/ecosystem` copied the website and named it as canonical | `src/data/ecosystem.json`, `src/components/Ecosystem/`, `src/pages/ecosystem.tsx`: own words, own canonical, in the sitemap | `plugins/seo-contract.ts:86` | pending deploy |
+| found · `/about-developer/` in the sitemap | P27 | its canonical is the website's page | `docusaurus.config.ts` sitemap `ignorePatterns` | `plugins/seo-contract.ts:179` | pending deploy |
+| found · project page, offers | AI-07 | no link to the project page; no ZTools offers in the structured data | `docusaurus.config.ts` footer and `headTags`; prices from `src/data/plans.json` | `plugins/seo-contract.ts:96` | pending deploy |
+| found · tool descriptions | P35 | short descriptions | regenerated from the app's content, 471 pages | one description per page | pending deploy |
+
+Every new check was seen to fail on a planted defect and to pass again on the clean build.
+
+### Pending
+
+| Box | Why not done here | Who | Next action |
+|---|---|---|---|
+| Look at the home page, `/ecosystem/` and the band | not allowed in this pass | main session | 1440 and 390, light and dark |
+| `https://aoneahsan.com/projects/com.zaions.ztools` answers 200 | no network on this machine | main session | open it before publishing |
+| Live titles of the three named pages | needs the publish | after publish | read `<title>` in the served HTML |
+| Bing "Title too long" | console | daily audit | re-check |
+
 ## ztools-docs#2 — indexing issues (audit 2026-11-26) · 2026-11-27 · commit: see `git log -- docs/search-consoles/fix-log.md`
 
 Status: box 1 and the ztools-docs part of box 2 are live-verified, google-pending (commit `2817996`, gh-pages

@@ -16,6 +16,7 @@ import type { BlogContent } from '@docusaurus/plugin-content-blog';
 import type { LoadedContent as DocsContent } from '@docusaurus/plugin-content-docs';
 import type { AllContent, LoadContext, Plugin, PluginModule } from '@docusaurus/types';
 import { APPS_LASTMOD } from '../src/data/platforms';
+import { HOME_UPDATED } from '../src/data/home';
 import ecosystem from '../src/data/ecosystem.json';
 
 /** "More from Zaions" and `/about-developer` change when their vendored roster and words do. */
@@ -349,7 +350,7 @@ export function rootFeed({
 
 /**
  * Gives every sitemap URL a lastmod. A page dated by git keeps its own date; a page that lists others takes the newest
- * date of what it lists: `/sitemap` and the home page every page, `/feed` and the blog's list pages the posts, and any other page (a
+ * date of what it lists: `/sitemap` every page, `/feed` and the blog's list pages the posts, and any other page (a
  * category index) the pages under its path.
  *
  * @param items - the sitemap plugin's entries (`lastmod` as `YYYY-MM-DD`)
@@ -382,14 +383,15 @@ export function withLastmod<Item extends { readonly url: string; readonly lastmo
   const isPost = (pathname: string): boolean => pathname.startsWith(`${blogPath}/`);
 
   return items.map((item) => {
-    if (item.lastmod) return item;
     const pathname = routeKey(new URL(item.url).pathname);
+    // These two pages keep their words in a data file, so the page file's own git date says nothing about them.
+    if (pathname === '/') return { ...item, lastmod: HOME_UPDATED };
+    if (pathname === '/ecosystem') return { ...item, lastmod: ECOSYSTEM_LASTMOD };
+    if (item.lastmod) return item;
     let lastmod: string | undefined;
-    // The home page (`src/pages/index.tsx`) points at the whole site, as `/sitemap` does.
-    if (pathname === '/sitemap' || pathname === '/') lastmod = newest(() => true);
+    if (pathname === '/sitemap') lastmod = newest(() => true);
     // `/apps` lists the released surfaces; it changes when their proof date does.
     else if (pathname === '/apps') lastmod = APPS_LASTMOD;
-    else if (pathname === '/ecosystem' || pathname.startsWith('/ecosystem/') || pathname === '/about-developer') lastmod = ECOSYSTEM_LASTMOD;
     else if (pathname === '/feed' || pathname === blogPath || isPost(pathname)) lastmod = newest(isPost);
     else {
       // A category index lists the pages the sidebar put under it; any other page, the pages under its path.

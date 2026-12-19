@@ -3,9 +3,10 @@ import Head from '@docusaurus/Head';
 import Link from '@docusaurus/Link';
 import Layout from '@theme/Layout';
 import Heading from '@theme/Heading';
+import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
 import {useHistory, useLocation} from '@docusaurus/router';
 import {Logo, Visit} from '@site/src/components/Ecosystem';
-import {OWNER_PERSON, PRODUCTS, WEB_ORIGIN, copy, type EcosystemProduct} from '@site/src/components/Ecosystem/data';
+import {OWNER_PERSON, PRODUCTS, copy, productNode, type EcosystemProduct} from '@site/src/components/Ecosystem/data';
 import styles from '@site/src/components/Ecosystem/styles.module.css';
 
 const VIEWS = ['grid', 'list', 'table'] as const;
@@ -20,8 +21,9 @@ function Actions({product}: {product: EcosystemProduct}): ReactNode {
   );
 }
 
-/** `/ecosystem` on the docs site (dummy `ecosystem.html`): the website's list, its words and its canonical. */
+/** `/ecosystem` on the docs site (dummy `ecosystem.html`): every product, the main ones first, in this site's own words. */
 export default function Ecosystem(): ReactNode {
+  const {siteConfig} = useDocusaurusContext();
   const location = useLocation();
   const history = useHistory();
   // The prerendered HTML is the grid; the URL's view applies after hydration, so server and client agree first.
@@ -35,14 +37,13 @@ export default function Ecosystem(): ReactNode {
     '@context': 'https://schema.org',
     '@type': 'CollectionPage',
     name: copy('ecosystem.page.title'),
-    url: `${WEB_ORIGIN}/ecosystem`,
+    url: `${siteConfig.url}/ecosystem/`,
     author: OWNER_PERSON,
-    mainEntity: {'@type': 'ItemList', numberOfItems: PRODUCTS.length, itemListElement: PRODUCTS.map((p, i) => ({'@type': 'ListItem', position: i + 1, url: `${WEB_ORIGIN}/ecosystem/${p.id}`, name: p.name}))},
+    mainEntity: {'@type': 'ItemList', numberOfItems: PRODUCTS.length, itemListElement: PRODUCTS.map((p, i) => ({'@type': 'ListItem', position: i + 1, item: productNode(p)}))},
   };
   return (
     <Layout title={copy('ecosystem.page.seoTitle')} description={copy('ecosystem.page.seoDescription')}>
       <Head>
-        <link rel="canonical" href={`${WEB_ORIGIN}/ecosystem`} />
         <script type="application/ld+json">{JSON.stringify(jsonLd)}</script>
       </Head>
       <main className={`container ${styles.page}`}>

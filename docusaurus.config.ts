@@ -10,6 +10,7 @@ import sitePages, {withLastmod} from './plugins/site-pages';
 import ecosystemPages from './plugins/ecosystem-pages';
 import {OWNER_PERSON} from './src/components/Ecosystem/data';
 import {OTHER_PLATFORMS, platformHref} from './src/data/platforms';
+import plans from './src/data/plans.json';
 
 const SITE_URL = 'https://ztools-docs.zaions.com';
 const APP_URL = platformHref('web');
@@ -88,6 +89,18 @@ const config: Config = {
         '@graph': [
           {...OWNER_PERSON, worksFor: {'@id': 'https://zaions.com/#organization'}},
           {'@type': 'Organization', '@id': 'https://zaions.com/#organization', name: 'Zaions', alternateName: ['Zaions products', 'Zaions projects'], url: 'https://zaions.com', founder: {'@id': 'https://aoneahsan.com/#person'}, sameAs: ['https://zaions.com', 'https://github.com/aoneahsan']},
+          // ZTools with the prices its own price list states (`src/data/plans.json` names the source and the day).
+          {
+            '@type': 'SoftwareApplication',
+            '@id': 'https://ztools.zaions.com/#software',
+            name: 'ZTools',
+            url: 'https://ztools.zaions.com',
+            applicationCategory: 'UtilitiesApplication',
+            operatingSystem: 'Web, Android, Chrome',
+            creator: {'@id': 'https://aoneahsan.com/#person'},
+            publisher: {'@id': 'https://zaions.com/#organization'},
+            offers: plans.offers.map((offer) => ({'@type': 'Offer', ...offer, priceCurrency: plans.currency, url: 'https://ztools.zaions.com/growth/pricing'})),
+          },
         ],
       }),
     },
@@ -225,9 +238,9 @@ const config: Config = {
           lastmod: 'date',
           changefreq: null,
           priority: null,
-          // The Zaions pages repeat the website's words and name its pages as canonical, so they are listed in the
-          // website's sitemap, not here (every URL in a sitemap carries one self-canonical).
-          ignorePatterns: ['/tags/**', '/docs/tags/**', '/blog/tags/**', '/blog/archive', '/blog/authors/**', '/search', '/ecosystem', '/ecosystem/**', '/about-developer'],
+          // A product's detail page and /about-developer repeat the website's words and name its pages as canonical, so
+          // they are listed in the website's sitemap, not here (every URL in a sitemap carries one self-canonical).
+          ignorePatterns: ['/tags/**', '/docs/tags/**', '/blog/tags/**', '/blog/archive', '/blog/authors/**', '/search', '/ecosystem/*/**', '/ecosystem/*', '/about-developer', '/about-developer/'],
           filename: 'sitemap.xml',
           // A page git cannot date (the blog list, /sitemap, /feed, the home page) takes the newest date it lists.
           createSitemapItems: async ({defaultCreateSitemapItems, ...params}) =>
@@ -329,6 +342,7 @@ const config: Config = {
           items: [
             {label: 'Products from Zaions', to: '/ecosystem'},
             {label: 'About the developer', to: '/about-developer'},
+            {label: 'The ZTools project page', href: 'https://aoneahsan.com/projects/com.zaions.ztools'},
           ],
         },
         {

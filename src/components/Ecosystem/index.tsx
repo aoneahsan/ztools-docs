@@ -5,7 +5,7 @@
  */
 import React, {useCallback, useEffect, useRef, useState} from 'react';
 import Link from '@docusaurus/Link';
-import {PRODUCTS, OWN_REL, copy, type EcosystemProduct} from './data';
+import {MAIN_PRODUCTS, PRODUCTS, OWN_REL, copy, type EcosystemProduct} from './data';
 import styles from './styles.module.css';
 
 export function Logo({product, eager}: {product: EcosystemProduct; eager?: boolean}): React.ReactElement {
@@ -19,7 +19,7 @@ export function Logo({product, eager}: {product: EcosystemProduct; eager?: boole
 export function Visit({product, className}: {product: EcosystemProduct; className: string}): React.ReactElement {
   return (
     <a className={className} href={product.url} target="_blank" rel={OWN_REL}>
-      {copy('ecosystem.visit', {name: product.name})} <span aria-hidden="true">↗</span>
+      {copy('ecosystem.visit', {name: product.visitName ?? product.name})} <span aria-hidden="true">↗</span>
       <span className="sr-only"> {copy('ecosystem.newTab')}</span>
     </a>
   );
@@ -32,7 +32,7 @@ export default function EcosystemBand(): React.ReactElement | null {
   const [hovering, setHovering] = useState(false);
   const [focused, setFocused] = useState(false);
   const [hidden, setHidden] = useState(false);
-  const total = PRODUCTS.length;
+  const total = MAIN_PRODUCTS.length;
   const paused = userPaused || hovering || focused || hidden;
 
   const show = useCallback((next: number) => {
@@ -82,7 +82,7 @@ export default function EcosystemBand(): React.ReactElement | null {
           <div>
             <p className={styles.eyebrow}>{copy('ecosystem.band.eyebrow')}</p>
             <h2 id="eco-band-title" className={styles.title}>{copy('ecosystem.title')}</h2>
-            <p className={styles.intro}>{copy('ecosystem.band.intro')}</p>
+            <p className={styles.intro}>{copy('ecosystem.band.intro', {count: PRODUCTS.length})}</p>
           </div>
           <div className={styles.controls}>
             <button type="button" className={styles.round} aria-label={copy('ecosystem.band.previous')} onClick={() => show(index - 1)}><span className={styles.flip} aria-hidden="true">‹</span></button>
@@ -94,7 +94,7 @@ export default function EcosystemBand(): React.ReactElement | null {
           </div>
         </div>
         <div className={styles.track} ref={trackRef}>
-          {PRODUCTS.map((product, i) => (
+          {MAIN_PRODUCTS.map((product, i) => (
             <div key={product.id} className={styles.card} role="group" aria-roledescription="slide" aria-label={copy('ecosystem.band.slideLabel', {n: i + 1, total, name: product.name})}>
               <div className={styles.cardTop}>
                 <Logo product={product} eager={i === 0} />
