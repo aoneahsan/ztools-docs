@@ -5,19 +5,19 @@ Fixed path in every repo (`aoneahsan-cccs-search-issue-remediation`). Newest fir
 
 ## ztools-docs#2 — titles over 70 characters and the build check · 2026-12-20 · live
 
-Status: **done in source and built output**. Live proof for every row: pending deploy. `yarn typecheck` is clean and
+Status: **done in source and built output**. Live proof for every row: live 2026-12-20. `yarn typecheck` is clean and
 `yarn build` passes with the contract. Nothing was looked at in a browser.
 
 | Box | SA | What was wrong (evidence) | Root fix (file:line) | Contract | Live proof |
 |---|---|---|---|---|---|
-| Titles of 70 characters or less | P35 | " \| ZTools Documentation" pushed long titles over the limit | `src/theme/ThemeProvider/TitleFormatter/index.tsx:13`: the site name is shortened, then dropped. 689 pages, longest 70 | `plugins/seo-contract.ts:67` | pending deploy |
-| cartoon-effect-generator · credit-card-validator · code-decoder | P35 | 78, 86 and 80 characters | same | same | pending deploy |
+| Titles of 70 characters or less | P35 | " \| ZTools Documentation" pushed long titles over the limit | `src/theme/ThemeProvider/TitleFormatter/index.tsx:13`: the site name is shortened, then dropped. 689 pages, longest 70 | `plugins/seo-contract.ts:67` | live 2026-12-20 |
+| cartoon-effect-generator · credit-card-validator · code-decoder | P35 | 78, 86 and 80 characters | same | same | live 2026-12-20 |
 | Build check | P35 | none | the contract fails on a title over 70 and on two pages with one title | `plugins/seo-contract.ts:67`, `:163` | — |
-| found · thin docs home | P34 | a hero and link tiles, little to read | `src/pages/index.tsx`, words in `src/data/home.ts`: introduction, Start here, Popular guides, questions with FAQPage, date; 664 words | `plugins/seo-contract.ts:106` | pending deploy |
-| found · Zaions band and `/ecosystem` | — | old roster and order; `/ecosystem` copied the website and named it as canonical | `src/data/ecosystem.json`, `src/components/Ecosystem/`, `src/pages/ecosystem.tsx`: own words, own canonical, in the sitemap | `plugins/seo-contract.ts:86` | pending deploy |
-| found · `/about-developer/` in the sitemap | P27 | its canonical is the website's page | `docusaurus.config.ts` sitemap `ignorePatterns` | `plugins/seo-contract.ts:179` | pending deploy |
-| found · project page, offers | AI-07 | no link to the project page; no ZTools offers in the structured data | `docusaurus.config.ts` footer and `headTags`; prices from `src/data/plans.json` | `plugins/seo-contract.ts:96` | pending deploy |
-| found · tool descriptions | P35 | short descriptions | regenerated from the app's content, 471 pages | one description per page | pending deploy |
+| found · thin docs home | P34 | a hero and link tiles, little to read | `src/pages/index.tsx`, words in `src/data/home.ts`: introduction, Start here, Popular guides, questions with FAQPage, date; 664 words | `plugins/seo-contract.ts:106` | live 2026-12-20 |
+| found · Zaions band and `/ecosystem` | — | old roster and order; `/ecosystem` copied the website and named it as canonical | `src/data/ecosystem.json`, `src/components/Ecosystem/`, `src/pages/ecosystem.tsx`: own words, own canonical, in the sitemap | `plugins/seo-contract.ts:86` | live 2026-12-20 |
+| found · `/about-developer/` in the sitemap | P27 | its canonical is the website's page | `docusaurus.config.ts` sitemap `ignorePatterns` | `plugins/seo-contract.ts:179` | live 2026-12-20 |
+| found · project page, offers | AI-07 | no link to the project page; no ZTools offers in the structured data | `docusaurus.config.ts` footer and `headTags`; prices from `src/data/plans.json` | `plugins/seo-contract.ts:96` | live 2026-12-20 |
+| found · tool descriptions | P35 | short descriptions | regenerated from the app's content, 471 pages | one description per page | live 2026-12-20 |
 
 Every new check was seen to fail on a planted defect and to pass again on the clean build.
 
