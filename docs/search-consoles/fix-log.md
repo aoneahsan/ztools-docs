@@ -66,3 +66,10 @@ done   # slashless → 301 to slashed; slashed → 200
 curl -s "$H/docs/tags/guide/" | grep -o 'http-equiv="refresh"[^>]*'   # → /sitemap/
 curl -s "$H/sitemap.xml" | grep -oE '<loc>[^<]*</loc>' | grep -vc '/</loc>'   # 0
 ```
+
+### 2026-12-21 · seo-submit · docs
+
+- IndexNow: 661 addresses, 200
+- Google sitemap: sc-domain:zaions.com, 204
+- Bing API: not sent, no key (IndexNow covers Bing)
+- Yandex API: not sent, no token (IndexNow covers Yandex)
