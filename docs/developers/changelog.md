@@ -1,7 +1,7 @@
 ---
 id: changelog
 title: ZTools developers changelog
-description: Changes to the ZTools API, MCP server, webhooks and two-step sign-in, newest first, each entry dated.
+description: "Changes to the ZTools API, MCP server, webhooks and two-step sign-in, newest first and dated. The API's current version is v1; plan limits are in the overview."
 sidebar_label: Developers changelog
 sidebar_position: 6
 topics: [developers, changelog]

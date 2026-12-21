@@ -5,6 +5,7 @@
 import React, {type ReactNode} from 'react';
 import Head from '@docusaurus/Head';
 import Link from '@docusaurus/Link';
+import {ECOSYSTEM_SEO_DESCRIPTIONS, ECOSYSTEM_SEO_TITLES} from '@site/src/data/ecosystemSeo';
 import Layout from '@theme/Layout';
 import Heading from '@theme/Heading';
 import {Logo, Visit} from '@site/src/components/Ecosystem';
@@ -22,7 +23,7 @@ export default function EcosystemDetail({product}: {product: EcosystemProduct}):
     ]},
   ];
   return (
-    <Layout title={product.title} description={product.intro}>
+    <Layout title={ECOSYSTEM_SEO_TITLES[product.id] ?? product.title} description={ECOSYSTEM_SEO_DESCRIPTIONS[product.id] ?? product.intro}>
       <Head>
         <link rel="canonical" href={url} />
         <script type="application/ld+json">{JSON.stringify(jsonLd)}</script>

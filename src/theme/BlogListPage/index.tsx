@@ -6,8 +6,8 @@
  * because the component renders the whole `<Layout>`; wrapping `BlogPostItems` cannot read the blog's title, since
  * `useBlogMetadata()` throws on `/blog` and on tag pages. Here `metadata.blogTitle` arrives in props.
  *
- * The ONLY edit against the theme's source is the `<header>` block in `BlogListPageContent` (the blog's title and
- * description). `StructuredData` was not copied, so `@theme/` resolves it to the theme's original, and
+ * The ONLY edit against the theme's source is the `<header>` block in `BlogListPageContent` (the blog's title,
+ * description and a link to the archive, which nothing else in the theme points to). `StructuredData` was not copied, so `@theme/` resolves it to the theme's original, and
  * `rel="canonical"` stays with `@theme/SiteMetadata` alone.
  *
  * This is forked theme code. Re-check it against
@@ -17,6 +17,7 @@ import React, {type ReactNode} from 'react';
 import clsx from 'clsx';
 
 import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
+import Link from '@docusaurus/Link';
 import {
   PageMetadata,
   HtmlClassNameProvider,
@@ -26,6 +27,7 @@ import BlogLayout from '@theme/BlogLayout';
 import BlogListPaginator from '@theme/BlogListPaginator';
 import SearchMetadata from '@theme/SearchMetadata';
 import Heading from '@theme/Heading';
+import {archiveWords} from '@site/src/components/BlogArchive/words';
 import type {Props} from '@theme/BlogListPage';
 import BlogPostItems from '@theme/BlogPostItems';
 import BlogListPageStructuredData from '@theme/BlogListPage/StructuredData';
@@ -53,6 +55,7 @@ function BlogListPageContent(props: Props): ReactNode {
       <header className="margin-bottom--xl">
         <Heading as="h1">{metadata.blogTitle}</Heading>
         <p>{metadata.blogDescription}</p>
+        <p><Link to="/blog/archive">{archiveWords().link}</Link></p>
       </header>
       <BlogPostItems items={items} />
       <BlogListPaginator metadata={metadata} />

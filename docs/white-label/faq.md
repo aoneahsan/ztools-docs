@@ -1,6 +1,6 @@
 ---
 title: White-label questions
-description: Answers about source code, exclusivity, custom work, payment, iOS and the royalty after a ZTools buyout.
+description: "Answers about a ZTools white-label licence and buyout: source code, exclusivity, custom work, Wise payment, iOS, and the royalty you pay after a buyout."
 sidebar_label: Questions
 sidebar_position: 5
 topics: [white-label, faq]

@@ -1,7 +1,7 @@
 ---
 id: index
 title: White-label ZTools
-description: What a ZTools white-label licence is, what a buyout is, and where to choose platforms, renew updates or check a licence.
+description: "What a ZTools white-label licence is, what a buyout hands over, and where to choose platforms, renew updates or check a licence before you pay for anything."
 sidebar_label: Overview
 sidebar_position: 0
 slug: /white-label

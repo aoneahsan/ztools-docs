@@ -1,6 +1,6 @@
 ---
 title: Install ZTools as an app (PWA)
-description: How to install ZTools as a standalone app on desktop and mobile — and an honest note on offline use.
+description: "Install ZTools as an app on desktop, Android, iPhone and iPad for its own window and icon, plus an honest note: it needs a connection to load, no offline mode."
 topics: [guide, pwa, install, offline]
 sidebar_label: Install as an app (PWA)
 sidebar_position: 6

@@ -8,7 +8,7 @@
  *   404s the slashed form (SA-P26).
  * - Every page: one `<title>`, one description, one self-canonical in the slashed form, no `noindex` except
  *   the 404 page and `/search`; every JSON-LD block parses (SA-P24, P29, P30).
- * - Every title is at most 70 characters and belongs to one page (ztools-docs#2).
+ * - Every title is at most 60 characters and belongs to one page (ztools-docs#2).
  * - The band shows the main Zaions products in the owner's order on every page, with followed links, and the footer
  *   links the project page. The home page carries its introduction, steps, guides, questions and date.
  * - Every `sitemap.xml` URL is slashed and exists in the output.
@@ -20,7 +20,7 @@ import {fileURLToPath} from 'node:url';
 import {type Redirect, seoRedirects} from './seo-redirects.ts';
 
 /** Search results cut a longer title, and Bing reports it. */
-const TITLE_LIMIT = 70;
+const TITLE_LIMIT = 60;
 /** Who publishes the page and which product it documents, on every page. */
 const ENTITY_IDS = ['https://aoneahsan.com/#person', 'https://zaions.com/#organization', 'https://ztools.zaions.com/#software'];
 const PROJECT_PAGE = 'https://aoneahsan.com/projects/com.zaions.ztools';

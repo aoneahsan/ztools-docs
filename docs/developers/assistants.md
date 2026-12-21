@@ -1,7 +1,7 @@
 ---
 id: assistants
 title: Connect Claude, ChatGPT, Claude Code or Cursor to ZTools
-description: Connect an assistant to ZTools over MCP, choose what it can read and change, confirm the removals it asks for, and disconnect it.
+description: "Connect Claude, ChatGPT, Claude Code or Cursor to ZTools over MCP, choose what it can read and change, confirm the removals it asks for, and disconnect it."
 sidebar_label: Assistants
 sidebar_position: 3
 topics: [developers, mcp, assistants, claude, chatgpt]

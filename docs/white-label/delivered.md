@@ -1,6 +1,6 @@
 ---
 title: What each platform delivers
-description: What a ZTools white-label licence puts under your name on the web, on Android and iOS, and in the browser extension stores.
+description: "What a ZTools white-label licence puts under your name on the web, on Android and iOS, and in the browser extension stores, platform by platform, in your brand."
 sidebar_label: What each platform delivers
 sidebar_position: 1
 topics: [white-label, platforms]

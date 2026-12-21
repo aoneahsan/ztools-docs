@@ -1,6 +1,6 @@
 ---
 title: Updates and renewals
-description: What counts as an update to a white-label ZTools deployment, how long updates are included, and how a renewal extends them.
+description: "What counts as an update to a white-label ZTools deployment, how long updates are included after you pay, and how a renewal extends them for your licence."
 sidebar_label: Updates and renewals
 sidebar_position: 3
 topics: [white-label, updates, renewals]

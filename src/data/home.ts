@@ -17,7 +17,7 @@ export const HOME_DESCRIPTION =
 
 /** The introduction, one string per paragraph. `{count}` is the live number of tools. */
 export const HOME_INTRO: readonly string[] = [
-  'ZTools is a website, an Android app and a Chrome extension that hold {count} small digital tools: merge a PDF, shrink a photo, format JSON, make a QR code, work out a loan. These docs explain how to use them.',
+  'ZTools brings text, image, PDF, code, and everyday tools into one place—and helps the work move between them. It is a website, an Android app and a Chrome extension that hold {count} small digital tools: merge a PDF, shrink a photo, format JSON, make a QR code, work out a loan. These docs explain how to use them.',
   'Every tool has its own page here. It says what the tool does, walks through the steps, shows sample input next to the output it gives, and answers the questions people tend to ask. It also tells you where the work happens. Most tools run inside your browser, so the file or text stays on your device. Some, such as OCR, exact-layout Office conversion and the AI helpers, send what you give them to a server, and their pages say so before you start.',
   'The guides cover what a single tool page cannot: installing ZTools on a phone, recording with Speak, or choosing a Growth Suite tool. Developers get the API, webhooks and the MCP server, with examples to copy. If you are coming from another tool site, the comparison pages set ZTools beside it, with prices and the date each one was checked.',
 ];

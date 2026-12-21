@@ -14,7 +14,7 @@ export function sitemapWords() {
     metaDescription: translate({
       id: 'docs.sitemap.meta.description',
       message:
-        'Every page of the ZTools documentation in one place, grouped and searchable: getting started, every tool by category, the guides, privacy, the changelog and the blog.',
+        'Every page of the ZTools docs in one place, grouped and searchable: getting started, each tool by category, the guides, privacy, the changelog and the blog.',
     }),
     intro: translate({
       id: 'docs.sitemap.intro',

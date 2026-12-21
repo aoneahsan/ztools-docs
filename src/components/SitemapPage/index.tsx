@@ -9,6 +9,7 @@ import { GroupIcon, type GroupIconName } from './icons';
 import { matches, queryTerms } from './match';
 import { sitemapWords } from './words';
 import styles from './styles.module.css';
+import { archiveWords } from '@site/src/components/BlogArchive/words';
 
 /** The search's place in the address: `?q=`, the fleet's name for a search query. */
 const QUERY_PARAM = 'q';
@@ -78,11 +79,12 @@ function groupId(key: string): string {
 function SitemapCard({ card }: { readonly card: Card }): ReactNode {
   return (
     <li className={styles.card}>
-      <h3 className={styles.cardTitle}>
+      {/* A paragraph, not a heading: 660 card headings would bury the group headings and add an id to each. */}
+      <p className={styles.cardTitle}>
         <Link to={card.permalink} className={styles.cardLink}>
           {card.title}
         </Link>
-      </h3>
+      </p>
       {card.description !== '' && <p className={styles.cardText}>{card.description}</p>}
       {card.tags.length > 0 && (
         <ul className={styles.tags}>
@@ -124,6 +126,8 @@ export default function SitemapPage({ site }: SitemapPageProps): ReactNode {
     { path: '/llms.txt', ...words.llms },
   ];
   const feedPage: SitePage = { permalink: '/feed', title: feed.title, description: feed.metaDescription, tags: [] };
+  const archive = archiveWords();
+  const archivePage: SitePage = { permalink: `${site.blog.permalink}/archive`, title: archive.title, description: archive.description, tags: [] };
   const groups: readonly Group[] = [
     ...site.groups.map(
       (group): Group => ({
@@ -133,7 +137,7 @@ export default function SitemapPage({ site }: SitemapPageProps): ReactNode {
         cards: group.pages.map(cardOf),
       })
     ),
-    { key: 'posts', label: words.groupPosts, icon: 'posts', cards: [site.blog, feedPage, ...site.posts].map(cardOf) },
+    { key: 'posts', label: words.groupPosts, icon: 'posts', cards: [site.blog, feedPage, archivePage, ...site.posts].map(cardOf) },
   ];
 
   const asked = text.trim();

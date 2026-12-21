@@ -1,7 +1,7 @@
 ---
 id: two-step-sign-in
 title: Two-step sign-in for ZTools
-description: Turn on two-step sign-in for ZTools with an authenticator app, keep your ten recovery codes, remember a browser for 7 days, and what to do when you lose your phone.
+description: "Turn on two-step sign-in for ZTools with an authenticator app, keep your ten recovery codes, remember a browser for 7 days, and what to do after losing a phone."
 sidebar_label: Two-step sign-in
 sidebar_position: 5
 topics: [developers, security, two-step-sign-in, 2fa]

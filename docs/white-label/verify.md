@@ -1,6 +1,6 @@
 ---
 title: Check a licence
-description: How to check a ZTools white-label licence by its key or by the domain it runs on, and what the public licence file contains.
+description: "How to check a ZTools white-label licence by its key or by the domain it runs on, what the public licence file holds, and why a certificate alone is not proof."
 sidebar_label: Check a licence
 sidebar_position: 4
 topics: [white-label, verification]

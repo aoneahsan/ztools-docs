@@ -1,6 +1,6 @@
 ---
 title: How ZTools stays up to date
-description: How the ZTools web and Android apps load a new release, what the update screen means, and why your drafts and offline work are safe.
+description: "How the ZTools web and Android apps load a new release, what the update screen means and when a release is required, and why drafts and offline work are safe."
 topics: [guide, updates, android, pwa]
 sidebar_label: How ZTools stays up to date
 sidebar_position: 8

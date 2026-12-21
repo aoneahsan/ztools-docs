@@ -7,6 +7,7 @@ import Layout from '@theme/Layout';
 import type { SitePagesData, SitePost } from '@site/plugins/site-pages';
 import { feedWords } from './words';
 import styles from './styles.module.css';
+import { archiveWords } from '@site/src/components/BlogArchive/words';
 
 /** How long Copy link reads "Copied" before it is ready again. */
 const COPIED_FOR_MS = 1500;
@@ -138,7 +139,7 @@ export default function FeedPage({ site }: FeedPageProps): ReactNode {
   const feedUrl = useBaseUrl(FEED_FILE, { absolute: true });
 
   return (
-    <Layout title={words.title} description={words.metaDescription}>
+    <Layout title={words.metaTitle} description={words.metaDescription}>
       <main className={`container ${styles.page}`}>
         <header className={styles.header}>
           <h1 id="feed-title" className={styles.title}>
@@ -158,6 +159,9 @@ export default function FeedPage({ site }: FeedPageProps): ReactNode {
               {words.atomLabel}
             </Link>{' '}
             <span className={styles.hint}>{words.atomHint}</span>
+          </p>
+          <p>
+            <Link to={`${site.blog.permalink}/archive`}>{archiveWords().link}</Link>
           </p>
         </section>
 

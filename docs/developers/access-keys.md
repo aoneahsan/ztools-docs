@@ -1,7 +1,7 @@
 ---
 id: access-keys
 title: ZTools access keys
-description: Make an access key for the ZTools API, pick what it can read, change or remove, and show, replace or remove it later.
+description: "Make an access key for the ZTools API, pick what it can read, change or remove, then show, replace or remove it later. A key reaches only your own ZTools data."
 sidebar_label: Access keys
 sidebar_position: 1
 topics: [developers, api, access-keys]

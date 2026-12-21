@@ -11,9 +11,11 @@ import { translate } from '@docusaurus/Translate';
 export function feedWords() {
   return {
     title: translate({ id: 'docs.feed.title', message: 'Feed' }),
+    metaTitle: translate({ id: 'docs.feed.meta.title', message: 'ZTools blog feed: every post, with RSS and Atom' }),
     metaDescription: translate({
       id: 'docs.feed.meta.description',
-      message: 'Every post on the ZTools blog, newest first, with RSS and Atom links for your feed reader.',
+      message:
+        'Every post on the ZTools docs blog, newest first, with RSS and Atom links for your feed reader: release notes, tool spotlights and the dev journal, each dated.',
     }),
     intro: translate({ id: 'docs.feed.intro', message: 'Every post on the ZTools blog, newest first.' }),
     rssHeading: translate({ id: 'docs.feed.rss.heading', message: 'Follow by RSS' }),

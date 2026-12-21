@@ -1,6 +1,6 @@
 ---
 title: Install the ZTools browser extension
-description: How to install the ZTools browser extension for quick access to tools from any tab.
+description: "Install the ZTools browser extension from the Chrome Web Store for Chrome, Edge, Brave and Opera: open your most-used tools from the toolbar, from any tab."
 topics: [guide, extension, chrome, firefox]
 sidebar_label: Install the browser extension
 sidebar_position: 3

@@ -126,7 +126,7 @@ const config: Config = {
     // ----- Open Graph (Facebook, LinkedIn, Slack, Discord, iMessage) -----
     // og:url, og:image and twitter:image come per page from Docusaurus (themeConfig.image); never repeat them here.
     {tagName: 'meta', attributes: {property: 'og:type', content: 'website'}},
-    {tagName: 'meta', attributes: {property: 'og:site_name', content: 'ZTools Documentation'}},
+    {tagName: 'meta', attributes: {property: 'og:site_name', content: 'ZTools Docs'}},
     {tagName: 'meta', attributes: {property: 'og:locale', content: 'en_US'}},
     {tagName: 'meta', attributes: {property: 'og:image:type', content: 'image/png'}},
     {tagName: 'meta', attributes: {property: 'og:image:width', content: '1800'}},
@@ -212,6 +212,8 @@ const config: Config = {
             '**/*.test.{js,jsx,ts,tsx}',
             '**/__tests__/**',
             'MANUAL-TASKS.md',
+            // docs/PACKAGES.md is the fleet's fixed-path dependency record, an internal file like the one above.
+            'PACKAGES.md',
             // docs/search-consoles/ is the fleet's fixed-path record of search-console work, never a page.
             'search-consoles/**',
           ],
@@ -230,7 +232,7 @@ const config: Config = {
           editUrl: `${GH_REPO}/edit/main/`,
           feedOptions: {type: ['rss', 'atom'], xslt: true},
           blogTitle: 'ZTools Blog',
-          blogDescription: 'Release notes, tool spotlights, and dev journal.',
+          blogDescription: 'Release notes, tool spotlights and a dev journal from the ZTools team: what changed in each release, how a tool solves a job, and the choices behind it.',
           postsPerPage: 10,
         },
         sitemap: {
@@ -279,7 +281,7 @@ const config: Config = {
     colorMode: {defaultMode: 'dark', respectPrefersColorScheme: true},
     navbar: {
       title: 'ZTools',
-      logo: {alt: 'ZTools', src: 'img/logo.svg'},
+      logo: {alt: 'ZTools', src: 'img/logo.svg', width: 32, height: 32},
       items: [
         {type: 'docSidebar', sidebarId: 'toolsSidebar', position: 'left', label: 'Tools'},
         {to: '/docs/intro', label: 'Get started', position: 'left'},

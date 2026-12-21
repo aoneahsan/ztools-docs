@@ -1,7 +1,7 @@
 ---
 id: webhooks
 title: ZTools webhooks
-description: Every ZTools webhook event and its payload, how to check a delivery's Standard Webhooks signature in Node and Python, and how retries, pausing and turning off work.
+description: "Every ZTools webhook event and its payload, how to check a Standard Webhooks signature in Node and Python, and how retries, pausing and turning off work."
 sidebar_label: Webhooks
 sidebar_position: 4
 topics: [developers, webhooks, standard-webhooks]

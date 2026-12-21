@@ -1,6 +1,6 @@
 ---
 title: From payment to launch
-description: The steps between paying for a ZTools white-label licence and your branded deployment going live.
+description: "The steps from paying for a ZTools white-label licence by Wise transfer to your branded deployment going live: licence email, your details, DNS, then launch."
 sidebar_label: From payment to launch
 sidebar_position: 2
 topics: [white-label, setup]

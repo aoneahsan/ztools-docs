@@ -1,6 +1,6 @@
 ---
 title: Install the ZTools Android app
-description: How to install the ZTools Android app from Google Play, and what to expect on iOS.
+description: "Install the ZTools Android app from Google Play: the web app's tools in their own window, optional Google sign-in for favorites, and what iPhone users can do."
 topics: [guide, android, mobile, ios]
 sidebar_label: Install the Android app
 sidebar_position: 4

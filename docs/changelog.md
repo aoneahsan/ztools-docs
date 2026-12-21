@@ -1,7 +1,7 @@
 ---
 id: changelog
 title: ZTools Changelog
-description: What changed in ZTools and in these docs, newest first, each entry dated.
+description: "What changed in ZTools and in these docs, newest first and dated: new tools, plans and allowances, updates, Android app versions and the open platform."
 topics: [changelog, release]
 sidebar_label: Changelog
 sidebar_position: 99

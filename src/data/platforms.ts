@@ -27,7 +27,7 @@ export const PLATFORMS: readonly Platform[] = [
 
 export const APPS_PAGE = {
   title: 'Get ZTools',
-  description: 'Every place ZTools is released: the web app, the Android app on Google Play, the Chrome extension, and these docs.',
+  description: 'Every place ZTools is released: the web app in any browser, the Android app on Google Play, the Chrome extension for the toolbar, and these docs.',
   lead: 'Use ZTools in the browser you have open, on your Android phone, or from Chrome\'s toolbar, with these guides a tab away.',
 } as const;
 

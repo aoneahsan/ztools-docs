@@ -1,6 +1,6 @@
 ---
 title: Speak — capture a thought, keep what matters
-description: Record a thought in ZTools, then review the notes and tasks Speak suggests.
+description: "Record a thought in ZTools, then review any notes or tasks Speak suggests. Check each one and edit, use or skip it; they are saved only when you confirm."
 topics: [guide, speak, voice]
 sidebar_label: Speak
 sidebar_position: 7

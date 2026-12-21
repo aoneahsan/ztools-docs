@@ -1,7 +1,7 @@
 ---
 id: index
 title: ZTools for developers
-description: Reach your own ZTools favorites, presets, history, collections, workflows and QR codes from a script, an assistant such as Claude or ChatGPT, or your own server, and what an outside app can never touch.
+description: "Reach your ZTools favorites, presets, history, collections, workflows and QR codes from a script, an assistant or your server, and what an app never touches."
 sidebar_label: Overview
 sidebar_position: 0
 slug: /developers
