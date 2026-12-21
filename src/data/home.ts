@@ -2,7 +2,7 @@
  * The words of the docs home page (`src/pages/index.tsx`): read by the page and, for its date, by the sitemap.
  * Change `HOME_UPDATED` only when the words below change.
  */
-export const HOME_UPDATED = '2026-12-20';
+export const HOME_UPDATED = '2026-12-22';
 
 /** One entry of a home list: a link and the line that says why to follow it. */
 export interface HomeLink {

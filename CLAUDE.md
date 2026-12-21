@@ -61,3 +61,9 @@ defaults), approved or not: they cannot reach the custom skills. Law: `~/.claude
 | Guide bytes | 03523 |
 | Covered subtree | public docs repository, generator, Docusaurus config and the manual `gh-pages` deploy |
 | Gitignore last verified | 2026-10-20 — dependencies, build output, caches and environment values ignored |
+
+## Owner-typed exceptions
+
+| Date | His words (verbatim) | Thing | Exception |
+| --- | --- | --- | --- |
+| 2026-12-21 | "DEPLOY EACH AS YOU FINISH IT AS BEST AS POSSIBLE, I APPROVE" | The long home pages (site and docs home, 3,000+ words) written in the SEO + AEO programme on 21 December 2026 (projects-finalization-record#4, `seo-aeo-fix/home-content-brief.md`) | GATE 4 (owner sign-off before publishing new reader-facing words) is waived for these home pages: each deploys as it is finished. Approved words elsewhere stay as they are. |

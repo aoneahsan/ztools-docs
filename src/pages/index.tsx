@@ -5,6 +5,10 @@ import Link from '@docusaurus/Link';
 import {OTHER_PLATFORMS, PRIMARY_PLATFORM} from '@site/src/data/platforms';
 import {TOOL_COUNT, formatDate} from '@site/src/components/Ecosystem/data';
 import {HOME_DESCRIPTION, HOME_INTRO, HOME_QUESTIONS, HOME_TITLE, HOME_UPDATED, POPULAR_GUIDES, START_STEPS} from '@site/src/data/home';
+import {SETUP_SECTIONS} from '@site/src/data/homeGuideSetup';
+import {HELP_SECTIONS, IDEA_SECTIONS} from '@site/src/data/homeGuideReference';
+import {ACCOUNT_SECTIONS} from '@site/src/data/homeGuideAccount';
+import GuideSection from '@site/src/components/HomeGuide';
 import styles from './index.module.css';
 
 const APP_URL = PRIMARY_PLATFORM.href;
@@ -17,7 +21,10 @@ const FAQ_JSON_LD = {
   mainEntity: HOME_QUESTIONS.map(({question, answer}) => ({'@type': 'Question', name: question, acceptedAnswer: {'@type': 'Answer', text: answer}})),
 };
 
-/** The docs home: what ZTools is, where to start, the guides people open most, and the first questions. */
+/**
+ * The docs home: what ZTools is, where to start, setting it up, a first task, how a tool page reads, the guides people
+ * open most, the ideas and plans behind it, a troubleshooting map, a glossary, a map of the docs, and the questions.
+ */
 export default function Home(): React.ReactElement {
   return (
     <Layout title={HOME_TITLE} description={HOME_DESCRIPTION}>
@@ -61,6 +68,8 @@ export default function Home(): React.ReactElement {
           </ol>
         </section>
 
+        {SETUP_SECTIONS.map((section) => <GuideSection key={section.id} section={section} />)}
+
         <section className={styles.section} aria-labelledby="popular-guides">
           <h2 id="popular-guides" className={styles.sectionTitle}>Popular guides</h2>
           <ul className={styles.guides}>
@@ -73,6 +82,8 @@ export default function Home(): React.ReactElement {
           </ul>
           <p className={styles.moreLink}><Link to="/docs/guides">All guides</Link> · <Link to="/docs/compare">ZTools beside other tool sites</Link> · <Link to="/docs/developers">For developers</Link></p>
         </section>
+
+        {[...IDEA_SECTIONS, ...ACCOUNT_SECTIONS, ...HELP_SECTIONS].map((section) => <GuideSection key={section.id} section={section} />)}
 
         <section className={styles.section} aria-labelledby="questions">
           <h2 id="questions" className={styles.sectionTitle}>Questions</h2>
