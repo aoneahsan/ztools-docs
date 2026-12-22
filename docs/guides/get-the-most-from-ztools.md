@@ -1,6 +1,6 @@
 ---
 title: Get the most out of ZTools
-description: Find a ZTools tool and review sign-in, saved work, appearance, and sharing options.
+description: "Work faster in ZTools: find a tool by search, direct link or category, learn when you need to sign in, and set up saved work, favorites, appearance and sharing."
 topics: [guide, getting-started, workflow]
 sidebar_label: Get the most out of ZTools
 sidebar_position: 1

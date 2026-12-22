@@ -1,7 +1,7 @@
 ---
 id: intro
 title: Welcome to ZTools Documentation
-description: Find a ZTools tool, learn how it works, and check whether the task uses your browser, a server, an account, or a plan.
+description: "The ZTools manual: find a tool or guide, learn how each tool works, and check whether a task runs in your browser or on a server, or needs an account or plan."
 sidebar_label: Introduction
 sidebar_position: 1
 slug: /intro

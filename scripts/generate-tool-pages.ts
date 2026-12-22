@@ -25,6 +25,28 @@ const ACRONYMS = new Set(['pdf', 'seo']);
 const categoryLabel = (cat: string): string =>
   ACRONYMS.has(cat) ? cat.toUpperCase() : `${cat[0].toUpperCase()}${cat.slice(1)}`;
 
+/**
+ * A category page's meta description: its tool count and the first tool names that land it at
+ * 140-160 characters, so every category reads differently and fits a search result.
+ */
+function categoryDescription(cat: string, names: string[]): string {
+  const word = ACRONYMS.has(cat) ? cat.toUpperCase() : cat;
+  const lead = `${names.length} ZTools ${word} tool${names.length === 1 ? '' : 's'}`;
+  const say = (k: number): string => {
+    const picked = names.slice(0, k);
+    const list = picked.length > 1 ? `${picked.slice(0, -1).join(', ')} and ${picked[picked.length - 1]}` : picked[0];
+    return `${lead}, among them ${list}, each with its own page of use cases and worked examples.`;
+  };
+  let best = say(1);
+  for (let k = 1; k <= names.length; k++) {
+    const text = say(k);
+    if (text.length > 160) break;
+    best = text;
+    if (text.length >= 140) break;
+  }
+  return best;
+}
+
 // ---------------------------------------------------------------------------
 // Paths
 // ---------------------------------------------------------------------------
@@ -347,7 +369,7 @@ async function main() {
       `---
 id: index
 title: ${yamlString(`${categoryLabel(cat)} tools — ZTools`)}
-description: ${yamlString(cat === 'growth' ? 'Browse ZTools Growth Suite tools for SEO, analytics, and AI. Sign-in and plan limits apply.' : `Browse ZTools ${cat} tools, with use cases and examples for each one.`)}
+description: ${yamlString(cat === 'growth' ? 'Browse ZTools Growth Suite tools for SEO, analytics, and AI. Sign-in and plan limits apply.' : categoryDescription(cat, tools.map((t) => t.meta.name)))}
 sidebar_label: ${yamlString(`${categoryLabel(cat)} tools`)}
 sidebar_position: 0
 slug: /tools/${cat}

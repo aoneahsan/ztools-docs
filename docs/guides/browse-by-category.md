@@ -1,6 +1,6 @@
 ---
 title: Browse tools by category
-description: Find ZTools tools by category and check each tool's route, processing, and plan requirements.
+description: "Find ZTools tools by category, from Text and PDF to Developer and Growth, then check each tool's app route, where it processes your input and any plan it needs."
 topics: [guide, navigation, categories]
 sidebar_label: Browse by category
 sidebar_position: 2

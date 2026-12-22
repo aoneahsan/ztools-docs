@@ -1,7 +1,7 @@
 ---
 id: privacy
 title: Privacy & Analytics — ZTools Documentation
-description: How optional analytics and error monitoring work on the ZTools documentation site, and what you can do to limit them.
+description: "How optional analytics and error monitoring work on the ZTools documentation site, which build settings turn each one on, and what you can do to limit them."
 sidebar_label: Privacy
 sidebar_position: 98
 ---
