@@ -109,8 +109,12 @@ const ATOM_NAMESPACE = 'http://www.w3.org/2005/Atom';
  */
 const listedByCategory = new Map<string, string[]>();
 
-/** How long `postBuild` waits for the blog plugin's RSS file, and how often it looks. */
-const RSS_WAIT_MS = 30_000;
+/**
+ * How many times `postBuild` looks for the blog plugin's RSS file, and how long it waits between looks. Looks are
+ * counted, not seconds: the search index is built in one blocking stretch, and on a busy machine 30 seconds went by
+ * before the blog plugin had its turn to write.
+ */
+const RSS_LOOKS = 600;
 const RSS_POLL_MS = 25;
 
 /**
@@ -280,23 +284,18 @@ function isMissingFile(error: unknown): boolean {
  *
  * @param file - absolute path of the blog's `rss.xml` in the build output
  * @returns the file's text
- * @throws when the file is not complete within {@link RSS_WAIT_MS}
+ * @throws when the file is not complete after {@link RSS_LOOKS} looks
  */
 async function readWrittenRss(file: string): Promise<string> {
-  const deadline = Date.now() + RSS_WAIT_MS;
-  for (;;) {
+  for (let look = 0; look < RSS_LOOKS; look += 1) {
     const text = await readFile(file, 'utf8').catch((error: unknown) => {
       if (isMissingFile(error)) return '';
       throw error;
     });
     if (text.trimEnd().endsWith('</rss>')) return text;
-    if (Date.now() >= deadline) {
-      throw new Error(
-        `site-pages: ${file} was not written within ${RSS_WAIT_MS / 1000} s. The blog's RSS feed (feedOptions.type) must stay on.`
-      );
-    }
     await delay(RSS_POLL_MS);
   }
+  throw new Error(`site-pages: ${file} was not written after ${RSS_LOOKS} looks. The blog's RSS feed (feedOptions.type) must stay on.`);
 }
 
 /**

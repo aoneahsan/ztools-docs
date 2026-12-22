@@ -1,6 +1,8 @@
 // Load .env BEFORE any process.env reads below: a local, gitignored .env with the keys you want active.
 // The site is built and published by hand (no GitHub Actions); an absent key skips its service.
 import 'dotenv/config';
+import noGlobalHighlighter from './plugins/no-global-highlighter';
+import reactApart from './plugins/react-apart';
 import {seoRedirects} from './plugins/seo-redirects';
 
 import {themes as prismThemes} from 'prism-react-renderer';
@@ -25,13 +27,15 @@ const CLARITY_PROJECT_ID = process.env.CLARITY_PROJECT_ID || '';
 const AMPLITUDE_API_KEY = process.env.AMPLITUDE_API_KEY || '';
 const SENTRY_DSN = process.env.SENTRY_DSN || '';
 
-// Microsoft Clarity inline snippet (their official install code).
+// Microsoft Clarity's inline snippet. The queue exists at once; the tag comes with the reader's first touch, key or
+// scroll, never with the page (owner, 2026-12-21), because it sets third-party cookies as it starts.
 // Only emitted when CLARITY_PROJECT_ID is set.
 const clarityScript = (id: string) => `
 (function(c,l,a,r,i,t,y){
   c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
-  t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
-  y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+  var e=["pointerdown","keydown","wheel","touchstart"];
+  y=function(){e.forEach(function(n){c.removeEventListener(n,y,true)});t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;l.head.appendChild(t)};
+  e.forEach(function(n){c.addEventListener(n,y,{capture:true,passive:true})});
 })(window, document, "clarity", "script", "${id}");
 `.trim();
 
@@ -61,6 +65,8 @@ const config: Config = {
   },
 
   plugins: [
+    reactApart,
+    noGlobalHighlighter,
     // `/sitemap` and `/feed` for people, and `/feed.xml` beside `/sitemap.xml` for machines.
     sitePages({blogPath: BLOG_PATH}),
     // "More from Zaions": one route per product at /ecosystem/<id> (the website's words, its canonical).
@@ -162,7 +168,7 @@ const config: Config = {
   // Amplitude + Sentry when their respective env vars are set.
   // Relative to the site folder, never require.resolve(): Docusaurus ships the site config to the browser, and a
   // resolved path would publish this machine's folders in main.js (the site-pages gate fails the build if it does).
-  clientModules: ['./src/clientModules/third-party-analytics.ts'],
+  clientModules: ['./src/clientModules/quietPrefetch.ts', './src/clientModules/wholePageForLinks.ts', './src/clientModules/third-party-analytics.ts'],
 
   // Mermaid diagrams — write graphs/flowcharts inline in MDX with
   // ```mermaid ... ``` fenced blocks. See docusaurus.io/docs/markdown-features/diagrams

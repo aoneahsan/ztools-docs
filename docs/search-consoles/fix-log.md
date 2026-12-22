@@ -3,6 +3,18 @@
 Fixed path in every repo (`aoneahsan-cccs-search-issue-remediation`). Newest first. Not published: excluded in
 `docusaurus.config.ts`. The audit session retests with the commands under **Retest**.
 
+## Page speed: a lighter start · 2026-12-23
+
+Status: live since 2026-12-23. The live speed check follows on a quiet machine.
+
+React has a file of its own, the code highlighter and its languages come only with a code block, links on screen are
+fetched one at a time, and a long page's lower blocks and the footer are laid out as they come near. Start-up script:
+922,928 to 824,287 bytes (255 to 224 KB compressed). A followed section link lays the whole page out first, so it lands
+on its heading: 30 links on the longest pages checked at 390 px, none off. Code keeps its colours.
+
+The build failed on a busy machine because `plugins/site-pages.ts` gave the blog's RSS file 30 seconds while the search
+index held everything up. It now counts 600 looks instead; the file must still be complete.
+
 ## ztools-docs#2 — titles over 70 characters and the build check · 2026-12-20 · live
 
 Status: **done in source and built output**. Live proof for every row: live 2026-12-20. `yarn typecheck` is clean and
