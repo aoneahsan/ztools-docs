@@ -159,6 +159,7 @@ const config: Config = {
 
   // Pass env-driven config to the client. Read from clientModules.
   customFields: {
+    pageCount: { id: GA_MEASUREMENT_ID },
     AMPLITUDE_API_KEY,
     SENTRY_DSN,
     CLARITY_PROJECT_ID,
@@ -168,7 +169,7 @@ const config: Config = {
   // Amplitude + Sentry when their respective env vars are set.
   // Relative to the site folder, never require.resolve(): Docusaurus ships the site config to the browser, and a
   // resolved path would publish this machine's folders in main.js (the site-pages gate fails the build if it does).
-  clientModules: ['./src/clientModules/quietPrefetch.ts', './src/clientModules/wholePageForLinks.ts', './src/clientModules/third-party-analytics.ts'],
+  clientModules: ['./src/clientModules/pageCount.ts', './src/clientModules/quietPrefetch.ts', './src/clientModules/wholePageForLinks.ts', './src/clientModules/third-party-analytics.ts'],
 
   // Mermaid diagrams — write graphs/flowcharts inline in MDX with
   // ```mermaid ... ``` fenced blocks. See docusaurus.io/docs/markdown-features/diagrams
@@ -254,16 +255,6 @@ const config: Config = {
           createSitemapItems: async ({defaultCreateSitemapItems, ...params}) =>
             withLastmod(await defaultCreateSitemapItems(params), BLOG_PATH),
         },
-        // GA4 via the official preset's gtag option. Only ships the script
-        // when GA_MEASUREMENT_ID is set at build time.
-        ...(GA_MEASUREMENT_ID
-          ? {
-              gtag: {
-                trackingID: GA_MEASUREMENT_ID,
-                anonymizeIP: true,
-              },
-            }
-          : {}),
         theme: {customCss: './src/css/custom.css'},
       } satisfies Preset.Options,
     ],
