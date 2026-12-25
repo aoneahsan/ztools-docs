@@ -119,3 +119,10 @@ curl -s "$H/sitemap.xml" | grep -oE '<loc>[^<]*</loc>' | grep -vc '/</loc>'   # 
 - Google sitemap: sc-domain:zaions.com, 204
 - Bing API: not sent, no key (IndexNow covers Bing)
 - Yandex API: not sent, no token (IndexNow covers Yandex)
+
+### 2026-12-25 · seo-submit · docs
+
+- IndexNow: 10 new or changed addresses in groups of 100, 200
+- Google sitemap: sc-domain:ztools-docs.zaions.com, 204
+- Bing API: not sent, no key (IndexNow covers Bing)
+- Yandex API: not sent, no token (IndexNow covers Yandex)
