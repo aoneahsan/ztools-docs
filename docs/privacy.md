@@ -37,13 +37,13 @@ The docs site has no built-in analytics switch, and its code does not act on a b
 
 ## 🗓️ How long is data kept? {#how-long-is-data-kept}
 
-Retention depends on the enabled provider and its account settings. Those settings have not been verified for this site, so this page does not promise a fixed deletion date. To ask about docs analytics data, email [aoneahsan@gmail.com](mailto:aoneahsan@gmail.com).
+Retention depends on the enabled provider and its account settings. Those settings have not been verified for this site, so this page does not promise a fixed deletion date. To ask about docs analytics data, use the form at [ztools.zaions.com/contact](https://ztools.zaions.com/contact).
 
 ## 🔗 Where can I check the configuration? {#where-can-i-check-the-configuration}
 
 The public repository shows the [build settings](https://github.com/aoneahsan/ztools-docs/blob/main/docusaurus.config.ts) and [client-side initialization](https://github.com/aoneahsan/ztools-docs/blob/main/src/clientModules/third-party-analytics.ts). Provider account settings and build secrets are not public there.
 
-For app data handling, read the [ZTools privacy policy](https://ztools.zaions.com/privacy-policy); for a question about this docs site, email [aoneahsan@gmail.com](mailto:aoneahsan@gmail.com).
+For app data handling, read the [ZTools privacy policy](https://ztools.zaions.com/privacy-policy); for a question about this docs site, use the form at [ztools.zaions.com/contact](https://ztools.zaions.com/contact).
 
 What an access key, a connected assistant or a webhook can reach in your ZTools account, and what never leaves ZTools, is in [ZTools for developers](/docs/developers#what-an-outside-app-can-reach).
 

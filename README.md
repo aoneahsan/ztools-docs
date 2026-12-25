@@ -3,7 +3,7 @@
 Public documentation for [ZTools](https://ztools.zaions.com), covering 579 tools in 20 categories. The site
 uses Docusaurus 3 and publishes at [ztools-docs.zaions.com](https://ztools-docs.zaions.com).
 
-The 2026-10-21 maintenance pass regenerated all 579 tool pages, passed typecheck/build and controlled desktop/mobile Chrome, and updated the GitHub Pages workflow to current action majors. The workspace fleet tracker records the deployment run.
+The 2026-10-21 maintenance pass regenerated all 579 tool pages, passed typecheck/build and controlled desktop/mobile Chrome. The workspace fleet tracker records the deployment run.
 
 - [Open ZTools](https://ztools.zaions.com)
 - [Browse the docs](https://ztools-docs.zaions.com)
@@ -47,7 +47,6 @@ Unset variables leave the corresponding integration out of the build. See the
 | `src/components/ToolCTA/` | Links from docs pages to the app |
 | `scripts/generate-tool-pages.ts` | Registry and content generator |
 | `static/` | CNAME, images, robots.txt and llms.txt |
-| `.github/workflows/deploy-pages.yml` | GitHub Pages build and deploy |
 
 ## Add or update a tool page
 
@@ -80,4 +79,4 @@ The docs site source is MIT licensed. Documentation content follows the ZTools a
 [terms](https://ztools.zaions.com/terms).
 
 Ahsan Mahmood · [aoneahsan.com](https://aoneahsan.com) ·
-[aoneahsan@gmail.com](mailto:aoneahsan@gmail.com)
+[ztools.zaions.com/contact](https://ztools.zaions.com/contact)

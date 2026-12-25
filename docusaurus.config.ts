@@ -349,7 +349,6 @@ const config: Config = {
           items: [
             {label: 'About the ZTools team', href: 'https://ztools.zaions.com/about'},
             {label: 'Contact form', href: 'https://ztools.zaions.com/contact'},
-            {label: 'aoneahsan@gmail.com', href: 'mailto:aoneahsan@gmail.com'},
           ],
         },
       ],

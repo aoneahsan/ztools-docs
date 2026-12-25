@@ -45,7 +45,7 @@ A remembered browser still asks for a code to show a key or a webhook secret, co
 
 **You still have a recovery code.** Sign in with Google, choose **Use a recovery code instead**, and type one. It works once and signs in that browser only. Then, within 10 minutes, choose **Set up a new phone** on **Security** and scan the new code. The lost phone stops working once the new one is checked. Your recovery codes don't change.
 
-**You have neither your phone nor a recovery code.** Write to [aoneahsan@gmail.com](mailto:aoneahsan@gmail.com) and say which ZTools account it is. Once you've shown the account is yours, the ZTools team can do a support reset.
+**You have neither your phone nor a recovery code.** Write to us at [ztools.zaions.com/contact](https://ztools.zaions.com/contact) and say which ZTools account it is. Once you've shown the account is yours, the ZTools team can do a support reset.
 
 ## What support can and can't do {#what-support-can-and-cant-do}
 

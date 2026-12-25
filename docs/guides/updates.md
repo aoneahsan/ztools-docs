@@ -1,6 +1,6 @@
 ---
 title: How ZTools stays up to date
-description: "How the ZTools web and Android apps load a new release, what the update screen means and when a release is required, and why drafts and offline work are safe."
+description: "How the ZTools web and Android apps load a new release, what the update screen means and when a release is required, and why your drafts are safe."
 topics: [guide, updates, android, pwa]
 sidebar_label: How ZTools stays up to date
 sidebar_position: 8
@@ -29,7 +29,7 @@ Most releases need nothing from you. When a release is required, ZTools shows an
 
 Yes. Nothing you typed is lost: drafts are kept across an update.
 
-If your connection drops after ZTools has loaded, you can keep working. The update check waits until you're back online and never locks you out while you're offline.
+If your connection drops, a notice covers the page until you're back online. It goes away by itself, and nothing you typed is lost. The update check waits for the connection too.
 
 ## Next
 

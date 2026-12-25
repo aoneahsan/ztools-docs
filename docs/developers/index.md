@@ -83,4 +83,4 @@ Every key you make, every assistant you connect and every webhook you add sends 
 - [Two-step sign-in](./two-step-sign-in.md): the code from your phone, recovery codes and remembered browsers.
 - [Developers changelog](./changelog.md): what changed here, newest first.
 
-Questions about the API go to [aoneahsan@gmail.com](mailto:aoneahsan@gmail.com).
+Questions about the API go to [ztools.zaions.com/contact](https://ztools.zaions.com/contact).
