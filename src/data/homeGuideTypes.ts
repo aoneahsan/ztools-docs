@@ -1,31 +1,26 @@
 /**
  * The long docs home's content model (projects-finalization-record#4, 2026-12-22). `src/pages/index.tsx` draws the
- * sections; the words live in `homeGuideSetup.ts` and `homeGuideReference.ts`.
+ * sections of `homeGuide.ts`; the words live in `i18n/<language>/site/home.json`.
  *
  * A line may carry `{count}` (the live tool count from the app's registry) and `[words](/path)` links. A path that starts
  * with `/` is a page of these docs; an `https://` address is one of our own sites (followed, new tab).
  */
 
-export interface GuideItem {
-  readonly title: string;
-  readonly text: string;
-}
-
+/** A block names its words by key: `<section>.<key>`, and `.title` and `.text` under it for an item. */
 export type GuideBlock =
-  | {readonly kind: 'p'; readonly text: string}
+  | {readonly kind: 'p'; readonly key: string}
   /** Numbered steps, in order. */
-  | {readonly kind: 'steps'; readonly items: readonly GuideItem[]}
+  | {readonly kind: 'steps'; readonly items: readonly string[]}
   /** Short notes under their own small heading. */
-  | {readonly kind: 'cards'; readonly items: readonly GuideItem[]}
+  | {readonly kind: 'cards'; readonly items: readonly string[]}
   /** A term or a symptom, and what it means or what to do. */
-  | {readonly kind: 'terms'; readonly items: readonly GuideItem[]}
+  | {readonly kind: 'terms'; readonly items: readonly string[]}
   /** The plan prices, from the vendored copy of the app's pricing.md (`plans.json`). */
   | {readonly kind: 'plans'};
 
 export interface GuideSection {
-  /** The heading's anchor. */
+  /** The heading's anchor, the same in every language, and the first part of its words' keys. */
   readonly id: string;
-  readonly title: string;
   readonly blocks: readonly GuideBlock[];
 }
 

@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState, type ReactNode } from 'react';
 import Link from '@docusaurus/Link';
+import { useBaseUrlUtils } from '@docusaurus/useBaseUrl';
 import { interpolate } from '@docusaurus/Interpolate';
 import { usePluralForm, useQueryString } from '@docusaurus/theme-common';
 import Layout from '@theme/Layout';
@@ -57,8 +58,9 @@ function cardOf(page: SitePage): Card {
  * @returns the icon's name
  */
 function categoryIcon(key: string): GroupIconName {
-  if (key === '/docs/tools' || key.startsWith('/docs/tools/')) return 'tools';
-  if (key === '/docs/guides' || key.startsWith('/docs/guides/')) return 'guides';
+  const under = (folder: string): boolean => `${key}/`.includes(`/docs/${folder}/`);
+  if (under('tools')) return 'tools';
+  if (under('guides')) return 'guides';
   return 'docs';
 }
 
@@ -107,6 +109,7 @@ function SitemapCard({ card }: { readonly card: Card }): ReactNode {
 export default function SitemapPage({ site }: SitemapPageProps): ReactNode {
   const words = sitemapWords();
   const feed = feedWords();
+  const { withBaseUrl } = useBaseUrlUtils();
   const { selectMessage } = usePluralForm();
   const [query, setQuery] = useQueryString(QUERY_PARAM);
   const [text, setText] = useState(query);
@@ -119,10 +122,11 @@ export default function SitemapPage({ site }: SitemapPageProps): ReactNode {
   }, [query]);
 
   const files: readonly MachineFile[] = [
-    { path: '/sitemap.xml', ...words.sitemapXml },
-    { path: '/feed.xml', ...words.feedXml },
+    { path: withBaseUrl('/sitemap.xml'), ...words.sitemapXml },
+    { path: withBaseUrl('/feed.xml'), ...words.feedXml },
     { path: `${site.blog.permalink}/rss.xml`, ...words.rss },
     { path: `${site.blog.permalink}/atom.xml`, ...words.atom },
+    // One summary for the whole site, at the root.
     { path: '/llms.txt', ...words.llms },
   ];
   const feedPage: SitePage = { permalink: '/feed', title: feed.title, description: feed.metaDescription, tags: [] };

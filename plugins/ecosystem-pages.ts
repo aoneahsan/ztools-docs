@@ -13,7 +13,8 @@ export default function ecosystemPages(context: LoadContext): Plugin {
       for (const product of raw.products.filter((p) => p.id !== 'ztools')) {
         // The alias, never the absolute path createData returns (site-pages.ts explains why).
         const data = generatedModule(context.generatedFilesDir, await actions.createData(`ecosystem-${product.id}.json`, JSON.stringify(product)));
-        actions.addRoute({path: `/ecosystem/${product.id}`, component: '@site/src/components/EcosystemDetail/index.tsx', modules: {product: data}, exact: true});
+        // `baseUrl` ends in a slash and carries the language: `/`, `/fr/`.
+        actions.addRoute({path: `${context.baseUrl}ecosystem/${product.id}`, component: '@site/src/components/EcosystemDetail/index.tsx', modules: {product: data}, exact: true});
       }
     },
   };

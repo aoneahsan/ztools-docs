@@ -46,6 +46,8 @@ Unset variables leave the corresponding integration out of the build. See the
 | `src/pages/index.tsx` | Documentation home |
 | `src/components/ToolCTA/` | Links from docs pages to the app |
 | `scripts/generate-tool-pages.ts` | Registry and content generator |
+| `i18n/en/` | Every English word a translator needs, by key |
+| `plugins/locales.ts` | The ten languages and which of them are published |
 | `static/` | CNAME, images, robots.txt and llms.txt |
 
 ## Add or update a tool page
@@ -58,6 +60,16 @@ Unset variables leave the corresponding integration out of the build. See the
 
 A tool needs both metadata and rich content. The generator fails when an app route, registry row or content
 record is missing.
+
+## Add a language
+
+The site is ready for ten languages and publishes the ones in `OFFERED_LOCALES` (`plugins/locales.ts`), English today.
+
+1. Copy `i18n/en/` to `i18n/<code>/` and translate the values. Keep the keys, the `{places}` and the links.
+2. Translate `docs/` into `i18n/<code>/docusaurus-plugin-content-docs/current/` and `blog/` into
+   `i18n/<code>/docusaurus-plugin-content-blog/`, under the same file names. Keep each heading's English anchor (`{#id}`).
+3. Run `yarn i18n:check <code>` until it passes: it names every missing key, page and line still in English.
+4. Add the code to `OFFERED_LOCALES`, then build and look at the pages.
 
 ## Processing boundaries
 

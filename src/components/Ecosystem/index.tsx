@@ -5,7 +5,8 @@
  */
 import React, {useCallback, useEffect, useRef, useState} from 'react';
 import Link from '@docusaurus/Link';
-import {MAIN_PRODUCTS, PRODUCTS, OWN_REL, copy, type EcosystemProduct} from './data';
+import {MAIN_PRODUCTS, PRODUCTS, OWN_REL, type EcosystemProduct} from './data';
+import {cardLine, copy, platformNames} from './words';
 import styles from './styles.module.css';
 
 export function Logo({product, eager}: {product: EcosystemProduct; eager?: boolean}): React.ReactElement {
@@ -19,8 +20,8 @@ export function Logo({product, eager}: {product: EcosystemProduct; eager?: boole
 export function Visit({product, className}: {product: EcosystemProduct; className: string}): React.ReactElement {
   return (
     <a className={className} href={product.url} target="_blank" rel={OWN_REL}>
-      {copy('ecosystem.visit', {name: product.visitName ?? product.name})} <span aria-hidden="true">↗</span>
-      <span className="sr-only"> {copy('ecosystem.newTab')}</span>
+      {copy('visit', {name: product.visitName ?? product.name})} <span aria-hidden="true">↗</span>
+      <span className="sr-only"> {copy('newTab')}</span>
     </a>
   );
 }
@@ -80,35 +81,35 @@ export default function EcosystemBand(): React.ReactElement | null {
       <div className="container">
         <div className={styles.head}>
           <div>
-            <p className={styles.eyebrow}>{copy('ecosystem.band.eyebrow')}</p>
-            <h2 id="eco-band-title" className={styles.title}>{copy('ecosystem.title')}</h2>
-            <p className={styles.intro}>{copy('ecosystem.band.intro', {count: PRODUCTS.length})}</p>
+            <p className={styles.eyebrow}>{copy('band.eyebrow')}</p>
+            <h2 id="eco-band-title" className={styles.title}>{copy('title')}</h2>
+            <p className={styles.intro}>{copy('band.intro', {count: PRODUCTS.length})}</p>
           </div>
           <div className={styles.controls}>
-            <button type="button" className={styles.round} aria-label={copy('ecosystem.band.previous')} onClick={() => show(index - 1)}><span className={styles.flip} aria-hidden="true">‹</span></button>
-            <span className={styles.position} aria-live={paused ? 'polite' : 'off'}>{copy('ecosystem.band.position', {n: index + 1, total})}</span>
-            <button type="button" className={styles.round} aria-label={copy('ecosystem.band.next')} onClick={() => show(index + 1)}><span className={styles.flip} aria-hidden="true">›</span></button>
-            <button type="button" className={styles.round} aria-pressed={userPaused} aria-label={userPaused ? copy('ecosystem.band.play') : copy('ecosystem.band.pause')} onClick={() => setUserPaused((v) => !v)}>
+            <button type="button" className={styles.round} aria-label={copy('band.previous')} onClick={() => show(index - 1)}><span className="flip-rtl" aria-hidden="true">‹</span></button>
+            <span className={styles.position} aria-live={paused ? 'polite' : 'off'}>{copy('band.position', {n: index + 1, total})}</span>
+            <button type="button" className={styles.round} aria-label={copy('band.next')} onClick={() => show(index + 1)}><span className="flip-rtl" aria-hidden="true">›</span></button>
+            <button type="button" className={styles.round} aria-pressed={userPaused} aria-label={userPaused ? copy('band.play') : copy('band.pause')} onClick={() => setUserPaused((v) => !v)}>
               <span aria-hidden="true">{userPaused ? '▶' : '❚❚'}</span>
             </button>
           </div>
         </div>
         <div className={styles.track} ref={trackRef}>
           {MAIN_PRODUCTS.map((product, i) => (
-            <div key={product.id} className={styles.card} role="group" aria-roledescription="slide" aria-label={copy('ecosystem.band.slideLabel', {n: i + 1, total, name: product.name})}>
+            <div key={product.id} className={styles.card} role="group" aria-roledescription="slide" aria-label={copy('band.slideLabel', {n: i + 1, total, name: product.name})}>
               <div className={styles.cardTop}>
                 <Logo product={product} eager={i === 0} />
-                <div><h3 className={styles.name}>{product.name}</h3><p className={styles.where}>{product.platforms.join(' · ')}</p></div>
+                <div><h3 className={styles.name}>{product.name}</h3><p className={styles.where}>{platformNames(product).join(' · ')}</p></div>
               </div>
-              <p className={styles.line}>{product.card}</p>
+              <p className={styles.line}>{cardLine(product)}</p>
               <div className={styles.actions}>
                 <Visit product={product} className={styles.visit} />
-                <Link className={styles.details} to={`/ecosystem/${product.id}`} aria-label={copy('ecosystem.detailsLabel', {name: product.name})}>{copy('ecosystem.details')}</Link>
+                <Link className={styles.details} to={`/ecosystem/${product.id}`} aria-label={copy('detailsLabel', {name: product.name})}>{copy('details')}</Link>
               </div>
             </div>
           ))}
         </div>
-        <Link className={styles.all} to="/ecosystem">{copy('ecosystem.band.all')} <span className={styles.flip} aria-hidden="true">→</span></Link>
+        <Link className={styles.all} to="/ecosystem">{copy('band.all')} <span className="flip-rtl" aria-hidden="true">→</span></Link>
       </div>
     </section>
   );

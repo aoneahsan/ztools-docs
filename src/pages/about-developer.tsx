@@ -3,75 +3,84 @@ import Head from '@docusaurus/Head';
 import Link from '@docusaurus/Link';
 import Layout from '@theme/Layout';
 import Heading from '@theme/Heading';
-import {JOURNEY_DATES, OWNER_PERSON, OWN_REL, TOOL_COUNT, WEB_ORIGIN, copy, formatDate} from '@site/src/components/Ecosystem/data';
+import {JOURNEY_DATES, OWNER_PERSON, OWN_REL, TOOL_COUNT, WEB_ORIGIN} from '@site/src/components/Ecosystem/data';
+import {copy} from '@site/src/components/Ecosystem/words';
+import {useWebsitePage} from '@site/src/components/Ecosystem/useWebsitePage';
+import {useFormats} from '@site/src/components/formats';
+import {wordsOf} from '@site/src/components/words';
+import texts from '@words/about';
 import styles from '@site/src/components/Ecosystem/styles.module.css';
+
+const about = wordsOf(texts);
 
 /** A followed link to one of the owner's places, in a new tab. */
 function Own({href, children, className}: {href: string; children: ReactNode; className?: string}): ReactNode {
   return (
     <a className={className} href={href} target="_blank" rel={OWN_REL}>
-      {children} <span aria-hidden="true">↗</span><span className="sr-only"> {copy('ecosystem.newTab')}</span>
+      {children} <span aria-hidden="true">↗</span><span className="sr-only"> {copy('newTab')}</span>
     </a>
   );
 }
 
-/** `/about-developer` on the docs site (dummy `about-developer.html`): the website's words, its canonical. */
+/** `/about-developer` on the docs site (dummy `about-developer.html`): the website's words. */
 export default function AboutDeveloper(): ReactNode {
+  const {date} = useFormats();
+  const page = useWebsitePage('/about-developer');
   const jsonLd = {
     '@context': 'https://schema.org',
     '@type': 'AboutPage',
-    name: copy('aboutDev.seoTitle'),
-    description: copy('aboutDev.seoDescription', {toolCount: TOOL_COUNT}),
-    url: `${WEB_ORIGIN}/about-developer`,
+    name: about('seoTitle'),
+    description: about('seoDescription', {toolCount: TOOL_COUNT}),
+    url: page.url,
     about: {'@type': 'SoftwareApplication', name: 'ZTools', url: WEB_ORIGIN},
     mainEntity: OWNER_PERSON,
   };
   return (
-    <Layout title={copy('aboutDev.seoTitle')} description={copy('aboutDev.seoDescription', {toolCount: TOOL_COUNT})}>
+    <Layout title={about('seoTitle')} description={about('seoDescription', {toolCount: TOOL_COUNT})}>
       <Head>
-        <link rel="canonical" href={`${WEB_ORIGIN}/about-developer`} />
+        {page.shared && <link rel="canonical" href={page.url} />}
         <script type="application/ld+json">{JSON.stringify(jsonLd)}</script>
       </Head>
       <main className={`container ${styles.page}`}>
-        <p>{copy('aboutDev.eyebrow')}</p>
-        <Heading as="h1">{copy('aboutDev.title')}</Heading>
-        <p className={styles.lead}>{copy('aboutDev.lead', {toolCount: TOOL_COUNT})}</p>
+        <p>{about('eyebrow')}</p>
+        <Heading as="h1">{about('title')}</Heading>
+        <p className={styles.lead}>{about('lead', {toolCount: TOOL_COUNT})}</p>
         <div className={styles.actions}>
-          <Own href="https://aoneahsan.com" className={styles.primary}>{copy('aboutDev.portfolio')}</Own>
-          <Own href="https://zaions.com" className={styles.quiet}>{copy('aboutDev.zaions')}</Own>
+          <Own href="https://aoneahsan.com" className={styles.primary}>{about('portfolio')}</Own>
+          <Own href="https://zaions.com" className={styles.quiet}>{about('zaions')}</Own>
         </div>
 
-        <Heading as="h2" className="margin-top--xl">{copy('aboutDev.ideaTitle')}</Heading>
-        <p className={styles.lead}>{copy('aboutDev.ideaBody')}</p>
+        <Heading as="h2" className="margin-top--xl">{about('ideaTitle')}</Heading>
+        <p className={styles.lead}>{about('ideaBody')}</p>
         <blockquote className={styles.quote}>
-          <p>{copy('aboutDev.quote')}</p>
-          <p>{copy('aboutDev.quoteBy', {date: formatDate('2026-11-07')})}</p>
+          <p>{about('quote')}</p>
+          <p>{about('quoteBy', {date: date('2026-11-07')})}</p>
         </blockquote>
 
-        <Heading as="h2" className="margin-top--xl">{copy('aboutDev.journeyTitle')}</Heading>
+        <Heading as="h2" className="margin-top--xl">{about('journeyTitle')}</Heading>
         <ol className={styles.journey}>
-          {JOURNEY_DATES.map((date) => (
-            <li key={date}><time dateTime={date}>{formatDate(date)}</time><p>{copy(`aboutDev.j.${date}`)}</p></li>
+          {JOURNEY_DATES.map((day) => (
+            <li key={day}><time dateTime={day}>{date(day)}</time><p>{about(`j.${day}`)}</p></li>
           ))}
         </ol>
 
-        <Heading as="h2" className="margin-top--xl">{copy('aboutDev.builtTitle')}</Heading>
-        <ul>{['aboutDev.built1', 'aboutDev.built2', 'aboutDev.built3', 'aboutDev.built4'].map((key) => <li key={key}>{copy(key)}</li>)}</ul>
+        <Heading as="h2" className="margin-top--xl">{about('builtTitle')}</Heading>
+        <ul>{['built1', 'built2', 'built3', 'built4'].map((key) => <li key={key}>{about(key)}</li>)}</ul>
 
-        <Heading as="h2" className="margin-top--xl">{copy('aboutDev.moreTitle')}</Heading>
+        <Heading as="h2" className="margin-top--xl">{about('moreTitle')}</Heading>
         <ul>
-          <li><Link to="/ecosystem">{copy('aboutDev.moreProducts')}</Link></li>
-          <li><Own href="https://aoneahsan.com/projects">{copy('aboutDev.moreProjects')}</Own></li>
-          <li><Own href="https://zaions.com">{copy('aboutDev.moreZaions')}</Own></li>
-          <li><Own href="https://github.com/aoneahsan">{copy('aboutDev.moreGithub')}</Own></li>
-          <li><Own href="https://www.linkedin.com/in/aoneahsan">{copy('aboutDev.moreLinkedin')}</Own></li>
+          <li><Link to="/ecosystem">{about('moreProducts')}</Link></li>
+          <li><Own href="https://aoneahsan.com/projects">{about('moreProjects')}</Own></li>
+          <li><Own href="https://zaions.com">{about('moreZaions')}</Own></li>
+          <li><Own href="https://github.com/aoneahsan">{about('moreGithub')}</Own></li>
+          <li><Own href="https://www.linkedin.com/in/aoneahsan">{about('moreLinkedin')}</Own></li>
         </ul>
 
-        <Heading as="h2" className="margin-top--xl">{copy('aboutDev.contactTitle')}</Heading>
-        <p>{copy('aboutDev.contactBody')}</p>
+        <Heading as="h2" className="margin-top--xl">{about('contactTitle')}</Heading>
+        <p>{about('contactBody')}</p>
         <div className={styles.actions}>
-          <a className={styles.primary} href={`${WEB_ORIGIN}/contact`}>{copy('aboutDev.contact')}</a>
-          <a className={styles.quiet} href={`${WEB_ORIGIN}/support`}>{copy('aboutDev.support')}</a>
+          <a className={styles.primary} href={`${WEB_ORIGIN}/contact`}>{about('contact')}</a>
+          <a className={styles.quiet} href={`${WEB_ORIGIN}/support`}>{about('support')}</a>
         </div>
       </main>
     </Layout>

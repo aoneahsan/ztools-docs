@@ -9,6 +9,7 @@
  */
 import React, {type ReactNode} from 'react';
 import Link from '@docusaurus/Link';
+import Translate from '@docusaurus/Translate';
 import {PageMetadata} from '@docusaurus/theme-common';
 import {useDateTimeFormat} from '@docusaurus/theme-common/internal';
 import Layout from '@theme/Layout';
@@ -86,7 +87,7 @@ export default function BlogArchive({archive}: Props): ReactNode {
           {years.length > 0 && <YearsSection years={years} />}
           <div className="container margin-bottom--lg">
             <p>
-              <Link to="/blog">The blog</Link> · <Link to="/feed">The feed</Link> · <Link to="/docs/changelog">The changelog</Link>
+              <Link to="/blog"><Translate id="docs.blog.archive.blog">The blog</Translate></Link> · <Link to="/feed"><Translate id="docs.blog.archive.feed">The feed</Translate></Link> · <Link to="/docs/changelog"><Translate id="docs.blog.archive.changelog">The changelog</Translate></Link>
             </p>
           </div>
         </main>

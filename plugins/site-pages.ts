@@ -354,6 +354,7 @@ export function rootFeed({
  *
  * @param items - the sitemap plugin's entries (`lastmod` as `YYYY-MM-DD`)
  * @param blogPath - the blog's route from the site root, with a leading slash
+ * @param prefix - the language's path prefix (`''` or `/fr`), taken off before a page is looked up
  * @returns the same entries, each with a lastmod
  * @throws naming the URL, when an entry is still undated
  */
@@ -370,10 +371,12 @@ export function routeKey(pathname: string): string {
 
 export function withLastmod<Item extends { readonly url: string; readonly lastmod?: string | null }>(
   items: readonly Item[],
-  blogPath: string
+  blogPath: string,
+  prefix: string
 ): Item[] {
+  const routeOf = (item: Item): string => routeKey(new URL(item.url).pathname.slice(prefix.length) || '/');
   const dated = items.flatMap((item) =>
-    item.lastmod ? [{ path: routeKey(new URL(item.url).pathname), lastmod: item.lastmod }] : []
+    item.lastmod ? [{ path: routeOf(item), lastmod: item.lastmod }] : []
   );
   const newest = (inside: (pathname: string) => boolean): string | undefined =>
     dated
@@ -382,7 +385,7 @@ export function withLastmod<Item extends { readonly url: string; readonly lastmo
   const isPost = (pathname: string): boolean => pathname.startsWith(`${blogPath}/`);
 
   return items.map((item) => {
-    const pathname = routeKey(new URL(item.url).pathname);
+    const pathname = routeOf(item);
     // These two pages keep their words in a data file, so the page file's own git date says nothing about them.
     if (pathname === '/') return { ...item, lastmod: HOME_UPDATED };
     if (pathname === '/ecosystem') return { ...item, lastmod: ECOSYSTEM_LASTMOD };
@@ -394,8 +397,8 @@ export function withLastmod<Item extends { readonly url: string; readonly lastmo
     else if (pathname === '/feed' || pathname === blogPath || isPost(pathname)) lastmod = newest(isPost);
     else {
       // A category index lists the pages the sidebar put under it; any other page, the pages under its path.
-      const listed = listedByCategory.get(pathname);
-      lastmod = newest((other) => (listed ? listed.includes(other) : other.startsWith(`${pathname}/`)));
+      const listed = listedByCategory.get(prefix + pathname);
+      lastmod = newest((other) => (listed ? listed.includes(prefix + other) : other.startsWith(`${pathname}/`)));
     }
     if (lastmod === undefined) {
       throw new Error(`site-pages: ${item.url} has no lastmod, and no page it lists has one.`);

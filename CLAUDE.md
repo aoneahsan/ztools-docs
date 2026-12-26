@@ -1,6 +1,6 @@
 # ZTools docs — project guide (CLAUDE.md)
 
-**Last updated:** 2026-12-03. Claude Code reads `CLAUDE.md`; other agents read `AGENTS.md`. The two are
+**Last updated:** 2026-12-26. Claude Code reads `CLAUDE.md`; other agents read `AGENTS.md`. The two are
 identical except this heading. Change both together. Fleet law auto-loads from `~/.claude/rules/`.
 
 ## Repository and publication
@@ -24,11 +24,26 @@ Current verified registry: 579 tools in 20 categories.
 yarn install --immutable
 yarn generate:tools   # requires a fresh ../ztools build
 yarn typecheck
-yarn build
+yarn build            # language gate, one build per offered language, SEO contract
 yarn serve            # only when browser verification is requested
 ```
 
 `yarn build:full` runs the generator and build. Docusaurus treats broken internal links as errors.
+
+## Ten languages
+
+- `plugins/locales.ts` is the table of the ten; `OFFERED_LOCALES` in it is the only switch (English today). The build, the
+  language list, hreflang, the sitemaps and the search index read it. Add a code only when `yarn i18n:check <code>` passes.
+- Never write a visible word into `src/`: a short line is `<Translate id="docs.…">` or `translate({id, message})`, a page's
+  text is a key of `i18n/en/site/<page>.json`, read through `@words/<page>` and `wordsOf`. After changing a line in the
+  source run `yarn write-translations`; the gate, first in `yarn build`, fails until `i18n/en` matches.
+- A language is `i18n/<code>/`: every file and key of `i18n/en`, `docusaurus-plugin-content-docs/current/` for `docs/` and
+  `docusaurus-plugin-content-blog/` for `blog/`. Heading anchors stay English (`{#id}`). Words that stay as they are go in
+  `i18n/kept.json`.
+- `yarn build` builds each language in its own process (`plugins/build-site.ts` says why), English first, then `build/<code>/`.
+- Logical CSS only. Code stays left to right (`rtl:ignore` in `src/css/custom.css`). Script fonts are in `src/fonts/<code>/`
+  and only that language's build publishes them.
+- When the website gets a language, add it to `WEBSITE_LOCALES`: canonicals of the shared pages follow it.
 
 ## Content and generator contracts
 

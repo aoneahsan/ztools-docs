@@ -5,16 +5,18 @@
  */
 import React, {type ReactNode} from 'react';
 import {TitleFormatterProvider} from '@docusaurus/theme-common/internal';
+import {siteNames} from '@site/src/components/site-words';
 
 const TITLE_LIMIT = 60;
 
 type Formatter = React.ComponentProps<typeof TitleFormatterProvider>['formatter'];
 
 const formatter: Formatter = (params) => {
-  const full = params.defaultFormatter(params);
+  const names = siteNames();
+  const full = params.defaultFormatter({...params, siteTitle: names.full});
   const title = params.title?.trim();
   if (!title || full.length <= TITLE_LIMIT) return full;
-  return ['ZTools Docs', 'Docs'].map((name) => `${title} ${params.titleDelimiter} ${name}`).find((text) => text.length <= TITLE_LIMIT) ?? title;
+  return [names.short, names.shortest].map((name) => `${title} ${params.titleDelimiter} ${name}`).find((text) => text.length <= TITLE_LIMIT) ?? title;
 };
 
 export default function TitleFormatter({children}: {children: ReactNode}): ReactNode {

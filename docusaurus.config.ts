@@ -1,6 +1,10 @@
 // Load .env BEFORE any process.env reads below: a local, gitignored .env with the keys you want active.
 // The site is built and published by hand (no GitHub Actions); an absent key skips its service.
 import 'dotenv/config';
+import {existsSync} from 'node:fs';
+import path from 'node:path';
+import localeFiles from './plugins/locale-files';
+import {DEFAULT_LOCALE, LOCALES, OFFERED_LOCALES, WEBSITE_LOCALES, isLocale, localePrefix, localeRow} from './plugins/locales';
 import noGlobalHighlighter from './plugins/no-global-highlighter';
 import reactApart from './plugins/react-apart';
 import {seoRedirects} from './plugins/seo-redirects';
@@ -9,6 +13,7 @@ import {themes as prismThemes} from 'prism-react-renderer';
 import type {Config} from '@docusaurus/types';
 import type * as Preset from '@docusaurus/preset-classic';
 import sitePages, {withLastmod} from './plugins/site-pages';
+import {withAlternates} from './plugins/sitemap-alternates';
 import ecosystemPages from './plugins/ecosystem-pages';
 import {OWNER_PERSON} from './src/components/Ecosystem/data';
 import {OTHER_PLATFORMS, platformHref} from './src/data/platforms';
@@ -18,6 +23,27 @@ const SITE_URL = 'https://ztools-docs.zaions.com';
 const APP_URL = platformHref('web');
 const GH_REPO = 'https://github.com/aoneahsan/ztools-docs';
 const BLOG_PATH = '/blog';
+
+// Docusaurus reads this file once per language it builds and names the language here. Which languages exist:
+// OFFERED_LOCALES in plugins/locales.ts.
+const CURRENT = process.env.DOCUSAURUS_CURRENT_LOCALE;
+const LOCALE = isLocale(CURRENT) ? CURRENT : DEFAULT_LOCALE;
+const PREFIX = localePrefix(LOCALE);
+// The language's own script, self-hosted: `src/fonts/<code>/fonts/face.css` beside its files, for that language only.
+const FONTS = path.join('src/fonts', LOCALE);
+const HAS_FONTS = existsSync(path.join(__dirname, FONTS));
+
+/**
+ * A reader who chose another language gets it back on an English address, before the page is painted. Only a choice made
+ * in the language list counts, never the browser's own languages. The key is `LOCALE_KEY` in LanguageSwitch/choice.ts.
+ */
+const languageScript = (codes: readonly string[]) => `
+(function(){try{
+  var c=localStorage.getItem("locale"),p=location.pathname,o=${JSON.stringify(codes)};
+  if(o.indexOf(c)<0||o.some(function(l){return p==="/"+l||p.indexOf("/"+l+"/")===0}))return;
+  location.replace("/"+c+p+location.search+location.hash);
+}catch(e){}})();
+`.trim();
 
 // Third-party tracking / monitoring — all optional via env vars in the local build's .env; absent vars cause
 // the related script / SDK to be skipped entirely (no broken state, no console errors). Privacy disclosure at
@@ -58,13 +84,32 @@ const config: Config = {
   onBrokenLinks: 'throw',
 
   i18n: {
-    defaultLocale: 'en',
-    locales: ['en'],
-    // The app's own formatting locale, so the feed page prints US dates.
-    localeConfigs: {en: {htmlLang: 'en-US'}},
+    // `yarn build` writes the English keys to a scratch folder to compare them with i18n/en (plugins/i18n-gate.ts).
+    path: process.env.ZTOOLS_I18N_PATH || 'i18n',
+    defaultLocale: DEFAULT_LOCALE,
+    locales: [...OFFERED_LOCALES],
+    localeConfigs: Object.fromEntries(
+      LOCALES.map(({code, name, direction}) => [
+        code,
+        {
+          label: name,
+          direction,
+          htmlLang: code,
+          // Named, because a build of one language would otherwise put it at the root.
+          baseUrl: `${localePrefix(code)}/`,
+          // English is written in the source. i18n/en is for translators: a build must not read it, or its copy would
+          // stand in for the source and add every key to each page's start-up script. Only write-translations, which
+          // Docusaurus runs without naming a language, gets the real folder.
+          ...(code === DEFAULT_LOCALE ? {translate: false, ...(CURRENT === undefined ? {} : {path: 'in-the-source'})} : {}),
+        },
+      ]),
+    ),
   },
 
+  staticDirectories: ['static', ...(HAS_FONTS ? [FONTS] : [])],
+
   plugins: [
+    localeFiles,
     reactApart,
     noGlobalHighlighter,
     // `/sitemap` and `/feed` for people, and `/feed.xml` beside `/sitemap.xml` for machines.
@@ -72,11 +117,15 @@ const config: Config = {
     // "More from Zaions": one route per product at /ecosystem/<id> (the website's words, its canonical).
     ecosystemPages,
     // The API, the OpenAPI document and the MCP server name `/developers` as the docs address.
-    // Old addresses, re-checked after every build by plugins/seo-contract.ts.
-    ['@docusaurus/plugin-client-redirects', {redirects: seoRedirects(__dirname)}],
+    // Old addresses, re-checked after every build by plugins/seo-contract.ts. They were only ever English.
+    ['@docusaurus/plugin-client-redirects', {redirects: LOCALE === DEFAULT_LOCALE ? seoRedirects(__dirname) : []}],
   ],
 
   headTags: [
+    ...(LOCALE === DEFAULT_LOCALE && OFFERED_LOCALES.length > 1
+      ? [{tagName: 'script' as const, attributes: {}, innerHTML: languageScript(OFFERED_LOCALES.filter((code) => code !== DEFAULT_LOCALE))}]
+      : []),
+    ...(HAS_FONTS ? [{tagName: 'link' as const, attributes: {rel: 'stylesheet', href: `${PREFIX}/fonts/face.css`}}] : []),
     // The owner and Zaions on every page, the same entity as every Zaions site (owner-entity standard, 2026-11-25).
     {tagName: 'meta', attributes: {name: 'author', content: 'Ahsan Mahmood (aoneahsan)'}},
     {
@@ -126,24 +175,20 @@ const config: Config = {
     {tagName: 'meta', attributes: {name: 'theme-color', content: '#ffa840'}},
     {tagName: 'meta', attributes: {name: 'msapplication-TileColor', content: '#18163B'}},
     {tagName: 'meta', attributes: {name: 'msapplication-config', content: '/browserconfig.xml'}},
-    {tagName: 'meta', attributes: {name: 'apple-mobile-web-app-title', content: 'ZTools Documentation'}},
-    {tagName: 'meta', attributes: {name: 'application-name', content: 'ZTools Documentation'}},
 
     // ----- Open Graph (Facebook, LinkedIn, Slack, Discord, iMessage) -----
-    // og:url, og:image and twitter:image come per page from Docusaurus (themeConfig.image); never repeat them here.
+    // og:url, og:image and twitter:image come per page from Docusaurus (themeConfig.image); never repeat them here. The
+    // tags with words in them, and og:locale, are in src/theme/SiteMetadata.
     {tagName: 'meta', attributes: {property: 'og:type', content: 'website'}},
     {tagName: 'meta', attributes: {property: 'og:site_name', content: 'ZTools Docs'}},
-    {tagName: 'meta', attributes: {property: 'og:locale', content: 'en_US'}},
     {tagName: 'meta', attributes: {property: 'og:image:type', content: 'image/png'}},
     {tagName: 'meta', attributes: {property: 'og:image:width', content: '1800'}},
     {tagName: 'meta', attributes: {property: 'og:image:height', content: '945'}},
-    {tagName: 'meta', attributes: {property: 'og:image:alt', content: 'ZTools Docs: useful digital tools in one place.'}},
 
     // ----- Twitter / X card ----------------------------------------------
     {tagName: 'meta', attributes: {name: 'twitter:card', content: 'summary_large_image'}},
     {tagName: 'meta', attributes: {name: 'twitter:site', content: '@aoneahsan'}},
     {tagName: 'meta', attributes: {name: 'twitter:creator', content: '@aoneahsan'}},
-    {tagName: 'meta', attributes: {name: 'twitter:image:alt', content: 'ZTools Docs: useful digital tools in one place.'}},
 
     // Clarity — emitted only when CLARITY_PROJECT_ID env var is set
     ...(CLARITY_PROJECT_ID
@@ -159,6 +204,12 @@ const config: Config = {
 
   // Pass env-driven config to the client. Read from clientModules.
   customFields: {
+    // Dates and prices: the language's own conventions, with the digits 0-9 (src/components/formats.ts).
+    formatTag: `${localeRow(LOCALE).format}-u-nu-latn`,
+    ogLocales: Object.fromEntries(LOCALES.map(({code, og}) => [code, og])),
+    // Where the website has this language; null where it does not, and a page that shares its words stands on its own.
+    websitePrefix: WEBSITE_LOCALES.includes(LOCALE) ? PREFIX : null,
+    buildYear: new Date().getFullYear(),
     pageCount: { id: GA_MEASUREMENT_ID },
     AMPLITUDE_API_KEY,
     SENTRY_DSN,
@@ -194,7 +245,7 @@ const config: Config = {
         indexPages: true,
         docsRouteBasePath: '/docs',
         blogRouteBasePath: '/blog',
-        language: ['en'],
+        language: [...localeRow(LOCALE).search],
         highlightSearchTermsOnTargetPage: true,
         searchResultLimits: 12,
         searchResultContextMaxLength: 60,
@@ -225,6 +276,7 @@ const config: Config = {
             'search-consoles/**',
           ],
           editUrl: `${GH_REPO}/edit/main/`,
+          editLocalizedFiles: true,
           showLastUpdateTime: true,
           showLastUpdateAuthor: true,
         },
@@ -237,6 +289,7 @@ const config: Config = {
           onInlineAuthors: 'ignore',
           onInlineTags: 'throw',
           editUrl: `${GH_REPO}/edit/main/`,
+          editLocalizedFiles: true,
           feedOptions: {type: ['rss', 'atom'], xslt: true},
           blogTitle: 'ZTools Blog',
           blogDescription: 'Release notes, tool spotlights and a dev journal from the ZTools team: what changed in each release, how a tool solves a job, and the choices behind it.',
@@ -249,11 +302,11 @@ const config: Config = {
           priority: null,
           // A product's detail page and /about-developer repeat the website's words and name its pages as canonical, so
           // they are listed in the website's sitemap, not here (every URL in a sitemap carries one self-canonical).
-          ignorePatterns: ['/tags/**', '/docs/tags/**', '/blog/tags/**', '/blog/archive', '/blog/authors/**', '/search', '/ecosystem/*/**', '/ecosystem/*', '/about-developer', '/about-developer/'],
+          ignorePatterns: ['/tags/**', '/docs/tags/**', '/blog/tags/**', '/blog/archive', '/blog/authors/**', '/search', '/ecosystem/*/**', '/ecosystem/*', '/about-developer', '/about-developer/'].map((pattern) => PREFIX + pattern),
           filename: 'sitemap.xml',
           // A page git cannot date (the blog list, /sitemap, /feed, the home page) takes the newest date it lists.
           createSitemapItems: async ({defaultCreateSitemapItems, ...params}) =>
-            withLastmod(await defaultCreateSitemapItems(params), BLOG_PATH),
+            withAlternates(withLastmod(await defaultCreateSitemapItems(params), BLOG_PATH, PREFIX), SITE_URL, PREFIX),
         },
         theme: {customCss: './src/css/custom.css'},
       } satisfies Preset.Options,
@@ -264,6 +317,7 @@ const config: Config = {
     image: 'img/social-card.png',
     announcementBar: {
       id: 'launch-2026-05',
+      // The bar needs a text here; the one shown is in src/theme/AnnouncementBar/Content.
       content:
         'Find the tool for your next task. <a href="/docs/tools">Browse tools →</a>',
       backgroundColor: '#ffa840',
@@ -294,6 +348,8 @@ const config: Config = {
           ],
         },
         {href: GH_REPO, label: 'GitHub', position: 'right'},
+        // Drawn by src/theme/NavbarItem/LocaleDropdownNavbarItem: the globe, once a second language is offered.
+        {type: 'localeDropdown', position: 'right'},
       ],
     },
     footer: {
@@ -332,8 +388,8 @@ const config: Config = {
             {label: 'Sitemap', to: '/sitemap'},
             {label: 'Feed', to: '/feed'},
             // Written after the build, so the link checker cannot see them: absolute addresses.
-            {label: 'sitemap.xml', href: `${SITE_URL}/sitemap.xml`},
-            {label: 'feed.xml', href: `${SITE_URL}/feed.xml`},
+            {label: 'sitemap.xml', href: `${SITE_URL}${PREFIX}/sitemap.xml`},
+            {label: 'feed.xml', href: `${SITE_URL}${PREFIX}/feed.xml`},
           ],
         },
         {
@@ -352,7 +408,8 @@ const config: Config = {
           ],
         },
       ],
-      copyright: `© ${new Date().getFullYear()} ZTools · ZTools — developed with love by the Zaions team`,
+      // `{year}` is filled by src/theme/Footer/Copyright, so a translation never holds last year.
+      copyright: '© {year} ZTools · ZTools — developed with love by the Zaions team',
     },
     prism: {
       theme: prismThemes.oneLight,

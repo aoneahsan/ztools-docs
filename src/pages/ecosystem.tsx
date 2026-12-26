@@ -6,7 +6,8 @@ import Heading from '@theme/Heading';
 import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
 import {useHistory, useLocation} from '@docusaurus/router';
 import {Logo, Visit} from '@site/src/components/Ecosystem';
-import {OWNER_PERSON, PRODUCTS, copy, productNode, type EcosystemProduct} from '@site/src/components/Ecosystem/data';
+import {OWNER_PERSON, PRODUCTS, type EcosystemProduct} from '@site/src/components/Ecosystem/data';
+import {cardLine, copy, platformNames, productNode} from '@site/src/components/Ecosystem/words';
 import styles from '@site/src/components/Ecosystem/styles.module.css';
 
 const VIEWS = ['grid', 'list', 'table'] as const;
@@ -16,7 +17,7 @@ function Actions({product}: {product: EcosystemProduct}): ReactNode {
   return (
     <div className={styles.actions}>
       <Visit product={product} className={styles.primary} />
-      <Link className={styles.quiet} to={`/ecosystem/${product.id}`} aria-label={copy('ecosystem.detailsLabel', {name: product.name})}>{copy('ecosystem.details')}</Link>
+      <Link className={styles.quiet} to={`/ecosystem/${product.id}`} aria-label={copy('detailsLabel', {name: product.name})}>{copy('details')}</Link>
     </div>
   );
 }
@@ -36,26 +37,26 @@ export default function Ecosystem(): ReactNode {
   const jsonLd = {
     '@context': 'https://schema.org',
     '@type': 'CollectionPage',
-    name: copy('ecosystem.page.title'),
-    url: `${siteConfig.url}/ecosystem/`,
+    name: copy('page.title'),
+    url: `${siteConfig.url}${siteConfig.baseUrl}ecosystem/`,
     author: OWNER_PERSON,
     mainEntity: {'@type': 'ItemList', numberOfItems: PRODUCTS.length, itemListElement: PRODUCTS.map((p, i) => ({'@type': 'ListItem', position: i + 1, item: productNode(p)}))},
   };
   return (
-    <Layout title={copy('ecosystem.page.seoTitle')} description={copy('ecosystem.page.seoDescription')}>
+    <Layout title={copy('page.seoTitle')} description={copy('page.seoDescription')}>
       <Head>
         <script type="application/ld+json">{JSON.stringify(jsonLd)}</script>
       </Head>
       <main className={`container ${styles.page}`}>
-        <Heading as="h1">{copy('ecosystem.page.title')}</Heading>
-        <p className={styles.lead}>{copy('ecosystem.page.lead', {count: PRODUCTS.length})}</p>
+        <Heading as="h1">{copy('page.title')}</Heading>
+        <p className={styles.lead}>{copy('page.lead', {count: PRODUCTS.length})}</p>
         <div className={styles.bar}>
-          <div className={styles.views} role="group" aria-label={copy('ecosystem.page.view')}>
+          <div className={styles.views} role="group" aria-label={copy('page.view')}>
             {VIEWS.map((option) => (
-              <button key={option} type="button" aria-pressed={view === option} onClick={() => setView(option)}>{copy(`ecosystem.page.${option}`)}</button>
+              <button key={option} type="button" aria-pressed={view === option} onClick={() => setView(option)}>{copy(`page.${option}`)}</button>
             ))}
           </div>
-          <Link to="/about-developer">{copy('ecosystem.page.who')} →</Link>
+          <Link to="/about-developer">{copy('page.who')} <span className="flip-rtl">→</span></Link>
         </div>
         {view === 'grid' && (
           <div className={styles.grid}>
@@ -63,8 +64,8 @@ export default function Ecosystem(): ReactNode {
               <article key={p.id} className={styles.item}>
                 <Logo product={p} />
                 <Heading as="h2">{p.name}</Heading>
-                <div className={styles.tags}>{p.platforms.map((t) => <span key={t}>{t}</span>)}</div>
-                <p>{p.card}</p>
+                <div className={styles.tags}>{platformNames(p).map((t) => <span key={t}>{t}</span>)}</div>
+                <p>{cardLine(p)}</p>
                 <Actions product={p} />
               </article>
             ))}
@@ -75,7 +76,7 @@ export default function Ecosystem(): ReactNode {
             {PRODUCTS.map((p) => (
               <article key={p.id} className={styles.row}>
                 <Logo product={p} />
-                <div><Heading as="h2">{p.name}</Heading><p>{p.card}</p><div className={styles.tags}>{p.platforms.map((t) => <span key={t}>{t}</span>)}</div></div>
+                <div><Heading as="h2">{p.name}</Heading><p>{cardLine(p)}</p><div className={styles.tags}>{platformNames(p).map((t) => <span key={t}>{t}</span>)}</div></div>
                 <Actions product={p} />
               </article>
             ))}
@@ -84,11 +85,11 @@ export default function Ecosystem(): ReactNode {
         {view === 'table' && (
           <div className={styles.tableWrap}>
             <table>
-              <caption className="sr-only">{copy('ecosystem.page.title')}</caption>
-              <thead><tr><th scope="col">{copy('ecosystem.page.colProduct')}</th><th scope="col">{copy('ecosystem.page.colFor')}</th><th scope="col">{copy('ecosystem.page.colWhere')}</th><th scope="col">{copy('ecosystem.page.colLinks')}</th></tr></thead>
+              <caption className="sr-only">{copy('page.title')}</caption>
+              <thead><tr><th scope="col">{copy('page.colProduct')}</th><th scope="col">{copy('page.colFor')}</th><th scope="col">{copy('page.colWhere')}</th><th scope="col">{copy('page.colLinks')}</th></tr></thead>
               <tbody>
                 {PRODUCTS.map((p) => (
-                  <tr key={p.id}><th scope="row">{p.name}</th><td>{p.card}</td><td>{p.platforms.join(', ')}</td><td><Actions product={p} /></td></tr>
+                  <tr key={p.id}><th scope="row">{p.name}</th><td>{cardLine(p)}</td><td>{platformNames(p).join(', ')}</td><td><Actions product={p} /></td></tr>
                 ))}
               </tbody>
             </table>

@@ -66,6 +66,38 @@
   --ztools-cta-ink: #0a0a0a;
 }
 
+/* Scripts the brand faces lack: each language's own face follows them, so Latin words and code names keep the brand's.
+   The files come with that language's build only (src/fonts/<code>, linked by the site config). */
+:root:lang(zh-Hans) { --ztools-font-script: 'Noto Sans SC Variable'; }
+:root:lang(ja) { --ztools-font-script: 'Noto Sans JP Variable'; }
+:root:lang(hi) { --ztools-font-script: 'Noto Sans Devanagari Variable'; }
+:root:lang(ar) { --ztools-font-script: 'Noto Sans Arabic Variable'; }
+:root:lang(ur) { --ztools-font-script: 'Noto Nastaliq Urdu Variable'; }
+:root:is(:lang(zh-Hans), :lang(ja), :lang(hi), :lang(ar), :lang(ur)) {
+  --ztools-font-display: 'JetBrains Mono', var(--ztools-font-script), system-ui, sans-serif;
+  --ztools-font-body: 'Inter', var(--ztools-font-script), system-ui, sans-serif;
+  --ztools-font-mono: 'IBM Plex Mono', var(--ztools-font-script), ui-monospace, monospace;
+  --ifm-heading-line-height: 1.35;
+  --ztools-title-line-height: 1.2;
+}
+/* The display face is monospaced, and its wide space leaves holes between the words of these three. */
+:root:is(:lang(ar), :lang(ur), :lang(hi)) { --ztools-font-display: 'Inter', var(--ztools-font-script), system-ui, sans-serif; }
+/* Nastaliq hangs each word from its last letter and needs the height of two lines. */
+:root:lang(ur) { --ifm-line-height-base: 2.1; --ifm-heading-line-height: 2; --ztools-title-line-height: 1.8; }
+/* Spacing between letters tears joined scripts apart. */
+:root:is(:lang(ar), :lang(ur), :lang(hi)) :is(h1, h2, h3, h4, p, span, a, th) { letter-spacing: 0 !important; }
+
+/* Code reads left to right in every language. `rtl:ignore` keeps the build's right-to-left pass off these lines. */
+[dir='rtl'] :is(pre, code, kbd, samp) {
+  /*rtl:begin:ignore*/
+  direction: ltr;
+  text-align: left;
+  /*rtl:end:ignore*/
+  unicode-bidi: isolate;
+}
+/* An arrow that points onward points the other way on a right-to-left page. */
+[dir='rtl'] .flip-rtl { display: inline-block; transform: scaleX(-1); }
+
 /* Tighten heading letter-spacing for the display font */
 h1, h2, h3, h4 {
   letter-spacing: -0.02em;
@@ -112,7 +144,7 @@ details > summary {
   font-weight: 600;
   list-style: none;
   position: relative;
-  padding-right: 1.5rem;
+  padding-inline-end: 1.5rem;
 }
 
 details > summary::-webkit-details-marker {
@@ -122,7 +154,7 @@ details > summary::-webkit-details-marker {
 details > summary::after {
   content: '+';
   position: absolute;
-  right: 0;
+  inset-inline-end: 0;
   top: 50%;
   transform: translateY(-50%);
   font-size: 1.2rem;

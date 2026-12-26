@@ -11,12 +11,15 @@
  * - Every title is at most 60 characters and belongs to one page (ztools-docs#2).
  * - The band shows the main Zaions products in the owner's order on every page, with followed links, and the footer
  *   links the project page. The home page carries its introduction, steps, guides, questions and date.
+ * - Every page says its language and direction, and names itself in every offered language plus `x-default`; the sitemap
+ *   names the same set.
  * - Every `sitemap.xml` URL is slashed and exists in the output.
  * - Every redirect the site promises exists, and lands on a page that exists (SA-P31).
  */
 import {existsSync, readdirSync, readFileSync} from 'node:fs';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
+import {type LocaleCode, DEFAULT_LOCALE, OFFERED_LOCALES, localePrefix, localeRow} from './locales.ts';
 import {type Redirect, seoRedirects} from './seo-redirects.ts';
 
 /** Search results cut a longer title, and Bing reports it. */
@@ -97,19 +100,56 @@ export function bandProblems(html: string, mainUrls: readonly string[]): string[
   return problems;
 }
 
+/** The addresses a page or a sitemap entry names per language: `fr=https://…`, sorted. */
+const alternatesOf = (markup: string, tag: RegExp): string =>
+  [...markup.matchAll(tag)]
+    .map(([link]) => `${/hreflang=["']?([\w-]+)/i.exec(link)?.[1]}=${/href=["']?([^"'\s>]+)/.exec(link.replace(/hreflang=\S+/i, ''))?.[1]}`)
+    .sort()
+    .join(' ');
+
+/** What `alternatesOf` has to read for one route, given without a language prefix. */
+const wantedAlternates = (siteUrl: string, route: string): string =>
+  [...OFFERED_LOCALES.map((code) => `${code}=${siteUrl}${localePrefix(code)}${route}`), `x-default=${siteUrl}${route}`].sort().join(' ');
+
+/**
+ * Checks the language of one built page: `<html lang dir>`, one Open Graph language, and its hreflang links.
+ *
+ * @param html - the page's HTML
+ * @param file - its path inside the language's folder
+ * @param code - the language
+ * @param siteUrl - the site origin
+ * @returns the problems found
+ */
+export function languageProblems(html: string, file: string, code: LocaleCode, siteUrl: string): string[] {
+  if (PAGE_EXCEPTIONS.has(file) || isRedirectPage(html)) return [];
+  const problems: string[] = [];
+  const {direction, og} = localeRow(code);
+  const root = /<html[^>]*>/.exec(html)?.[0] ?? '';
+  if (!new RegExp(`\\slang=["']?${code}["'\\s>]`).test(root) || !new RegExp(`\\sdir=["']?${direction}["'\\s>]`).test(root)) problems.push(`${root} is not ${code}, ${direction}`);
+  const languages = [...html.matchAll(/<meta[^>]+property=["']?og:locale["'\s][^>]*>/g)].map(([tag]) => /content=["']?([\w-]+)/.exec(tag)?.[1]);
+  if (languages.join(' ') !== og) problems.push(`og:locale is ${languages.join(' ') || 'missing'}, not ${og}`);
+  const wanted = wantedAlternates(siteUrl, `/${file.replace(/index\.html$/, '')}`);
+  const found = alternatesOf(html, /<link[^>]+hreflang=[^>]*>/gi);
+  if (found !== wanted) problems.push(`hreflang is ${found || 'missing'}, not ${wanted}`);
+  return problems.map((problem) => `${file}: ${problem}`);
+}
+
 /**
  * Checks the docs home: 500 words of its own, its parts in the HTML, and FAQPage data that matches what it shows.
  *
  * @param html - the home page's HTML
+ * @param code - its language: Chinese and Japanese put no spaces between words
  * @returns the problems found
  */
-export function homeProblems(html: string): string[] {
+export function homeProblems(html: string, code: LocaleCode): string[] {
   const main = /<main[\s\S]*?<\/main>/.exec(html)?.[0] ?? '';
   const shown = textOf(main);
   const problems: string[] = [];
-  if (shown.split(' ').length < 500) problems.push(`home: ${shown.split(' ').length} words, under 500`);
-  for (const heading of ['Start here', 'Popular guides', 'Questions']) {
-    if (!new RegExp(`<h2[^>]*>${heading}</h2>`).test(main)) problems.push(`home: no "${heading}" section`);
+  const words = [...new Intl.Segmenter(code, {granularity: 'word'}).segment(shown)].filter((part) => part.isWordLike).length;
+  if (words < 500) problems.push(`home: ${words} words, under 500`);
+  // The anchors are the same in every language.
+  for (const section of ['start-here', 'popular-guides', 'questions']) {
+    if (!new RegExp(`<h2[^>]*id=["']?${section}["'\\s>]`).test(main)) problems.push(`home: no "${section}" section`);
   }
   if (!/<time[^>]+datetime=/i.test(main)) problems.push('home: no last-updated date');
   const faq = [...html.matchAll(/<script[^>]+application\/ld\+json[^>]*>([\s\S]*?)<\/script>/g)]
@@ -133,16 +173,17 @@ const servedFile = (outDir: string, route: string): string => path.join(outDir, 
  * Checks one locale's output folder.
  *
  * @param params.outDir - the locale's output folder (`build` for English, `build/<locale>` otherwise)
- * @param params.prefix - the locale's path prefix (`''` or `/fr`)
+ * @param params.code - the locale
  * @param params.siteUrl - the site origin
  * @param params.redirects - every redirect the site must serve
  * @param params.skip - top-level folders that belong to other locales
  * @param params.mainUrls - the main products' addresses, in the owner's order
  * @returns the problems found
  */
-export function checkLocale({outDir, prefix, siteUrl, redirects, skip, mainUrls}: {
-  outDir: string; prefix: string; siteUrl: string; redirects: readonly Redirect[]; skip: ReadonlySet<string>; mainUrls: readonly string[];
+export function checkLocale({outDir, code, siteUrl, redirects, skip, mainUrls}: {
+  outDir: string; code: LocaleCode; siteUrl: string; redirects: readonly Redirect[]; skip: ReadonlySet<string>; mainUrls: readonly string[];
 }): string[] {
+  const prefix = localePrefix(code);
   const problems: string[] = [];
   const files = readdirSync(outDir, {withFileTypes: true}).flatMap((entry) => {
     if (entry.isDirectory()) return skip.has(entry.name) ? [] : htmlFiles(path.join(outDir, entry.name), outDir);
@@ -158,19 +199,23 @@ export function checkLocale({outDir, prefix, siteUrl, redirects, skip, mainUrls}
     problems.push(...pageProblems(html, relative, siteUrl));
     if (/^yandex_|^google/.test(relative) || isRedirectPage(html)) continue;
     problems.push(...bandProblems(html, mainUrls).map((problem) => `${relative}: ${problem}`));
-    if (relative === 'index.html') problems.push(...homeProblems(html));
+    problems.push(...languageProblems(html, relative, code, siteUrl));
+    if (relative === 'index.html') problems.push(...homeProblems(html, code));
     const twin = titles.get(titleOf(html));
     if (twin !== undefined) problems.push(`${relative}: same title as ${twin}`);
     titles.set(titleOf(html), relative);
   }
+  if (!files.includes('index.html')) problems.push('no home page');
   const sitemap = path.join(outDir, 'sitemap.xml');
+  if (!existsSync(sitemap)) problems.push('no sitemap.xml');
   if (existsSync(sitemap)) {
-    for (const [, loc = ''] of readFileSync(sitemap, 'utf8').matchAll(/<loc>([^<]+)<\/loc>/g)) {
+    for (const [entry, loc = ''] of readFileSync(sitemap, 'utf8').matchAll(/<url>\s*<loc>([^<]+)<\/loc>[\s\S]*?<\/url>/g)) {
       if (!loc.startsWith(siteUrl)) continue;
       if (!loc.endsWith('/') && !/\.[a-z]+$/.test(loc)) problems.push(`sitemap: ${loc} is not in the slashed form`);
       const route = loc.slice(siteUrl.length);
       const own = route === prefix || route.startsWith(`${prefix}/`) ? route.slice(prefix.length) : null;
       if (own === null || /\.[a-z]+$/.test(own)) continue;
+      if (OFFERED_LOCALES.length > 1 && alternatesOf(entry, /<xhtml:link[^>]*>/g) !== wantedAlternates(siteUrl, own)) problems.push(`sitemap: ${loc} does not name its other languages`);
       if (!existsSync(servedFile(outDir, own))) {
         problems.push(`sitemap: ${loc} has no page in the output`);
         continue;
@@ -201,18 +246,22 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const problems: string[] = [];
   if (!/^\s*trailingSlash: true,/m.test(config)) problems.push('trailingSlash must be true: GitHub Pages 404s the slashed form otherwise');
   const buildDir = path.join(siteDir, 'build');
-  const i18nDir = path.join(siteDir, 'i18n');
-  const locales = existsSync(i18nDir) ? readdirSync(i18nDir).filter((locale) => locale !== 'en') : [];
-  const builtLocales = locales.filter((locale) => existsSync(path.join(buildDir, locale, 'index.html')));
-  const redirects = seoRedirects(siteDir);
-  const skip = new Set(locales);
-  problems.push(...checkLocale({outDir: buildDir, prefix: '', siteUrl, redirects, skip, mainUrls}));
-  for (const locale of builtLocales) {
-    problems.push(...checkLocale({outDir: path.join(buildDir, locale), prefix: `/${locale}`, siteUrl, redirects, skip: new Set(), mainUrls}));
+  for (const code of OFFERED_LOCALES) {
+    const isDefault = code === DEFAULT_LOCALE;
+    problems.push(
+      ...checkLocale({
+        outDir: path.join(buildDir, localePrefix(code)),
+        code,
+        siteUrl,
+        redirects: isDefault ? seoRedirects(siteDir) : [],
+        skip: new Set<string>(isDefault ? OFFERED_LOCALES : []),
+        mainUrls,
+      }),
+    );
   }
   if (problems.length > 0) {
     process.stderr.write(`seo-contract: ${problems.length} problem(s)\n${problems.slice(0, 60).join('\n')}\n`);
     process.exit(1);
   }
-  process.stdout.write(`seo-contract: ${1 + builtLocales.length} locale(s) pass\n`);
+  process.stdout.write(`seo-contract: ${OFFERED_LOCALES.length} locale(s) pass\n`);
 }

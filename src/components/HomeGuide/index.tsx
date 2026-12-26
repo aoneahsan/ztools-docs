@@ -1,15 +1,21 @@
 /**
  * One section of the long docs home (projects-finalization-record#4): its heading and blocks from
- * `src/data/homeGuideSetup.ts` / `homeGuideReference.ts`, in the home's own section style. Prices come from the
+ * `src/data/homeGuide.ts`, its words from the home's file, in the home's own section style. Prices come from the
  * vendored copy of the app's price list (`src/data/plans.json`) with the day it was read; the tool count from the
  * app's registry. Our own sites open in a new tab and stay followed (the link law).
  */
 import React from 'react';
 import Link from '@docusaurus/Link';
-import {TOOL_COUNT, formatDate} from '@site/src/components/Ecosystem/data';
+import {TOOL_COUNT} from '@site/src/components/Ecosystem/data';
+import {useFormats} from '@site/src/components/formats';
+import {wordsOf} from '@site/src/components/words';
 import plans from '@site/src/data/plans.json';
 import {parseInline, type GuideBlock, type GuideSection} from '@site/src/data/homeGuideTypes';
+import texts from '@words/home';
 import styles from '@site/src/pages/index.module.css';
+
+/** The docs home's words, for its page and its sections. */
+export const home = wordsOf(texts);
 
 function Inline({text}: {text: string}): React.ReactElement {
   return (
@@ -23,19 +29,39 @@ function Inline({text}: {text: string}): React.ReactElement {
   );
 }
 
-const usd = (price: string): string => new Intl.NumberFormat('en-US', {style: 'currency', currency: plans.currency}).format(Number(price));
+/** The plan's words are under its English name in lower case: "ZTools Pro, monthly" is `plan.ztools-pro-monthly`. */
+const planKey = (name: string): string => `plan.${name.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`;
 
-function Block({block}: {block: GuideBlock}): React.ReactElement {
+function Plans(): React.ReactElement {
+  const {date, money} = useFormats();
+  return (
+    <>
+      <ul className={styles.guidePlans}>
+        {plans.offers.map((offer) => <li key={offer.name}>{home('plan.line', {plan: <strong>{home(planKey(offer.name))}</strong>, price: money(Number(offer.price), plans.currency)})}</li>)}
+      </ul>
+      <p className={styles.guideText}>
+        {home('plan.source', {
+          source: <a href={plans.source} target="_blank" rel="noopener">{home('plan.source.link')}</a>,
+          date: <time dateTime={plans.checked}>{date(plans.checked)}</time>,
+        })}
+      </p>
+    </>
+  );
+}
+
+function Block({block, section}: {block: GuideBlock; section: string}): React.ReactElement {
+  const title = (item: string): string => home(`${section}.${item}.title`);
+  const text = (item: string): string => home(`${section}.${item}.text`);
   switch (block.kind) {
     case 'p':
-      return <p className={styles.guideText}><Inline text={block.text} /></p>;
+      return <p className={styles.guideText}><Inline text={home(`${section}.${block.key}`)} /></p>;
     case 'steps':
       return (
         <ol className={styles.guideSteps}>
           {block.items.map((step) => (
-            <li key={step.title}>
-              <h3>{step.title}</h3>
-              <p><Inline text={step.text} /></p>
+            <li key={step}>
+              <h3>{title(step)}</h3>
+              <p><Inline text={text(step)} /></p>
             </li>
           ))}
         </ol>
@@ -44,9 +70,9 @@ function Block({block}: {block: GuideBlock}): React.ReactElement {
       return (
         <div className={styles.guideCards}>
           {block.items.map((card) => (
-            <div key={card.title}>
-              <h3>{card.title}</h3>
-              <p><Inline text={card.text} /></p>
+            <div key={card}>
+              <h3>{title(card)}</h3>
+              <p><Inline text={text(card)} /></p>
             </div>
           ))}
         </div>
@@ -55,25 +81,15 @@ function Block({block}: {block: GuideBlock}): React.ReactElement {
       return (
         <dl className={styles.guideTerms}>
           {block.items.map((term) => (
-            <div key={term.title}>
-              <dt><Inline text={term.title} /></dt>
-              <dd><Inline text={term.text} /></dd>
+            <div key={term}>
+              <dt><Inline text={title(term)} /></dt>
+              <dd><Inline text={text(term)} /></dd>
             </div>
           ))}
         </dl>
       );
     case 'plans':
-      return (
-        <>
-          <ul className={styles.guidePlans}>
-            {plans.offers.map((offer) => <li key={offer.name}><strong>{offer.name}</strong>: {usd(offer.price)}</li>)}
-          </ul>
-          <p className={styles.guideText}>
-            Prices in US dollars, as <a href={plans.source} target="_blank" rel="noopener">the ZTools price list</a> stated them on{' '}
-            <time dateTime={plans.checked}>{formatDate(plans.checked)}</time>.
-          </p>
-        </>
-      );
+      return <Plans />;
   }
 }
 
@@ -81,8 +97,8 @@ function Block({block}: {block: GuideBlock}): React.ReactElement {
 export default function GuideSection({section}: {section: GuideSection}): React.ReactElement {
   return (
     <section className={styles.section} aria-labelledby={section.id}>
-      <h2 id={section.id} className={styles.sectionTitle}>{section.title}</h2>
-      {section.blocks.map((block, index) => <Block key={index} block={block} />)}
+      <h2 id={section.id} className={styles.sectionTitle}>{home(`${section.id}.heading`)}</h2>
+      {section.blocks.map((block, index) => <Block key={index} block={block} section={section.id} />)}
     </section>
   );
 }
