@@ -1,11 +1,12 @@
 import React from 'react';
 import Translate, {translate} from '@docusaurus/Translate';
+import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
 import styles from './styles.module.css';
 
 type ToolKind = 'browser' | 'paid' | 'server';
 
 interface ToolCTAProps {
-  /** The tool's real address in the app — its route, never its id. */
+  /** The tool's English address in the app: its route, never its id. The page's own language is added here. */
   href: string;
   toolName: string;
   kind?: ToolKind;
@@ -24,6 +25,8 @@ function Lead({kind, tool}: {kind: ToolKind; tool: React.ReactNode}): React.Reac
 }
 
 export default function ToolCTA({href, toolName, kind = 'browser'}: ToolCTAProps): React.ReactElement {
+  const {siteConfig: {customFields}} = useDocusaurusContext();
+  const {origin, pathname} = new URL(href);
   return (
     <aside className={styles.cta} aria-label={translate({id: 'docs.tool.open.label', message: 'Open {tool}', description: 'The name of the box on a tool page, read aloud'}, {tool: toolName})}>
       <div className={styles.body}>
@@ -32,7 +35,7 @@ export default function ToolCTA({href, toolName, kind = 'browser'}: ToolCTAProps
           <Lead kind={kind} tool={<strong>{toolName}</strong>} />
         </p>
       </div>
-      <a className={styles.button} href={href} target="_blank" rel="noopener">
+      <a className={styles.button} href={`${origin}${customFields?.websitePrefix ?? ''}${pathname}`} target="_blank" rel="noopener">
         <Translate id="docs.tool.open.button" description="The button in the box on a tool page">Open ZTools</Translate>&nbsp;<span aria-hidden>↗</span>
       </a>
     </aside>

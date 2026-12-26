@@ -222,10 +222,7 @@ const config: Config = {
   // resolved path would publish this machine's folders in main.js (the site-pages gate fails the build if it does).
   clientModules: ['./src/clientModules/pageCount.ts', './src/clientModules/quietPrefetch.ts', './src/clientModules/wholePageForLinks.ts', './src/clientModules/third-party-analytics.ts'],
 
-  // Mermaid diagrams — write graphs/flowcharts inline in MDX with
-  // ```mermaid ... ``` fenced blocks. See docusaurus.io/docs/markdown-features/diagrams
   markdown: {
-    mermaid: true,
     // Docusaurus v4 moves onBrokenMarkdownLinks under markdown.hooks.
     hooks: {
       onBrokenMarkdownLinks: 'throw',
@@ -233,7 +230,6 @@ const config: Config = {
   },
 
   themes: [
-    '@docusaurus/theme-mermaid',
     [
       '@easyops-cn/docusaurus-search-local',
       /** @type {import('@easyops-cn/docusaurus-search-local').PluginOptions} */
@@ -250,6 +246,9 @@ const config: Config = {
         searchResultLimits: 12,
         searchResultContextMaxLength: 60,
         explicitSearchResultPath: true,
+        // The full text of 600 pages makes a 17 MB file, which GitHub Pages (1 GB a site) has no room for ten times over.
+        // English keeps it; the other languages find a page by its title, headings, keywords and description.
+        ignoreCssSelectors: LOCALE === DEFAULT_LOCALE ? [] : ['article p', 'article li', 'article table', 'article pre'],
       }),
     ],
   ],
