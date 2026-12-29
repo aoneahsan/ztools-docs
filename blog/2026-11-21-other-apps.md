@@ -6,7 +6,7 @@ authors:
   - name: "The ZTools team"
     url: https://ztools.zaions.com
 last_update:
-  date: 2026-11-21
+  date: 2026-12-29
   author: The ZTools team
 ---
 
@@ -28,7 +28,7 @@ Each one gets only what you tick for it. Your teams, shared links and public con
 
 ## Two-step sign-in
 
-**Account**, then **Security**, can now add a six-digit code from an authenticator app after Google. You get ten recovery codes, and you can let a browser you don't share skip the code for 7 days.
+**Account**, then **Security**, can now add a six-digit code from an authenticator app after Google. You get ten recovery codes, and you can let a browser you don't share skip the code for 30 days.
 
 ## Where to read more
 

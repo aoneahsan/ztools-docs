@@ -1,12 +1,12 @@
 ---
 id: two-step-sign-in
 title: Two-step sign-in for ZTools
-description: "Turn on two-step sign-in for ZTools with an authenticator app, keep your ten recovery codes, remember a browser for 7 days, and what to do after losing a phone."
+description: "Turn on two-step sign-in for ZTools with an authenticator app, keep your ten recovery codes, remember a browser for 30 days, and what to do after losing a phone."
 sidebar_label: Two-step sign-in
 sidebar_position: 5
 topics: [developers, security, two-step-sign-in, 2fa]
 last_update:
-  date: 2026-11-21
+  date: 2026-12-29
   author: The ZTools team
 ---
 
@@ -35,7 +35,7 @@ After Google, type the code from your authenticator app. Codes change every 30 s
 
 ### Remembering a browser {#remembering-a-browser}
 
-Under the code there's **Remember this browser for 7 days**, off unless you tick it. Tick it only on a computer you don't share. That browser then signs in with Google alone until the date on **Security**. A visit doesn't extend it.
+Under the code there's **Remember this browser for 30 days**, off unless you tick it. Tick it only on a computer you don't share. That browser then signs in with Google alone until the date on **Security**. A visit doesn't extend it.
 
 A remembered browser still asks for a code to show a key or a webhook secret, connect an assistant, change two-step sign-in, or open the admin.
 
