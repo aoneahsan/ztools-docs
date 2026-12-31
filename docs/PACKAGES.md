@@ -14,3 +14,10 @@ All direct manifest versions match the latest stable registry releases checked w
 Yarn reports transitive peer metadata warnings from Docusaurus, the local search package and optional Sentry React Router integration. React, React DOM and MDX peers used by this site are installed. Recheck those warnings when the parent packages publish corrected peer metadata; do not add an unused runtime package to clear optional metadata.
 
 Release gate: `yarn install --immutable`, `yarn typecheck`, `yarn generate:tools` against the freshly built app registry, `yarn build`, local controlled-browser inspection at 1440 and 390 pixels, then a fast-forward `gh-pages` publication and the same live inspection. The browser and publication checks remain open until performed.
+
+## 2027-01-01: every package at its latest
+
+- **`package.json`:** 4 updated; no majors.
+- Node 26.15.1; indirect packages refreshed inside their ranges.
+- 2027-01-01: every package on its latest version (list 2026-12-31), TypeScript 7 for checking
+- This section replaces older notes below that say otherwise.
