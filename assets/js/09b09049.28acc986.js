@@ -1,0 +1,1 @@
+"use strict";(Array.isArray(globalThis.webpackChunkztools_docs)?globalThis.webpackChunkztools_docs:globalThis.webpackChunkztools_docs=[]).push([[20406],{23065(s){s.exports=JSON.parse('{"id":"achat","name":"AchatAI","mainOrder":9,"url":"https://achat.aoneahsan.com","platforms":["Web","Android"],"logo":"/ecosystem/achat.svg","questions":3}')}}]);

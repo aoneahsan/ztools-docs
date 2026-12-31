@@ -1,0 +1,1 @@
+"use strict";(Array.isArray(globalThis.webpackChunkztools_docs)?globalThis.webpackChunkztools_docs:globalThis.webpackChunkztools_docs=[]).push([[62091],{12441(s){s.exports=JSON.parse('{"id":"rentparty","name":"Rent Party","mainOrder":1,"url":"https://playrentparty.com","platforms":["Web","Android"],"logo":"/ecosystem/rentparty.svg","questions":3}')}}]);
