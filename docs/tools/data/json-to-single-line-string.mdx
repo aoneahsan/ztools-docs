@@ -1,7 +1,7 @@
 ---
 id: json-to-single-line-string
 title: "JSON to Single Line String — Stringify, Escape, Free"
-description: "Collapse multi-line JSON into a single escaped string for env vars, CLI args, JS code, or curl bodies. Choose minified JSON or a quoted, escaped string."
+description: "Turn multi-line JSON into one escaped string for code, env vars or config, in double, single or backtick quotes. Or decode an escaped string back to JSON."
 sidebar_label: "JSON to Single Line String"
 keywords:
   - "json to single line"
@@ -10,15 +10,15 @@ keywords:
   - "json escape string"
   - "json to env var"
 last_update:
-  date: 2026-05-06
-  author: The ZTools team
+  date: 2026-12-26
+  author: "The ZTools team"
 ---
 
 import ToolCTA from '@site/src/components/ToolCTA';
 
 # JSON to Single Line String
 
-Converting JSON to a single-line string collapses whitespace and (optionally) escapes quotes so the result fits in a JavaScript string literal, an environment variable, a YAML scalar, a curl --data argument, or a single CSV cell. The ZTools JSON to Single Line String tool offers two modes: minified JSON (whitespace removed but quotes intact), and JSON-string-of-JSON (the whole thing wrapped in quotes with backslash escaping, suitable for embedding inside another JSON document or a JS string literal).
+Converting JSON to a single-line string removes the line breaks and escapes the quotes, so the result fits in a JavaScript string literal, a config value or a field of another JSON document. The ZTools JSON to Single Line String tool checks the JSON, minifies it, puts it in the quotes you pick (double, single or backtick) and escapes only what those quotes need. It also works the other way: paste an escaped string and get readable JSON back.
 
 <ToolCTA href="https://ztools.zaions.com/json-to-single-line-string" toolName="JSON to Single Line String" kind="browser" />
 
@@ -30,11 +30,11 @@ Twelve-factor apps put config in env vars. A multi-line JSON config has to colla
 
 ### Build a curl command
 
-curl -d expects a single-line argument. Pretty-printed JSON breaks the command. Collapse first, then paste.
+Choose single quotes and paste the result after curl -d. The command stays on one line, which is easier to copy and share. If your data contains an apostrophe or a backslash, save the JSON to a file and use -d @file.json instead.
 
 ### Inline JSON in a YAML scalar
 
-YAML allows multi-line scalars but inline single-line is simpler. "config: '\{...\}'" — the inner JSON must be one line.
+One quoted line is simpler than a multi-line block: config: '\{...\}'. If the JSON contains an apostrophe, write it twice, because YAML doesn't understand \\' inside single quotes.
 
 ### Paste into a SQL TEXT column
 
@@ -42,71 +42,70 @@ Storing JSON in a TEXT/VARCHAR column — single-line is friendlier to SQL clien
 
 ## How it works
 
-1. **Paste pretty-printed JSON** — Whitespace and indentation get stripped. The tool first JSON.parse to validate, then JSON.stringify with no spaces to re-emit.
-2. **Pick mode** — Minified (output is valid JSON) or escaped string (output is a JS / JSON string literal of the JSON).
-3. **Choose quote style** — Wrap in single quotes (shell-friendly), double quotes (JS-friendly), or no quotes (plain minified JSON).
-4. **Copy result** — One-click copy. The output is the full string, ready to paste into env / curl / code.
+1. <strong>Paste pretty-printed JSON</strong> — The tool checks it with JSON.parse, then removes the spaces and line breaks outside the strings.
+2. <strong>Pick a direction</strong> — "JSON → string" makes an escaped string. "string → JSON" turns such a string back into readable JSON.
+3. <strong>Choose quote style</strong> — Double works in JSON and most languages. Single is shorter, because the double quotes inside need no escaping. Backtick is for JavaScript templates. Turn off "Wrap output in quotes" to get only the inside.
+4. <strong>Copy result</strong> — One-click copy. The output is the full string, ready to paste into env / curl / code.
 
 ## Examples
 
-**Input:** \{
-  "name": "Alice",
-  "tags": ["a", "b"]
-\}
+<strong>Input:</strong>
 
-**Output:** Minified: \{"name":"Alice","tags":["a","b"]\}.
+<pre className="typedSample">{"{\n  \"name\": \"Alice\",\n  \"tags\": [\"a\", \"b\"]\n}"}</pre>
 
----
-
-**Input:** Same input, escaped mode
-
-**Output:** "\{\\"name\\":\\"Alice\\",\\"tags\\":[\\"a\\",\\"b\\"]\}" — fits inside a JS string literal or a JSON string field.
+<strong>Output:</strong> With single quotes: '\{"name":"Alice","tags":["a","b"]\}'
 
 ---
 
-**Input:** For curl: --data "\{...\}"
+<strong>Input:</strong> Same input, double quotes
 
-**Output:** curl -X POST -d '\{"name":"Alice","tags":["a","b"]\}' https://api.example.com — single quotes survive the shell unescaped.
+<strong>Output:</strong> "\{\\"name\\":\\"Alice\\",\\"tags\\":[\\"a\\",\\"b\\"]\}" — fits inside a JS string literal or a JSON string field.
+
+---
+
+<strong>Input:</strong> For curl: --data "\{...\}"
+
+<strong>Output:</strong> curl -X POST -d '\{"name":"Alice","tags":["a","b"]\}' https://api.example.com — single quotes survive the shell unescaped.
 
 ## Frequently asked questions
 
 <details>
-<summary>**How is this different from JSON minifier?**</summary>
+<summary><strong>How is this different from JSON minifier?</strong></summary>
 
-A minifier removes whitespace. This tool also offers the "escape as string" mode — wrapping the result so it can be embedded inside another JSON or JS string. Minify alone isn't enough for nested embedding.
-
-</details>
-
-<details>
-<summary>**Does it preserve key order?**</summary>
-
-JSON.stringify follows the order of insertion in the parsed object — usually preserved by modern JS engines but not guaranteed by the JSON spec. If order matters, document your assumption.
+A minifier removes whitespace and stops there. This tool also escapes and quotes the result, so it can sit inside other code or another JSON document. If plain one-line JSON is all you need, use the JSON Minifier.
 
 </details>
 
 <details>
-<summary>**What about Unicode characters?**</summary>
+<summary><strong>Does it preserve key order?</strong></summary>
 
-Native UTF-8 in the output by default. Toggle "escape non-ASCII" if your downstream system mangles non-ASCII bytes (rare but happens with old logging pipelines).
-
-</details>
-
-<details>
-<summary>**Can it handle 10 MB JSON?**</summary>
-
-Yes — JavaScript handles large strings fine. Pasting 10 MB into a browser textarea is the slow part; uploading a file is quicker.
+Yes, with one exception: keys that are whole numbers, such as "10" and "2", move to the front in ascending order, because JavaScript objects work that way.
 
 </details>
 
 <details>
-<summary>**Is the output still valid JSON?**</summary>
+<summary><strong>What about Unicode characters?</strong></summary>
 
-Minify mode: yes. Escape mode: the output is itself a string — pass it through JSON.parse once to recover the original JSON.
+They stay as they are by default. Turn on "Escape non-ASCII characters" if the receiving system mangles accents or emoji; é then becomes \\u00e9.
 
 </details>
 
 <details>
-<summary>**Does it strip comments?**</summary>
+<summary><strong>Can it handle 10 MB JSON?</strong></summary>
+
+There is no set limit. Your device does the work, so several megabytes can make the text boxes slow.
+
+</details>
+
+<details>
+<summary><strong>Is the output still valid JSON?</strong></summary>
+
+With double quotes, yes: it is one JSON string. Parse it once to get the text of your JSON, and once more to get the data. The single-quote and backtick versions are JavaScript, not JSON.
+
+</details>
+
+<details>
+<summary><strong>Does it strip comments?</strong></summary>
 
 Strict JSON has no comments, so input with comments fails to parse. Run a JSON5-aware preprocessor first if needed.
 
@@ -116,14 +115,14 @@ Strict JSON has no comments, so input with comments fails to parse. Run a JSON5-
 
 - For env vars, prefer base64-encoding very large JSON — line-noise but no escaping issues.
 - When embedding in a shell command, single quotes (') beat double quotes (") because nothing inside single quotes is interpreted by the shell.
-- For Postman / curl test scripts, paste the raw JSON object — most clients minify under the hood. Manual minification is only needed for env vars and command-line args.
+- In Postman, paste the JSON as it is into the raw body. You only need one line for env vars, command-line arguments and string literals.
 
 ## Try it now
 
-Open JSON to Single Line String at **[https://ztools.zaions.com/json-to-single-line-string](https://ztools.zaions.com/json-to-single-line-string)** to use the tool.
+Open JSON to Single Line String at <strong>[https://ztools.zaions.com/json-to-single-line-string](https://ztools.zaions.com/json-to-single-line-string)</strong> to use the tool.
 
 [Open the tool ↗](https://ztools.zaions.com/json-to-single-line-string)
 
 ---
 
-*Last updated: 2026-05-06 · Author: The ZTools team · [Edit this page on GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/docs/tools/data/json-to-single-line-string.mdx)*
+<small>Last updated: 2026-12-26 · Author: The ZTools team · [Edit this page on GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/docs/tools/data/json-to-single-line-string.mdx)</small>

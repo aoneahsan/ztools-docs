@@ -1,0 +1,135 @@
+---
+id: quoted-printable-encoder
+title: "مرمّز Quoted-Printable: ترميز MIME آمن للبريد وفك ترميزه"
+description: "رمّز quoted-printable ‏(RFC 2045) وفك ترميزه. اقرأ مصدر البريد الخام بعد استعادة أحرفه وإزالة فواصل الأسطر المرنة. دائمًا بـ UTF-8."
+sidebar_label: "مرمّز Quoted-Printable"
+keywords:
+  - "quoted printable encoder"
+  - "qp encoder"
+  - "qp decoder"
+  - "mime encoding"
+  - "rfc 2045"
+  - "email encoding"
+  - "free quoted printable tool"
+last_update:
+  date: 2026-12-26
+  author: "فريق ZTools"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# مرمّز Quoted-Printable
+
+‏Quoted-printable ‏(QP) ترميز MIME ‏(RFC 2045) يمثّل بيانات 8 بت برموز ASCII القابلة للطباعة فقط، وهو ضروري في أنظمة البريد حيث لا يزال بعض الوسطاء لا يتعامل جيدًا مع محتوى 8 بت، وذلك بتهريب البايتات غير القابلة للطباعة والخاصة بصيغة `=NN` (حيث NN قيمة البايت بالست عشري) وكسر الأسطر الطويلة. يرمّز مرمّز Quoted-Printable من ZTools ويفك الترميز، ويدعم قواعد فواصل الأسطر المرنة (أسطر ≤ 76 حرفًا مع `=` للتكملة)، ويحافظ على أحرف UTF-8 المتعددة البايتات، وهو الأداة المناسبة لفحص مصدر البريد الخام أو إنتاج محتوى آمن لنص الرسالة.
+
+<ToolCTA href="https://ztools.zaions.com/tools/quoted-printable-encoder" toolName="مرمّز Quoted-Printable" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"بم يختلف QP عن base64؟\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"‏Base64 ترميز أكثر أمانًا للبيانات الثنائية أيًا كانت، لكنه يزيد الحجم 33% وأقل قابلية للقراءة. و‏QP أكفأ للنص الذي أغلبه ASCII مع القليل من غيره (لا يزيد إلا البايتات الخاصة)، ويتيح للقارئ رؤية معظم المحتوى مباشرة.\"}},{\"@type\":\"Question\",\"name\":\"ما «فاصل السطر المرن»؟\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"سطر ينتهي بـ =\\\\r\\\\n (في CRLF) أو =\\\\n ‏(LF). يزيلها المفكّك فينتج سطرًا منطقيًا طويلًا واحدًا. وتُستخدم للالتزام بقاعدة طول السطر 76 حرفًا دون كسر المحتوى.\"}},{\"@type\":\"Question\",\"name\":\"هل أرمّز «=» بصيغة «=3D»؟\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"نعم، دائمًا. ويفعل المرمّز ذلك عنك.\"}},{\"@type\":\"Question\",\"name\":\"وماذا عن المسافات البيضاء؟\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"يجب ترميز المسافات وعلامات الجدولة في نهاية السطر (‎=20 و‎=09) لأن خوادم البريد تزيلها أحيانًا. ويفعل المرمّز ذلك في كل سطر.\"}},{\"@type\":\"Question\",\"name\":\"هل يحافظ على UTF-8؟\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"نعم، تُرمَّز تسلسلات UTF-8 المتعددة البايتات بايتًا بايتًا (مثلًا é = ‎0xC3 0xA9 ← =C3=A9).\"}},{\"@type\":\"Question\",\"name\":\"لماذا يظهر خطأ حين أفك ترميز رسالة؟\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"إما أن علامة = يتبعها شيء غير رقمين ست عشريين أو فاصل سطر، وتذكر الرسالة موضعها، وإما أن البايتات ليست UTF-8. فالرسالة القديمة بمجموعة الأحرف ISO-8859-1 تكتب é بصيغة ‎=E9، وهي وحدها ليست UTF-8 صالحة.\"}}]}"}</script>
+</head>
+
+## حالات الاستخدام
+
+### قراءة مصدر البريد الخام
+
+تعرض برامج البريد «Content-Transfer-Encoding: quoted-printable» وتتناثر ‎=E2=82=AC في النص. فك الترميز لتقرأ رسالة Unicode الأصلية.
+
+### كتابة البريد برمجيًا
+
+على سكربت إرسال بريد مخصص أن ينتج QP للمحتوى خارج ASCII. رمّز نص الرسالة قبل تجميع رسالة MIME.
+
+### تتبع نص مشوّه في البريد
+
+أحرف بعلامات وصلت مشوّهة في رسالة. فك ترميز النص الخام هنا: إذا قُرئ جيدًا فالترميز سليم وصُرّح بمجموعة أحرف خاطئة، وإذا ظهر خطأ UTF-8 فقد أُرسلت الرسالة بمجموعة أحرف أخرى.
+
+### التحليل الجنائي للبريد
+
+يقرأ المحققون ملفات `.eml` الخام. ويجعل فك ترميز QP المحتوى مقروءًا للبشر.
+
+## طريقة العمل
+
+1. <strong>اختر الوضع</strong> — رمّز (نص خام ← QP) أو فك الترميز (QP ← نص خام).
+2. <strong>الصق المحتوى</strong> — نصًا عاديًا لترميزه، أو نص رسالة بصيغة quoted-printable لفك ترميزه. وترميز الأحرف دائمًا UTF-8.
+3. <strong>اقرأ النتيجة</strong> — في الترميز: تمر البايتات من 33 إلى 60 ومن 62 إلى 126 كما هي، وكذلك المسافات داخل السطر، ويصبح غيرها `=NN`. وتلتف الأسطر عند 76 حرفًا بفواصل مرنة `=`. وفي فك الترميز: العكس، مع وصل الأسطر المكسورة.
+4. <strong>غيّر الالتفاف</strong> — توفر «إعدادات متقدمة» أسطرًا من 76 أو 72 أو 64 حرفًا أو بلا التفاف، وخيارًا يرمّز كل مسافة وعلامة جدولة.
+5. <strong>انسخ أو نزّل</strong> — انسخ النتيجة أو احفظها كملف ‎.txt. ويعيدها سهم التبديل إلى الإدخال لتراجعها.
+
+## أمثلة
+
+<p><strong>الإدخال:</strong> <bdi lang="en" dir="ltr" translate="no">{"Hello, world! → encode"}</bdi></p>
+
+<p><strong>الناتج:</strong> <bdi lang="en" dir="ltr" translate="no">{"Hello, world! (no special chars; passes through)"}</bdi></p>
+
+---
+
+<p><strong>الإدخال:</strong> <bdi lang="en" dir="ltr" translate="no">{"café → encode (UTF-8)"}</bdi></p>
+
+<p><strong>الناتج:</strong> <bdi lang="en" dir="ltr" translate="no">{"caf=C3=A9"}</bdi></p>
+
+---
+
+<p><strong>الإدخال:</strong> <bdi lang="en" dir="ltr" translate="no">{"caf=C3=A9 → decode"}</bdi></p>
+
+<p><strong>الناتج:</strong> <bdi lang="en" dir="ltr" translate="no">{"café"}</bdi></p>
+
+## الأسئلة الشائعة
+
+<details>
+<summary><strong>بم يختلف QP عن base64؟</strong></summary>
+
+‏Base64 ترميز أكثر أمانًا للبيانات الثنائية أيًا كانت، لكنه يزيد الحجم 33% وأقل قابلية للقراءة. و‏QP أكفأ للنص الذي أغلبه ASCII مع القليل من غيره (لا يزيد إلا البايتات الخاصة)، ويتيح للقارئ رؤية معظم المحتوى مباشرة.
+
+</details>
+
+<details>
+<summary><strong>ما «فاصل السطر المرن»؟</strong></summary>
+
+سطر ينتهي بـ `=\\r\\n` (في CRLF) أو `=\\n` ‏(LF). يزيلها المفكّك فينتج سطرًا منطقيًا طويلًا واحدًا. وتُستخدم للالتزام بقاعدة طول السطر 76 حرفًا دون كسر المحتوى.
+
+</details>
+
+<details>
+<summary><strong>هل أرمّز «=» بصيغة «=3D»؟</strong></summary>
+
+نعم، دائمًا. ويفعل المرمّز ذلك عنك.
+
+</details>
+
+<details>
+<summary><strong>وماذا عن المسافات البيضاء؟</strong></summary>
+
+يجب ترميز المسافات وعلامات الجدولة في نهاية السطر (‎=20 و‎=09) لأن خوادم البريد تزيلها أحيانًا. ويفعل المرمّز ذلك في كل سطر.
+
+</details>
+
+<details>
+<summary><strong>هل يحافظ على UTF-8؟</strong></summary>
+
+نعم، تُرمَّز تسلسلات UTF-8 المتعددة البايتات بايتًا بايتًا (مثلًا `é` = ‎0xC3 0xA9 ← `=C3=A9`).
+
+</details>
+
+<details>
+<summary><strong>لماذا يظهر خطأ حين أفك ترميز رسالة؟</strong></summary>
+
+إما أن علامة = يتبعها شيء غير رقمين ست عشريين أو فاصل سطر، وتذكر الرسالة موضعها، وإما أن البايتات ليست UTF-8. فالرسالة القديمة بمجموعة الأحرف ISO-8859-1 تكتب é بصيغة ‎=E9، وهي وحدها ليست UTF-8 صالحة.
+
+</details>
+
+## نصائح
+
+- للبريد البرمجي استخدم مكتبة MIME في لغتك بدل ترميز QP بيدك.
+- عند تتبع نص مشوّه في البريد فك ترميز QP أولًا، ثم راجع مجموعة الأحرف، فترتيب الخطوات مهم.
+- انسخ المصدر الخام بفواصل أسطره كما هي. ويقبل المفكّك نهايات الأسطر في Windows وUnix وأجهزة Mac القديمة، والمسافات بعد الفاصل المرن.
+- فك الترميز بعد الترميز لتتأكد من أن شيئًا لم يضع.
+- للبيانات الثنائية فضّل base64، فترميز quoted-printable يناسب النص الذي أغلبه أحرف عادية.
+
+## جرّبها الآن
+
+افتح «مرمّز Quoted-Printable» على <strong>[https://ztools.zaions.com/ar/tools/quoted-printable-encoder](https://ztools.zaions.com/ar/tools/quoted-printable-encoder)</strong> لاستخدام الأداة.
+
+[فتح الأداة ↗](https://ztools.zaions.com/ar/tools/quoted-printable-encoder)
+
+---
+
+<small>آخر تحديث: 2026-12-26 · الكاتب: فريق ZTools · [تعديل هذه الصفحة على GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/ar/docusaurus-plugin-content-docs/current/tools/encoding/quoted-printable-encoder.mdx)</small>

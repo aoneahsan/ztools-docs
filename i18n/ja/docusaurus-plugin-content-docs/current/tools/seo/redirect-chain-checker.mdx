@@ -1,0 +1,103 @@
+---
+id: redirect-chain-checker
+title: "リダイレクトチェーンチェッカー — HTML 内の転送を探す、無料"
+description: "ページの HTML から、リダイレクトのチェーンとループを探します。meta refresh、JavaScript のリダイレクト、食い違う canonical と og:url を見つけ、それぞれに直し方を示します。"
+sidebar_label: "リダイレクトチェーンチェッカー"
+keywords:
+  - "redirect chain checker"
+  - "meta refresh checker"
+  - "detect redirect loop"
+  - "javascript redirect finder"
+  - "canonical og url mismatch"
+last_update:
+  date: 2026-12-27
+  author: "ZTools チーム"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# リダイレクトチェーンチェッカー
+
+リダイレクトチェーンは、ある URL が別の URL に転送され、そこからまた転送される、という状態です。転送が 1 回増えるたびに表示が遅れ、ループになる可能性も高まります。理想は、直接つながる 1 回だけの 301 です。リダイレクトの中には、ページそのものに書かれているものがあります。ZTools の「リダイレクトチェーンチェッカー」が見つけるのは、こちらです。meta refresh タグ、JavaScript のリダイレクト、og:url と違う canonical のように、ちぐはぐな合図を送るタグを探します。HTML を貼り付けるか、URL から取得してください。サーバーが返す 301 や 302 は表示しません。それらは、ブラウザーの「ネットワーク」タブか curl で確かめられます。
+
+<ToolCTA href="https://ztools.zaions.com/redirect-chain-checker" toolName="リダイレクトチェーンチェッカー" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"301 や 302 のリダイレクトも表示されますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"いいえ。それらは HTML ではなく、サーバーの応答に含まれています。curl -IL https://example.com を実行するか、ブラウザーの開発者ツールで「ネットワーク」タブを開き、「ログを保持」をオンにしてください。\"}},{\"@type\":\"Question\",\"name\":\"どんな JavaScript のリダイレクトを見つけられますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"window.location と単独の location に、.href、.replace()、.assign() が付いたもの。それに、.href の有無を問わず document.location です。どれも、アドレスが引用符の中に書かれている場合に限ります。top.、self.、parent. に続く同じ書き方も見つけます。変数から組み立てたアドレスは見つかりません。\"}},{\"@type\":\"Question\",\"name\":\"プライバシーは守られますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"貼り付けた HTML は、ブラウザーから外に出ません。URL から取得するときは ZTools のサーバーがページをダウンロードするので、相手のサイトには ZTools からのリクエストが記録されます。\"}}]}"}</script>
+</head>
+
+## 使いどころ
+
+### サイト移転のリダイレクトを点検する
+
+ドメインを移した後も、古いテンプレートに、以前のアドレスへの meta refresh や window.location の行が残っていることがあります。ページを貼り付ければ、転送先がすべてわかります。
+
+### リダイレクトループを見つける
+
+設定に、そのページ自身の URL を入力しましょう。同じページに戻る meta refresh やスクリプトが、リダイレクトループとして示されます。
+
+### 重なったリダイレクトを見つける
+
+meta refresh タグが 2 つあるページや、meta refresh とスクリプトのリダイレクトが両方あるページには、チェーンのリスクがあると表示されます。
+
+### HTTP に戻るリンクを見つける
+
+http:// のアドレスにリダイレクトすると、訪問者は HTTPS から外れてしまいます。このツールは、これをエラーとして示します。
+
+## 仕組み
+
+1. <strong>HTML を貼り付けるか、URL から取得する</strong>：HTML を貼り付けるなら、アカウントは要りません。URL からの取得は ZTools のサーバーを通ります。Google でのログインが必要で、毎月の利用枠があります。
+2. <strong>ページ自身の URL を入れる</strong>：HTML を貼り付けた場合の、任意の設定です。相対パスの転送先が完全なアドレスになり、ループも見つけられるようになります。
+3. <strong>見つかった点を読む</strong>：それぞれに、種類、転送先、エラーか警告か、どう直すかが表示されます。
+4. <strong>レポートをコピーするかダウンロードする</strong>：見つかった点をすべてまとめたプレーンテキストです。そのままチケットに貼れます。
+
+## 例
+
+<p><strong>入力：</strong> <bdi lang="en" dir="ltr" translate="no">{"<meta http-equiv=\"refresh\" content=\"0;url=https://example.com/new\">"}</bdi></p>
+
+<p><strong>出力：</strong> <bdi lang="en" dir="ltr" translate="no">{"Error: Meta Refresh (0s) to https://example.com/new, with the advice to use a server-side 301 or 302 instead."}</bdi></p>
+
+---
+
+<p><strong>入力：</strong> <bdi lang="en" dir="ltr" translate="no">{"Page URL https://example.com/old, with a 0-second refresh to /old"}</bdi></p>
+
+<p><strong>出力：</strong> <bdi lang="en" dir="ltr" translate="no">{"Two errors: Meta Refresh (0s) and Redirect Loop, both to https://example.com/old."}</bdi></p>
+
+## よくある質問
+
+<details>
+<summary><strong>301 や 302 のリダイレクトも表示されますか？</strong></summary>
+
+いいえ。それらは HTML ではなく、サーバーの応答に含まれています。curl -IL https://example.com を実行するか、ブラウザーの開発者ツールで「ネットワーク」タブを開き、「ログを保持」をオンにしてください。
+
+</details>
+
+<details>
+<summary><strong>どんな JavaScript のリダイレクトを見つけられますか？</strong></summary>
+
+window.location と単独の location に、.href、.replace()、.assign() が付いたもの。それに、.href の有無を問わず document.location です。どれも、アドレスが引用符の中に書かれている場合に限ります。top.、self.、parent. に続く同じ書き方も見つけます。変数から組み立てたアドレスは見つかりません。
+
+</details>
+
+<details>
+<summary><strong>プライバシーは守られますか？</strong></summary>
+
+貼り付けた HTML は、ブラウザーから外に出ません。URL から取得するときは ZTools のサーバーがページをダウンロードするので、相手のサイトには ZTools からのリクエストが記録されます。
+
+</details>
+
+## ヒント
+
+- リダイレクトは 0〜1 回を目指しましょう。2 回は許容範囲ですが、3 回以上になると SEO にも使い勝手にも響きます。
+- HTTPS への移行では、http://x.com を最終的な https:// のアドレスに直接送りましょう。二重のリダイレクト（http → https → www）はよくありますが、避けられます。
+- ドメインを移すときは、リダイレクトに頼らず、内部リンクをすべて新しい URL に書き換えましょう。
+
+## 今すぐ試す
+
+<strong>[https://ztools.zaions.com/ja/redirect-chain-checker](https://ztools.zaions.com/ja/redirect-chain-checker)</strong>でリダイレクトチェーンチェッカーを開いて使います。
+
+[ツールを開く ↗](https://ztools.zaions.com/ja/redirect-chain-checker)
+
+---
+
+<small>最終更新：2026-12-27 · 執筆：ZTools チーム · [このページを GitHub で編集](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/ja/docusaurus-plugin-content-docs/current/tools/seo/redirect-chain-checker.mdx)</small>

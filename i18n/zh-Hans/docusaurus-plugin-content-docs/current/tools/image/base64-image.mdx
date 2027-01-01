@@ -1,0 +1,134 @@
+---
+id: base64-image
+title: "Base64 转图片：把 data URL 解码为 PNG 或 JPG"
+description: "粘贴 Base64 字符串或 data: URL，预览并下载图片。能识别 PNG、JPG、GIF、WebP、SVG、BMP 和 ICO，也能把图片转为 Base64。"
+sidebar_label: "Base64 转图片"
+keywords:
+  - "base64 to image"
+  - "decode base64 image"
+  - "data url to image"
+  - "base64 png decoder"
+  - "base64 jpg decoder"
+  - "free base64 decoder"
+last_update:
+  date: 2026-12-27
+  author: "ZTools 团队"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# Base64 转图片
+
+Base64 字符串通常来自 data: URL、HTML 属性、JSON 字段、邮件源代码或开发者控制台。Base64 转图片工具解析这样的字符串，还原成能看的图片文件（PNG、JPG、GIF、WebP、SVG、BMP 或 ICO），让你看清嵌入的到底是什么，并保存到本地编辑或测试。ZTools Base64 转图片既接受原始 Base64，也接受完整的 data: URL，从前缀或数据开头的字节判断图片类型，检查文本是不是有效的 Base64，并在下载前显示解码后的图片及其类型、大小和尺寸。另一种模式反过来，把图片变成 Base64。
+
+<ToolCTA href="https://ztools.zaions.com/base64-image" toolName="Base64 转图片" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"什么是 Base64？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"用 64 个可打印字符把二进制数据表示为 ASCII 文本的方法。凡是只能传输文本的地方，例如 JSON、HTML、CSS 和邮件，都用它来嵌入图片。\"}},{\"@type\":\"Question\",\"name\":\"为什么解码后的文件是损坏的？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"通常是复制粘贴时漏掉了字符串的一部分。换行、空格和缺少的 = 号会自动修复，丢失的字符却补不回来。请重新完整复制字符串，再试一次。\"}},{\"@type\":\"Question\",\"name\":\"data: 前缀重要吗？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"它写明图片类型，工具会以它为准。没有前缀时，类型从开头的字节读取，常见格式都没问题。以注释或空格开头的 SVG 可能识别不出来，请在“解码选项”中选择 SVG。\"}},{\"@type\":\"Question\",\"name\":\"数据会上传到服务器吗？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"不会。解码完全由浏览器中的 JavaScript 完成，字符串绝不会离开你的标签页。\"}},{\"@type\":\"Question\",\"name\":\"输入可以有多大？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"解码没有固定上限，几 MB 的字符串都能处理。超过 800 万个字符时，要点击“渲染预览”才会显示预览。反方向转换时，图片最大 15 MB。\"}},{\"@type\":\"Question\",\"name\":\"在这里也能把图片编码为 Base64 吗？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"能，在顶部切换到“图片 → Base64”并添加图片。可以复制 data URL、原始 Base64、一行 CSS 背景代码或一个 HTML img 标签。\"}}]}"}</script>
+</head>
+
+## 适用场景
+
+### 检查 HTML/CSS 中嵌入的图片
+
+有的网站用 data: URL 嵌入首页大图，以省去一次 HTTP 请求。复制字符串，在这里解码，保存其中的 PNG，就能编辑或替换。
+
+### 从邮件源代码中恢复附件
+
+查看邮件源代码时，附件是一段段 Base64。邮件客户端打不开时，把那一段粘贴进来就能恢复原图。
+
+### 调试 API 响应
+
+API 以 Base64 返回生成的图表或二维码。接入下游之前，先在本地解码，核实图片是否正确。
+
+### 从 PDF 中提取签名和印章
+
+有些 PDF 工具把内嵌图片导出为 Base64。解码字符串，确认是你要的图片，再保存。
+
+## 工作原理
+
+1. <strong>粘贴 Base64 字符串</strong>：原始字符串或完整的 data: URL（data:image/png;base64,...）都可以，空格和换行会自动去掉。
+2. <strong>自动检测格式</strong>：类型取自 data: 前缀，或图片开头的字节：PNG、JPG、GIF、WebP、SVG、BMP、ICO 或 TIFF。也可以在“解码选项”中自己选择类型。
+3. <strong>验证</strong>：末尾缺少的 = 号会自动补上。如果文本含有其他字符，或不是有效的 Base64，工具会明确说明，而不是给你一个损坏的文件。
+4. <strong>渲染预览</strong>：预览显示图片及其类型、大致大小和尺寸。字符串很长时，请点击“渲染预览”。
+5. <strong>下载解码后的文件</strong>：点击“下载图片”。文件名为 image，加上对应的扩展名，例如 image.png。
+
+## 示例
+
+<p><strong>输入：</strong> <bdi lang="en" dir="ltr" translate="no">{"iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAAC0lEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg=="}</bdi></p>
+
+<p><strong>输出：</strong> <bdi lang="en" dir="ltr" translate="no">{"image/png, 96 chars, 70 B, 1 × 1 px, saved as image.png"}</bdi></p>
+
+---
+
+<p><strong>输入：</strong> <bdi lang="en" dir="ltr" translate="no">{"Raw Base64 of a JPG without prefix"}</bdi></p>
+
+<p><strong>输出：</strong> <bdi lang="en" dir="ltr" translate="no">{"image.jpg, with the format read from the first bytes"}</bdi></p>
+
+---
+
+<p><strong>输入：</strong> <bdi lang="en" dir="ltr" translate="no">{"A string with a stray character, such as # in the middle"}</bdi></p>
+
+<p><strong>输出：</strong> <bdi lang="en" dir="ltr" translate="no">{"That is not valid Base64. Check for stray characters or an incomplete string."}</bdi></p>
+
+## 常见问题
+
+<details>
+<summary><strong>什么是 Base64？</strong></summary>
+
+用 64 个可打印字符把二进制数据表示为 ASCII 文本的方法。凡是只能传输文本的地方，例如 JSON、HTML、CSS 和邮件，都用它来嵌入图片。
+
+</details>
+
+<details>
+<summary><strong>为什么解码后的文件是损坏的？</strong></summary>
+
+通常是复制粘贴时漏掉了字符串的一部分。换行、空格和缺少的 = 号会自动修复，丢失的字符却补不回来。请重新完整复制字符串，再试一次。
+
+</details>
+
+<details>
+<summary><strong>data: 前缀重要吗？</strong></summary>
+
+它写明图片类型，工具会以它为准。没有前缀时，类型从开头的字节读取，常见格式都没问题。以注释或空格开头的 SVG 可能识别不出来，请在“解码选项”中选择 SVG。
+
+</details>
+
+<details>
+<summary><strong>数据会上传到服务器吗？</strong></summary>
+
+不会。解码完全由浏览器中的 JavaScript 完成，字符串绝不会离开你的标签页。
+
+</details>
+
+<details>
+<summary><strong>输入可以有多大？</strong></summary>
+
+解码没有固定上限，几 MB 的字符串都能处理。超过 800 万个字符时，要点击“渲染预览”才会显示预览。反方向转换时，图片最大 15 MB。
+
+</details>
+
+<details>
+<summary><strong>在这里也能把图片编码为 Base64 吗？</strong></summary>
+
+能，在顶部切换到“图片 → Base64”并添加图片。可以复制 data URL、原始 Base64、一行 CSS 背景代码或一个 HTML img 标签。
+
+</details>
+
+## 技巧
+
+- 从 JSON 粘贴时，两边的引号可以保留，但请删掉斜杠前面的反斜杠。
+- 每 76 个字符换行的 Base64 也能正常解码，换行会先去掉。
+- 如果 CSS 中的 data: URL 非常大，最好让构建工具把它提取成真正的文件，过大的 data: URL 会影响缓存和解析时间。
+- SVG 的 Base64 解码后可以用文本编辑器打开。SVG 是 XML，仍然可读。
+- 如果每个字节都重要，请用其他工具比较下载文件与原文件的校验和。这里显示的大小只是粗略核对。
+
+## 立即试用
+
+前往 <strong>[https://ztools.zaions.com/zh-Hans/base64-image](https://ztools.zaions.com/zh-Hans/base64-image)</strong> 打开并使用“Base64 转图片”。
+
+[打开工具 ↗](https://ztools.zaions.com/zh-Hans/base64-image)
+
+---
+
+<small>最近更新：2026-12-27 · 作者：ZTools 团队 · [在 GitHub 上编辑此页](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/zh-Hans/docusaurus-plugin-content-docs/current/tools/image/base64-image.mdx)</small>

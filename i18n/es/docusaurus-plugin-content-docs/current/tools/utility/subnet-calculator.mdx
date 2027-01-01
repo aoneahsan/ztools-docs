@@ -1,0 +1,135 @@
+---
+id: subnet-calculator
+title: "Calculadora de subredes: CIDR, máscara y hosts IPv4"
+description: "Calcula cualquier subred IPv4 a partir de una dirección y un prefijo: red, broadcast, primer y último host, hosts utilizables, máscara de subred y wildcard."
+sidebar_label: "Calculadora de subredes"
+keywords:
+  - "subnet calculator"
+  - "cidr calculator"
+  - "ip subnet calculator"
+  - "ipv4 subnetting"
+  - "subnet mask calculator"
+  - "wildcard mask calculator"
+  - "network calculator"
+last_update:
+  date: 2026-12-26
+  author: "El equipo de ZTools"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# Calculadora de subredes
+
+Con una dirección y una longitud de prefijo, como 192.168.1.0/24, una calculadora de subredes deduce los detalles de una red IP. En redes se usa para planear direcciones, configurar routers y localizar fallas. La Calculadora de subredes de ZTools trabaja con IPv4, de /0 a /32. Muestra las direcciones de red y de broadcast, el primer y el último host utilizable, el número de hosts, la máscara de subred y la máscara wildcard, además de la clase de la dirección y si es privada o pública. También puede mostrar los mismos valores en binario.
+
+<ToolCTA href="https://ztools.zaions.com/subnet-calculator" toolName="Calculadora de subredes" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"¿Por qué una /24 tiene 254 hosts y no 256?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"La primera dirección (.0) nombra la red y la última (.255) es la de broadcast, así que ninguna se puede dar a un dispositivo. Quedan 254. En AWS quedan 251, porque se reserva tres más.\"}},{\"@type\":\"Question\",\"name\":\"¿Qué es VLSM?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"La máscara de subred de longitud variable consiste en dividir un rango en subredes de distinto tamaño, por ejemplo una /24 en una /25 y dos /26. Esta herramienta muestra una subred a la vez, así que comprueba cada bloque por separado.\"}},{\"@type\":\"Question\",\"name\":\"¿Qué diferencia hay entre /24 y 255.255.255.0?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Dicen lo mismo. /24 significa que la máscara empieza con 24 unos, y 255.255.255.0 en binario es 11111111.11111111.11111111.00000000.\"}},{\"@type\":\"Question\",\"name\":\"¿Funciona con IPv6?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"No, solo con IPv4. IPv6 usa la misma notación con barra, normalmente con una /64 por cada red local, pero no tiene dirección de broadcast ni hace falta contar hosts.\"}},{\"@type\":\"Question\",\"name\":\"¿Las subredes de AWS son distintas?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Sí. AWS se reserva cinco direcciones en cada subred: las cuatro primeras y la última. Resta 5 al total de direcciones, no a los hosts utilizables.\"}},{\"@type\":\"Question\",\"name\":\"¿Para qué sirve una /31?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Para un enlace entre dos routers. Solo tiene dos direcciones y las dos se pueden usar, como permite RFC 3021. La herramienta muestra 2 hosts utilizables para una /31 y 1 para una /32.\"}}]}"}</script>
+</head>
+
+## Casos de uso
+
+### Diseño de redes y planificación de VLAN
+
+Elige un tamaño para cada VLAN, oficina o cliente. Una /24 tiene 256 direcciones, demasiadas para diez dispositivos; una /28 tiene 16. Cambia el prefijo y ve al instante cuántos hosts caben.
+
+### Planificación de redes en la nube
+
+Comprueba la primera y la última dirección de cada bloque antes de crearlo en AWS, Azure o Google Cloud, para que no se cruce con la red de tu oficina. AWS se reserva 5 direcciones en cada subred.
+
+### Reglas de firewall y ACL
+
+Ve exactamente qué direcciones cubre una regla: 192.168.5.0/27 va de .0 a .31. La máscara wildcard que piden las listas de acceso de Cisco está ahí, lista para copiar.
+
+### Estudiar para CCNA o certificaciones de redes
+
+Las subredes son un tema central de CCNA y CompTIA Network+. Resuelve el ejercicio a mano y compruébalo aquí; si te equivocaste, mira la vista binaria.
+
+## Cómo funciona
+
+1. <strong>Escribe una dirección IP</strong>: Escribe una dirección IPv4, o pega una con su prefijo, como 192.168.1.10/24, para llenar los dos campos a la vez.
+2. <strong>Elige el prefijo o la máscara</strong>: Elige un prefijo CIDR de /0 a /32, o la máscara de subred en su propia lista. Los dos siempre coinciden, así que 255.255.255.0 pone /24.
+3. <strong>Lee los resultados</strong>: Red, broadcast, primer y último host utilizable, hosts utilizables, máscara de subred, máscara wildcard y total de direcciones. Cada uno tiene su propio botón para copiar.
+4. <strong>Comprueba el tipo de dirección</strong>: Una etiqueta indica si la dirección es pública, privada, loopback, link-local, compartida (CGNAT), multicast o reservada, junto a su clase.
+5. <strong>Activa la vista binaria</strong>: En Configuración avanzada, Desglose binario muestra la dirección, la máscara, la red y el broadcast en bits.
+
+## Ejemplos
+
+<p><strong>Entrada:</strong> <bdi lang="en" dir="ltr" translate="no">{"192.168.1.0/24"}</bdi></p>
+
+<p><strong>Resultado:</strong> <bdi lang="en" dir="ltr" translate="no">{"Network 192.168.1.0, broadcast 192.168.1.255, hosts 192.168.1.1 to 192.168.1.254 (254 usable), mask 255.255.255.0."}</bdi></p>
+
+---
+
+<p><strong>Entrada:</strong> <bdi lang="en" dir="ltr" translate="no">{"10.0.64.0/18"}</bdi></p>
+
+<p><strong>Resultado:</strong> <bdi lang="en" dir="ltr" translate="no">{"Hosts 10.0.64.1 to 10.0.127.254, 16,382 usable. This is the second of the four /18 blocks inside 10.0.0.0/16."}</bdi></p>
+
+---
+
+<p><strong>Entrada:</strong> <bdi lang="en" dir="ltr" translate="no">{"172.16.5.130/27"}</bdi></p>
+
+<p><strong>Resultado:</strong> <bdi lang="en" dir="ltr" translate="no">{"Network 172.16.5.128, broadcast 172.16.5.159, 30 usable hosts, mask 255.255.255.224, wildcard 0.0.0.31."}</bdi></p>
+
+## Preguntas frecuentes
+
+<details>
+<summary><strong>¿Por qué una /24 tiene 254 hosts y no 256?</strong></summary>
+
+La primera dirección (.0) nombra la red y la última (.255) es la de broadcast, así que ninguna se puede dar a un dispositivo. Quedan 254. En AWS quedan 251, porque se reserva tres más.
+
+</details>
+
+<details>
+<summary><strong>¿Qué es VLSM?</strong></summary>
+
+La máscara de subred de longitud variable consiste en dividir un rango en subredes de distinto tamaño, por ejemplo una /24 en una /25 y dos /26. Esta herramienta muestra una subred a la vez, así que comprueba cada bloque por separado.
+
+</details>
+
+<details>
+<summary><strong>¿Qué diferencia hay entre /24 y 255.255.255.0?</strong></summary>
+
+Dicen lo mismo. /24 significa que la máscara empieza con 24 unos, y 255.255.255.0 en binario es `11111111.11111111.11111111.00000000`.
+
+</details>
+
+<details>
+<summary><strong>¿Funciona con IPv6?</strong></summary>
+
+No, solo con IPv4. IPv6 usa la misma notación con barra, normalmente con una /64 por cada red local, pero no tiene dirección de broadcast ni hace falta contar hosts.
+
+</details>
+
+<details>
+<summary><strong>¿Las subredes de AWS son distintas?</strong></summary>
+
+Sí. AWS se reserva cinco direcciones en cada subred: las cuatro primeras y la última. Resta 5 al total de direcciones, no a los hosts utilizables.
+
+</details>
+
+<details>
+<summary><strong>¿Para qué sirve una /31?</strong></summary>
+
+Para un enlace entre dos routers. Solo tiene dos direcciones y las dos se pueden usar, como permite RFC 3021. La herramienta muestra 2 hosts utilizables para una /31 y 1 para una /32.
+
+</details>
+
+## Consejos
+
+- Deja espacio para crecer al elegir el tamaño de una subred. Cambiar después las direcciones de una red llena da mucho más trabajo.
+- Escribe tu plan de subredes antes de montarlo, en una hoja de cálculo o en una herramienta de gestión de direcciones IP. Copiar resultados te da cada bloque como texto.
+- En una subred de AWS, cuenta con las 5 direcciones que no puedes usar.
+- Dentro de tu propia red, usa los rangos privados: 10.0.0.0/8, 172.16.0.0/12 y 192.168.0.0/16.
+- No des a los dispositivos direcciones de 169.254.0.0/16, que es link-local, ni de 224.0.0.0/4, que es multicast.
+
+## Probar ahora
+
+Abre Calculadora de subredes en <strong>[https://ztools.zaions.com/es/subnet-calculator](https://ztools.zaions.com/es/subnet-calculator)</strong> para usar la herramienta.
+
+[Abrir la herramienta ↗](https://ztools.zaions.com/es/subnet-calculator)
+
+---
+
+<small>Última actualización: 2026-12-26 · Autor: El equipo de ZTools · [Editar esta página en GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/es/docusaurus-plugin-content-docs/current/tools/utility/subnet-calculator.mdx)</small>

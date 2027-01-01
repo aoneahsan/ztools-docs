@@ -1,114 +1,114 @@
 ---
 id: md5-hash-generator
-title: "MD5 Hash Generator — 128-bit Checksum for Files and Strings"
-description: "Generate MD5 hashes of strings or files. Useful for checksums and legacy systems. NOT for security. Drop a file in to compare it with a published checksum."
+title: "MD5 Hash Generator — 128-bit Checksum for Text, Hex, Base64"
+description: "Generate MD5 hashes of text, hex or Base64 input. Useful for checksums and legacy systems. NOT for security. Paste a known checksum to compare."
 sidebar_label: "MD5 Hash Generator"
 keywords:
   - "md5 hash generator"
   - "md5 calculator"
-  - "file md5"
   - "string md5"
+  - "md5 base64"
   - "md5 checksum"
   - "free md5 tool"
   - "legacy hash"
 last_update:
-  date: 2026-05-05
-  author: The ZTools team
+  date: 2026-12-26
+  author: "The ZTools team"
 ---
 
 import ToolCTA from '@site/src/components/ToolCTA';
 
 # MD5 Hash Generator
 
-An MD5 hash generator computes the 128-bit MD5 message digest of a string or file — used historically as a checksum to verify file integrity (e.g., "did the download corrupt?") and as a fingerprint in legacy systems, but **considered cryptographically broken since 2004 — never use MD5 for password hashing, digital signatures, or any security-sensitive purpose**. The ZTools MD5 Hash Generator runs in the browser using the Web Crypto API or a JS implementation as fallback, supports both UTF-8 strings and arbitrary binary files (drag-and-drop), and outputs both hex and base64 encodings of the digest.
+An MD5 hash generator computes the 128-bit MD5 message digest of some data — used historically as a checksum to verify file integrity (e.g., "did the download corrupt?") and as a fingerprint in legacy systems, but **considered cryptographically broken since 2004 — never use MD5 for password hashing, digital signatures, or any security-sensitive purpose**. The ZTools MD5 Hash Generator runs in your browser with the open-source @noble/hashes library, takes text, hex bytes or Base64, shows the result in hex or Base64, and compares it with a checksum you paste. To hash a file, use the File Hash Calculator.
 
 <ToolCTA href="https://ztools.zaions.com/md5-hash-generator" toolName="MD5 Hash Generator" kind="browser" />
 
 ## Use cases
 
-### Legacy file-integrity checksums
+### Checking a published checksum
 
-Some download mirrors still publish MD5 sums alongside files. Compute locally to verify the download was not corrupted in transit.
+Old documentation lists the MD5 of a sample string, a licence text or a config value. Paste the text, then paste the published MD5 under "Verify a checksum" to see whether they match.
 
 ### Cache key fingerprinting
 
-Caching by content. MD5 is fast and "good enough" when collision-resistance does not matter (caching is not security).
+Caching by content. Paste the same text your program hashes and check that it built the same cache key.
 
 ### Database deduplication
 
-Detecting duplicate documents. MD5 collisions are rare in practice for non-adversarial data.
+Many databases have an MD5 function for spotting duplicate rows. Hash one value here to check that your query hashes exactly the text you think it does.
 
 ### Educational comparison
 
-Demonstrate hash functions: produce MD5 alongside SHA-256 for the same input; show that small input changes produce wildly different hashes (avalanche effect).
+Show a class what a hash does: add a full stop to the text and the whole result changes (the avalanche effect). The Hash Generator gives SHA-256 of the same text.
 
 ## How it works
 
-1. **Choose input type** — String (paste text) or file (drag-and-drop, up to several GB).
-2. **Pick string encoding** — UTF-8 (default), UTF-16, ASCII. Affects bytes hashed.
-3. **Hash** — Web Crypto subtle.digest("MD5", bytes) when available, JS fallback otherwise. Streaming for large files.
-4. **Read output** — 128-bit digest in hex (32 chars) and base64 (24 chars). Copy with one click.
-5. **Compare** — Optional "compare" mode lets you paste a published hash and confirms match/mismatch.
+1. <strong>Choose input type</strong> — Text, Hex or Base64. This decides how your input is turned into bytes.
+2. <strong>Paste the input</strong> — Text is always hashed as UTF-8. Spaces and line breaks count, so one extra blank at the end gives a different hash.
+3. <strong>Choose the output</strong> — Hex unless you pick Base64 in Advanced settings, where you can also ask for uppercase hex.
+4. <strong>Read output</strong> — The digest appears as you type: 32 characters in hex, 24 in Base64. Copy it or download it.
+5. <strong>Compare</strong> — Paste a published MD5 in hex under "Verify a checksum" and the page says Match or No match.
 
 ## Examples
 
-**Input:** "hello" (UTF-8 string)
+<strong>Input:</strong> "hello" (UTF-8 string)
 
-**Output:** 5d41402abc4b2a76b9719d911017c592
-
----
-
-**Input:** "" (empty string)
-
-**Output:** d41d8cd98f00b204e9800998ecf8427e
+<strong>Output:</strong> 5d41402abc4b2a76b9719d911017c592
 
 ---
 
-**Input:** File 50 MB
+<strong>Input:</strong> "Hello World" (UTF-8 string)
 
-**Output:** Computed via streaming in ~1 second on a modern laptop
+<strong>Output:</strong> b10a8db164e0754105b7a99be72e3fe5
+
+---
+
+<strong>Input:</strong> "hello", output as Base64
+
+<strong>Output:</strong> XUFAKrxLKna5cZ2REBfFkg==
 
 ## Frequently asked questions
 
 <details>
-<summary>**Is MD5 secure?**</summary>
+<summary><strong>Is MD5 secure?</strong></summary>
 
 No. MD5 was cryptographically broken in 2004 — collisions can be generated in seconds. NEVER use it for password hashing, certificate signatures, or any security-sensitive context. Use SHA-256 (or stronger) instead.
 
 </details>
 
 <details>
-<summary>**When is MD5 still acceptable?**</summary>
+<summary><strong>When is MD5 still acceptable?</strong></summary>
 
 Non-security use: download checksums, cache keys, ETags, deduplication of non-adversarial data. The legacy ecosystem still uses MD5 in these contexts.
 
 </details>
 
 <details>
-<summary>**Why is the empty-string MD5 always the same?**</summary>
+<summary><strong>Why is the empty-string MD5 always the same?</strong></summary>
 
-Because hash functions are deterministic — same input always produces the same output. The empty-string hash (d41d8cd98f00b204e9800998ecf8427e) is the same on every system.
+Because hash functions are deterministic — same input always produces the same output. The empty-string hash (d41d8cd98f00b204e9800998ecf8427e) is the same on every system. This page shows no hash for an empty box, so you will not see it here.
 
 </details>
 
 <details>
-<summary>**How is MD5 different from SHA-256?**</summary>
+<summary><strong>How is MD5 different from SHA-256?</strong></summary>
 
 Different algorithms; MD5 outputs 128 bits, SHA-256 outputs 256 bits. SHA-256 is currently considered secure; MD5 is not.
 
 </details>
 
 <details>
-<summary>**Are file hashes reliable for huge files?**</summary>
+<summary><strong>Can I hash a file?</strong></summary>
 
-Yes — the implementation streams chunks rather than loading the whole file into memory. Multi-GB files hash without issue.
+Not on this page. The File Hash Calculator does that, for MD5 and the SHA family, and compares the result with a checksum you paste.
 
 </details>
 
 <details>
-<summary>**Is the file uploaded?**</summary>
+<summary><strong>Is my text uploaded?</strong></summary>
 
-No — entirely client-side. Files never leave the browser.
+No. The hash is calculated in your browser, and neither the input nor the result is sent anywhere.
 
 </details>
 
@@ -122,10 +122,10 @@ No — entirely client-side. Files never leave the browser.
 
 ## Try it now
 
-Open MD5 Hash Generator at **[https://ztools.zaions.com/md5-hash-generator](https://ztools.zaions.com/md5-hash-generator)** to use the tool.
+Open MD5 Hash Generator at <strong>[https://ztools.zaions.com/md5-hash-generator](https://ztools.zaions.com/md5-hash-generator)</strong> to use the tool.
 
 [Open the tool ↗](https://ztools.zaions.com/md5-hash-generator)
 
 ---
 
-*Last updated: 2026-05-05 · Author: The ZTools team · [Edit this page on GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/docs/tools/encoding/md5-hash-generator.mdx)*
+<small>Last updated: 2026-12-26 · Author: The ZTools team · [Edit this page on GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/docs/tools/encoding/md5-hash-generator.mdx)</small>

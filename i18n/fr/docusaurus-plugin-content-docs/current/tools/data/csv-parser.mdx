@@ -1,0 +1,133 @@
+---
+id: csv-parser
+title: "Analyseur CSV : lisez un CSV en tableau, JSON ou listes"
+description: "Analysez un CSV collé en tableau, en objets JSON ou en listes. Délimiteur au choix, en-tête, champs entre guillemets, problèmes listés. Séparateur détecté."
+sidebar_label: "Analyseur CSV"
+keywords:
+  - "csv parser"
+  - "csv viewer"
+  - "parse csv online"
+  - "csv to table"
+  - "csv reader"
+  - "csv inspector"
+  - "free csv tool"
+last_update:
+  date: 2026-12-26
+  author: "L’équipe ZTools"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# Analyseur CSV
+
+Un analyseur CSV lit des valeurs séparées par des virgules et en fait des lignes et des colonnes, malgré le désordre des CSV réels : autres délimiteurs, champs entre guillemets qui contiennent des virgules, guillemets échappés, lignes avec trop ou trop peu de colonnes. L’Analyseur CSV de ZTools travaille sur le texte que vous collez, dans votre navigateur. Il détecte le délimiteur (virgule, tabulation, point-virgule, barre verticale), prend la première ligne comme en-tête, compte les lignes dont la largeur ne correspond pas et montre le résultat en tableau, en objets JSON ou en simples tableaux JSON, prêt à copier ou à télécharger en JSON.
+
+<ToolCTA href="https://ztools.zaions.com/csv-parser" toolName="Analyseur CSV" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"Pourquoi mes champs sont-ils mal découpés ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Le plus souvent, le champ contient le délimiteur sans être entre guillemets, ou il contient un saut de ligne. La RFC 4180 demande que les champs avec délimiteur, saut de ligne ou guillemet soient entourés de guillemets doubles ; vérifiez si le fichier source suit cette règle.\"}},{\"@type\":\"Question\",\"name\":\"Comment l’analyseur traite-t-il les guillemets dans un champ entre guillemets ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Selon la RFC 4180, un guillemet double littéral dans un champ entre guillemets s’écrit avec deux guillemets doubles (\\\"\\\" → \\\"). L’analyseur le gère ; si la source échappe avec une barre oblique inverse (\\\\\\\"), ce n’est pas standard et l’analyse peut être fausse.\"}},{\"@type\":\"Question\",\"name\":\"Gère-t-il des fichiers de millions de lignes ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Il n’y a pas de limite de lignes, mais tout est gardé dans la mémoire de votre navigateur ; un très gros fichier devient donc lent. La page ne dessine que les 300 premières lignes pour rester rapide. Pour des millions de lignes, utilisez un analyseur en flux ou un outil d’import de base de données.\"}},{\"@type\":\"Question\",\"name\":\"Et si mon CSV utilise un délimiteur non standard ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Remplacez la détection automatique : choisissez virgule, tabulation, point-virgule, barre verticale ou « Personnalisé », et tapez le délimiteur. L’analyseur gère bien les délimiteurs d’un seul caractère ; ceux de plusieurs caractères demandent un traitement préalable.\"}},{\"@type\":\"Question\",\"name\":\"Gère-t-il le BOM (marque d’ordre des octets) ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Oui. Un BOM UTF-8 au début du texte est retiré. Sans cela, un caractère invisible se cacherait dans le nom de la première colonne.\"}}]}"}</script>
+</head>
+
+## Cas d’utilisation
+
+### Voir vite un CSV sans ouvrir Excel
+
+Collez un export et voyez ses colonnes, son nombre de lignes et ses 300 premières lignes en tableau. Pas de tableur à ouvrir, et rien n’est reformaté au passage : chaque valeur reste du texte, telle quelle.
+
+### Valider un CSV avant de l’importer dans une base de données
+
+Confirmez le nombre de lignes, le nombre de colonnes et les noms d’en-tête, et regardez le badge « irrégulières ». Il repère le CSV de fournisseur auquel il manque une colonne dans certaines lignes, avant que l’import n’échoue à mi-chemin.
+
+### Examiner un CSV aux délimiteurs inhabituels
+
+Les exports européens utilisent souvent des points-virgules, puisque la virgule est le séparateur décimal. D’autres fichiers s’appellent CSV et utilisent des tabulations. L’analyseur reconnaît les deux, et pour le reste, vous pouvez taper le caractère vous-même.
+
+### Contrôler un CSV produit par votre propre code
+
+Vous avez écrit une fonction qui génère du CSV. Collez un échantillon du résultat et voyez s’il s’analyse proprement. Un guillemet non échappé ou un champ manquant se voit ici avant que les utilisateurs ne tombent dessus.
+
+## Comment ça marche
+
+1. <strong>Collez votre CSV</strong> : Le délimiteur est détecté d’après le texte. Choisissez virgule, tabulation, point-virgule, barre verticale ou un caractère à vous si la détection se trompe.
+2. <strong>Dites s’il y a un en-tête</strong> : La première ligne est traitée comme l’en-tête par défaut. Désactivez cette option si votre CSV n’en a pas ; les colonnes s’appellent alors Colonne 1, Colonne 2 et ainsi de suite.
+3. <strong>L’analyseur gère les guillemets et l’échappement</strong> : Un champ entre guillemets peut contenir des délimiteurs, des sauts de ligne et des guillemets échappés ("" dans un champ entre guillemets), comme le décrit la RFC 4180. Le caractère de citation peut aussi être un guillemet simple ou un accent grave.
+4. <strong>Choisissez Tableau, JSON ou Tableaux JSON</strong> : « Tableau » montre des lignes et des colonnes, « JSON » donne un objet par ligne, « Tableaux JSON » un tableau par ligne. La page montre les 300 premières lignes ; « Copier le JSON » et « Télécharger » les prennent toutes.
+5. <strong>Regardez les badges</strong> : Ils montrent le nombre de lignes et de colonnes, le délimiteur trouvé, combien de lignes n’ont pas la bonne largeur (« irrégulières ») et combien de problèmes l’analyseur a rencontrés, par exemple un guillemet non fermé.
+
+## Exemples
+
+<strong>Saisie :</strong>
+
+<pre className="typedSample" lang="en" dir="ltr" translate="no">{"name,age\nAlice,30\nBob,25"}</pre>
+
+<p><strong>Résultat :</strong> <bdi lang="en" dir="ltr" translate="no">{"2 rows, 2 columns, comma. As JSON: [{\"name\":\"Alice\",\"age\":\"30\"},{\"name\":\"Bob\",\"age\":\"25\"}]"}</bdi></p>
+
+---
+
+<strong>Saisie :</strong>
+
+<pre className="typedSample" lang="en" dir="ltr" translate="no">{"name;city\n\"Smith, John\";\"Paris\""}</pre>
+
+<p><strong>Résultat :</strong> <bdi lang="en" dir="ltr" translate="no">{"Semicolon-delimited, quoted fields containing commas handled correctly. Parsed as: name=Smith, John | city=Paris."}</bdi></p>
+
+---
+
+<strong>Saisie :</strong>
+
+<pre className="typedSample" lang="en" dir="ltr" translate="no">{"a,b,c\n1,2\n3,4,5"}</pre>
+
+<p><strong>Résultat :</strong> <bdi lang="en" dir="ltr" translate="no">{"2 rows, 3 columns, 1 ragged: the row \"1,2\" has two values where the header has three."}</bdi></p>
+
+## Questions fréquentes
+
+<details>
+<summary><strong>Pourquoi mes champs sont-ils mal découpés ?</strong></summary>
+
+Le plus souvent, le champ contient le délimiteur sans être entre guillemets, ou il contient un saut de ligne. La RFC 4180 demande que les champs avec délimiteur, saut de ligne ou guillemet soient entourés de guillemets doubles ; vérifiez si le fichier source suit cette règle.
+
+</details>
+
+<details>
+<summary><strong>Comment l’analyseur traite-t-il les guillemets dans un champ entre guillemets ?</strong></summary>
+
+Selon la RFC 4180, un guillemet double littéral dans un champ entre guillemets s’écrit avec deux guillemets doubles ("" → "). L’analyseur le gère ; si la source échappe avec une barre oblique inverse (\\"), ce n’est pas standard et l’analyse peut être fausse.
+
+</details>
+
+<details>
+<summary><strong>Gère-t-il des fichiers de millions de lignes ?</strong></summary>
+
+Il n’y a pas de limite de lignes, mais tout est gardé dans la mémoire de votre navigateur ; un très gros fichier devient donc lent. La page ne dessine que les 300 premières lignes pour rester rapide. Pour des millions de lignes, utilisez un analyseur en flux ou un outil d’import de base de données.
+
+</details>
+
+<details>
+<summary><strong>Et si mon CSV utilise un délimiteur non standard ?</strong></summary>
+
+Remplacez la détection automatique : choisissez virgule, tabulation, point-virgule, barre verticale ou « Personnalisé », et tapez le délimiteur. L’analyseur gère bien les délimiteurs d’un seul caractère ; ceux de plusieurs caractères demandent un traitement préalable.
+
+</details>
+
+<details>
+<summary><strong>Gère-t-il le BOM (marque d’ordre des octets) ?</strong></summary>
+
+Oui. Un BOM UTF-8 au début du texte est retiré. Sans cela, un caractère invisible se cacherait dans le nom de la première colonne.
+
+</details>
+
+## Astuces
+
+- Mettez toujours entre guillemets les champs qui peuvent contenir le délimiteur, un saut de ligne ou un guillemet double ; un générateur qui s’en dispense produit un fichier que les analyseurs lisent mal.
+- Pour des données européennes, attendez-vous à des points-virgules plutôt qu’à des virgules ; le délimiteur détecté est affiché en badge, un coup d’œil suffit.
+- Quand vous générez un CSV, utilisez UTF-8 sans BOM, sauf si le destinataire l’exige (c’est le cas de certains utilisateurs d’Excel).
+- Si le tableau obtenu semble faux, essayez de coller seulement les 5 premières lignes ; le problème se voit en général dans ce petit échantillon.
+
+## Essayer maintenant
+
+Ouvrez Analyseur CSV sur <strong>[https://ztools.zaions.com/fr/csv-parser](https://ztools.zaions.com/fr/csv-parser)</strong> pour utiliser l’outil.
+
+[Ouvrir l’outil ↗](https://ztools.zaions.com/fr/csv-parser)
+
+---
+
+<small>Dernière mise à jour : 2026-12-26 · Auteur : L’équipe ZTools · [Modifier cette page sur GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/fr/docusaurus-plugin-content-docs/current/tools/data/csv-parser.mdx)</small>

@@ -1,24 +1,24 @@
 ---
 id: mock-api
-title: "Mock API Generator — Free Fake REST Endpoint Builder"
-description: "Build mock JSON responses for REST endpoints: define a schema, generate realistic data and copy it as JSON. Runs in your browser, with no signup and no server."
+title: "Mock API Data Generator — Fake JSON for REST Responses"
+description: "Mock JSON for REST responses: pick people, users, products, companies or transactions, take up to 100 records and copy the JSON. Runs in your browser."
 sidebar_label: "Mock API Data Generator"
 keywords:
   - "mock api generator"
-  - "fake rest api online"
+  - "fake api data online"
   - "json mock data"
   - "mock json response"
   - "msw mock generator"
 last_update:
-  date: 2026-05-06
-  author: The ZTools team
+  date: 2026-12-27
+  author: "The ZTools team"
 ---
 
 import ToolCTA from '@site/src/components/ToolCTA';
 
 # Mock API Data Generator
 
-A mock API is a fake server that returns predefined JSON responses for development and testing — letting front-end teams work before the real backend is ready. The ZTools Mock API generator builds the response payload itself: define a JSON schema (fields, types, example values, optional arrays), pick the row count, and the tool fills the structure with realistic faker-style data (names, emails, dates, lorem text, IDs, prices). Output is a JSON document or an array of objects you can paste into a service worker, msw config, json-server seed file, or a static fixture in your test suite.
+A mock API is a fake server that returns prepared JSON while the real backend is still being built, so front-end work can start early. The ZTools Mock API Data Generator makes the JSON, not the server. Pick one of five record types (person, user account, product, company or transaction), choose 1 to 100 records, and you get an array of objects with realistic values from the Faker library: names, emails, prices, dates, UUIDs, addresses. Paste it into a service worker, an msw handler, a json-server file or a test fixture. CSV and SQL INSERT output are there too.
 
 <ToolCTA href="https://ztools.zaions.com/dummy-data" toolName="Mock API Data Generator" kind="browser" />
 
@@ -26,11 +26,11 @@ A mock API is a fake server that returns predefined JSON responses for developme
 
 ### Front-end development before backend is ready
 
-API contract is signed; backend ETA is two weeks. Generate the expected JSON structure with realistic data, paste into msw, build the UI against it.
+The backend is two weeks away. Generate a list of user accounts or products, return it from an msw handler, and build the screens against it. Rename the keys to match your own contract.
 
 ### Storybook fixtures
 
-Each story needs sample props. A mock generator gives consistent, realistic data without hand-typing 30 user objects.
+Each story needs sample props. Generate 20 products with a fixed seed, save the file, and every story shows the same list without anyone typing it.
 
 ### Unit-test seeds
 
@@ -38,90 +38,90 @@ Tests need predictable data. Generate once, save as a JSON fixture, import every
 
 ### Demo / sales presentations
 
-A live demo needs a populated UI. Mock data avoids embarrassing empty states without using real customer data.
+A live demo needs a populated screen. Mock data fills it without showing a real customer.
 
 ## How it works
 
-1. **Define schema** — Add fields (name, email, age, isActive, createdAt). Pick a type (string, number, boolean, date, enum, nested object, array of objects).
-2. **Pick generators** — Each field can use a generator: full-name, email, lorem-paragraph, integer-range, date-range, uuid, sequential-id, or fixed value.
-3. **Set count** — Generate 1, 10, 100, or 10,000 rows. Output is an array of objects matching the schema.
-4. **Copy JSON** — One-click copy. Or download as .json. Use directly in msw, json-server, mirage, or as a static fixture.
+1. <strong>Choose a data type</strong> — Person, user account, product, company or transaction. The fields each one has are listed under the Generate button. They are fixed; you can't add your own.
+2. <strong>Set a seed if you need one</strong> — Under Advanced settings, type a number such as 42. The same seed, type and count give the same data every time. Leave it blank for new data on each press.
+3. <strong>Set count</strong> — From 1 to 100 records. The result is always an array of objects, even for one record.
+4. <strong>Copy JSON</strong> — Copy the result or download it as a .json file. Minify JSON, under Advanced settings, puts it on one line.
 
 ## Examples
 
-**Input:** Schema: \{ id: uuid, name: full-name, email: email, age: integer 18-65 \}; count 3
+<strong>Input:</strong> Person, 1 record, seed 42, JSON
 
-**Output:** Output: [\{id:"a1...", name:"Jane Cooper", email:"jcooper@example.com", age:34\}, ...] — three randomly-generated user records.
-
----
-
-**Input:** Nested: \{ user: \{ id, name \}, posts: array of \{ title, body \} size 2 \}
-
-**Output:** Each top-level row contains a user object and an array of two post objects — matches a typical "user with relations" API response.
+<strong>Output:</strong> [\{ "id": "0d9b0fd3-…", "firstName": "Nikita", "lastName": "Crist", "email": "Nikita_Crist44@example.com", "phone": "292.735.5197 x98590", … \}], then avatar, birthDate and an address object
 
 ---
 
-**Input:** Sequential IDs from 1
+<strong>Input:</strong> Nested data in a person or company
 
-**Output:** Useful when test code assumes incrementing IDs. Toggle "sequential" instead of "uuid".
+<strong>Output:</strong> The address is an object of its own: "address": \{ "street": "83251 Beech Road", "city": "Salem", "state": "Georgia", "zipCode": "87770", "country": "Guadeloupe" \}. The other three types are flat.
+
+---
+
+<strong>Input:</strong> Record IDs
+
+<strong>Output:</strong> Every record gets a UUID, such as 5fb9220d-9b0f-4d32-a248-6492457c3890. There are no 1, 2, 3 IDs; number the rows yourself if a test needs them.
 
 ## Frequently asked questions
 
 <details>
-<summary>**Is this a mock server or just a generator?**</summary>
+<summary><strong>Is this a mock server or just a generator?</strong></summary>
 
-Generator. Output is a JSON document. To serve it as an HTTP API, paste into msw (in-browser), json-server (Node), or mockoon. The generator gets you 80% of the way; the server piece is one extra step.
-
-</details>
-
-<details>
-<summary>**How realistic is the data?**</summary>
-
-Names from common Western lists; emails follow firstname.lastname@example.com pattern; dates within a configurable range. Realistic for dev/demo; not statistically representative of any real population.
+A generator. You get a JSON document. To serve it over HTTP, put it in msw (in the browser), json-server (Node) or Mockoon.
 
 </details>
 
 <details>
-<summary>**Can I seed for reproducibility?**</summary>
+<summary><strong>How realistic is the data?</strong></summary>
 
-Yes — provide a seed; same seed + same schema = same output. Useful for tests where consistency matters.
-
-</details>
-
-<details>
-<summary>**Does it support GraphQL?**</summary>
-
-JSON only. For GraphQL, use the JSON output as a resolver mock — schema-aware GraphQL mocking needs a tool like @graphql-tools/mock.
+Good enough for a screen or a demo. Names, street addresses and phone numbers follow US English patterns, but state, ZIP and country are picked separately, so an address in Georgia can end in Guadeloupe.
 
 </details>
 
 <details>
-<summary>**Privacy?**</summary>
+<summary><strong>Can I seed for reproducibility?</strong></summary>
 
-All generation in the browser. The schema and generated data never leave your device.
+Yes. Enter a number as the seed under Advanced settings. Dates are pinned too: with a seed they are counted from 1 January 2020, so the file stays identical next month.
 
 </details>
 
 <details>
-<summary>**Faker.js compatibility?**</summary>
+<summary><strong>Does it support GraphQL?</strong></summary>
 
-Generator names align with Faker.js where possible (name.fullName, internet.email, lorem.paragraph). Migrating to Faker later is a search-replace.
+The output is plain JSON. You can return it from a GraphQL resolver, but for mocks built from your schema use a tool such as @graphql-tools/mock.
+
+</details>
+
+<details>
+<summary><strong>Privacy?</strong></summary>
+
+Yes. The records are made in your browser and are not uploaded or stored.
+
+</details>
+
+<details>
+<summary><strong>Does it use Faker.js?</strong></summary>
+
+Yes, @faker-js/faker. If you later need your own fields, call the same functions in your code, such as faker.person.firstName() or faker.commerce.productName().
 
 </details>
 
 ## Tips
 
-- Define the schema once, reuse across tests. A 30-line schema beats 200 lines of hand-written fixtures.
-- Use sequential IDs (1, 2, 3) when assertions reference IDs; use UUIDs when uniqueness across runs matters.
-- For demo screenshots, generate names from a wide cultural pool — single-locale data looks artificial.
+- Write the seed next to the fixture. Anyone on the team can then make the same file again.
+- Every email ends in example.com, example.org or example.net. Those domains are kept for samples, so a test run can't write to a real person.
+- For screenshots, change a few names by hand if your product has users outside the US. All names come from an English list.
 - Pair with msw (Mock Service Worker) to serve mocks during front-end dev without standing up a Node server.
 
 ## Try it now
 
-Open Mock API Data Generator at **[https://ztools.zaions.com/dummy-data](https://ztools.zaions.com/dummy-data)** to use the tool.
+Open Mock API Data Generator at <strong>[https://ztools.zaions.com/dummy-data](https://ztools.zaions.com/dummy-data)</strong> to use the tool.
 
 [Open the tool ↗](https://ztools.zaions.com/dummy-data)
 
 ---
 
-*Last updated: 2026-05-06 · Author: The ZTools team · [Edit this page on GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/docs/tools/generator/mock-api.mdx)*
+<small>Last updated: 2026-12-27 · Author: The ZTools team · [Edit this page on GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/docs/tools/generator/mock-api.mdx)</small>

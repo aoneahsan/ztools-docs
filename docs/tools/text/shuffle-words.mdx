@@ -1,7 +1,7 @@
 ---
 id: shuffle-words
 title: "Shuffle Words — Random Word Reordering (Free)"
-description: "Randomise the word order of any text using Fisher–Yates shuffle. Useful for poetry, language games, and randomness demos. Paste a line and reshuffle."
+description: "Randomise the word order of any text using Fisher–Yates shuffle. Useful for poetry, language games, and randomness demos. Paste a line and press Shuffle again."
 sidebar_label: "Shuffle Words"
 keywords:
   - "shuffle words"
@@ -11,15 +11,15 @@ keywords:
   - "word permutation"
   - "random sentence shuffle"
 last_update:
-  date: 2026-05-06
-  author: The ZTools team
+  date: 2026-12-26
+  author: "The ZTools team"
 ---
 
 import ToolCTA from '@site/src/components/ToolCTA';
 
 # Shuffle Words
 
-A word shuffler randomises the order of words in a text using a uniform-random permutation algorithm (Fisher–Yates / Knuth shuffle). Practical applications include surrealist/found poetry, "exquisite corpse"-style writing games, language-learning vocabulary drills, prompts for creative writing, generating word-cloud input, and fairness/randomness demonstrations. The ZTools Shuffle Words tool uses crypto.getRandomValues() (when available) for cryptographically-strong randomness; otherwise falls back to Math.random(). Punctuation and case are preserved per word, so the output reads as recognisable words even when the order is meaningless.
+A word shuffler randomises the order of words in a text using a random permutation algorithm (Fisher–Yates / Knuth shuffle). Practical applications include surrealist/found poetry, writing games, language-learning drills, prompts for creative writing, and randomness demonstrations. The ZTools Shuffle Words tool runs on a numbered seed: press Shuffle for the next arrangement, or type a seed to get an earlier one back. It can shuffle the whole text or each line on its own. Words keep their letters and capitals, so the output reads as recognisable words even when the order is meaningless.
 
 <ToolCTA href="https://ztools.zaions.com/shuffle-words" toolName="Shuffle Words" kind="browser" />
 
@@ -27,7 +27,7 @@ A word shuffler randomises the order of words in a text using a uniform-random p
 
 ### Surrealist / found poetry
 
-Take a paragraph from a book, shuffle the words, see what unexpected meanings emerge. The Dadaists invented this in 1916; Tristan Tzara's "How to Make a Dadaist Poem" is the founding recipe.
+Take a paragraph from a book, shuffle the words, see what unexpected meanings emerge. Tristan Tzara described the paper version in 1920: his "To Make a Dadaist Poem" has you cut up a newspaper article and draw the words from a bag.
 
 ### Vocabulary learning drills
 
@@ -43,68 +43,68 @@ Teaching probability or PRNG concepts: shuffle the same sentence repeatedly, obs
 
 ## How it works
 
-1. **Paste text** — Plain text. Multi-paragraph supported; choose to shuffle within each paragraph or across the entire input.
-2. **Pick algorithm** — Fisher–Yates (uniform random — default) or "weighted" (preserve some structure).
-3. **Generate** — Each shuffle produces a different result; click again for another permutation.
-4. **Preserve options** — Toggle: keep punctuation attached to words, preserve sentence-final period, lowercase all (or restore initial caps after shuffle).
+1. <strong>Paste text</strong> — Plain text of any length. The result appears straight away beside your text and updates as you type.
+2. <strong>Choose the scope</strong> — In Advanced settings: Whole text (default) lets words move anywhere; Each line keeps every word on its own line.
+3. <strong>Shuffle</strong> — Each press moves to the next seed and gives a new order. The current seed is shown beside the button.
+4. <strong>Set punctuation and spaces</strong> — "Keep punctuation attached" is on, so "dog." stays "dog."; switch it off to leave commas and periods in place. "Collapse extra spaces" tidies runs of spaces.
 
 ## Examples
 
-**Input:** "The quick brown fox jumps over the lazy dog."
+<strong>Input:</strong> "The quick brown fox jumps over the lazy dog."
 
-**Output:** "jumps fox lazy The dog quick over brown the." (one of 9! ≈ 362,880 possible permutations).
-
----
-
-**Input:** Long paragraph, shuffle within each sentence
-
-**Output:** Sentence boundaries preserved; only word order within each sentence randomised — more readable but still surreal.
+<strong>Output:</strong> "lazy brown the quick jumps dog. fox The over" with seed 1. It is one of 9! = 362,880 possible orders.
 
 ---
 
-**Input:** Same input run 5 times
+<strong>Input:</strong> The same sentence, "Keep punctuation attached" off
 
-**Output:** Five distinct permutations; probability of repeating one is vanishingly small at sentence length ≥ 7 words.
+<strong>Output:</strong> "lazy brown the quick jumps dog fox The over." The period stays at the end while the words move.
+
+---
+
+<strong>Input:</strong> Same input run 5 times
+
+<strong>Output:</strong> Five different orders almost every time; with nine words, the chance of any repeat is tiny.
 
 ## Frequently asked questions
 
 <details>
-<summary>**How random is the shuffle?**</summary>
+<summary><strong>How random is the shuffle?</strong></summary>
 
-Fisher–Yates with crypto.getRandomValues() gives a uniform random permutation indistinguishable from true randomness for practical purposes. Math.random() (fallback) is good enough for non-cryptographic use.
-
-</details>
-
-<details>
-<summary>**Why does my paragraph keep the period at the end?**</summary>
-
-Optional: "preserve sentence-final period" treats the trailing "." as attached to whatever word ends up last, so output still reads as a sentence. Disable to shuffle punctuation freely.
+Fisher–Yates gives every position a fair chance, driven by a small seeded random number generator. That is plenty for games, writing and teaching. It is not meant for security or for draws with money at stake.
 
 </details>
 
 <details>
-<summary>**Can I shuffle while keeping noun-verb-noun structure?**</summary>
+<summary><strong>Why is there a period in the middle of the result?</strong></summary>
+
+Punctuation travels with its word by default, so "dog." keeps its period wherever it lands. Switch "Keep punctuation attached" off and the marks stay where they were while only the words move.
+
+</details>
+
+<details>
+<summary><strong>Can I shuffle while keeping noun-verb-noun structure?</strong></summary>
 
 No — that requires part-of-speech tagging beyond what the tool does. For structured shuffling, use a constrained-grammar generator like Tracery.
 
 </details>
 
 <details>
-<summary>**Does it preserve newlines?**</summary>
+<summary><strong>Does it preserve newlines?</strong></summary>
 
-Yes — paragraph boundaries are respected. Shuffle within paragraphs or across them; you choose.
-
-</details>
-
-<details>
-<summary>**Will the same text always give the same shuffle?**</summary>
-
-No — each click rerolls. If you need reproducibility, paste-shuffle-copy quickly; or use a seeded PRNG (not exposed in this tool).
+Yes — line breaks stay where they are. With Whole text, words can move from one line to another; with Each line, they cannot.
 
 </details>
 
 <details>
-<summary>**How is this different from shuffle-letters?**</summary>
+<summary><strong>Will the same text always give the same shuffle?</strong></summary>
+
+With the same seed and options, yes. Shuffle moves to the next seed; type an earlier number in the Seed box to see that order again.
+
+</details>
+
+<details>
+<summary><strong>How is this different from shuffle-letters?</strong></summary>
 
 Words shuffles whole tokens; letters shuffles individual characters. Wildly different output texture.
 
@@ -115,15 +115,15 @@ Words shuffles whole tokens; letters shuffles individual characters. Wildly diff
 - For poetry, shuffle short paragraphs (3–5 sentences) — long inputs are too random to feel meaningful.
 - Run multiple shuffles and pick the one that sparks an idea; rejection sampling beats accepting the first output.
 - Pair with a grammar pass after editing to turn surrealist output into publishable verse.
-- For language learning, target intermediate-difficulty sentences (10–15 words) — too short is trivial; too long is intractable.
+- For language learning, use sentences of 10–15 words — shorter ones are too easy and longer ones turn into guesswork.
 - Combine with shuffle-lines for two-axis randomness.
 
 ## Try it now
 
-Open Shuffle Words at **[https://ztools.zaions.com/shuffle-words](https://ztools.zaions.com/shuffle-words)** to use the tool.
+Open Shuffle Words at <strong>[https://ztools.zaions.com/shuffle-words](https://ztools.zaions.com/shuffle-words)</strong> to use the tool.
 
 [Open the tool ↗](https://ztools.zaions.com/shuffle-words)
 
 ---
 
-*Last updated: 2026-05-06 · Author: The ZTools team · [Edit this page on GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/docs/tools/text/shuffle-words.mdx)*
+<small>Last updated: 2026-12-26 · Author: The ZTools team · [Edit this page on GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/docs/tools/text/shuffle-words.mdx)</small>

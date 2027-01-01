@@ -1,0 +1,133 @@
+---
+id: diff-merger
+title: "テキストの差分 — 2 つの版をオンラインで比較、無料"
+description: "2 つのテキストを、行ごと、または単語ごとに比較。追加、削除、変更された部分を左右に並べて、または 1 列で表示し、違いを差分としてコピーできます。"
+sidebar_label: "テキストの差分"
+keywords:
+  - "diff viewer online"
+  - "compare two texts online"
+  - "text diff online"
+  - "word by word diff"
+  - "side by side text comparison"
+last_update:
+  date: 2026-12-27
+  author: "ZTools チーム"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# テキストの差分
+
+差分ツールは、テキストの 2 つの版を表示し、違う部分に印を付けます。1 つにまとめるときに、どちらを残すかを決める助けになります。ZTools の「テキストの差分」は、元のテキストと変更後のテキストをブラウザー内で比較します。変更された行は左右に並び、変わった単語に印が付きます。1 列の表示や、単語ごとの比較にも切り替えられます。コード、設定、JSON、YAML、文章など、プレーンテキストなら何でも使えます。まとめた版を自動で書くことはありません。違いを見ながら、自分で編集してください。
+
+<ToolCTA href="https://ztools.zaions.com/diff-merger" toolName="テキストの差分" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"JSON や YAML の意味を理解して比較しますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"いいえ、テキストとして比較します。同じ JSON でも、キーの順序が違えば変更として表示されます。無関係な違いを減らすには、先に両方のファイルを同じ形に整えましょう。たとえば JSON フォーマッターを使います。\"}},{\"@type\":\"Question\",\"name\":\"2 つのテキストを自動でまとめてくれますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"いいえ。違いを表示して書き出すところまでで、まとめた版は自分のエディターで書きます。ボタンでマージしたいなら、VS Code のマージエディターか git mergetool を使ってください。\"}},{\"@type\":\"Question\",\"name\":\"書き出した差分を git apply で適用できますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"はい、ファイル名を直せば使えます。無視する設定をすべてオフにして、行ごとに比較してください。最初の 2 行には a/file.txt と b/file.txt とあるので、両方の file.txt を自分のパスに書き換えます。patch コマンドなら、書き換えずに使えます：patch notes.txt \\u003c changes.diff。\"}},{\"@type\":\"Question\",\"name\":\"2 つのテキストがまったく違うとどうなりますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"すべての行が、変更として並びます。正しい結果ですが、あまり参考にはなりません。\"}},{\"@type\":\"Question\",\"name\":\"空白の違いを無視できますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"はい。「詳細設定」で「空白を無視」「大文字と小文字を区別しない」「空行を無視」をオンにします。改行の位置が変わった文章では、単語ごとの比較も使いましょう。\"}},{\"@type\":\"Question\",\"name\":\"プライバシーは守られますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"比較はすべてブラウザー内で行われます。貼り付けた内容はアップロードされません。\"}}]}"}</script>
+</head>
+
+## 使いどころ
+
+### Git のマージの競合を理解する
+
+競合の両側をそれぞれの欄に貼り付け、どの単語が違うかを見ましょう。そのあと、エディターで正しい行を残し、競合のマーカーを消します。
+
+### 2 つの設定ファイルをまとめる
+
+2 人のエンジニアが、同じ .eslintrc を別々に編集した。2 つのファイルを比べて、それぞれが加えたものを確かめておけば、まとめるときに何も失われません。
+
+### 2 つの API の仕様を比べる
+
+OpenAPI の v1 と v2 を比べて、変わったもの、消えたもの、名前が変わったものを確かめましょう。非推奨のお知らせを出す前に便利です。
+
+### 1 つの文書の 2 つの修正版を比べる
+
+2 人が同じ文書を直したとき。それぞれの版を単語ごとに比べて、意見が分かれている所を確かめてから、1 つの文章に決めましょう。
+
+## 仕組み
+
+1. <strong>両方のテキストを貼り付ける</strong>：最初の版を「オリジナル」に、次の版を「変更後」に貼り付けます。「左右を入れ替える」で逆にできます。
+2. <strong>差分が表示される</strong>：Git と同じ Myers の差分アルゴリズムで、行ごとに対応させます。追加、削除、変更された行は色分けされます。
+3. <strong>比較のしかたを変える</strong>：「詳細設定」で、行ごとか単語ごとか、左右に並べるか 1 列にするかを選びます。空白、大文字と小文字、空行の違いを無視することもできます。
+4. <strong>差分をコピーするかダウンロードする</strong>：「差分をコピー」を押すと、すべての行の先頭にスペース、+、- のどれかが付きます。「ダウンロード」では、同じテキストを changes.diff として保存します。元の 2 つのテキストは変わりません。
+
+## 例
+
+<strong>入力：</strong>
+
+<pre className="typedSample" lang="en" dir="ltr" translate="no">{"Left: line A, line B, line C\nRight: line A, line B-edit, line C"}</pre>
+
+<p><strong>出力：</strong> <bdi lang="en" dir="ltr" translate="no">{"Line B is marked as changed, with \"-edit\" highlighted on the right. The badges read 1 added, 1 removed, 2 unchanged."}</bdi></p>
+
+---
+
+<p><strong>入力：</strong> <bdi lang="en" dir="ltr" translate="no">{"Original: Ship on Monday. Changed: Ship on Friday. Compared by words"}</bdi></p>
+
+<p><strong>出力：</strong> <bdi lang="en" dir="ltr" translate="no">{"Ship on, then Monday struck through in red and Friday in green. 1 added, 1 removed."}</bdi></p>
+
+---
+
+<p><strong>入力：</strong> <bdi lang="en" dir="ltr" translate="no">{"Original: ABC. Changed: abc. \"Ignore case\" on"}</bdi></p>
+
+<p><strong>出力：</strong> <bdi lang="en" dir="ltr" translate="no">{"\"No differences (with the active ignore options) — the two texts match.\""}</bdi></p>
+
+## よくある質問
+
+<details>
+<summary><strong>JSON や YAML の意味を理解して比較しますか？</strong></summary>
+
+いいえ、テキストとして比較します。同じ JSON でも、キーの順序が違えば変更として表示されます。無関係な違いを減らすには、先に両方のファイルを同じ形に整えましょう。たとえば JSON フォーマッターを使います。
+
+</details>
+
+<details>
+<summary><strong>2 つのテキストを自動でまとめてくれますか？</strong></summary>
+
+いいえ。違いを表示して書き出すところまでで、まとめた版は自分のエディターで書きます。ボタンでマージしたいなら、VS Code のマージエディターか git mergetool を使ってください。
+
+</details>
+
+<details>
+<summary><strong>書き出した差分を git apply で適用できますか？</strong></summary>
+
+はい、ファイル名を直せば使えます。無視する設定をすべてオフにして、行ごとに比較してください。最初の 2 行には a/file.txt と b/file.txt とあるので、両方の file.txt を自分のパスに書き換えます。patch コマンドなら、書き換えずに使えます：patch notes.txt &lt; changes.diff。
+
+</details>
+
+<details>
+<summary><strong>2 つのテキストがまったく違うとどうなりますか？</strong></summary>
+
+すべての行が、変更として並びます。正しい結果ですが、あまり参考にはなりません。
+
+</details>
+
+<details>
+<summary><strong>空白の違いを無視できますか？</strong></summary>
+
+はい。「詳細設定」で「空白を無視」「大文字と小文字を区別しない」「空行を無視」をオンにします。改行の位置が変わった文章では、単語ごとの比較も使いましょう。
+
+</details>
+
+<details>
+<summary><strong>プライバシーは守られますか？</strong></summary>
+
+比較はすべてブラウザー内で行われます。貼り付けた内容はアップロードされません。
+
+</details>
+
+## ヒント
+
+- Git の競合では、&lt;&lt;&lt;&lt;&lt;&lt;&lt; と ======= の間を一方の欄に、======= と &gt;&gt;&gt;&gt;&gt;&gt;&gt; の間をもう一方の欄に貼り付けましょう。
+- 版が 3 つあるときは、修正版を 1 つずつ元のテキストと比べましょう。修正版どうしの違いだけでなく、それぞれの人が何を変えたかがわかります。
+- 左右それぞれ 2,000 行まで比較できます。もっと長いファイルは、区切りごとに分けて比べるか、KDiff3 や Beyond Compare などのデスクトップのツールを使いましょう。
+- コードをまとめたあとは、フォーマッターとテストを実行しましょう。テキストとしてきれいにまとまっても、意味の誤りが入ることがあります。
+
+## 今すぐ試す
+
+<strong>[https://ztools.zaions.com/ja/diff-merger](https://ztools.zaions.com/ja/diff-merger)</strong>でテキストの差分を開いて使います。
+
+[ツールを開く ↗](https://ztools.zaions.com/ja/diff-merger)
+
+---
+
+<small>最終更新：2026-12-27 · 執筆：ZTools チーム · [このページを GitHub で編集](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/ja/docusaurus-plugin-content-docs/current/tools/data/diff-merger.mdx)</small>

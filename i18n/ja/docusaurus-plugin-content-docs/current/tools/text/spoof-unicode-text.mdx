@@ -1,0 +1,133 @@
+---
+id: spoof-unicode-text
+title: "Unicode そっくり文字変換 — 似た文字への置き換え（無料）"
+description: "ラテン文字を、主にキリル文字の、見た目の似た Unicode の文字に置き換え、それぞれのコードポイントを表示。ホモグリフ攻撃の研究と実演用です。倫理を守って使ってください。"
+sidebar_label: "Unicode そっくり文字変換"
+keywords:
+  - "unicode spoof"
+  - "homoglyph generator"
+  - "lookalike text"
+  - "idn homograph"
+  - "confusable text"
+  - "unicode confusables"
+last_update:
+  date: 2026-12-27
+  author: "ZTools チーム"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# Unicode そっくり文字変換
+
+Unicode の「スプーフィング」や「ホモグリフの置き換え」は、ラテン文字を、別の文字体系のほとんど同じ形の文字に入れ替えることです。たとえば、ラテン文字の「a」（U+0061）をキリル文字の「а」（U+0430）に、「o」（U+006F）をキリル文字の「о」（U+043E）に、「Y」（U+0059）をギリシャ文字の「Υ」（U+03A5）に替えます。目には同じに見えますが、中身は別の文字列です。セキュリティの研究者や教育者が、IDN（国際化ドメイン名）のホモグラフ攻撃、フィッシングの危険、ソフトウェアでの紛らわしい Unicode の検出を説明するために使います。ZTools のこのツールは、研究、啓発、テストのためのもので、悪意を持って人をだますためのものではありません。実際の利用者をだますために使わないでください。
+
+<ToolCTA href="https://ztools.zaions.com/spoof-unicode-text" toolName="Unicode そっくり文字変換" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"使っても違法ではありませんか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"ツールそのものは合法です。出力を使って人をだますこと（フィッシング、詐欺）は、ほとんどの法域で違法です（米国の CFAA や、各国のコンピューター不正使用法など）。研修、研究、セキュリティのテスト、啓発だけに使ってください。\"}},{\"@type\":\"Question\",\"name\":\"キリル文字の а が、ラテン文字の a と同じに見えるのはなぜですか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"どちらの文字体系もギリシャ文字を祖先に持ち、書体デザイナーがこれらの文字を同じ形に描くからです。それでも、別のアルファベットに属するので、Unicode では別々の文字とされ、ソフトウェアには 2 つの違う文字に見えます。\"}},{\"@type\":\"Question\",\"name\":\"自分のアプリでホモグリフ攻撃を見つけるには、どうすればよいですか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Unicode UTS #39 の紛らわしい文字（confusables）のデータを使い、文字体系の混ざった名前に印を付けてください。ドメインでは、Punycode の形を比べます。Python の confusable_homoglyphs のようなライブラリが、その一部を実装しています。\"}},{\"@type\":\"Question\",\"name\":\"ホモグリフの URL に、ブラウザーは警告を出しますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"多くの場合は気づけます。Chrome、Firefox、Safari は、文字体系の混ざったドメインの多くを Punycode（「xn--...」）で表示し、Chrome はキリル文字のそっくりな文字だけでできた名前も調べます。規則はブラウザーによって違い、すべてを防げるわけではないので、アドレスは自分でも確かめてください。\"}},{\"@type\":\"Question\",\"name\":\"絵文字に置き換えられないのはなぜですか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"絵文字は、文字の形ではなく絵だからです。このツールが置き換えるのは、文字と数字だけです。\"}},{\"@type\":\"Question\",\"name\":\"スマートフォンでも使えますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"はい、スマートフォンのブラウザーで使えます。置き換え後のテキストは普通の Unicode なので、ほかのアプリにもコピーできます。ただし、どのくらい似て見えるかは、そのアプリのフォント次第です。\"}}]}"}</script>
+</head>
+
+## 使いどころ
+
+### セキュリティの研修と啓発の実演
+
+「раураl.com」（キリル文字の「р」「а」「у」）が「paypal.com」ではない理由を、同僚に見せられます。フィッシングは、こうしたそっくりな文字列で人をだまします。スライドの注意書きより、目の前の実演のほうが記憶に残ります。
+
+### フィッシング対策の研究
+
+URL フィルター、メールゲートウェイ、ブランド保護ツールの、ホモグリフ検出のルールを確かめるテスト用の文字列を作れます。
+
+### ユーザー名のなりすましのテスト
+
+そっくりな文字を正規化するサービスも、しないサービスもあります。管理者やスタッフのユーザー名に似せたホモグリフの名前を、自分のサービスが許していないかを確かめ、許しているなら直しましょう。
+
+### バグバウンティとペネトレーションテスト
+
+許可を得たペネトレーションテストだけで使ってください。アプリの本人確認の比較が、バイト単位か正規化されたものかを調べ、対応表のコードポイントを報告書にコピーできます。
+
+## 仕組み
+
+1. <strong>テキストを入力するか貼り付ける</strong>：試すだけなら、「サンプルを読み込む」と 4 つの例（ドメイン、メールアドレス、ログイン URL、数字）があります。
+2. <strong>スタイルを選ぶ</strong>：「ホモグリフ」は、文字をキリル文字やギリシャ文字のそっくりな文字に替えます。「全角」（ａｂｃ）と「丸囲み」（ⓐⓑⓒ）は飾りで、簡単に見分けがつきます。
+3. <strong>強さを決める</strong>：100% では、そっくりな文字のあるものがすべて置き換わります。「詳細設定」で下げると、ランダムに選ばれた一部だけになり、「ランダムに選び直す」を押すと、別の組み合わせになります。
+4. <strong>対応表を確かめる</strong>：元のテキストと置き換え後のテキストが並びます。その下に、文字ごとに、そっくりな文字と両方のコードポイントが、U+0061 → U+0430 のように表示されます。結果はコピーかダウンロードができます。
+
+## 例
+
+<p><strong>入力：</strong> <bdi lang="en" dir="ltr" translate="no">{"\"paypal\" — Homoglyph, 100%"}</bdi></p>
+
+<p><strong>出力：</strong> <bdi lang="en" dir="ltr" translate="no">{"\"раураӏ\" — six Cyrillic letters: р, а, у, р, а and ӏ."}</bdi></p>
+
+---
+
+<p><strong>入力：</strong> <bdi lang="en" dir="ltr" translate="no">{"\"admin\" — Homoglyph, 100%"}</bdi></p>
+
+<p><strong>出力：</strong> <bdi lang="en" dir="ltr" translate="no">{"\"аdmіn\" — \"a\" and \"i\" are now Cyrillic; d, m and n are unchanged."}</bdi></p>
+
+---
+
+<p><strong>入力：</strong> <bdi lang="en" dir="ltr" translate="no">{"\"google.com\" — domain-spoofing demo"}</bdi></p>
+
+<p><strong>出力：</strong> <bdi lang="en" dir="ltr" translate="no">{"\"ɡооɡӏе.соm\" — 8 characters replaced. The \"ɡ\" is U+0261, a phonetic letter, and can look slightly different from g in some fonts."}</bdi></p>
+
+## よくある質問
+
+<details>
+<summary><strong>使っても違法ではありませんか？</strong></summary>
+
+ツールそのものは合法です。出力を使って人をだますこと（フィッシング、詐欺）は、ほとんどの法域で違法です（米国の CFAA や、各国のコンピューター不正使用法など）。研修、研究、セキュリティのテスト、啓発だけに使ってください。
+
+</details>
+
+<details>
+<summary><strong>キリル文字の а が、ラテン文字の a と同じに見えるのはなぜですか？</strong></summary>
+
+どちらの文字体系もギリシャ文字を祖先に持ち、書体デザイナーがこれらの文字を同じ形に描くからです。それでも、別のアルファベットに属するので、Unicode では別々の文字とされ、ソフトウェアには 2 つの違う文字に見えます。
+
+</details>
+
+<details>
+<summary><strong>自分のアプリでホモグリフ攻撃を見つけるには、どうすればよいですか？</strong></summary>
+
+Unicode UTS #39 の紛らわしい文字（confusables）のデータを使い、文字体系の混ざった名前に印を付けてください。ドメインでは、Punycode の形を比べます。Python の confusable_homoglyphs のようなライブラリが、その一部を実装しています。
+
+</details>
+
+<details>
+<summary><strong>ホモグリフの URL に、ブラウザーは警告を出しますか？</strong></summary>
+
+多くの場合は気づけます。Chrome、Firefox、Safari は、文字体系の混ざったドメインの多くを Punycode（「xn--...」）で表示し、Chrome はキリル文字のそっくりな文字だけでできた名前も調べます。規則はブラウザーによって違い、すべてを防げるわけではないので、アドレスは自分でも確かめてください。
+
+</details>
+
+<details>
+<summary><strong>絵文字に置き換えられないのはなぜですか？</strong></summary>
+
+絵文字は、文字の形ではなく絵だからです。このツールが置き換えるのは、文字と数字だけです。
+
+</details>
+
+<details>
+<summary><strong>スマートフォンでも使えますか？</strong></summary>
+
+はい、スマートフォンのブラウザーで使えます。置き換え後のテキストは普通の Unicode なので、ほかのアプリにもコピーできます。ただし、どのくらい似て見えるかは、そのアプリのフォント次第です。
+
+</details>
+
+## ヒント
+
+- 置き換えた文字列を共有するときは、必ずそのことを伝えましょう。人を誤解させるために使ってはいけません。
+- 実演では、テキストの横に対応表を見せましょう。U+0061 が U+0430 に変わるのを見るほうが、注意の言葉より心に残ります。
+- ユーザー名を受け付けるアプリなら、登録のときに NFKC で正規化し、文字体系の混在も検出しましょう。
+- ブランドを守るには、DNStwist などのツールで、自社の商標に似た IDN の登録を見張りましょう。ホモグリフを使ったドメインの占拠はよくあります。
+- 「ホモグリフ」のスタイルでは、数字はそのまま残ります。同じ形の数字を持つ文字体系が、ほかにないからです。
+
+## 今すぐ試す
+
+<strong>[https://ztools.zaions.com/ja/spoof-unicode-text](https://ztools.zaions.com/ja/spoof-unicode-text)</strong>でUnicode そっくり文字変換を開いて使います。
+
+[ツールを開く ↗](https://ztools.zaions.com/ja/spoof-unicode-text)
+
+---
+
+<small>最終更新：2026-12-27 · 執筆：ZTools チーム · [このページを GitHub で編集](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/ja/docusaurus-plugin-content-docs/current/tools/text/spoof-unicode-text.mdx)</small>

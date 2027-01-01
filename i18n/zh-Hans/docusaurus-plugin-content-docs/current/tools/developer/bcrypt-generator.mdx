@@ -1,0 +1,142 @@
+---
+id: bcrypt-generator
+title: "Bcrypt 生成器：为一个密码或整个列表生成哈希"
+description: "用 4 到 16 轮的盐轮数生成 bcrypt 哈希，可按每行一条处理列表，逐个验证结果，并导出 CSV。在你的浏览器中运行。"
+sidebar_label: "Bcrypt 生成器"
+keywords:
+  - "bcrypt generator"
+  - "bcrypt hash online"
+  - "bcrypt password hash"
+  - "bcrypt hash list"
+  - "bcrypt salt rounds"
+  - "password hash generator"
+  - "bcrypt cost factor"
+  - "hash password online"
+last_update:
+  date: 2026-12-27
+  author: "ZTools 团队"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# Bcrypt 生成器
+
+Bcrypt 生成器把密码或字符串变成 bcrypt 哈希，这是一种有意放慢、加了盐的单向值，目的是让被盗的数据库无法还原出密码。ZTools 的 Bcrypt 生成器完全在你的浏览器中运行 bcryptjs：选择 4 到 16 之间的盐轮数，为一个字符串或每行一条的列表生成哈希，用原文验证每个新哈希，再把结果导出为 CSV。bcrypt 每次都会生成新的随机盐，所以同一个密码算两次，会得到两个不同的哈希，而且两个都能通过验证。这正是算法的用意，不是错误。你输入的内容不会上传，也不会记录。
+
+<ToolCTA href="https://ztools.zaions.com/bcrypt" toolName="Bcrypt 生成器" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"我的密码会发送到别处吗？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"不会。bcryptjs 随页面一起加载，在你的浏览器中运行。文本不会上传；生成哈希时打开浏览器的网络面板，就能自己确认。\"}},{\"@type\":\"Question\",\"name\":\"为什么同一个密码每次得到不同的哈希？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"bcrypt 为每个哈希生成新的随机盐，并保存在输出字符串中。同一个密码的两个哈希会不同，但都能正确验证。如果方案产生相同的哈希，攻击者就能在泄露的数据库中看出重复的密码。\"}},{\"@type\":\"Question\",\"name\":\"应该用多大的成本因子？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"高到让攻击者算得很慢，低到登录接口仍然反应及时。页面建议生产环境用 10 到 12。请在你自己的服务器上测试，因为合适的数值取决于它的速度。\"}},{\"@type\":\"Question\",\"name\":\"能从哈希还原出原来的密码吗？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"不能。bcrypt 本来就是单向的。要检验一个候选密码，唯一的办法是拿它和哈希比较，可以在你自己的代码里做，也可以用这里的“核对哈希”。\"}},{\"@type\":\"Question\",\"name\":\"应该在这里为真实的生产密码生成哈希吗？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"请用测试和开发用的值。你真正使用的密码，只应该输入到它所属的服务里。不管这个页面怎样处理，这对任何网站的任何输入框都是好习惯。\"}},{\"@type\":\"Question\",\"name\":\"bcrypt 有密码长度限制吗？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"有。bcrypt 只使用输入的大约前 72 个字节，超出的文本不影响哈希。如果你要处理的是长字符串，而不是普通密码，就要留意这一点。\"}},{\"@type\":\"Question\",\"name\":\"它和 SHA-256 哈希有什么区别？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"SHA-256 是快速的通用哈希，而对密码来说，快是弱点，因为暴力猜测的成本很低。bcrypt 有意放慢，并且加盐。校验和与完整性检查用哈希生成器，密码用 bcrypt。\"}}]}"}</script>
+</head>
+
+## 适用场景
+
+### 为开发或测试数据库准备数据
+
+应用程序保存的是 bcrypt 哈希，不是密码，所以种子文件需要真实的哈希。按应用程序所用的成本，为每个测试账户生成一个，粘贴到 fixture 里，本地的登录流程就能用，不用先运行应用来创建用户。
+
+### 看看加盐哈希的行为
+
+把同一段文本算两三次哈希，比较各行：每个哈希都不同，但“验证”能确认它们都对应那段文本。刚入门的开发者一看就明白，登录为什么必须用 bcrypt.compare，绝不能直接比较两个哈希字符串。
+
+### 为应用程序选择成本因子
+
+成本就是工作量：每多一轮，计算一个哈希的时间大约翻一倍，对攻击者如此，对你的登录接口也如此。用几种成本各生成一次，就能感觉到等待时间在增加。工具显示的是速度和安全性标签，不是毫秒数，所以最后的选择请在你自己的服务器上测量。
+
+### 迁移一批账户
+
+批量模式每行一个字符串，逐个返回哈希，所以迁移或培训用的一组临时凭据，一次就能准备好。不管粘贴多少行，结果表都会保留整批。
+
+## 工作原理
+
+1. <strong>设置盐轮数</strong>：在 4 到 16 之间拖动轮数滑块。初始值是 10，标签会显示所选数值的速度和安全性。
+2. <strong>输入要生成哈希的内容</strong>：在“单个哈希”中输入或粘贴一个字符串，或在“批量哈希”中输入多个字符串，每行一个。
+3. <strong>生成</strong>：点击“生成哈希”或“批量生成”。bcryptjs 在你的浏览器中运行，返回完整的 bcrypt 哈希字符串，其中除了摘要，还包含算法版本、成本和随机盐。
+4. <strong>复制结果</strong>：把生成的哈希直接复制到种子文件、fixture 或数据库记录中。结果逐行列在对应文本旁边，“导出 CSV”会保存全部内容，包括明文。
+5. <strong>验证某一行</strong>：点击结果旁的“验证”，用 bcrypt.compare 核对这个哈希和它自己的文本。来自别处的哈希，请用“核对哈希”。
+
+## 示例
+
+<p><strong>输入：</strong> <bdi lang="en" dir="ltr" translate="no">{"Text: \"correct horse battery staple\" · Cost: 10"}</bdi></p>
+
+<p><strong>输出：</strong> <bdi lang="en" dir="ltr" translate="no">{"$2b$10$… — a 60-character bcrypt string beginning with the version and cost."}</bdi></p>
+
+---
+
+<p><strong>输入：</strong> <bdi lang="en" dir="ltr" translate="no">{"The same password hashed twice at the same cost"}</bdi></p>
+
+<p><strong>输出：</strong> <bdi lang="en" dir="ltr" translate="no">{"Two completely different hashes — and both verify against that password."}</bdi></p>
+
+---
+
+<p><strong>输入：</strong> <bdi lang="en" dir="ltr" translate="no">{"Batch: three lines, one password each · Cost: 10"}</bdi></p>
+
+<p><strong>输出：</strong> <bdi lang="en" dir="ltr" translate="no">{"Three rows, each with its text, its own hash, and the number of rounds."}</bdi></p>
+
+## 常见问题
+
+<details>
+<summary><strong>我的密码会发送到别处吗？</strong></summary>
+
+不会。bcryptjs 随页面一起加载，在你的浏览器中运行。文本不会上传；生成哈希时打开浏览器的网络面板，就能自己确认。
+
+</details>
+
+<details>
+<summary><strong>为什么同一个密码每次得到不同的哈希？</strong></summary>
+
+bcrypt 为每个哈希生成新的随机盐，并保存在输出字符串中。同一个密码的两个哈希会不同，但都能正确验证。如果方案产生相同的哈希，攻击者就能在泄露的数据库中看出重复的密码。
+
+</details>
+
+<details>
+<summary><strong>应该用多大的成本因子？</strong></summary>
+
+高到让攻击者算得很慢，低到登录接口仍然反应及时。页面建议生产环境用 10 到 12。请在你自己的服务器上测试，因为合适的数值取决于它的速度。
+
+</details>
+
+<details>
+<summary><strong>能从哈希还原出原来的密码吗？</strong></summary>
+
+不能。bcrypt 本来就是单向的。要检验一个候选密码，唯一的办法是拿它和哈希比较，可以在你自己的代码里做，也可以用这里的“核对哈希”。
+
+</details>
+
+<details>
+<summary><strong>应该在这里为真实的生产密码生成哈希吗？</strong></summary>
+
+请用测试和开发用的值。你真正使用的密码，只应该输入到它所属的服务里。不管这个页面怎样处理，这对任何网站的任何输入框都是好习惯。
+
+</details>
+
+<details>
+<summary><strong>bcrypt 有密码长度限制吗？</strong></summary>
+
+有。bcrypt 只使用输入的大约前 72 个字节，超出的文本不影响哈希。如果你要处理的是长字符串，而不是普通密码，就要留意这一点。
+
+</details>
+
+<details>
+<summary><strong>它和 SHA-256 哈希有什么区别？</strong></summary>
+
+SHA-256 是快速的通用哈希，而对密码来说，快是弱点，因为暴力猜测的成本很低。bcrypt 有意放慢，并且加盐。校验和与完整性检查用哈希生成器，密码用 bcrypt。
+
+</details>
+
+## 技巧
+
+- 成本保存在哈希里，所以可以为新密码提高成本，不影响已有的哈希；等用户下次登录成功时，再用新的成本重新生成。
+- 用“批量哈希”一次准备整组测试账户，再用“导出 CSV”保存，然后才继续生成，因为新的哈希会挤掉最近 20 行以外的结果。
+- 数据库里的哈希验证不通过时，检查是否一起复制了空白，末尾多一个换行就足以让它失败。
+- 生成之前，先把滑块调到应用程序所用的成本；每次打开页面，它都从 10 开始。
+
+## 立即试用
+
+前往 <strong>[https://ztools.zaions.com/zh-Hans/bcrypt](https://ztools.zaions.com/zh-Hans/bcrypt)</strong> 打开并使用“Bcrypt 生成器”。
+
+[打开工具 ↗](https://ztools.zaions.com/zh-Hans/bcrypt)
+
+---
+
+<small>最近更新：2026-12-27 · 作者：ZTools 团队 · [在 GitHub 上编辑此页](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/zh-Hans/docusaurus-plugin-content-docs/current/tools/developer/bcrypt-generator.mdx)</small>

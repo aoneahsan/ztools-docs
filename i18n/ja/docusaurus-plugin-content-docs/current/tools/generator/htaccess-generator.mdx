@@ -1,0 +1,134 @@
+---
+id: htaccess-generator
+title: ".htaccess 生成 — リダイレクト、HTTPS、キャッシュ、無料"
+description: "Apache の .htaccess ファイルを生成：HTTPS、www、リダイレクト、GZIP、キャッシュ、セキュリティヘッダー、直リンクからの保護、エラーページ。必要なものをオンにしてコピーしましょう。"
+sidebar_label: ".htaccess 生成"
+keywords:
+  - "htaccess generator"
+  - "apache redirect generator"
+  - "force https htaccess"
+  - "htaccess rules online"
+  - "apache config generator"
+last_update:
+  date: 2026-12-26
+  author: "ZTools チーム"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# .htaccess 生成
+
+.htaccess は、Apache のディレクトリごとの設定ファイルです。リダイレクト、HTTPS、キャッシュの期間、圧縮、セキュリティヘッダー、直リンクの防止、エラーページを制御します。書き方は間違いを許さず、1 語違うだけでサイトが 500 エラーを返します。ZTools の「.htaccess 生成」では、よく使うルールをスイッチで選べます。変更に合わせてファイルを書き直し、まとまりごとに短いコメントを付けます。書き方は Apache 2.4 用です。サーバー上での動作は確かめられないので、古いファイルのコピーを残しておいてください。
+
+<ToolCTA href="https://ztools.zaions.com/htaccess-generator" toolName=".htaccess 生成" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"Nginx でも使えますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"いいえ。Nginx の設定は、書き方がまったく違います。.htaccess は Apache 専用です。Nginx では、対応する location や server のブロックを使ってください。\"}},{\"@type\":\"Question\",\"name\":\"契約しているサーバーで .htaccess を使えますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Apache か LiteSpeed を使う共用サーバーなら、ほとんどで使えます。どのルールが受け付けられるかは、サーバーの AllowOverride の設定で決まります。効かないルールがあれば、サーバー会社に問い合わせてください。\"}},{\"@type\":\"Question\",\"name\":\"壊れてしまったら、どう元に戻しますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"保存しておいた古いファイルのコピーを戻してください。Apache はリクエストのたびに .htaccess を読むので、すぐに反映されます。\"}},{\"@type\":\"Question\",\"name\":\"mod_rewrite はいつでも使えますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"ふつうは使えます。ここのルールは IfModule の確認で囲まれているので、mod_rewrite のないサーバーでは、エラーを出さずに飛ばされます。リダイレクトが効かないなら、このモジュールについてサーバー会社に問い合わせてください。\"}},{\"@type\":\"Question\",\"name\":\"プライバシーは守られますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"はい。ファイルはブラウザー内で生成され、入力した内容はアップロードされません。サーバーのログイン情報を求めることもありません。\"}}]}"}</script>
+</head>
+
+## 使いどころ
+
+### サイト全体を HTTPS にする
+
+スイッチ 1 つで、http のアドレスをすべて 301 で https に送る mod_rewrite のルールが加わります。どこでも HTTPS が使えるようになったら、さらに HSTS を加えられます。
+
+### 古いドメインから新しいドメインへのリダイレクト
+
+サイトを引っ越すとき。古いサイトのファイルに、/ から https://newdomain.com/ への 301 リダイレクトを加えましょう。Apache はパスの残りを保つので、/about は newdomain.com/about に移ります。
+
+### ブラウザーのキャッシュのヘッダー
+
+HTML、CSS、JavaScript、画像、フォントをブラウザーが保存しておく期間を、1 時間から 1 年の間で選びます。もう一度訪れた人のダウンロードが減ります。
+
+### 公開しないファイルを閉じる
+
+「機密ファイルを保護」をオンにすると、.env、.htpasswd、.log、.sql、.bak のファイルへのリクエストが拒否されます。フォルダーの一覧表示は、初めから無効になっています。
+
+### 画像の直リンクを止める
+
+ほかのサイトが、あなたの通信量を使って画像を表示するのを防ぎます。自分のドメインを入力すると、画像を読み込めるのはそのドメインと直接のアクセスだけになります。
+
+## 仕組み
+
+1. <strong>よく使うルールをオンにする</strong>：HTTPS の強制、GZIP、ブラウザーのキャッシュ、フォルダーの一覧表示の無効化、www の有無があります。
+2. <strong>残りは「詳細設定」で決める</strong>：ファイルの種類ごとのキャッシュの期間、セキュリティヘッダー、ファイルの保護、直リンクからの保護、リダイレクト（301 か 302）、403、404、500 エラー用の独自のページがあります。
+3. <strong>ファイルをコピーするかダウンロードする</strong>：変更のたびにファイルが書き直され、行数とサイズが表示されます。今の .htaccess にコピーするか、新しいファイルをダウンロードします。
+4. <strong>公開する前に試す</strong>：.htaccess の間違いは、すぐに 500 エラーとして現れます。先に、テスト用のサイトかサブフォルダーで試しましょう。
+
+## 例
+
+<p><strong>入力：</strong> <bdi lang="en" dir="ltr" translate="no">{"Force HTTPS"}</bdi></p>
+
+<strong>出力：</strong>
+
+<pre className="typedSample" lang="en" dir="ltr" translate="no">{"<IfModule mod_rewrite.c>\n  RewriteEngine On\n  RewriteCond %{HTTPS} off\n  RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]\n</IfModule>"}</pre>
+
+---
+
+<p><strong>入力：</strong> <bdi lang="en" dir="ltr" translate="no">{"Browser caching, CSS and JavaScript set to 1 year"}</bdi></p>
+
+<strong>出力：</strong>
+
+<pre className="typedSample" lang="en" dir="ltr" translate="no">{"<IfModule mod_expires.c>\n  ExpiresActive On\n  ExpiresByType text/css \"access plus 31536000 seconds\"\n  ExpiresByType application/javascript \"access plus 31536000 seconds\"\n</IfModule>, with lines for HTML, images and fonts too"}</pre>
+
+---
+
+<p><strong>入力：</strong> <bdi lang="en" dir="ltr" translate="no">{"Image hotlinking blocked for example.com"}</bdi></p>
+
+<strong>出力：</strong>
+
+<pre className="typedSample" lang="en" dir="ltr" translate="no">{"RewriteCond %{HTTP_REFERER} !^$\nRewriteCond %{HTTP_REFERER} !^https?://(www\\.)?example\\.com/ [NC]\nRewriteRule \\.(jpe?g|png|gif|webp|svg|bmp)$ - [F,NC,L]"}</pre>
+
+## よくある質問
+
+<details>
+<summary><strong>Nginx でも使えますか？</strong></summary>
+
+いいえ。Nginx の設定は、書き方がまったく違います。.htaccess は Apache 専用です。Nginx では、対応する location や server のブロックを使ってください。
+
+</details>
+
+<details>
+<summary><strong>契約しているサーバーで .htaccess を使えますか？</strong></summary>
+
+Apache か LiteSpeed を使う共用サーバーなら、ほとんどで使えます。どのルールが受け付けられるかは、サーバーの AllowOverride の設定で決まります。効かないルールがあれば、サーバー会社に問い合わせてください。
+
+</details>
+
+<details>
+<summary><strong>壊れてしまったら、どう元に戻しますか？</strong></summary>
+
+保存しておいた古いファイルのコピーを戻してください。Apache はリクエストのたびに .htaccess を読むので、すぐに反映されます。
+
+</details>
+
+<details>
+<summary><strong>mod_rewrite はいつでも使えますか？</strong></summary>
+
+ふつうは使えます。ここのルールは IfModule の確認で囲まれているので、mod_rewrite のないサーバーでは、エラーを出さずに飛ばされます。リダイレクトが効かないなら、このモジュールについてサーバー会社に問い合わせてください。
+
+</details>
+
+<details>
+<summary><strong>プライバシーは守られますか？</strong></summary>
+
+はい。ファイルはブラウザー内で生成され、入力した内容はアップロードされません。サーバーのログイン情報を求めることもありません。
+
+</details>
+
+## ヒント
+
+- まず、今の .htaccess のコピーを保存しましょう。WordPress は自分のルールをこのファイルに書いているので、置き換えずに書き足してください。
+- 恒久的な移転には 301 を、一時的なものには 302 を使いましょう。ブラウザーは 301 を長い間覚えているので、試すときは 302 にします。
+- 500 エラーが出たら、まず「ディレクトリの一覧表示を無効にする」をオフにしましょう。必要な Options の行を許可していないサーバーがあります。
+- HSTS は最後にオンにしましょう。ブラウザーは、すべてのサブドメインについて 1 年間これを覚えていて、取り消すのは大変です。
+
+## 今すぐ試す
+
+<strong>[https://ztools.zaions.com/ja/htaccess-generator](https://ztools.zaions.com/ja/htaccess-generator)</strong>で.htaccess 生成を開いて使います。
+
+[ツールを開く ↗](https://ztools.zaions.com/ja/htaccess-generator)
+
+---
+
+<small>最終更新：2026-12-26 · 執筆：ZTools チーム · [このページを GitHub で編集](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/ja/docusaurus-plugin-content-docs/current/tools/generator/htaccess-generator.mdx)</small>

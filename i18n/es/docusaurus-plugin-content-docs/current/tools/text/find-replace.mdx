@@ -1,0 +1,128 @@
+---
+id: find-replace
+title: "Buscar y reemplazar texto: edición en bloque con regex"
+description: "Busca y reemplaza texto con mayúsculas exactas, palabra completa y regex. Cuenta las coincidencias en vivo y las marca en tu texto mientras escribes."
+sidebar_label: "Buscar y reemplazar"
+keywords:
+  - "find and replace"
+  - "bulk text replace"
+  - "regex replace"
+  - "replace text online"
+  - "text editor find replace"
+  - "free find replace tool"
+last_update:
+  date: 2026-12-26
+  author: "El equipo de ZTools"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# Buscar y reemplazar
+
+Una herramienta de buscar y reemplazar localiza una cadena o un patrón en un texto y lo sustituye por otro, con distinción de mayúsculas, límites de palabra completa y expresiones regulares para patrones avanzados. Buscar y reemplazar de ZTools cambia el resultado mientras escribes, muestra cuántas coincidencias encontró, las marca en una copia de tu texto de origen y, en modo regex, acepta referencias a grupos ($1, $2) para reordenar lo que coincidió en vez de solo cambiar cadenas fijas: útil para renombrar variables, corregir un formato desigual y limpiar datos exportados.
+
+<ToolCTA href="https://ztools.zaions.com/find-replace" toolName="Buscar y reemplazar" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"¿Qué diferencia hay entre buscar texto simple y regex?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"El texto simple coincide literalmente con lo que escribes. Regex trata lo escrito como un patrón, donde caracteres como . * ? + [ ] ^ $ tienen significados especiales. Es más potente, pero exige conocer la sintaxis.\"}},{\"@type\":\"Question\",\"name\":\"¿Cómo busco un carácter especial literal con regex?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Escápalo con una barra inversa: \\\\. coincide con un punto literal, \\\\* con un asterisco literal y \\\\\\\\ con una barra inversa literal. Si solo necesitas coincidencias literales, deja “Usar regex” desactivado y escribe los caracteres tal cual.\"}},{\"@type\":\"Question\",\"name\":\"¿Por qué no funciona mi reemplazo?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Causas comunes: “Distinguir mayúsculas y minúsculas” está activado y las mayúsculas no coinciden, “Palabra completa” excluye las coincidencias parciales, o el regex tiene un error de sintaxis (la página dice entonces qué está mal). $1 solo funciona como grupo con “Usar regex” activado; en texto simple se inserta tal cual. Si el número de coincidencias es cero, el problema está en el texto que buscas.\"}},{\"@type\":\"Question\",\"name\":\"¿Puedo hacer varios reemplazos a la vez?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"No de una sola vez: hay una búsqueda y un reemplazo cada vez. Copia el resultado de vuelta al campo de origen y haz el siguiente par. El orden importa (reemplazar “AB” y luego “B” no es lo mismo que “B” y luego “AB”). Para varias palabras fijas con el mismo reemplazo basta un regex: (cliente|comprador).\"}},{\"@type\":\"Question\",\"name\":\"¿La herramienta envía mi texto a un servidor?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"No. La búsqueda y el reemplazo ocurren en tu navegador y el texto no se envía a ninguna parte, algo importante con documentos delicados, código fuente y datos confidenciales.\"}}]}"}</script>
+</head>
+
+## Casos de uso
+
+### Renombrar una variable en un fragmento de código
+
+Pega una función de tu proyecto, busca cada `userId` y reemplázalo por `accountId`. Activa “Palabra completa” para que `userIdValue` quede intacto, y “Distinguir mayúsculas y minúsculas” para que `userID` también.
+
+### Unificar la terminología de un documento
+
+Un borrador usa “cliente”, “comprador” y “usuario” sin distinción. Reemplázalos término por término hasta quedarte con una sola palabra. El reemplazo entra tal como lo escribiste, así que con “Distinguir mayúsculas y minúsculas” activado, haz “Cliente” y “cliente” en dos pasadas.
+
+### Limpiar un CSV exportado con delimitadores equivocados
+
+Un proveedor exporta CSV con punto y coma en vez de comas, espacios dobles entre columnas y espacios al final. Tres pasadas cortas lo arreglan: `;` por `,`, luego ` \{2,\}` por un solo espacio, y luego `\\s+$`, con Multilínea activado, por nada. Antes comprueba que ningún valor contenga ya una coma.
+
+### Actualizar fechas o versiones en bloque
+
+Pasa la documentación de “v2.3” a “v2.4” en cientos de menciones. El regex \\bv2\\.3\\.(\\d+)\\b con el reemplazo v2.4.$1 resuelve de “v2.3.0” a “v2.3.99” en una sola pasada.
+
+## Cómo funciona
+
+1. <strong>Pega tu texto de origen</strong>: Se abre con un ejemplo corto; pulsa Borrar o pega encima. El texto se queda en tu navegador, así que el único límite de tamaño es su memoria. Las marcas de coincidencias se desactivan por encima de 20,000 caracteres para que reemplazar siga siendo rápido.
+2. <strong>Escribe lo que quieres buscar</strong>: De forma predeterminada es texto simple. Activa “Usar regex” para buscar patrones con metacaracteres como \\d, \\w, ^, $, [...] y grupos de captura (...).
+3. <strong>Ajusta las opciones de coincidencia</strong>: Distinguir mayúsculas y minúsculas (desactivado al principio), Palabra completa (solo texto simple), Reemplazar todo (desactivado, cambia solo la primera coincidencia) y dos opciones de regex: Multilínea, donde ^ y $ coinciden en cada línea, y El punto incluye saltos de línea.
+4. <strong>Escribe el reemplazo</strong>: Texto simple o, con regex activado, referencias como $1, $2 para reconstruir los grupos capturados. Un reemplazo vacío elimina las coincidencias.
+5. <strong>Revisa y copia</strong>: El resultado cambia mientras escribes, con el número de coincidencias junto al campo Buscar y cada una marcada en una copia de tu texto. Copia el resultado o descárgalo como find-replace-result.txt.
+
+## Ejemplos
+
+<p><strong>Entrada:</strong> <bdi lang="en" dir="ltr" translate="no">{"\"color, Color, colorful\" · Find: color → Replace: colour (Case sensitive on)"}</bdi></p>
+
+<p><strong>Resultado:</strong> <bdi lang="en" dir="ltr" translate="no">{"\"colour, Color, colourful\". 2 matches replaced; \"Color\" stays, and Whole word would have spared \"colorful\" too."}</bdi></p>
+
+---
+
+<p><strong>Entrada:</strong> <bdi lang="en" dir="ltr" translate="no">{"Regex find: \\b(\\d{3})-(\\d{4})\\b → Replace: $1.$2"}</bdi></p>
+
+<p><strong>Resultado:</strong> <bdi lang="en" dir="ltr" translate="no">{"Phone numbers like \"555-1234\" become \"555.1234\". Whole-word boundary prevents matching inside longer numbers."}</bdi></p>
+
+---
+
+<p><strong>Entrada:</strong> <bdi lang="en" dir="ltr" translate="no">{"Regex find: \" {2,}\" (two or more spaces) → Replace: \" \" (one space)"}</bdi></p>
+
+<strong>Resultado:</strong>
+
+<pre className="typedSample" lang="en" dir="ltr" translate="no">{"\"a    b  c\" becomes \"a b c\". Useful for cleaning copy-pasted text."}</pre>
+
+## Preguntas frecuentes
+
+<details>
+<summary><strong>¿Qué diferencia hay entre buscar texto simple y regex?</strong></summary>
+
+El texto simple coincide literalmente con lo que escribes. Regex trata lo escrito como un patrón, donde caracteres como . * ? + [ ] ^ $ tienen significados especiales. Es más potente, pero exige conocer la sintaxis.
+
+</details>
+
+<details>
+<summary><strong>¿Cómo busco un carácter especial literal con regex?</strong></summary>
+
+Escápalo con una barra inversa: \\. coincide con un punto literal, \\* con un asterisco literal y \\\\ con una barra inversa literal. Si solo necesitas coincidencias literales, deja “Usar regex” desactivado y escribe los caracteres tal cual.
+
+</details>
+
+<details>
+<summary><strong>¿Por qué no funciona mi reemplazo?</strong></summary>
+
+Causas comunes: “Distinguir mayúsculas y minúsculas” está activado y las mayúsculas no coinciden, “Palabra completa” excluye las coincidencias parciales, o el regex tiene un error de sintaxis (la página dice entonces qué está mal). $1 solo funciona como grupo con “Usar regex” activado; en texto simple se inserta tal cual. Si el número de coincidencias es cero, el problema está en el texto que buscas.
+
+</details>
+
+<details>
+<summary><strong>¿Puedo hacer varios reemplazos a la vez?</strong></summary>
+
+No de una sola vez: hay una búsqueda y un reemplazo cada vez. Copia el resultado de vuelta al campo de origen y haz el siguiente par. El orden importa (reemplazar “AB” y luego “B” no es lo mismo que “B” y luego “AB”). Para varias palabras fijas con el mismo reemplazo basta un regex: (cliente|comprador).
+
+</details>
+
+<details>
+<summary><strong>¿La herramienta envía mi texto a un servidor?</strong></summary>
+
+No. La búsqueda y el reemplazo ocurren en tu navegador y el texto no se envía a ninguna parte, algo importante con documentos delicados, código fuente y datos confidenciales.
+
+</details>
+
+## Consejos
+
+- Mira el número de coincidencias antes de copiar: una cifra inesperada suele significar que el patrón coincide con más de lo que pensabas.
+- Usa límites de palabra (\\b en regex, “Palabra completa” en texto simple) para evitar desastres con coincidencias parciales.
+- En patrones línea por línea, activa Multilínea para que ^ y $ coincidan en cada línea y no solo al principio y al final del texto.
+- Guarda en una nota tuya los patrones regex que reutilizas: la página no los recuerda cuando te vas.
+
+## Probar ahora
+
+Abre Buscar y reemplazar en <strong>[https://ztools.zaions.com/es/find-replace](https://ztools.zaions.com/es/find-replace)</strong> para usar la herramienta.
+
+[Abrir la herramienta ↗](https://ztools.zaions.com/es/find-replace)
+
+---
+
+<small>Última actualización: 2026-12-26 · Autor: El equipo de ZTools · [Editar esta página en GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/es/docusaurus-plugin-content-docs/current/tools/text/find-replace.mdx)</small>

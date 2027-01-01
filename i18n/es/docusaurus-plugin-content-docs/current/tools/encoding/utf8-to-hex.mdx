@@ -1,0 +1,135 @@
+---
+id: utf8-to-hex
+title: "Conversor de UTF-8 a hexadecimal: mira la codificación en bytes"
+description: "Convierte texto UTF-8 en sus bytes hexadecimales. Tú eliges el separador. Admite emojis y escrituras asiáticas, con espacios, comas o 0x entre los bytes."
+sidebar_label: "Conversor de UTF-8 a hexadecimal"
+keywords:
+  - "utf-8 to hex"
+  - "text to hex"
+  - "utf8 hex converter"
+  - "unicode to hex"
+  - "byte-level encoding viewer"
+  - "free hex encoder"
+  - "unicode debug"
+last_update:
+  date: 2026-12-26
+  author: "El equipo de ZTools"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# Conversor de UTF-8 a hexadecimal
+
+Un conversor de UTF-8 a hexadecimal codifica un texto como la secuencia de bytes, en hexadecimal, que produce su representación UTF-8. Es útil para examinar byte por byte los caracteres que no son ASCII, investigar codificaciones que no coinciden e insertar bytes en lugares que aceptan literales hexadecimales (reglas de filtro de Wireshark, archivos binarios editados en hexadecimal, paquetes de red de bajo nivel). El Conversor de UTF-8 a hexadecimal de ZTools admite todo Unicode (el BMP y los planos suplementarios: emojis, extensiones CJK), ofrece varios separadores (espacio, coma, dos puntos, línea nueva o ninguno) y un prefijo 0x opcional, y puede decodificar el hexadecimal a texto en la misma página.
+
+<ToolCTA href="https://ztools.zaions.com/utf8-to-hex" toolName="Conversor de UTF-8 a hexadecimal" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"¿Por qué “Hello” son 5 bytes y “héllo” 6?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Los caracteres ASCII caben en 1 byte cada uno. La “é” (U+00E9) necesita 2 bytes en UTF-8 (c3 a9). Por eso “héllo” son 6 bytes.\"}},{\"@type\":\"Question\",\"name\":\"¿Cuánto puede ocupar un emoji?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Un emoji simple como 🚀 (U+1F680) ocupa 4 bytes. Algunos más antiguos, como ☕, ocupan 3, y los que se forman con varias partes, como las banderas y las familias, 8 o más.\"}},{\"@type\":\"Question\",\"name\":\"¿Puedo convertir directamente a hexadecimal UTF-16?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"No. Los bytes siempre son UTF-8. Para UTF-16 necesitas otro conversor.\"}},{\"@type\":\"Question\",\"name\":\"¿Y si mi texto tiene un BOM?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Un BOM inicial (EF BB BF en UTF-8) aparece en el resultado hexadecimal. No hay un interruptor para omitirlo, así que borra los tres primeros bytes si no los quieres.\"}},{\"@type\":\"Question\",\"name\":\"¿Los dígitos hexadecimales salen en mayúsculas o en minúsculas?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"En minúsculas, salvo que actives “Hexadecimal en mayúsculas” en la Configuración avanzada. Las dos formas representan los mismos bytes.\"}},{\"@type\":\"Question\",\"name\":\"¿Admite UTF-8 no válido?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"El texto que escribes siempre se convierte en UTF-8 válido. Al decodificar, esta página es estricta y muestra un error si hay bytes rotos; el Conversor de hexadecimal a UTF-8 tiene un modo tolerante que en su lugar los marca.\"}}]}"}</script>
+</head>
+
+## Casos de uso
+
+### Resolver errores de codificación
+
+Un apóstrofo curvo aparece como “â€™”. Convierte un ’ de verdad y obtienes e2 80 99. Si los bytes guardados son los mismos, los datos están bien y el programa que los lee usa la codificación equivocada.
+
+### Wireshark y análisis de red
+
+Las reglas de filtro necesitan patrones de bytes (p. ej., `tcp contains 48:65:6c:6c:6f`). Elige los dos puntos como separador y “Hello” sale en esa forma.
+
+### Insertar bytes en el código
+
+Unos datos de prueba necesitan una cadena conocida en bytes. Activa el prefijo 0x y el separador de coma para obtener `0x48, 0x65, 0x6c, 0x6c, 0x6f`, listo para un arreglo.
+
+### Demostraciones en clase
+
+Demuestra que “€” son 3 bytes UTF-8 (E2 82 AC). Ver los bytes vuelve concreto lo abstracto.
+
+## Cómo funciona
+
+1. <strong>Pega el texto</strong>: Cualquier Unicode: latino, CJK, emojis, etc.
+2. <strong>Codifica en UTF-8</strong>: Cada punto de código se codifica en 1 a 4 bytes según las reglas de UTF-8.
+3. <strong>Da formato al hexadecimal</strong>: Cada byte → dos dígitos hexadecimales. En la Configuración avanzada elige el separador: espacio (`48 65 6c`), coma (`48, 65, 6c`), dos puntos (`48:65:6c`), línea nueva o ninguno. Agrega 0x, pasa a mayúsculas o empieza una fila nueva cada 2, 4, 8 o 16 bytes.
+4. <strong>Copia o descarga</strong>: Copia el hexadecimal o guárdalo como archivo .txt. Las insignias muestran el número de caracteres y de bytes.
+5. <strong>Decodifícalo de vuelta</strong>: Pulsa “Intercambiar”: el hexadecimal pasa a la entrada y vuelve a ser texto, así compruebas que no se perdió nada.
+
+## Ejemplos
+
+<p><strong>Entrada:</strong> <bdi lang="en" dir="ltr" translate="no">{"Hello (UTF-8 → hex, space-separated)"}</bdi></p>
+
+<p><strong>Resultado:</strong> <bdi lang="en" dir="ltr" translate="no">{"48 65 6c 6c 6f"}</bdi></p>
+
+---
+
+<p><strong>Entrada:</strong> <bdi lang="en" dir="ltr" translate="no">{"€ (UTF-8)"}</bdi></p>
+
+<p><strong>Resultado:</strong> <bdi lang="en" dir="ltr" translate="no">{"e2 82 ac"}</bdi></p>
+
+---
+
+<p><strong>Entrada:</strong> <bdi lang="en" dir="ltr" translate="no">{"🚀 (UTF-8, 4 bytes)"}</bdi></p>
+
+<p><strong>Resultado:</strong> <bdi lang="en" dir="ltr" translate="no">{"f0 9f 9a 80"}</bdi></p>
+
+## Preguntas frecuentes
+
+<details>
+<summary><strong>¿Por qué “Hello” son 5 bytes y “héllo” 6?</strong></summary>
+
+Los caracteres ASCII caben en 1 byte cada uno. La “é” (U+00E9) necesita 2 bytes en UTF-8 (c3 a9). Por eso “héllo” son 6 bytes.
+
+</details>
+
+<details>
+<summary><strong>¿Cuánto puede ocupar un emoji?</strong></summary>
+
+Un emoji simple como 🚀 (U+1F680) ocupa 4 bytes. Algunos más antiguos, como ☕, ocupan 3, y los que se forman con varias partes, como las banderas y las familias, 8 o más.
+
+</details>
+
+<details>
+<summary><strong>¿Puedo convertir directamente a hexadecimal UTF-16?</strong></summary>
+
+No. Los bytes siempre son UTF-8. Para UTF-16 necesitas otro conversor.
+
+</details>
+
+<details>
+<summary><strong>¿Y si mi texto tiene un BOM?</strong></summary>
+
+Un BOM inicial (EF BB BF en UTF-8) aparece en el resultado hexadecimal. No hay un interruptor para omitirlo, así que borra los tres primeros bytes si no los quieres.
+
+</details>
+
+<details>
+<summary><strong>¿Los dígitos hexadecimales salen en mayúsculas o en minúsculas?</strong></summary>
+
+En minúsculas, salvo que actives “Hexadecimal en mayúsculas” en la Configuración avanzada. Las dos formas representan los mismos bytes.
+
+</details>
+
+<details>
+<summary><strong>¿Admite UTF-8 no válido?</strong></summary>
+
+El texto que escribes siempre se convierte en UTF-8 válido. Al decodificar, esta página es estricta y muestra un error si hay bytes rotos; el Conversor de hexadecimal a UTF-8 tiene un modo tolerante que en su lugar los marca.
+
+</details>
+
+## Consejos
+
+- Para los filtros de Wireshark, usa los dos puntos como separador: `48:65:6c:6c:6f`.
+- Para literales en el código, activa el prefijo 0x. Para el estilo `\\x48`, reemplaza 0x por \\x en tu editor.
+- Antes de usar los bytes en algo importante, pulsa “Intercambiar” y lee el texto una vez más.
+- Al investigar texto ilegible (mojibake), mira también los bytes que el sistema *cree* tener: al comparar los dos aparece el paso que decodificó mal.
+- Dos letras que se ven iguales pero dan bytes distintos son caracteres distintos: la a latina es 61 y la а cirílica es d0 b0.
+
+## Probar ahora
+
+Abre Conversor de UTF-8 a hexadecimal en <strong>[https://ztools.zaions.com/es/utf8-to-hex](https://ztools.zaions.com/es/utf8-to-hex)</strong> para usar la herramienta.
+
+[Abrir la herramienta ↗](https://ztools.zaions.com/es/utf8-to-hex)
+
+---
+
+<small>Última actualización: 2026-12-26 · Autor: El equipo de ZTools · [Editar esta página en GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/es/docusaurus-plugin-content-docs/current/tools/encoding/utf8-to-hex.mdx)</small>

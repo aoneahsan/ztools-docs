@@ -1,0 +1,135 @@
+---
+id: md5-hash-generator
+title: "MD5 ハッシュ生成 — テキスト、16 進数、Base64 の 128 ビットのチェックサム"
+description: "テキスト、16 進数、Base64 の MD5 ハッシュを生成。チェックサムや古いシステムに役立ちます。セキュリティには使えません。わかっているチェックサムを貼り付けて比べられます。"
+sidebar_label: "MD5 ハッシュ生成"
+keywords:
+  - "md5 hash generator"
+  - "md5 calculator"
+  - "string md5"
+  - "md5 base64"
+  - "md5 checksum"
+  - "free md5 tool"
+  - "legacy hash"
+last_update:
+  date: 2026-12-26
+  author: "ZTools チーム"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# MD5 ハッシュ生成
+
+MD5 ハッシュ生成は、データから 128 ビットの MD5 メッセージダイジェストを計算するツールです。歴史的には、ファイルが壊れていないかを確かめるチェックサム（「ダウンロードで壊れていないか？」など）や、古いシステムでの指紋として使われてきました。しかし、**2004 年以降、暗号としては破られているとされています。パスワードのハッシュ化、デジタル署名など、セキュリティにかかわる目的には、MD5 を決して使わないでください**。ZTools の MD5 ハッシュ生成は、オープンソースの @noble/hashes ライブラリを使ってブラウザー内で動作し、テキスト、16 進数のバイト、Base64 を受け付け、結果を 16 進数か Base64 で表示し、貼り付けたチェックサムと比べます。ファイルのハッシュには、「ファイルハッシュ計算」をお使いください。
+
+<ToolCTA href="https://ztools.zaions.com/md5-hash-generator" toolName="MD5 ハッシュ生成" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"MD5 は安全ですか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"いいえ。MD5 は 2004 年に暗号として破られ、衝突を数秒で作り出せます。パスワードのハッシュ化、証明書の署名など、セキュリティにかかわる場面では決して使わないでください。代わりに SHA-256（またはより強いもの）を使ってください。\"}},{\"@type\":\"Question\",\"name\":\"MD5 を今も使ってよいのはどんなときですか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"セキュリティに関係のない用途です。ダウンロードのチェックサム、キャッシュキー、ETag、悪意を心配しなくてよいデータの重複の整理などです。古くからあるシステムでは、こうした用途で今も MD5 が使われています。\"}},{\"@type\":\"Question\",\"name\":\"空の文字列の MD5 が、いつも同じなのはなぜですか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"ハッシュ関数は、同じ入力なら必ず同じ出力になるからです。空の文字列のハッシュ（d41d8cd98f00b204e9800998ecf8427e）は、どのシステムでも同じです。このページは、入力欄が空のときはハッシュを表示しないので、ここでは見られません。\"}},{\"@type\":\"Question\",\"name\":\"MD5 は SHA-256 とどう違いますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"別のアルゴリズムです。MD5 の出力は 128 ビット、SHA-256 の出力は 256 ビットです。SHA-256 は現在安全とされていますが、MD5 はそうではありません。\"}},{\"@type\":\"Question\",\"name\":\"ファイルのハッシュを計算できますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"このページではできません。「ファイルハッシュ計算」なら、MD5 と SHA ファミリーに対応し、貼り付けたチェックサムと結果を比べられます。\"}},{\"@type\":\"Question\",\"name\":\"テキストはアップロードされますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"いいえ。ハッシュはブラウザー内で計算し、入力も結果もどこにも送信しません。\"}}]}"}</script>
+</head>
+
+## 使いどころ
+
+### 公開されたチェックサムを確かめる
+
+古い文書に、サンプルの文字列、ライセンスの文、設定値の MD5 が載っているとき。テキストを貼り付け、「チェックサムを検証」に公開された MD5 を貼り付ければ、一致するかどうかがわかります。
+
+### キャッシュキーの指紋
+
+内容をもとにキャッシュするとき。プログラムがハッシュ化するのと同じテキストを貼り付けて、同じキャッシュキーになったかを確かめましょう。
+
+### データベースの重複の整理
+
+多くのデータベースには、重複した行を見つけるのに使える MD5 関数があります。ここで値を 1 つハッシュ化して、クエリが思ったとおりのテキストをハッシュ化しているかを確かめましょう。
+
+### 授業での比較
+
+ハッシュが何をするかをクラスに見せましょう。テキストに句点を 1 つ足すと、結果がすべて変わります（雪崩効果）。同じテキストの SHA-256 は、「ハッシュ生成」で出せます。
+
+## 仕組み
+
+1. <strong>入力の種類を選ぶ</strong>：テキスト、16 進数、Base64 のどれかです。入力をどうバイトに直すかが決まります。
+2. <strong>入力を貼り付ける</strong>：テキストは、常に UTF-8 としてハッシュ化されます。スペースと改行も数えるので、最後に余分な空白が 1 つあるだけで、ハッシュが変わります。
+3. <strong>出力を選ぶ</strong>：変更しなければ 16 進数です。「詳細設定」で Base64 にしたり、16 進数を大文字にしたりできます。
+4. <strong>出力を読む</strong>：入力するそばからダイジェストが出ます。16 進数で 32 文字、Base64 で 24 文字です。コピーするか、ダウンロードします。
+5. <strong>比べる</strong>：公開された MD5 を 16 進数で「チェックサムを検証」に貼り付けると、一致か不一致かが表示されます。
+
+## 例
+
+<p><strong>入力：</strong> <bdi lang="en" dir="ltr" translate="no">{"\"hello\" (UTF-8 string)"}</bdi></p>
+
+<p><strong>出力：</strong> <bdi lang="en" dir="ltr" translate="no">{"5d41402abc4b2a76b9719d911017c592"}</bdi></p>
+
+---
+
+<p><strong>入力：</strong> <bdi lang="en" dir="ltr" translate="no">{"\"Hello World\" (UTF-8 string)"}</bdi></p>
+
+<p><strong>出力：</strong> <bdi lang="en" dir="ltr" translate="no">{"b10a8db164e0754105b7a99be72e3fe5"}</bdi></p>
+
+---
+
+<p><strong>入力：</strong> <bdi lang="en" dir="ltr" translate="no">{"\"hello\", output as Base64"}</bdi></p>
+
+<p><strong>出力：</strong> <bdi lang="en" dir="ltr" translate="no">{"XUFAKrxLKna5cZ2REBfFkg=="}</bdi></p>
+
+## よくある質問
+
+<details>
+<summary><strong>MD5 は安全ですか？</strong></summary>
+
+いいえ。MD5 は 2004 年に暗号として破られ、衝突を数秒で作り出せます。パスワードのハッシュ化、証明書の署名など、セキュリティにかかわる場面では決して使わないでください。代わりに SHA-256（またはより強いもの）を使ってください。
+
+</details>
+
+<details>
+<summary><strong>MD5 を今も使ってよいのはどんなときですか？</strong></summary>
+
+セキュリティに関係のない用途です。ダウンロードのチェックサム、キャッシュキー、ETag、悪意を心配しなくてよいデータの重複の整理などです。古くからあるシステムでは、こうした用途で今も MD5 が使われています。
+
+</details>
+
+<details>
+<summary><strong>空の文字列の MD5 が、いつも同じなのはなぜですか？</strong></summary>
+
+ハッシュ関数は、同じ入力なら必ず同じ出力になるからです。空の文字列のハッシュ（d41d8cd98f00b204e9800998ecf8427e）は、どのシステムでも同じです。このページは、入力欄が空のときはハッシュを表示しないので、ここでは見られません。
+
+</details>
+
+<details>
+<summary><strong>MD5 は SHA-256 とどう違いますか？</strong></summary>
+
+別のアルゴリズムです。MD5 の出力は 128 ビット、SHA-256 の出力は 256 ビットです。SHA-256 は現在安全とされていますが、MD5 はそうではありません。
+
+</details>
+
+<details>
+<summary><strong>ファイルのハッシュを計算できますか？</strong></summary>
+
+このページではできません。「ファイルハッシュ計算」なら、MD5 と SHA ファミリーに対応し、貼り付けたチェックサムと結果を比べられます。
+
+</details>
+
+<details>
+<summary><strong>テキストはアップロードされますか？</strong></summary>
+
+いいえ。ハッシュはブラウザー内で計算し、入力も結果もどこにも送信しません。
+
+</details>
+
+## ヒント
+
+- パスワードには bcrypt / scrypt / argon2 を使いましょう。MD5 は決して使わないでください（SHA-256 をそのまま使うのも避けます）。
+- デジタル署名に MD5 は使えません。今のシステムでは SHA-256 以上が必要です。
+- チェックサムとしての MD5 は、偶然の破損は見つけられても、意図的な改ざんは見つけられないと理解しておきましょう。
+- 使ったアルゴリズムを必ず公開しましょう。何で作ったかがわからなければ、受け取る人はハッシュを検証できません。
+- 新しいチェックサムには SHA-256 を選びましょう。わずかに遅いだけで、はるかに安全です。
+
+## 今すぐ試す
+
+<strong>[https://ztools.zaions.com/ja/md5-hash-generator](https://ztools.zaions.com/ja/md5-hash-generator)</strong>でMD5 ハッシュ生成を開いて使います。
+
+[ツールを開く ↗](https://ztools.zaions.com/ja/md5-hash-generator)
+
+---
+
+<small>最終更新：2026-12-26 · 執筆：ZTools チーム · [このページを GitHub で編集](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/ja/docusaurus-plugin-content-docs/current/tools/encoding/md5-hash-generator.mdx)</small>

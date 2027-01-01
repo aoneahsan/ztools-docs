@@ -1,0 +1,134 @@
+---
+id: ip-address-extractor
+title: "IP アドレス抽出 — ログやテキストから IPv4 と IPv6 を取り出す"
+description: "ログ、テキスト、HTML から IPv4 と IPv6 のアドレスを抽出。オクテットを検証し、重複をまとめます。サーバーログを貼り付けると、接続元の整ったリストをコピーできます。"
+sidebar_label: "IP アドレス抽出"
+keywords:
+  - "ip address extractor"
+  - "extract ip from logs"
+  - "ipv4 extractor"
+  - "ipv6 extractor"
+  - "free ip parser"
+  - "log ip extractor"
+last_update:
+  date: 2026-12-27
+  author: "ZTools チーム"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# IP アドレス抽出
+
+IP アドレス抽出は、サーバーログ、ファイアウォールのレポート、パケットのダンプ、サポートの問い合わせなどのテキストを調べ、有効な IPv4（例：192.168.1.1）と IPv6 のアドレス（例：2001:db8:0:0:0:0:0:1）を取り出すツールです。アドレスの形式に合うか 1 つずつ検証し、重複をまとめます。ZTools の IP アドレス抽出は、すべてブラウザー内で動作し、両方のバージョンに対応しています。ありえないオクテットのアドレスを外し、パブリック、プライベート、ループバックなどの種類を付けます。整ったリストを書き出して、ファイアウォール、許可・拒否リスト、位置情報の検索、インシデント対応に使えます。
+
+<ToolCTA href="https://ztools.zaions.com/ip-address-extractor" toolName="IP アドレス抽出" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"IPv6 の短縮表記に対応していますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"はい。fe80::1ff:fe23:4567:890a や ::1 も丸ごと読み取り、書かれているとおりに並べます。同じアドレスが完全な形と短縮形で 1 回ずつ出てくると 2 件と数えるので、数える前に確かめてください。\"}},{\"@type\":\"Question\",\"name\":\"CIDR のブロック（10.0.0.0/24）はどうなりますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"アドレスだけが抽出されます。10.0.0.0/24 からは、プレフィックス長を除いた 10.0.0.0 が出ます。\"}},{\"@type\":\"Question\",\"name\":\"正しそうに見える IP が外れるのはなぜですか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"オクテットを検証しているからです。どれも 0〜255 でなければならず、「256.1.1.1」は外れます。逆のことも起こります。1.2.3.4 のような 4 つに区切られたバージョン番号は、アドレスに見えるので、リストに入ります。\"}},{\"@type\":\"Question\",\"name\":\"MAC アドレスも抽出できますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"いいえ。形式が違います。正規表現か、MAC アドレス専用のツールを使ってください。（MAC は 00:1A:2B:3C:4D:5E のような 16 進数の形です。）\"}},{\"@type\":\"Question\",\"name\":\"入力した内容はアップロードされますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"いいえ。処理はブラウザー内だけです。ログには機密情報が含まれることがありますが、このツールはデバイスの中で処理します。\"}},{\"@type\":\"Question\",\"name\":\"抽出したリストは信頼できますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"行動（ブロック、許可、請求）の前に、必ず確かめてください。ログには偽装された IP が入っていることがあります。正確さを求めるなら、抽出しただけのリストより、位置情報の検索のほうが頼りになります。\"}}]}"}</script>
+</head>
+
+## 使いどころ
+
+### ログの分析
+
+15 MB までの nginx のアクセスログを読み込むと、中の IPv4 アドレスをすべて取り出します。そのリストを、位置情報の検索やアクセス制限のルールに使いましょう。
+
+### インシデント対応
+
+侵入の警告に出てきた疑わしい IP を、一度に集められます。ブロックする前に、脅威情報のサービスで調べましょう。
+
+### ファイアウォールのルール作り
+
+信頼できる IP が設定文書のあちこちに散らばっているときに。一度に抽出し、iptables や Cloudflare の許可リストのルールに整えられます。
+
+### アクセス元の点検
+
+IP の入ったアプリのログに。抽出して数値順に並べ替えると、同じサブネットのアドレスが隣り合い、大きなまとまりが目立ちます。
+
+## 仕組み
+
+1. <strong>元のテキストを貼り付ける</strong>：ログ、設定ファイル、JSON のダンプを貼り付けるか、15 MB までのテキストファイルを読み込みます。
+2. <strong>IPv4 の形を探す</strong>：ドットで区切られた 0〜255 の 4 つのオクテットです。オクテットを厳しく検証するので、「999.999.999.999」のようなものは外れます。
+3. <strong>IPv6 の形を探す</strong>：コロンで区切られた 8 つの 16 進数の組で全部書かれたアドレスも、2001:db8::1 や ::1 のような短縮形も、そのまま丸ごと読み取ります。
+4. <strong>重複をまとめて並べ替える</strong>：完全に同じものをまとめます。任意で数値順に並べ替えると、10.0.0.2 が 10.0.0.10 より前に来ます。IPv4 だけ、IPv6 だけ、パブリックだけ、パブリック以外だけを表示することもできます。
+5. <strong>書き出す</strong>：書式なしのリスト、JSON、またはバージョン、範囲（パブリック、プライベートなど）、IPv4 のクラスが入った CSV です。
+
+## 例
+
+<p><strong>入力：</strong> <bdi lang="en" dir="ltr" translate="no">{"nginx log: \"192.168.1.1 - - [date] GET /…\""}</bdi></p>
+
+<p><strong>出力：</strong> <bdi lang="en" dir="ltr" translate="no">{"192.168.1.1"}</bdi></p>
+
+---
+
+<p><strong>入力：</strong> <bdi lang="en" dir="ltr" translate="no">{"Mixed: \"Client 10.0.0.1, server 2001:db8:0:0:0:0:0:1, fail 999.1.1.1\""}</bdi></p>
+
+<p><strong>出力：</strong> <bdi lang="en" dir="ltr" translate="no">{"10.0.0.1, 2001:db8:0:0:0:0:0:1 (the 999. address rejected by octet validation)"}</bdi></p>
+
+---
+
+<p><strong>入力：</strong> <bdi lang="en" dir="ltr" translate="no">{"10k log lines from a web server"}</bdi></p>
+
+<p><strong>出力：</strong> <bdi lang="en" dir="ltr" translate="no">{"Each address once, with badges counting IPv4, IPv6, public and non-public."}</bdi></p>
+
+## よくある質問
+
+<details>
+<summary><strong>IPv6 の短縮表記に対応していますか？</strong></summary>
+
+はい。fe80::1ff:fe23:4567:890a や ::1 も丸ごと読み取り、書かれているとおりに並べます。同じアドレスが完全な形と短縮形で 1 回ずつ出てくると 2 件と数えるので、数える前に確かめてください。
+
+</details>
+
+<details>
+<summary><strong>CIDR のブロック（10.0.0.0/24）はどうなりますか？</strong></summary>
+
+アドレスだけが抽出されます。10.0.0.0/24 からは、プレフィックス長を除いた 10.0.0.0 が出ます。
+
+</details>
+
+<details>
+<summary><strong>正しそうに見える IP が外れるのはなぜですか？</strong></summary>
+
+オクテットを検証しているからです。どれも 0〜255 でなければならず、「256.1.1.1」は外れます。逆のことも起こります。1.2.3.4 のような 4 つに区切られたバージョン番号は、アドレスに見えるので、リストに入ります。
+
+</details>
+
+<details>
+<summary><strong>MAC アドレスも抽出できますか？</strong></summary>
+
+いいえ。形式が違います。正規表現か、MAC アドレス専用のツールを使ってください。（MAC は 00:1A:2B:3C:4D:5E のような 16 進数の形です。）
+
+</details>
+
+<details>
+<summary><strong>入力した内容はアップロードされますか？</strong></summary>
+
+いいえ。処理はブラウザー内だけです。ログには機密情報が含まれることがありますが、このツールはデバイスの中で処理します。
+
+</details>
+
+<details>
+<summary><strong>抽出したリストは信頼できますか？</strong></summary>
+
+行動（ブロック、許可、請求）の前に、必ず確かめてください。ログには偽装された IP が入っていることがあります。正確さを求めるなら、抽出しただけのリストより、位置情報の検索のほうが頼りになります。
+
+</details>
+
+## ヒント
+
+- 数値順に並べ替えて、サブネット単位の傾向（1 つの範囲からの多くのアドレス）を見つけましょう。
+- 不正利用の分析では、位置情報や脅威情報の検索と組み合わせましょう。IP だけでわかることは限られます。
+- 外部からのアクセスのログを扱うときは、範囲の絞り込みを「パブリック」にして、実際のインターネット上の接続元に集中しましょう。
+- いちばん多いアドレスを見つけるには、「重複を削除」をオフにして CSV をダウンロードし、表計算ソフトで繰り返しを数えましょう。
+- IP を拒否リストに加える前に、慎重に確かめましょう。間違えると、共有の NAT やプロキシを使う正当なユーザーまで締め出してしまいます。
+
+## 今すぐ試す
+
+<strong>[https://ztools.zaions.com/ja/ip-address-extractor](https://ztools.zaions.com/ja/ip-address-extractor)</strong>でIP アドレス抽出を開いて使います。
+
+[ツールを開く ↗](https://ztools.zaions.com/ja/ip-address-extractor)
+
+---
+
+<small>最終更新：2026-12-27 · 執筆：ZTools チーム · [このページを GitHub で編集](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/ja/docusaurus-plugin-content-docs/current/tools/extractor/ip-address-extractor.mdx)</small>

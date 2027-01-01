@@ -1,7 +1,7 @@
 ---
 id: date-time-extractor
 title: "Date & Time Extractor — Pull Dates from Text, ISO Format"
-description: "Extract dates and times from text in many formats. Normalise to ISO 8601. Reads US and UK order, and words such as yesterday or last Friday."
+description: "Extract dates and times from text in many formats and get them as ISO 8601. Reads US and UK order, month names, and words such as yesterday or 3 days ago."
 sidebar_label: "Date & Time Extractor"
 keywords:
   - "date extractor"
@@ -11,15 +11,15 @@ keywords:
   - "date parser"
   - "free date extractor"
 last_update:
-  date: 2026-05-05
-  author: The ZTools team
+  date: 2026-12-26
+  author: "The ZTools team"
 ---
 
 import ToolCTA from '@site/src/components/ToolCTA';
 
 # Date & Time Extractor
 
-A date and time extractor scans free-form text and pulls out every date and time expression it recognises — "Jan 5, 2024", "5/1/24", "2024-01-05", "next Tuesday", "2 hours ago" — normalising them to ISO 8601 (2024-01-05T00:00:00) for downstream sorting, filtering, or programmatic use. The ZTools Date & Time Extractor runs entirely in the browser, supports common locales (US MM/DD vs UK/EU DD/MM), relative dates ("yesterday", "last Friday"), partial dates ("January 2024"), and outputs both raw match + ISO normalised form.
+A date and time extractor scans free-form text and pulls out every date it recognises — "Jan 5, 2024", "5/1/2024", "2024-01-05", "yesterday", "3 days ago" — normalising them to ISO 8601 (2024-01-05) for downstream sorting, filtering, or programmatic use. The ZTools Date & Time Extractor runs entirely in the browser, supports US (MM/DD) and UK/EU (DD/MM) order, ISO date-times, Unix timestamps and simple relative dates, flags impossible dates, and outputs both raw match + ISO form.
 
 <ToolCTA href="https://ztools.zaions.com/date-time-extractor" toolName="Date & Time Extractor" kind="browser" />
 
@@ -31,100 +31,100 @@ Paste a long email thread with embedded dates. Extractor surfaces every date men
 
 ### Document version tracking
 
-Old document mentioning multiple revision dates. Extract to chronologically order revisions.
+Old document mentioning multiple revision dates. The results come out in date order, so the revisions line up by themselves.
 
-### Resume / CV date audit
+### Checking a contract
 
-Verify date consistency across resume entries. Extractor surfaces every "Jan 2020 – Mar 2022" range; spot gaps and overlaps.
+Paste the text of a contract and list every full date in it: signing, start, renewal, end. An impossible date such as 30 February is marked invalid.
 
-### Meeting-notes deadlines
+### Log and export timestamps
 
-Past meeting notes contain references to "by Friday", "next month", "Q3". Extract + normalise relative to the note's date for actionable deadlines.
+A log or a data export holds Unix timestamps such as 1700000000. The extractor turns each one into a readable UTC date and time (2023-11-14 22:13:20).
 
 ## How it works
 
-1. **Paste source text** — Free-form English (other locales available). Multi-paragraph supported.
-2. **Pick locale** — US (MM/DD), UK / EU (DD/MM), ISO (YYYY-MM-DD). Determines how ambiguous dates parse.
-3. **Pick reference date** — Anchor for relative dates. "Yesterday" parses against this reference. Default = today.
-4. **Apply parsers** — Multiple parsers: explicit dates, relative dates, partial dates, time-only expressions. Best match wins per text fragment.
-5. **Normalise + export** — ISO 8601 output. CSV with raw match + parsed value + confidence column.
+1. <strong>Paste source text</strong> — Free-form English text, or a text file of up to 15 MB. Multi-paragraph supported.
+2. <strong>Pick the date order</strong> — Month first (US) or day first decides how 03/04/2024 is read. On "Auto", a slash means month first; a dot or a dash means day first. A part above 12 settles it.
+3. <strong>Set the switches</strong> — Remove duplicates and sort by date are on by default. You can leave relative dates out; when they stay in, "yesterday" is counted from today.
+4. <strong>Extract</strong> — Each pattern is tried in turn: ISO dates and times, numeric dates, dates with month names, Unix timestamps and relative words. Where two overlap, the longer one wins.
+5. <strong>Normalise + export</strong> — ISO 8601 output. CSV with the original text, ISO value, weekday, time and format; or JSON, or plain text.
 
 ## Examples
 
-**Input:** "Meeting on Jan 5, 2024 at 3pm UK time"
+<strong>Input:</strong> "Meeting on Jan 5, 2024 at 3pm UK time"
 
-**Output:** 2024-01-05T15:00:00 (Europe/London).
-
----
-
-**Input:** "The deadline is next Friday"
-
-**Output:** If reference = 2026-05-05 Tuesday → 2026-05-15 (next Friday in 10 days)
+<strong>Output:</strong> 2024-01-05, a Friday. The time "3pm" is not read: times are picked up only in ISO date-times such as 2024-01-05T15:00.
 
 ---
 
-**Input:** Mixed locales: "5/1/24 in US format vs 1/5/24 in UK format"
+<strong>Input:</strong> "Shipped 3 days ago, invoice due in 5 days"
 
-**Output:** Both parse to 2024-05-01 vs 2024-01-05 depending on locale toggle.
+<strong>Output:</strong> If today is 2026-05-05: 2026-05-02 and 2026-05-10.
+
+---
+
+<strong>Input:</strong> "5/1/2024" read as month first, then as day first
+
+<strong>Output:</strong> 2024-05-01 with month first, 2024-01-05 with day first. Both carry a "guessed order" label.
 
 ## Frequently asked questions
 
 <details>
-<summary>**How does it handle ambiguous dates?**</summary>
+<summary><strong>How does it handle ambiguous dates?</strong></summary>
 
-Defers to the locale you select. "5/1/24" = May 1 (US) or Jan 5 (UK / EU). When mixed, run twice with different locales and compare.
-
-</details>
-
-<details>
-<summary>**What about timezones?**</summary>
-
-If the text specifies a TZ ("3pm EST", "15:00 UTC"), extractor preserves it. Otherwise, output is naive (no TZ) and you supply context.
+It uses the order you select. "5/1/2024" = May 1 (US) or 5 January (UK / EU), and the row is marked as a guess. When a text mixes both, run it twice with different settings and compare.
 
 </details>
 
 <details>
-<summary>**Can it parse "two weeks ago"?**</summary>
+<summary><strong>What about timezones?</strong></summary>
 
-Yes — relative phrases parse against your reference date. "2 weeks ago" from 2026-05-05 → 2026-04-21.
-
-</details>
-
-<details>
-<summary>**Are partial dates extracted?**</summary>
-
-Yes — "January 2024" → 2024-01-01 (1st of the month) with low confidence flag. Use confidence column to filter for full dates only.
+An ISO date-time with an offset is converted to UTC: 2024-01-05T15:00:00-05:00 becomes 20:00 UTC. Without an offset, the time is kept as written. Zone names such as "EST" are not read.
 
 </details>
 
 <details>
-<summary>**Is the input uploaded?**</summary>
+<summary><strong>Can it parse "3 days ago"?</strong></summary>
+
+Yes. It reads today, yesterday, tomorrow, "N days ago" and "in N days" with a number, counted from today. Weeks, months and names of weekdays ("next Friday") are not read.
+
+</details>
+
+<details>
+<summary><strong>Are partial dates extracted?</strong></summary>
+
+No. A date needs a day, a month and a four-digit year, so "January 2024" and "5/1/24" are skipped.
+
+</details>
+
+<details>
+<summary><strong>Is the input uploaded?</strong></summary>
 
 No — client-side only.
 
 </details>
 
 <details>
-<summary>**What languages are supported?**</summary>
+<summary><strong>What languages are supported?</strong></summary>
 
-Primary: English. Optional locales: French, German, Spanish, Italian. Date words ("janvier", "lundi") parse in those locales.
+Month names and relative words are read in English only. Numeric and ISO dates work in a text in any language.
 
 </details>
 
 ## Tips
 
-- Always set the locale before extracting — wrong locale silently produces wrong dates for ambiguous formats.
-- Use the reference date when extracting from old documents — relative phrases need the right anchor.
+- Set the date order before you trust ambiguous dates — the wrong order gives a wrong date that still looks right.
+- With an old document, turn on "Exclude relative dates": "yesterday" is counted from today, not from the day it was written.
 - For audit work, keep the raw match alongside the parsed ISO value — preserves source intent.
-- Filter by confidence: high-confidence matches first; low-confidence (partial dates) flagged for manual review.
+- Look at the rows marked "guessed order" or invalid first; the rest rarely need a second look.
 - Combine with the date-calculator tool for downstream date-arithmetic on extracted timestamps.
 
 ## Try it now
 
-Open Date & Time Extractor at **[https://ztools.zaions.com/date-time-extractor](https://ztools.zaions.com/date-time-extractor)** to use the tool.
+Open Date & Time Extractor at <strong>[https://ztools.zaions.com/date-time-extractor](https://ztools.zaions.com/date-time-extractor)</strong> to use the tool.
 
 [Open the tool ↗](https://ztools.zaions.com/date-time-extractor)
 
 ---
 
-*Last updated: 2026-05-05 · Author: The ZTools team · [Edit this page on GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/docs/tools/extractor/date-time-extractor.mdx)*
+<small>Last updated: 2026-12-26 · Author: The ZTools team · [Edit this page on GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/docs/tools/extractor/date-time-extractor.mdx)</small>

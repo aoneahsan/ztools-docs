@@ -1,0 +1,135 @@
+---
+id: md5-hash-generator
+title: "MD5 哈希生成器：文本、十六进制、Base64 的 128 位校验和"
+description: "为文本、十六进制或 Base64 输入生成 MD5 哈希，适合校验和与旧系统。*不能*用于安全用途。可粘贴已知校验和进行比较。"
+sidebar_label: "MD5 哈希生成器"
+keywords:
+  - "md5 hash generator"
+  - "md5 calculator"
+  - "string md5"
+  - "md5 base64"
+  - "md5 checksum"
+  - "free md5 tool"
+  - "legacy hash"
+last_update:
+  date: 2026-12-26
+  author: "ZTools 团队"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# MD5 哈希生成器
+
+MD5 哈希生成器计算数据的 128 位 MD5 消息摘要。历史上，它用作校验和来验证文件是否完整（例如“下载有没有损坏？”），也在旧系统中用作指纹。但 **MD5 自 2004 年起在密码学上已被视为攻破，绝不要用于密码哈希、数字签名或任何涉及安全的用途**。ZTools MD5 哈希生成器使用开源库 @noble/hashes，在你的浏览器中运行。它接受文本、十六进制字节或 Base64，以十六进制或 Base64 显示结果，并与你粘贴的校验和比较。要计算文件的哈希，请使用“文件哈希计算器”。
+
+<ToolCTA href="https://ztools.zaions.com/md5-hash-generator" toolName="MD5 哈希生成器" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"MD5 安全吗？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"不安全。MD5 在 2004 年已被密码学攻破，几秒就能制造碰撞。*绝不要*用于密码哈希、证书签名或任何涉及安全的场合。请改用 SHA-256（或更强的算法）。\"}},{\"@type\":\"Question\",\"name\":\"什么时候还可以用 MD5？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"非安全用途：下载校验和、缓存键、ETag，以及对没有恶意的数据去重。旧系统仍在这些场合使用 MD5。\"}},{\"@type\":\"Question\",\"name\":\"为什么空字符串的 MD5 总是一样？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"因为哈希函数是确定的，相同的输入总是得到相同的输出。空字符串的哈希（d41d8cd98f00b204e9800998ecf8427e）在所有系统上都一样。本页在输入框为空时不显示哈希，所以你在这里看不到它。\"}},{\"@type\":\"Question\",\"name\":\"MD5 和 SHA-256 有什么不同？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"算法不同；MD5 输出 128 位，SHA-256 输出 256 位。目前 SHA-256 被认为是安全的，MD5 则不是。\"}},{\"@type\":\"Question\",\"name\":\"能计算文件的哈希吗？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"本页不能。“文件哈希计算器”可以，支持 MD5 和 SHA 系列，并与你粘贴的校验和比较。\"}},{\"@type\":\"Question\",\"name\":\"我的文本会上传吗？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"不会。哈希在你的浏览器中计算，输入和结果都不会发送到任何地方。\"}}]}"}</script>
+</head>
+
+## 适用场景
+
+### 核对公布的校验和
+
+旧文档中列有示例字符串、许可文本或配置值的 MD5。粘贴文本，再把公布的 MD5 粘贴到“核对校验和”下，看是否一致。
+
+### 缓存键指纹
+
+按内容缓存时，粘贴你的程序计算哈希的同一段文本，检查它生成的缓存键是否相同。
+
+### 数据库去重
+
+许多数据库有 MD5 函数，用来找出重复的行。在这里计算一个值的哈希，确认你的查询处理的正是你以为的那段文本。
+
+### 教学对比
+
+让全班看看哈希的作用：给文本加一个句号，整个结果都变了（雪崩效应）。“哈希生成器”可以给出同一文本的 SHA-256。
+
+## 工作原理
+
+1. <strong>选择输入类型</strong>：文本、十六进制或 Base64。它决定输入怎样转换成字节。
+2. <strong>粘贴输入内容</strong>：文本始终按 UTF-8 计算哈希。空格和换行都算在内，所以末尾多一个空格，哈希就不同。
+3. <strong>选择输出</strong>：默认为十六进制，在“高级设置”中可改为 Base64，也可以要求十六进制用大写。
+4. <strong>查看输出</strong>：摘要边输入边显示：十六进制为 32 个字符，Base64 为 24 个。可以复制或下载。
+5. <strong>比较</strong>：把公布的十六进制 MD5 粘贴到“核对校验和”下，页面会显示一致或不一致。
+
+## 示例
+
+<p><strong>输入：</strong> <bdi lang="en" dir="ltr" translate="no">{"\"hello\" (UTF-8 string)"}</bdi></p>
+
+<p><strong>输出：</strong> <bdi lang="en" dir="ltr" translate="no">{"5d41402abc4b2a76b9719d911017c592"}</bdi></p>
+
+---
+
+<p><strong>输入：</strong> <bdi lang="en" dir="ltr" translate="no">{"\"Hello World\" (UTF-8 string)"}</bdi></p>
+
+<p><strong>输出：</strong> <bdi lang="en" dir="ltr" translate="no">{"b10a8db164e0754105b7a99be72e3fe5"}</bdi></p>
+
+---
+
+<p><strong>输入：</strong> <bdi lang="en" dir="ltr" translate="no">{"\"hello\", output as Base64"}</bdi></p>
+
+<p><strong>输出：</strong> <bdi lang="en" dir="ltr" translate="no">{"XUFAKrxLKna5cZ2REBfFkg=="}</bdi></p>
+
+## 常见问题
+
+<details>
+<summary><strong>MD5 安全吗？</strong></summary>
+
+不安全。MD5 在 2004 年已被密码学攻破，几秒就能制造碰撞。*绝不要*用于密码哈希、证书签名或任何涉及安全的场合。请改用 SHA-256（或更强的算法）。
+
+</details>
+
+<details>
+<summary><strong>什么时候还可以用 MD5？</strong></summary>
+
+非安全用途：下载校验和、缓存键、ETag，以及对没有恶意的数据去重。旧系统仍在这些场合使用 MD5。
+
+</details>
+
+<details>
+<summary><strong>为什么空字符串的 MD5 总是一样？</strong></summary>
+
+因为哈希函数是确定的，相同的输入总是得到相同的输出。空字符串的哈希（d41d8cd98f00b204e9800998ecf8427e）在所有系统上都一样。本页在输入框为空时不显示哈希，所以你在这里看不到它。
+
+</details>
+
+<details>
+<summary><strong>MD5 和 SHA-256 有什么不同？</strong></summary>
+
+算法不同；MD5 输出 128 位，SHA-256 输出 256 位。目前 SHA-256 被认为是安全的，MD5 则不是。
+
+</details>
+
+<details>
+<summary><strong>能计算文件的哈希吗？</strong></summary>
+
+本页不能。“文件哈希计算器”可以，支持 MD5 和 SHA 系列，并与你粘贴的校验和比较。
+
+</details>
+
+<details>
+<summary><strong>我的文本会上传吗？</strong></summary>
+
+不会。哈希在你的浏览器中计算，输入和结果都不会发送到任何地方。
+
+</details>
+
+## 技巧
+
+- 密码请使用 bcrypt / scrypt / argon2，绝不要用 MD5（单独的 SHA-256 也不行）。
+- 数字签名禁止使用 MD5，现代系统要求 SHA-256 或更强。
+- 用作校验和时要明白：MD5 能发现意外损坏，但发现不了蓄意篡改。
+- 公布哈希时一定要写明算法，使用者不知道哈希由什么生成，就无法核对。
+- 现代的校验和请优先用 SHA-256，只慢一点点，安全性却高得多。
+
+## 立即试用
+
+前往 <strong>[https://ztools.zaions.com/zh-Hans/md5-hash-generator](https://ztools.zaions.com/zh-Hans/md5-hash-generator)</strong> 打开并使用“MD5 哈希生成器”。
+
+[打开工具 ↗](https://ztools.zaions.com/zh-Hans/md5-hash-generator)
+
+---
+
+<small>最近更新：2026-12-26 · 作者：ZTools 团队 · [在 GitHub 上编辑此页](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/zh-Hans/docusaurus-plugin-content-docs/current/tools/encoding/md5-hash-generator.mdx)</small>

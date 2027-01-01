@@ -1,0 +1,134 @@
+---
+id: url-extractor
+title: "URL 抽出 — テキストや HTML からすべてのリンクを取り出す"
+description: "テキストや HTML から、すべてのリンク（http、https、ftp、スキームのないドメイン）を抽出。重複を削除し、プロトコルで絞り込み、リストをコピーするか CSV で保存できます。"
+sidebar_label: "URL 抽出"
+keywords:
+  - "url extractor"
+  - "extract links from text"
+  - "link extractor"
+  - "free url extractor"
+  - "pull urls from html"
+  - "url scraper"
+last_update:
+  date: 2026-12-26
+  author: "ZTools チーム"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# URL 抽出
+
+URL 抽出は、テキストや HTML を調べ、中にある Web と FTP のリンクをすべて取り出すツールです。重複のない整ったリストになるので、リンクの確認、保管、リダイレクトの検証、競合の分析にすぐ使えます。ZTools の URL 抽出は、すべてブラウザー内で動作します。本文にそのまま書かれた URL も、HTML の &lt;a href="…"&gt; も見つけ、大文字と小文字の違いを無視して同じものをまとめます。書式なしテキスト、JSON、または各リンクのドメイン付きの CSV で書き出せます。
+
+<ToolCTA href="https://ztools.zaions.com/url-extractor" toolName="URL 抽出" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"スキームのないドメインも見つかりますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"はい。.com、.org、.io、.co.uk など、よくある末尾なら見つかり、先頭に https:// が付きます。README.md のようなファイル名と、メールアドレスのドメイン部分は除かれます。あまり見かけない末尾は、スキームか www. がないと見つかりません。\"}},{\"@type\":\"Question\",\"name\":\"追跡用のパラメータはどう扱われますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"そのまま残ります。リンクは書かれているとおりに並ぶので、同じページでも utm_source の値が違えば 2 件と数えます。「クエリパラメータのある URL だけ」をオンにすると、そうしたリンクがすぐ見つかります。\"}},{\"@type\":\"Question\",\"name\":\"入力した内容はアップロードされますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"いいえ。処理はブラウザー内だけです。初めからそのように設計しています。\"}},{\"@type\":\"Question\",\"name\":\"公開中の URL から直接抽出できますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"いいえ。このツールが読むのは、貼り付けたテキストです。公開中のページから抽出するには、ページの HTML を保存して貼り付けてください。\"}},{\"@type\":\"Question\",\"name\":\"mailto: や tel: のリンクも並びますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"いいえ。Web と FTP のリンクだけです。メールアドレスにはメールアドレス抽出、電話番号には電話番号の抽出を使ってください。\"}},{\"@type\":\"Question\",\"name\":\"ドメインの多い順に並べるには、どうすればよいですか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"CSV にはドメインの列があります。表計算ソフトでその列を数えるか並べ替えると、いちばん多くリンクされているサイトがわかります。\"}}]}"}</script>
+</head>
+
+## 使いどころ
+
+### 長い記事のリンクの点検
+
+公開した記事の HTML か Markdown をすべて貼り付けると、外へのリンクが並びます。URL 一括チェックにかければ、読者より先に 404 を見つけられます。
+
+### 被リンク候補のリスト作り
+
+ほかのサイトへの言及が多い掲示板のスレッド、コメント欄、ディレクトリに。SEO の調査や、提携先への連絡のために抽出できます。
+
+### 調べもののブックマークの保管
+
+URL が散らばった長いメールのスレッドに。一度抽出すれば平らな読み物リストになり、引用された返信をさかのぼる必要がありません。
+
+### Markdown の整理、普通のリンクへの変換
+
+[text\]\(url) とそのままの URL が混ざっていても、形のそろった 1 つのリストにして、別の形式へ移せます。
+
+## 仕組み
+
+1. <strong>元のテキストを貼り付ける</strong>：書式なしテキスト、HTML、Markdown、JSON、または 15 MB までのテキストファイルです。テキストを 1 回だけ通して調べるので、同じリンクを二重に数えることはありません。
+2. <strong>URL の形を探す</strong>：http://、https://、ftp:// のリンクをポート、パス、クエリ、フラグメントごと見つけるほか、www. で始まるアドレスと、よくある末尾のドメインも見つけます。末尾に付いた句読点や括弧は切り取ります。
+3. <strong>整える（任意）</strong>：詳細設定のスイッチで、http を https に変える、クエリパラメータのあるリンクだけを残す、画像のリンクを除く、A～Z 順に並べ替える、1 つのプロトコルだけを表示する、といったことができます。
+4. <strong>各部分を見る</strong>：リンクごとに、ホスト名（sub.example.com）、プロトコル、クエリやフラグメントの有無が表示されます。リストの上には、異なるドメインの数が出ます。
+5. <strong>書き出す</strong>：書式なしのリスト、JSON、またはリンク、ドメイン、プロトコル、パラメータやフラグメントの有無が入った CSV です。
+
+## 例
+
+<p><strong>入力：</strong> <bdi lang="en" dir="ltr" translate="no">{"\"See https://a.com and visit b.com/page or read www.c.org/article\""}</bdi></p>
+
+<p><strong>出力：</strong> <bdi lang="en" dir="ltr" translate="no">{"3 URLs: https://a.com, https://b.com/page, https://www.c.org/article (https:// is added where there was no scheme)."}</bdi></p>
+
+---
+
+<p><strong>入力：</strong> <bdi lang="en" dir="ltr" translate="no">{"Markdown: \"[click](https://x.com) or https://y.com\""}</bdi></p>
+
+<p><strong>出力：</strong> <bdi lang="en" dir="ltr" translate="no">{"https://x.com, https://y.com."}</bdi></p>
+
+---
+
+<p><strong>入力：</strong> <bdi lang="en" dir="ltr" translate="no">{"HTML: <a href=\"https://a.com\">a</a> + plain \"see https://a.com\""}</bdi></p>
+
+<p><strong>出力：</strong> <bdi lang="en" dir="ltr" translate="no">{"https://a.com (deduplicated)."}</bdi></p>
+
+## よくある質問
+
+<details>
+<summary><strong>スキームのないドメインも見つかりますか？</strong></summary>
+
+はい。.com、.org、.io、.co.uk など、よくある末尾なら見つかり、先頭に https:// が付きます。README.md のようなファイル名と、メールアドレスのドメイン部分は除かれます。あまり見かけない末尾は、スキームか www. がないと見つかりません。
+
+</details>
+
+<details>
+<summary><strong>追跡用のパラメータはどう扱われますか？</strong></summary>
+
+そのまま残ります。リンクは書かれているとおりに並ぶので、同じページでも utm_source の値が違えば 2 件と数えます。「クエリパラメータのある URL だけ」をオンにすると、そうしたリンクがすぐ見つかります。
+
+</details>
+
+<details>
+<summary><strong>入力した内容はアップロードされますか？</strong></summary>
+
+いいえ。処理はブラウザー内だけです。初めからそのように設計しています。
+
+</details>
+
+<details>
+<summary><strong>公開中の URL から直接抽出できますか？</strong></summary>
+
+いいえ。このツールが読むのは、貼り付けたテキストです。公開中のページから抽出するには、ページの HTML を保存して貼り付けてください。
+
+</details>
+
+<details>
+<summary><strong>mailto: や tel: のリンクも並びますか？</strong></summary>
+
+いいえ。Web と FTP のリンクだけです。メールアドレスにはメールアドレス抽出、電話番号には電話番号の抽出を使ってください。
+
+</details>
+
+<details>
+<summary><strong>ドメインの多い順に並べるには、どうすればよいですか？</strong></summary>
+
+CSV にはドメインの列があります。表計算ソフトでその列を数えるか並べ替えると、いちばん多くリンクされているサイトがわかります。
+
+</details>
+
+## ヒント
+
+- 公開の前に、抽出したリストをリンクチェックにかけましょう。切れたリンクは、読者の信頼を失わせます。
+- 末尾のスラッシュや UTM パラメータだけが違うリンクは、別々に残ります。保管の前に、手作業でまとめてください。
+- 競合を分析するなら、競合のブログ記事から URL を抽出し、共通のリンク先を探しましょう。
+- 掲示板から抽出するときは、開く前に重複を取り除きましょう。同じ URL が何度も引用されているスレッドは多くあります。
+- サイトを 1 回ずつだけ並べたいときは、ドメイン抽出と組み合わせましょう。
+
+## 今すぐ試す
+
+<strong>[https://ztools.zaions.com/ja/url-extractor](https://ztools.zaions.com/ja/url-extractor)</strong>でURL 抽出を開いて使います。
+
+[ツールを開く ↗](https://ztools.zaions.com/ja/url-extractor)
+
+---
+
+<small>最終更新：2026-12-26 · 執筆：ZTools チーム · [このページを GitHub で編集](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/ja/docusaurus-plugin-content-docs/current/tools/extractor/url-extractor.mdx)</small>

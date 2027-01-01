@@ -1,0 +1,104 @@
+---
+id: bytes-to-ascii
+title: "محوّل البايتات إلى ASCII: مجاني وداخل المتصفح فقط"
+description: "حوّل قيم البايت إلى نص ASCII. يقرأ البايتات بالعشري أو الست عشري أو الثنائي أو الثماني، ويفك ترميزها بـ UTF-8 أو Latin-1، ويتحدث النص أثناء الكتابة."
+sidebar_label: "تحويل البايتات إلى ASCII"
+keywords:
+  - "bytes to ascii"
+  - "hex to ascii text"
+  - "byte array to string"
+  - "decode hex bytes"
+  - "binary to text converter"
+last_update:
+  date: 2026-12-26
+  author: "فريق ZTools"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# تحويل البايتات إلى ASCII
+
+تحويل البايتات إلى ASCII هو فك تسلسل من البايتات إلى نص. قد تكون البايتات بالست عشري (48 65 6C 6C 6F) أو بالعشري (72, 101, 108, 108, 111)، وكلاهما يعطي النص نفسه. يقرأ محوّل البايتات إلى ASCII من ZTools العشري والست عشري والثنائي والثماني، بحسب أساس العدد الذي تختاره، ويعرض النص أثناء الكتابة. وتُفك البايتات من 128 فما فوق بترميز UTF-8 أو Latin-1، كما تختار.
+
+<ToolCTA href="https://ztools.zaions.com/bytes-to-ascii" toolName="تحويل البايتات إلى ASCII" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"ما الفرق بينها وبين «من العشري إلى ASCII»؟\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"هذه الأداة تقرأ البايتات، من 0 إلى 255، بالعشري أو الست عشري أو الثنائي أو الثماني. أما «من العشري إلى ASCII» فتقرأ العشري وحده، لكنها تقبل نقاط ترميز Unicode كاملة مثل 128075.\"}},{\"@type\":\"Question\",\"name\":\"هل تكتشف الترميز؟\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"لا، أنت تختار UTF-8 أو Latin-1. فإن أظهر UTF-8 رموز � فالأرجح أن البايتات بترميز آخر، فجرّب Latin-1. ولا يُدعم UTF-16.\"}},{\"@type\":\"Question\",\"name\":\"ماذا عن الخصوصية؟\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"كل شيء يجري في متصفحك.\"}}]}"}</script>
+</head>
+
+## حالات الاستخدام
+
+### فك تفريغ ست عشري من مصحح الأخطاء
+
+يطبع gdb الذاكرة هكذا: 0x48 0x65 0x6c. اضبط الأساس على Hex، والصق البايتات دون عمود العناوين، واقرأ النص.
+
+### قراءة بيانات ثنائية من التقاط شبكة
+
+انسخ البايتات من Wireshark، وتأكد من وجود مسافة بين كل خانتين، واضبط الأساس على Hex. فالسلسلة المتصلة مثل 48656C6C تُرفض.
+
+### فحص بنى البيانات المرصوصة
+
+في بنية struct بلغة C تضم سلاسل نصية: انسخ بايتات حقل النص وحدها وفك ترميزها.
+
+## طريقة العمل
+
+1. <strong>الصق البايتات</strong> — قيمة واحدة لكل بايت، تفصل بين القيم مسافات أو فواصل أو أسطر جديدة. ولا مشكلة في البادئات 0x و0b و0o.
+2. <strong>اختر أساس العدد</strong> — عشري (الافتراضي) أو Hex أو ثنائي أو ثماني، في الإعدادات. لا تخمّن الأداة، لأن 10 بايت صالح في الأربعة كلها.
+3. <strong>اختر الترميز</strong> — يجمع UTF-8 (الافتراضي) عدة بايتات في حرف واحد عند الحاجة. ويحوّل Latin-1 كل بايت إلى حرف.
+4. <strong>فك الترميز والعرض</strong> — انسخ النص أو احفظه ملف ‎.txt. وتصبح البايتات التي ليست UTF-8 صالحًا الرمز �، وتخبرك بذلك شارة.
+
+## أمثلة
+
+<p><strong>الإدخال:</strong> <bdi lang="en" dir="ltr" translate="no">{"Hex \"48 65 6C 6C 6F\""}</bdi></p>
+
+<p><strong>الناتج:</strong> <bdi lang="en" dir="ltr" translate="no">{"\"Hello\"."}</bdi></p>
+
+---
+
+<p><strong>الإدخال:</strong> <bdi lang="en" dir="ltr" translate="no">{"Decimal \"72 101 108 108 111\""}</bdi></p>
+
+<p><strong>الناتج:</strong> <bdi lang="en" dir="ltr" translate="no">{"\"Hello\"."}</bdi></p>
+
+---
+
+<p><strong>الإدخال:</strong> <bdi lang="en" dir="ltr" translate="no">{"Hex \"F0 9F 91 8B\""}</bdi></p>
+
+<p><strong>الناتج:</strong> <bdi lang="en" dir="ltr" translate="no">{"\"👋\" as UTF-8. As Latin-1 the same four bytes give four separate characters."}</bdi></p>
+
+## الأسئلة الشائعة
+
+<details>
+<summary><strong>ما الفرق بينها وبين «من العشري إلى ASCII»؟</strong></summary>
+
+هذه الأداة تقرأ البايتات، من 0 إلى 255، بالعشري أو الست عشري أو الثنائي أو الثماني. أما «من العشري إلى ASCII» فتقرأ العشري وحده، لكنها تقبل نقاط ترميز Unicode كاملة مثل 128075.
+
+</details>
+
+<details>
+<summary><strong>هل تكتشف الترميز؟</strong></summary>
+
+لا، أنت تختار UTF-8 أو Latin-1. فإن أظهر UTF-8 رموز � فالأرجح أن البايتات بترميز آخر، فجرّب Latin-1. ولا يُدعم UTF-16.
+
+</details>
+
+<details>
+<summary><strong>ماذا عن الخصوصية؟</strong></summary>
+
+كل شيء يجري في متصفحك.
+
+</details>
+
+## نصائح
+
+- بايتات ASCII الخالصة تعطي النص نفسه في الترميزين. وإن بدت الأحرف المشكّلة خاطئة في أحدهما فجرّب الآخر.
+- في الترميزات متعددة البايتات يختلف عدد البايتات عن عدد الأحرف. فالحرف é في UTF-8 بايتان، وA في ASCII بايت واحد.
+
+## جرّبها الآن
+
+افتح «تحويل البايتات إلى ASCII» على <strong>[https://ztools.zaions.com/ar/bytes-to-ascii](https://ztools.zaions.com/ar/bytes-to-ascii)</strong> لاستخدام الأداة.
+
+[فتح الأداة ↗](https://ztools.zaions.com/ar/bytes-to-ascii)
+
+---
+
+<small>آخر تحديث: 2026-12-26 · الكاتب: فريق ZTools · [تعديل هذه الصفحة على GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/ar/docusaurus-plugin-content-docs/current/tools/conversion/bytes-to-ascii.mdx)</small>

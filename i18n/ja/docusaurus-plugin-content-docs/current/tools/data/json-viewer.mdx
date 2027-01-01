@@ -1,0 +1,131 @@
+---
+id: json-viewer
+title: "JSON ビューアー — ツリー表示、折りたたみ、検索、無料"
+description: "JSON をツリーで表示し、展開、折りたたみ、検索ができます。キーか値をクリックすると $.data.users[3] のようなパスが表示され、コピーしてコードに使えます。"
+sidebar_label: "JSON ビューアー"
+keywords:
+  - "json viewer online"
+  - "json tree viewer"
+  - "view json file"
+  - "json explorer"
+  - "json browser"
+last_update:
+  date: 2026-12-27
+  author: "ZTools チーム"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# JSON ビューアー
+
+JSON ビューアーは、JSON をツリーとして表示するツールです。オブジェクトと配列は開いたり閉じたりでき、値は型ごとに色分けされ、配列には項目の数が付きます。検索すると、一致したキーと値に印が付きます。普通のコードエディターと違い、関係のない部分を隠せるので、深いオブジェクトの 1 つの枝だけに集中できます。ZTools の JSON ビューアーは、ブラウザー内で動作します。JSON を貼り付けたら、全体を一度に展開したり折りたたんだり、キーと値を検索したりできます。ノードをクリックすると、$.data.users[3] のようなパスが表示され、コピーもできます。「元データ」に切り替えると、同じデータを整形したテキストで見られます。API の応答のデバッグ、設定ファイルの確認、外部のスキーマの調査を、コードを書かずに行えます。
+
+<ToolCTA href="https://ztools.zaions.com/json-viewer" toolName="JSON ビューアー" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"どのくらい大きいファイルまで扱えますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"上限は決めていません。お使いのデバイスのメモリー次第です。500 項目を超える一覧では、ツリーに最初の 500 項目と、それ以降で検索に一致した項目が表示されます。「元データ」ではすべてを見られます。とても大きいファイルには、コマンドラインの jq を使ってください。\"}},{\"@type\":\"Question\",\"name\":\"データはどこかにアップロードされますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"いいえ。解析も表示もブラウザー内で行われ、データがデバイスの外に出ることはありません。\"}},{\"@type\":\"Question\",\"name\":\"JSON5 や JSONC（コメント付き）に対応していますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"厳密な JSON だけです。コメントや末尾のカンマがあると、解析できません。先に、JSON5 に対応したツールで変換してください。\"}},{\"@type\":\"Question\",\"name\":\"JSON を編集できますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"はい、入力欄で編集できます。入力に合わせてツリーが更新されます。ツリーそのものは読み取り専用です。テキストを整えるには、JSON フォーマッターを使ってください。\"}},{\"@type\":\"Question\",\"name\":\"JSON フォーマッターとはどう違いますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"フォーマッターはテキストを整形します。ビューアーは、クリックしてたどれるツリーを表示します。データは同じでも、用途に合わせて画面が違います。\"}},{\"@type\":\"Question\",\"name\":\"ツリーの URL を共有できますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"いいえ。貼り付けた JSON は、お使いのブラウザーの中だけにあります。共有には、Gist かチームのコードレビューのツールを使ってください。\"}}]}"}</script>
+</head>
+
+## 使いどころ
+
+### API の応答をデバッグする
+
+Postman や curl から 200 KB の JSON が返ってきた。ツリーで見れば、どの項目が抜けているか、null なのかが数秒でわかります。元のテキストをスクロールするよりずっと早く済みます。
+
+### 設定ファイルを見る
+
+package.json、composer.json、書き出したアプリの設定は、入れ子がどんどん深くなります。要らない部分を折りたたんで、確かめたい部分だけを見ましょう。
+
+### 外部のスキーマを調べる
+
+OpenAPI、JSON Schema、GraphQL のイントロスペクションの結果は巨大です。すべて折りたたんでから必要な所だけを開けば、5 MB のデータでも人が読めるようになります。
+
+### 2 つの応答を見比べる
+
+ビューアーのタブを 2 つ並べ、同じパスを両方で開きましょう。抜けている項目にすぐ気づきます。
+
+## 仕組み
+
+1. <strong>JSON を貼り付ける</strong>：テキストを貼り付けるか、「サンプル」を押します。解析には、ブラウザー標準の JSON.parse を使います。無効な JSON には、行と列を示すエラーが表示され、直し方のヒントが付くこともよくあります。
+2. <strong>ツリーが表示される</strong>：オブジェクトと配列には、キーや項目の数を示すバッジが付きます。値は型（文字列、数値、真偽値、null）ごとに色分けされます。桁の多い整数も、すべての桁が残ります。
+3. <strong>展開する、折りたたむ</strong>：ノードの横の矢印をクリックして開閉するか、「すべて展開」「すべて折りたたむ」を使います。ノードが 4,000 個を超える文書では、初めは入れ子の部分が閉じています。
+4. <strong>検索してコピーする</strong>：検索欄に入力すると、一致したキーと値に印が付き、それを含む枝が開きます。ノードをクリックしてパスを表示し、「パスをコピー」を押します。
+
+## 例
+
+<p><strong>入力：</strong> <bdi lang="en" dir="ltr" translate="no">{"{\"users\":[{\"id\":1,\"name\":\"Alice\"},{\"id\":2,\"name\":\"Bob\"}]}"}</bdi></p>
+
+<p><strong>出力：</strong> <bdi lang="en" dir="ltr" translate="no">{"A tree with \"users\" (2 items), then 0 and 1, each with an \"id\" and a \"name\". Click the arrow beside \"users\" to close the whole array."}</bdi></p>
+
+---
+
+<p><strong>入力：</strong> <bdi lang="en" dir="ltr" translate="no">{"Search \"Alice\""}</bdi></p>
+
+<p><strong>出力：</strong> <bdi lang="en" dir="ltr" translate="no">{"One match, marked at users → 0 → name. Click it, and \"Copy path\" gives $.users[0].name."}</bdi></p>
+
+---
+
+<p><strong>入力：</strong> <bdi lang="en" dir="ltr" translate="no">{"{\"a\":1,}"}</bdi></p>
+
+<p><strong>出力：</strong> <bdi lang="en" dir="ltr" translate="no">{"An error at line 1, column 8, with a hint: JSON does not allow a trailing comma before \"}\"."}</bdi></p>
+
+## よくある質問
+
+<details>
+<summary><strong>どのくらい大きいファイルまで扱えますか？</strong></summary>
+
+上限は決めていません。お使いのデバイスのメモリー次第です。500 項目を超える一覧では、ツリーに最初の 500 項目と、それ以降で検索に一致した項目が表示されます。「元データ」ではすべてを見られます。とても大きいファイルには、コマンドラインの jq を使ってください。
+
+</details>
+
+<details>
+<summary><strong>データはどこかにアップロードされますか？</strong></summary>
+
+いいえ。解析も表示もブラウザー内で行われ、データがデバイスの外に出ることはありません。
+
+</details>
+
+<details>
+<summary><strong>JSON5 や JSONC（コメント付き）に対応していますか？</strong></summary>
+
+厳密な JSON だけです。コメントや末尾のカンマがあると、解析できません。先に、JSON5 に対応したツールで変換してください。
+
+</details>
+
+<details>
+<summary><strong>JSON を編集できますか？</strong></summary>
+
+はい、入力欄で編集できます。入力に合わせてツリーが更新されます。ツリーそのものは読み取り専用です。テキストを整えるには、JSON フォーマッターを使ってください。
+
+</details>
+
+<details>
+<summary><strong>JSON フォーマッターとはどう違いますか？</strong></summary>
+
+フォーマッターはテキストを整形します。ビューアーは、クリックしてたどれるツリーを表示します。データは同じでも、用途に合わせて画面が違います。
+
+</details>
+
+<details>
+<summary><strong>ツリーの URL を共有できますか？</strong></summary>
+
+いいえ。貼り付けた JSON は、お使いのブラウザーの中だけにあります。共有には、Gist かチームのコードレビューのツールを使ってください。
+
+</details>
+
+## ヒント
+
+- まずすべてを折りたたみ、そこから必要な所へ下りていきましょう。1 万行のテキストをスクロールするより、ずっと楽です。
+- テストのスクリプトや jq のクエリを書くときは、「パスをコピー」を使いましょう。長いパスを打ち間違えずに済みます。jq では、先頭の $ を外してください。
+- 2 つの応答を比べるときは、ビューアーのタブを 2 つ開きましょう。同じパスを展開してそろえると、違いが見つかります。
+- オブジェクトの配列をざっと見るには、「すべて折りたたむ」を押してから、ルートと配列を開きましょう。各要素は閉じたまま、キーの数だけが見えます。
+
+## 今すぐ試す
+
+<strong>[https://ztools.zaions.com/ja/json-viewer](https://ztools.zaions.com/ja/json-viewer)</strong>でJSON ビューアーを開いて使います。
+
+[ツールを開く ↗](https://ztools.zaions.com/ja/json-viewer)
+
+---
+
+<small>最終更新：2026-12-27 · 執筆：ZTools チーム · [このページを GitHub で編集](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/ja/docusaurus-plugin-content-docs/current/tools/data/json-viewer.mdx)</small>

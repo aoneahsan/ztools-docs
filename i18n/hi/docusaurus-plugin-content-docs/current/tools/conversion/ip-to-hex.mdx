@@ -1,0 +1,116 @@
+---
+id: ip-to-hex
+title: "IP से Hex कन्वर्टर — IPv4 से हेक्साडेसिमल और वापस, मुफ़्त"
+description: "192.168.1.1 जैसे IPv4 पते को 8 अंकों के hex मान 0xC0A80101 में बदलें, या hex को वापस डॉट वाले रूप में लाएँ। Hex 0x प्रीफ़िक्स के साथ भी चलता है, बिना भी।"
+sidebar_label: "IP से Hex"
+keywords:
+  - "ip to hex converter"
+  - "ipv4 hex notation"
+  - "hex to ip address"
+  - "packed ip address"
+  - "ip address byte form"
+last_update:
+  date: 2026-12-26
+  author: "ZTools टीम"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# IP से Hex
+
+IP पते को hex में बदलने पर पता वही रहता है, बस हेक्साडेसिमल में लिखा जाता है। नेटवर्किंग के निचले स्तर पर, पैकेट कैप्चर में और एम्बेडेड सिस्टम में यह काम आता है, जहाँ IPv4 पता 4 कच्चे बाइट के रूप में रखा जाता है। डॉट वाला 192.168.1.1 इस तरह 0xC0A80101 बनता है। ZTools का IP से Hex कन्वर्टर IPv4 पर दोनों दिशाओं में चलता है: डॉट वाले पते से 0x प्रीफ़िक्स वाला एक hex मान, और 8 hex अंकों से वापस डॉट वाला पता।
+
+<ToolCTA href="https://ztools.zaions.com/ip-to-hex" toolName="IP से Hex" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"दशमलव की जगह hex क्यों?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Hex सीधे बिट से मेल खाता है (हर hex अंक में 4 बिट)। बिटमास्क के हिसाब, फ़ायरवॉल के नियम और पैकेट के निचले स्तर के काम में यह आसान पड़ता है। नेटवर्क सँभालते इंसान के लिए डॉट वाला रूप ज़्यादा सहज है।\"}},{\"@type\":\"Question\",\"name\":\"क्या यह IPv6 बदलता है?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"नहीं, सिर्फ़ IPv4। IPv6 पता पहले से hex में ही लिखा होता है: छोटे किए गए शून्य वापस भरें, कोलन हटाएँ, और उसके 32 अंक आपके सामने हैं।\"}},{\"@type\":\"Question\",\"name\":\"CIDR चलता है?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"नहीं। /24 हटाकर सिर्फ़ पता बदलें; 255.255.255.0 जैसे नेटमास्क को दूसरे पते की तरह अलग से बदलें।\"}},{\"@type\":\"Question\",\"name\":\"निजता?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"सब ब्राउज़र में।\"}}]}"}</script>
+</head>
+
+## कहाँ काम आता है
+
+### पैकेट कैप्चर पढ़ना
+
+tcpdump -x पैकेट को hex बाइट में छापता है। "Hex से IP" चुनें, भेजने या पाने वाले पते के 8 अंक पेस्ट करें और उसे डॉट वाले रूप में पढ़ें।
+
+### एम्बेडेड सिस्टम / फ़र्मवेयर
+
+फ़र्मवेयर में स्थिर IP अक्सर चार बाइट या एक 32-बिट स्थिरांक के रूप में रखा जाता है। पता बदलें और 0xC0A80101 सोर्स में पेस्ट करें, पर पहले देख लें कि आपका प्लैटफ़ॉर्म बाइट किस क्रम में चाहता है।
+
+### डेटाबेस में रखना
+
+MySQL में VARBINARY(4) या INT UNSIGNED कॉलम hex मान सीधे ले लेता है, इसलिए 0xC0A80101 क्वेरी में जैसा का तैसा लिखा जा सकता है।
+
+### सबनेट का हिसाब जाँचना
+
+पते और नेटमास्क का AND दशमलव के मुकाबले hex में आसानी से समझ आता है: 255.255.255.0 यानी 0xFFFFFF00, तो आख़िरी दो अंक होस्ट वाला हिस्सा हैं।
+
+## यह कैसे काम करता है
+
+1. <strong>दिशा चुनें</strong> — "IP से Hex" या "Hex से IP"। "उदाहरण" बटन चुनी हुई दिशा का नमूना भर देता है।
+2. <strong>मान लिखें</strong> — 0 से 255 तक की चार संख्याओं वाला IPv4 पता, जिसमें आगे शून्य न लगे हों, या 8 hex अंक। Hex में 0x प्रीफ़िक्स और स्पेस ज़रूरी नहीं।
+3. <strong>बदलें</strong> — हर ऑक्टेट 2 hex अंक बनता है, और सब मिलकर 0x प्रीफ़िक्स वाला, बड़े अक्षरों का एक मान बनाते हैं। लौटते समय अंकों का हर जोड़ा एक ऑक्टेट बनता है।
+4. <strong>कॉपी करें या दिशा पलटें</strong> — नतीजा कॉपी करें, या "दिशा पलटें" दबाकर उसे उलटी दिशा से गुज़ारें और जाँच लें।
+
+## उदाहरण
+
+<p><strong>इनपुट:</strong> <bdi lang="en" dir="ltr" translate="no">{"192.168.1.1"}</bdi></p>
+
+<p><strong>आउटपुट:</strong> <bdi lang="en" dir="ltr" translate="no">{"0xC0A80101 (C0 = 192, A8 = 168, 01 = 1, 01 = 1)."}</bdi></p>
+
+---
+
+<p><strong>इनपुट:</strong> <bdi lang="en" dir="ltr" translate="no">{"10.0.0.1"}</bdi></p>
+
+<p><strong>आउटपुट:</strong> <bdi lang="en" dir="ltr" translate="no">{"0x0A000001. Easy to spot the leading 10 (= 0x0A)."}</bdi></p>
+
+---
+
+<p><strong>इनपुट:</strong> <bdi lang="en" dir="ltr" translate="no">{"Hex to IP: 7F 00 00 01"}</bdi></p>
+
+<p><strong>आउटपुट:</strong> <bdi lang="en" dir="ltr" translate="no">{"127.0.0.1, the localhost address."}</bdi></p>
+
+## अक्सर पूछे जाने वाले सवाल
+
+<details>
+<summary><strong>दशमलव की जगह hex क्यों?</strong></summary>
+
+Hex सीधे बिट से मेल खाता है (हर hex अंक में 4 बिट)। बिटमास्क के हिसाब, फ़ायरवॉल के नियम और पैकेट के निचले स्तर के काम में यह आसान पड़ता है। नेटवर्क सँभालते इंसान के लिए डॉट वाला रूप ज़्यादा सहज है।
+
+</details>
+
+<details>
+<summary><strong>क्या यह IPv6 बदलता है?</strong></summary>
+
+नहीं, सिर्फ़ IPv4। IPv6 पता पहले से hex में ही लिखा होता है: छोटे किए गए शून्य वापस भरें, कोलन हटाएँ, और उसके 32 अंक आपके सामने हैं।
+
+</details>
+
+<details>
+<summary><strong>CIDR चलता है?</strong></summary>
+
+नहीं। /24 हटाकर सिर्फ़ पता बदलें; 255.255.255.0 जैसे नेटमास्क को दूसरे पते की तरह अलग से बदलें।
+
+</details>
+
+<details>
+<summary><strong>निजता?</strong></summary>
+
+सब ब्राउज़र में।
+
+</details>
+
+## सुझाव
+
+- फ़ायरवॉल के नियम की गड़बड़ी खोजते समय पता और नेटमास्क दोनों को hex में बदलें — बिट का हिसाब साफ़ दिखने लगता है।
+- नतीजा हमेशा 0x से शुरू होता है। आपके डेटाबेस या टूल को सिर्फ़ 8 अंक चाहिए, तो ये दो अक्षर हटा दें।
+- इंसान को पढ़ना हो, तो डॉट वाला रूप रखें — hex कोड और पैकेट कैप्चर के लिए है।
+
+## अभी आज़माएँ
+
+टूल इस्तेमाल करने के लिए "IP से Hex" को <strong>[https://ztools.zaions.com/hi/ip-to-hex](https://ztools.zaions.com/hi/ip-to-hex)</strong> पर खोलें।
+
+[टूल खोलें ↗](https://ztools.zaions.com/hi/ip-to-hex)
+
+---
+
+<small>पिछला अपडेट: 2026-12-26 · लेखक: ZTools टीम · [इस पेज को GitHub पर बदलें](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/hi/docusaurus-plugin-content-docs/current/tools/conversion/ip-to-hex.mdx)</small>

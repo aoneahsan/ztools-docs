@@ -1,0 +1,136 @@
+---
+id: image-metadata-viewer
+title: "Visualizador e removedor de metadados de imagem — EXIF, GPS, IPTC"
+description: "Leia os dados EXIF, GPS, IPTC e XMP de um JPG, PNG, WebP ou HEIC e baixe uma cópia limpa, sem esses metadados. No seu navegador, sem enviar nada."
+sidebar_label: "Visualizador e removedor de metadados de imagem"
+keywords:
+  - "image metadata viewer"
+  - "exif viewer"
+  - "remove exif data"
+  - "strip gps from photo"
+  - "exif remover online"
+  - "iptc xmp viewer"
+  - "photo metadata"
+  - "clear image metadata"
+last_update:
+  date: 2026-12-27
+  author: "Equipe do ZTools"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# Visualizador e removedor de metadados de imagem
+
+Um visualizador de metadados de imagem lê os dados EXIF, IPTC, XMP e GPS escondidos em uma foto e os mostra em seções claras: marca e modelo da câmera, lente, exposição, ISO, a data exata da foto, orientação, programa de edição e, muitas vezes, as coordenadas exatas do GPS. Este também remove esses metadados: ele redesenha a imagem em um canvas e a codifica de novo, para que a cópia baixada não leve nenhum deles. Tudo roda inteiramente no seu navegador, com a biblioteca exifr e a Canvas API. A sua foto nunca é enviada a um servidor, então dá para usar com imagens sensíveis. Veja o que uma foto revela sobre você antes de compartilhá-la ou tire a localização e os dados da câmera das imagens que você publica.
+
+<ToolCTA href="https://ztools.zaions.com/image-metadata-viewer" toolName="Visualizador e removedor de metadados de imagem" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"A minha foto é enviada a algum lugar?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Não. A imagem é lida e analisada inteiramente no seu navegador, com a Canvas API e a biblioteca exifr. Nada é enviado a um servidor, e por isso é seguro para fotos privadas ou sensíveis.\"}},{\"@type\":\"Question\",\"name\":\"Remover os metadados muda a imagem?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Os pixels são codificados de novo. O PNG não acrescenta perda de compressão, mas o navegador antes desenha a imagem em sRGB de 8 bits, então uma imagem de gama ampla ou de 16 bits é convertida. Escolher JPEG ou WebP comprime de novo, o que é praticamente imperceptível em alta qualidade, mas não idêntico bit a bit. A ferramenta avisa disso antes de você baixar.\"}},{\"@type\":\"Question\",\"name\":\"Que metadados ele mostra?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"EXIF (câmera, lente, exposição, ISO, orientação, datas), coordenadas e altitude do GPS, IPTC (legendas, créditos), XMP (histórico de edição) e o nome do perfil de cor ICC, agrupados em seções legíveis, mais “Outros metadados”. Ele não lê notas do fabricante, comentários do usuário nem miniaturas embutidas.\"}},{\"@type\":\"Question\",\"name\":\"Por que a minha imagem não mostra nenhum metadado?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Muitos aplicativos (redes sociais, mensageiros, ferramentas de design) removem os metadados ao exportar ou enviar, e capturas de tela não trazem dados de câmera. A ferramenta lê os dados de JPG, PNG, WebP, HEIC e TIFF; em um formato que não consegue abrir, como GIF, ela diz que não pode ler o arquivo.\"}},{\"@type\":\"Question\",\"name\":\"Ele lê fotos HEIC de um iPhone?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Sim. A exifr lê EXIF e GPS de HEIC/HEIF, além de JPEG, PNG, WebP e TIFF. A cópia limpa exige um navegador que consiga mostrar a foto: o Safari abre HEIC, a maioria dos outros não, e neles o botão fica desativado. Nesse caso, salve antes a foto em JPG.\"}},{\"@type\":\"Question\",\"name\":\"Ele remove os metadados do arquivo original?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Não, o seu original não é tocado. “Baixar cópia limpa” cria um novo arquivo sem metadados; você continua com o original e todos os dados dele.\"}}]}"}</script>
+</head>
+
+## Casos de uso
+
+### Ver o que uma foto revela antes de postar
+
+Antes de enviar uma foto de férias a um fórum ou a um anúncio de venda, abra-a aqui para ver se ela traz coordenadas de GPS que apontam para a sua casa ou o seu hotel. Os celulares gravam a localização quando a câmera tem acesso a ela; aqui você vê a latitude e a longitude exatas, com um link para o mapa, e decide se quer removê-las antes.
+
+### Tirar localização e dados da câmera de imagens publicadas
+
+Quem tem um blog ou uma loja e publica fotos de produtos e do dia a dia pode baixar uma cópia limpa, sem EXIF, GPS e IPTC. Assim, concorrentes e coletores de dados não leem o número de série da câmera, o histórico de edição nem o lugar da foto. Não é preciso instalar nenhum programa.
+
+### Verificar a data e o aparelho de uma foto
+
+Quando for preciso confirmar quando e com que aparelho uma foto foi tirada (sinistro de seguro, disputa em um marketplace, arquivo), as seções Datas e Câmera mostram quando ela foi tirada, a marca, o modelo e a lente. Metadados podem ser editados, então trate-os como uma pista, não como prova.
+
+### Auditar um processo de exportação de imagens
+
+Quem desenvolve ou faz design pode abrir os JPGs e PNGs exportados, um de cada vez, para confirmar que a etapa de build removeu mesmo os metadados (ou manteve um perfil de cor) como previsto. Isso pega uma exportação mal configurada que leva para produção, sem ninguém notar, números de série de câmeras ou dados de GPS.
+
+## Como funciona
+
+1. <strong>Escolha uma imagem</strong> — Solte ou escolha um JPG, PNG, WebP, HEIC ou TIFF de até 30 MB. O arquivo é lido localmente como uma object URL e nunca sai do seu dispositivo.
+2. <strong>Os metadados são lidos no navegador</strong> — A biblioteca exifr, carregada só quando é necessária, lê os blocos EXIF, IPTC, XMP, ICC e GPS e devolve os dados brutos sem contatar nenhum servidor.
+3. <strong>Leia o relatório por grupos</strong> — Os dados são organizados nas seções Câmera, Exposição, Localização, Datas e Imagem, com “Outros metadados” para o resto do que foi lido. Notas do fabricante e miniaturas embutidas não são listadas. As coordenadas de GPS vêm com um link para o OpenStreetMap.
+4. <strong>Baixe uma cópia limpa (opcional)</strong> — Clique em “Baixar cópia limpa” para codificar a imagem de novo sem nenhum metadado. O formato começa igual ao do arquivo aberto, com 92% de qualidade em JPEG e WebP; mude-o em Configurações avançadas, onde o PNG é a opção sem perdas.
+5. <strong>Copie o relatório</strong> — Copie um relatório formatado em texto simples ou o JSON bruto (em Configurações avançadas) para colar em um chamado, um anúncio ou um registro de arquivo.
+
+## Exemplos
+
+<p><strong>Entrada:</strong> <bdi lang="en" dir="ltr" translate="no">{"A phone photo taken with location services on"}</bdi></p>
+
+<p><strong>Saída:</strong> <bdi lang="en" dir="ltr" translate="no">{"Make: Apple · Model: iPhone 15 Pro · Shutter: 1/120 s · Aperture: ƒ/1.8 · ISO: ISO 400 · Coordinates: 48.858300, 2.294500 (map link) · Taken: 5/2/2026, 2:31:00 PM."}</bdi></p>
+
+---
+
+<p><strong>Entrada:</strong> <bdi lang="en" dir="ltr" translate="no">{"A PNG exported from a design tool"}</bdi></p>
+
+<p><strong>Saída:</strong> <bdi lang="en" dir="ltr" translate="no">{"Image: Dimensions 1200 × 800 px. Other metadata: BitDepth, ColorType, Compression, Filter and Interlace. No Camera, Location or Dates section."}</bdi></p>
+
+---
+
+<p><strong>Entrada:</strong> <bdi lang="en" dir="ltr" translate="no">{"photo.jpg, format set to PNG → Download clean copy"}</bdi></p>
+
+<p><strong>Saída:</strong> <bdi lang="en" dir="ltr" translate="no">{"clean-photo.png: the same picture with zero EXIF/IPTC/XMP/GPS tags."}</bdi></p>
+
+## Perguntas frequentes
+
+<details>
+<summary><strong>A minha foto é enviada a algum lugar?</strong></summary>
+
+Não. A imagem é lida e analisada inteiramente no seu navegador, com a Canvas API e a biblioteca exifr. Nada é enviado a um servidor, e por isso é seguro para fotos privadas ou sensíveis.
+
+</details>
+
+<details>
+<summary><strong>Remover os metadados muda a imagem?</strong></summary>
+
+Os pixels são codificados de novo. O PNG não acrescenta perda de compressão, mas o navegador antes desenha a imagem em sRGB de 8 bits, então uma imagem de gama ampla ou de 16 bits é convertida. Escolher JPEG ou WebP comprime de novo, o que é praticamente imperceptível em alta qualidade, mas não idêntico bit a bit. A ferramenta avisa disso antes de você baixar.
+
+</details>
+
+<details>
+<summary><strong>Que metadados ele mostra?</strong></summary>
+
+EXIF (câmera, lente, exposição, ISO, orientação, datas), coordenadas e altitude do GPS, IPTC (legendas, créditos), XMP (histórico de edição) e o nome do perfil de cor ICC, agrupados em seções legíveis, mais “Outros metadados”. Ele não lê notas do fabricante, comentários do usuário nem miniaturas embutidas.
+
+</details>
+
+<details>
+<summary><strong>Por que a minha imagem não mostra nenhum metadado?</strong></summary>
+
+Muitos aplicativos (redes sociais, mensageiros, ferramentas de design) removem os metadados ao exportar ou enviar, e capturas de tela não trazem dados de câmera. A ferramenta lê os dados de JPG, PNG, WebP, HEIC e TIFF; em um formato que não consegue abrir, como GIF, ela diz que não pode ler o arquivo.
+
+</details>
+
+<details>
+<summary><strong>Ele lê fotos HEIC de um iPhone?</strong></summary>
+
+Sim. A exifr lê EXIF e GPS de HEIC/HEIF, além de JPEG, PNG, WebP e TIFF. A cópia limpa exige um navegador que consiga mostrar a foto: o Safari abre HEIC, a maioria dos outros não, e neles o botão fica desativado. Nesse caso, salve antes a foto em JPG.
+
+</details>
+
+<details>
+<summary><strong>Ele remove os metadados do arquivo original?</strong></summary>
+
+Não, o seu original não é tocado. “Baixar cópia limpa” cria um novo arquivo sem metadados; você continua com o original e todos os dados dele.
+
+</details>
+
+## Dicas
+
+- Olhe sempre a seção Localização antes de postar fotos em público: os celulares gravam o lugar sempre que a câmera tem acesso à localização.
+- Use PNG na cópia limpa quando não quiser mais uma rodada de compressão; use JPEG ou WebP só quando o tamanho do arquivo importar.
+- A visualização do JSON bruto (em Configurações avançadas) é prática para colar os valores exatos em um relato de erro ou em um arquivo.
+- No arquivo exportado, a remoção não tem volta; guarde o original se puder precisar do EXIF mais tarde.
+- Uma captura de tela da foto também deixa para trás os dados da câmera e do GPS, mas esta ferramenta mantém a resolução completa.
+
+## Testar agora
+
+Abra Visualizador e removedor de metadados de imagem em <strong>[https://ztools.zaions.com/pt-BR/image-metadata-viewer](https://ztools.zaions.com/pt-BR/image-metadata-viewer)</strong> para usar a ferramenta.
+
+[Abrir a ferramenta ↗](https://ztools.zaions.com/pt-BR/image-metadata-viewer)
+
+---
+
+<small>Última atualização: 2026-12-27 · Autoria: Equipe do ZTools · [Editar esta página no GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/pt-BR/docusaurus-plugin-content-docs/current/tools/image/image-metadata-viewer.mdx)</small>

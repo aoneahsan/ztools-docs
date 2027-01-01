@@ -1,24 +1,24 @@
 ---
 id: text-similarity-checker
 title: "Text Similarity Checker — Free, Browser-Only"
-description: "Compare two texts for similarity. Cosine, Jaccard, Levenshtein metrics. No upload, no signup. See the score from each method and which parts match or differ."
+description: "Compare two texts and get a similarity percentage by words, characters or lines. The differences are highlighted, so you see what was added and removed."
 sidebar_label: "Text Similarity Checker"
 keywords:
   - "text similarity checker"
   - "plagiarism check tool"
   - "compare two texts online"
-  - "cosine similarity calculator"
-  - "levenshtein distance tool"
+  - "text similarity percentage"
+  - "compare texts by words or lines"
 last_update:
-  date: 2026-05-06
-  author: The ZTools team
+  date: 2026-12-26
+  author: "The ZTools team"
 ---
 
 import ToolCTA from '@site/src/components/ToolCTA';
 
 # Text Similarity Checker
 
-Text similarity measures how close two pieces of text are. Different metrics capture different aspects: Levenshtein (edit distance — number of single-char changes to transform one into the other), Jaccard (word-set overlap — independent of order), Cosine (vector-space angle — accounts for term frequency). Useful for plagiarism / duplicate detection, near-duplicate finding in documents, and similarity-based search. The ZTools Text Similarity Checker runs all three metrics in the browser, displays the score (0-1) for each, and highlights the matching / different parts.
+Text similarity measures how close two pieces of text are. The ZTools Text Similarity Checker compares them word by word, character by character, or line by line, and turns the result into one percentage: twice the matching parts, divided by all the parts in both texts. Swapping the texts gives the same score. Below it, a diff marks what was added in green and what was removed in red. Useful for near-duplicates, draft revisions, and checking one text against another. It runs in your browser.
 
 <ToolCTA href="https://ztools.zaions.com/text-similarity-checker" toolName="Text Similarity Checker" kind="browser" />
 
@@ -26,69 +26,69 @@ Text similarity measures how close two pieces of text are. Different metrics cap
 
 ### Detect near-duplicate articles
 
-Two scraped articles — are they the same content with minor edits? Cosine similarity &gt; 0.9 suggests yes.
+Two scraped articles — are they the same content with minor edits? A score by words of 90% or more suggests yes.
 
 ### Compare draft revisions
 
-How much did the revision change? Levenshtein gives a precise edit distance.
+How much did the revision change? You get counts of matched, added and removed words, and each edit is marked in the text.
 
 ### Plagiarism check at the paragraph level
 
-Paragraph A vs paragraph B — Jaccard score reveals significant word overlap.
+Paragraph A vs paragraph B — a high score by words, and long runs without highlights, show text that was carried over.
 
-### Find similar customer-support tickets
+### Compare two support replies
 
-New ticket has cosine similarity &gt; 0.7 with an old resolved one — surface the resolution.
+Two saved answers that say nearly the same thing? Paste both, see what really differs, and keep one.
 
 ## How it works
 
-1. **Paste text A and text B** — Two text areas. Any size up to several MB.
-2. **Compute metrics** — Levenshtein (edit distance), normalized to 0-1; Jaccard (intersection / union of word sets); Cosine (TF vectors of term frequencies).
-3. **Display** — Each metric with score + interpretation. Highlighted diff showing matching tokens.
+1. <strong>Paste text 1 and text 2</strong> — Two text areas, each with a character count. The result updates as you type.
+2. <strong>Choose "Compare by"</strong> — Words, Characters, or Lines. Advanced settings can ignore upper and lower case, or spaces at the start and end of lines.
+3. <strong>Read the result</strong> — The percentage, the matched, added and removed counts, and the highlighted text, inline or side by side. Copy the report or download it as a .txt file.
 
 ## Examples
 
-**Input:** "hello world" vs "hello world!"
+<strong>Input:</strong> "hello world" vs "hello world!"
 
-**Output:** Levenshtein 0.92 (1 edit). Jaccard 1.0 (same word set). Cosine 0.99.
-
----
-
-**Input:** Two paraphrased paragraphs
-
-**Output:** Levenshtein low (~0.4 — many edits). Jaccard moderate (~0.6 — some shared words). Cosine moderate (~0.7 — similar topic).
+<strong>Output:</strong> By characters: 95.7% (11 matched, 1 added). By words: 80%, because the exclamation mark counts as a separate piece.
 
 ---
 
-**Input:** Identical text
+<strong>Input:</strong> "The meeting is on Monday at 10." vs "The meeting is on Tuesday at 10."
 
-**Output:** All metrics = 1.0.
+<strong>Output:</strong> By words: 87.5% (7 matched, 1 added, 1 removed). By lines: 0%, because the one line is not identical.
+
+---
+
+<strong>Input:</strong> Identical text
+
+<strong>Output:</strong> 100% in every mode.
 
 ## Frequently asked questions
 
 <details>
-<summary>**Which metric for plagiarism?**</summary>
+<summary><strong>Which mode should I use?</strong></summary>
 
-Cosine — captures topic + word frequency. Levenshtein flags too many false negatives on paraphrased content.
-
-</details>
-
-<details>
-<summary>**Will it detect AI-generated text?**</summary>
-
-No — these are similarity metrics between two texts, not AI-detection. Use a dedicated AI detector for that (and they're unreliable).
+Words for most prose. Characters for short strings, codes and spelling changes. Lines for lists, logs and code. A rewritten passage scores low in all three, even when the meaning is the same.
 
 </details>
 
 <details>
-<summary>**Maximum text size?**</summary>
+<summary><strong>Will it detect AI-generated text?</strong></summary>
 
-Levenshtein is O(n*m) — slows down for million-char texts. Jaccard / cosine are O(n+m) — handle large inputs.
+No — it only compares two texts with each other. AI detectors are separate tools, and they are often wrong.
 
 </details>
 
 <details>
-<summary>**Privacy?**</summary>
+<summary><strong>Maximum text size?</strong></summary>
+
+There is no fixed limit, but a comparison stops after about 2.5 seconds. If two long texts are too large by characters, switch to Words or Lines.
+
+</details>
+
+<details>
+<summary><strong>Privacy?</strong></summary>
 
 All client-side.
 
@@ -96,17 +96,17 @@ All client-side.
 
 ## Tips
 
-- For short text, Levenshtein is most informative.
-- For long documents, cosine + Jaccard scale better; ignore Levenshtein.
-- For semantic similarity (paraphrases), embedding-based tools (sentence-transformers) beat simple word-overlap metrics.
-- For plagiarism detection at scale, dedicated services (Turnitin, Grammarly) compare against vast corpora — this tool is for pairwise comparison only.
+- For short text, compare by characters; one changed letter then costs little instead of a whole word.
+- Turn on "Ignore case" when capitals do not matter: "Hello world" and "hello world" go from 50% to 100% by words.
+- For texts that say the same thing in other words, use a tool based on embeddings; matching words will not find them.
+- To check a text against published sources, use a dedicated plagiarism service — this tool compares only the two texts you paste.
 
 ## Try it now
 
-Open Text Similarity Checker at **[https://ztools.zaions.com/text-similarity-checker](https://ztools.zaions.com/text-similarity-checker)** to use the tool.
+Open Text Similarity Checker at <strong>[https://ztools.zaions.com/text-similarity-checker](https://ztools.zaions.com/text-similarity-checker)</strong> to use the tool.
 
 [Open the tool ↗](https://ztools.zaions.com/text-similarity-checker)
 
 ---
 
-*Last updated: 2026-05-06 · Author: The ZTools team · [Edit this page on GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/docs/tools/education/text-similarity-checker.mdx)*
+<small>Last updated: 2026-12-26 · Author: The ZTools team · [Edit this page on GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/docs/tools/education/text-similarity-checker.mdx)</small>

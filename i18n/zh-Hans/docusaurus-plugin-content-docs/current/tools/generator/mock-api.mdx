@@ -1,0 +1,131 @@
+---
+id: mock-api
+title: "模拟 API 数据生成器：为 REST 响应生成虚构 JSON"
+description: "为 REST 响应生成模拟 JSON：选择人物、用户、商品、公司或交易，最多 100 条记录，复制 JSON 即可。在你的浏览器中运行。"
+sidebar_label: "模拟 API 数据生成器"
+keywords:
+  - "mock api generator"
+  - "fake api data online"
+  - "json mock data"
+  - "mock json response"
+  - "msw mock generator"
+last_update:
+  date: 2026-12-27
+  author: "ZTools 团队"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# 模拟 API 数据生成器
+
+模拟 API 是一台假的服务器：真正的后端还在开发时，它先返回准备好的 JSON，让前端可以早点动工。ZTools 模拟 API 数据生成器做的是 JSON，不是服务器。从五种记录类型（人物、用户账号、商品、公司或交易）中选一种，再选 1 到 100 条，就能得到一个对象数组，里面是用 Faker 库生成的逼真数据：姓名、邮箱、价格、日期、UUID、地址。把它粘贴到 service worker、msw 处理函数、json-server 文件或测试 fixture 中。也可以输出 CSV 和 SQL INSERT。
+
+<ToolCTA href="https://ztools.zaions.com/dummy-data" toolName="模拟 API 数据生成器" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"这是模拟服务器，还是只是生成器？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"是生成器，你得到的是一份 JSON 文档。要通过 HTTP 提供，请把它放进 msw（浏览器）、json-server（Node）或 Mockoon。\"}},{\"@type\":\"Question\",\"name\":\"数据有多逼真？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"用在界面或演示中足够了。姓名、街道地址和电话号码采用美国英语的格式，但州、邮编和国家是分别抽取的，所以佐治亚州的地址，国家可能写着瓜德罗普。\"}},{\"@type\":\"Question\",\"name\":\"可以设置种子，让结果可重现吗？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"可以。在“高级设置”中输入一个数字作种子。日期也会固定：有种子时，日期从 2020 年 1 月 1 日算起，所以下个月生成的文件仍然一模一样。\"}},{\"@type\":\"Question\",\"name\":\"支持 GraphQL 吗？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"输出是普通的 JSON，可以从 GraphQL 解析器中返回。想根据自己的 schema 生成模拟数据，请使用 @graphql-tools/mock 之类的工具。\"}},{\"@type\":\"Question\",\"name\":\"隐私有保障吗？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"有。记录在你的浏览器中生成，不会上传，也不会保存。\"}},{\"@type\":\"Question\",\"name\":\"用的是 Faker.js 吗？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"是，@faker-js/faker。以后需要自己的字段时，在代码中调用同样的函数即可，例如 faker.person.firstName() 或 faker.commerce.productName()。\"}}]}"}</script>
+</head>
+
+## 适用场景
+
+### 后端就绪之前开发前端
+
+后端还要两周。先生成一批用户账号或商品，从 msw 处理函数返回，照着它开发界面。键名可以改成与你们的接口约定一致。
+
+### Storybook fixture
+
+每个 story 都需要示例 props。用固定种子生成 20 个商品，存成文件，所有 story 就都显示同一份列表，谁也不用手工输入。
+
+### 单元测试的种子数据
+
+测试需要可预测的数据。生成一次，存为 JSON fixture，到处导入。
+
+### 演示和售前展示
+
+现场演示需要有内容的界面。用模拟数据填满，不会暴露任何真实客户。
+
+## 工作原理
+
+1. <strong>选择数据类型</strong>：人物、用户账号、商品、公司或交易。每种类型有哪些字段，列在生成按钮下方。字段是固定的，不能自己添加。
+2. <strong>需要时设置种子</strong>：在“高级设置”中输入一个数字，例如 42。种子、类型和数量相同，每次得到的数据就相同。留空则每次点击都是新数据。
+3. <strong>设置数量</strong>：1 到 100 条记录。结果始终是对象数组，哪怕只有一条。
+4. <strong>复制 JSON</strong>：复制结果，或下载为 .json 文件。“高级设置”中的“压缩 JSON”会把它放在一行里。
+
+## 示例
+
+<p><strong>输入：</strong> <bdi lang="en" dir="ltr" translate="no">{"Person, 1 record, seed 42, JSON"}</bdi></p>
+
+<p><strong>输出：</strong> <bdi lang="en" dir="ltr" translate="no">{"[{ \"id\": \"0d9b0fd3-…\", \"firstName\": \"Nikita\", \"lastName\": \"Crist\", \"email\": \"Nikita_Crist44@example.com\", \"phone\": \"292.735.5197 x98590\", … }], then avatar, birthDate and an address object"}</bdi></p>
+
+---
+
+<p><strong>输入：</strong> <bdi lang="en" dir="ltr" translate="no">{"Nested data in a person or company"}</bdi></p>
+
+<p><strong>输出：</strong> <bdi lang="en" dir="ltr" translate="no">{"The address is an object of its own: \"address\": { \"street\": \"83251 Beech Road\", \"city\": \"Salem\", \"state\": \"Georgia\", \"zipCode\": \"87770\", \"country\": \"Guadeloupe\" }. The other three types are flat."}</bdi></p>
+
+---
+
+<p><strong>输入：</strong> <bdi lang="en" dir="ltr" translate="no">{"Record IDs"}</bdi></p>
+
+<p><strong>输出：</strong> <bdi lang="en" dir="ltr" translate="no">{"Every record gets a UUID, such as 5fb9220d-9b0f-4d32-a248-6492457c3890. There are no 1, 2, 3 IDs; number the rows yourself if a test needs them."}</bdi></p>
+
+## 常见问题
+
+<details>
+<summary><strong>这是模拟服务器，还是只是生成器？</strong></summary>
+
+是生成器，你得到的是一份 JSON 文档。要通过 HTTP 提供，请把它放进 msw（浏览器）、json-server（Node）或 Mockoon。
+
+</details>
+
+<details>
+<summary><strong>数据有多逼真？</strong></summary>
+
+用在界面或演示中足够了。姓名、街道地址和电话号码采用美国英语的格式，但州、邮编和国家是分别抽取的，所以佐治亚州的地址，国家可能写着瓜德罗普。
+
+</details>
+
+<details>
+<summary><strong>可以设置种子，让结果可重现吗？</strong></summary>
+
+可以。在“高级设置”中输入一个数字作种子。日期也会固定：有种子时，日期从 2020 年 1 月 1 日算起，所以下个月生成的文件仍然一模一样。
+
+</details>
+
+<details>
+<summary><strong>支持 GraphQL 吗？</strong></summary>
+
+输出是普通的 JSON，可以从 GraphQL 解析器中返回。想根据自己的 schema 生成模拟数据，请使用 @graphql-tools/mock 之类的工具。
+
+</details>
+
+<details>
+<summary><strong>隐私有保障吗？</strong></summary>
+
+有。记录在你的浏览器中生成，不会上传，也不会保存。
+
+</details>
+
+<details>
+<summary><strong>用的是 Faker.js 吗？</strong></summary>
+
+是，@faker-js/faker。以后需要自己的字段时，在代码中调用同样的函数即可，例如 faker.person.firstName() 或 faker.commerce.productName()。
+
+</details>
+
+## 技巧
+
+- 把种子写在 fixture 旁边。团队里的任何人都能重新生成同一个文件。
+- 所有邮箱都以 example.com、example.org 或 example.net 结尾。这些域名专门留作示例，所以测试时不会把邮件发给真人。
+- 如果你的产品有美国以外的用户，截图前请手工改几个名字。所有姓名都来自一份英文名单。
+- 配合 msw（Mock Service Worker）使用，开发前端时就能返回模拟数据，不用搭建 Node 服务器。
+
+## 立即试用
+
+前往 <strong>[https://ztools.zaions.com/zh-Hans/dummy-data](https://ztools.zaions.com/zh-Hans/dummy-data)</strong> 打开并使用“模拟 API 数据生成器”。
+
+[打开工具 ↗](https://ztools.zaions.com/zh-Hans/dummy-data)
+
+---
+
+<small>最近更新：2026-12-27 · 作者：ZTools 团队 · [在 GitHub 上编辑此页](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/zh-Hans/docusaurus-plugin-content-docs/current/tools/generator/mock-api.mdx)</small>

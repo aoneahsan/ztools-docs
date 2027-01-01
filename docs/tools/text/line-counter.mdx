@@ -11,8 +11,8 @@ keywords:
   - "line count online"
   - "free line counter tool"
 last_update:
-  date: 2026-05-05
-  author: The ZTools team
+  date: 2026-12-26
+  author: "The ZTools team"
 ---
 
 import ToolCTA from '@site/src/components/ToolCTA';
@@ -31,7 +31,7 @@ Paste a source file or function, see how many lines it has — separate counts f
 
 ### Sizing a log file or stack trace
 
-A 50,000-line server log pasted in. The counter shows whether you're looking at 50k errors or 500k. Helpful before piping it through an analyzer.
+Paste a server log. The counter shows whether you're looking at 50,000 lines or 500,000. Helpful before piping it through an analyzer.
 
 ### Dataset row counts before import
 
@@ -43,82 +43,81 @@ A form allows max 100 lines. Paste a candidate input, count lines, decide whethe
 
 ## How it works
 
-1. **Paste the text** — Any size. Line endings (LF, CRLF, CR) are normalized internally for consistent counting.
-2. **Choose what to count** — Total lines (all line breaks), non-blank lines (skip whitespace-only lines), or both.
-3. **Read all stats at once** — Total lines, non-blank lines, blank lines, characters, characters-no-spaces, words, longest line length.
-4. **Optionally find the longest or shortest line** — A side panel highlights the longest and shortest non-blank lines. Useful for finding rogue mega-lines in source code.
+1. <strong>Paste the text</strong> — Counts update as you type. Line endings (LF, CRLF, CR) are normalized internally for consistent counting.
+2. <strong>Set the counting rules</strong> — Under Counting options, choose what a blank line is (whitespace only, or truly empty) and whether a newline at the very end adds one more line.
+3. <strong>Read all stats at once</strong> — Total, non-blank and blank lines, words, characters, characters without spaces, longest line and average line length. Copy the stats or download them as line-count.txt.
+4. <strong>Check the longest and shortest line</strong> — Both are shown under the stats with their length. Useful for finding rogue mega-lines in source code.
 
 ## Examples
 
-**Input:** Hello
+<strong>Input:</strong>
 
-World
+<pre className="typedSample">{"Hello\n\nWorld\n"}</pre>
 
-
-**Output:** 4 total lines | 2 non-blank | 1 blank | longest: 5 chars
-
----
-
-**Input:** 5,000-line CSV
-
-**Output:** 5,000 total | 4,999 data rows (after header) | 0 blank
+<strong>Output:</strong> 3 total lines | 2 non-blank | 1 blank | longest: 5 characters
 
 ---
 
-**Input:** Code with comments and blank separators
+<strong>Input:</strong> 5,000-line CSV
 
-**Output:** 120 total | 95 non-blank | 25 blank | longest: 87 chars
+<strong>Output:</strong> 5,000 total | 5,000 non-blank | 0 blank. Take off the header row yourself: 4,999 data rows
+
+---
+
+<strong>Input:</strong> Code with comments and blank separators
+
+<strong>Output:</strong> 120 total | 95 non-blank | 25 blank | longest: 87 chars
 
 ## Frequently asked questions
 
 <details>
-<summary>**Does the line counter ignore the trailing newline?**</summary>
+<summary><strong>Does the line counter ignore the trailing newline?</strong></summary>
 
-Behavior is configurable. Some tools count "Hello\\n" as 1 line (strict POSIX); others count it as 2 (the newline implies an empty line after). The counter shows both and lets you pick.
+Yes, by default: "Hello\\n" counts as 1 line. Turn on "Trailing newline" under Counting options and it counts as 2, the way an editor shows an empty last line.
 
 </details>
 
 <details>
-<summary>**How are different line endings handled?**</summary>
+<summary><strong>How are different line endings handled?</strong></summary>
 
 LF (\\n) on Unix/Mac, CRLF (\\r\\n) on Windows, CR (\\r) on classic Mac. All three are recognized; mixing them won't double-count.
 
 </details>
 
 <details>
-<summary>**What counts as a blank line?**</summary>
+<summary><strong>What counts as a blank line?</strong></summary>
 
 A line containing nothing or only whitespace (spaces, tabs). Configure if needed: strict empty (zero chars) or whitespace-only.
 
 </details>
 
 <details>
-<summary>**How does this differ from `wc -l`?**</summary>
+<summary><strong>How does this differ from `wc -l`?</strong></summary>
 
-`wc -l` counts newline characters, so a file ending without a final newline counts one less than you'd expect. The web tool shows both interpretations.
+`wc -l` counts newline characters, so a file without a final newline shows one line less than you'd expect. This counter counts that last line too.
 
 </details>
 
 <details>
-<summary>**Can it count specific patterns per line?**</summary>
+<summary><strong>Can it count specific patterns per line?</strong></summary>
 
-Not directly — for that, use the Find-and-Replace tool with regex to extract matching lines first, then count those.
+Not here. In the Find and Replace tool, turn on "Use regex" and Multiline and search for ^.*ERROR.*$ — the match count is the number of lines that contain ERROR.
 
 </details>
 
 ## Tips
 
-- For LOC metrics, "non-blank, non-comment" is the most meaningful number — paste only code (no docs) for that count.
+- The counter does not recognize comments. For a "non-blank, non-comment" figure, take the comments out before you paste.
 - When importing CSVs, always subtract the header row to get the actual data row count.
 - Mixed line endings (Windows files edited on Linux) often introduce phantom blank lines — the counter normalizes them.
-- For very large pastes (10MB+), the counter still works but may take a second; consider sampling for log files.
+- To number the lines, open "Add or remove line numbers" under the stats: pick the start number, the separator and zero padding. It can also strip numbers that are already there.
 
 ## Try it now
 
-Open Line Counter at **[https://ztools.zaions.com/line-numbers](https://ztools.zaions.com/line-numbers)** to use the tool.
+Open Line Counter at <strong>[https://ztools.zaions.com/line-numbers](https://ztools.zaions.com/line-numbers)</strong> to use the tool.
 
 [Open the tool ↗](https://ztools.zaions.com/line-numbers)
 
 ---
 
-*Last updated: 2026-05-05 · Author: The ZTools team · [Edit this page on GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/docs/tools/text/line-counter.mdx)*
+<small>Last updated: 2026-12-26 · Author: The ZTools team · [Edit this page on GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/docs/tools/text/line-counter.mdx)</small>

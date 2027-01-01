@@ -1,7 +1,7 @@
 ---
 id: sql-formatter-pro
 title: "SQL Formatter Pro — Pretty-Print SQL Queries"
-description: "Format messy SQL into clean, indented queries for MySQL, Postgres, SQL Server and BigQuery. Set the indent and keyword case your team uses, then copy it."
+description: "Turn a one-line SQL query into clean, indented code for MySQL, PostgreSQL, SQL Server, Oracle and SQLite. Set the indent, keyword case and comma style."
 sidebar_label: "SQL Formatter Pro"
 keywords:
   - "sql formatter"
@@ -12,15 +12,15 @@ keywords:
   - "mysql formatter"
   - "postgresql formatter"
 last_update:
-  date: 2026-05-05
-  author: The ZTools team
+  date: 2026-12-26
+  author: "The ZTools team"
 ---
 
 import ToolCTA from '@site/src/components/ToolCTA';
 
 # SQL Formatter Pro
 
-A SQL formatter takes a flat or messy SQL query and rewrites it into a clean, indented, line-broken form that humans can actually read — keywords uppercased, JOINs aligned, subqueries indented, conditions broken across lines — making code review, debugging, and documentation dramatically faster. The ZTools SQL Formatter Pro runs entirely in the browser, supports MySQL / PostgreSQL / SQL Server / Oracle / BigQuery / Snowflake / SQLite dialects, configurable indent (2 / 4 / tabs), keyword case (UPPER / lower / preserve), and outputs ready-to-paste formatted SQL.
+A SQL formatter takes a query on one long line and breaks it up so that people can read it: each clause on its own line, joins and conditions indented, keywords in one case. The ZTools SQL Formatter Pro formats while you type, colours the result, and has settings for standard SQL, MySQL, PostgreSQL, SQLite, SQL Server and Oracle. Choose 2 or 4 spaces, upper or lower case keywords and where commas go. Your SQL stays in your browser.
 
 <ToolCTA href="https://ztools.zaions.com/sql-formatter-pro" toolName="SQL Formatter Pro" kind="browser" />
 
@@ -28,104 +28,110 @@ A SQL formatter takes a flat or messy SQL query and rewrites it into a clean, in
 
 ### Code review
 
-Pull request includes a 500-character SQL query on one line. Format first; review second. Dramatically faster than parsing the raw blob.
+A pull request contains a 500-character query on one line. Format it first, and the joins and conditions are easy to follow.
 
 ### Debugging slow queries
 
-Production slow query in monitoring tool. Format to read its actual structure; identify the JOIN order or subquery that's the bottleneck.
+A monitoring tool shows a slow query as one block of text. Format it to see which tables it joins and where the subquery sits.
 
 ### Documentation
 
-Including SQL examples in runbooks or docs. Formatted queries are readable; minified queries are not.
+Queries in runbooks and wikis are easier to check when every clause has its own line. Copy the result or download it as a .sql file.
 
-### Cross-team handoff
+### Sharing a query
 
-Data analyst sends a query to engineer. Format ensures both read it the same way; reduces mistranslation.
+An analyst sends a query to an engineer. In the same format, both can point to the same line.
 
 ## How it works
 
-1. **Paste SQL** — Single query or multi-statement script. Tool tokenises preserving comments and strings.
-2. **Pick dialect** — Different dialects have slightly different keywords (MySQL's LIMIT vs SQL Server's TOP, BigQuery's STRUCT, Postgres's LATERAL). Right dialect = right formatting.
-3. **Configure style** — Indent: 2 spaces / 4 spaces / tabs. Keyword case: UPPER / lower / preserve. Comma placement: trailing or leading.
-4. **Format** — Tool re-emits SQL with proper indentation, line breaks at major clauses (SELECT / FROM / WHERE / JOIN / GROUP BY / ORDER BY), aligned subqueries.
-5. **Copy / export** — Output to clipboard or download. Original SQL untouched; format is purely cosmetic — the executed result is identical.
+1. <strong>Paste SQL</strong> — One query or a script with several. Load example has seven queries to try. Text in quotes and comments is not changed.
+2. <strong>Pick the dialect</strong> — Under Advanced settings. It decides which words count as keywords, such as TOP for SQL Server or ILIKE for PostgreSQL, and which quotes mark a name.
+3. <strong>Set the style</strong> — 2 or 4 spaces, keywords in upper or lower case, commas at the end or the start of a line, and a new line before AND and OR or not.
+4. <strong>Read the result</strong> — SELECT, FROM, WHERE, GROUP BY and ORDER BY each start a line. Joins and conditions are indented below them. A warning appears when brackets do not match.
+5. <strong>Copy or download</strong> — Copy the result, or download it as formatted-query.sql. The SQL you pasted stays as it was.
 
 ## Examples
 
-**Input:** SELECT a,b FROM t WHERE c=1 AND d&gt;2 GROUP BY a ORDER BY b
+<strong>Input:</strong> SELECT a,b FROM t WHERE c=1 AND d&gt;2 GROUP BY a ORDER BY b
 
-**Output:** SELECT a, b\\nFROM t\\nWHERE c = 1\\n  AND d &gt; 2\\nGROUP BY a\\nORDER BY b;
+<strong>Output:</strong>
 
----
-
-**Input:** Subquery: SELECT * FROM (SELECT id FROM users) sub
-
-**Output:** SELECT *\\nFROM (\\n  SELECT id\\n  FROM users\\n) sub;
+<pre className="typedSample">{"SELECT a,\n  b\nFROM t\nWHERE c = 1\n  AND d > 2\nGROUP BY a\nORDER BY b"}</pre>
 
 ---
 
-**Input:** CTE with WITH clause
+<strong>Input:</strong> SELECT * FROM (SELECT id FROM users) sub
 
-**Output:** WITH cte AS (...) SELECT ... → properly indented across multiple lines.
+<strong>Output:</strong>
+
+<pre className="typedSample">{"SELECT *\nFROM (\n  SELECT id\n  FROM users) sub"}</pre>
+
+---
+
+<strong>Input:</strong> with recent as (select id,name from users where active=1) select name from recent
+
+<strong>Output:</strong>
+
+<pre className="typedSample">{"WITH recent AS (\n  SELECT id, name\n  FROM users\n  WHERE active = 1)\nSELECT name\nFROM recent"}</pre>
 
 ## Frequently asked questions
 
 <details>
-<summary>**Will formatting change query behaviour?**</summary>
+<summary><strong>Will formatting change query behaviour?</strong></summary>
 
-No — formatting only adjusts whitespace and case. The parsed AST is identical; execution result is identical.
-
-</details>
-
-<details>
-<summary>**Why dialect-aware formatting?**</summary>
-
-BigQuery uses backticks for tables; Postgres uses double-quotes; MySQL uses backticks. Functions differ (DATE_TRUNC vs FORMAT_TIMESTAMP). Dialect-aware formatting respects each.
+For ordinary queries, no: only spaces, line breaks and the case of keywords change. Parameters such as $1, :name and @name stay as you wrote them.
 
 </details>
 
 <details>
-<summary>**Should I use uppercase keywords?**</summary>
+<summary><strong>Why should I pick a dialect?</strong></summary>
 
-Convention varies. Most style guides recommend UPPER for keywords (SELECT, WHERE) for visual contrast against identifiers. Some teams prefer lower for less visual noise. Pick one project-wide.
-
-</details>
-
-<details>
-<summary>**Is the SQL uploaded?**</summary>
-
-No — entirely client-side. Sensitive query logic stays private.
+Databases differ in keywords and quotes. In MySQL, double quotes can mark text; in PostgreSQL they mark a name. SQL Server puts names in square brackets. With the right dialect the tool leaves these parts alone.
 
 </details>
 
 <details>
-<summary>**Can it format dynamic SQL with placeholders?**</summary>
+<summary><strong>Should I use uppercase keywords?</strong></summary>
 
-Yes — placeholders ($1, ?, :name) preserved. Tool sees them as values, not keywords.
+It is a matter of taste. Upper case makes SELECT and WHERE stand out from table names; lower case is calmer to read. Agree on one in your project.
 
 </details>
 
 <details>
-<summary>**What about embedded SQL in strings?**</summary>
+<summary><strong>Is the SQL uploaded?</strong></summary>
 
-Format the SQL alone, then paste into your code. Formatter doesn't know about your host language's string escaping.
+No. The query is formatted in your browser and is not sent to a server.
+
+</details>
+
+<details>
+<summary><strong>Can it format queries with placeholders?</strong></summary>
+
+Yes. A question mark, $1, :name and @name all stay as you wrote them, and so does a #temp table.
+
+</details>
+
+<details>
+<summary><strong>What about embedded SQL in strings?</strong></summary>
+
+Copy only the SQL out of your program, format it, and paste it back. The tool does not know the quotes and escapes of your programming language.
 
 </details>
 
 ## Tips
 
-- Set up an automatic formatter in your editor (sqlfluff, prettier-plugin-sqlfluff). Manual formatting is unsustainable for large codebases.
-- Pick a project-wide style and document it. Inconsistency is the real productivity drain.
-- Format before commit — clean diffs make code review faster.
-- For very long queries (multi-hundred lines), break into CTEs (WITH clauses); each CTE is an independent block easier to read than nested subqueries.
-- Always test the formatted query — copy-paste, run, confirm same result. Trust but verify.
+- For a large project, let a formatter such as SQLFluff run in your editor or build. This page is for the single query in front of you.
+- Choose one style for the project and write it down, so that queries look the same whoever wrote them.
+- Commas at the start of a line make a changed column show up as one changed line in git.
+- Split a query of a hundred lines into WITH parts. Each part can be read by itself, which nested subqueries do not allow.
+- Run the formatted query once and compare the result before you put it in your code.
 
 ## Try it now
 
-Open SQL Formatter Pro at **[https://ztools.zaions.com/sql-formatter-pro](https://ztools.zaions.com/sql-formatter-pro)** to use the tool.
+Open SQL Formatter Pro at <strong>[https://ztools.zaions.com/sql-formatter-pro](https://ztools.zaions.com/sql-formatter-pro)</strong> to use the tool.
 
 [Open the tool ↗](https://ztools.zaions.com/sql-formatter-pro)
 
 ---
 
-*Last updated: 2026-05-05 · Author: The ZTools team · [Edit this page on GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/docs/tools/developer/sql-formatter-pro.mdx)*
+<small>Last updated: 2026-12-26 · Author: The ZTools team · [Edit this page on GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/docs/tools/developer/sql-formatter-pro.mdx)</small>

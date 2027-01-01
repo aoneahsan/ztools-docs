@@ -1,0 +1,127 @@
+---
+id: open-graph-debugger
+title: "Open Graph デバッガー — og タグの確認とカードのプレビュー"
+description: "貼り付けた HTML か URL の Open Graph タグをデバッグ：og:image の不足、相対リンク、property= ではなく name=、画像の寸法。共有カードのプレビュー付き。"
+sidebar_label: "Open Graph デバッガー"
+keywords:
+  - "open graph debugger"
+  - "og tag tester"
+  - "facebook preview debugger"
+  - "linkedin preview tester"
+  - "og image checker"
+  - "free open graph tool"
+last_update:
+  date: 2026-12-26
+  author: "ZTools チーム"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# Open Graph デバッガー
+
+Open Graph デバッガーは、ページの `og:*` メタタグを読み、共有したリンクが何から作られるかを見せるツールです。ZTools の Open Graph デバッガーは、必須の 4 つのタグ（og:title、og:type、og:image、og:url）、推奨のタグ（og:description、og:site_name、og:locale）、宣言された画像の幅、高さ、代替テキストを確認し、100 点満点のスコアを付けます。article: や product: も含め、見つけた関連タグをすべて並べ、Facebook や LinkedIn のものに似た共有カードを描きます。HTML を貼り付けるか、ログインして公開 URL を取得してください。
+
+<ToolCTA href="https://ztools.zaions.com/open-graph-debugger" toolName="Open Graph デバッガー" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"og:image の推奨サイズは？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"1200×630（縦横比 1.91:1）が、Facebook、LinkedIn、Slack、Discord、Twitter（twitter:card の summary_large_image と組み合わせた場合）で使える共通の推奨です。大きいのは構いませんが、小さいと切れたり余白が付いたりするおそれがあります。\"}},{\"@type\":\"Question\",\"name\":\"Slack や Facebook のプレビューに違う画像が出るのはなぜですか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"キャッシュです。各サービスは、最初に共有されたときのプレビューを保存します。Facebook なら、シェアデバッガーを開いて「もう一度スクレイピング」を押してください。LinkedIn は Post Inspector で更新できます。Slack には公開の更新ボタンがありませんが、保存したものは自然に期限が切れます。\"}},{\"@type\":\"Question\",\"name\":\"Open Graph と Twitter カードの両方が必要ですか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"OG は、Facebook、LinkedIn、Slack、Discord、WhatsApp、iMessage、そして代わりとして Twitter で使われます。twitter:card を加えるのは、Twitter 専用の見せ方（summary_large_image、app カード、player カード）をしたいときだけで構いません。\"}},{\"@type\":\"Question\",\"name\":\"ページごとに違う OG 画像を使えますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"はい、そうすべきです。どのリンクにも同じサイト共通のバナーを出すより、記事の話題や著者がわかる画像のほうが多くを伝えます。\"}},{\"@type\":\"Question\",\"name\":\"og:image は HTTPS でなければなりませんか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"強くおすすめします。http:// の画像は、安全なページのプレビューに表示されないことがあり、このツールも警告します。OG 画像は必ず HTTPS で配信してください。\"}},{\"@type\":\"Question\",\"name\":\"たくさんの og:image を作るには？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Vercel OG、Cloudinary、または自前の Satori ベースの生成ツールを使い、ページのタイトルとメタデータから、テンプレートでページごとの画像を作ります。\"}}]}"}</script>
+</head>
+
+## 使いどころ
+
+### 告知する前に、新しいページの SNS でのプレビューを確かめる
+
+新しい記事を共有する前に、URL を取得しましょう。共有カードに使われる画像、タイトル、説明がわかるので、告知した後ではなく前に間違いを直せます。
+
+### Slack での共有に違う画像が出る原因を調べる
+
+Slack もほかのアプリと同じように、リンクのプレビューをしばらく保存しています。このツールが見せるのは、今ページにあるタグです。ここで正しければ、古い画像はキャッシュです。正しくなければ、それが不具合です。
+
+### 宣言した og:image の大きさを確かめる
+
+一般的な推奨は 1200×630 で、Facebook には 200×200 以上が必要です。このツールは `og:image:width` と `og:image:height` を読み、比率を表示し、ないか小さすぎると警告します。画像ファイルそのものは測りません。
+
+### 何ページもの OG の状況をまとめて調べる
+
+URL をいくつか順番に調べ、OG がない、または弱いページを見つけます。og:image を省いている CMS のテンプレート 1 つが原因のことがよくあり、一度直せばすべてのページがよくなります。
+
+## 仕組み
+
+1. <strong>HTML を貼り付けるか、URL を取得する</strong>：ページのソースを貼り付けるか、公開アドレスを入力します。取得は ZTools のサーバーを通り、無料のログインが必要です。JavaScript は実行しません。
+2. <strong>OG と関連するタグをすべて取り出す</strong>：`og:`、`article:`、`product:`、`fb:`、`book:`、`profile:`、`music:`、`video:` のタグが、値と一緒に表に並びます。`property=` ではなく `name=` で書かれたタグには印が付きます。
+3. <strong>必須と推奨のタグを確認する</strong>：ない、または空のタグ、重複、相対や http:// のアドレス、90 文字を超えるタイトル、200 文字を超える説明、書き方の間違った locale が、すべて報告されます。
+4. <strong>共有カードを描く</strong>：本物の og:image を使った、Facebook と LinkedIn 風のカードが 1 枚表示されます。画像を読み込めなければ、カードにその旨が出ます。Slack、Discord、WhatsApp は同じタグを読みますが、配置は独自です。
+5. <strong>レポートをコピーまたはダウンロードする</strong>：「問題だけを表示」にすると、合格した項目が隠れます。レポートは、スコア、すべての確認結果、見つかったすべてのタグを含むテキストファイルです。
+
+## 例
+
+<p><strong>入力：</strong> <bdi lang="en" dir="ltr" translate="no">{"A page with only og:title, og:description and an https og:image"}</bdi></p>
+
+<p><strong>出力：</strong> <bdi lang="en" dir="ltr" translate="no">{"Score 56/100 — 3 present, 4 warnings, 2 missing: og:type and og:url are missing; og:site_name, og:locale, image size and image alt are not set."}</bdi></p>
+
+---
+
+<p><strong>入力：</strong> <bdi lang="en" dir="ltr" translate="no">{"All tags set, but og:image:width and og:image:height are both 180"}</bdi></p>
+
+<p><strong>出力：</strong> <bdi lang="en" dir="ltr" translate="no">{"Score 94/100 — 1 warning: 180×180 (1.00:1) — Facebook needs at least 200×200; 1200×630 is recommended."}</bdi></p>
+
+## よくある質問
+
+<details>
+<summary><strong>og:image の推奨サイズは？</strong></summary>
+
+1200×630（縦横比 1.91:1）が、Facebook、LinkedIn、Slack、Discord、Twitter（twitter:card の summary_large_image と組み合わせた場合）で使える共通の推奨です。大きいのは構いませんが、小さいと切れたり余白が付いたりするおそれがあります。
+
+</details>
+
+<details>
+<summary><strong>Slack や Facebook のプレビューに違う画像が出るのはなぜですか？</strong></summary>
+
+キャッシュです。各サービスは、最初に共有されたときのプレビューを保存します。Facebook なら、シェアデバッガーを開いて「もう一度スクレイピング」を押してください。LinkedIn は Post Inspector で更新できます。Slack には公開の更新ボタンがありませんが、保存したものは自然に期限が切れます。
+
+</details>
+
+<details>
+<summary><strong>Open Graph と Twitter カードの両方が必要ですか？</strong></summary>
+
+OG は、Facebook、LinkedIn、Slack、Discord、WhatsApp、iMessage、そして代わりとして Twitter で使われます。twitter:card を加えるのは、Twitter 専用の見せ方（summary_large_image、app カード、player カード）をしたいときだけで構いません。
+
+</details>
+
+<details>
+<summary><strong>ページごとに違う OG 画像を使えますか？</strong></summary>
+
+はい、そうすべきです。どのリンクにも同じサイト共通のバナーを出すより、記事の話題や著者がわかる画像のほうが多くを伝えます。
+
+</details>
+
+<details>
+<summary><strong>og:image は HTTPS でなければなりませんか？</strong></summary>
+
+強くおすすめします。http:// の画像は、安全なページのプレビューに表示されないことがあり、このツールも警告します。OG 画像は必ず HTTPS で配信してください。
+
+</details>
+
+<details>
+<summary><strong>たくさんの og:image を作るには？</strong></summary>
+
+Vercel OG、Cloudinary、または自前の Satori ベースの生成ツールを使い、ページのタイトルとメタデータから、テンプレートでページごとの画像を作ります。
+
+</details>
+
+## ヒント
+
+- og:image は 1200×630 を標準にしましょう。Facebook、LinkedIn、X の大きなカードに合います。
+- og:url は必ず絶対 URL にしましょう。相対 URL では LinkedIn のプレビューが壊れます。
+- 重要なページはデプロイのたびに確認し、Facebook と LinkedIn のデバッガーでプレビューを更新しましょう。
+- ページごとの og:image は、ビルド時にテンプレートから作りましょう（Vercel OG / Satori）。
+
+## 今すぐ試す
+
+<strong>[https://ztools.zaions.com/ja/open-graph-debugger](https://ztools.zaions.com/ja/open-graph-debugger)</strong>でOpen Graph デバッガーを開いて使います。
+
+[ツールを開く ↗](https://ztools.zaions.com/ja/open-graph-debugger)
+
+---
+
+<small>最終更新：2026-12-26 · 執筆：ZTools チーム · [このページを GitHub で編集](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/ja/docusaurus-plugin-content-docs/current/tools/seo/open-graph-debugger.mdx)</small>

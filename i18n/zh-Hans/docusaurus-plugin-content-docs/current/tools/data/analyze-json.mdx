@@ -1,0 +1,126 @@
+---
+id: analyze-json
+title: "分析 JSON：有效性、结构和值的类型"
+description: "检查 JSON，用数字了解结构：大小、深度、键总数，以及对象、数组、字符串、数字、布尔值和空值的数量。能发现重复的键。"
+sidebar_label: "分析 JSON"
+keywords:
+  - "analyze json"
+  - "json structure analyzer"
+  - "json profiler"
+  - "json statistics"
+  - "json type analyzer"
+  - "free json analyzer"
+last_update:
+  date: 2026-12-26
+  author: "ZTools 团队"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# 分析 JSON
+
+JSON 分析工具在你编写依赖某份文档的代码之前，告诉你文档是否有效，由什么组成。ZTools 分析 JSON 用浏览器自带的解析器，边输入边检查。输入有效时，它显示大小、键和节点的总数、最大深度，以及对象、数组、字符串、数字、布尔值和 null 各有多少，并对同一对象中出现两次的键发出警告。输入无效时，它显示错误、所在位置和修正提示。它在你的浏览器中运行。
+
+<ToolCTA href="https://ztools.zaions.com/analyze-json" toolName="分析 JSON" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"为什么写代码之前要看这些数字？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"它们能及早暴露意外。null 很多，说明代码要应付缺失的值；深度大，意味着嵌套循环或递归；有重复的键，说明上游某处正在丢失数据。\"}},{\"@type\":\"Question\",\"name\":\"深度怎样计算？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"对象或数组每嵌套在另一个里面，就多一层。{\\\"a\\\":1} 的深度是 1，{\\\"a\\\":{\\\"b\\\":[1]}} 的深度是 3，单个数字或字符串的深度是 0。\"}},{\"@type\":\"Question\",\"name\":\"能生成 JSON Schema 或 TypeScript 类型吗？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"不能。ZTools 有专门的工具：“JSON 转 TypeScript”和“JSON Schema 生成器”。先在这里确认样本有效，没有重复的键。\"}},{\"@type\":\"Question\",\"name\":\"会列出每个键的类型吗？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"不会。它统计整份文档中的类型，不按键统计。要查看某个键下的值，请在“JSON 路径查找”中运行 $..price 这样的路径。\"}},{\"@type\":\"Question\",\"name\":\"适用于特别大的 JSON 吗？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"没有固定上限，但每次更改后都会重新解析全部文本，所以几十 MB 的文件会变慢。数据特别大时，请粘贴有代表性的一部分，截取后要仍是有效的 JSON。\"}}]}"}</script>
+</head>
+
+## 适用场景
+
+### 估量陌生的 API 响应
+
+你要接入新供应商的 API。粘贴一份响应，编写解析代码之前就能看到嵌套有多深、有多少个键、多少个值是 null。
+
+### 查找重复的键
+
+同一对象中写了两次的键不算语法错误，JavaScript 会不声不响地只保留最后一个值。这个工具会列出每处重复及其行和列。
+
+### 修正无法解析的 JSON
+
+尾随逗号、单引号、注释、缺少括号：你会看到错误信息、行和列、出错的那一行（位置下方有标记），以及修正建议。
+
+### 容量规划和大小估算
+
+想知道一百万份这样的文档要占多少存储空间？粘贴一份典型的文档，查看以字节计的大小，再乘一下。
+
+## 工作原理
+
+1. <strong>粘贴 JSON 文档</strong>：任何有效的 JSON 值都可以：对象、数组或单个值。“示例”会载入一份小型配置文档。
+2. <strong>查看结论</strong>：输入时，标记会显示“有效的 JSON”或“无效的 JSON”。不需要点任何按钮。
+3. <strong>如果无效，就去看错误</strong>：解析器给出的信息，行、列和位置，以及确切字符下方的标记。再往下是建议，例如移除尾随逗号。
+4. <strong>如果有效，就查看统计</strong>：概览：大小、键总数、节点总数、最大深度。类型分布：对象、数组、字符串、数字、布尔值、空值。重复的键列在它们上方。
+5. <strong>复制或下载</strong>：复制格式化或压缩后的 JSON，或下载为 validated.json。在设置中可以选择 2 个空格、4 个空格或制表符，也可以关闭重复键检查或统计。
+
+## 示例
+
+<p><strong>输入：</strong> <bdi lang="en" dir="ltr" translate="no">{"{\"id\":7,\"tags\":[\"a\",\"b\"],\"ok\":true,\"x\":null}"}</bdi></p>
+
+<p><strong>输出：</strong> <bdi lang="en" dir="ltr" translate="no">{"Valid. 44 bytes, 4 keys, 7 nodes, depth 2. 1 object, 1 array, 2 strings, 1 number, 1 boolean, 1 null."}</bdi></p>
+
+---
+
+<p><strong>输入：</strong> <bdi lang="en" dir="ltr" translate="no">{"{\"id\":7,\"id\":8}"}</bdi></p>
+
+<p><strong>输出：</strong> <bdi lang="en" dir="ltr" translate="no">{"Valid, with a warning: \"id\" is repeated at line 1, column 9. Only the value 8 would be kept."}</bdi></p>
+
+---
+
+<p><strong>输入：</strong> <bdi lang="en" dir="ltr" translate="no">{"{\"a\":1,}"}</bdi></p>
+
+<p><strong>输出：</strong> <bdi lang="en" dir="ltr" translate="no">{"Invalid, line 1, column 8. Suggestion: remove the trailing comma before the closing }."}</bdi></p>
+
+## 常见问题
+
+<details>
+<summary><strong>为什么写代码之前要看这些数字？</strong></summary>
+
+它们能及早暴露意外。null 很多，说明代码要应付缺失的值；深度大，意味着嵌套循环或递归；有重复的键，说明上游某处正在丢失数据。
+
+</details>
+
+<details>
+<summary><strong>深度怎样计算？</strong></summary>
+
+对象或数组每嵌套在另一个里面，就多一层。\{"a":1\} 的深度是 1，\{"a":\{"b":[1]\}\} 的深度是 3，单个数字或字符串的深度是 0。
+
+</details>
+
+<details>
+<summary><strong>能生成 JSON Schema 或 TypeScript 类型吗？</strong></summary>
+
+不能。ZTools 有专门的工具：“JSON 转 TypeScript”和“JSON Schema 生成器”。先在这里确认样本有效，没有重复的键。
+
+</details>
+
+<details>
+<summary><strong>会列出每个键的类型吗？</strong></summary>
+
+不会。它统计整份文档中的类型，不按键统计。要查看某个键下的值，请在“JSON 路径查找”中运行 $..price 这样的路径。
+
+</details>
+
+<details>
+<summary><strong>适用于特别大的 JSON 吗？</strong></summary>
+
+没有固定上限，但每次更改后都会重新解析全部文本，所以几十 MB 的文件会变慢。数据特别大时，请粘贴有代表性的一部分，截取后要仍是有效的 JSON。
+
+</details>
+
+## 技巧
+
+- 如果标记的位置看着没问题，请往前看几个字符；解析器常常到下一个字符才发现缺了逗号或引号。
+- 重复的键虽然不影响 JSON 有效，也请当作生成该文件的程序的缺陷。
+- 复制时会重新写出解析后的数据，所以两个重复的键中，副本里只有最后一个。
+- 比较两份导出的键数和节点数：数字不同，数据就不同，无论看上去多么相似。
+
+## 立即试用
+
+前往 <strong>[https://ztools.zaions.com/zh-Hans/analyze-json](https://ztools.zaions.com/zh-Hans/analyze-json)</strong> 打开并使用“分析 JSON”。
+
+[打开工具 ↗](https://ztools.zaions.com/zh-Hans/analyze-json)
+
+---
+
+<small>最近更新：2026-12-26 · 作者：ZTools 团队 · [在 GitHub 上编辑此页](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/zh-Hans/docusaurus-plugin-content-docs/current/tools/data/analyze-json.mdx)</small>

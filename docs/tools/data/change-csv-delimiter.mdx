@@ -1,7 +1,7 @@
 ---
 id: change-csv-delimiter
 title: "Change CSV Delimiter — Comma to Tab, Semicolon or Pipe"
-description: "Change the delimiter of a CSV file from comma to tab, semicolon, pipe, or any custom character. Re-quotes fields if needed. Free. Finds the current one for you."
+description: "Change the delimiter of a CSV from comma to tab, semicolon, pipe, or any single character, and back. Fields are quoted again where they need it. Free."
 sidebar_label: "Change CSV Delimiter"
 keywords:
   - "change csv delimiter"
@@ -11,15 +11,15 @@ keywords:
   - "tsv to csv"
   - "free delimiter changer"
 last_update:
-  date: 2026-05-05
-  author: The ZTools team
+  date: 2026-12-27
+  author: "The ZTools team"
 ---
 
 import ToolCTA from '@site/src/components/ToolCTA';
 
 # Change CSV Delimiter
 
-A delimiter changer takes a CSV (or TSV, or any character-separated file) and re-emits it with a different field separator — comma to semicolon for European software, comma to tab for tab-separated tooling, pipe-delimited for systems that use commas inside content — automatically re-quoting fields that newly contain the destination delimiter so the output stays parseable. The ZTools CSV Delimiter Changer handles any size CSV in your browser, supports auto-detection of the source delimiter, lets users pick or type any single-character destination, follows RFC 4180 quoting rules, and shows the count of fields requiring new quotes.
+A delimiter changer takes a CSV, a TSV or any character-separated text and writes it out with a different field separator: comma to semicolon for European software, comma to tab for tools that expect TSV, pipe for systems that have commas inside their content. The ZTools CSV Delimiter Changer runs in your browser. You say which separator the text uses now and which one you want, each being comma, tab, semicolon, pipe or a single character of your own. Fields that contain the new separator are put in quotes, following RFC 4180, so the output stays readable to other programs.
 
 <ToolCTA href="https://ztools.zaions.com/change-csv-delimiter" toolName="Change CSV Delimiter" kind="browser" />
 
@@ -35,7 +35,7 @@ Some pipelines prefer tab-separated values (no quoting needed for typical conten
 
 ### Pipe delimiters for content with commas
 
-Survey responses or support tickets contain commas in nearly every row. Pipe-delimited (|) avoids the heavy quoting that makes comma-CSV unreadable.
+Survey responses or support tickets often contain commas. With a pipe (|) as the separator, those fields no longer need quotes around them, and the file is easier to read.
 
 ### Standardizing exports from multiple sources
 
@@ -43,64 +43,68 @@ Sales tool exports CSV, support tool exports TSV, marketing exports semicolon. C
 
 ## How it works
 
-1. **Paste or upload the CSV** — Source delimiter auto-detected from the first few lines (comma, tab, semicolon, pipe).
-2. **Choose the destination delimiter** — Comma, tab, semicolon, pipe, or "custom" with a single character of your choice.
-3. **Re-emit with quoting where needed** — Fields containing the new delimiter, newlines, or quotes get wrapped in double quotes per RFC 4180. Fields that no longer need quotes (because the old delimiter is gone) are unwrapped.
-4. **Read the converted output** — Side-by-side preview shows source and converted. Stats show how many fields needed new quotes.
-5. **Download or copy** — Save as a new file; the original is preserved.
+1. <strong>Paste the CSV</strong> — Text goes in the left box. "Sample" loads a small CSV with quotes, commas and a line break inside fields.
+2. <strong>Set "From delimiter" and "To delimiter"</strong> — It starts as comma to tab. Both sides offer comma, tab, semicolon, pipe and Custom for one character of your own; the arrow button between them swaps the two.
+3. <strong>Re-emit with quoting where needed</strong> — Fields containing the new delimiter, a newline or a quote get wrapped in double quotes per RFC 4180. Quotes that are no longer needed go. Turn on "Quote every field" if the other program wants that.
+4. <strong>Check the converted output</strong> — Source and result sit side by side, with the row, column and character counts. If it says 1 column, the From delimiter is wrong. "Ragged" rows have a different number of columns; an empty line counts as one unless "Skip empty lines" is on. The line break that ends a normal file is not counted.
+5. <strong>Download or copy</strong> — Copy the result or save it as redelimited.csv. Your original text is not changed.
 
 ## Examples
 
-**Input:** Comma CSV: a,b,c\\n1,2,3
+<strong>Input:</strong> Comma CSV: a,b,c\\n1,2,3
 
-**Output:** Tab TSV: a\\tb\\tc\\n1\\t2\\t3
-
----
-
-**Input:** Comma CSV with embedded comma: a,"b,c",d
-
-**Output:** Semicolon CSV: a;b,c;d (quote no longer needed because b,c doesn't contain ;)
+<strong>Output:</strong> Tab TSV: a\\tb\\tc\\n1\\t2\\t3
 
 ---
 
-**Input:** Pipe → comma with content containing pipes
+<strong>Input:</strong> Comma CSV with embedded comma: a,"b,c",d
 
-**Output:** New quoting added around pipe-containing fields so the comma version stays parseable.
+<strong>Output:</strong> Semicolon CSV: a;b,c;d (quote no longer needed because b,c doesn't contain ;)
+
+---
+
+<strong>Input:</strong>
+
+<pre className="typedSample">{"Pipe to comma:\nid|note\n1|red, blue"}</pre>
+
+<strong>Output:</strong>
+
+<pre className="typedSample">{"id,note\n1,\"red, blue\""}</pre>
 
 ## Frequently asked questions
 
 <details>
-<summary>**Why would I want to change the delimiter?**</summary>
+<summary><strong>Why would I want to change the delimiter?</strong></summary>
 
 Locale (European semicolons), tooling (some prefer TSV), content (avoid heavy quoting when commas appear in data), or downstream system requirements.
 
 </details>
 
 <details>
-<summary>**Will it break my data?**</summary>
+<summary><strong>Will it break my data?</strong></summary>
 
-No, if both source and destination follow RFC 4180. The converter properly handles quoted fields containing the new delimiter. Non-standard CSVs may need manual cleanup.
+Not if the source follows RFC 4180 and the From delimiter is right. Every value is treated as text, so numbers and leading zeros stay as they are. CSV with unusual quoting may need a manual check.
 
 </details>
 
 <details>
-<summary>**What's the difference between TSV and CSV?**</summary>
+<summary><strong>What's the difference between TSV and CSV?</strong></summary>
 
 TSV uses tab separators; CSV uses comma. TSV is simpler — tabs rarely appear in content, so quoting is rarely needed. CSV is more universal but requires more careful quoting.
 
 </details>
 
 <details>
-<summary>**Can I use a multi-character delimiter?**</summary>
+<summary><strong>Can I use a multi-character delimiter?</strong></summary>
 
-Not directly — RFC 4180 assumes single-character delimiters. For multi-character separators (rare, often a sign of poor data design), use Find-and-Replace.
+No, each side takes a single character. For a longer separator, swap it for a character that never appears in your data with a find-and-replace tool first.
 
 </details>
 
 <details>
-<summary>**How does it handle Excel-saved CSVs?**</summary>
+<summary><strong>How does it handle Excel-saved CSVs?</strong></summary>
 
-Excel sometimes adds a UTF-8 BOM and uses CR-LF line endings. The converter detects and preserves these so the output opens cleanly back in Excel.
+A UTF-8 BOM at the start is removed and line endings are written as LF. If Excel then shows accented letters wrongly, import the file through its Data tab and choose UTF-8.
 
 </details>
 
@@ -108,15 +112,15 @@ Excel sometimes adds a UTF-8 BOM and uses CR-LF line endings. The converter dete
 
 - For European Excel users, always send semicolon-delimited; comma versions get garbled in many locales.
 - For data with embedded commas, pipe (|) often produces cleaner output than comma + heavy quoting.
-- When converting, double-check: if the original uses unusual quoting, the output may need manual review.
-- TSV is great for clean datasets; for messy content (with embedded tabs), prefer CSV with quoting.
+- Not sure which delimiter the file uses? Look at the header row: the character between the column names is the one to pick.
+- TSV suits clean datasets; for messy content with tabs inside it, prefer CSV with quoting.
 
 ## Try it now
 
-Open Change CSV Delimiter at **[https://ztools.zaions.com/change-csv-delimiter](https://ztools.zaions.com/change-csv-delimiter)** to use the tool.
+Open Change CSV Delimiter at <strong>[https://ztools.zaions.com/change-csv-delimiter](https://ztools.zaions.com/change-csv-delimiter)</strong> to use the tool.
 
 [Open the tool ↗](https://ztools.zaions.com/change-csv-delimiter)
 
 ---
 
-*Last updated: 2026-05-05 · Author: The ZTools team · [Edit this page on GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/docs/tools/data/change-csv-delimiter.mdx)*
+<small>Last updated: 2026-12-27 · Author: The ZTools team · [Edit this page on GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/docs/tools/data/change-csv-delimiter.mdx)</small>

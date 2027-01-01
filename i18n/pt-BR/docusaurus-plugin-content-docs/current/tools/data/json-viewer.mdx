@@ -1,0 +1,131 @@
+---
+id: json-viewer
+title: "Visualizador de JSON online — árvore, recolher, busca, grátis"
+description: "Veja, expanda, recolha e pesquise um JSON em árvore. Clique em uma chave ou valor para ver o caminho, como $.data.users[3], e copie-o para o seu código."
+sidebar_label: "Visualizador de JSON"
+keywords:
+  - "json viewer online"
+  - "json tree viewer"
+  - "view json file"
+  - "json explorer"
+  - "json browser"
+last_update:
+  date: 2026-12-27
+  author: "Equipe do ZTools"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# Visualizador de JSON
+
+Um visualizador de JSON mostra o JSON como árvore: objetos e arrays abrem e fecham, os valores têm uma cor para cada tipo, os arrays dizem quantos itens têm e a busca marca as chaves e os valores que coincidem. Ao contrário de um editor de código comum, ele esconde os ramos vizinhos, para você se concentrar em um só trecho de um objeto profundo. O Visualizador de JSON do ZTools funciona no navegador. Cole o JSON, expanda ou recolha tudo de uma vez, busque chaves e valores e clique em qualquer nó para ver e copiar o caminho, como $.data.users[3]. A visão Bruto mostra os mesmos dados como texto formatado. Útil para depurar respostas de API, percorrer arquivos de configuração e explorar esquemas de terceiros sem escrever código.
+
+<ToolCTA href="https://ztools.zaions.com/json-viewer" toolName="Visualizador de JSON" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"Que tamanho de arquivo ele aguenta?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Não há limite definido; quem decide é a memória do seu dispositivo. Uma lista com mais de 500 entradas mostra na árvore as 500 primeiras, mais qualquer entrada posterior com uma ocorrência da busca, e a visão Bruto mostra tudo. Para arquivos muito grandes, use o jq na linha de comando.\"}},{\"@type\":\"Question\",\"name\":\"Meus dados são enviados para algum lugar?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Não. A leitura e a exibição acontecem no seu navegador. Os dados nunca saem do seu dispositivo.\"}},{\"@type\":\"Question\",\"name\":\"Aceita JSON5 ou JSONC (com comentários)?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Só JSON estrito: comentários e vírgulas finais dão erro de leitura. Converta antes com uma ferramenta que entenda JSON5.\"}},{\"@type\":\"Question\",\"name\":\"Posso editar o JSON?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Sim, no campo de entrada: a árvore é atualizada enquanto você digita. A árvore em si é só para leitura. Para arrumar o texto, use o Formatador de JSON.\"}},{\"@type\":\"Question\",\"name\":\"Qual é a diferença para o formatador de JSON?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"O formatador organiza o texto. O visualizador monta uma árvore interativa, em que você navega clicando. Os mesmos dados, telas diferentes para tarefas diferentes.\"}},{\"@type\":\"Question\",\"name\":\"Posso compartilhar o link de uma árvore?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Não, o JSON colado fica no seu navegador. Para compartilhar, use um Gist ou a ferramenta de revisão de código da sua equipe.\"}}]}"}</script>
+</head>
+
+## Casos de uso
+
+### Depurar respostas de API
+
+O Postman ou o curl devolve 200 KB de JSON. Em uma árvore, dá para ver em segundos que campos faltam ou são null, muito mais rápido do que rolar texto bruto.
+
+### Percorrer arquivos de configuração
+
+package.json, composer.json, configurações exportadas de um app: tudo isso cresce e vira uma árvore profunda. O visualizador recolhe as seções de que você não precisa e deixa à vista a parte que está conferindo.
+
+### Examinar esquemas de terceiros
+
+Os resultados de OpenAPI, JSON Schema e introspecção de GraphQL são enormes. Recolha tudo, expanda só o que interessa, e um bloco de 5 MB vira algo que uma pessoa consegue percorrer.
+
+### Comparar duas respostas a olho
+
+Abra dois visualizadores lado a lado, expanda o mesmo caminho nos dois e encontre na hora o campo que falta.
+
+## Como funciona
+
+1. <strong>Cole o JSON</strong> — Cole o texto ou clique em Exemplo. A ferramenta lê com o JSON.parse nativo. Um JSON inválido mostra o erro com linha e coluna e, muitas vezes, uma dica de como corrigir.
+2. <strong>A árvore aparece</strong> — Objetos e arrays trazem um selo que conta as chaves ou os itens. Os valores têm uma cor para cada tipo (string, number, boolean, null). Números inteiros longos mantêm todos os dígitos.
+3. <strong>Expanda ou recolha</strong> — Clique na seta ao lado de um nó para abri-lo ou fechá-lo, ou use “Expandir tudo” e “Recolher tudo”. Documentos com mais de 4.000 nós começam com as partes aninhadas fechadas.
+4. <strong>Busque e copie</strong> — O campo de busca marca as chaves e os valores que coincidem e abre os ramos em que eles estão. Clique em qualquer nó para ver o caminho e depois em “Copiar caminho”.
+
+## Exemplos
+
+<p><strong>Entrada:</strong> <bdi lang="en" dir="ltr" translate="no">{"{\"users\":[{\"id\":1,\"name\":\"Alice\"},{\"id\":2,\"name\":\"Bob\"}]}"}</bdi></p>
+
+<p><strong>Saída:</strong> <bdi lang="en" dir="ltr" translate="no">{"A tree with \"users\" (2 items), then 0 and 1, each with an \"id\" and a \"name\". Click the arrow beside \"users\" to close the whole array."}</bdi></p>
+
+---
+
+<p><strong>Entrada:</strong> <bdi lang="en" dir="ltr" translate="no">{"Search \"Alice\""}</bdi></p>
+
+<p><strong>Saída:</strong> <bdi lang="en" dir="ltr" translate="no">{"One match, marked at users → 0 → name. Click it, and \"Copy path\" gives $.users[0].name."}</bdi></p>
+
+---
+
+<p><strong>Entrada:</strong> <bdi lang="en" dir="ltr" translate="no">{"{\"a\":1,}"}</bdi></p>
+
+<p><strong>Saída:</strong> <bdi lang="en" dir="ltr" translate="no">{"An error at line 1, column 8, with a hint: JSON does not allow a trailing comma before \"}\"."}</bdi></p>
+
+## Perguntas frequentes
+
+<details>
+<summary><strong>Que tamanho de arquivo ele aguenta?</strong></summary>
+
+Não há limite definido; quem decide é a memória do seu dispositivo. Uma lista com mais de 500 entradas mostra na árvore as 500 primeiras, mais qualquer entrada posterior com uma ocorrência da busca, e a visão Bruto mostra tudo. Para arquivos muito grandes, use o jq na linha de comando.
+
+</details>
+
+<details>
+<summary><strong>Meus dados são enviados para algum lugar?</strong></summary>
+
+Não. A leitura e a exibição acontecem no seu navegador. Os dados nunca saem do seu dispositivo.
+
+</details>
+
+<details>
+<summary><strong>Aceita JSON5 ou JSONC (com comentários)?</strong></summary>
+
+Só JSON estrito: comentários e vírgulas finais dão erro de leitura. Converta antes com uma ferramenta que entenda JSON5.
+
+</details>
+
+<details>
+<summary><strong>Posso editar o JSON?</strong></summary>
+
+Sim, no campo de entrada: a árvore é atualizada enquanto você digita. A árvore em si é só para leitura. Para arrumar o texto, use o Formatador de JSON.
+
+</details>
+
+<details>
+<summary><strong>Qual é a diferença para o formatador de JSON?</strong></summary>
+
+O formatador organiza o texto. O visualizador monta uma árvore interativa, em que você navega clicando. Os mesmos dados, telas diferentes para tarefas diferentes.
+
+</details>
+
+<details>
+<summary><strong>Posso compartilhar o link de uma árvore?</strong></summary>
+
+Não, o JSON colado fica no seu navegador. Para compartilhar, use um Gist ou a ferramenta de revisão de código da sua equipe.
+
+</details>
+
+## Dicas
+
+- Recolha tudo primeiro e depois vá entrando. É melhor do que rolar 10.000 linhas de texto bruto.
+- Use “Copiar caminho” ao escrever scripts de teste ou consultas de jq, para não errar um caminho longo. No jq, tire o $ do começo.
+- Abra dois visualizadores para comparar duas respostas; com os mesmos caminhos expandidos, as diferenças saltam aos olhos.
+- Para passar os olhos por um array de objetos, clique em “Recolher tudo” e depois abra a raiz e o array. Cada elemento continua fechado e mostra quantas chaves tem.
+
+## Testar agora
+
+Abra Visualizador de JSON em <strong>[https://ztools.zaions.com/pt-BR/json-viewer](https://ztools.zaions.com/pt-BR/json-viewer)</strong> para usar a ferramenta.
+
+[Abrir a ferramenta ↗](https://ztools.zaions.com/pt-BR/json-viewer)
+
+---
+
+<small>Última atualização: 2026-12-27 · Autoria: Equipe do ZTools · [Editar esta página no GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/pt-BR/docusaurus-plugin-content-docs/current/tools/data/json-viewer.mdx)</small>

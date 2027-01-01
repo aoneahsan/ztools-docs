@@ -10,15 +10,15 @@ keywords:
   - "json to js object"
   - "json to js converter"
 last_update:
-  date: 2026-05-06
-  author: The ZTools team
+  date: 2026-12-26
+  author: "The ZTools team"
 ---
 
 import ToolCTA from '@site/src/components/ToolCTA';
 
 # JSON to JavaScript Converter
 
-A JSON-to-JS converter transforms strict JSON into a JavaScript object literal — unquoted keys (where valid identifier), single quotes (more idiomatic JS), optional `const x = \{...\}` wrapper, and configurable indentation. Useful for: pasting JSON config into a JS file with cleaner syntax, generating mock data fixtures from JSON API responses, and producing easier-to-read JS source from JSON. The ZTools JSON to JS Converter handles unicode keys properly (only valid JS identifiers go unquoted), optionally promotes ISO date strings to `new Date(...)` calls, and emits ESLint-friendly output.
+A JSON-to-JS converter transforms strict JSON into a JavaScript object literal — unquoted keys (where valid identifier), single quotes (more idiomatic JS), a `const`, `export const` or `module.exports` declaration, and configurable indentation. Useful for: pasting JSON config into a JS file with cleaner syntax, generating mock data fixtures from JSON API responses, and producing easier-to-read JS source from JSON. The ZTools JSON to JS Converter escapes line breaks and control characters in strings, quotes any key that isn't a simple identifier, and warns you when a whole number is too large for JavaScript to hold exactly.
 
 <ToolCTA href="https://ztools.zaions.com/json-to-js" toolName="JSON to JavaScript Converter" kind="browser" />
 
@@ -26,11 +26,11 @@ A JSON-to-JS converter transforms strict JSON into a JavaScript object literal �
 
 ### JSON config → JS module
 
-A `.json` config promoted to `.js` module to allow comments and computed values: tool generates `export const config = \{...\}` from JSON.
+A `.json` config promoted to a `.js` module to allow comments and computed values: choose "ES6 export", name it config, and you get `export const config = \{...\};`.
 
 ### API response → mock fixture
 
-Captured a JSON API response; want JS-format fixture for tests. Cleaner syntax + comments support after conversion.
+Captured a JSON API response; want a JS-format fixture for tests. Paste it, copy the result, and add your own comments.
 
 ### JSON-blob doc → readable JS
 
@@ -38,92 +38,92 @@ A 200-line JSON config is hard to read. JS object literal with unquoted keys + s
 
 ### Migration: JSON → CommonJS module
 
-`module.exports = require("./config.json")` → just import-as-JS for a richer module.
+Choose `module.exports` and the JSON becomes a CommonJS file you can `require`, comment and extend.
 
 ## How it works
 
-1. **Paste JSON** — Strict valid JSON.
-2. **Pick output style** — Single quotes (default JS idiom) or double; unquote valid-identifier keys; wrap in `const x = \{...\}`.
-3. **Date promotion (optional)** — Detected ISO 8601 strings (`"2026-05-06T..."`) become `new Date("2026-05-06T...")` calls.
-4. **Convert** — AST-driven; output is ESLint-friendly.
-5. **Copy / download** — .js file or clipboard.
+1. <strong>Paste JSON</strong> — Strict valid JSON, or press Load sample. Invalid JSON shows the parser's error message.
+2. <strong>Pick output style</strong> — `const`, `module.exports` or ES6 export. For the first and last, type a variable name (data by default).
+3. <strong>Set quotes and keys (optional)</strong> — Under Advanced settings: single or double quotes, quoted or unquoted keys, and 2 spaces, 4 spaces or tab.
+4. <strong>Read the result</strong> — It updates as you type. A warning appears if a very large whole number was rounded.
+5. <strong>Copy / download</strong> — Clipboard, or a file named converted.js.
 
 ## Examples
 
-**Input:** `\{"name":"Alice","age":30,"active":true\}`
+<strong>Input:</strong> `\{"name":"Alice","age":30,"active":true\}`
 
-**Output:** `\{ name: 'Alice', age: 30, active: true \}` — keys unquoted, single quotes, idiomatic JS.
-
----
-
-**Input:** `\{"created":"2026-05-06T10:00:00Z"\}`
-
-**Output:** `\{ created: new Date('2026-05-06T10:00:00Z') \}` — ISO promoted to Date.
+<strong>Output:</strong> `const data = \{ name: 'Alice', age: 30, active: true \};` with one property per line — keys unquoted, single quotes, idiomatic JS.
 
 ---
 
-**Input:** JSON with `"2nd-key": ...`
+<strong>Input:</strong> `\{"created":"2026-05-06T10:00:00Z"\}`
 
-**Output:** `"2nd-key"` stays quoted (not a valid JS identifier).
+<strong>Output:</strong> `const data = \{ created: '2026-05-06T10:00:00Z' \};` — dates stay strings. Wrap one in `new Date(...)` yourself where you need it.
+
+---
+
+<strong>Input:</strong> JSON with `"2nd-key": ...`
+
+<strong>Output:</strong> `'2nd-key'` stays quoted (not a valid JS identifier).
 
 ## Frequently asked questions
 
 <details>
-<summary>**When does a key stay quoted?**</summary>
+<summary><strong>When does a key stay quoted?</strong></summary>
 
-When it's not a valid JS identifier: starts with digit, contains hyphens/spaces, is a reserved word, or is non-ASCII. Tool quotes those automatically.
-
-</details>
-
-<details>
-<summary>**Single vs double quotes?**</summary>
-
-Both valid JS. Single quotes are more idiomatic in modern JS / TS codebases (+ standard ESLint rule). Tool defaults to single; configurable.
+When it starts with a digit, contains hyphens or spaces, is a reserved word, or has letters outside plain English. JavaScript allows some of those unquoted, but quotes are always safe.
 
 </details>
 
 <details>
-<summary>**Will output be ESLint-clean?**</summary>
+<summary><strong>Single vs double quotes?</strong></summary>
 
-Generally yes — unquoted-when-possible keys + single quotes + 2-space indent matches default ESLint config.
-
-</details>
-
-<details>
-<summary>**Can the JS be parsed back?**</summary>
-
-Yes — output is valid JS and `eval` or `(...)`-wrap evaluates to the same object. For round-trip, use the JS-to-JSON converter.
+Both valid JS. Many JS / TS codebases use single quotes, and Prettier's default is double. The tool defaults to single; configurable.
 
 </details>
 
 <details>
-<summary>**Date promotion safe?**</summary>
+<summary><strong>Will output be ESLint-clean?</strong></summary>
 
-Mostly — but ISO format detection is heuristic. Strings that look like dates but aren't may be wrongly promoted. Disable for safety in those cases.
+It depends on your rules. The output has semicolons, no trailing commas, and keys unquoted where possible. Run `eslint --fix` or Prettier after pasting to match your project.
 
 </details>
 
 <details>
-<summary>**Comments on output?**</summary>
+<summary><strong>Can the JS be parsed back?</strong></summary>
 
-Optional toggle: insert "// generated from JSON" header. Useful for tracking provenance.
+Yes, the output is valid JS and gives the same data when it runs. To turn it back into JSON, paste the part from `\{` to `\}` into the JS-to-JSON converter.
+
+</details>
+
+<details>
+<summary><strong>Are ISO dates turned into Date objects?</strong></summary>
+
+No. JSON has no date type, so a date is a string and stays one. Call `new Date(data.created)` in your code when you need the object.
+
+</details>
+
+<details>
+<summary><strong>What about very large numbers?</strong></summary>
+
+Whole numbers beyond 9,007,199,254,740,991 can't be held exactly by JavaScript, so they are rounded and the tool warns you. Keep long IDs as strings in the JSON.
 
 </details>
 
 ## Tips
 
 - Single quotes + unquoted keys + 2-space indent = idiomatic modern JS.
-- Use date promotion only when you need actual Date objects; otherwise strings are simpler.
-- For TypeScript output, pair this tool with the JS-to-TS converter — gets you typed JS from JSON.
+- Set the variable name before you copy; the tool tells you if it's a reserved word or starts with a digit.
+- For TypeScript, use the JSON to TypeScript tool to get the types, and this one for the data.
 - For very large JSON (10k+ lines), consider keeping JSON-as-is and `import json from "./data.json"`.
 - For dynamically-keyed objects, output may have many quoted keys — that's normal, JS rules.
 
 ## Try it now
 
-Open JSON to JavaScript Converter at **[https://ztools.zaions.com/json-to-js](https://ztools.zaions.com/json-to-js)** to use the tool.
+Open JSON to JavaScript Converter at <strong>[https://ztools.zaions.com/json-to-js](https://ztools.zaions.com/json-to-js)</strong> to use the tool.
 
 [Open the tool ↗](https://ztools.zaions.com/json-to-js)
 
 ---
 
-*Last updated: 2026-05-06 · Author: The ZTools team · [Edit this page on GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/docs/tools/conversion/json-to-js.mdx)*
+<small>Last updated: 2026-12-26 · Author: The ZTools team · [Edit this page on GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/docs/tools/conversion/json-to-js.mdx)</small>

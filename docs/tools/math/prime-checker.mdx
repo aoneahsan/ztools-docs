@@ -1,7 +1,7 @@
 ---
 id: prime-checker
 title: "Prime Number Checker — Test Primality, Factor Composites"
-description: "Test whether any number is prime, and if not, see its prime factorization. Handles numbers up to 10^15 with Miller-Rabin. Answers at once for most numbers."
+description: "Test whether a number is prime, and if not, see its prime factorization. Handles up to 24 digits with Miller-Rabin, and shows the nearest primes and divisors."
 sidebar_label: "Prime Number Checker"
 keywords:
   - "prime checker"
@@ -12,15 +12,15 @@ keywords:
   - "is prime calculator"
   - "free prime tool"
 last_update:
-  date: 2026-05-05
-  author: The ZTools team
+  date: 2026-12-26
+  author: "The ZTools team"
 ---
 
 import ToolCTA from '@site/src/components/ToolCTA';
 
 # Prime Number Checker
 
-A prime number checker tests whether a given positive integer is prime — divisible only by 1 and itself — and for composites, returns the full prime factorization. The ZTools Prime Checker uses trial division for small numbers and the deterministic Miller-Rabin primality test for large numbers up to 10¹⁵, making it instant for typical inputs and fast even for 15-digit values that would take a naive algorithm minutes.
+A prime number checker tests whether a given whole number is prime — divisible only by 1 and itself — and for composites, returns the prime factorization. The ZTools Prime Checker uses the deterministic Miller-Rabin test, which gives an exact answer for every number of up to 24 digits as you type. For composites up to 10¹³ it also lists the prime factors and divisors. Two more tools find all primes in a range and the Nth prime.
 
 <ToolCTA href="https://ztools.zaions.com/prime-checker" toolName="Prime Number Checker" kind="browser" />
 
@@ -28,11 +28,11 @@ A prime number checker tests whether a given positive integer is prime — divis
 
 ### Cryptography and number theory study
 
-RSA and other public-key systems rely on the difficulty of factoring large primes. Students experiment with primes of various sizes to understand why a 2048-bit key is hard to crack.
+RSA relies on how hard it is to factor the product of two large primes. Multiply two primes and check the result: small products fall apart at once, and seeing the numbers grow shows why real keys use products of 2048 bits.
 
 ### Math homework — prime factorization
 
-Students enter 360 and see 2³ × 3² × 5. The factorization breakdown teaches the method and verifies hand calculations.
+Students enter 360 and see 2^3 × 3^2 × 5, with its 24 divisors. Do the division by hand first, then use the result to check it.
 
 ### Programming exercise validation
 
@@ -40,65 +40,65 @@ Algorithm-practice problems often involve primes. Validate "is 982451653 prime?"
 
 ### Generating large prime test cases
 
-Need a prime around 10¹²? Increment until the checker says yes. Useful for unit-test fixtures and benchmark inputs.
+Need a prime around 10¹²? Enter the number and press "Next" to jump to the nearest prime above it. Useful for unit-test fixtures and benchmark inputs.
 
 ## How it works
 
-1. **Enter a positive integer** — Any value from 2 up to 10¹⁵ (1 quadrillion). Numbers larger than that are still tested but slower; numbers under 2 are not prime by definition.
-2. **The checker picks an algorithm** — Up to ~10⁶: trial division is fastest. Above that: deterministic Miller-Rabin with carefully chosen witnesses guarantees correctness up to 3.3 × 10¹⁴.
-3. **Read the verdict** — Either "Prime" or "Composite". For composites, the full prime factorization is returned (e.g., 360 = 2³ × 3² × 5).
-4. **See nearby primes** — For composites, the next prime above and the previous prime below are also shown — handy for "find a prime near N" tasks.
+1. <strong>Enter a whole number</strong> — Up to 24 digits. 0, 1 and negative numbers are accepted too, and the note explains why they are not prime.
+2. <strong>The Miller-Rabin test runs</strong> — It uses the first thirteen primes (2 to 41) as fixed witnesses, a set proven to give the right answer for every number up to about 3.3 × 10²⁴.
+3. <strong>Read the verdict</strong> — Either "PRIME" or "NOT PRIME". For composites up to 10¹³ the prime factorization follows (e.g., 360 = 2^3 × 3^2 × 5); above that, no factors are listed.
+4. <strong>See nearby primes</strong> — The previous and the next prime are shown for every number, as buttons that check them. Under "More prime tools" you can list the primes in a range or find the Nth prime, up to the 10,000th.
 
 ## Examples
 
-**Input:** 17
+<strong>Input:</strong> 17
 
-**Output:** Prime
-
----
-
-**Input:** 360
-
-**Output:** Composite — 2³ × 3² × 5
+<strong>Output:</strong> Prime
 
 ---
 
-**Input:** 982451653
+<strong>Input:</strong> 360
 
-**Output:** Prime
+<strong>Output:</strong> NOT PRIME — 2^3 × 3^2 × 5
+
+---
+
+<strong>Input:</strong> 982451653
+
+<strong>Output:</strong> Prime
 
 ## Frequently asked questions
 
 <details>
-<summary>**What's the definition of a prime number?**</summary>
+<summary><strong>What's the definition of a prime number?</strong></summary>
 
 A natural number greater than 1 that has exactly two divisors: 1 and itself. So 2, 3, 5, 7, 11, 13… are prime. 1 is not prime by convention; 0 and negative numbers aren't prime by definition.
 
 </details>
 
 <details>
-<summary>**How does the Miller-Rabin test work?**</summary>
+<summary><strong>How does the Miller-Rabin test work?</strong></summary>
 
-It picks random "witnesses" and checks an algebraic identity that all primes satisfy. A composite has a high chance of failing for at least one witness. With carefully chosen deterministic witnesses, the test is provably correct for all integers up to 3.3 × 10¹⁴.
+It takes a "witness" number and checks a rule that every prime obeys. A composite breaks the rule for most witnesses. With random witnesses the answer is very probably right; with the fixed set used here it is proven right for every number up to about 3.3 × 10²⁴.
 
 </details>
 
 <details>
-<summary>**Why is 1 not prime?**</summary>
+<summary><strong>Why is 1 not prime?</strong></summary>
 
 The unique factorization theorem states every integer &gt; 1 has a unique prime factorization. If 1 were prime, you could include any number of 1s in the factorization, breaking uniqueness. So mathematicians defined 1 as neither prime nor composite.
 
 </details>
 
 <details>
-<summary>**How fast can primes be tested?**</summary>
+<summary><strong>How fast can primes be tested?</strong></summary>
 
-For numbers below 10¹⁵, milliseconds. For arbitrary 1024-bit numbers (RSA key territory), Miller-Rabin still runs in milliseconds with very high probability of correctness.
+For the 24 digits accepted here, milliseconds. For 1024-bit numbers (RSA key territory), Miller-Rabin still takes well under a second with very high probability of correctness.
 
 </details>
 
 <details>
-<summary>**Are there infinitely many primes?**</summary>
+<summary><strong>Are there infinitely many primes?</strong></summary>
 
 Yes — Euclid proved this around 300 BC. The proof is by contradiction: assume a finite list, multiply them, add 1, the result has a prime factor not in the list. The Prime Number Theorem refines this to estimate density.
 
@@ -113,10 +113,10 @@ Yes — Euclid proved this around 300 BC. The proof is by contradiction: assume 
 
 ## Try it now
 
-Open Prime Number Checker at **[https://ztools.zaions.com/prime-checker](https://ztools.zaions.com/prime-checker)** to use the tool.
+Open Prime Number Checker at <strong>[https://ztools.zaions.com/prime-checker](https://ztools.zaions.com/prime-checker)</strong> to use the tool.
 
 [Open the tool ↗](https://ztools.zaions.com/prime-checker)
 
 ---
 
-*Last updated: 2026-05-05 · Author: The ZTools team · [Edit this page on GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/docs/tools/math/prime-checker.mdx)*
+<small>Last updated: 2026-12-26 · Author: The ZTools team · [Edit this page on GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/docs/tools/math/prime-checker.mdx)</small>

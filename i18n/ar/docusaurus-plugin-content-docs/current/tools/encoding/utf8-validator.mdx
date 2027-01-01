@@ -1,0 +1,117 @@
+---
+id: utf8-validator
+title: "مدقق UTF-8: فحص الترميز على الإنترنت مجانًا"
+description: "تحقق من ترميز UTF-8 في نص أو Hex أو بايتات مهرَّبة. واكتشف التسلسلات غير الصالحة وعلامة BOM، وانظر البايت الذي يكسر الترميز بعينه مع السبب."
+sidebar_label: "مدقق UTF-8"
+keywords:
+  - "utf-8 validator online"
+  - "check utf8 encoding"
+  - "detect mojibake"
+  - "utf8 byte validator"
+  - "utf-8 bom check"
+last_update:
+  date: 2026-12-26
+  author: "فريق ZTools"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# مدقق UTF-8
+
+‏UTF-8 هو ترميز النص السائد في الويب الحديث: متوافق مع ASCII، ويدعم كل أحرف Unicode، ومتغير العرض (من 1 إلى 4 بايتات لكل نقطة ترميز). والبايتات التي تُقرأ بترميز خاطئ تصبح نصًا مشوّهًا (mojibake)، ويسبب UTF-8 غير الصالح أخطاء صريحة في المحللات الصارمة (Python وRust ومحللات JSON). يفحص مدقق UTF-8 من ZTools النص أو بايتات Hex أو البايتات المهرَّبة مثل ‎\\xC3\\xA9‎ ليتأكد من صحة تسلسل UTF-8، ويدلّ على أول بايت غير صالح ويقول السبب، ويكتشف علامة ترتيب البايتات.
+
+<ToolCTA href="https://ztools.zaions.com/utf8-validator" toolName="مدقق UTF-8" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"ما mojibake؟\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"نص مشوّه سببه اختلاف الترميز بين الكتابة والقراءة. فالنص \\\"Ã©\\\" هو شكل بايتَي UTF-8 للحرف \\\"é\\\" حين يُقرآن بترميز Latin-1. ويساعدك عرض البايتات على معرفة ما حدث.\"}},{\"@type\":\"Question\",\"name\":\"هل أبقي علامة BOM؟\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"علامة BOM اختيارية في UTF-8 وتتعامل معها معظم المحللات الحديثة. وبعضها لا يفعل: تبقيها Python في اسم العمود الأول من ملف CSV ما لم تفتح الملف بترميز utf-8-sig. فأزلها إن لم تكن متأكدًا.\"}},{\"@type\":\"Question\",\"name\":\"ما الترميز مفرط الطول؟\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"كتابة حرف ببايتات أكثر مما يحتاج، مثل ‎\\\"/\\\"‎ ‏(0x2F) بالشكل C0 AF. وقد قبلته بعض برامج فك الترميز القديمة، فتجاوز به المهاجمون فحص المسارات. والمعيار يمنعه، والمدقق يشير إليه.\"}},{\"@type\":\"Question\",\"name\":\"ماذا عن الخصوصية؟\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"كل شيء في المتصفح.\"}}]}"}</script>
+</head>
+
+## حالات الاستخدام
+
+### تتبع النص المشوّه (mojibake) في بيانات مجموعة من موقع
+
+يظهر النص "Ã©" بدل "é". الصقه فيعرض عرض البايتات C3 83 C2 A9: وهو UTF-8 صالح لكنه مرمّز مرتين، فالحرف é وحده هو C3 A9.
+
+### فحص بايتات من استيراد فاشل
+
+يتوقف الاستيراد عند حرف خاطئ. انسخ البايتات التي حوله من عارض Hex، واختر Hex، وانظر أي بايت يخالف القاعدة.
+
+### التحقق من وجود BOM (علامة ترتيب البايتات)
+
+تضيف بعض الأدوات علامة BOM لترميز UTF-8 ‏(0xEF 0xBB 0xBF). ومعظم المحللات تتعامل معها، ويتعثر بعضها. ويبيّن المدقق هل هي موجودة.
+
+### معرفة هل البايتات نص
+
+نادرًا ما تجتاز بيانات ثنائية عشوائية فحص UTF-8. الصق جزءًا منها بصيغة Hex: فالخطأ قرب البداية يدل على أنها ليست نص UTF-8.
+
+## طريقة العمل
+
+1. <strong>أدخل نصًا أو بايتات</strong> — النص هو الافتراضي. وللبايتات اختر Hex أو ‎\\xNN‎ في «تفسير الإدخال كـ» في الإعدادات المتقدمة، أو انقر على مثال.
+2. <strong>التحقق</strong> — تمر الأداة على البايتات. قواعد UTF-8: ‏ASCII ‏(0xxxxxxx)، وبايتان (110xxxxx 10xxxxxx)، وثلاثة، وأربعة. ويبدأ كل بايت متابعة بـ 10.
+3. <strong>الإشارة إلى المشكلات</strong> — بايتات بداية غير صالحة، وبايتات متابعة ناقصة أو خاطئة، وترميزات مفرطة الطول، وبدائل (surrogates)، وقيم أعلى من U+10FFFF.
+4. <strong>العرض</strong> — الصالح: عدد البايتات ونقاط الترميز، وأول 48 حرفًا مع بايتاتها. وغير الصالح: موضع البايت والسبب. ويعطي «نسخ التقرير» ملخصًا نصيًا.
+
+## أمثلة
+
+<p><strong>الإدخال:</strong> <bdi lang="en" dir="ltr" translate="no">{"Hex \"C3 A9\" (é in UTF-8)"}</bdi></p>
+
+<p><strong>الناتج:</strong> <bdi lang="en" dir="ltr" translate="no">{"Valid. 2 bytes, 1 code point: \"é\" (U+00E9)."}</bdi></p>
+
+---
+
+<p><strong>الإدخال:</strong> <bdi lang="en" dir="ltr" translate="no">{"Hex \"E9\" (é in Latin-1)"}</bdi></p>
+
+<p><strong>الناتج:</strong> <bdi lang="en" dir="ltr" translate="no">{"Invalid UTF-8: E9 starts a 3-byte sequence, and the input ends before the other two bytes. A lone E9 often means Latin-1 / Windows-1252."}</bdi></p>
+
+---
+
+<p><strong>الإدخال:</strong> <bdi lang="en" dir="ltr" translate="no">{"Hex \"EF BB BF E2 9C 93\""}</bdi></p>
+
+<p><strong>الناتج:</strong> <bdi lang="en" dir="ltr" translate="no">{"Valid UTF-8 with BOM (EF BB BF) prefix. The breakdown shows the BOM, then \"✓\"."}</bdi></p>
+
+## الأسئلة الشائعة
+
+<details>
+<summary><strong>ما mojibake؟</strong></summary>
+
+نص مشوّه سببه اختلاف الترميز بين الكتابة والقراءة. فالنص "Ã©" هو شكل بايتَي UTF-8 للحرف "é" حين يُقرآن بترميز Latin-1. ويساعدك عرض البايتات على معرفة ما حدث.
+
+</details>
+
+<details>
+<summary><strong>هل أبقي علامة BOM؟</strong></summary>
+
+علامة BOM اختيارية في UTF-8 وتتعامل معها معظم المحللات الحديثة. وبعضها لا يفعل: تبقيها Python في اسم العمود الأول من ملف CSV ما لم تفتح الملف بترميز utf-8-sig. فأزلها إن لم تكن متأكدًا.
+
+</details>
+
+<details>
+<summary><strong>ما الترميز مفرط الطول؟</strong></summary>
+
+كتابة حرف ببايتات أكثر مما يحتاج، مثل ‎"/"‎ ‏(0x2F) بالشكل C0 AF. وقد قبلته بعض برامج فك الترميز القديمة، فتجاوز به المهاجمون فحص المسارات. والمعيار يمنعه، والمدقق يشير إليه.
+
+</details>
+
+<details>
+<summary><strong>ماذا عن الخصوصية؟</strong></summary>
+
+كل شيء في المتصفح.
+
+</details>
+
+## نصائح
+
+- في تتبع mojibake تكون السلسلة عادةً: ترميز المصدر، ثم فك خاطئ بترميز X، ثم ترميز من جديد بـ Y. ومقارنة البايتات ببايتات الحرف الصحيح تبيّن أي خطوة أخطأت.
+- أزل BOM دائمًا عند ضم ملفات UTF-8، فالعلامة في وسط الملف تبقى حرفًا غير مرئي.
+- افحص ما يرفعه المستخدمون قبل المعالجة. وارفض UTF-8 غير الصالح عند المدخل، لا في عمق النظام.
+- لسلامة التحويل ذهابًا وإيابًا استخدم أداة فك UTF-8 صارمة (بلا صيغ مفرطة الطول ولا بدائل) كما يشترط RFC 3629.
+
+## جرّبها الآن
+
+افتح «مدقق UTF-8» على <strong>[https://ztools.zaions.com/ar/utf8-validator](https://ztools.zaions.com/ar/utf8-validator)</strong> لاستخدام الأداة.
+
+[فتح الأداة ↗](https://ztools.zaions.com/ar/utf8-validator)
+
+---
+
+<small>آخر تحديث: 2026-12-26 · الكاتب: فريق ZTools · [تعديل هذه الصفحة على GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/ar/docusaurus-plugin-content-docs/current/tools/encoding/utf8-validator.mdx)</small>

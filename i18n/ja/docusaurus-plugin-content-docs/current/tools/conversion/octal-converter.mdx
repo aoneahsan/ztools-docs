@@ -1,0 +1,133 @@
+---
+id: octal-converter
+title: "8 進数変換 — テキストと 8 進数を相互に変換、無料"
+description: "テキストを 8 進数（基数 8）に、8 進数をテキストに変換。UTF-8 の 1 バイトずつ扱うので、アクセント付き文字も絵文字も崩れません。区切りはスペース、カンマ、改行、なしから選べます。"
+sidebar_label: "8 進数変換"
+keywords:
+  - "octal converter"
+  - "text to octal"
+  - "octal to text"
+  - "octal decoder"
+  - "octal encoder"
+  - "octal to utf-8"
+last_update:
+  date: 2026-12-26
+  author: "ZTools チーム"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# 8 進数変換
+
+8 進数変換は、テキストと 8 進数（基数 8）を相互に変換するツールです。8 進数は 0〜7 の数字だけを使う数の表し方で、初期のコンピューター（PDP-11）でよく使われました。今も、Unix のファイルモードや、シェルとプログラミング言語でバイトを表すバックスラッシュのエスケープに残っています。ZTools の 8 進数変換が扱うのはテキストです。UTF-8 の 1 バイトが 000 から 377 までの 3 桁の 8 進数になり、同じ値から元のテキストに戻せます。「Hi」は 110 151 です。ただの数値を 8 進数、10 進数、2 進数、16 進数の間で変換するには、「進数の変換」を使ってください。システム管理者、組み込みの開発者、コンピューターサイエンスの学生に便利です。
+
+<ToolCTA href="https://ztools.zaions.com/octal-converter" toolName="8 進数変換" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"8 進数が今も使われているのはなぜですか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"主に Unix のファイルのアクセス権のためです。1 桁が 3 ビットの権限（rwx）にぴったり対応します。それ以外では、ほとんど 16 進数に置き換わりました。\"}},{\"@type\":\"Question\",\"name\":\"アクセス権に 2 進数をそのまま使わないのはなぜですか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"111101101（2 進数 9 ビット）は読みにくく、755（8 進数 3 桁）ならすぐに読めるからです。9 ビットの権限には、8 進数 3 桁がちょうどよい長さです。\"}},{\"@type\":\"Question\",\"name\":\"Unix のアクセス権の各桁は、何を表しますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"1 桁は、4（読み取り）+ 2（書き込み）+ 1（実行）の合計です。7 = すべて（4+2+1）、6 = 読み取りと書き込み、5 = 読み取りと実行、4 = 読み取りだけです。\"}},{\"@type\":\"Question\",\"name\":\"C 言語での 8 進数の落とし穴は何ですか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"C では、先頭の 0 が 8 進数を意味します。int x = 0755; は 755 ではなく、10 進数の 493 です。うっかり書いてしまいがちなので、Python 3 と JavaScript の strict モードではこの書き方が廃止され、代わりに 0o755 という接頭辞を使います。\"}},{\"@type\":\"Question\",\"name\":\"ここで 755 がエラーになるのはなぜですか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"それぞれの値を 1 バイトとして読むからです。1 バイトの最大は 8 進数の 377（10 進数の 255）です。755 はファイルモードや数値であり、バイトではありません。数値には「進数の変換」を使ってください。\"}},{\"@type\":\"Question\",\"name\":\"文字コードを選ぶ必要はありますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"いいえ。テキストは、いつも UTF-8 で読み書きします。UTF-8 として正しくないバイトは � という文字になります。その場合、たいていは元の 8 進数が Latin-1 などの古い文字コードで作られています。\"}}]}"}</script>
+</head>
+
+## 使いどころ
+
+### 8 進数のエスケープを読む
+
+Git と一部のシェルは、英語以外の文字を含むファイル名を `caf\\303\\251.txt` のように 8 進数で表示します。「8 進数→テキスト」に切り替えて 303 251 と入力すると、é だとわかります。
+
+### シェルや C の文字列に入れるバイト
+
+`printf` と C の文字列では、1 バイトをバックスラッシュと最大 3 桁の 8 進数で書きます。ここでテキストを変換し、それぞれの値の前にバックスラッシュを付けましょう。110 151 は `\\110\\151` となり、Hi と出力されます。
+
+### コンピューターサイエンスの課題
+
+文字の符号化の宿題に。ASCII 表を見ながら単語を手でエンコードし、自分の 8 進数をツールの結果と比べましょう。
+
+### 文字列の本当の中身を確かめる
+
+見た目は同じなのに、一致しない 2 つの文字列。8 進数にすれば違いが見えます。通常のスペースは 040、改行しないスペースは 302 240 です。
+
+## 仕組み
+
+1. <strong>向きを選ぶ</strong>：「テキスト→8 進数」か「8 進数→テキスト」を選びます。入れ替えると向きが逆になり、結果が入力欄に移ります。
+2. <strong>入力するか貼り付ける</strong>：8 進数の値は、スペース、カンマ、セミコロン、コロン、改行で区切れます。区切りがない場合は、どの値もちょうど 3 桁にしてください。
+3. <strong>結果を読む</strong>：入力に合わせて更新されます。8 や 9 の数字、377 を超える値があると、どの値が問題かを示すメッセージが出ます。
+4. <strong>区切りを選ぶ</strong>：8 進数の出力の区切りは、「詳細設定」でスペース、なし、カンマ、改行から選びます。あとはコピーするか、.txt ファイルをダウンロードします。
+
+## 例
+
+<p><strong>入力：</strong> <bdi lang="en" dir="ltr" translate="no">{"Hello (text → octal)"}</bdi></p>
+
+<p><strong>出力：</strong> <bdi lang="en" dir="ltr" translate="no">{"110 145 154 154 157"}</bdi></p>
+
+---
+
+<p><strong>入力：</strong> <bdi lang="en" dir="ltr" translate="no">{"é (text → octal)"}</bdi></p>
+
+<p><strong>出力：</strong> <bdi lang="en" dir="ltr" translate="no">{"303 251. (Two values, because é takes two bytes in UTF-8.)"}</bdi></p>
+
+---
+
+<p><strong>入力：</strong> <bdi lang="en" dir="ltr" translate="no">{"360 237 221 213 (octal → text)"}</bdi></p>
+
+<p><strong>出力：</strong> <bdi lang="en" dir="ltr" translate="no">{"👋. (Four bytes, one emoji.)"}</bdi></p>
+
+## よくある質問
+
+<details>
+<summary><strong>8 進数が今も使われているのはなぜですか？</strong></summary>
+
+主に Unix のファイルのアクセス権のためです。1 桁が 3 ビットの権限（rwx）にぴったり対応します。それ以外では、ほとんど 16 進数に置き換わりました。
+
+</details>
+
+<details>
+<summary><strong>アクセス権に 2 進数をそのまま使わないのはなぜですか？</strong></summary>
+
+111101101（2 進数 9 ビット）は読みにくく、755（8 進数 3 桁）ならすぐに読めるからです。9 ビットの権限には、8 進数 3 桁がちょうどよい長さです。
+
+</details>
+
+<details>
+<summary><strong>Unix のアクセス権の各桁は、何を表しますか？</strong></summary>
+
+1 桁は、4（読み取り）+ 2（書き込み）+ 1（実行）の合計です。7 = すべて（4+2+1）、6 = 読み取りと書き込み、5 = 読み取りと実行、4 = 読み取りだけです。
+
+</details>
+
+<details>
+<summary><strong>C 言語での 8 進数の落とし穴は何ですか？</strong></summary>
+
+C では、先頭の 0 が 8 進数を意味します。`int x = 0755;` は 755 ではなく、10 進数の 493 です。うっかり書いてしまいがちなので、Python 3 と JavaScript の strict モードではこの書き方が廃止され、代わりに 0o755 という接頭辞を使います。
+
+</details>
+
+<details>
+<summary><strong>ここで 755 がエラーになるのはなぜですか？</strong></summary>
+
+それぞれの値を 1 バイトとして読むからです。1 バイトの最大は 8 進数の 377（10 進数の 255）です。755 はファイルモードや数値であり、バイトではありません。数値には「進数の変換」を使ってください。
+
+</details>
+
+<details>
+<summary><strong>文字コードを選ぶ必要はありますか？</strong></summary>
+
+いいえ。テキストは、いつも UTF-8 で読み書きします。UTF-8 として正しくないバイトは � という文字になります。その場合、たいていは元の 8 進数が Latin-1 などの古い文字コードで作られています。
+
+</details>
+
+## ヒント
+
+- 7=rwx、6=rw-、5=r-x、4=r--、0=--- と覚えましょう。chmod の用途の 95% はこれで足ります。
+- よく使うファイルモードは、文書が 644（rw-r--r--）、スクリプトとディレクトリが 755（rwxr-xr-x）、SSH の鍵が 600（rw-------）です。
+- コードでは、0755 より 0o755 と書きましょう。短さより、わかりやすさが大事です。
+- 新しく開発するなら、8 進数より 16 進数のほうが一般的です。8 ビットのバイトの区切りにぴったり合います。
+- アクセス権を決めるときは、所有者 rwx | グループ rwx | その他 rwx という 9 ビットの表を書き、4/2/1 の合計を埋めていきましょう。
+
+## 今すぐ試す
+
+<strong>[https://ztools.zaions.com/ja/octal-converter](https://ztools.zaions.com/ja/octal-converter)</strong>で8 進数変換を開いて使います。
+
+[ツールを開く ↗](https://ztools.zaions.com/ja/octal-converter)
+
+---
+
+<small>最終更新：2026-12-26 · 執筆：ZTools チーム · [このページを GitHub で編集](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/ja/docusaurus-plugin-content-docs/current/tools/conversion/octal-converter.mdx)</small>

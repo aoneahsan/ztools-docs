@@ -1,0 +1,104 @@
+---
+id: decimal-to-ascii
+title: "محوّل العشري إلى ASCII: مجاني وداخل المتصفح فقط"
+description: "حوّل الرموز العشرية (65, 97, 32) إلى نص ASCII. يفيد في فك مصفوفات الأحرف. تُتخطى الرموز الخارجة عن النطاق وتُدرج في قائمة، فتبرز القيم الخاطئة."
+sidebar_label: "تحويل العشري إلى ASCII"
+keywords:
+  - "decimal to ascii"
+  - "char codes to text"
+  - "int array to string"
+  - "decode ascii numbers"
+  - "decimal text converter"
+last_update:
+  date: 2026-12-26
+  author: "فريق ZTools"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# تحويل العشري إلى ASCII
+
+التحويل من العشري إلى ASCII يعكس الترميز: 65 → A، و97 → a، و32 ← مسافة. ويفيد في فك مصفوفات رموز الأحرف واستخراج النص من مصفوفات الأعداد في لغة C. يقبل محوّل العشري إلى ASCII من ZTools أعدادًا عشرية تفصل بينها مسافات أو فواصل أو أسطر جديدة، ويعرض النص أثناء الكتابة. وكل ما ليس عددًا صحيحًا ضمن النطاق يُتخطى ويُدرج مع السبب.
+
+<ToolCTA href="https://ztools.zaions.com/decimal-to-ascii" toolName="تحويل العشري إلى ASCII" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"ماذا لو كان الرمز خارج النطاق؟\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"الأعداد 0-127 هي ASCII الخالص، والأكبر منها حتى 1,114,111 تُقرأ نقاط ترميز Unicode، فالعدد 233 هو é. وما زاد على ذلك يُتخطى ويُدرج في القائمة.\"}},{\"@type\":\"Question\",\"name\":\"ماذا عن الرموز غير القابلة للطباعة؟\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"الرموز 0-31 و127 أحرف تحكم. تدخل النص كما هي، ويعرض التفصيل لكل منها اسمًا أو رمزًا، مثل TAB أو LF أو ␀.\"}},{\"@type\":\"Question\",\"name\":\"ماذا عن الخصوصية؟\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"كل شيء يجري في متصفحك.\"}}]}"}</script>
+</head>
+
+## حالات الاستخدام
+
+### فك مصفوفة أحرف
+
+مصفوفة C ‎\{72, 101, 108, 108, 111\}‎ تعطي "Hello". الصق الأعداد دون القوسين المعقوفين.
+
+### قراءة سلسلة أعداد من لغز
+
+تخفي مسابقات CTF وألغاز geocaching كلمات على شكل رموز عشرية. الصق القائمة واقرأها. أما الرموز الست عشرية فاستخدم لها «بايتات إلى ASCII» واضبط الأساس على Hex.
+
+### إعادة بناء نص من بايتات مصدَّرة
+
+تطبع السجلات أحيانًا نص UTF-8 قيم بايتات. اضبط «تفسير الأرقام على أنها» على بايت UTF-8، فتعود 195 169 إلى é.
+
+## طريقة العمل
+
+1. <strong>الصق الرموز العشرية</strong> — تفصل بينها فواصل أو مسافات أو أسطر جديدة.
+2. <strong>اختر طريقة قراءتها</strong> — «نقطة ترميز» (الافتراضي) تقرأ كل عدد، من 0 إلى 1,114,111، حرفًا واحدًا. و«بايت UTF-8» يأخذ أعدادًا من 0 إلى 255 ويجمعها في أحرف.
+3. <strong>راجع الرموز المتخطاة</strong> — كل رمز خارج النطاق أو ليس عددًا صحيحًا يُحذف من النص ويُعرض مع السبب. وتعطي البايتات التي ليست UTF-8 صالحًا تحذيرًا.
+4. <strong>انسخ أو نزّل</strong> — انسخ النص أو احفظه ملف ‎.txt. ومع نقاط الترميز يسمّي تفصيل أول 64 رمزًا أحرف التحكم مثل TAB وLF.
+
+## أمثلة
+
+<p><strong>الإدخال:</strong> <bdi lang="en" dir="ltr" translate="no">{"72, 101, 108, 108, 111"}</bdi></p>
+
+<p><strong>الناتج:</strong> <bdi lang="en" dir="ltr" translate="no">{"\"Hello\"."}</bdi></p>
+
+---
+
+<p><strong>الإدخال:</strong> <bdi lang="en" dir="ltr" translate="no">{"65, 66, 67, 32, 49, 50, 51"}</bdi></p>
+
+<p><strong>الناتج:</strong> <bdi lang="en" dir="ltr" translate="no">{"\"ABC 123\"."}</bdi></p>
+
+---
+
+<p><strong>الإدخال:</strong> <bdi lang="en" dir="ltr" translate="no">{"9, 10"}</bdi></p>
+
+<p><strong>الناتج:</strong> <bdi lang="en" dir="ltr" translate="no">{"A tab and a line break; the breakdown shows them as TAB and LF."}</bdi></p>
+
+## الأسئلة الشائعة
+
+<details>
+<summary><strong>ماذا لو كان الرمز خارج النطاق؟</strong></summary>
+
+الأعداد 0-127 هي ASCII الخالص، والأكبر منها حتى 1,114,111 تُقرأ نقاط ترميز Unicode، فالعدد 233 هو é. وما زاد على ذلك يُتخطى ويُدرج في القائمة.
+
+</details>
+
+<details>
+<summary><strong>ماذا عن الرموز غير القابلة للطباعة؟</strong></summary>
+
+الرموز 0-31 و127 أحرف تحكم. تدخل النص كما هي، ويعرض التفصيل لكل منها اسمًا أو رمزًا، مثل TAB أو LF أو ␀.
+
+</details>
+
+<details>
+<summary><strong>ماذا عن الخصوصية؟</strong></summary>
+
+كل شيء يجري في متصفحك.
+
+</details>
+
+## نصائح
+
+- في نص ASCII الخالص تبقى الرموز بين 32 و126 (القابلة للطباعة). وما سواها يدل على أحرف خارج ASCII أو أحرف تحكم.
+- للتحقق من سلامة التحويل ذهابًا وإيابًا حوّل النص ← عشري ← نص، وتأكد من التطابق.
+
+## جرّبها الآن
+
+افتح «تحويل العشري إلى ASCII» على <strong>[https://ztools.zaions.com/ar/decimal-to-ascii](https://ztools.zaions.com/ar/decimal-to-ascii)</strong> لاستخدام الأداة.
+
+[فتح الأداة ↗](https://ztools.zaions.com/ar/decimal-to-ascii)
+
+---
+
+<small>آخر تحديث: 2026-12-26 · الكاتب: فريق ZTools · [تعديل هذه الصفحة على GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/ar/docusaurus-plugin-content-docs/current/tools/conversion/decimal-to-ascii.mdx)</small>

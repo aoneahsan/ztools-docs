@@ -1,0 +1,132 @@
+---
+id: json-to-single-line-string
+title: "‏JSON إلى سلسلة بسطر واحد: تحويل وتهريب مجانًا"
+description: "حوّل JSON متعدد الأسطر إلى سلسلة مهرَّبة واحدة للكود أو متغيرات البيئة أو الإعدادات، باقتباس مزدوج أو مفرد أو backtick. أو أعد السلسلة إلى JSON."
+sidebar_label: "‏JSON إلى سلسلة بسطر واحد"
+keywords:
+  - "json to single line"
+  - "json stringify online"
+  - "minify json one line"
+  - "json escape string"
+  - "json to env var"
+last_update:
+  date: 2026-12-26
+  author: "فريق ZTools"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# ‏JSON إلى سلسلة بسطر واحد
+
+تحويل JSON إلى سلسلة بسطر واحد يزيل فواصل الأسطر ويهرّب علامات الاقتباس، فتصلح النتيجة سلسلةً في JavaScript أو قيمةً في الإعدادات أو حقلًا في مستند JSON آخر. تفحص أداة «JSON إلى سلسلة بسطر واحد» من ZTools البيانات، وتصغّرها، وتضعها بين العلامات التي تختارها (مزدوجة أو مفردة أو backtick)، ولا تهرّب إلا ما تحتاجه تلك العلامات. وتعمل في الاتجاه الآخر أيضًا: الصق سلسلة مهرَّبة واسترجع JSON مقروءًا.
+
+<ToolCTA href="https://ztools.zaions.com/json-to-single-line-string" toolName="‏JSON إلى سلسلة بسطر واحد" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"بمَ تختلف عن مصغّر JSON؟\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"يزيل المصغّر المسافات ويتوقف. أما هذه الأداة فتهرّب النتيجة وتضعها بين علامتي اقتباس أيضًا، لتصلح داخل كود آخر أو مستند JSON آخر. وإذا كان كل ما تحتاجه JSON عاديًا في سطر واحد فاستخدم «مصغّر JSON».\"}},{\"@type\":\"Question\",\"name\":\"هل يبقى ترتيب المفاتيح؟\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"نعم، مع استثناء واحد: المفاتيح التي هي أعداد صحيحة، مثل \\\"10\\\" و\\\"2\\\"، تنتقل إلى البداية بترتيب تصاعدي، لأن كائنات JavaScript تعمل هكذا.\"}},{\"@type\":\"Question\",\"name\":\"ماذا عن أحرف Unicode؟\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"تبقى كما هي افتراضيًا. فعّل «تهريب الأحرف خارج ASCII» إذا كان النظام المستقبِل يُفسد الحروف المشكّلة أو الرموز التعبيرية، فيصبح é هكذا: ‎\\\\u00e9.\"}},{\"@type\":\"Question\",\"name\":\"هل تتحمل JSON بحجم 10 MB؟\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"لا حد محددًا. جهازك هو الذي يعمل، فقد تبطئ عدة ميغابايت خانات النص.\"}},{\"@type\":\"Question\",\"name\":\"هل يظل الناتج JSON صالحًا؟\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"مع الاقتباس المزدوج نعم: إنه سلسلة JSON واحدة. حللها مرة لتحصل على نص JSON، ومرة ثانية لتحصل على البيانات. أما صيغتا الاقتباس المفرد وbacktick فهما JavaScript لا JSON.\"}},{\"@type\":\"Question\",\"name\":\"هل تزيل التعليقات؟\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"ليس في JSON الصارم تعليقات، فالإدخال الذي يحتويها يفشل تحليله. عالجه أولًا بأداة تفهم JSON5 إذا لزم.\"}}]}"}</script>
+</head>
+
+## حالات الاستخدام
+
+### تضمين JSON في ملف ‎.env
+
+تضع تطبيقات Twelve-factor الإعدادات في متغيرات البيئة. ولا بد أن تصبح إعدادات JSON متعددة الأسطر سطرًا واحدًا، وعادةً يجب تهريب علامات الاقتباس للطرفية.
+
+### كتابة أمر curl
+
+اختر الاقتباس المفرد والصق النتيجة بعد ‎curl -d. يبقى الأمر في سطر واحد يسهل نسخه ومشاركته. وإذا كان في بياناتك فاصلة عليا أو شرطة مائلة عكسية فاحفظ JSON في ملف واستخدم ‎-d @file.json بدلًا من ذلك.
+
+### وضع JSON في قيمة YAML واحدة
+
+سطر مقتبس واحد أبسط من كتلة متعددة الأسطر: ‎config: '\{...\}'‎. وإذا كان في JSON فاصلة عليا فاكتبها مرتين، لأن YAML لا يفهم ‎\\'‎ داخل الاقتباس المفرد.
+
+### اللصق في عمود SQL من نوع TEXT
+
+حين تحفظ JSON في عمود TEXT أو VARCHAR، يناسب السطر الواحد برامج SQL التي تعرض كل صف في سطر.
+
+## طريقة العمل
+
+1. <strong>الصق JSON المنسّق</strong> — تفحصه الأداة بـ‎JSON.parse، ثم تزيل المسافات وفواصل الأسطر خارج السلاسل.
+2. <strong>اختر الاتجاه</strong> — يصنع «JSON ← سلسلة» سلسلة مهرَّبة. ويعيد «سلسلة ← JSON» مثل هذه السلسلة إلى JSON مقروء.
+3. <strong>اختر نمط الاقتباس</strong> — المزدوج يعمل في JSON ومعظم اللغات. والمفرد أقصر لأن العلامات المزدوجة في الداخل لا تحتاج إلى تهريب. وBacktick لقوالب JavaScript. أوقف «إحاطة الناتج بعلامات اقتباس» لتحصل على الداخل وحده.
+4. <strong>انسخ النتيجة</strong> — نسخ بنقرة واحدة. الناتج هو السلسلة كاملة، جاهزة للصق في متغير بيئة أو curl أو الكود.
+
+## أمثلة
+
+<strong>الإدخال:</strong>
+
+<pre className="typedSample" lang="en" dir="ltr" translate="no">{"{\n  \"name\": \"Alice\",\n  \"tags\": [\"a\", \"b\"]\n}"}</pre>
+
+<p><strong>الناتج:</strong> <bdi lang="en" dir="ltr" translate="no">{"With single quotes: '{\"name\":\"Alice\",\"tags\":[\"a\",\"b\"]}'"}</bdi></p>
+
+---
+
+<p><strong>الإدخال:</strong> <bdi lang="en" dir="ltr" translate="no">{"Same input, double quotes"}</bdi></p>
+
+<p><strong>الناتج:</strong> <bdi lang="en" dir="ltr" translate="no">{"\"{\\\"name\\\":\\\"Alice\\\",\\\"tags\\\":[\\\"a\\\",\\\"b\\\"]}\" — fits inside a JS string literal or a JSON string field."}</bdi></p>
+
+---
+
+<p><strong>الإدخال:</strong> <bdi lang="en" dir="ltr" translate="no">{"For curl: --data \"{...}\""}</bdi></p>
+
+<p><strong>الناتج:</strong> <bdi lang="en" dir="ltr" translate="no">{"curl -X POST -d '{\"name\":\"Alice\",\"tags\":[\"a\",\"b\"]}' https://api.example.com — single quotes survive the shell unescaped."}</bdi></p>
+
+## الأسئلة الشائعة
+
+<details>
+<summary><strong>بمَ تختلف عن مصغّر JSON؟</strong></summary>
+
+يزيل المصغّر المسافات ويتوقف. أما هذه الأداة فتهرّب النتيجة وتضعها بين علامتي اقتباس أيضًا، لتصلح داخل كود آخر أو مستند JSON آخر. وإذا كان كل ما تحتاجه JSON عاديًا في سطر واحد فاستخدم «مصغّر JSON».
+
+</details>
+
+<details>
+<summary><strong>هل يبقى ترتيب المفاتيح؟</strong></summary>
+
+نعم، مع استثناء واحد: المفاتيح التي هي أعداد صحيحة، مثل "10" و"2"، تنتقل إلى البداية بترتيب تصاعدي، لأن كائنات JavaScript تعمل هكذا.
+
+</details>
+
+<details>
+<summary><strong>ماذا عن أحرف Unicode؟</strong></summary>
+
+تبقى كما هي افتراضيًا. فعّل «تهريب الأحرف خارج ASCII» إذا كان النظام المستقبِل يُفسد الحروف المشكّلة أو الرموز التعبيرية، فيصبح é هكذا: ‎\\u00e9.
+
+</details>
+
+<details>
+<summary><strong>هل تتحمل JSON بحجم 10 MB؟</strong></summary>
+
+لا حد محددًا. جهازك هو الذي يعمل، فقد تبطئ عدة ميغابايت خانات النص.
+
+</details>
+
+<details>
+<summary><strong>هل يظل الناتج JSON صالحًا؟</strong></summary>
+
+مع الاقتباس المزدوج نعم: إنه سلسلة JSON واحدة. حللها مرة لتحصل على نص JSON، ومرة ثانية لتحصل على البيانات. أما صيغتا الاقتباس المفرد وbacktick فهما JavaScript لا JSON.
+
+</details>
+
+<details>
+<summary><strong>هل تزيل التعليقات؟</strong></summary>
+
+ليس في JSON الصارم تعليقات، فالإدخال الذي يحتويها يفشل تحليله. عالجه أولًا بأداة تفهم JSON5 إذا لزم.
+
+</details>
+
+## نصائح
+
+- لمتغيرات البيئة فضّل ترميز base64 إذا كان JSON كبيرًا جدًا: لا يُقرأ بالعين، لكن بلا مشكلات تهريب.
+- داخل أمر في الطرفية، الاقتباس المفرد (‎'‎) أفضل من المزدوج (‎"‎) لأن الطرفية لا تفسر شيئًا داخل المفرد.
+- في Postman الصق JSON كما هو في الجسم الخام. لا تحتاج إلى السطر الواحد إلا في متغيرات البيئة ووسائط سطر الأوامر والسلاسل الحرفية.
+
+## جرّبها الآن
+
+افتح «‏JSON إلى سلسلة بسطر واحد» على <strong>[https://ztools.zaions.com/ar/json-to-single-line-string](https://ztools.zaions.com/ar/json-to-single-line-string)</strong> لاستخدام الأداة.
+
+[فتح الأداة ↗](https://ztools.zaions.com/ar/json-to-single-line-string)
+
+---
+
+<small>آخر تحديث: 2026-12-26 · الكاتب: فريق ZTools · [تعديل هذه الصفحة على GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/ar/docusaurus-plugin-content-docs/current/tools/data/json-to-single-line-string.mdx)</small>

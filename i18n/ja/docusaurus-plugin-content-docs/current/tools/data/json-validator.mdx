@@ -1,0 +1,129 @@
+---
+id: json-validator
+title: "JSON 検証 — JSON の構文を確認し、エラーの行を表示"
+description: "JSON を貼り付けると、有効かどうかがすぐにわかります。無効な場合は、行、列、構文エラーの位置を示す記号を表示。ブラウザー内で動作し、アップロードしません。"
+sidebar_label: "JSON 検証"
+keywords:
+  - "json validator"
+  - "validate json online"
+  - "check json syntax"
+  - "json syntax checker"
+  - "json error line number"
+  - "is my json valid"
+  - "json lint"
+  - "rfc 8259 validator"
+last_update:
+  date: 2026-12-27
+  author: "ZTools チーム"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# JSON 検証
+
+JSON 検証は、テキストが正しい形式の JSON かどうかを調べ、そうでない場合は、どこで、なぜ崩れているかを正確に示すツールです。ZTools の JSON 検証は、ブラウザー標準の `JSON.parse` で入力を解析するので、厳密な JSON の仕様（RFC 8259）に従います。末尾のカンマ、コメント、単一引用符、引用符のないキーは認められません。有効な JSON には緑の「有効」バッジが付きます。無効な JSON には、ブラウザーのエラーメッセージと行と列、問題の文字の下に ^ の記号を付けた該当行、よくある間違いについてのわかりやすいヒントが表示されます。すべてブラウザー内で動作し、データをアップロードすることはありません。JSON フォーマッターは有効な JSON を読みやすくするもので、検証はその前の問いに答えます。この JSON はそもそも有効なのか、そうでなければ何を直せばよいのか、です。
+
+<ToolCTA href="https://ztools.zaions.com/json-formatter" toolName="JSON 検証" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"JSON フォーマッターとは何が違いますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"同じページです。「有効か、エラーはどこか」に答え、有効な JSON なら出力欄で整形や圧縮もします。どちらから開いても、検証の内容は同じです。\"}},{\"@type\":\"Question\",\"name\":\"どの JSON の標準に従いますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"厳密な JSON の仕様（RFC 8259）です。ブラウザー標準の JSON.parse を使うためです。末尾のカンマ、コメント、単一引用符の文字列、引用符のないキーは認められません。バックエンドの本物の JSON パーサーが適用するのと同じ規則です。\"}},{\"@type\":\"Question\",\"name\":\"エラーの場所は表示されますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"はい。最初の構文エラーの行と列、文字の下に ^ の記号を付けた該当行、よくある間違いのヒントが表示されます。ブラウザーのパーサーが位置を示さない場合は、200,000 文字まで、ツールがテキストを自分で読んで位置を見つけます。\"}},{\"@type\":\"Question\",\"name\":\"JSON はサーバーに送られますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"いいえ。検証はすべてブラウザー内で行われ、JSON はアップロードされません。機密のデータも、自分のコンピューターから出ません。\"}},{\"@type\":\"Question\",\"name\":\"構文だけでなく、JSON Schema でも検証できますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"いいえ、調べるのは構文、つまり正しい形式の JSON かどうかだけです。文書を JSON Schema の定義（型、必須の項目、パターン）と照らし合わせることはしません。それは別の種類の検証です。\"}},{\"@type\":\"Question\",\"name\":\"大きな JSON ファイルも扱えますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"決まった上限はありませんが、編集のたびに全体を解析し直すので、非常に大きなファイルを扱えるかどうかは、ブラウザーとメモリーによります。200,000 文字を超えると、^ の記号の付いた行は省かれ、ブラウザーが位置を示さない場合は位置も表示されません。\"}}]}"}</script>
+</head>
+
+## 使いどころ
+
+### API に送るデータの構文エラーを見つける
+
+API が「invalid JSON」という漠然としたメッセージでリクエストの本文を拒否したら、本文をここに貼り付けると、問題の行と列がわかります。^ の記号とヒントによって、「200 行のデータのどこか」が「47 行目のすぐ前にある末尾のカンマ」に変わります。
+
+### 公開する前に設定を検証する
+
+`package.json` などの厳密な JSON の設定を貼り付けると、コミットやデプロイの前に、正しく解析できるかを確かめられます。`tsconfig.json` のようにコメントを書けるファイルは、最初のコメントでエラーになります。紛れ込んだコメントや重複した括弧を手元で見つけるほうが、ビルドの失敗や起動しないサービスより、ずっと安くすみます。
+
+### ログやチャットからコピーした JSON を調べる
+
+ターミナル、ログの行、チャットのメッセージから貼り付けた JSON には、曲がった引用符が混ざっていたり、途中で切れていたりすることがよくあります。解析が止まった文字を示すか、JSON が途中で切れているようだと知らせるので、どの文字でつまずいたかを推測せずに直せます。
+
+### JSON の文法を教える、学ぶ
+
+厳密な RFC 8259 に従い、末尾のカンマ、コメント、単一引用符にはわかりやすいヒントを出すので、末尾のカンマ、コメント、引用符のないキーを含む JavaScript 風の JSON がなぜ拒否されるのか、何を直せばよいのかが手早くわかります。
+
+## 仕組み
+
+1. <strong>JSON を貼り付ける</strong>：ページを開くと、短いサンプルが入っています。消してから、自分のテキストを貼り付けてください。入力と同時に検証されるので、「検証」ボタンを押す必要はありません。
+2. <strong>状態を読む</strong>：緑の「有効」バッジは、正しい形式の JSON であることを表します。赤の「無効」バッジは、直すべき構文エラーがあることを表します。
+3. <strong>エラーの場所へ進む</strong>：無効な JSON では、最初の構文エラーの行と列が、1 から数えてバッジに表示されるので、元のデータのその場所へまっすぐ進めます。ブラウザーが位置を示さずにエラーを返したときは、ツールが自分で位置を求めます。
+4. <strong>^ の記号とヒントを見る</strong>：該当する行が、問題の文字の下に ^ の記号を付けて表示されます。末尾のカンマ、コメント、単一引用符や曲がった引用符、引用符のないキー、閉じていない括弧や引用符といった、よくある原因にはわかりやすいヒントも出ます。
+5. <strong>直して、もう一度確かめる</strong>：入力欄のテキストを直すと、バッジが更新されます。表示されるのは最初のエラーだけなので、「有効」になるまで繰り返してください。
+
+## 例
+
+<p><strong>入力：</strong> <bdi lang="en" dir="ltr" translate="no">{"{ \"name\": \"ztools\", \"tools\": 575, }"}</bdi></p>
+
+<p><strong>出力：</strong> <bdi lang="en" dir="ltr" translate="no">{"Invalid · line 1, col 35. The caret points at the closing brace, and the hint says to remove the extra comma before it."}</bdi></p>
+
+---
+
+<p><strong>入力：</strong> <bdi lang="en" dir="ltr" translate="no">{"{ \"enabled\": true, \"count\": 3 }"}</bdi></p>
+
+<p><strong>出力：</strong> <bdi lang="en" dir="ltr" translate="no">{"Green Valid badge, no errors."}</bdi></p>
+
+## よくある質問
+
+<details>
+<summary><strong>JSON フォーマッターとは何が違いますか？</strong></summary>
+
+同じページです。「有効か、エラーはどこか」に答え、有効な JSON なら出力欄で整形や圧縮もします。どちらから開いても、検証の内容は同じです。
+
+</details>
+
+<details>
+<summary><strong>どの JSON の標準に従いますか？</strong></summary>
+
+厳密な JSON の仕様（RFC 8259）です。ブラウザー標準の `JSON.parse` を使うためです。末尾のカンマ、コメント、単一引用符の文字列、引用符のないキーは認められません。バックエンドの本物の JSON パーサーが適用するのと同じ規則です。
+
+</details>
+
+<details>
+<summary><strong>エラーの場所は表示されますか？</strong></summary>
+
+はい。最初の構文エラーの行と列、文字の下に ^ の記号を付けた該当行、よくある間違いのヒントが表示されます。ブラウザーのパーサーが位置を示さない場合は、200,000 文字まで、ツールがテキストを自分で読んで位置を見つけます。
+
+</details>
+
+<details>
+<summary><strong>JSON はサーバーに送られますか？</strong></summary>
+
+いいえ。検証はすべてブラウザー内で行われ、JSON はアップロードされません。機密のデータも、自分のコンピューターから出ません。
+
+</details>
+
+<details>
+<summary><strong>構文だけでなく、JSON Schema でも検証できますか？</strong></summary>
+
+いいえ、調べるのは構文、つまり正しい形式の JSON かどうかだけです。文書を JSON Schema の定義（型、必須の項目、パターン）と照らし合わせることはしません。それは別の種類の検証です。
+
+</details>
+
+<details>
+<summary><strong>大きな JSON ファイルも扱えますか？</strong></summary>
+
+決まった上限はありませんが、編集のたびに全体を解析し直すので、非常に大きなファイルを扱えるかどうかは、ブラウザーとメモリーによります。200,000 文字を超えると、^ の記号の付いた行は省かれ、ブラウザーが位置を示さない場合は位置も表示されません。
+
+</details>
+
+## ヒント
+
+- 示された行に問題がなさそうなら、すぐ前の行を確かめましょう。カンマや括弧の不足は、次の要素の位置で報告されることがよくあります。
+- 一見正しい JSON が通らない理由として多いのは、末尾のカンマと `//` のコメントです。ヒントはどちらも指摘します。
+- 失敗している API リクエストの本文から JSON をそのまま貼り付けて、バックエンドが拒否した文字を正確に見つけましょう。
+- 有効になったら、出力欄から整った版をコピーしましょう。1 行にしたいときは、「圧縮」に切り替えます。
+
+## 今すぐ試す
+
+<strong>[https://ztools.zaions.com/ja/json-formatter](https://ztools.zaions.com/ja/json-formatter)</strong>でJSON 検証を開いて使います。
+
+[ツールを開く ↗](https://ztools.zaions.com/ja/json-formatter)
+
+---
+
+<small>最終更新：2026-12-27 · 執筆：ZTools チーム · [このページを GitHub で編集](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/ja/docusaurus-plugin-content-docs/current/tools/data/json-validator.mdx)</small>

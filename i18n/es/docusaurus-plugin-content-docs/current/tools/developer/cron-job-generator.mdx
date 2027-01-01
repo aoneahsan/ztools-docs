@@ -1,0 +1,117 @@
+---
+id: cron-job-generator
+title: "Generador de tareas cron: gratis, en línea y validado"
+description: "Crea expresiones cron a la vista. Elige minuto, hora y día en listas o parte de un ajuste, y lee el horario en palabras, con las próximas ejecuciones."
+sidebar_label: "Generador de tareas cron"
+keywords:
+  - "cron job generator"
+  - "cron expression builder"
+  - "crontab generator online"
+  - "cron schedule tool"
+  - "cron validator"
+last_update:
+  date: 2026-12-27
+  author: "El equipo de ZTools"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# Generador de tareas cron
+
+Las expresiones cron son cadenas de 5 campos ("0 0 * * *") que programan tareas repetidas: minuto, hora, día del mes, mes y día de la semana. Es fácil confundirse: cambia "0 0 * * *" por "* 0 * * *" y una tarea que se ejecutaba una vez a medianoche se ejecuta 60 veces entre la medianoche y la 1 a. m. El Generador de tareas cron de ZTools arma la expresión a la vista: parte de uno de los 12 ajustes o elige cada campo en una lista, y obtén la expresión de 5 campos con su descripción en palabras y sus próximas ejecuciones. También puedes pegar una expresión que ya tengas para que te la explique. Sirve para crontab, GitHub Actions y GitLab CI, que usan los mismos 5 campos.
+
+<ToolCTA href="https://ztools.zaions.com/cron-job-generator" toolName="Generador de tareas cron" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"¿Día del mes o día de la semana?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Si defines los dos, la mayoría de las versiones de cron ejecuta la tarea cuando coincide cualquiera: 0 0 13 * 5 se ejecuta todos los días 13 y todos los viernes. Si uno de los dos empieza con *, como */2, deben coincidir ambos. Para exigir los dos en otros casos, define uno en cron y comprueba el otro en tu script.\"}},{\"@type\":\"Question\",\"name\":\"¿6 campos o 5?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Algunos sistemas (Quartz, Spring) agregan un campo de segundos al principio, y AWS EventBridge agrega un año al final. Esta herramienta solo escribe y comprueba los 5 estándar.\"}},{\"@type\":\"Question\",\"name\":\"¿Qué zona horaria usa?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"cron usa la hora local del sistema; GitHub Actions usa UTC, salvo que le indiques otra cosa. Las ejecuciones que ves aquí están en la zona horaria de tu navegador, así que ten en cuenta la diferencia si el servidor está en otro lugar.\"}},{\"@type\":\"Question\",\"name\":\"¿Y la privacidad?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Todo ocurre en el navegador.\"}}]}"}</script>
+</head>
+
+## Casos de uso
+
+### Programar una copia de seguridad diaria
+
+“Todos los días a las 2 a. m.” → 0 2 * * *. La herramienta muestra la expresión y la explica en palabras.
+
+### Programar un informe semanal
+
+“Todos los lunes a las 9 a. m.” → 0 9 * * 1.
+
+### Una tarea cada hora entre semana
+
+“Cada hora entre semana” → 0 * * * 1-5.
+
+### Horarios complicados a tu medida
+
+“Cada 15 min de 9 a. m. a 4:45 p. m. entre semana” → */15 9-16 * * 1-5. Con 9-17, la última ejecución sería a las 5:45 p. m.
+
+## Cómo funciona
+
+1. <strong>Empieza con un ajuste</strong>: Cada minuto, cada hora, a diario, entre semana, mensual, trimestral y otros. O déjalos de lado y arma el tuyo.
+2. <strong>Define los cinco campos</strong>: Una lista para cada uno: minuto, hora, día del mes, mes y día de la semana. Para lo que no esté en las listas, escribe la expresión en la configuración.
+3. <strong>Corrige los errores</strong>: Un mensaje nombra el valor fuera de rango o el campo que falta. Si defines los dos tipos de día, la descripción dice si la tarea se ejecuta cuando coincide cualquiera o solo cuando coinciden ambos.
+4. <strong>Comprueba y copia</strong>: Lee la descripción y las próximas 5 ejecuciones, o hasta 25, en tu propia zona horaria. Copia la expresión o descarga un crontab.txt.
+
+## Ejemplos
+
+<p><strong>Entrada:</strong> <bdi lang="en" dir="ltr" translate="no">{"\"Every day at 2 AM\""}</bdi></p>
+
+<p><strong>Resultado:</strong> <bdi lang="en" dir="ltr" translate="no">{"0 2 * * * — \"At 02:00\". Next runs: 2 AM on each of the coming days."}</bdi></p>
+
+---
+
+<p><strong>Entrada:</strong> <bdi lang="en" dir="ltr" translate="no">{"\"Every Monday at 9 AM\""}</bdi></p>
+
+<p><strong>Resultado:</strong> <bdi lang="en" dir="ltr" translate="no">{"0 9 * * 1 — \"At 09:00 on Monday\". Next runs: the next 5 Mondays at 9 AM."}</bdi></p>
+
+---
+
+<p><strong>Entrada:</strong> <bdi lang="en" dir="ltr" translate="no">{"\"Every 15 min on weekdays, 9 AM to 4:45 PM\""}</bdi></p>
+
+<p><strong>Resultado:</strong> <bdi lang="en" dir="ltr" translate="no">{"*/15 9-16 * * 1-5."}</bdi></p>
+
+## Preguntas frecuentes
+
+<details>
+<summary><strong>¿Día del mes o día de la semana?</strong></summary>
+
+Si defines los dos, la mayoría de las versiones de cron ejecuta la tarea cuando coincide cualquiera: 0 0 13 * 5 se ejecuta todos los días 13 y todos los viernes. Si uno de los dos empieza con *, como */2, deben coincidir ambos. Para exigir los dos en otros casos, define uno en cron y comprueba el otro en tu script.
+
+</details>
+
+<details>
+<summary><strong>¿6 campos o 5?</strong></summary>
+
+Algunos sistemas (Quartz, Spring) agregan un campo de segundos al principio, y AWS EventBridge agrega un año al final. Esta herramienta solo escribe y comprueba los 5 estándar.
+
+</details>
+
+<details>
+<summary><strong>¿Qué zona horaria usa?</strong></summary>
+
+cron usa la hora local del sistema; GitHub Actions usa UTC, salvo que le indiques otra cosa. Las ejecuciones que ves aquí están en la zona horaria de tu navegador, así que ten en cuenta la diferencia si el servidor está en otro lugar.
+
+</details>
+
+<details>
+<summary><strong>¿Y la privacidad?</strong></summary>
+
+Todo ocurre en el navegador.
+
+</details>
+
+## Consejos
+
+- Compara siempre una expresión cron nueva con las próximas ejecuciones: confirman que el horario es el que esperas.
+- En sistemas Linux con cronie, como Fedora y RHEL, una línea CRON_TZ=UTC en el crontab fija la zona horaria de las tareas que siguen. En otros, consulta el manual de tu cron.
+- Para tareas muy frecuentes (cada minuto), piensa si cron es lo adecuado: las colas de mensajes y los sistemas basados en eventos suelen funcionar mejor.
+- “Último día” escribe L en el campo del día. El cron normal de Linux no acepta L, así que úsalo solo donde la documentación de tu programador de tareas lo mencione.
+
+## Probar ahora
+
+Abre Generador de tareas cron en <strong>[https://ztools.zaions.com/es/cron-job-generator](https://ztools.zaions.com/es/cron-job-generator)</strong> para usar la herramienta.
+
+[Abrir la herramienta ↗](https://ztools.zaions.com/es/cron-job-generator)
+
+---
+
+<small>Última actualización: 2026-12-27 · Autor: El equipo de ZTools · [Editar esta página en GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/es/docusaurus-plugin-content-docs/current/tools/developer/cron-job-generator.mdx)</small>

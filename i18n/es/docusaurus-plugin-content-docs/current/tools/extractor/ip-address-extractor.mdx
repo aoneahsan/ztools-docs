@@ -1,0 +1,134 @@
+---
+id: ip-address-extractor
+title: "Extractor de direcciones IP: IPv4 + IPv6 de registros"
+description: "Extrae direcciones IPv4 e IPv6 de registros, texto o HTML. Valida los octetos y quita duplicados. Pega el registro de un servidor y copia la lista de quién se conectó."
+sidebar_label: "Extractor de direcciones IP"
+keywords:
+  - "ip address extractor"
+  - "extract ip from logs"
+  - "ipv4 extractor"
+  - "ipv6 extractor"
+  - "free ip parser"
+  - "log ip extractor"
+last_update:
+  date: 2026-12-27
+  author: "El equipo de ZTools"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# Extractor de direcciones IP
+
+Un extractor de direcciones IP recorre un texto, como el registro de un servidor, el informe de un firewall, una captura de paquetes o un caso de soporte, y saca las direcciones IPv4 (p. ej. 192.168.1.1) e IPv6 (p. ej. 2001:db8:0:0:0:0:0:1) que son válidas, sin duplicados. El Extractor de direcciones IP de ZTools funciona por completo en el navegador. Admite las dos versiones del protocolo, descarta las direcciones con octetos imposibles, indica si cada una es pública, privada, de loopback u otro tipo, y exporta una lista limpia para firewalls, listas de permitidos o bloqueados, geolocalización de IP o respuesta a incidentes.
+
+<ToolCTA href="https://ztools.zaions.com/ip-address-extractor" toolName="Extractor de direcciones IP" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"¿Admite la notación abreviada de IPv6?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Sí. fe80::1ff:fe23:4567:890a y ::1 se leen enteras y aparecen tal como están escritas. Una misma dirección escrita una vez completa y otra abreviada cuenta como dos entradas, así que revísalo antes de contar.\"}},{\"@type\":\"Question\",\"name\":\"¿Y los bloques CIDR (10.0.0.0/24)?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Solo se extrae la dirección: 10.0.0.0/24 da 10.0.0.0, sin la longitud del prefijo.\"}},{\"@type\":\"Question\",\"name\":\"¿Por qué se descartan IP que parecen válidas?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Por la validación de octetos: cada uno debe estar entre 0 y 255. “256.1.1.1” se rechaza. También pasa lo contrario: un número de versión de cuatro partes, como 1.2.3.4, parece una dirección y aparece en la lista.\"}},{\"@type\":\"Question\",\"name\":\"¿Puedo extraer direcciones MAC?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"No, tienen otro formato. Usa una expresión regular o una herramienta específica para MAC. (MAC = patrón hexadecimal 00:1A:2B:3C:4D:5E).\"}},{\"@type\":\"Question\",\"name\":\"¿Se sube lo que pego?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"No, todo ocurre en tu navegador. Los registros pueden contener información sensible, y la herramienta los procesa en tu dispositivo.\"}},{\"@type\":\"Question\",\"name\":\"¿Puedo fiarme de la lista extraída?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Valida siempre antes de actuar (bloquear, permitir, cobrar). Los registros pueden contener IP falsificadas; una consulta de geolocalización es más precisa que la simple extracción.\"}}]}"}</script>
+</head>
+
+## Casos de uso
+
+### Analizar registros
+
+Carga un registro de acceso de nginx de hasta 15 MB y el extractor saca todas las direcciones IPv4 que contiene. Lleva la lista a una consulta de geolocalización o a tus reglas de límite de solicitudes.
+
+### Responder a un incidente
+
+Reúne de una sola pasada las IP sospechosas de las alertas de intrusión. Consúltalas en un servicio de inteligencia de amenazas antes de bloquearlas.
+
+### Crear reglas de firewall
+
+Una lista de IP de confianza repartida por un documento de configuración. Extráelas una vez y dales el formato de las reglas de permitidos de iptables o Cloudflare.
+
+### Ver de dónde viene el tráfico
+
+Registros de una aplicación con IP dentro. Extráelas y ordénalas numéricamente: las de una misma subred quedan juntas y los grupos grandes saltan a la vista.
+
+## Cómo funciona
+
+1. <strong>Pega el texto</strong>: Registros, configuraciones o volcados JSON, pegados o cargados desde un archivo de texto de hasta 15 MB.
+2. <strong>Se busca el patrón IPv4</strong>: Cuatro octetos de 0 a 255 separados por puntos. La validación estricta descarta “999.999.999.999” y cosas parecidas.
+3. <strong>Se busca el patrón IPv6</strong>: Se leen enteras tanto las direcciones completas, con 8 grupos hexadecimales separados por dos puntos, como las abreviadas, por ejemplo 2001:db8::1 y ::1.
+4. <strong>Se quitan duplicados y se ordena</strong>: Se quitan los duplicados exactos; si activas el orden numérico, 10.0.0.2 va antes que 10.0.0.10. También puedes mostrar solo IPv4, solo IPv6, solo las públicas o solo las que no lo son.
+5. <strong>Exporta</strong>: Lista simple, JSON o CSV con versión, alcance (pública, privada, etc.) y clase IPv4.
+
+## Ejemplos
+
+<p><strong>Entrada:</strong> <bdi lang="en" dir="ltr" translate="no">{"nginx log: \"192.168.1.1 - - [date] GET /…\""}</bdi></p>
+
+<p><strong>Resultado:</strong> <bdi lang="en" dir="ltr" translate="no">{"192.168.1.1"}</bdi></p>
+
+---
+
+<p><strong>Entrada:</strong> <bdi lang="en" dir="ltr" translate="no">{"Mixed: \"Client 10.0.0.1, server 2001:db8:0:0:0:0:0:1, fail 999.1.1.1\""}</bdi></p>
+
+<p><strong>Resultado:</strong> <bdi lang="en" dir="ltr" translate="no">{"10.0.0.1, 2001:db8:0:0:0:0:0:1 (the 999. address rejected by octet validation)"}</bdi></p>
+
+---
+
+<p><strong>Entrada:</strong> <bdi lang="en" dir="ltr" translate="no">{"10k log lines from a web server"}</bdi></p>
+
+<p><strong>Resultado:</strong> <bdi lang="en" dir="ltr" translate="no">{"Each address once, with badges counting IPv4, IPv6, public and non-public."}</bdi></p>
+
+## Preguntas frecuentes
+
+<details>
+<summary><strong>¿Admite la notación abreviada de IPv6?</strong></summary>
+
+Sí. fe80::1ff:fe23:4567:890a y ::1 se leen enteras y aparecen tal como están escritas. Una misma dirección escrita una vez completa y otra abreviada cuenta como dos entradas, así que revísalo antes de contar.
+
+</details>
+
+<details>
+<summary><strong>¿Y los bloques CIDR (10.0.0.0/24)?</strong></summary>
+
+Solo se extrae la dirección: 10.0.0.0/24 da 10.0.0.0, sin la longitud del prefijo.
+
+</details>
+
+<details>
+<summary><strong>¿Por qué se descartan IP que parecen válidas?</strong></summary>
+
+Por la validación de octetos: cada uno debe estar entre 0 y 255. “256.1.1.1” se rechaza. También pasa lo contrario: un número de versión de cuatro partes, como 1.2.3.4, parece una dirección y aparece en la lista.
+
+</details>
+
+<details>
+<summary><strong>¿Puedo extraer direcciones MAC?</strong></summary>
+
+No, tienen otro formato. Usa una expresión regular o una herramienta específica para MAC. (MAC = patrón hexadecimal 00:1A:2B:3C:4D:5E).
+
+</details>
+
+<details>
+<summary><strong>¿Se sube lo que pego?</strong></summary>
+
+No, todo ocurre en tu navegador. Los registros pueden contener información sensible, y la herramienta los procesa en tu dispositivo.
+
+</details>
+
+<details>
+<summary><strong>¿Puedo fiarme de la lista extraída?</strong></summary>
+
+Valida siempre antes de actuar (bloquear, permitir, cobrar). Los registros pueden contener IP falsificadas; una consulta de geolocalización es más precisa que la simple extracción.
+
+</details>
+
+## Consejos
+
+- Ordénalas numéricamente para detectar patrones de subred (muchas direcciones de un mismo rango).
+- Para analizar abusos o fraudes, combínalo con geolocalización e inteligencia de amenazas: las IP por sí solas dicen poco.
+- Pon el filtro de alcance en “Pública” cuando trabajes con registros de tráfico externo, para centrarte en orígenes reales de internet.
+- Para encontrar las direcciones con más actividad, desactiva “Quitar duplicados”, descarga el CSV y cuenta las repeticiones en una hoja de cálculo.
+- Ten cuidado antes de agregar IP a una lista de bloqueo: un falso positivo deja fuera a usuarios legítimos que comparten NAT o proxy.
+
+## Probar ahora
+
+Abre Extractor de direcciones IP en <strong>[https://ztools.zaions.com/es/ip-address-extractor](https://ztools.zaions.com/es/ip-address-extractor)</strong> para usar la herramienta.
+
+[Abrir la herramienta ↗](https://ztools.zaions.com/es/ip-address-extractor)
+
+---
+
+<small>Última actualización: 2026-12-27 · Autor: El equipo de ZTools · [Editar esta página en GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/es/docusaurus-plugin-content-docs/current/tools/extractor/ip-address-extractor.mdx)</small>

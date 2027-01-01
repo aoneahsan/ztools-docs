@@ -1,0 +1,116 @@
+---
+id: count-binary-zeros
+title: "统计二进制中的 0：在线免费，只在浏览器中运行"
+description: "边输入边统计二进制字符串中 0 的个数，并显示 0 的百分比、最长连续 0，以及标出每个 0 的预览。"
+sidebar_label: "统计二进制中的 0"
+keywords:
+  - "count binary zeros"
+  - "count 0 bits"
+  - "longest run of zeros"
+  - "percentage of zero bits"
+  - "bit count zeros"
+last_update:
+  date: 2026-12-27
+  author: "ZTools 团队"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# 统计二进制中的 0
+
+统计 0 的个数，正好是 popcount 的反面：总位数减去 popcount。答案取决于你写了多少位。5 写成 101 时有一个 0，写成 8 位的 00000101 时有六个。ZTools 统计二进制中的 0 严格按你粘贴的数字统计，所以位宽重要时，请写上前导零。它只接受二进制，显示 0 的个数、1 的个数、总位数、两者的百分比和最长连续 0。适合查看位图密度、检查填充和审查位掩码。
+
+<ToolCTA href="https://ztools.zaions.com/count-binary-zeros" toolName="统计二进制中的 0" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"位宽为什么这么重要？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"在固定位宽的字段中（8、16、32、64），前导零是真实存在的位。在没有固定长度的整数中，前导零是隐含的，不计入。字段有多少位，就输入多少位。\"}},{\"@type\":\"Question\",\"name\":\"末尾零和前导零有什么区别？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"末尾零：最低的 1 后面有多少个 0（CTZ 指令）。前导零：最高的 1 前面有多少个 0（CLZ 指令）。工具不区分两者，只给出总数和最长的连续段，不论它在哪里。\"}},{\"@type\":\"Question\",\"name\":\"怎样判断是不是 2 的幂？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"当且仅当一个数恰好有一个 1 时，它是 2 的幂。这项检查请用统计二进制中的 1，不要用 0。\"}},{\"@type\":\"Question\",\"name\":\"隐私有保障吗？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"全部在浏览器中进行。\"}}]}"}</script>
+</head>
+
+## 适用场景
+
+### 检查对齐或 2 的幂
+
+2 的幂就是一个 1 后面跟着若干个 0。粘贴时不带前导零，最长连续 0 就是它的对齐：1000000 有六个，所以按 64 对齐。
+
+### 检查稀疏位图
+
+64 位字段中有 10 个 1，就有 54 个 0。可以快速核对位图密度。
+
+### 检查位运算
+
+清除某些位之后，比较前后 0 的个数，确认改变了多少位。
+
+### 汉明距离的补数
+
+相同的位数 = 总位数 − 汉明距离。在某些编码理论的问题中有用。
+
+## 工作原理
+
+1. <strong>粘贴二进制数字</strong>：只统计 0 和 1。空格没关系，其他字符会跳过，并提示有多少个。
+2. <strong>写出完整的位宽</strong>：没有位宽设置。要得到 8 位的答案，请输入全部 8 位，包括前导零，否则“统计 0 的个数”就说不清是多少。
+3. <strong>查看结果</strong>：0 的个数、它占所有位的比例，以及 0 与 1 对比的条形，边输入边更新。
+4. <strong>复制或下载</strong>：可以只复制个数，复制摘要，或下载为文本文件。预览会标出前 512 位中的每个 0。
+
+## 示例
+
+<p><strong>输入：</strong> <bdi lang="en" dir="ltr" translate="no">{"00000101 (decimal 5 in 8 bits)"}</bdi></p>
+
+<p><strong>输出：</strong> <bdi lang="en" dir="ltr" translate="no">{"0-bits: 6. 1-bits: 2. Longest run of 0s: 5."}</bdi></p>
+
+---
+
+<p><strong>输入：</strong> <bdi lang="en" dir="ltr" translate="no">{"0000000000000101 (decimal 5 in 16 bits)"}</bdi></p>
+
+<p><strong>输出：</strong> <bdi lang="en" dir="ltr" translate="no">{"0-bits: 14. 1-bits: 2. Same number, different width."}</bdi></p>
+
+---
+
+<p><strong>输入：</strong> <bdi lang="en" dir="ltr" translate="no">{"11110000 (hex 0xF0)"}</bdi></p>
+
+<p><strong>输出：</strong> <bdi lang="en" dir="ltr" translate="no">{"0-bits: 4. 1-bits: 4. Both are 50%."}</bdi></p>
+
+## 常见问题
+
+<details>
+<summary><strong>位宽为什么这么重要？</strong></summary>
+
+在固定位宽的字段中（8、16、32、64），前导零是真实存在的位。在没有固定长度的整数中，前导零是隐含的，不计入。字段有多少位，就输入多少位。
+
+</details>
+
+<details>
+<summary><strong>末尾零和前导零有什么区别？</strong></summary>
+
+末尾零：最低的 1 后面有多少个 0（CTZ 指令）。前导零：最高的 1 前面有多少个 0（CLZ 指令）。工具不区分两者，只给出总数和最长的连续段，不论它在哪里。
+
+</details>
+
+<details>
+<summary><strong>怎样判断是不是 2 的幂？</strong></summary>
+
+当且仅当一个数恰好有一个 1 时，它是 2 的幂。这项检查请用统计二进制中的 1，不要用 0。
+
+</details>
+
+<details>
+<summary><strong>隐私有保障吗？</strong></summary>
+
+全部在浏览器中进行。
+
+</details>
+
+## 技巧
+
+- 0b 前缀可以留着：0b1011 有一个 0，因为前缀中的 0 不计入。
+- 检查对齐时，请数末尾的 0：如果 n 以至少 k 个 0 结尾，就按 2^k 对齐。
+- 要看稀疏位图的密度，请看 0 的百分比；摘要中有两者的百分比。
+
+## 立即试用
+
+前往 <strong>[https://ztools.zaions.com/zh-Hans/count-binary-zeros](https://ztools.zaions.com/zh-Hans/count-binary-zeros)</strong> 打开并使用“统计二进制中的 0”。
+
+[打开工具 ↗](https://ztools.zaions.com/zh-Hans/count-binary-zeros)
+
+---
+
+<small>最近更新：2026-12-27 · 作者：ZTools 团队 · [在 GitHub 上编辑此页](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/zh-Hans/docusaurus-plugin-content-docs/current/tools/data/count-binary-zeros.mdx)</small>

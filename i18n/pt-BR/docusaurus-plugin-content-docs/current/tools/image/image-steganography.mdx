@@ -1,0 +1,136 @@
+---
+id: image-steganography
+title: "Esteganografia em imagem — esconda um texto secreto em um PNG"
+description: "Esconda uma mensagem secreta em uma imagem PNG, ou revele uma, com esteganografia LSB. Roda no seu navegador, sem enviar nada. Frase secreta opcional."
+sidebar_label: "Esteganografia em imagem"
+keywords:
+  - "image steganography"
+  - "hide text in image"
+  - "lsb steganography"
+  - "hide message in png"
+  - "steganography online"
+  - "reveal hidden message image"
+  - "secret message image"
+  - "png steganography tool"
+last_update:
+  date: 2026-12-27
+  author: "Equipe do ZTools"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# Esteganografia em imagem
+
+Esteganografia em imagem é a prática de esconder uma mensagem secreta em uma imagem de aparência comum, de modo que ninguém saiba que ela existe. Esta ferramenta guarda texto UTF-8 nos bits menos significativos (LSB) dos canais vermelho, verde e azul de uma imagem de cobertura, mudanças pequenas demais para o olho ver, e gera um PNG de aparência normal. Ela também faz o caminho inverso e revela uma mensagem escondida por ela mesma. Tudo roda inteiramente no seu navegador com a Canvas API; a sua imagem e a sua mensagem nunca são enviadas. A saída é sempre PNG porque ele não tem perdas: um JPEG comprime os pixels de novo e destruiria os bits escondidos. Uma frase secreta opcional aplica uma ofuscação XOR leve. Sendo franco, isso não é criptografia de verdade, então criptografe o texto sensível à parte se o sigilo importar.
+
+<ToolCTA href="https://ztools.zaions.com/image-steganography" toolName="Esteganografia em imagem" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"A minha imagem ou a minha mensagem é enviada?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Não. A imagem e o texto são processados inteiramente no seu navegador com a Canvas API. Nada é enviado a nenhum servidor.\"}},{\"@type\":\"Question\",\"name\":\"Por que a saída precisa ser PNG?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Aqui a esteganografia depende dos bits exatos dos pixels. O PNG não tem perdas, então os bits escondidos sobrevivem. O JPEG e outros formatos com perdas comprimem a imagem de novo e destruiriam a mensagem, por isso a ferramenta só gera PNG.\"}},{\"@type\":\"Question\",\"name\":\"A frase secreta é criptografia de verdade?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Não. Sendo franco, é um XOR leve, com chave repetida, que ofusca os bytes. Ele dificulta um pouco, mas não é seguro. Para sigilo de verdade, criptografe antes o texto com uma ferramenta própria e depois esconda o texto cifrado.\"}},{\"@type\":\"Question\",\"name\":\"Quanto texto posso esconder?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Cerca de largura × altura × 3 ÷ 8 bytes, menos um pequeno cabeçalho. O medidor de capacidade ao vivo mostra o limite exato da imagem escolhida e bloqueia mensagens que não cabem.\"}},{\"@type\":\"Question\",\"name\":\"Os dados escondidos resistem à edição?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Só se o PNG ficar exatamente como foi exportado. Redimensionar, aplicar filtros, salvar em JPEG ou cortar o topo ou as laterais quebra a mensagem, que é escrita a partir do canto superior esquerdo. Compartilhe e guarde o PNG original sem mudanças.\"}},{\"@type\":\"Question\",\"name\":\"Dá para perceber que há uma mensagem escondida?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"A olho nu, não: as mudanças nos LSBs são invisíveis. Mas ferramentas de esteganálise às vezes detectam anomalias estatísticas. Isto esconde a mensagem; não garante que ela seja indetectável.\"}}]}"}</script>
+</head>
+
+## Casos de uso
+
+### Pôr uma marca de autoria escondida
+
+Guarde o seu nome, um contato ou uma nota de licença, invisíveis, dentro de uma imagem que você publica. Ao contrário de uma marca d’água visível, isso não estraga a imagem, e você pode revelar a mensagem depois, a partir do PNG exato, para mostrar a origem, desde que o arquivo não tenha sido comprimido de novo.
+
+### Mandar um recado discreto
+
+Envie uma mensagem curta quando um arquivo de texto chamaria atenção: quem recebe usa a mesma ferramenta para revelá-la. Mande o PNG como arquivo, porque os apps de conversa costumam comprimir as imagens de novo. Como a imagem parece comum, ninguém percebe que existe uma mensagem, e essa é a ideia central da esteganografia.
+
+### Ensinar ou aprender como funciona a esteganografia LSB
+
+Estudantes e curiosos podem acompanhar o medidor de capacidade, esconder uma mensagem e depois revelá-la, para entender exatamente como os bits são guardados nos canais dos pixels e por que os formatos com perdas quebram a técnica. É um bom complemento prático para um curso de segurança.
+
+### Pistas de enigmas, ARGs ou caças ao tesouro
+
+Quem cria jogos e enigmas pode esconder a próxima pista em uma imagem. Os jogadores que souberem procurar conseguem extraí-la, e para todos os outros ela continua sendo uma ilustração comum.
+
+## Como funciona
+
+1. <strong>Escolha entre esconder e revelar</strong> — Uma única chave alterna entre Esconder mensagem e Revelar mensagem; trocar de modo limpa a imagem e qualquer resultado.
+2. <strong>Esconder: escolha a imagem de cobertura e digite a mensagem</strong> — Solte um PNG, JPG ou WebP de até 30 MB e digite o texto secreto. Um medidor de capacidade ao vivo mostra quantos bytes a imagem comporta (cerca de largura × altura × 3 ÷ 8) e avisa se a mensagem for longa demais.
+3. <strong>Os bits são gravados nos LSBs</strong> — A mensagem é codificada em UTF-8, recebe na frente um cabeçalho com o tamanho e é escrita no bit menos significativo de cada canal RGB (a transparência não é tocada), o que produz uma imagem quase idêntica.
+4. <strong>Baixe um PNG</strong> — O resultado é exportado como PNG sem perdas. Qualquer redimensionamento ou compressão em JPEG feito depois, em outro lugar, destrói os dados escondidos, então mantenha o PNG como está.
+5. <strong>Revelar: envie um PNG com mensagem</strong> — Em Revelar mensagem, a ferramenta lê nos LSBs o cabeçalho com o tamanho, extrai exatamente esse número de bytes e decodifica o texto. Se não houver dados escondidos válidos, mostra uma mensagem clara.
+
+## Exemplos
+
+<p><strong>Entrada:</strong> <bdi lang="en" dir="ltr" translate="no">{"Cover: a 1920×1080 photo · Message: \"Meet at 6\" (9 bytes)"}</bdi></p>
+
+<p><strong>Saída:</strong> <bdi lang="en" dir="ltr" translate="no">{"A visually-identical PNG. Capacity meter: 9 / 777596 bytes."}</bdi></p>
+
+---
+
+<p><strong>Entrada:</strong> <bdi lang="en" dir="ltr" translate="no">{"Reveal mode: the exported PNG above"}</bdi></p>
+
+<p><strong>Saída:</strong> <bdi lang="en" dir="ltr" translate="no">{"Hidden message: \"Meet at 6\"."}</bdi></p>
+
+---
+
+<p><strong>Entrada:</strong> <bdi lang="en" dir="ltr" translate="no">{"Reveal mode: an ordinary PNG with no hidden data"}</bdi></p>
+
+<p><strong>Saída:</strong> <bdi lang="en" dir="ltr" translate="no">{"\"No hidden message was found — this does not look like a stego image.\""}</bdi></p>
+
+## Perguntas frequentes
+
+<details>
+<summary><strong>A minha imagem ou a minha mensagem é enviada?</strong></summary>
+
+Não. A imagem e o texto são processados inteiramente no seu navegador com a Canvas API. Nada é enviado a nenhum servidor.
+
+</details>
+
+<details>
+<summary><strong>Por que a saída precisa ser PNG?</strong></summary>
+
+Aqui a esteganografia depende dos bits exatos dos pixels. O PNG não tem perdas, então os bits escondidos sobrevivem. O JPEG e outros formatos com perdas comprimem a imagem de novo e destruiriam a mensagem, por isso a ferramenta só gera PNG.
+
+</details>
+
+<details>
+<summary><strong>A frase secreta é criptografia de verdade?</strong></summary>
+
+Não. Sendo franco, é um XOR leve, com chave repetida, que ofusca os bytes. Ele dificulta um pouco, mas não é seguro. Para sigilo de verdade, criptografe antes o texto com uma ferramenta própria e depois esconda o texto cifrado.
+
+</details>
+
+<details>
+<summary><strong>Quanto texto posso esconder?</strong></summary>
+
+Cerca de largura × altura × 3 ÷ 8 bytes, menos um pequeno cabeçalho. O medidor de capacidade ao vivo mostra o limite exato da imagem escolhida e bloqueia mensagens que não cabem.
+
+</details>
+
+<details>
+<summary><strong>Os dados escondidos resistem à edição?</strong></summary>
+
+Só se o PNG ficar exatamente como foi exportado. Redimensionar, aplicar filtros, salvar em JPEG ou cortar o topo ou as laterais quebra a mensagem, que é escrita a partir do canto superior esquerdo. Compartilhe e guarde o PNG original sem mudanças.
+
+</details>
+
+<details>
+<summary><strong>Dá para perceber que há uma mensagem escondida?</strong></summary>
+
+A olho nu, não: as mudanças nos LSBs são invisíveis. Mas ferramentas de esteganálise às vezes detectam anomalias estatísticas. Isto esconde a mensagem; não garante que ela seja indetectável.
+
+</details>
+
+## Dicas
+
+- Não mexa no PNG exportado: qualquer compressão ou redimensionamento em outro lugar apaga a mensagem escondida.
+- Para mensagens longas, use uma imagem de cobertura grande e cheia de detalhes; o medidor de capacidade mostra o limite exato em bytes.
+- Para sigilo de verdade, criptografe antes o texto com uma ferramenta dedicada e depois esconda aqui o texto cifrado.
+- Revelar só funciona com um PNG feito em um esquema LSB compatível; um PNG comum informa que não há mensagem, e um JPG é recusado.
+- Escolha uma imagem de cobertura sem áreas transparentes: pixels transparentes não guardam a mensagem com segurança, e a ferramenta para com um aviso quando eles a danificariam.
+
+## Testar agora
+
+Abra Esteganografia em imagem em <strong>[https://ztools.zaions.com/pt-BR/image-steganography](https://ztools.zaions.com/pt-BR/image-steganography)</strong> para usar a ferramenta.
+
+[Abrir a ferramenta ↗](https://ztools.zaions.com/pt-BR/image-steganography)
+
+---
+
+<small>Última atualização: 2026-12-27 · Autoria: Equipe do ZTools · [Editar esta página no GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/pt-BR/docusaurus-plugin-content-docs/current/tools/image/image-steganography.mdx)</small>

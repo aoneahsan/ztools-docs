@@ -1,0 +1,103 @@
+---
+id: redirect-chain-checker
+title: "Проверка цепочки редиректов: редиректы в HTML"
+description: "Проверьте HTML страницы на цепочки и петли: теги meta refresh, редиректы JavaScript, расхождение canonical и og:url. Для каждой находки есть решение."
+sidebar_label: "Проверка цепочки редиректов"
+keywords:
+  - "redirect chain checker"
+  - "meta refresh checker"
+  - "detect redirect loop"
+  - "javascript redirect finder"
+  - "canonical og url mismatch"
+last_update:
+  date: 2026-12-27
+  author: "Команда ZTools"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# Проверка цепочки редиректов
+
+Цепочка редиректов — это когда один URL ведёт на другой, тот на третий и так далее. Каждый переход добавляет задержку и ещё один шанс на петлю; идеальный редирект — один прямой 301. Часть редиректов записана в самой странице, их и находит «Проверка цепочки редиректов» от ZTools: теги meta refresh, редиректы JavaScript и теги, которые противоречат друг другу, например canonical, не совпадающий с og:url. Вставьте HTML или загрузите URL. Ответы 301 и 302, которые отправляет сервер, инструмент не показывает: их видно в браузере на вкладке Network или в curl.
+
+<ToolCTA href="https://ztools.zaions.com/redirect-chain-checker" toolName="Проверка цепочки редиректов" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"Показывает ли он редиректы 301 и 302?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Нет. Они в ответе сервера, а не в HTML. Выполните curl -IL https://example.com или откройте вкладку Network в инструментах разработчика и включите Preserve log.\"}},{\"@type\":\"Question\",\"name\":\"Какие редиректы JavaScript он узнаёт?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"window.location или просто location с .href, .replace() или .assign(), а также document.location с .href и без, когда адрес записан в кавычках. Те же записи после top., self. и parent. тоже считаются. Адрес, собранный из переменных, найден не будет.\"}},{\"@type\":\"Question\",\"name\":\"Куда попадают мои данные?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Вставленный HTML остаётся в браузере. Если вы загружаете URL, страницу скачивает наш сервер, и в логах того сайта появится запрос от нас.\"}}]}"}</script>
+</head>
+
+## Когда пригодится
+
+### Проверить редиректы после переезда
+
+После смены домена в старых шаблонах может остаться meta refresh или строка window.location на прежний адрес. Вставьте страницу и увидите, куда ведёт каждый.
+
+### Найти петли редиректов
+
+Введите URL самой страницы в настройках. Meta refresh или скрипт, который ведёт на неё же, будет отмечен как петля редиректов.
+
+### Найти редиректы друг за другом
+
+Если на странице два тега meta refresh или meta refresh вместе с редиректом в скрипте, она отмечается как риск цепочки.
+
+### Поймать возврат на HTTP
+
+Редирект с вашей страницы на адрес http:// выводит посетителя из HTTPS. Инструмент отмечает это как ошибку.
+
+## Как это работает
+
+1. <strong>Вставьте HTML или загрузите URL</strong> — Для вставленного HTML аккаунт не нужен. Загрузка по URL идёт через наш сервер, для неё нужен вход через Google и действует месячный лимит.
+2. <strong>Добавьте URL самой страницы</strong> — Для вставленного HTML это необязательно. Зато относительные цели превратятся в полные адреса и станет возможен поиск петель.
+3. <strong>Прочитайте находки</strong> — У каждой указаны тип, цель, ошибка это или предупреждение и что с ней делать.
+4. <strong>Скопируйте или скачайте отчёт</strong> — Список всех находок обычным текстом, готовый для задачи в трекере.
+
+## Примеры
+
+<p><strong>Исходные данные:</strong> <bdi lang="en" dir="ltr" translate="no">{"<meta http-equiv=\"refresh\" content=\"0;url=https://example.com/new\">"}</bdi></p>
+
+<p><strong>Результат:</strong> <bdi lang="en" dir="ltr" translate="no">{"Error: Meta Refresh (0s) to https://example.com/new, with the advice to use a server-side 301 or 302 instead."}</bdi></p>
+
+---
+
+<p><strong>Исходные данные:</strong> <bdi lang="en" dir="ltr" translate="no">{"Page URL https://example.com/old, with a 0-second refresh to /old"}</bdi></p>
+
+<p><strong>Результат:</strong> <bdi lang="en" dir="ltr" translate="no">{"Two errors: Meta Refresh (0s) and Redirect Loop, both to https://example.com/old."}</bdi></p>
+
+## Частые вопросы
+
+<details>
+<summary><strong>Показывает ли он редиректы 301 и 302?</strong></summary>
+
+Нет. Они в ответе сервера, а не в HTML. Выполните curl -IL https://example.com или откройте вкладку Network в инструментах разработчика и включите Preserve log.
+
+</details>
+
+<details>
+<summary><strong>Какие редиректы JavaScript он узнаёт?</strong></summary>
+
+window.location или просто location с .href, .replace() или .assign(), а также document.location с .href и без, когда адрес записан в кавычках. Те же записи после top., self. и parent. тоже считаются. Адрес, собранный из переменных, найден не будет.
+
+</details>
+
+<details>
+<summary><strong>Куда попадают мои данные?</strong></summary>
+
+Вставленный HTML остаётся в браузере. Если вы загружаете URL, страницу скачивает наш сервер, и в логах того сайта появится запрос от нас.
+
+</details>
+
+## Советы
+
+- Стремитесь к 0-1 переходу. Два допустимы, 3+ вредят и SEO, и удобству.
+- При переходе на HTTPS отправляйте http://x.com сразу на конечный адрес https://. Двойные редиректы (http → https → www) встречаются часто, но их легко избежать.
+- Меняя домен, обновите на новый URL каждую внутреннюю ссылку и не полагайтесь на редиректы.
+
+## Попробовать сейчас
+
+Откройте «Проверка цепочки редиректов» по адресу <strong>[https://ztools.zaions.com/ru/redirect-chain-checker](https://ztools.zaions.com/ru/redirect-chain-checker)</strong>, чтобы начать работу.
+
+[Открыть инструмент ↗](https://ztools.zaions.com/ru/redirect-chain-checker)
+
+---
+
+<small>Последнее обновление: 2026-12-27 · Автор: Команда ZTools · [Редактировать эту страницу на GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/ru/docusaurus-plugin-content-docs/current/tools/seo/redirect-chain-checker.mdx)</small>

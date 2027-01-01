@@ -1,99 +1,99 @@
 ---
 id: page-speed-analyzer
-title: "Page Speed Analyzer — Core Web Vitals, Free"
-description: "Analyze any page's speed: LCP, FID, CLS, TTFB. Browser-only via Performance API. Measures the load in your own browser, with limits for remote addresses."
+title: "Page Speed Analyzer — Find What Slows a Page, Free"
+description: "Analyze a page's HTML for speed problems: render-blocking scripts, images without dimensions, a heavy DOM, missing hints. Get a score and a fix for each issue."
 sidebar_label: "Page Speed Analyzer"
 keywords:
   - "page speed analyzer"
-  - "core web vitals checker"
-  - "lcp cls fid online"
+  - "render blocking script checker"
+  - "html performance audit"
   - "free page speed tool"
-  - "browser performance audit"
+  - "dom size checker"
 last_update:
-  date: 2026-05-06
-  author: The ZTools team
+  date: 2026-12-26
+  author: "The ZTools team"
 ---
 
 import ToolCTA from '@site/src/components/ToolCTA';
 
 # Page Speed Analyzer
 
-Page speed analysis measures how fast a page loads and becomes interactive — Core Web Vitals (LCP, FID/INP, CLS) plus supplementary metrics (FCP, TTFB, Speed Index). Page speed is a Google ranking factor, so improvements directly affect SEO. The ZTools Page Speed Analyzer uses the browser's Performance Observer API to measure actual loading metrics for the current page, plus optional remote-URL analysis (limited by CORS). For comprehensive analysis, also use Lighthouse and PageSpeed Insights.
+Page speed is how fast a page loads and becomes usable, and Google's Core Web Vitals (LCP, INP, CLS) are part of its ranking systems. Many slow pages share the same causes in their markup. The ZTools Page Speed Analyzer reads a page's HTML, pasted or fetched from a URL, and looks for those causes: scripts that block rendering, too many stylesheets, images with no width and height, a deep or oversized DOM. It scores the page out of 100 and gives a fix for each issue. It does not load the page or time it, so use Lighthouse or PageSpeed Insights for the real numbers.
 
 <ToolCTA href="https://ztools.zaions.com/page-speed-analyzer" toolName="Page Speed Analyzer" kind="browser" />
 
 ## Use cases
 
-### Quick local-page audit
+### Check a page before release
 
-Open a page; tool reports load metrics. Faster than running Lighthouse for a quick check.
+Paste the HTML of a new template and see its problems at once, before it is on a public address that PageSpeed Insights could reach.
 
 ### Compare your page vs competitor
 
-Side-by-side metrics for two URLs (where CORS allows).
+Run each page in turn and download both reports. Compare script counts, HTML size and DOM elements side by side.
 
 ### Track improvement over time
 
-Run before / after a performance fix to verify the speedup.
+Run before and after a fix. Adding defer to your head scripts removes a critical issue and gives back 20 points.
 
-### Identify which metric needs most work
+### Find the likely cause of a bad metric
 
-High LCP? Optimize hero image. High CLS? Fix layout shifts. Each metric has its own fixes.
+High LCP? Look at render-blocking scripts and stylesheets. High CLS? Look at images missing width and height. Each issue comes with its own fix.
 
 ## How it works
 
-1. **Open the page or paste URL** — For current page, just visit the tool. For remote URL, fetch via iframe or proxy (CORS permitting).
-2. **Performance Observer collects metrics** — LCP (Largest Contentful Paint), FCP, FID, CLS, TTFB are all standard browser APIs.
-3. **Display** — Each metric with green / amber / red threshold (per Google's Core Web Vitals). Plus suggestions per failing metric.
+1. <strong>Paste HTML or fetch a URL</strong> — Pasted HTML needs no account. Fetching a URL goes through our server and needs a Google sign-in, with a monthly allowance.
+2. <strong>The markup is checked</strong> — The score starts at 100 and loses 20 for each kind of critical issue, 8 for a warning and 3 for a note. You can change the budgets for DOM elements, DOM depth and HTML size.
+3. <strong>Read the report</strong> — 80 and up is green, 50 to 79 amber, below 50 red. Filter issues by severity, then copy the report or save it as .txt.
 
 ## Examples
 
-**Input:** Page with 4-second LCP
+<strong>Input:</strong> The built-in sample page
 
-**Output:** Red — needs fixing. Likely heavy hero image / late-loading font / slow server.
+<strong>Output:</strong> 7 out of 100. Critical: 2 render-blocking scripts, 8 images without dimensions, no viewport tag.
 
 ---
 
-**Input:** Page with CLS 0.05
+<strong>Input:</strong> One blocking script in the head and two images with only a src
 
-**Output:** Green — &lt; 0.1 is good. Layout is stable.
+<strong>Output:</strong> 46 out of 100 on an otherwise clean page: two critical issues, one warning and two notes.
 
 ## Frequently asked questions
 
 <details>
-<summary>**How is this different from Lighthouse?**</summary>
+<summary><strong>How is this different from Lighthouse?</strong></summary>
 
-Lighthouse runs a full simulated audit (mobile, throttled CPU). This tool measures real performance in your current environment. Both useful — different angles.
-
-</details>
-
-<details>
-<summary>**Will it work on remote URLs?**</summary>
-
-Limited by CORS. Some sites allow embedding via iframe; most don't. Best use on your own pages.
+Lighthouse loads the page in a browser and times it. This tool only reads the HTML, so it is quick and works on unpublished code, but its score is a rule of thumb, not a Lighthouse result.
 
 </details>
 
 <details>
-<summary>**Privacy?**</summary>
+<summary><strong>Does it measure Core Web Vitals?</strong></summary>
 
-All measurements in browser.
+No. LCP, INP and CLS need a real page load. The tool points at markup that commonly hurts them, such as blocking scripts and images without dimensions.
+
+</details>
+
+<details>
+<summary><strong>Privacy?</strong></summary>
+
+Pasted HTML stays in your browser. When you fetch a URL, our server downloads that page and passes the HTML back to you.
 
 </details>
 
 ## Tips
 
-- Run on the actual production URL, not localhost — CDN, network, real-world conditions matter.
-- Test on mobile via DevTools throttling — desktop speeds hide issues.
-- For the most accurate metrics, run multiple times (3-5) and average — first load includes cold-cache delays.
-- For comprehensive optimization, also run Lighthouse and PageSpeed Insights.
+- Paste the HTML your server sends in production, not a development build, which often carries extra scripts.
+- Scripts and images are not downloaded. A 5 MB hero image passes here if its tag is correct, so check file sizes in your browser's Network tab.
+- Not every image should be lazy. Keep the main image at the top eager and add loading="lazy" to the ones further down.
+- Fix the critical issues first, then run Lighthouse or PageSpeed Insights for measured results.
 
 ## Try it now
 
-Open Page Speed Analyzer at **[https://ztools.zaions.com/page-speed-analyzer](https://ztools.zaions.com/page-speed-analyzer)** to use the tool.
+Open Page Speed Analyzer at <strong>[https://ztools.zaions.com/page-speed-analyzer](https://ztools.zaions.com/page-speed-analyzer)</strong> to use the tool.
 
 [Open the tool ↗](https://ztools.zaions.com/page-speed-analyzer)
 
 ---
 
-*Last updated: 2026-05-06 · Author: The ZTools team · [Edit this page on GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/docs/tools/seo/page-speed-analyzer.mdx)*
+<small>Last updated: 2026-12-26 · Author: The ZTools team · [Edit this page on GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/docs/tools/seo/page-speed-analyzer.mdx)</small>

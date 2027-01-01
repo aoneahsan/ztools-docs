@@ -1,0 +1,103 @@
+---
+id: page-speed-analyzer
+title: "页面速度分析：找出拖慢页面的原因，免费"
+description: "分析页面 HTML 中的速度问题：阻塞渲染的脚本、没有尺寸的图片、过重的 DOM、缺少的提示。给出评分，并为每个问题提供解决办法。"
+sidebar_label: "页面速度分析"
+keywords:
+  - "page speed analyzer"
+  - "render blocking script checker"
+  - "html performance audit"
+  - "free page speed tool"
+  - "dom size checker"
+last_update:
+  date: 2026-12-26
+  author: "ZTools 团队"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# 页面速度分析
+
+页面速度指页面多快加载完并可以使用，Google 的 Core Web Vitals（LCP、INP、CLS）是其排名系统的一部分。很多慢页面，原因都在标记里，而且大同小异。ZTools 页面速度分析读取粘贴的或从 URL 获取的 HTML，查找这些原因：阻塞渲染的脚本、过多的样式表、没有宽高的图片、嵌套过深或过大的 DOM。它按 100 分制给页面评分，并为每个问题给出解决办法。它不会加载页面，也不会计时，真实数据请用 Lighthouse 或 PageSpeed Insights。
+
+<ToolCTA href="https://ztools.zaions.com/page-speed-analyzer" toolName="页面速度分析" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"这和 Lighthouse 有什么不同？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Lighthouse 在浏览器中加载页面并计时。这个工具只读取 HTML，所以很快，也能检查未发布的代码，但它的评分只是经验估计，不是 Lighthouse 的结果。\"}},{\"@type\":\"Question\",\"name\":\"能测量 Core Web Vitals 吗？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"不能。LCP、INP 和 CLS 需要真正加载页面。工具会指出通常会拖累它们的标记，例如阻塞脚本和没有尺寸的图片。\"}},{\"@type\":\"Question\",\"name\":\"隐私方面呢？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"粘贴的 HTML 留在你的浏览器中。获取 URL 时，我们的服务器会下载那个页面，再把 HTML 传回给你。\"}}]}"}</script>
+</head>
+
+## 适用场景
+
+### 发布前检查页面
+
+粘贴新模板的 HTML，马上看到问题。这时页面还没有公开地址，PageSpeed Insights 还访问不到。
+
+### 与竞争对手的页面比较
+
+两个页面各运行一次，分别下载报告，再并排比较脚本数量、HTML 大小和 DOM 元素。
+
+### 跟踪改进效果
+
+修改前后各运行一次。给 head 中的脚本加上 defer，就能消除一个严重问题，找回 20 分。
+
+### 找出指标不佳的可能原因
+
+LCP 高？看看阻塞渲染的脚本和样式表。CLS 高？看看缺少宽高的图片。每个问题都附有解决办法。
+
+## 工作原理
+
+1. <strong>粘贴 HTML 或获取 URL</strong>：粘贴 HTML 不需要账号。获取 URL 通过我们的服务器进行，需要 Google 登录，并有每月额度。
+2. <strong>检查标记</strong>：评分从 100 开始，每类严重问题扣 20 分，每类警告扣 8 分，每类信息扣 3 分。DOM 元素、DOM 深度和 HTML 大小的预算可以更改。
+3. <strong>阅读报告</strong>：80 分及以上为绿色，50 到 79 为琥珀色，50 以下为红色。可以按严重程度筛选问题，再复制报告或保存为 .txt。
+
+## 示例
+
+<p><strong>输入：</strong> <bdi lang="en" dir="ltr" translate="no">{"The built-in sample page"}</bdi></p>
+
+<p><strong>输出：</strong> <bdi lang="en" dir="ltr" translate="no">{"7 out of 100. Critical: 2 render-blocking scripts, 8 images without dimensions, no viewport tag."}</bdi></p>
+
+---
+
+<p><strong>输入：</strong> <bdi lang="en" dir="ltr" translate="no">{"One blocking script in the head and two images with only a src"}</bdi></p>
+
+<p><strong>输出：</strong> <bdi lang="en" dir="ltr" translate="no">{"46 out of 100 on an otherwise clean page: two critical issues, one warning and two notes."}</bdi></p>
+
+## 常见问题
+
+<details>
+<summary><strong>这和 Lighthouse 有什么不同？</strong></summary>
+
+Lighthouse 在浏览器中加载页面并计时。这个工具只读取 HTML，所以很快，也能检查未发布的代码，但它的评分只是经验估计，不是 Lighthouse 的结果。
+
+</details>
+
+<details>
+<summary><strong>能测量 Core Web Vitals 吗？</strong></summary>
+
+不能。LCP、INP 和 CLS 需要真正加载页面。工具会指出通常会拖累它们的标记，例如阻塞脚本和没有尺寸的图片。
+
+</details>
+
+<details>
+<summary><strong>隐私方面呢？</strong></summary>
+
+粘贴的 HTML 留在你的浏览器中。获取 URL 时，我们的服务器会下载那个页面，再把 HTML 传回给你。
+
+</details>
+
+## 技巧
+
+- 请粘贴服务器在生产环境中发送的 HTML，不要用开发版，开发版往往带有多余的脚本。
+- 脚本和图片不会下载。只要标签写得对，5 MB 的主视觉图片在这里也能通过，所以请在浏览器的 Network 标签页中查看文件大小。
+- 不是每张图片都该延迟加载。顶部的主图保持 eager，给下方的图片加上 loading="lazy"。
+- 先解决严重问题，再用 Lighthouse 或 PageSpeed Insights 取得实测结果。
+
+## 立即试用
+
+前往 <strong>[https://ztools.zaions.com/zh-Hans/page-speed-analyzer](https://ztools.zaions.com/zh-Hans/page-speed-analyzer)</strong> 打开并使用“页面速度分析”。
+
+[打开工具 ↗](https://ztools.zaions.com/zh-Hans/page-speed-analyzer)
+
+---
+
+<small>最近更新：2026-12-26 · 作者：ZTools 团队 · [在 GitHub 上编辑此页](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/zh-Hans/docusaurus-plugin-content-docs/current/tools/seo/page-speed-analyzer.mdx)</small>

@@ -1,24 +1,24 @@
 ---
 id: js-to-typescript
 title: "JS to TypeScript Converter — Free Auto Type Annotations"
-description: "Convert JavaScript to TypeScript with auto-inferred types, JSDoc-to-types upgrades, and strict-mode hints. Review the result before you commit it."
+description: "Convert JavaScript to TypeScript online: types from literal values, any or unknown on parameters, require turned into import. Review it before you commit."
 sidebar_label: "JavaScript to TypeScript Converter"
 keywords:
   - "js to typescript"
   - "javascript to typescript converter"
   - "auto typescript types"
-  - "jsdoc to typescript"
+  - "require to import converter"
   - "js typescript migration"
 last_update:
-  date: 2026-05-06
-  author: The ZTools team
+  date: 2026-12-27
+  author: "The ZTools team"
 ---
 
 import ToolCTA from '@site/src/components/ToolCTA';
 
 # JavaScript to TypeScript Converter
 
-A JS-to-TypeScript converter takes plain JavaScript code and rewrites it as TypeScript by adding type annotations — function parameter types, return types, variable types, JSDoc → TS type upgrades, and basic generic inference. Useful for incremental migration of legacy JS codebases to TS, learning TS by seeing how JS maps to typed equivalents, and one-off file conversions. The ZTools JS to TypeScript Converter uses TypeScript's own compiler API for inference, plus heuristics for tricky cases (callbacks, untyped object literals). Output isn't production-ready without review — manual type tightening is always required, but the converter saves 60–80% of the typing effort.
+A JS-to-TypeScript converter takes plain JavaScript code and rewrites it as TypeScript by adding type annotations. This one does three jobs: it types variables from the literal they start with (`const PORT = 3000` gets `: number`), adds `any` or `unknown` to untyped function parameters, and changes CommonJS `require` and `module.exports` to ES `import` and `export`. Useful for incremental migration of legacy JS codebases to TS, learning TS by seeing how JS maps to typed equivalents, and one-off file conversions. The ZTools JS to TypeScript Converter is a text transformer, not the TypeScript compiler, so it doesn't work out return types, class members or object shapes. The output always needs your review.
 
 <ToolCTA href="https://ztools.zaions.com/js-to-typescript" toolName="JavaScript to TypeScript Converter" kind="browser" />
 
@@ -26,87 +26,87 @@ A JS-to-TypeScript converter takes plain JavaScript code and rewrites it as Type
 
 ### Legacy JS → TS migration
 
-A 10k-line JS codebase needs migration. Run files through the converter; review and tighten output. Saves weeks.
+A 10k-line JS codebase needs migration. Paste one file at a time, let the converter do the repetitive part (imports, exports, parameter annotations), then replace each `any` with the real type.
 
 ### Learning TypeScript
 
-Paste familiar JS, see what TS would look like. Learn types by seeing them applied to your own code instead of contrived examples.
+Paste familiar JS and see where the annotations go. Your own code is easier to learn from than contrived examples.
 
 ### Sharing snippets in TS-only environments
 
 StackOverflow / blog post requires TS; you wrote in JS. Quick convert + manual polish.
 
-### JSDoc → real types
+### CommonJS → ES modules
 
-Existing code has rich JSDoc. Tool converts `@param \{string\} name` to `name: string`. Native TS is more reliable for tooling.
+An old Node file uses `require` and `module.exports`. The converter rewrites them to `import` and `export default`; switch the two type options off if modules are all you want changed.
 
 ## How it works
 
-1. **Paste JS** — ES6+ syntax. CommonJS, ES modules, browser globals all handled.
-2. **Set strictness** — Lenient (any where unclear) or strict (force explicit types).
-3. **Convert** — TypeScript compiler infers types from usage. JSDoc annotations promoted to TS types.
-4. **Review** — Output highlights inferred-as-any locations + suggests tightening. NEVER ship without manual review.
-5. **Copy / download** — .ts file ready for `tsc` compile.
+1. <strong>Paste JS</strong> — Or load one of the samples: a full example, modules or functions. The TypeScript appears as you type.
+2. <strong>Choose the fallback type</strong> — Under Advanced settings: `any` (the default) or the stricter `unknown`, used where no better type is known.
+3. <strong>Switch rewrites on or off</strong> — Convert to ES modules, Infer variable types and Annotate parameters each have their own switch.
+4. <strong>Review</strong> — A line above the panels counts the modules, variables and parameters it typed. NEVER ship without manual review.
+5. <strong>Copy / download</strong> — Download as converted.ts, then check it with `tsc`.
 
 ## Examples
 
-**Input:** `function add(a, b) \{ return a + b; \}`
+<strong>Input:</strong> `function add(a, b) \{ return a + b; \}`
 
-**Output:** `function add(a: number, b: number): number \{ return a + b; \}` — types inferred from + operator usage.
-
----
-
-**Input:** `const fetchUser = async (id) =&gt; \{ ... \}` with JSDoc `@param \{string\} id`
-
-**Output:** `const fetchUser = async (id: string): Promise&lt;User&gt; =&gt; \{ ... \}` (with User interface inferred from return).
+<strong>Output:</strong> `function add(a: any, b: any) \{ return a + b; \}` — parameters get the fallback type; the return type is left for TypeScript to infer.
 
 ---
 
-**Input:** JS callback `arr.map(x =&gt; x * 2)`
+<strong>Input:</strong> `const retries = 3; const API = '/v1'; const list = [];`
 
-**Output:** TS: `arr.map((x: number): number =&gt; x * 2)` — types pulled from arr type.
+<strong>Output:</strong> `const retries: number = 3; const API: string = '/v1'; const list: any[] = [];` — typed from the literal values.
+
+---
+
+<strong>Input:</strong> `function wait(ms = 500, ...tags) \{\}`
+
+<strong>Output:</strong> `function wait(ms: number = 500, ...tags: any[]) \{\}` — the default value sets the first type; rest parameters become arrays.
 
 ## Frequently asked questions
 
 <details>
-<summary>**Will it convert any JS?**</summary>
+<summary><strong>Will it convert any JS?</strong></summary>
 
-Most. Edge cases: dynamic typeof patterns, runtime-built objects, prototype manipulation may need manual types. Plain functional code converts cleanly.
-
-</details>
-
-<details>
-<summary>**Is the output production-ready?**</summary>
-
-No — manual review is mandatory. Inferred types may be too loose (e.g. `any[]` where `User[]` is correct). Treat output as "85% of the way there".
+It reads most plain JS, but it only touches what it recognises: functions, arrow functions, simple variables and CommonJS modules. Class methods, `this` and object shapes are left for you to type. A callback inside a call, such as `arr.map(x =&gt; x.id)`, is left alone, because TypeScript works out its type.
 
 </details>
 
 <details>
-<summary>**JSDoc vs new TS types — which wins?**</summary>
+<summary><strong>Is the output production-ready?</strong></summary>
 
-JSDoc upgraded to TS types. If both exist (rare), TS wins.
-
-</details>
-
-<details>
-<summary>**Will it preserve comments?**</summary>
-
-Yes — non-JSDoc comments preserved verbatim. JSDoc may be removed if its info is now redundant with the TS type.
+No, manual review is mandatory. Parameters come out as `any` or `unknown`, so the code gains little type safety until you replace them with real types such as `User[]`.
 
 </details>
 
 <details>
-<summary>**Generics?**</summary>
+<summary><strong>Does it use my JSDoc types?</strong></summary>
 
-Some inferred for obvious cases (`function identity&lt;T&gt;(x: T): T \{ return x; \}`). Most generics need manual annotation.
+No. JSDoc comments are kept exactly as written, but their types aren't copied into the code. TypeScript editors offer a quick fix, "Annotate with type from JSDoc", that does that part.
 
 </details>
 
 <details>
-<summary>**React JSX → TSX?**</summary>
+<summary><strong>Will it preserve comments?</strong></summary>
 
-Tool handles JSX → TSX conversion + adds prop types where it can infer.
+Yes. Comments, JSDoc and the text inside strings are preserved untouched.
+
+</details>
+
+<details>
+<summary><strong>Generics?</strong></summary>
+
+Not added. A function such as `identity(x)` gets `x: any`; write the generic version (`function identity&lt;T&gt;(x: T): T`) yourself.
+
+</details>
+
+<details>
+<summary><strong>React JSX → TSX?</strong></summary>
+
+JSX is left as it is, and a component's destructured props get `any`. Define the props type yourself and save the file as .tsx, because the download is named converted.ts.
 
 </details>
 
@@ -115,15 +115,15 @@ Tool handles JSX → TSX conversion + adds prop types where it can infer.
 - Always run `tsc --strict` after conversion — catches loose types the tool missed.
 - Tighten `any` to specific types in your review pass — that's where TS value comes from.
 - For file-by-file migration, set `allowJs: true` in tsconfig so JS and TS files coexist.
-- JSDoc-rich code converts much cleaner than untyped JS — invest in JSDoc before migrating.
-- For React, consider migrating components last — types propagate from leaf to root.
+- Give parameters default values where they make sense (`retries = 3`): the converter turns a default into a real type instead of `any`.
+- For React, start with shared helpers and small leaf components, then move up to the pages that use them.
 
 ## Try it now
 
-Open JavaScript to TypeScript Converter at **[https://ztools.zaions.com/js-to-typescript](https://ztools.zaions.com/js-to-typescript)** to use the tool.
+Open JavaScript to TypeScript Converter at <strong>[https://ztools.zaions.com/js-to-typescript](https://ztools.zaions.com/js-to-typescript)</strong> to use the tool.
 
 [Open the tool ↗](https://ztools.zaions.com/js-to-typescript)
 
 ---
 
-*Last updated: 2026-05-06 · Author: The ZTools team · [Edit this page on GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/docs/tools/conversion/js-to-typescript.mdx)*
+<small>Last updated: 2026-12-27 · Author: The ZTools team · [Edit this page on GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/docs/tools/conversion/js-to-typescript.mdx)</small>

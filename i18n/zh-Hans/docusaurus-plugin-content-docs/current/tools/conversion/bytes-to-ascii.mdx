@@ -1,0 +1,104 @@
+---
+id: bytes-to-ascii
+title: "字节转 ASCII 转换器：免费，只在浏览器中运行"
+description: "把字节值转换为 ASCII 文本。可读取十进制、十六进制、二进制或八进制字节，按 UTF-8 或 Latin-1 解码，文本边输入边更新。"
+sidebar_label: "字节转 ASCII"
+keywords:
+  - "bytes to ascii"
+  - "hex to ascii text"
+  - "byte array to string"
+  - "decode hex bytes"
+  - "binary to text converter"
+last_update:
+  date: 2026-12-26
+  author: "ZTools 团队"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# 字节转 ASCII
+
+字节转 ASCII，就是把一串字节解码成文本。字节可以写成十六进制（48 65 6C 6C 6F）或十进制（72, 101, 108, 108, 111），解码出来是同一段文本。ZTools 字节转 ASCII 转换器按你选的进制读取十进制、十六进制、二进制或八进制，边输入边显示文本。128 及以上的字节按 UTF-8 还是 Latin-1 解码，由你决定。
+
+<ToolCTA href="https://ztools.zaions.com/bytes-to-ascii" toolName="字节转 ASCII" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"这和十进制转 ASCII 有什么不同？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"这个工具读取的是字节，0 到 255，可用十进制、十六进制、二进制或八进制书写。“十进制转 ASCII”只读十进制，但接受完整的 Unicode 码点，例如 128075。\"}},{\"@type\":\"Question\",\"name\":\"会自动检测编码吗？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"不会，由你选择 UTF-8 或 Latin-1。如果 UTF-8 显示 � 符号，说明字节很可能用的是别的编码，可以试试 Latin-1。不支持 UTF-16。\"}},{\"@type\":\"Question\",\"name\":\"隐私方面呢？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"全部在浏览器中完成。\"}}]}"}</script>
+</head>
+
+## 适用场景
+
+### 解码调试器的十六进制转储
+
+gdb 把内存打印成 0x48 0x65 0x6c。把进制设为“十六进制”，粘贴字节（不要带地址列），就能读到文本。
+
+### 读取抓包中的一段二进制数据
+
+从 Wireshark 复制字节，确保每两位数字之间有一个空格，再把进制设为“十六进制”。像 48656C6C 这样连在一起的字符串会被拒绝。
+
+### 查看紧凑的数据结构
+
+C 结构体里嵌着字符串时，只复制字符串字段的那些字节来解码。
+
+## 工作原理
+
+1. <strong>粘贴字节</strong>：每个字节一个值，以空格、逗号或换行分隔。带 0x、0b 和 0o 前缀也可以。
+2. <strong>选择进制</strong>：在设置中选择十进制（默认）、十六进制、二进制或八进制。工具不会猜，因为 10 在这四种进制里都是有效的字节。
+3. <strong>选择编码</strong>：UTF-8（默认）会在需要时把几个字节组合成一个字符。Latin-1 则把每个字节变成一个字符。
+4. <strong>解码并显示</strong>：复制文本，或保存为 .txt。不是有效 UTF-8 的字节会变成 � 符号，并有标记提醒你。
+
+## 示例
+
+<p><strong>输入：</strong> <bdi lang="en" dir="ltr" translate="no">{"Hex \"48 65 6C 6C 6F\""}</bdi></p>
+
+<p><strong>输出：</strong> <bdi lang="en" dir="ltr" translate="no">{"\"Hello\"."}</bdi></p>
+
+---
+
+<p><strong>输入：</strong> <bdi lang="en" dir="ltr" translate="no">{"Decimal \"72 101 108 108 111\""}</bdi></p>
+
+<p><strong>输出：</strong> <bdi lang="en" dir="ltr" translate="no">{"\"Hello\"."}</bdi></p>
+
+---
+
+<p><strong>输入：</strong> <bdi lang="en" dir="ltr" translate="no">{"Hex \"F0 9F 91 8B\""}</bdi></p>
+
+<p><strong>输出：</strong> <bdi lang="en" dir="ltr" translate="no">{"\"👋\" as UTF-8. As Latin-1 the same four bytes give four separate characters."}</bdi></p>
+
+## 常见问题
+
+<details>
+<summary><strong>这和十进制转 ASCII 有什么不同？</strong></summary>
+
+这个工具读取的是字节，0 到 255，可用十进制、十六进制、二进制或八进制书写。“十进制转 ASCII”只读十进制，但接受完整的 Unicode 码点，例如 128075。
+
+</details>
+
+<details>
+<summary><strong>会自动检测编码吗？</strong></summary>
+
+不会，由你选择 UTF-8 或 Latin-1。如果 UTF-8 显示 � 符号，说明字节很可能用的是别的编码，可以试试 Latin-1。不支持 UTF-16。
+
+</details>
+
+<details>
+<summary><strong>隐私方面呢？</strong></summary>
+
+全部在浏览器中完成。
+
+</details>
+
+## 技巧
+
+- 纯 ASCII 字节用两种编码解码，结果都一样。如果带重音的字母在一种编码下不对，就换另一种。
+- 在多字节编码中，字节数和字符数并不相等。UTF-8 的 é 占 2 字节，ASCII 的 A 占 1 字节。
+
+## 立即试用
+
+前往 <strong>[https://ztools.zaions.com/zh-Hans/bytes-to-ascii](https://ztools.zaions.com/zh-Hans/bytes-to-ascii)</strong> 打开并使用“字节转 ASCII”。
+
+[打开工具 ↗](https://ztools.zaions.com/zh-Hans/bytes-to-ascii)
+
+---
+
+<small>最近更新：2026-12-26 · 作者：ZTools 团队 · [在 GitHub 上编辑此页](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/zh-Hans/docusaurus-plugin-content-docs/current/tools/conversion/bytes-to-ascii.mdx)</small>

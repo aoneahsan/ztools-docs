@@ -1,0 +1,131 @@
+---
+id: uuid-generator
+title: "UUID ジェネレーター — v4、v7、Nil（RFC 9562）"
+description: "ランダムな v4 と時刻順の v7 の UUID を、1 個から最大 1,000 個まで一度に生成します。ブラウザーの安全な乱数を使います。一覧はコピーするか、テキストファイルで保存できます。"
+sidebar_label: "UUID ジェネレーター"
+keywords:
+  - "uuid generator"
+  - "guid generator"
+  - "uuid v4"
+  - "uuid v7"
+  - "uuid online"
+  - "random uuid"
+  - "bulk uuid generator"
+  - "rfc 9562 uuid"
+last_update:
+  date: 2026-12-26
+  author: "ZTools チーム"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# UUID ジェネレーター
+
+UUID（Universally Unique Identifier）は、どこかと調整しなくても全世界で重複しないように設計された 128 ビットの値です。誰がどこで作っても、衝突する確率は事実上ゼロです。ZTools の UUID ジェネレーターは、RFC 9562 の UUID をバージョン 4（ランダムで、最も一般的）とバージョン 7（日時で始まるので作成順に並ぶ）で作り、すべてゼロの Nil UUID にも対応します。データベースの初期データ用に、一度に最大 1,000 個まで作れます。乱数はパスワード生成と同じブラウザーの Web Crypto API から得るので、重複しないだけでなく、予測もできません。
+
+<ToolCTA href="https://ztools.zaions.com/uuid-generator" toolName="UUID ジェネレーター" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"どのバージョンの UUID を使えばよいですか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"たいていの場合、使っている環境が対応していれば v7（インデックスの局所性がよく、自然に並ぶ）、そうでなければ v4 です。このツールで作れるのは、この 2 つと Nil です。ほかで作る場合、v1 は生成した機器の MAC アドレスが漏れることがあるので避けてください。v3/v5 は名前をもとにした方式で、名前空間から毎回同じ UUID を作りたいときにだけ役立ちます。\"}},{\"@type\":\"Question\",\"name\":\"2 つの UUID が同じになることはありますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"理論上はありますが、現実にはありません。v4 の UUID が 10 億個あるとき、衝突する確率はおよそ 10^19 分の 1 です。\"}},{\"@type\":\"Question\",\"name\":\"UUID は秘密の値として使えますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"状況によります。v4 の UUID には 122 ビットの乱数があり、推測は困難です。残りのセキュリティ設計がそれを前提にしているなら、セッショントークンとしても使えます。ただし v1、v3、v5、v7 は一部を予測できるので、秘密の値として扱わないでください。\"}},{\"@type\":\"Question\",\"name\":\"データベースのキーには、なぜ v4 より v7 がよいのですか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"v7 は日時で始まるので、行がほぼ時刻順に挿入されます。これは B-tree のページ構成に合っていて、PostgreSQL/MySQL のインデックスの断片化が大幅に減ります。v4 はランダムな位置に挿入されるため、ページ分割が絶えず起こります。\"}},{\"@type\":\"Question\",\"name\":\"UUID をまとめて生成するには、どうすればよいですか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"数の欄に 1,000 までの数を入力し、生成ボタンを押します。UUID が 1 行に 1 つずつ表示され、コピーするか .txt ファイルで保存できます。1,000 個を超える場合は、繰り返すか、コマンドラインのツールを使ってください。\"}},{\"@type\":\"Question\",\"name\":\"UUID は自分のデバイスで作られますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"はい。ブラウザーの Web Crypto API で作られ、サーバーには 1 つも送信されません。\"}}]}"}</script>
+</head>
+
+## 使いどころ
+
+### データベースの新しい行の主キーを作る
+
+データベースが対応していれば UUID v7 を使ってください。先頭が日時なので、行がほぼ作成順に挿入されます。B-tree の局所性が保たれ、インデックスの肥大も抑えられます。古いデータベースでは v4 でも問題ありませんが、挿入位置はランダムになります。
+
+### HTTP リクエストの冪等キー
+
+Stripe をはじめ多くの決済 API は `Idempotency-Key` ヘッダーを受け付け、再試行したリクエストで二重に請求されるのを防ぎます。クライアント側で UUID v4 を作ってリクエストに付け、再試行のたびに同じ値を使ってください。Stripe はキーを少なくとも 24 時間保持します。
+
+### 分散トレーシングの相関 ID
+
+API ゲートウェイで UUID を作り、`X-Request-Id` ヘッダーですべてのマイクロサービスに渡します。デバッグではその ID で全ログを検索し、リクエストの流れ全体を再現します。構造化ログと相性のよい方法です。
+
+### アクセス解析用の匿名ユーザー ID
+
+UUID v4 を一度作って localStorage に保存し、製品の分析でユーザーの識別子として使います。名前もメールアドレスも含まない、継続率を測るための変わらないランダムな ID です。それでもプライバシー法では個人データとみなされることがあるので、プライバシーポリシーに記載してください。
+
+## 仕組み
+
+1. <strong>バージョンを選ぶ</strong>：v4（ランダム。最も一般的で、標準）。v7（日時で始まり、並べ替え可能）。Nil（すべてゼロの UUID で、番兵の値として使用）。
+2. <strong>数を決める</strong>：1（標準）から 1,000 まで。数を入力するか、− と + を使うか、1、5、10、25、100 をタップします。UUID は 1 つずつ独立に作られ、この規模での衝突は現実には起こりません（衝突が 1 つでも起きる確率が 50% になるには、v4 の UUID が約 2^61 個必要です）。
+3. <strong>書式を選ぶ</strong>：ハイフン付き（`xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx`）が標準です。「詳細設定」で、ハイフンを取り除く、大文字にする、波括弧で囲む（`\{...\}`）、`urn:uuid:` を先頭に付ける、といった変更ができます。
+4. <strong>生成ボタンをクリックする</strong>：v4 では `crypto.randomUUID()`（現在のすべてのブラウザーで使用可能）を呼び出します。使えない場合は、`crypto.getRandomValues()` で得た値のバージョンとバリアントのビットを書き換えます。v7 では、RFC 9562 の構成どおりに日時とランダムなバイトを組み合わせます。
+5. <strong>コピーまたはダウンロード</strong>：UUID にはそれぞれ「コピー」ボタンがあります。まとめて作ったときは、「すべてコピー」で 1 行に 1 つずつクリップボードに入り、ダウンロードすると同じ一覧が `.txt` ファイルで保存されます。
+
+## 例
+
+<p><strong>入力：</strong> <bdi lang="en" dir="ltr" translate="no">{"Version: v4, quantity: 1"}</bdi></p>
+
+<p><strong>出力：</strong> <bdi lang="en" dir="ltr" translate="no">{"a8f5f167-7a8c-4b9e-8f1a-3e7d2c9b4f8a"}</bdi></p>
+
+---
+
+<p><strong>入力：</strong> <bdi lang="en" dir="ltr" translate="no">{"Version: v7, quantity: 3"}</bdi></p>
+
+<strong>出力：</strong>
+
+<pre className="typedSample" lang="en" dir="ltr" translate="no">{"018d4a3a-5f00-7b6f-9c4d-...\n018d4a3a-5f00-7c2d-8a3e-...\n018d4a3a-5f00-7e1a-bf67-..."}</pre>
+
+## よくある質問
+
+<details>
+<summary><strong>どのバージョンの UUID を使えばよいですか？</strong></summary>
+
+たいていの場合、使っている環境が対応していれば v7（インデックスの局所性がよく、自然に並ぶ）、そうでなければ v4 です。このツールで作れるのは、この 2 つと Nil です。ほかで作る場合、v1 は生成した機器の MAC アドレスが漏れることがあるので避けてください。v3/v5 は名前をもとにした方式で、名前空間から毎回同じ UUID を作りたいときにだけ役立ちます。
+
+</details>
+
+<details>
+<summary><strong>2 つの UUID が同じになることはありますか？</strong></summary>
+
+理論上はありますが、現実にはありません。v4 の UUID が 10 億個あるとき、衝突する確率はおよそ 10^19 分の 1 です。
+
+</details>
+
+<details>
+<summary><strong>UUID は秘密の値として使えますか？</strong></summary>
+
+状況によります。v4 の UUID には 122 ビットの乱数があり、推測は困難です。残りのセキュリティ設計がそれを前提にしているなら、セッショントークンとしても使えます。ただし v1、v3、v5、v7 は一部を予測できるので、秘密の値として扱わないでください。
+
+</details>
+
+<details>
+<summary><strong>データベースのキーには、なぜ v4 より v7 がよいのですか？</strong></summary>
+
+v7 は日時で始まるので、行がほぼ時刻順に挿入されます。これは B-tree のページ構成に合っていて、PostgreSQL/MySQL のインデックスの断片化が大幅に減ります。v4 はランダムな位置に挿入されるため、ページ分割が絶えず起こります。
+
+</details>
+
+<details>
+<summary><strong>UUID をまとめて生成するには、どうすればよいですか？</strong></summary>
+
+数の欄に 1,000 までの数を入力し、生成ボタンを押します。UUID が 1 行に 1 つずつ表示され、コピーするか `.txt` ファイルで保存できます。1,000 個を超える場合は、繰り返すか、コマンドラインのツールを使ってください。
+
+</details>
+
+<details>
+<summary><strong>UUID は自分のデバイスで作られますか？</strong></summary>
+
+はい。ブラウザーの Web Crypto API で作られ、サーバーには 1 つも送信されません。
+
+</details>
+
+## ヒント
+
+- v4 を使う特別な理由がなければ、v7 を選びましょう。データベースのインデックスへの負担が少なくなります。唯一の難点は、v7 の ID から作成日時がわかることです。
+- セッショントークンには、UUID より長い暗号学的に安全な乱数のトークン（32 バイト以上）を使ってください。UUID はバージョンとバリアントのビットが固定されているため、エントロピーは 122 ビットしかありません。
+- テストデータを作るときは、UUID を一度だけ生成し、テスト用のデータとしてコミットしておきましょう。実行のたびに UUID が変わると、テストを再現できません。
+- UUID の書式は、コード全体でそろえてください（いつも小文字、いつもハイフン付き）。書式が混ざると、大文字と小文字を区別する比較で一致しなくなります。
+
+## 今すぐ試す
+
+<strong>[https://ztools.zaions.com/ja/uuid-generator](https://ztools.zaions.com/ja/uuid-generator)</strong>でUUID ジェネレーターを開いて使います。
+
+[ツールを開く ↗](https://ztools.zaions.com/ja/uuid-generator)
+
+---
+
+<small>最終更新：2026-12-26 · 執筆：ZTools チーム · [このページを GitHub で編集](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/ja/docusaurus-plugin-content-docs/current/tools/generator/uuid-generator.mdx)</small>

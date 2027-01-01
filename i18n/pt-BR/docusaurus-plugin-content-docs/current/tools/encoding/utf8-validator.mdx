@@ -1,0 +1,117 @@
+---
+id: utf8-validator
+title: "Validador de UTF-8 — confira a codificação, grátis online"
+description: "Valide a codificação UTF-8 de texto, hex ou bytes com escape. Ache sequências inválidas e um BOM e veja o byte exato que quebra a regra, com o motivo."
+sidebar_label: "Validador de UTF-8"
+keywords:
+  - "utf-8 validator online"
+  - "check utf8 encoding"
+  - "detect mojibake"
+  - "utf8 byte validator"
+  - "utf-8 bom check"
+last_update:
+  date: 2026-12-26
+  author: "Equipe do ZTools"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# Validador de UTF-8
+
+O UTF-8 é a codificação de texto dominante na web: é compatível com o ASCII, aceita todos os caracteres Unicode e tem largura variável (1 a 4 bytes por ponto de código). Bytes lidos com a codificação errada viram “mojibake” (texto embaralhado), e um UTF-8 inválido causa erro em parsers rigorosos (Python, Rust, parsers de JSON). O Validador de UTF-8 do ZTools confere se um texto, bytes hex ou bytes com escape, como \\xC3\\xA9, formam sequências UTF-8 válidas. Ele aponta o primeiro byte inválido, diz o motivo e detecta a marca de ordem dos bytes (BOM).
+
+<ToolCTA href="https://ztools.zaions.com/utf8-validator" toolName="Validador de UTF-8" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"O que é mojibake?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Texto embaralhado porque foi codificado de um jeito e decodificado de outro. “Ã©” é o que os dois bytes UTF-8 de “é” parecem quando são lidos como Latin-1. A visão dos bytes ajuda a entender o que houve.\"}},{\"@type\":\"Question\",\"name\":\"BOM: devo manter?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"No UTF-8, o BOM é opcional, e a maioria dos parsers modernos lida com ele. Alguns não: o Python o deixa no nome da primeira coluna de um CSV, a menos que você abra o arquivo como utf-8-sig. Na dúvida, tire.\"}},{\"@type\":\"Question\",\"name\":\"O que é uma codificação longa demais?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"É escrever um caractere em mais bytes do que ele precisa, como “/” (0x2F) em C0 AF. Alguns decodificadores antigos aceitavam isso, e atacantes escapavam das verificações de caminho. O padrão proíbe, e o validador aponta.\"}},{\"@type\":\"Question\",\"name\":\"E a privacidade?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Tudo no navegador.\"}}]}"}</script>
+</head>
+
+## Casos de uso
+
+### Investigar “mojibake” em texto coletado
+
+O texto mostra “Ã©” em vez de “é”. Cole-o, e a visão dos bytes traz C3 83 C2 A9: UTF-8 válido, mas codificado duas vezes, já que é sozinho é C3 A9.
+
+### Conferir os bytes de uma importação que falhou
+
+Uma importação para em um caractere ruim. Copie os bytes em volta dele em um visualizador hex, escolha “Bytes hex” e veja que byte quebra a regra.
+
+### Procurar um BOM (marca de ordem dos bytes)
+
+Algumas ferramentas põem um BOM UTF-8 (0xEF 0xBB 0xBF). A maioria dos parsers lida bem com ele; alguns travam. O validador mostra se há um.
+
+### Conferir se os bytes são texto
+
+Dados binários aleatórios raramente passam por UTF-8 válido. Cole um trecho em hex: um erro perto do começo sugere que não é texto UTF-8.
+
+## Como funciona
+
+1. <strong>Digite um texto ou bytes</strong> — O padrão é texto. Para bytes, escolha “Bytes hex” ou “Bytes com escape (\\xNN)” em “Interpretar entrada como”, nas Configurações avançadas, ou clique em um exemplo.
+2. <strong>Validação</strong> — Os bytes são percorridos um a um. Regras do UTF-8: ASCII (0xxxxxxx), 2 bytes (110xxxxx 10xxxxxx), 3 bytes, 4 bytes. Cada byte de continuação começa com 10.
+3. <strong>Problemas apontados</strong> — Bytes iniciais inválidos, bytes de continuação ausentes ou errados, codificações longas demais, substitutos e valores acima de U+10FFFF.
+4. <strong>Resultado na tela</strong> — Válido: número de bytes e de pontos de código, mais os primeiros 48 caracteres com os seus bytes. Inválido: posição do byte e motivo. “Copiar relatório” dá um resumo em texto.
+
+## Exemplos
+
+<p><strong>Entrada:</strong> <bdi lang="en" dir="ltr" translate="no">{"Hex \"C3 A9\" (é in UTF-8)"}</bdi></p>
+
+<p><strong>Saída:</strong> <bdi lang="en" dir="ltr" translate="no">{"Valid. 2 bytes, 1 code point: \"é\" (U+00E9)."}</bdi></p>
+
+---
+
+<p><strong>Entrada:</strong> <bdi lang="en" dir="ltr" translate="no">{"Hex \"E9\" (é in Latin-1)"}</bdi></p>
+
+<p><strong>Saída:</strong> <bdi lang="en" dir="ltr" translate="no">{"Invalid UTF-8: E9 starts a 3-byte sequence, and the input ends before the other two bytes. A lone E9 often means Latin-1 / Windows-1252."}</bdi></p>
+
+---
+
+<p><strong>Entrada:</strong> <bdi lang="en" dir="ltr" translate="no">{"Hex \"EF BB BF E2 9C 93\""}</bdi></p>
+
+<p><strong>Saída:</strong> <bdi lang="en" dir="ltr" translate="no">{"Valid UTF-8 with BOM (EF BB BF) prefix. The breakdown shows the BOM, then \"✓\"."}</bdi></p>
+
+## Perguntas frequentes
+
+<details>
+<summary><strong>O que é mojibake?</strong></summary>
+
+Texto embaralhado porque foi codificado de um jeito e decodificado de outro. “Ã©” é o que os dois bytes UTF-8 de “é” parecem quando são lidos como Latin-1. A visão dos bytes ajuda a entender o que houve.
+
+</details>
+
+<details>
+<summary><strong>BOM: devo manter?</strong></summary>
+
+No UTF-8, o BOM é opcional, e a maioria dos parsers modernos lida com ele. Alguns não: o Python o deixa no nome da primeira coluna de um CSV, a menos que você abra o arquivo como utf-8-sig. Na dúvida, tire.
+
+</details>
+
+<details>
+<summary><strong>O que é uma codificação longa demais?</strong></summary>
+
+É escrever um caractere em mais bytes do que ele precisa, como “/” (0x2F) em C0 AF. Alguns decodificadores antigos aceitavam isso, e atacantes escapavam das verificações de caminho. O padrão proíbe, e o validador aponta.
+
+</details>
+
+<details>
+<summary><strong>E a privacidade?</strong></summary>
+
+Tudo no navegador.
+
+</details>
+
+## Dicas
+
+- Ao investigar “mojibake”, a sequência costuma ser: codificação de origem → decodificada por engano como X → recodificada como Y. Compare os bytes com os do caractere certo para ver que etapa falhou.
+- Tire sempre o BOM ao juntar arquivos UTF-8: um BOM no meio do arquivo fica lá como caractere invisível.
+- Em envios de usuários, valide antes de processar. Recuse UTF-8 inválido logo na entrada, não lá no fundo do pipeline.
+- Para que ida e volta deem o mesmo texto, use um decodificador UTF-8 rigoroso (sem formas longas demais, sem substitutos), como pede a RFC 3629.
+
+## Testar agora
+
+Abra Validador de UTF-8 em <strong>[https://ztools.zaions.com/pt-BR/utf8-validator](https://ztools.zaions.com/pt-BR/utf8-validator)</strong> para usar a ferramenta.
+
+[Abrir a ferramenta ↗](https://ztools.zaions.com/pt-BR/utf8-validator)
+
+---
+
+<small>Última atualização: 2026-12-26 · Autoria: Equipe do ZTools · [Editar esta página no GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/pt-BR/docusaurus-plugin-content-docs/current/tools/encoding/utf8-validator.mdx)</small>

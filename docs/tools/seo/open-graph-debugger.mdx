@@ -1,25 +1,25 @@
 ---
 id: open-graph-debugger
-title: "Open Graph Debugger — Facebook, LinkedIn, Slack Previews"
-description: "Debug Open Graph tags. See exactly how Facebook, LinkedIn, Slack, Discord, and WhatsApp will render your link preview. Image-size warnings. Free."
+title: "Open Graph Debugger — Check og Tags and Preview the Card"
+description: "Debug Open Graph tags from pasted HTML or a URL: missing og:image, relative links, name= instead of property=, image size, plus a preview of the share card."
 sidebar_label: "Open Graph Debugger"
 keywords:
   - "open graph debugger"
   - "og tag tester"
   - "facebook preview debugger"
   - "linkedin preview tester"
-  - "slack unfurl tester"
+  - "og image checker"
   - "free open graph tool"
 last_update:
-  date: 2026-05-05
-  author: The ZTools team
+  date: 2026-12-26
+  author: "The ZTools team"
 ---
 
 import ToolCTA from '@site/src/components/ToolCTA';
 
 # Open Graph Debugger
 
-An Open Graph debugger fetches a URL, parses every `og:*` and related meta tag, and renders the resulting link preview as it would appear in Facebook, LinkedIn, Slack, Discord, WhatsApp, and iMessage. The ZTools Open Graph Debugger covers the full OG vocabulary (og:title, og:description, og:image, og:image:width/height, og:type, og:url, og:site_name, og:locale, plus article:published_time and product:price for typed objects), validates image dimensions against each platform's recommended size, and flags every common mistake that breaks shares.
+An Open Graph debugger reads a page's `og:*` meta tags and shows what a shared link will be built from. The ZTools Open Graph Debugger checks the four required tags (og:title, og:type, og:image, og:url), the recommended ones (og:description, og:site_name, og:locale) and the declared image width, height and alt text, then gives a score out of 100. It lists every related tag it finds, including article: and product: ones, and draws a share card like those on Facebook and LinkedIn. Paste the HTML, or sign in to fetch a public URL.
 
 <ToolCTA href="https://ztools.zaions.com/open-graph-debugger" toolName="Open Graph Debugger" kind="browser" />
 
@@ -27,79 +27,79 @@ An Open Graph debugger fetches a URL, parses every `og:*` and related meta tag, 
 
 ### Confirming a new page's social preview before announcing
 
-Before tweeting a new article, paste the URL into the debugger. See exactly the image, title, and description that recipients will see — fix anything wrong before the announcement instead of after.
+Before sharing a new article, fetch its URL. See the image, title and description that the share card will use, and fix anything wrong before the announcement instead of after.
 
 ### Diagnosing why a Slack share shows the wrong image
 
-Slack caches OG previews aggressively. The debugger shows the live OG tags AND a "force re-fetch" hint for Slack to bust the cache.
+Slack, like other apps, keeps a copy of a link's preview for a while. The debugger shows the tags in the page right now: if they are correct here, the old image is a cached one; if not, you have found the bug.
 
-### Verifying og:image dimensions match recommendations
+### Checking the declared og:image size
 
-1200×630 is the universal recommendation; smaller images get cropped or padded; under 200×200 may not render at all on Facebook. The debugger flags every dimension issue with the platform-specific rule.
+1200×630 is the usual recommendation, and Facebook needs at least 200×200. The debugger reads `og:image:width` and `og:image:height`, shows the ratio, and warns when they are missing or too small. It does not measure the image file itself.
 
 ### Auditing OG coverage across a batch of pages
 
-Run several URLs; spot which ones have missing or weak OG. Often the gap is one CMS template that omits og:image — fix once, lift all instances.
+Run several URLs one after the other and spot which ones have missing or weak OG. Often the gap is one CMS template that omits og:image — fix it once and every page improves.
 
 ## How it works
 
-1. **Enter a URL** — Public HTTP/HTTPS URL. The tool fetches and parses the page `&lt;head&gt;`.
-2. **All OG and related tags are extracted** — og:title, og:description, og:image, og:image:width/height, og:type, og:url, og:site_name, og:locale, plus type-specific fields (article:author, product:price, etc.).
-3. **Image is fetched and validated** — Dimensions, aspect ratio, file size, format, accessibility (200 OK, no auth required). Each platform's ideal vs actual is shown.
-4. **Per-platform preview rendered** — Facebook (1200×630), LinkedIn (1200×627), Twitter (depends on twitter:card type), Slack (large + compact unfurls), Discord, WhatsApp.
-5. **Issues listed with fixes** — Missing tags, undersized images, cross-protocol mismatches (HTTP image on HTTPS page), unreachable images.
+1. <strong>Paste HTML or fetch a URL</strong> — Paste the page source, or enter a public address. Fetching goes through our server and needs a free sign-in. JavaScript is not run.
+2. <strong>All OG and related tags are extracted</strong> — Every `og:`, `article:`, `product:`, `fb:`, `book:`, `profile:`, `music:` and `video:` tag appears in a table with its value, and tags written with `name=` instead of `property=` are marked.
+3. <strong>Required and recommended tags are checked</strong> — Missing or empty tags, duplicates, relative or http:// addresses, a title over 90 or a description over 200 characters, and a badly written locale are all reported.
+4. <strong>The share card is drawn</strong> — One card in the style of Facebook and LinkedIn, using your real og:image. If the image cannot be loaded, the card says so. Slack, Discord and WhatsApp read the same tags but lay them out their own way.
+5. <strong>Copy or download the report</strong> — "Only show issues" hides what passed. The report is a text file with the score, every check and every tag found.
 
 ## Examples
 
-**Input:** https://example.com/blog/post (og:title, og:description, og:image 1200×630)
+<strong>Input:</strong> A page with only og:title, og:description and an https og:image
 
-**Output:** Facebook preview: large card with image. LinkedIn: same. Slack: large unfurl. All platforms: correct.
+<strong>Output:</strong> Score 56/100 — 3 present, 4 warnings, 2 missing: og:type and og:url are missing; og:site_name, og:locale, image size and image alt are not set.
 
 ---
 
-**Input:** https://example.com/page (og:image is 600×400)
+<strong>Input:</strong> All tags set, but og:image:width and og:image:height are both 180
 
-**Output:** WARN: og:image undersized. Facebook will crop. LinkedIn will pad. Recommend 1200×630.
+<strong>Output:</strong> Score 94/100 — 1 warning: 180×180 (1.00:1) — Facebook needs at least 200×200; 1200×630 is recommended.
 
 ## Frequently asked questions
 
 <details>
-<summary>**What's the recommended og:image size?**</summary>
+<summary><strong>What's the recommended og:image size?</strong></summary>
 
 1200×630 (1.91:1 aspect ratio) is the universal recommendation that works on Facebook, LinkedIn, Slack, Discord, and Twitter (when paired with twitter:card summary_large_image). Going larger is fine; going smaller risks crops or padding.
 
 </details>
 
 <details>
-<summary>**Why does my Slack/Facebook preview show the wrong image?**</summary>
+<summary><strong>Why does my Slack/Facebook preview show the wrong image?</strong></summary>
 
-Cache. Both platforms aggressively cache OG previews. Use Facebook's Sharing Debugger ("Scrape Again" button) and Slack's `unfurl debug` command to force a re-fetch.
+Cache. Platforms store a link's preview after the first share. For Facebook, open the Sharing Debugger and press "Scrape Again"; LinkedIn's Post Inspector refreshes LinkedIn's copy. Slack has no public refresh button, but its copy expires on its own.
 
 </details>
 
 <details>
-<summary>**Do I need both Open Graph and Twitter Cards?**</summary>
+<summary><strong>Do I need both Open Graph and Twitter Cards?</strong></summary>
 
 OG covers Facebook, LinkedIn, Slack, Discord, WhatsApp, iMessage — and Twitter as fallback. Add twitter:card overrides only when you want Twitter-specific styling (summary_large_image, app card, player card).
 
 </details>
 
 <details>
-<summary>**Can I have different OG images per page?**</summary>
+<summary><strong>Can I have different OG images per page?</strong></summary>
 
-Yes — and you should. A unique og:image per article (often featuring the article's topic or author) outperforms a generic site-wide image for click-through.
-
-</details>
-
-<details>
-<summary>**Does og:image need to be HTTPS?**</summary>
-
-Strongly recommended. HTTP og:image on an HTTPS page causes mixed-content issues; many platforms refuse to render. Always serve OG images over HTTPS.
+Yes — and you should. An image that shows the article's topic or author tells people more than the same site-wide banner on every link.
 
 </details>
 
 <details>
-<summary>**How do I generate og:images at scale?**</summary>
+<summary><strong>Does og:image need to be HTTPS?</strong></summary>
+
+Strongly recommended. An http:// image may not be shown in previews on secure pages, and the debugger warns about it. Always serve OG images over HTTPS.
+
+</details>
+
+<details>
+<summary><strong>How do I generate og:images at scale?</strong></summary>
 
 Use Vercel OG, Cloudinary, or a self-hosted Satori-based generator that templates an image per page from the page title and metadata.
 
@@ -107,17 +107,17 @@ Use Vercel OG, Cloudinary, or a self-hosted Satori-based generator that template
 
 ## Tips
 
-- Default to a 1200×630 og:image — works everywhere.
+- Default to a 1200×630 og:image — it suits Facebook, LinkedIn and X's large card.
 - Always set absolute og:url — relative URLs break LinkedIn previews.
-- Test every important page in the debugger; cache both Facebook and Slack after deploys.
+- Check important pages after each deploy, then refresh the preview in Facebook's and LinkedIn's own debuggers.
 - Generate per-page og:images at build time using templated rendering (Vercel OG / Satori).
 
 ## Try it now
 
-Open Open Graph Debugger at **[https://ztools.zaions.com/open-graph-debugger](https://ztools.zaions.com/open-graph-debugger)** to use the tool.
+Open Open Graph Debugger at <strong>[https://ztools.zaions.com/open-graph-debugger](https://ztools.zaions.com/open-graph-debugger)</strong> to use the tool.
 
 [Open the tool ↗](https://ztools.zaions.com/open-graph-debugger)
 
 ---
 
-*Last updated: 2026-05-05 · Author: The ZTools team · [Edit this page on GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/docs/tools/seo/open-graph-debugger.mdx)*
+<small>Last updated: 2026-12-26 · Author: The ZTools team · [Edit this page on GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/docs/tools/seo/open-graph-debugger.mdx)</small>

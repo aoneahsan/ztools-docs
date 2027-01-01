@@ -1,0 +1,136 @@
+---
+id: hmac-generator
+title: "Generador de HMAC en línea: SHA-256, SHA-512, SHA-1 y más"
+description: "Genera una firma HMAC a partir de un mensaje y una clave secreta con SHA-256, SHA-512 y siete hashes más, en hex, Base64 o Base64 URL. En tu navegador."
+sidebar_label: "Generador de HMAC"
+keywords:
+  - "hmac generator"
+  - "hmac sha256 online"
+  - "hmac sha512"
+  - "generate hmac signature"
+  - "webhook signature verify"
+  - "hmac base64"
+  - "api request signing"
+  - "hmac sha1"
+last_update:
+  date: 2026-12-27
+  author: "El equipo de ZTools"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# Generador de HMAC
+
+Un generador de HMAC produce un código de autenticación de mensajes basado en hash (HMAC, por sus siglas en inglés): una firma calculada con un mensaje *y* una clave secreta compartida. Demuestra a la vez que el mensaje no se alteró y que vino de alguien que tiene esa clave. El Generador de HMAC de ZTools funciona en tu navegador (con Web Crypto y la biblioteca noble-hashes) y admite nueve algoritmos: HMAC-SHA256, SHA512, SHA384, SHA1, SHA224, SHA3-256, SHA3-512, MD5 y RIPEMD160. El resultado puede salir en hexadecimal, Base64 o Base64 URL, para que coincida con la codificación que espera la API con la que trabajas. Ni el mensaje ni la clave salen de tu navegador.
+
+<ToolCTA href="https://ztools.zaions.com/hmac-generator" toolName="Generador de HMAC" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"¿Qué diferencia hay entre un HMAC y un hash simple?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Un hash simple depende solo del mensaje, así que cualquiera puede calcularlo. Un HMAC depende también de una clave secreta, así que solo quienes la tienen pueden generarlo o verificarlo. Por eso sirve para autenticar y no solo para comprobar la integridad.\"}},{\"@type\":\"Question\",\"name\":\"¿Se envían mi clave y mi mensaje a un servidor?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"No. El código que calcula los hashes viene incluido en la página y todo se calcula en tu navegador. Generar una firma no hace ninguna solicitud de red.\"}},{\"@type\":\"Question\",\"name\":\"¿Por qué mi firma no coincide con la del encabezado del webhook?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Lo habitual es que los bytes del mensaje sean distintos. Firma el cuerpo de la solicitud exactamente como llegó: interpretar el JSON y volver a serializarlo cambia los espacios y el orden de las claves y, por lo tanto, la firma. Revisa también la codificación y cualquier prefijo que el servicio agregue al valor del encabezado.\"}},{\"@type\":\"Question\",\"name\":\"¿Es seguro usar HMAC-MD5 o HMAC-SHA1?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"MD5 y SHA-1 están rotos en cuanto a resistencia a colisiones. Los HMAC construidos sobre ellos han aguantado mejor que los hashes solos, pero no hay ninguna razón para elegirlos en algo nuevo. Están aquí porque hay sistemas que todavía los usan y a veces tienes que ser compatible con ellos. Para trabajos nuevos, usa SHA-256 o uno más fuerte.\"}},{\"@type\":\"Question\",\"name\":\"¿Cuándo uso Base64 URL en lugar de Base64?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Cuando la firma viaja en una URL o en un JWT. Base64 URL usa “-” y “_” en lugar de “+” y “/” y elimina el relleno, así que el valor resiste sin escaparlo dentro de una cadena de consulta o un segmento de ruta.\"}},{\"@type\":\"Question\",\"name\":\"¿La clave necesita una longitud concreta?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"No. HMAC acepta una clave de cualquier longitud: internamente rellena las cortas y calcula el hash de las demasiado largas. Para uso real, una meta razonable es una clave al menos tan larga como la salida del hash.\"}},{\"@type\":\"Question\",\"name\":\"¿Puedo comparar firmas con una comparación normal de cadenas?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"En código de producción, no. Usa una comparación en tiempo constante para que las diferencias de tiempo no filtren información sobre el valor esperado. Comparar a ojo en esta página está bien; comparar con == en un handler de solicitudes, no.\"}}]}"}</script>
+</head>
+
+## Casos de uso
+
+### Verificar la firma de un webhook entrante
+
+La mayoría de los servicios de webhooks firman cada payload con un secreto compartido y envían el resultado en un encabezado. Cuando tu handler rechace una entrega, pega aquí el cuerpo de la solicitud sin procesar y tu secreto de firma para calcular tú la firma esperada, y compárala con el encabezado. Si coinciden, busca el error en tu código de verificación; si no, revisa el secreto y el payload que capturaste.
+
+### Firmar una solicitud de API durante el desarrollo
+
+Las API que se autentican con solicitudes firmadas necesitan un HMAC de una cadena canónica con el método, la ruta, la marca de tiempo y el cuerpo. Si generas esa firma a mano, puedes armar una solicitud que funcione en curl o Postman antes de escribir una línea de código de firma. Así separas “mi firma está mal” de “mi solicitud está mal”.
+
+### Igualar otra implementación byte por byte
+
+Dos implementaciones de HMAC que no coinciden suelen diferir en la codificación y no en el algoritmo. Poder cambiar entre hexadecimal, Base64 y Base64 URL con el mismo mensaje y la misma clave aísla esa diferencia en segundos, sin ir probando a ciegas en el código.
+
+### Revisar una firma después de rotar el secreto
+
+Después de rotar un secreto de firma, confirma que un payload de ejemplo da la firma que espera el receptor con la clave nueva, antes de descubrir la diferencia por entregas fallidas en producción.
+
+## Cómo funciona
+
+1. <strong>Elige el algoritmo</strong>: Elige HMAC-SHA256, SHA512, SHA384, SHA1, SHA224, SHA3-256, SHA3-512, MD5 o RIPEMD160. SHA-256 es una opción común en las API modernas. Usa el mismo que la otra parte, porque cada uno da un valor distinto.
+2. <strong>Escribe la clave secreta</strong>: Pega el secreto compartido. Se lee como texto simple, así que un secreto en hexadecimal o Base64 no se decodifica antes. Solo se usa para calcular el HMAC en tu navegador y nunca se transmite.
+3. <strong>Escribe el mensaje</strong>: Pega los bytes exactos que se firman: en un webhook, es el cuerpo de la solicitud sin procesar, antes de interpretar el JSON o volver a serializarlo.
+4. <strong>Elige la codificación del resultado</strong>: Selecciona hexadecimal, Base64 o Base64 URL según el formato que use el otro sistema. La misma firma se ve completamente distinta en cada uno.
+5. <strong>Copia y compara</strong>: La firma aparece en cuanto los dos campos tienen texto y se actualiza mientras escribes. Cópiala y compárala con el valor que recibiste, carácter por carácter.
+
+## Ejemplos
+
+<p><strong>Entrada:</strong> <bdi lang="en" dir="ltr" translate="no">{"Algorithm: HMAC-SHA256 · Key: \"key\" · Message: \"The quick brown fox jumps over the lazy dog\""}</bdi></p>
+
+<p><strong>Resultado:</strong> <bdi lang="en" dir="ltr" translate="no">{"f7bc83f430538424b13298e6aa6fb143ef4d59a14946175997479dbc2d1a3cd8"}</bdi></p>
+
+---
+
+<p><strong>Entrada:</strong> <bdi lang="en" dir="ltr" translate="no">{"The same key and message, output switched from hex to Base64"}</bdi></p>
+
+<p><strong>Resultado:</strong> <bdi lang="en" dir="ltr" translate="no">{"97yD9DBThCSxMpjmqm+xQ+9NWaFJRhdZl0edvC0aPNg="}</bdi></p>
+
+## Preguntas frecuentes
+
+<details>
+<summary><strong>¿Qué diferencia hay entre un HMAC y un hash simple?</strong></summary>
+
+Un hash simple depende solo del mensaje, así que cualquiera puede calcularlo. Un HMAC depende también de una clave secreta, así que solo quienes la tienen pueden generarlo o verificarlo. Por eso sirve para autenticar y no solo para comprobar la integridad.
+
+</details>
+
+<details>
+<summary><strong>¿Se envían mi clave y mi mensaje a un servidor?</strong></summary>
+
+No. El código que calcula los hashes viene incluido en la página y todo se calcula en tu navegador. Generar una firma no hace ninguna solicitud de red.
+
+</details>
+
+<details>
+<summary><strong>¿Por qué mi firma no coincide con la del encabezado del webhook?</strong></summary>
+
+Lo habitual es que los bytes del mensaje sean distintos. Firma el cuerpo de la solicitud exactamente como llegó: interpretar el JSON y volver a serializarlo cambia los espacios y el orden de las claves y, por lo tanto, la firma. Revisa también la codificación y cualquier prefijo que el servicio agregue al valor del encabezado.
+
+</details>
+
+<details>
+<summary><strong>¿Es seguro usar HMAC-MD5 o HMAC-SHA1?</strong></summary>
+
+MD5 y SHA-1 están rotos en cuanto a resistencia a colisiones. Los HMAC construidos sobre ellos han aguantado mejor que los hashes solos, pero no hay ninguna razón para elegirlos en algo nuevo. Están aquí porque hay sistemas que todavía los usan y a veces tienes que ser compatible con ellos. Para trabajos nuevos, usa SHA-256 o uno más fuerte.
+
+</details>
+
+<details>
+<summary><strong>¿Cuándo uso Base64 URL en lugar de Base64?</strong></summary>
+
+Cuando la firma viaja en una URL o en un JWT. Base64 URL usa “-” y “_” en lugar de “+” y “/” y elimina el relleno, así que el valor resiste sin escaparlo dentro de una cadena de consulta o un segmento de ruta.
+
+</details>
+
+<details>
+<summary><strong>¿La clave necesita una longitud concreta?</strong></summary>
+
+No. HMAC acepta una clave de cualquier longitud: internamente rellena las cortas y calcula el hash de las demasiado largas. Para uso real, una meta razonable es una clave al menos tan larga como la salida del hash.
+
+</details>
+
+<details>
+<summary><strong>¿Puedo comparar firmas con una comparación normal de cadenas?</strong></summary>
+
+En código de producción, no. Usa una comparación en tiempo constante para que las diferencias de tiempo no filtren información sobre el valor esperado. Comparar a ojo en esta página está bien; comparar con == en un handler de solicitudes, no.
+
+</details>
+
+## Consejos
+
+- Empieza con el ejemplo publicado de HMAC-SHA256 de más arriba para confirmar que la herramienta coincide con tu implementación, antes de depurar tu propia clave y tu mensaje.
+- Al depurar un webhook, firma siempre el cuerpo sin procesar: captúralo antes de que algún middleware lo interprete.
+- Si la firma es correcta y la verificación sigue fallando, comprueba si el servicio antepone el nombre del algoritmo al valor del encabezado.
+- Cambia de codificación antes de suponer que el algoritmo está mal: confundir hexadecimal con Base64 es fácil y suele pasarse por alto.
+
+## Probar ahora
+
+Abre Generador de HMAC en <strong>[https://ztools.zaions.com/es/hmac-generator](https://ztools.zaions.com/es/hmac-generator)</strong> para usar la herramienta.
+
+[Abrir la herramienta ↗](https://ztools.zaions.com/es/hmac-generator)
+
+---
+
+<small>Última actualización: 2026-12-27 · Autor: El equipo de ZTools · [Editar esta página en GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/es/docusaurus-plugin-content-docs/current/tools/developer/hmac-generator.mdx)</small>

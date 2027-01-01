@@ -1,0 +1,137 @@
+---
+id: fake-data
+title: "虚拟数据生成器：姓名、邮箱、地址、JSON、SQL"
+description: "生成逼真的虚拟数据：姓名、邮箱、电话、地址、公司、日期。导出为 JSON、CSV 或 SQL INSERT，用来填充测试数据库或演示。"
+sidebar_label: "虚拟数据生成器"
+keywords:
+  - "fake data generator"
+  - "mock data generator"
+  - "seed database"
+  - "test data generator"
+  - "json mock data"
+  - "csv mock data"
+  - "faker"
+last_update:
+  date: 2026-12-27
+  author: "ZTools 团队"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# 虚拟数据生成器
+
+虚拟数据生成器生成看起来真实、实际上是合成的记录：姓名、邮箱、电话、邮寄地址、公司、出生日期、商品、交易。用它填充开发数据库、测试表单、制作演示、做压力测试，就不必动用真实的个人数据，也不会有违反 GDPR / HIPAA 的风险。ZTools 虚拟数据生成器能生成五种记录（人物、用户账号、商品、公司、交易），一次最多 100 条，写成 JSON、CSV 或 SQL INSERT 语句。填入一个种子数字，就能再次得到同样的数据集。一切都在你的浏览器中完成，不会向服务器发送任何内容。
+
+<ToolCTA href="https://ztools.zaions.com/dummy-data" toolName="虚拟数据生成器" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"这些数据真的是假的吗？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"开源库 Faker 从自带的词表中随机挑选姓名、街道和城市。邮箱以 example.com、example.net 或 example.org 结尾，这些域名专门留作示例，所以不会发到真人手里。电话号码仍可能碰巧与真实号码相同，因此绝不要拨打或发短信。\"}},{\"@type\":\"Question\",\"name\":\"能按我所在国家的电话格式生成吗？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"不能。电话、州和邮政编码按美国格式，国家字段则是随机国家。需要其他国家的，请在导出后修改那几列。\"}},{\"@type\":\"Question\",\"name\":\"邮箱会重复吗？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"最多只有 100 条，几乎不会，不过工具不做检查。每条记录还有自己的 UUID，请用它作键。\"}},{\"@type\":\"Question\",\"name\":\"能生成 IBAN 或信用卡号吗？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"这里不能。交易记录含有随机账号和货币代码。其他的请使用“虚假 IBAN 生成器”和“信用卡测试卡号生成器”。\"}},{\"@type\":\"Question\",\"name\":\"能再次得到同样的数据吗？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"能。在“高级设置”中设定种子，并把它与类型、数量一起记下来。在任何电脑上输入同样的三项，都会得到同样的记录。\"}},{\"@type\":\"Question\",\"name\":\"符合 GDPR / HIPAA 的要求吗？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"符合，记录是编造的，不取自任何人的数据。不过，截图或演示中使用的样本，请确认它确实来自这个工具，而不是来自真实的导出文件。\"}}]}"}</script>
+</head>
+
+## 适用场景
+
+### 填充开发数据库
+
+空表里总得有几行数据才看得出效果。选择“人物”，数量设为 100，选择 SQL，输入表名，再在 psql 或 mysql 中运行 INSERT 语句。
+
+### 表单测试和演示
+
+手动测试需要像样的输入。生成 50 行，在多轮回归测试中反复使用。电话和邮政编码按美国格式，其他国家的请手动加几条。
+
+### 前端模拟数据
+
+API 还没做好，界面就要先设计。导出为 JSON，作为测试数据导入 React 应用。
+
+### 保护隐私的演示
+
+公开演示内部 CRM 时，不能使用真实的客户姓名。把真实数据换成合成的对应内容。
+
+## 工作原理
+
+1. <strong>选择数据类型</strong>：人物、用户账号、商品、公司或交易。每种都有固定的字段，列在按钮下方：“人物”有 ID、名和姓、邮箱、电话、头像链接、出生日期和地址。
+2. <strong>设置数量</strong>：1 到 100 条。更改类型或数量后，新记录立即出现。
+3. <strong>需要重现时固定种子</strong>：在“高级设置”中输入一个数字，例如 42。种子、类型和数量都相同，得到的记录就始终相同，包括日期。
+4. <strong>选择输出格式</strong>：JSON（美化或单行）、CSV，或使用你自己表名的 SQL INSERT。切换格式时记录不变。
+5. <strong>复制或下载</strong>：复制输出，或保存为 .json、.csv 或 .sql 文件。不会上传任何内容。
+
+## 示例
+
+<p><strong>输入：</strong> <bdi lang="en" dir="ltr" translate="no">{"Product, 1 record, CSV, seed 42"}</bdi></p>
+
+<strong>输出：</strong>
+
+<pre className="typedSample" lang="en" dir="ltr" translate="no">{"id,name,description,price,category,material,color,inStock,rating,reviews\n5fb9220d-9b0f-4d32-a248-6492457c3890,Ergonomic Aluminum Towels,\"Paucek, Kunze and Gerlach's most advanced Pizza technology increases miserly capabilities\",547.11,Outdoors,Wooden,turquoise,false,4.7,88"}</pre>
+
+---
+
+<p><strong>输入：</strong> <bdi lang="en" dir="ltr" translate="no">{"Transaction, 100 records, SQL, table seed_payments"}</bdi></p>
+
+<p><strong>输出：</strong> <bdi lang="en" dir="ltr" translate="no">{"INSERT INTO seed_payments (id, amount, currency, transactionType, account, date, description, status) VALUES (...); — 100 statements, one per line"}</bdi></p>
+
+---
+
+<p><strong>输入：</strong> <bdi lang="en" dir="ltr" translate="no">{"User account, 10 records, JSON"}</bdi></p>
+
+<p><strong>输出：</strong> <bdi lang="en" dir="ltr" translate="no">{"A pretty-printed JSON array of 10 objects with username, email, password, last login, bio, job title and more"}</bdi></p>
+
+## 常见问题
+
+<details>
+<summary><strong>这些数据真的是假的吗？</strong></summary>
+
+开源库 Faker 从自带的词表中随机挑选姓名、街道和城市。邮箱以 example.com、example.net 或 example.org 结尾，这些域名专门留作示例，所以不会发到真人手里。电话号码仍可能碰巧与真实号码相同，因此绝不要拨打或发短信。
+
+</details>
+
+<details>
+<summary><strong>能按我所在国家的电话格式生成吗？</strong></summary>
+
+不能。电话、州和邮政编码按美国格式，国家字段则是随机国家。需要其他国家的，请在导出后修改那几列。
+
+</details>
+
+<details>
+<summary><strong>邮箱会重复吗？</strong></summary>
+
+最多只有 100 条，几乎不会，不过工具不做检查。每条记录还有自己的 UUID，请用它作键。
+
+</details>
+
+<details>
+<summary><strong>能生成 IBAN 或信用卡号吗？</strong></summary>
+
+这里不能。交易记录含有随机账号和货币代码。其他的请使用“虚假 IBAN 生成器”和“信用卡测试卡号生成器”。
+
+</details>
+
+<details>
+<summary><strong>能再次得到同样的数据吗？</strong></summary>
+
+能。在“高级设置”中设定种子，并把它与类型、数量一起记下来。在任何电脑上输入同样的三项，都会得到同样的记录。
+
+</details>
+
+<details>
+<summary><strong>符合 GDPR / HIPAA 的要求吗？</strong></summary>
+
+符合，记录是编造的，不取自任何人的数据。不过，截图或演示中使用的样本，请确认它确实来自这个工具，而不是来自真实的导出文件。
+
+</details>
+
+## 技巧
+
+- 把种子、类型和数量写进仓库，任何开发者都能生成同样的数据集。
+- 使用 SQL INSERT 时，给测试表起一致的名称（例如 seed_users），以后容易删除。
+- 做界面演示时，JSON 最容易导入 React 测试数据文件。
+- 手动加几行不规则的数据（带重音的姓名、外国邮政编码、很长的街道名）：太整齐的美国格式数据会掩盖验证错误。
+- 演示时设置种子，每次运行的截图都一样。
+
+## 立即试用
+
+前往 <strong>[https://ztools.zaions.com/zh-Hans/dummy-data](https://ztools.zaions.com/zh-Hans/dummy-data)</strong> 打开并使用“虚拟数据生成器”。
+
+[打开工具 ↗](https://ztools.zaions.com/zh-Hans/dummy-data)
+
+---
+
+<small>最近更新：2026-12-27 · 作者：ZTools 团队 · [在 GitHub 上编辑此页](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/zh-Hans/docusaurus-plugin-content-docs/current/tools/generator/fake-data.mdx)</small>

@@ -1,7 +1,7 @@
 ---
 id: html-to-markdown-converter
-title: "HTML to Markdown Converter — Clean, Lossless, Online (Free)"
-description: "Convert HTML to clean Markdown. Preserves headings, lists, links, images, code blocks, tables. Strips inline styles. 100% client-side. Ready for a README."
+title: "HTML to Markdown Converter — Tables, Lists and Code Blocks"
+description: "Convert HTML to clean Markdown. Preserves headings, lists, links, images, code blocks, tables. Strips inline styles. Runs in your browser, ready for a README."
 sidebar_label: "HTML to Markdown Converter"
 keywords:
   - "html to markdown"
@@ -12,15 +12,15 @@ keywords:
   - "free html markdown tool"
   - "turndown converter"
 last_update:
-  date: 2026-05-05
-  author: The ZTools team
+  date: 2026-12-26
+  author: "The ZTools team"
 ---
 
 import ToolCTA from '@site/src/components/ToolCTA';
 
 # HTML to Markdown Converter
 
-An HTML-to-Markdown converter parses HTML into a clean, portable Markdown document, preserving semantic structure (headings, paragraphs, lists, links, images, tables, code blocks, blockquotes) while stripping presentational artifacts (inline styles, font tags, class attributes). The ZTools HTML to Markdown tool uses a Turndown-style parser to produce CommonMark-compliant output suitable for GitHub READMEs, blog posts, documentation sites, or any system that consumes Markdown. Bidirectional companion: pair with our Markdown to HTML tool for round trips.
+An HTML-to-Markdown converter parses HTML into a clean, portable Markdown document, preserving semantic structure (headings, paragraphs, lists, links, images, tables, code blocks, blockquotes) while stripping presentational artifacts (inline styles, font tags, class attributes). The ZTools HTML to Markdown tool uses the Turndown library, with tables, strikethrough and task lists in GitHub style, for GitHub READMEs, blog posts, documentation sites, or any system that consumes Markdown. To go the other way, use our Markdown to HTML tool.
 
 <ToolCTA href="https://ztools.zaions.com/html-to-markdown-converter" toolName="HTML to Markdown Converter" kind="browser" />
 
@@ -28,15 +28,15 @@ An HTML-to-Markdown converter parses HTML into a clean, portable Markdown docume
 
 ### Migrating blog content from a CMS to a static site generator
 
-Export your old WordPress, Ghost, or Medium posts as HTML; convert each to Markdown, drop the resulting `.md` files into your Hugo, Jekyll, or Astro `content/` folder, and ship. The conversion preserves every heading, link, and image — no rewriting needed.
+Export your old WordPress, Ghost, or Medium posts as HTML; convert each to Markdown, drop the resulting `.md` files into your Hugo, Jekyll, or Astro `content/` folder, and ship. Headings, links and images come through. Embedded videos and widgets do not, so look over each post.
 
 ### Cleaning up rich-text-editor output for storage
 
-TinyMCE, Quill, and ProseMirror all output HTML laden with `&lt;span style="..."&gt;` and `&lt;font&gt;` tags. Convert to Markdown to strip the noise and store a clean, portable representation in your database.
+Rich-text editors, and text pasted into them from Word, often leave `&lt;span style="..."&gt;` and `&lt;font&gt;` tags behind. Convert to Markdown to strip the noise and store a clean, portable representation in your database.
 
 ### Turning a copy-pasted webpage into shareable text
 
-Copy an article from a website, paste the HTML source, get clean Markdown that renders consistently in Slack, Notion, GitHub Issues, or any Markdown-friendly tool.
+Copy an article from a website, paste the HTML source, get Markdown you can use in GitHub Issues, Notion or any other place that reads it. Slack has its own markup, so check it there.
 
 ### Producing readme files from documentation HTML
 
@@ -44,84 +44,85 @@ When a tool only generates HTML docs but you need a `README.md`, convert the rel
 
 ## How it works
 
-1. **Paste HTML into the input pane** — Full HTML documents or fragments both work. Drag-drop a `.html` file works too.
-2. **Click Convert** — A Turndown-style parser walks the HTML DOM and produces equivalent Markdown for every supported element.
-3. **Configure options** — Heading style (ATX `#` vs Setext `===`), bullet character (`-` vs `*`), code-block fence (``` vs indent), bold style (`**` vs `__`).
-4. **Review the output** — Side-by-side preview shows the rendered Markdown to confirm visual fidelity.
-5. **Copy or download** — Save as `.md` or paste into your CMS, README, or chat tool.
+1. <strong>Paste HTML into the input pane</strong> — Full HTML documents or fragments both work. There is no file upload, so copy the source. Load sample fills the box with an example.
+2. <strong>The Markdown appears as you type</strong> — Turndown goes through the HTML and writes the Markdown for each element. Scripts, styles and page metadata are left out.
+3. <strong>Configure options</strong> — Heading style (ATX `#` vs Setext `===`), bullet character (`-`, `*` or `+`), code blocks (fenced or indented), bold and italic markers, and inline or reference links. Tables, strikethrough and task lists can each be switched off.
+4. <strong>Review the output</strong> — The Markdown sits beside your HTML as plain text. To see it rendered, paste it into our Markdown to HTML tool and choose Preview.
+5. <strong>Copy or download</strong> — Save as `.md` or paste into your CMS, README, or chat tool.
 
 ## Examples
 
-**Input:** &lt;h1&gt;Hello&lt;/h1&gt;&lt;p&gt;This is &lt;strong&gt;bold&lt;/strong&gt; text.&lt;/p&gt;
+<strong>Input:</strong> &lt;h1&gt;Hello&lt;/h1&gt;&lt;p&gt;This is &lt;strong&gt;bold&lt;/strong&gt; text.&lt;/p&gt;
 
-**Output:** # Hello
+<strong>Output:</strong>
 
-This is **bold** text.
+<pre className="typedSample">{"# Hello\n\nThis is **bold** text."}</pre>
 
 ---
 
-**Input:** &lt;ul&gt;&lt;li&gt;One&lt;/li&gt;&lt;li&gt;Two&lt;/li&gt;&lt;/ul&gt;
+<strong>Input:</strong> &lt;ul&gt;&lt;li&gt;One&lt;/li&gt;&lt;li&gt;Two&lt;/li&gt;&lt;/ul&gt;
 
-**Output:** - One
-- Two
+<strong>Output:</strong>
+
+<pre className="typedSample">{"-   One\n-   Two"}</pre>
 
 ## Frequently asked questions
 
 <details>
-<summary>**Does the converter preserve every HTML feature?**</summary>
+<summary><strong>Does the converter preserve every HTML feature?</strong></summary>
 
-Markdown does not have native equivalents for every HTML feature (e.g., colspan, complex CSS). Unsupported features are either dropped or kept as inline HTML (Markdown allows raw HTML). The tool keeps inline HTML for the safest round-trip.
-
-</details>
-
-<details>
-<summary>**How are images handled?**</summary>
-
-Images become standard Markdown image syntax: `\![alt\]\(src)`. Width/height attributes are dropped because Markdown does not support them — wrap in HTML if you need them preserved.
+Markdown does not have native equivalents for every HTML feature (e.g., colspan, complex CSS). Styles, scripts, iframes and videos are dropped, and the text inside unknown tags is kept. A table that Markdown can't show, with merged cells or no header row, stays as HTML.
 
 </details>
 
 <details>
-<summary>**What happens to inline styles and classes?**</summary>
+<summary><strong>How are images handled?</strong></summary>
 
-Stripped by default. Markdown is intentionally style-agnostic. If you need to preserve them, the tool provides an "Allow inline HTML" option to keep `&lt;span class="..."&gt;` blocks intact.
-
-</details>
-
-<details>
-<summary>**Are tables supported?**</summary>
-
-Yes — converted to GitHub-flavored Markdown table syntax. Complex tables (nested headers, colspan) may not round-trip perfectly; check the preview.
+Images become standard Markdown image syntax: `\![alt\]\(src)`. Width/height attributes are dropped because Markdown does not support them — put an `&lt;img&gt;` tag in the Markdown afterwards if you need them.
 
 </details>
 
 <details>
-<summary>**Will my HTML be uploaded?**</summary>
+<summary><strong>What happens to inline styles and classes?</strong></summary>
 
-No. Conversion runs entirely in your browser. Disconnect from the internet after page load and the tool still works.
+They are removed, because Markdown has no way to write them. The text inside stays. If a class matters, add that bit of HTML back by hand after converting.
 
 </details>
 
 <details>
-<summary>**How do I round-trip Markdown → HTML → Markdown?**</summary>
+<summary><strong>Are tables supported?</strong></summary>
 
-Paste Markdown into our Markdown to HTML tool, copy the HTML output, paste into this tool. Round-trip is mostly lossless except for very complex inline HTML or unusual whitespace.
+Yes — converted to GitHub-flavored Markdown table syntax. Column alignment is kept. A table with merged cells or without a header row is left as HTML, so no cell ends up in the wrong place.
+
+</details>
+
+<details>
+<summary><strong>Will my HTML be uploaded?</strong></summary>
+
+No. Conversion runs entirely in your browser. Your HTML is not sent anywhere.
+
+</details>
+
+<details>
+<summary><strong>How do I round-trip Markdown → HTML → Markdown?</strong></summary>
+
+Paste Markdown into our Markdown to HTML tool, copy the HTML output, paste into this tool. The content comes back; raw HTML in the original and unusual spacing may not.
 
 </details>
 
 ## Tips
 
 - For migrating an entire site, batch the conversion via the Turndown library in a Node script — this tool is for ad-hoc one-shot use.
-- Always preview the Markdown output to spot dropped features before committing.
-- Use the "Allow inline HTML" option if your source contains custom embeds (iframes, video, etc.).
+- Compare the Markdown with the page before you commit it, and look for videos, embeds and forms that were left out.
+- If the page has iframes or videos, note them first and put them back by hand; the converter leaves them out.
 - Pair with a linter (`markdownlint`) on the output to catch formatting issues.
 
 ## Try it now
 
-Open HTML to Markdown Converter at **[https://ztools.zaions.com/html-to-markdown-converter](https://ztools.zaions.com/html-to-markdown-converter)** to use the tool.
+Open HTML to Markdown Converter at <strong>[https://ztools.zaions.com/html-to-markdown-converter](https://ztools.zaions.com/html-to-markdown-converter)</strong> to use the tool.
 
 [Open the tool ↗](https://ztools.zaions.com/html-to-markdown-converter)
 
 ---
 
-*Last updated: 2026-05-05 · Author: The ZTools team · [Edit this page on GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/docs/tools/developer/html-to-markdown-converter.mdx)*
+<small>Last updated: 2026-12-26 · Author: The ZTools team · [Edit this page on GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/docs/tools/developer/html-to-markdown-converter.mdx)</small>

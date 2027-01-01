@@ -1,0 +1,130 @@
+---
+id: html-encoder
+title: "HTML エンコーダー/デコーダー — 特殊文字をエスケープ"
+description: "HTML の特殊文字をエンティティに（& → &amp;）、エンティティを文字に変換します。XSS の防止や表示の不具合の修正に役立ちます。ブラウザー内で動作します。"
+sidebar_label: "HTML エンコーダー/デコーダー"
+keywords:
+  - "html encoder"
+  - "html decoder"
+  - "html entity converter"
+  - "escape html"
+  - "unescape html"
+  - "html entities online"
+  - "xss prevention"
+  - "html character encoder"
+  - "free html encoder"
+last_update:
+  date: 2026-12-26
+  author: "ZTools チーム"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# HTML エンコーダー/デコーダー
+
+HTML エンコーダーは、HTML で特別な意味を持つ文字（`&lt;`、`&gt;`、`&`、`"`、`'`）を、名前付きまたは数値のエンティティ（`&lt;`、`&gt;`、`&amp;`、`&quot;`、`&apos;`）に変え、マークアップとして解釈されずに文字のまま表示されるようにします。ZTools の HTML エンコーダーは双方向です。生のテキストには「エンコード」、エンティティを文字に戻すには「デコード」を選びます。ユーザーが入力したデータを HTML に入れるとき、エンコードはクロスサイトスクリプティング（XSS）に対する最初の守りになります。記事の中でコード例、JSON の断片、テンプレートの構文を見せるときにも必要です。
+
+<ToolCTA href="https://ztools.zaions.com/html-entities" toolName="HTML エンコーダー/デコーダー" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"なぜ HTML をエンコードする必要があるのですか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"エンコードしないと、ブラウザーは \\u003cimg onerror=…> や \\u003cscript> などのタグを本物の要素として読み、クロスサイトスクリプティング（XSS）を許してしまいます。エンコードすれば、無害なテキストになります。\"}},{\"@type\":\"Question\",\"name\":\"名前付きエンティティと数値エンティティの違いは何ですか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"&amp; のような名前付きエンティティは人が読みやすい反面、決まった種類しかありません。&#38; や &#x26; のような数値エンティティは、Unicode のどのコードポイントにも使えます。今の UTF-8 の文書なら、HTML の特殊文字には名前付きで十分で、ほかは UTF-8 のままで構いません。\"}},{\"@type\":\"Question\",\"name\":\"すべての文字をエンコードすべきですか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"いいえ。今の UTF-8 の文書でエンコードが必要なのは、HTML の 5 つの特殊文字（\\u003c、>、&、\\\"、'）だけです。余分にエンコードすると HTML が大きくなり、開発者ではない人がコピーして貼り付けるときに困ることもあります。\"}},{\"@type\":\"Question\",\"name\":\"二重エンコードを防ぐには？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"信頼できないテキストが HTML に入る境目で、一度だけエンコードしてください。フレームワークが自動でエスケープするなら（Jinja、Mustache、React の JSX、Vue のテンプレート）、重ねてエンコードしてはいけません。\"}},{\"@type\":\"Question\",\"name\":\"HTML エンコードと URL エンコードは同じですか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"いいえ。URL エンコード（パーセントエンコード）はクエリ文字列とパスのためのもの（スペースなら %20）、HTML エンコードは HTML のテキストと属性値のためのものです。場所に合ったほうを使ってください。取り違えると、出力が壊れます。\"}},{\"@type\":\"Question\",\"name\":\"ASCII 以外の文字も扱えますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"はい。「すべての非 ASCII 文字」を選ぶと、1 文字ずつエンティティになります。ツールが名前を知っていれば名前（© → &copy;）、なければ数値（é → &#233;）です。「特殊文字のみ」なら、ASCII 以外の文字は UTF-8 のまま残ります。今はこちらがおすすめです。\"}}]}"}</script>
+</head>
+
+## 使いどころ
+
+### ブログ記事やドキュメントにコード例を表示する
+
+読者に `&lt;script&gt;alert("xss")&lt;/script&gt;` を文字のまま見せたいときは、先に `&lt;script&gt;alert(&quot;xss&quot;)&lt;/script&gt;` にエンコードします。ブラウザーはスクリプトを実行せず、文字として表示します。
+
+### ユーザーの投稿が、エスケープ後にどうなるべきかを確かめる
+
+コメント欄、プロフィール、レビューでは、自由な文章を受け付けることがよくあります。`innerHTML` に届く前に、自分のコードでそのテキストをエスケープしなければなりません。怪しいコメントをここに貼り付けて、正しくエスケープした形を確かめ、ページの出力と比べてください。エンコードされていない `&lt;` が 1 つあるだけで、スクリプトの侵入を許すことがあります。
+
+### XML や HTML の属性に HTML の断片を入れる
+
+`srcdoc` や `data-content` などの属性に入れた HTML は、最初の引用符で壊れます。5 つの特殊文字をエンコードすれば、属性は 1 つにまとまったまま残り、パーサーが値を読むときに HTML に戻します。
+
+### 「HTML が文字のまま表示される」問題を調べる
+
+本物の div ではなく `&lt;div&gt;` が見えているときは、ソースをデコーダーに貼り付けてください。デコードは一度に 1 段階ずつなので、1 回目の後もエンティティが残っていれば、処理の途中のどこかで二重にエンコードされています（エスケープ済みの値を、フレームワークがもう一度自動でエスケープするときによくある不具合です）。
+
+## 仕組み
+
+1. <strong>「エンコード」か「デコード」を選ぶ</strong>：上のスイッチで方向を決めます。「入れ替え」は方向を逆にし、出力を入力に移すので、元に戻るかどうかを手早く確かめられます。
+2. <strong>左側にテキストを貼り付ける</strong>：「エンコード」は `&lt;`、`&gt;`、`&`、`"`、`'` をエンティティに置き換えます。「デコード」は、10 進数と 16 進数のエンティティに加え、`&copy;` や `&rarr;` など、よく使う名前付きのもの約 75 種類を文字に戻します。知らない名前はそのまま残します。
+3. <strong>エンコードする範囲を選ぶ</strong>：「詳細設定」で、5 つの特殊文字だけか、すべての非 ASCII 文字も含めるかを選びます。通常の HTML には前者、UTF-8 を正しく扱えない古いシステムには後者を使います。エンティティの形式も、名前付き、10 進数、16 進数から選べます。
+4. <strong>入力しながら結果を読む</strong>：変換ボタンはありません。変更のたびに右側が更新され、バッジにエンティティの数が表示されます。
+5. <strong>コピーまたはダウンロード</strong>：出力をコピーするか、テキストファイルとして保存します。入力はそのまま残るので、設定を変えて見比べられます。
+
+## 例
+
+<p><strong>入力：</strong> <bdi lang="en" dir="ltr" translate="no">{"<div class=\"alert\">Hello & welcome!</div>"}</bdi></p>
+
+<p><strong>出力：</strong> <bdi lang="en" dir="ltr" translate="no">{"&lt;div class=&quot;alert&quot;&gt;Hello &amp; welcome!&lt;/div&gt;"}</bdi></p>
+
+---
+
+<p><strong>入力：</strong> <bdi lang="en" dir="ltr" translate="no">{"&copy; 2026 ZTools &mdash; Free &amp; Open"}</bdi></p>
+
+<p><strong>出力：</strong> <bdi lang="en" dir="ltr" translate="no">{"© 2026 ZTools — Free & Open"}</bdi></p>
+
+## よくある質問
+
+<details>
+<summary><strong>なぜ HTML をエンコードする必要があるのですか？</strong></summary>
+
+エンコードしないと、ブラウザーは `&lt;img onerror=…&gt;` や `&lt;script&gt;` などのタグを本物の要素として読み、クロスサイトスクリプティング（XSS）を許してしまいます。エンコードすれば、無害なテキストになります。
+
+</details>
+
+<details>
+<summary><strong>名前付きエンティティと数値エンティティの違いは何ですか？</strong></summary>
+
+`&amp;` のような名前付きエンティティは人が読みやすい反面、決まった種類しかありません。`&#38;` や `&#x26;` のような数値エンティティは、Unicode のどのコードポイントにも使えます。今の UTF-8 の文書なら、HTML の特殊文字には名前付きで十分で、ほかは UTF-8 のままで構いません。
+
+</details>
+
+<details>
+<summary><strong>すべての文字をエンコードすべきですか？</strong></summary>
+
+いいえ。今の UTF-8 の文書でエンコードが必要なのは、HTML の 5 つの特殊文字（`&lt;`、`&gt;`、`&`、`"`、`'`）だけです。余分にエンコードすると HTML が大きくなり、開発者ではない人がコピーして貼り付けるときに困ることもあります。
+
+</details>
+
+<details>
+<summary><strong>二重エンコードを防ぐには？</strong></summary>
+
+信頼できないテキストが HTML に入る境目で、一度だけエンコードしてください。フレームワークが自動でエスケープするなら（Jinja、Mustache、React の JSX、Vue のテンプレート）、重ねてエンコードしてはいけません。
+
+</details>
+
+<details>
+<summary><strong>HTML エンコードと URL エンコードは同じですか？</strong></summary>
+
+いいえ。URL エンコード（パーセントエンコード）はクエリ文字列とパスのためのもの（スペースなら `%20`）、HTML エンコードは HTML のテキストと属性値のためのものです。場所に合ったほうを使ってください。取り違えると、出力が壊れます。
+
+</details>
+
+<details>
+<summary><strong>ASCII 以外の文字も扱えますか？</strong></summary>
+
+はい。「すべての非 ASCII 文字」を選ぶと、1 文字ずつエンティティになります。ツールが名前を知っていれば名前（`©` → `&copy;`）、なければ数値（`é` → `&#233;`）です。「特殊文字のみ」なら、ASCII 以外の文字は UTF-8 のまま残ります。今はこちらがおすすめです。
+
+</details>
+
+## ヒント
+
+- エンコードは境目で一度だけ、信頼できないデータが HTML に入るときに行いましょう。二重にエンコードしてはいけません。
+- テンプレートエンジン（Jinja、Mustache、JSX）の自動エスケープに任せ、同じ値を手でエンコードしないようにしましょう。
+- JavaScript の文字列の中では、HTML エンコードではなく `JSON.stringify()` を使ってください。エスケープの規則が違います。
+- 「HTML が文字のまま表示される」ときは、前の段階のどこかで二重にエンコードされていないかを調べてください。
+
+## 今すぐ試す
+
+<strong>[https://ztools.zaions.com/ja/html-entities](https://ztools.zaions.com/ja/html-entities)</strong>でHTML エンコーダー/デコーダーを開いて使います。
+
+[ツールを開く ↗](https://ztools.zaions.com/ja/html-entities)
+
+---
+
+<small>最終更新：2026-12-26 · 執筆：ZTools チーム · [このページを GitHub で編集](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/ja/docusaurus-plugin-content-docs/current/tools/encoding/html-encoder.mdx)</small>

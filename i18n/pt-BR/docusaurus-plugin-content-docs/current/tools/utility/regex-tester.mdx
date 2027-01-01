@@ -1,0 +1,130 @@
+---
+id: regex-tester
+title: "Testador de regex — ocorrências ao vivo, grupos e substituição"
+description: "Teste expressões regulares JavaScript ao vivo. Destaca ocorrências, lista grupos de captura, mostra prévia de substituições e aceita as flags gimsuy. No seu navegador."
+sidebar_label: "Testador de regex"
+keywords:
+  - "regex tester"
+  - "regular expression tester"
+  - "regex builder"
+  - "javascript regex"
+  - "regex online"
+  - "regex match"
+  - "regex replace"
+last_update:
+  date: 2026-12-26
+  author: "Equipe do ZTools"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# Testador de regex
+
+Um testador de regex avalia uma expressão regular em um texto de exemplo e mostra ocorrências, grupos de captura e grupos nomeados em tempo real, para você refinar o padrão sem ficar indo e voltando entre o editor e a execução. O Testador de regex do ZTools roda a variante JavaScript (o mesmo motor das suas chamadas a `String.match`), aceita as flags `g`, `i`, `m`, `s`, `u` e `y`, destaca cada ocorrência no texto e lista grupos numerados e nomeados em uma tabela. Sete padrões comuns carregam com um clique, uma prévia mostra o resultado de uma substituição e uma referência rápida de uma linha cobre o básico.
+
+<ToolCTA href="https://ztools.zaions.com/regex-tester" toolName="Testador de regex" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"Que variante de regex ele usa?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"JavaScript, como o seu próprio navegador executa. O Node.js usa a mesma sintaxe. As flags mais novas d e v não estão disponíveis aqui. Para a sintaxe específica de Python (módulo re), Java, .NET ou PCRE, use um testador dessa variante — a maioria dos padrões é portável, mas lookbehind, grupos nomeados e escapes de propriedades Unicode mudam.\"}},{\"@type\":\"Question\",\"name\":\"Por que minha regex com referências anteriores não funciona?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"O JavaScript usa \\\\1, \\\\2 para referências anteriores dentro do padrão (repetem o texto já capturado) e $1, $2 no texto de substituição. Trocar um pelo outro — $1 no padrão ou \\\\1 na substituição — é o erro de regex mais comum.\"}},{\"@type\":\"Question\",\"name\":\"Como faço para incluir quebras de linha?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Por padrão, . não corresponde a \\\\n. Adicione a flag s (dotall) e . passa a corresponder a tudo, inclusive quebras de linha. Ou use [\\\\s\\\\S], que sempre corresponde a qualquer caractere, sejam quais forem as flags.\"}},{\"@type\":\"Question\",\"name\":\"Qual é a diferença entre quantificadores gulosos e preguiçosos?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"* e + são gulosos — pegam o máximo possível e depois recuam. *? e +? são preguiçosos — pegam o mínimo possível e depois avançam. Para \\u003c.*> em \\u003ca>\\u003cb>, o guloso pega a string inteira; \\u003c.*?> pega só \\u003ca>.\"}},{\"@type\":\"Question\",\"name\":\"Posso usar com escritas não latinas?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Sim, com a flag u. Aí \\\\p{L} corresponde a qualquer letra, \\\\p{N} a qualquer número, \\\\p{Script=Arabic} a letras árabes etc. Sem u, \\\\w é só ASCII e falha com cirílico e chinês, japonês ou coreano.\"}},{\"@type\":\"Question\",\"name\":\"Regex é a ferramenta certa para interpretar HTML?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Quase nunca — HTML não é regular, e os casos extremos vão acabar com você. Use um parser de DOM (DOMParser nos navegadores, cheerio ou jsdom no Node). Regex serve para extrair padrões simples e estáveis de HTML limpo, mas a interpretação completa é outro problema.\"}}]}"}</script>
+</head>
+
+## Casos de uso
+
+### Validar o formato do que o usuário digita (e-mail, telefone, CEP)
+
+Escreva seu padrão, cole 20 entradas de exemplo (boas e ruins) e veja os destaques confirmarem exatamente o que bate. Esse ciclo pega casos extremos — como o e-mail `+plus@aliases` que seu primeiro padrão recusou — antes de você colocar a regex na validação de um formulário.
+
+### Extrair dados de arquivos de log ou texto sem estrutura
+
+Cole um log de 1000 linhas, escreva um padrão com grupos de captura para data e hora, gravidade e mensagem, e o testador lista as ocorrências em uma tabela com todos os grupos. Copiar ocorrências coloca todas as ocorrências inteiras na área de transferência, uma por linha, prontas para colar em uma planilha. Mais rápido do que escrever um script Python descartável para uma busca ocasional em logs.
+
+### Criar padrões de localizar e substituir para refatoração
+
+Teste seu padrão + substituição em um código representativo antes de rodar em toda a base. Ative Substituir em Grupos das ocorrências e substituição para ver a prévia do resultado. Isso pega a confusão entre `\\1` e `$1` (o JS usa `$1`) antes que ela estrague 500 arquivos.
+
+### Aprender regex com padrões que funcionam
+
+Padrões comuns tem botões para e-mail, URL, telefone dos EUA, IPv4, data, cor hex e grupos nomeados. Clique em um para carregá-lo, depois mude um caractere por vez e veja os destaques se moverem. A melhor forma de aprender a diferença entre o `*` guloso e o `*?` preguiçoso é ver os dois lerem a mesma entrada de jeitos diferentes.
+
+## Como funciona
+
+1. <strong>Digite sua regex no campo do padrão</strong> — Não precisa escapar as barras externas — a ferramenta já envolve o padrão. Os erros aparecem ali mesmo se a regex for inválida.
+2. <strong>Ligue e desligue flags</strong> — g (global), i (ignora maiúsculas e minúsculas), m (multilinha), s (dotall), u (unicode), y (fixa, sticky). A maioria dos padrões usa g + i.
+3. <strong>Cole um texto de exemplo</strong> — As ocorrências são destacadas enquanto você digita. Um texto muito longo é examinado até os primeiros 500.000 caracteres, e a ferramenta para depois de 10.000 ocorrências.
+4. <strong>Examine ocorrências e grupos</strong> — Abra Grupos das ocorrências e substituição para ver uma tabela com a posição, o texto inteiro e os grupos numerados e nomeados de cada ocorrência, para as primeiras 300.
+5. <strong>Teste uma substituição</strong> — Ative Substituir na mesma seção e digite o texto de substituição. `$1` a `$9` inserem grupos numerados, `$&lt;name&gt;` um grupo nomeado e `$&` a ocorrência inteira. A prévia tem seu próprio botão de copiar. Sem a flag `g`, só a primeira ocorrência é substituída.
+
+## Exemplos
+
+<strong>Entrada:</strong>
+
+<pre className="typedSample" lang="en" dir="ltr" translate="no">{"Pattern: `(\\w+)@(\\w+\\.\\w+)` flags: gi  Text: \"alice@example.com bob@test.org\""}</pre>
+
+<p><strong>Saída:</strong> <bdi lang="en" dir="ltr" translate="no">{"2 matches. Match 1: \"alice@example.com\" — Groups: alice / example.com. Match 2: \"bob@test.org\" — Groups: bob / test.org."}</bdi></p>
+
+---
+
+<p><strong>Entrada:</strong> <bdi lang="en" dir="ltr" translate="no">{"Pattern: `\\d{3}-\\d{4}` Text: \"Call 555-1234 or 800-9999.\""}</bdi></p>
+
+<p><strong>Saída:</strong> <bdi lang="en" dir="ltr" translate="no">{"2 matches: \"555-1234\", \"800-9999\"."}</bdi></p>
+
+## Perguntas frequentes
+
+<details>
+<summary><strong>Que variante de regex ele usa?</strong></summary>
+
+JavaScript, como o seu próprio navegador executa. O Node.js usa a mesma sintaxe. As flags mais novas `d` e `v` não estão disponíveis aqui. Para a sintaxe específica de Python (módulo re), Java, .NET ou PCRE, use um testador dessa variante — a maioria dos padrões é portável, mas lookbehind, grupos nomeados e escapes de propriedades Unicode mudam.
+
+</details>
+
+<details>
+<summary><strong>Por que minha regex com referências anteriores não funciona?</strong></summary>
+
+O JavaScript usa `\\1`, `\\2` para referências anteriores dentro do padrão (repetem o texto já capturado) e `$1`, `$2` no texto de substituição. Trocar um pelo outro — `$1` no padrão ou `\\1` na substituição — é o erro de regex mais comum.
+
+</details>
+
+<details>
+<summary><strong>Como faço para incluir quebras de linha?</strong></summary>
+
+Por padrão, `.` não corresponde a `\\n`. Adicione a flag `s` (dotall) e `.` passa a corresponder a tudo, inclusive quebras de linha. Ou use `[\\s\\S]`, que sempre corresponde a qualquer caractere, sejam quais forem as flags.
+
+</details>
+
+<details>
+<summary><strong>Qual é a diferença entre quantificadores gulosos e preguiçosos?</strong></summary>
+
+`*` e `+` são gulosos — pegam o máximo possível e depois recuam. `*?` e `+?` são preguiçosos — pegam o mínimo possível e depois avançam. Para `&lt;.*&gt;` em `&lt;a&gt;&lt;b&gt;`, o guloso pega a string inteira; `&lt;.*?&gt;` pega só `&lt;a&gt;`.
+
+</details>
+
+<details>
+<summary><strong>Posso usar com escritas não latinas?</strong></summary>
+
+Sim, com a flag `u`. Aí `\\p\{L\}` corresponde a qualquer letra, `\\p\{N\}` a qualquer número, `\\p\{Script=Arabic\}` a letras árabes etc. Sem `u`, `\\w` é só ASCII e falha com cirílico e chinês, japonês ou coreano.
+
+</details>
+
+<details>
+<summary><strong>Regex é a ferramenta certa para interpretar HTML?</strong></summary>
+
+Quase nunca — HTML não é regular, e os casos extremos vão acabar com você. Use um parser de DOM (`DOMParser` nos navegadores, `cheerio` ou `jsdom` no Node). Regex serve para extrair padrões simples e estáveis de HTML limpo, mas a interpretação completa é outro problema.
+
+</details>
+
+## Dicas
+
+- Comece específico e generalize conforme precisar. `\\d\{3\}-\\d\{4\}` é mais fácil de depurar do que `\\d+\\W\\d+`, mesmo que os dois funcionem. Quando um padrão funcionar, salve-o com seu texto de teste e reabra depois; os padrões salvos são sincronizados se você entrar na conta.
+- Use grupos nomeados `(?&lt;year&gt;\\d\{4\})` quando seu padrão tiver mais de 2 capturas — você vai se agradecer no futuro.
+- Quando uma regex parece longa, provavelmente é. Duas regex simples em sequência são mais fáceis de manter do que um padrão monstruoso.
+- Teste sempre com pelo menos 5 exemplos negativos (entradas que NÃO devem bater) — a maioria dos erros de regex é pegar demais, não de menos.
+
+## Testar agora
+
+Abra Testador de regex em <strong>[https://ztools.zaions.com/pt-BR/regex-tester](https://ztools.zaions.com/pt-BR/regex-tester)</strong> para usar a ferramenta.
+
+[Abrir a ferramenta ↗](https://ztools.zaions.com/pt-BR/regex-tester)
+
+---
+
+<small>Última atualização: 2026-12-26 · Autoria: Equipe do ZTools · [Editar esta página no GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/pt-BR/docusaurus-plugin-content-docs/current/tools/utility/regex-tester.mdx)</small>

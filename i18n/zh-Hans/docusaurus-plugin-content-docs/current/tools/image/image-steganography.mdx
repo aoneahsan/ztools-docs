@@ -1,0 +1,136 @@
+---
+id: image-steganography
+title: "图片隐写：把秘密文字藏进 PNG"
+description: "用 LSB 隐写在 PNG 图片中隐藏秘密消息，或提取其中的消息。在你的浏览器中运行，不上传任何内容。可选密码短语混淆。"
+sidebar_label: "图片隐写"
+keywords:
+  - "image steganography"
+  - "hide text in image"
+  - "lsb steganography"
+  - "hide message in png"
+  - "steganography online"
+  - "reveal hidden message image"
+  - "secret message image"
+  - "png steganography tool"
+last_update:
+  date: 2026-12-27
+  author: "ZTools 团队"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# 图片隐写
+
+图片隐写是把秘密消息藏进一张看似普通的图片，让人根本不知道有消息存在。这个工具把 UTF-8 文本藏进封面图片红、绿、蓝通道的最低有效位（LSB），改动小到肉眼完全看不出，输出的是一张看起来很正常的 PNG。它也能反过来，提取用这个工具隐藏的消息。一切都借助 Canvas API 完全在你的浏览器中运行，图片和消息绝不会上传。输出始终是 PNG，因为它是无损的；JPEG 会重新压缩像素，毁掉隐藏的数据。可选的密码短语会加一层简单的 XOR 混淆，老实说，这不是真正的加密，所以如果必须保密，请另外加密敏感文本。
+
+<ToolCTA href="https://ztools.zaions.com/image-steganography" toolName="图片隐写" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"我的图片或消息会上传吗？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"不会。图片和文字都借助 Canvas API 完全在你的浏览器中处理，不会向任何服务器发送内容。\"}},{\"@type\":\"Question\",\"name\":\"为什么输出必须是 PNG？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"这里的隐写依赖精确的像素位。PNG 是无损的，隐藏的数据得以保留。JPEG 和其他有损格式会重新压缩图片，毁掉消息，所以工具只输出 PNG。\"}},{\"@type\":\"Question\",\"name\":\"密码短语是真正的加密吗？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"不是。老实说，它只是用重复密钥做简单的 XOR 来混淆字节，门槛略高一点，但并不安全。真正需要保密，请先用专门的工具加密文本，再隐藏密文。\"}},{\"@type\":\"Question\",\"name\":\"能隐藏多少文字？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"大约是宽 × 高 × 3 ÷ 8 字节（减去一小段标头）。实时的容量指示会显示所选图片的确切上限，放不下的消息无法隐藏。\"}},{\"@type\":\"Question\",\"name\":\"编辑之后，隐藏的数据还在吗？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"只有 PNG 与导出时完全一样才在。消息从左上角开始写入，所以调整尺寸、加滤镜、另存为 JPEG，或裁掉顶部或两侧，都会破坏消息。分享和保存时，请让原始 PNG 保持不变。\"}},{\"@type\":\"Question\",\"name\":\"别人能看出里面藏了消息吗？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"肉眼看不出来，LSB 的改动是看不见的。但隐写分析工具有时能检测到统计上的异常。这只是隐藏，不保证无法被发现。\"}}]}"}</script>
+</head>
+
+## 适用场景
+
+### 加入隐形的版权标记
+
+在发布的图片中隐藏你的姓名、联系方式或许可说明。与可见的水印不同，它不破坏画面，以后还能从这张 PNG 原文件中提取出来，用来说明出处，前提是文件没有被重新压缩。
+
+### 发送不起眼的留言
+
+纯文本文件会引人注意时，可以这样传一条短消息，收件人用同一个工具提取。请以文件形式发送 PNG，因为聊天应用常会重新压缩图片。图片看上去平平无奇，别人就不会知道里面有消息，这正是隐写的核心思想。
+
+### 讲解或学习 LSB 隐写的原理
+
+学生和爱好者可以观察容量指示，隐藏一条消息，再把它提取出来，从而明白比特是怎样塞进像素通道的，以及有损格式为什么会让这种方法失效。很适合作为安全课程的动手练习。
+
+### 谜题、ARG 或寻宝线索
+
+游戏和谜题作者可以把下一条线索藏在图片素材中。知道去找的玩家能提取出来，对其他人来说，它仍是一张普通的图。
+
+## 工作原理
+
+1. <strong>选择“隐藏消息”或“提取消息”</strong>：用一个开关在隐藏新消息和提取已有消息之间切换；切换时会清除图片和结果。
+2. <strong>隐藏：选择封面图片并输入消息</strong>：拖入 PNG、JPG 或 WebP，最大 30 MB，输入秘密文字。实时的容量指示显示图片能隐藏多少字节（约为宽 × 高 × 3 ÷ 8），消息太长时会提醒你。
+3. <strong>比特写入最低有效位</strong>：消息以 UTF-8 编码，前面加上长度标头，写入每个 RGB 通道的最低有效位（alpha 不变），得到一张几乎相同的图片。
+4. <strong>下载 PNG</strong>：结果导出为无损 PNG。之后在别处调整尺寸或重新压缩为 JPEG，都会毁掉隐藏的数据，所以请让 PNG 保持原样。
+5. <strong>提取：上传隐写 PNG</strong>：在“提取消息”模式下，工具从最低有效位读取长度标头，取出正好那么多字节并解码成文本。如果没有找到有效的隐藏数据，会给出清楚的提示。
+
+## 示例
+
+<p><strong>输入：</strong> <bdi lang="en" dir="ltr" translate="no">{"Cover: a 1920×1080 photo · Message: \"Meet at 6\" (9 bytes)"}</bdi></p>
+
+<p><strong>输出：</strong> <bdi lang="en" dir="ltr" translate="no">{"A visually-identical PNG. Capacity meter: 9 / 777596 bytes."}</bdi></p>
+
+---
+
+<p><strong>输入：</strong> <bdi lang="en" dir="ltr" translate="no">{"Reveal mode: the exported PNG above"}</bdi></p>
+
+<p><strong>输出：</strong> <bdi lang="en" dir="ltr" translate="no">{"Hidden message: \"Meet at 6\"."}</bdi></p>
+
+---
+
+<p><strong>输入：</strong> <bdi lang="en" dir="ltr" translate="no">{"Reveal mode: an ordinary PNG with no hidden data"}</bdi></p>
+
+<p><strong>输出：</strong> <bdi lang="en" dir="ltr" translate="no">{"\"No hidden message was found — this does not look like a stego image.\""}</bdi></p>
+
+## 常见问题
+
+<details>
+<summary><strong>我的图片或消息会上传吗？</strong></summary>
+
+不会。图片和文字都借助 Canvas API 完全在你的浏览器中处理，不会向任何服务器发送内容。
+
+</details>
+
+<details>
+<summary><strong>为什么输出必须是 PNG？</strong></summary>
+
+这里的隐写依赖精确的像素位。PNG 是无损的，隐藏的数据得以保留。JPEG 和其他有损格式会重新压缩图片，毁掉消息，所以工具只输出 PNG。
+
+</details>
+
+<details>
+<summary><strong>密码短语是真正的加密吗？</strong></summary>
+
+不是。老实说，它只是用重复密钥做简单的 XOR 来混淆字节，门槛略高一点，但并不安全。真正需要保密，请先用专门的工具加密文本，再隐藏密文。
+
+</details>
+
+<details>
+<summary><strong>能隐藏多少文字？</strong></summary>
+
+大约是宽 × 高 × 3 ÷ 8 字节（减去一小段标头）。实时的容量指示会显示所选图片的确切上限，放不下的消息无法隐藏。
+
+</details>
+
+<details>
+<summary><strong>编辑之后，隐藏的数据还在吗？</strong></summary>
+
+只有 PNG 与导出时完全一样才在。消息从左上角开始写入，所以调整尺寸、加滤镜、另存为 JPEG，或裁掉顶部或两侧，都会破坏消息。分享和保存时，请让原始 PNG 保持不变。
+
+</details>
+
+<details>
+<summary><strong>别人能看出里面藏了消息吗？</strong></summary>
+
+肉眼看不出来，LSB 的改动是看不见的。但隐写分析工具有时能检测到统计上的异常。这只是隐藏，不保证无法被发现。
+
+</details>
+
+## 技巧
+
+- 请让导出的 PNG 保持不变，在别处重新压缩或调整尺寸，都会抹掉隐藏的消息。
+- 消息较长时，请用尺寸大、细节多的封面图片，容量指示会显示确切的字节上限。
+- 真正需要保密，请先用专门的工具加密文本，再在这里隐藏密文。
+- “提取消息”只适用于用兼容的 LSB 方式制作的 PNG：普通 PNG 会提示没有消息，JPG 会被拒绝。
+- 请选没有透明区域的封面图片：透明像素不能可靠地保存消息，可能损坏消息时，工具会停下并给出警告。
+
+## 立即试用
+
+前往 <strong>[https://ztools.zaions.com/zh-Hans/image-steganography](https://ztools.zaions.com/zh-Hans/image-steganography)</strong> 打开并使用“图片隐写”。
+
+[打开工具 ↗](https://ztools.zaions.com/zh-Hans/image-steganography)
+
+---
+
+<small>最近更新：2026-12-27 · 作者：ZTools 团队 · [在 GitHub 上编辑此页](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/zh-Hans/docusaurus-plugin-content-docs/current/tools/image/image-steganography.mdx)</small>

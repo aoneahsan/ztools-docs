@@ -1,0 +1,127 @@
+---
+id: json-path-finder
+title: "Buscador de rutas JSON: consultas JSONPath en tu JSON"
+description: "Escribe una expresión JSONPath y mira todos los valores que coinciden. Admite comodines, segmentos y búsqueda recursiva, y muestra la ruta exacta de cada uno."
+sidebar_label: "Buscador de rutas JSON"
+keywords:
+  - "json path finder"
+  - "jsonpath tester"
+  - "jsonpath expression"
+  - "jsonpath query"
+  - "json path online"
+  - "free json path tool"
+  - "jsonpath wildcard"
+last_update:
+  date: 2026-12-26
+  author: "El equipo de ZTools"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# Buscador de rutas JSON
+
+Un buscador de rutas JSON saca valores de un documento con una expresión de ruta como $.users[0].name, en vez de dejarte desplazándote, contando índices y siguiendo claves anidadas. En el Buscador de rutas JSON de ZTools pegas el JSON a un lado, escribes un JSONPath arriba y los valores que coinciden aparecen mientras escribes. Entiende nombres de propiedades, notación de corchetes, índices desde cualquiera de los dos extremos, segmentos, comodines, uniones y descenso recursivo. Activa “Mostrar las rutas encontradas” y cada valor viene con la ruta exacta que lleva a él.
+
+<ToolCTA href="https://ztools.zaions.com/json-path-finder" toolName="Buscador de rutas JSON" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"¿Qué diferencia hay entre JSONPath y JSON Pointer?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"JSONPath ($.foo.bar[0]) es un lenguaje de consulta con comodines, segmentos y recursión, así que una expresión puede coincidir con muchos valores. JSON Pointer (/foo/bar/0) es RFC 6901, una forma más simple de nombrar un único lugar, y lo usa JSON Patch. Esta herramienta solo lee y escribe JSONPath.\"}},{\"@type\":\"Question\",\"name\":\"¿JSONPath puede expresar cosas que JSON Pointer no?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Sí. JSONPath tiene comodines ($.users[*].name), descenso recursivo ($..name) y filtros ($.items[?(@.price > 10)]). Esta herramienta admite los dos primeros, pero no los filtros. JSON Pointer solo trabaja con rutas exactas.\"}},{\"@type\":\"Question\",\"name\":\"¿Cómo trata las claves con puntos o caracteres especiales?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Usa la notación de corchetes con comillas: $['my.key']. Los puntos, los espacios y otros caracteres dentro de las comillas se toman como parte del nombre. Las rutas que muestra la herramienta se escriben así cuando una clave lo necesita.\"}},{\"@type\":\"Question\",\"name\":\"¿Admite arreglos anidados?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Sí: la ruta incluye todos los índices. $.matrix[0][2] para el elemento de la fila 0, columna 2 de un arreglo 2D.\"}},{\"@type\":\"Question\",\"name\":\"¿Qué pasa con los valores que faltan o son null?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Una clave que existe con el valor null es una coincidencia y muestra null. Una clave que no está en el documento no da coincidencias, y la página sugiere una ruta recursiva como $..key, por si está en otro nivel.\"}}]}"}</script>
+</head>
+
+## Casos de uso
+
+### Probar una consulta JSONPath antes de ponerla en tu código
+
+¿Necesitas user.profile.email de una respuesta de API muy anidada? Escribe la ruta sobre una respuesta real y mira al instante si devuelve el valor, antes de pegarla en tu script.
+
+### Encontrar todos los lugares donde aparece una clave
+
+Escribe $..error en un registro JSON largo. Obtienes todos los valores guardados con esa clave a cualquier profundidad y, con “Mostrar las rutas encontradas” activado, dónde está cada uno.
+
+### Sacar un campo de una lista
+
+$.customers[*].name convierte un arreglo de objetos en un arreglo JSON simple de nombres. Cópialo o descárgalo como archivo JSON para el siguiente paso.
+
+### Documentar respuestas de API anidadas
+
+Documenta una respuesta con la ruta de cada valor importante. Consulta una rama, usa “Copiar rutas” y pega la lista en la documentación.
+
+## Cómo funciona
+
+1. <strong>Pega tu JSON</strong>: Primero se comprueba el JSON, y si está mal formado aparece un mensaje de error en vez de resultados. “Cargar ejemplo” pone un documento pequeño de una librería y una ruta.
+2. <strong>Escribe una ruta</strong>: Empieza con $ para el documento completo y agrega nombres e índices: $.store.books[0].title. El $ es opcional, y una ruta vacía lo devuelve todo.
+3. <strong>O empieza con un ejemplo rápido</strong>: Debajo del campo de consulta hay once rutas de ejemplo, desde un solo valor hasta un segmento, un último elemento y una búsqueda recursiva. Haz clic en una para usarla y cámbiala según tus datos.
+4. <strong>Lee las coincidencias</strong>: Una sola coincidencia se muestra como el propio valor; varias, como un arreglo JSON, con el número de coincidencias arriba. Si nada coincide, la página lo dice.
+5. <strong>Muestra las rutas y copia</strong>: “Mostrar las rutas encontradas” muestra cada coincidencia con su ruta exacta. Elige 2 espacios, 4 espacios o minificado, y después copia el resultado, copia solo las rutas o descarga el JSON.
+
+## Ejemplos
+
+<p><strong>Entrada:</strong> <bdi lang="en" dir="ltr" translate="no">{"$.users[0].name on {\"users\":[{\"name\":\"Alice\"},{\"name\":\"Bob\"}]}"}</bdi></p>
+
+<p><strong>Resultado:</strong> <bdi lang="en" dir="ltr" translate="no">{"\"Alice\""}</bdi></p>
+
+---
+
+<p><strong>Entrada:</strong> <bdi lang="en" dir="ltr" translate="no">{"$..name on the same document, with \"Show matched paths\" on"}</bdi></p>
+
+<p><strong>Resultado:</strong> <bdi lang="en" dir="ltr" translate="no">{"[{\"path\":\"$.users[0].name\",\"value\":\"Alice\"},{\"path\":\"$.users[1].name\",\"value\":\"Bob\"}]"}</bdi></p>
+
+---
+
+<p><strong>Entrada:</strong> <bdi lang="en" dir="ltr" translate="no">{"$.scores[-2:] on {\"scores\":[7,9,4,8]}"}</bdi></p>
+
+<p><strong>Resultado:</strong> <bdi lang="en" dir="ltr" translate="no">{"[4,8], the last two items of the array."}</bdi></p>
+
+## Preguntas frecuentes
+
+<details>
+<summary><strong>¿Qué diferencia hay entre JSONPath y JSON Pointer?</strong></summary>
+
+JSONPath ($.foo.bar[0]) es un lenguaje de consulta con comodines, segmentos y recursión, así que una expresión puede coincidir con muchos valores. JSON Pointer (/foo/bar/0) es RFC 6901, una forma más simple de nombrar un único lugar, y lo usa JSON Patch. Esta herramienta solo lee y escribe JSONPath.
+
+</details>
+
+<details>
+<summary><strong>¿JSONPath puede expresar cosas que JSON Pointer no?</strong></summary>
+
+Sí. JSONPath tiene comodines ($.users[*].name), descenso recursivo ($..name) y filtros ($.items[?(@.price &gt; 10)]). Esta herramienta admite los dos primeros, pero no los filtros. JSON Pointer solo trabaja con rutas exactas.
+
+</details>
+
+<details>
+<summary><strong>¿Cómo trata las claves con puntos o caracteres especiales?</strong></summary>
+
+Usa la notación de corchetes con comillas: $['my.key']. Los puntos, los espacios y otros caracteres dentro de las comillas se toman como parte del nombre. Las rutas que muestra la herramienta se escriben así cuando una clave lo necesita.
+
+</details>
+
+<details>
+<summary><strong>¿Admite arreglos anidados?</strong></summary>
+
+Sí: la ruta incluye todos los índices. $.matrix[0][2] para el elemento de la fila 0, columna 2 de un arreglo 2D.
+
+</details>
+
+<details>
+<summary><strong>¿Qué pasa con los valores que faltan o son null?</strong></summary>
+
+Una clave que existe con el valor null es una coincidencia y muestra null. Una clave que no está en el documento no da coincidencias, y la página sugiere una ruta recursiva como $..key, por si está en otro nivel.
+
+</details>
+
+## Consejos
+
+- jq tiene su propia sintaxis de rutas: $.users[0].name en JSONPath es .users[0].name en jq. Quita el $ antes de pegar ahí una ruta sencilla.
+- Para recorrer un documento con clics y copiar la ruta de cualquier fila, usa el Visor de árbol JSON.
+- Al explorar una respuesta de API que no conoces, empieza con $.* para ver los valores del primer nivel y baja un nivel cada vez.
+- En pruebas que revisan respuestas de API, prueba aquí la ruta de cada valor en vez de adivinarla en el archivo de pruebas.
+
+## Probar ahora
+
+Abre Buscador de rutas JSON en <strong>[https://ztools.zaions.com/es/json-path-finder](https://ztools.zaions.com/es/json-path-finder)</strong> para usar la herramienta.
+
+[Abrir la herramienta ↗](https://ztools.zaions.com/es/json-path-finder)
+
+---
+
+<small>Última actualización: 2026-12-26 · Autor: El equipo de ZTools · [Editar esta página en GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/es/docusaurus-plugin-content-docs/current/tools/data/json-path-finder.mdx)</small>

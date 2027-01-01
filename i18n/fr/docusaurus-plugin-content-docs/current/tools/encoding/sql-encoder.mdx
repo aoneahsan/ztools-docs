@@ -1,0 +1,137 @@
+---
+id: sql-encoder
+title: "Échappement SQL : trouvez le guillemet non échappé d’une requête"
+description: "Trouvez un guillemet non échappé dans une chaîne SQL MySQL, PostgreSQL ou SQLite. Collez la requête : une chaîne non fermée donne un avertissement, bien situé."
+sidebar_label: "Vérificateur d’échappement SQL"
+keywords:
+  - "sql escape"
+  - "sql unescaped quote"
+  - "sql unclosed string"
+  - "mysql escape"
+  - "postgresql escape"
+  - "sql literal escape"
+  - "sql query check"
+last_update:
+  date: 2026-12-27
+  author: "L’équipe ZTools"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# Vérificateur d’échappement SQL
+
+Échapper une chaîne SQL, c’est y écrire un guillemet de façon que la base de données ne le prenne pas pour la fin de la chaîne : doublé (`''`) dans toutes les bases courantes, ou avec une barre oblique inverse (`\\'`) dans MySQL. Cette page est le Formateur SQL de ZTools. Il n’échappe pas les valeurs à votre place, mais il lit les guillemets comme le fait la base choisie, avertit quand une chaîne ne se ferme jamais et met la requête en forme pour que l’endroit cassé saute aux yeux. **Pour les valeurs qui viennent des utilisateurs, utilisez toujours des requêtes paramétrées : les requêtes préparées avec paramètres liés sont la première défense contre l’injection SQL.**
+
+<ToolCTA href="https://ztools.zaions.com/sql-formatter" toolName="Vérificateur d’échappement SQL" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"Cette page échappe-t-elle une valeur à ma place ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Non. Elle vérifie et met en forme une requête que vous avez déjà. Pour un script ponctuel, remplacez dans votre éditeur chaque ' de la valeur par ''. Le code de production doit utiliser des requêtes paramétrées (requêtes préparées avec paramètres liés) ; échapper à la main mène tôt ou tard à une injection SQL.\"}},{\"@type\":\"Question\",\"name\":\"Pourquoi les dialectes échappent-ils différemment ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Le SQL standard double le guillemet (''), et PostgreSQL, SQLite, SQL Server et Oracle le suivent. MySQL l’accepte aussi et ajoute les échappements à la C avec barre oblique inverse ; une barre oblique inverse dans une chaîne MySQL doit donc être doublée elle aussi.\"}},{\"@type\":\"Question\",\"name\":\"Gère-t-il les octets NUL ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Il ne les cherche pas. PostgreSQL n’admet pas d’octet NUL dans du texte ; MySQL l’écrit \\\\0.\"}},{\"@type\":\"Question\",\"name\":\"Et l’Unicode et les emojis ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"La plupart des bases modernes enregistrent l’Unicode directement en UTF-8. Laissez-les tels quels ; ils n’ont pas besoin d’échappement, et le formateur n’y touche pas.\"}},{\"@type\":\"Question\",\"name\":\"Comment générer des requêtes paramétrées ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"En dehors de cet outil : le pilote de base de données de votre langage fournit des API à paramètres liés (par exemple des marqueurs ? et un tableau de valeurs). Le formateur reconnaît les marqueurs comme ?, $1, :name et @var et les laisse tranquilles.\"}},{\"@type\":\"Question\",\"name\":\"Les arguments d’une procédure stockée sont-ils différents ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Ils suivent les mêmes règles de chaînes littérales. Les paramètres liés restent préférables là où ils existent.\"}}]}"}</script>
+</head>
+
+## Cas d’utilisation
+
+### Migrations de données ponctuelles
+
+Une conversion unique de CSV en SQL. Collez ici quelques-unes des instructions INSERT avant de charger le fichier ; un nom comme O'Reilly avec un seul guillemet fait apparaître un avertissement.
+
+### Déboguer avec une requête écrite à la main
+
+Vous reproduisez un problème avec une saisie contenant des apostrophes ou des barres obliques inverses. Doublez le guillemet, collez la requête, et vérifiez qu’aucun avertissement n’apparaît avant de la lancer.
+
+### Générer des scripts d’amorçage
+
+Des fixtures de test à contenu multilingue (apostrophes, lettres accentuées, guillemets courbes). Accents et guillemets courbes n’ont pas besoin d’échappement ; seul le ' droit en a besoin. Le formateur ne modifie jamais le texte d’une chaîne.
+
+### Outils de reporting qui produisent du SQL
+
+Un rapport compose ses requêtes dans le code et l’une d’elles échoue. Copiez-la depuis le journal, collez-la ici et voyez où une chaîne se termine trop tôt.
+
+## Comment ça marche
+
+1. <strong>Choisissez le dialecte</strong> : SQL standard, MySQL, PostgreSQL, SQLite, MS SQL Server ou Oracle. MySQL traite la barre oblique inverse comme un échappement ; PostgreSQL ne le fait que dans les chaînes écrites E'…'.
+2. <strong>Collez la requête</strong> : L’instruction entière, avec ses chaînes déjà entre guillemets. Le résultat apparaît pendant la saisie.
+3. <strong>Cherchez un avertissement</strong> : L’avertissement d’une chaîne littérale non fermée veut dire que le compte des guillemets n’y est pas. L’outil avertit aussi quand les parenthèses ne s’équilibrent pas.
+4. <strong>Doublez le guillemet</strong> : Écrivez `''` pour chaque `'` qui appartient au texte. L’avertissement disparaît quand la chaîne se ferme au bon endroit.
+5. <strong>Copiez ou téléchargez</strong> : Emportez la requête mise en forme ou minifiée. Ne construisez jamais du SQL de production avec du texte saisi par les utilisateurs.
+
+## Exemples
+
+<p><strong>Saisie :</strong> <bdi lang="en" dir="ltr" translate="no">{"INSERT INTO authors (name) VALUES ('O'Reilly');"}</bdi></p>
+
+<p><strong>Résultat :</strong> <bdi lang="en" dir="ltr" translate="no">{"Warning: an unclosed string literal. The string ends after O, and the last quote opens a new one."}</bdi></p>
+
+---
+
+<p><strong>Saisie :</strong> <bdi lang="en" dir="ltr" translate="no">{"SELECT * FROM authors WHERE name = 'O''Reilly'"}</bdi></p>
+
+<strong>Résultat :</strong>
+
+<pre className="typedSample" lang="en" dir="ltr" translate="no">{"SELECT *\nFROM\n  authors\nWHERE\n  name = 'O''Reilly'"}</pre>
+
+---
+
+<p><strong>Saisie :</strong> <bdi lang="en" dir="ltr" translate="no">{"SELECT * FROM t WHERE name = 'It\\'s'"}</bdi></p>
+
+<p><strong>Résultat :</strong> <bdi lang="en" dir="ltr" translate="no">{"No warning with MySQL. With PostgreSQL the string counts as unclosed, because a backslash is an ordinary character there."}</bdi></p>
+
+## Questions fréquentes
+
+<details>
+<summary><strong>Cette page échappe-t-elle une valeur à ma place ?</strong></summary>
+
+Non. Elle vérifie et met en forme une requête que vous avez déjà. Pour un script ponctuel, remplacez dans votre éditeur chaque ' de la valeur par ''. Le code de production doit utiliser des requêtes paramétrées (requêtes préparées avec paramètres liés) ; échapper à la main mène tôt ou tard à une injection SQL.
+
+</details>
+
+<details>
+<summary><strong>Pourquoi les dialectes échappent-ils différemment ?</strong></summary>
+
+Le SQL standard double le guillemet (`''`), et PostgreSQL, SQLite, SQL Server et Oracle le suivent. MySQL l’accepte aussi et ajoute les échappements à la C avec barre oblique inverse ; une barre oblique inverse dans une chaîne MySQL doit donc être doublée elle aussi.
+
+</details>
+
+<details>
+<summary><strong>Gère-t-il les octets NUL ?</strong></summary>
+
+Il ne les cherche pas. PostgreSQL n’admet pas d’octet NUL dans du texte ; MySQL l’écrit `\\0`.
+
+</details>
+
+<details>
+<summary><strong>Et l’Unicode et les emojis ?</strong></summary>
+
+La plupart des bases modernes enregistrent l’Unicode directement en UTF-8. Laissez-les tels quels ; ils n’ont pas besoin d’échappement, et le formateur n’y touche pas.
+
+</details>
+
+<details>
+<summary><strong>Comment générer des requêtes paramétrées ?</strong></summary>
+
+En dehors de cet outil : le pilote de base de données de votre langage fournit des API à paramètres liés (par exemple des marqueurs `?` et un tableau de valeurs). Le formateur reconnaît les marqueurs comme `?`, `$1`, `:name` et `@var` et les laisse tranquilles.
+
+</details>
+
+<details>
+<summary><strong>Les arguments d’une procédure stockée sont-ils différents ?</strong></summary>
+
+Ils suivent les mêmes règles de chaînes littérales. Les paramètres liés restent préférables là où ils existent.
+
+</details>
+
+## Astuces
+
+- Prenez par défaut des requêtes paramétrées : l’échappement à la main est réservé aux scripts ponctuels.
+- Choisissez le bon dialecte. Une barre oblique inverse devant un guillemet est juste dans MySQL et fausse dans les chaînes standard de PostgreSQL.
+- Pour une chaîne sur plusieurs lignes, utilisez les échappements du dialecte (`\\n` dans MySQL, `E'\\n'` dans PostgreSQL) ou passez simplement à la ligne entre les guillemets.
+- L’absence d’avertissement ne prouve pas que la requête est juste : deux guillemets égarés s’annulent. Essayez-la sur une base de test avant les vraies données.
+- Documentez clairement tout SQL généré : les lecteurs peuvent ne pas deviner que des valeurs viennent d’une étape de modèle.
+
+## Essayer maintenant
+
+Ouvrez Vérificateur d’échappement SQL sur <strong>[https://ztools.zaions.com/fr/sql-formatter](https://ztools.zaions.com/fr/sql-formatter)</strong> pour utiliser l’outil.
+
+[Ouvrir l’outil ↗](https://ztools.zaions.com/fr/sql-formatter)
+
+---
+
+<small>Dernière mise à jour : 2026-12-27 · Auteur : L’équipe ZTools · [Modifier cette page sur GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/fr/docusaurus-plugin-content-docs/current/tools/encoding/sql-encoder.mdx)</small>

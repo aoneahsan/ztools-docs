@@ -1,0 +1,116 @@
+---
+id: shuffle-binary-bits
+title: "打乱二进制位：重新排列各位的位置，免费"
+description: "随机打乱任意二进制数中各位的顺序，适合密码学演示和二进制谜题。1 的个数不变，变的只是位置。"
+sidebar_label: "打乱二进制位"
+keywords:
+  - "shuffle binary bits"
+  - "permute binary positions"
+  - "bit randomizer online"
+  - "binary shuffle tool"
+  - "random bit order"
+last_update:
+  date: 2026-12-26
+  author: "ZTools 团队"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# 打乱二进制位
+
+打乱二进制位就是随机重排一个数中各位的位置，例如 10110100 可能变成 01100101，1 的个数相同，位置不同。适合密码学演示（说明扩散怎样起作用）、构造测试向量，以及位排列谜题。ZTools 打乱二进制位对你输入的数字做 Fisher-Yates 洗牌。默认使用浏览器的密码学随机源；设了种子，相同的输入总会得到相同的结果。
+
+<ToolCTA href="https://ztools.zaions.com/shuffle-binary-bits" toolName="打乱二进制位" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"打乱是均匀的吗？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"是。Fisher-Yates 让位置的每种排列可能性都相同，抽取随机数时也没有取模偏差。所以 1 的个数相同的每个值，出现的可能性都相同。\"}},{\"@type\":\"Question\",\"name\":\"为什么 popcount 不变？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"打乱按定义就不改变 1 的个数，只移动位置。这个不变量在密码学和编码理论的演示中很有用。\"}},{\"@type\":\"Question\",\"name\":\"能重现吗？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"能，用种子就行：相同的位加相同的种子，结果总是相同。不设种子，每次打乱都是新的。\"}},{\"@type\":\"Question\",\"name\":\"隐私有保障吗？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"全部在浏览器中进行。\"}}]}"}</script>
+</head>
+
+## 适用场景
+
+### 演示密码学中的扩散
+
+许多密码算法会把位移来移去，作为扩散的一部分。随机打乱可以展示一个字节中各位的位置怎样重新排列。
+
+### 生成 popcount 相同的测试向量
+
+需要几个恰好有 4 个 1 的 8 位值？输入 11110000，每点一次“重新打乱”就得到一个。重复的请去掉。
+
+### 制作二进制谜题
+
+打开带种子的打乱，把种子告诉大家。学生打乱相同的位，再与你的答案核对。
+
+### 制作顺序不同、内容等价的数据
+
+测试与位顺序无关的算法时（例如只看 popcount 的算法），打乱后的输入可以验证这种不变性。
+
+## 工作原理
+
+1. <strong>输入或粘贴二进制位</strong>：只接受二进制。空格会跳过，其他字符会忽略，并有提示。
+2. <strong>查看打乱后的输出</strong>：边输入边显示，没有空格，长度与输入相同。前导零也算作位，所以同样会移动。
+3. <strong>重新打乱或设置种子</strong>：“重新打乱”得到新的顺序。要能重现，请打开“高级设置”，开启“可重现（带种子）的打乱”，输入任意文字或数字。
+4. <strong>检查并复制</strong>：统计信息显示 1 和 0 的数量没有变，以及有多少个位置改变了。复制结果，或下载为文本文件。
+
+## 示例
+
+<p><strong>输入：</strong> <bdi lang="en" dir="ltr" translate="no">{"10110100, seed 42"}</bdi></p>
+
+<p><strong>输出：</strong> <bdi lang="en" dir="ltr" translate="no">{"01100101, every time. Still 4 ones."}</bdi></p>
+
+---
+
+<p><strong>输入：</strong> <bdi lang="en" dir="ltr" translate="no">{"11111111"}</bdi></p>
+
+<p><strong>输出：</strong> <bdi lang="en" dir="ltr" translate="no">{"Always 11111111 — every bit is the same, so no move shows."}</bdi></p>
+
+---
+
+<p><strong>输入：</strong> <bdi lang="en" dir="ltr" translate="no">{"11110000, Reshuffle pressed 5 times"}</bdi></p>
+
+<p><strong>输出：</strong> <bdi lang="en" dir="ltr" translate="no">{"Five 8-bit values, each with 4 ones, drawn evenly from the C(8,4) = 70 possible ones. A repeat can happen."}</bdi></p>
+
+## 常见问题
+
+<details>
+<summary><strong>打乱是均匀的吗？</strong></summary>
+
+是。Fisher-Yates 让位置的每种排列可能性都相同，抽取随机数时也没有取模偏差。所以 1 的个数相同的每个值，出现的可能性都相同。
+
+</details>
+
+<details>
+<summary><strong>为什么 popcount 不变？</strong></summary>
+
+打乱按定义就不改变 1 的个数，只移动位置。这个不变量在密码学和编码理论的演示中很有用。
+
+</details>
+
+<details>
+<summary><strong>能重现吗？</strong></summary>
+
+能，用种子就行：相同的位加相同的种子，结果总是相同。不设种子，每次打乱都是新的。
+
+</details>
+
+<details>
+<summary><strong>隐私有保障吗？</strong></summary>
+
+全部在浏览器中进行。
+
+</details>
+
+## 技巧
+
+- 做演示时不用设种子。测试、作业和任何需要重复的场合，请设种子并记下来。
+- 点击“重新打乱”，逐个复制结果，就能得到一组 popcount 相同的测试数据。
+- 带种子的打乱用于可重复的测试，不能用于机密。它的生成器很小，可以预测。
+
+## 立即试用
+
+前往 <strong>[https://ztools.zaions.com/zh-Hans/shuffle-binary-bits](https://ztools.zaions.com/zh-Hans/shuffle-binary-bits)</strong> 打开并使用“打乱二进制位”。
+
+[打开工具 ↗](https://ztools.zaions.com/zh-Hans/shuffle-binary-bits)
+
+---
+
+<small>最近更新：2026-12-26 · 作者：ZTools 团队 · [在 GitHub 上编辑此页](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/zh-Hans/docusaurus-plugin-content-docs/current/tools/data/shuffle-binary-bits.mdx)</small>

@@ -1,0 +1,126 @@
+---
+id: xml-validator
+title: "Validateur XML : XML bien formé et erreurs de syntaxe"
+description: "Vérifiez si du XML est bien formé : balises mal appariées, caractères non échappés, attributs sans guillemets. Ligne et colonne de la première erreur."
+sidebar_label: "Validateur XML"
+keywords:
+  - "xml validator"
+  - "check xml syntax"
+  - "validate xml online"
+  - "xml well-formed checker"
+  - "xml syntax error"
+  - "free xml validator"
+last_update:
+  date: 2026-12-26
+  author: "L’équipe ZTools"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# Validateur XML
+
+Un validateur XML vérifie qu’un document respecte les règles du XML bien formé (chaque balise se ferme, les attributs sont entre guillemets, les noms sont valides, les caractères spéciaux sont échappés), pour que l’auteur corrige une faute avant qu’un analyseur en aval ne refuse le fichier. Le Validateur XML de ZTools fonctionne entièrement dans votre navigateur et utilise l’analyseur XML de celui-ci. Il dit Valide ou Non valide pendant la saisie, donne la ligne et la colonne de la première erreur et, pour un bon document, compte les éléments, les attributs et la profondeur.
+
+<ToolCTA href="https://ztools.zaions.com/xml-formatter" toolName="Validateur XML" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"Que veut dire « bien formé » en XML ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Un document XML bien formé respecte les règles de structure : un seul élément racine, toutes les balises fermées et correctement imbriquées, les attributs toujours entre guillemets, les caractères spéciaux échappés et un jeu de caractères valide. C’est le strict minimum ; la validation par schéma (DTD/XSD) est un contrôle supplémentaire, plus sévère.\"}},{\"@type\":\"Question\",\"name\":\"Quelle est la différence entre bien formé et valide ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"« Bien formé » = suit la syntaxe du XML. « Valide » = respecte en plus un schéma précis (DTD ou XSD) qui définit les éléments, attributs et types obligatoires. Un document bien formé peut donc ne pas être valide selon un schéma.\"}},{\"@type\":\"Question\",\"name\":\"Quelles sont les erreurs XML les plus courantes ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"1) Esperluette non échappée (& doit être &amp;). 2) Balises fermantes qui ne correspondent pas. 3) Élément racine manquant (le XML en exige exactement un). 4) Attributs sans guillemets. 5) Caractères non valides dans les noms d’éléments (ils doivent commencer par une lettre ou _, sans espaces).\"}},{\"@type\":\"Question\",\"name\":\"Gère-t-il la validation XML Schema (XSD) ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Pas dans cet outil léger : la validation XSD demande le fichier du schéma et une opération plus lourde. Pour une validation XSD complète, utilisez un validateur côté serveur comme xmllint ou un éditeur XML spécialisé.\"}},{\"@type\":\"Question\",\"name\":\"Corrige-t-il les erreurs à ma place ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Non. Il vous dit ce qui ne va pas et où, et vous modifiez le texte dans le champ de saisie. La vérification se relance d’elle-même après chaque modification.\"}}]}"}</script>
+</head>
+
+## Cas d’utilisation
+
+### Contrôler avant d’envoyer du XML à une API stricte
+
+Beaucoup de systèmes bancaires, publics et EDI refusent net un XML mal formé. Vérifiez-le d’abord ici ; un seul caractère mal échappé peut vous coûter un nouvel envoi complet.
+
+### Déboguer une erreur d’analyseur « premature end of file »
+
+Un analyseur s’arrête au milieu du document. Le validateur montre la ligne et la colonne où l’analyse a échoué, ce qui vous mène à la balise fermante manquante ou au caractère égaré.
+
+### Vérifier des fichiers de configuration écrits à la main
+
+Les configurations de Spring, de Maven et les anciens fichiers XML se tapent facilement de travers. Le validateur repère les fautes bêtes avant que vous ne perdiez du temps sur des erreurs d’exécution trompeuses.
+
+### Relire des fichiers de données XML modifiés à la main
+
+Une équipe modifie des fichiers de données XML à la main. Collez ici un fichier changé avant de l’approuver : une balise cassée est repérée à la relecture, et non après la fusion.
+
+## Comment ça marche
+
+1. <strong>Collez votre XML</strong> : La vérification se fait pendant que vous tapez ou collez ; aucun bouton à presser. « Charger un exemple » vous donne un document valide pour comparer.
+2. <strong>L’analyseur XML du navigateur le lit</strong> : Il vérifie seulement que le document est bien formé. Un DOCTYPE peut être présent, mais le document n’est pas contrôlé selon sa DTD.
+3. <strong>Le validateur parcourt le document</strong> : Balises ouvrantes et fermantes, syntaxe des attributs, caractères permis, échappement, instructions de traitement, commentaires et sections CDATA : tout doit suivre les règles du XML.
+4. <strong>Lisez le verdict</strong> : Un document valide affiche « XML bien formé » et le nombre d’éléments, d’attributs et la profondeur. Un document non valide affiche la raison, avec sa ligne et sa colonne.
+5. <strong>Corrigez et regardez de nouveau</strong> : L’analyseur s’arrête à la première erreur ; corrigez-la et la suivante apparaît, jusqu’à ce que le badge dise Valide. Copiez ou téléchargez ensuite le document remis en ordre si vous le voulez.
+
+## Exemples
+
+<p><strong>Saisie :</strong> <bdi lang="en" dir="ltr" translate="no">{"<root><a></b></root>"}</bdi></p>
+
+<p><strong>Résultat :</strong> <bdi lang="en" dir="ltr" translate="no">{"Invalid, line 1: the closing tag </b> does not match the open <a>."}</bdi></p>
+
+---
+
+<p><strong>Saisie :</strong> <bdi lang="en" dir="ltr" translate="no">{"<r attr=\"value with \" inside\">x</r>"}</bdi></p>
+
+<p><strong>Résultat :</strong> <bdi lang="en" dir="ltr" translate="no">{"Invalid, line 1: the second quote ends the value, so the word after it cannot be read as an attribute. Use &quot; or put single quotes around the value."}</bdi></p>
+
+---
+
+<p><strong>Saisie :</strong> <bdi lang="en" dir="ltr" translate="no">{"<note>Tom & Jerry</note>"}</bdi></p>
+
+<p><strong>Résultat :</strong> <bdi lang="en" dir="ltr" translate="no">{"Invalid, line 1: a bare & starts an entity name. Write &amp; instead."}</bdi></p>
+
+## Questions fréquentes
+
+<details>
+<summary><strong>Que veut dire « bien formé » en XML ?</strong></summary>
+
+Un document XML bien formé respecte les règles de structure : un seul élément racine, toutes les balises fermées et correctement imbriquées, les attributs toujours entre guillemets, les caractères spéciaux échappés et un jeu de caractères valide. C’est le strict minimum ; la validation par schéma (DTD/XSD) est un contrôle supplémentaire, plus sévère.
+
+</details>
+
+<details>
+<summary><strong>Quelle est la différence entre bien formé et valide ?</strong></summary>
+
+« Bien formé » = suit la syntaxe du XML. « Valide » = respecte en plus un schéma précis (DTD ou XSD) qui définit les éléments, attributs et types obligatoires. Un document bien formé peut donc ne pas être valide selon un schéma.
+
+</details>
+
+<details>
+<summary><strong>Quelles sont les erreurs XML les plus courantes ?</strong></summary>
+
+1) Esperluette non échappée (& doit être &amp;). 2) Balises fermantes qui ne correspondent pas. 3) Élément racine manquant (le XML en exige exactement un). 4) Attributs sans guillemets. 5) Caractères non valides dans les noms d’éléments (ils doivent commencer par une lettre ou _, sans espaces).
+
+</details>
+
+<details>
+<summary><strong>Gère-t-il la validation XML Schema (XSD) ?</strong></summary>
+
+Pas dans cet outil léger : la validation XSD demande le fichier du schéma et une opération plus lourde. Pour une validation XSD complète, utilisez un validateur côté serveur comme xmllint ou un éditeur XML spécialisé.
+
+</details>
+
+<details>
+<summary><strong>Corrige-t-il les erreurs à ma place ?</strong></summary>
+
+Non. Il vous dit ce qui ne va pas et où, et vous modifiez le texte dans le champ de saisie. La vérification se relance d’elle-même après chaque modification.
+
+</details>
+
+## Astuces
+
+- Validez avant d’envoyer à une API tierce ; un fichier refusé coûte plus de temps qu’un collage ici.
+- Pour du XML qui contient des textes d’utilisateurs, écrivez une fonction qui échappe automatiquement & &lt; &gt; " ; l’échappement à la main est source d’erreurs.
+- Quand une erreur désigne une ligne qui semble correcte, regardez les lignes au-dessus : une balise laissée ouverte plus tôt n’est souvent remarquée qu’à la balise fermante suivante.
+- Pour valider selon un schéma, préférez XSD à DTD : XSD est plus expressif et c’est la norme actuelle.
+
+## Essayer maintenant
+
+Ouvrez Validateur XML sur <strong>[https://ztools.zaions.com/fr/xml-formatter](https://ztools.zaions.com/fr/xml-formatter)</strong> pour utiliser l’outil.
+
+[Ouvrir l’outil ↗](https://ztools.zaions.com/fr/xml-formatter)
+
+---
+
+<small>Dernière mise à jour : 2026-12-26 · Auteur : L’équipe ZTools · [Modifier cette page sur GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/fr/docusaurus-plugin-content-docs/current/tools/data/xml-validator.mdx)</small>

@@ -1,7 +1,7 @@
 ---
 id: matrix-calculator
 title: "Matrix Calculator — Add, Multiply, Inverse, Transpose, Free"
-description: "Add, subtract, multiply matrices. Compute inverse, transpose, determinant, rank. Up to 10×10. Type the entries into a grid and read the answer below it."
+description: "Add, subtract and multiply matrices, or find a transpose, determinant or inverse. Up to 6×6. Type the entries into a grid and the answer updates as you go."
 sidebar_label: "Matrix Calculator"
 keywords:
   - "matrix calculator online"
@@ -10,15 +10,15 @@ keywords:
   - "determinant calculator"
   - "linear algebra calculator"
 last_update:
-  date: 2026-05-06
-  author: The ZTools team
+  date: 2026-12-26
+  author: "The ZTools team"
 ---
 
 import ToolCTA from '@site/src/components/ToolCTA';
 
 # Matrix Calculator
 
-A matrix calculator performs linear-algebra operations: addition, subtraction, scalar multiplication, matrix multiplication, transpose, determinant, inverse, rank, eigenvalues (for symbolic-friendly small matrices). Useful for linear-algebra coursework, computer graphics transform debugging, statistics (covariance matrices), and quick verification of hand calculations. The ZTools Matrix Calculator handles up to 10×10 with arbitrary numeric entries (integers, decimals, fractions if pre-converted), runs in the browser using a numerically-stable LU decomposition for inverse / determinant, and presents results with step-by-step intermediate values when relevant.
+A matrix calculator does the arithmetic of linear algebra. This one has six operations: addition, subtraction, multiplication, transpose, determinant and inverse. It helps with coursework, checking graphics transforms and confirming a calculation done by hand. The ZTools Matrix Calculator takes matrices from 1×1 to 6×6, with whole numbers, decimals or negatives in the cells (type 0.5, not 1/2). The determinant uses LU decomposition and the inverse uses Gauss–Jordan elimination, both with pivoting to keep rounding errors small. It all runs in your browser, and the result updates as you type.
 
 <ToolCTA href="https://ztools.zaions.com/tools/matrix-calculator" toolName="Matrix Calculator" kind="browser" />
 
@@ -26,101 +26,101 @@ A matrix calculator performs linear-algebra operations: addition, subtraction, s
 
 ### Verify a hand-computed inverse
 
-Linear-algebra homework. Calculator confirms (or shows where the error crept in).
+Linear-algebra homework. Type the matrix, choose A⁻¹ and compare the answer with yours cell by cell.
 
 ### Multiply transformation matrices for graphics
 
-A 3D engine pipeline: model × view × projection. Calculator multiplies these to verify the combined matrix.
+A 3D pipeline multiplies projection × view × model. The tool multiplies two at a time, so do view × model first, then enter that result as B with the projection matrix as A.
 
 ### Solve a linear system
 
-Ax = b → x = A⁻¹ b. Calculator finds the inverse and multiplies; useful for small systems.
+Ax = b, so x = A⁻¹b. Find the inverse first, then multiply it by b entered as a one-column matrix. Good for small systems.
 
-### Compute statistics covariance matrix
+### Compute a covariance matrix
 
-For PCA, you need eigenvalues / eigenvectors of the covariance matrix. Calculator handles up to 10×10 — enough for most teaching scenarios.
+With mean-centred data in X, transpose it, then multiply Xᵀ by X. Divide each entry by n − 1 and you have the covariance matrix. Fits small teaching examples, up to 6 rows and 6 columns.
 
 ## How it works
 
-1. **Pick dimensions** — 1×1 to 10×10 per matrix. Two-matrix ops (A + B) require matching shapes; multiplication requires inner dimensions to match.
-2. **Enter values** — Spreadsheet-style cells. Tab between cells for fast entry. Decimals, negatives, integers all supported.
-3. **Pick operation** — A+B, A−B, kA, A·B, A^T, det(A), A⁻¹, rank(A). Some ops need only one matrix.
-4. **Read result** — Result matrix displayed with the same precision. For inverse, also shown is det(A) — if it's 0, the matrix is singular and no inverse exists.
+1. <strong>Pick an operation</strong> — A + B, A − B, A × B, Aᵀ, det A or A⁻¹. The last three need only one matrix. The Try buttons load a worked example.
+2. <strong>Set the size</strong> — 1×1 to 6×6 for each matrix. Adding and subtracting need two matrices of the same size; multiplying needs the columns of A to equal the rows of B. If they don't fit, a button offers to resize B.
+3. <strong>Enter the values</strong> — Press Tab to move from cell to cell. An empty cell counts as 0. Random, Identity and Clear fill the whole grid for you.
+4. <strong>Read result</strong> — The result shows up to 4 decimal places; set 0 to 10 under Advanced settings. Copy pastes neatly into a spreadsheet, and Download saves a CSV file.
 
 ## Examples
 
-**Input:** A = [[1,2],[3,4]], det(A)
+<strong>Input:</strong> A = [[1,2],[3,4]], det(A)
 
-**Output:** det = (1)(4) − (2)(3) = 4 − 6 = −2.
-
----
-
-**Input:** Same A, inverse
-
-**Output:** A⁻¹ = (1/det) × [[4,−2],[−3,1]] = [[−2, 1], [1.5, −0.5]].
+<strong>Output:</strong> det = (1)(4) − (2)(3) = 4 − 6 = −2.
 
 ---
 
-**Input:** A·B for A 2×3, B 3×2
+<strong>Input:</strong> Same A, inverse
 
-**Output:** Result is 2×2. Calculator handles matrix multiplication with conformable shapes.
+<strong>Output:</strong> A⁻¹ = (1/det) × [[4,−2],[−3,1]] = [[−2, 1], [1.5, −0.5]].
 
 ---
 
-**Input:** A is singular (det = 0)
+<strong>Input:</strong> A·B for A 2×3, B 3×2
 
-**Output:** Inverse undefined. Calculator returns "no inverse — matrix is singular" rather than NaN.
+<strong>Output:</strong> A 2×2 matrix. For example, [[1,2,3],[4,5,6]] × [[7,8],[9,10],[11,12]] = [[58,64],[139,154]].
+
+---
+
+<strong>Input:</strong> A is singular (det = 0)
+
+<strong>Output:</strong> No inverse. The tool says "This matrix is singular (its determinant is 0), so it has no inverse."
 
 ## Frequently asked questions
 
 <details>
-<summary>**Why does my answer differ slightly from textbook?**</summary>
+<summary><strong>Why does my answer differ slightly from textbook?</strong></summary>
 
-Floating-point arithmetic — small rounding errors. For exact arithmetic with fractions or symbolic results, use Wolfram Alpha or SymPy.
-
-</details>
-
-<details>
-<summary>**How big can the matrix be?**</summary>
-
-Up to 10×10 in this UI. For larger matrices, use NumPy / Octave / MATLAB — browser UI gets unwieldy.
+Usually rounding: the tool works in decimals and shows 4 places by default, so 1/3 appears as 0.3333. For exact fractions or symbolic results, use Wolfram Alpha or SymPy.
 
 </details>
 
 <details>
-<summary>**Eigenvalues for non-symmetric matrices?**</summary>
+<summary><strong>How big can the matrix be?</strong></summary>
 
-Limited support up to 4×4 — beyond that, characteristic polynomials get unstable to root-find numerically. Use a CAS for general cases.
-
-</details>
-
-<details>
-<summary>**Does it support complex numbers?**</summary>
-
-Real numbers only. Eigenvalues that turn out complex are reported as "complex pair" without computing the values.
+Up to 6×6. For larger matrices, use NumPy, Octave or MATLAB.
 
 </details>
 
 <details>
-<summary>**Privacy?**</summary>
+<summary><strong>Does it find eigenvalues or the rank?</strong></summary>
 
-All computation in browser.
+No. It does addition, subtraction, multiplication, transpose, determinant and inverse. For eigenvalues, use NumPy (np.linalg.eig) or a computer algebra system.
+
+</details>
+
+<details>
+<summary><strong>Does it support complex numbers?</strong></summary>
+
+No, real numbers only. A cell holding something like 2+3i is highlighted as not a valid number.
+
+</details>
+
+<details>
+<summary><strong>Privacy?</strong></summary>
+
+Everything is worked out in your browser. Nothing you type is uploaded.
 
 </details>
 
 ## Tips
 
-- For small matrices (2×2 / 3×3), do the calculation by hand once to understand the formula — calculator confirms but doesn't teach.
-- When det = 0, no inverse exists. Check your matrix entries; one row or column is a linear combination of others.
+- For small matrices (2×2 / 3×3), do the calculation by hand once to learn the formula. The tool shows the answer, not the steps.
+- When det = 0, no inverse exists. Check your entries; if they are right, one row or column is a linear combination of others.
 - For graphics transform debugging, multiply matrices in the right order — matrix multiplication is non-commutative (A·B ≠ B·A).
-- For larger problems, use NumPy: np.linalg.inv(A), np.linalg.det(A), np.linalg.matmul(A, B).
+- For larger problems, use NumPy: np.linalg.inv(A), np.linalg.det(A), np.matmul(A, B).
 
 ## Try it now
 
-Open Matrix Calculator at **[https://ztools.zaions.com/tools/matrix-calculator](https://ztools.zaions.com/tools/matrix-calculator)** to use the tool.
+Open Matrix Calculator at <strong>[https://ztools.zaions.com/tools/matrix-calculator](https://ztools.zaions.com/tools/matrix-calculator)</strong> to use the tool.
 
 [Open the tool ↗](https://ztools.zaions.com/tools/matrix-calculator)
 
 ---
 
-*Last updated: 2026-05-06 · Author: The ZTools team · [Edit this page on GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/docs/tools/math/matrix-calculator.mdx)*
+<small>Last updated: 2026-12-26 · Author: The ZTools team · [Edit this page on GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/docs/tools/math/matrix-calculator.mdx)</small>

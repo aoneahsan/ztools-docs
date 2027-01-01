@@ -1,25 +1,25 @@
 ---
 id: sort-csv-data
-title: "Sort CSV Data — Order Rows by Column, Number or Date"
-description: "Sort CSV rows by any column, ascending or descending. Multi-column, numeric, date and natural sorting. Sort by status and then date, with the header kept."
+title: "Sort CSV Data — Order Rows by Text, Number or ISO Date"
+description: "Sort CSV rows by any column, ascending or descending. Text, number and natural sorting, numbers detected for you. The header stays on top, blanks at one end."
 sidebar_label: "Sort CSV Data"
 keywords:
   - "sort csv"
   - "csv sorter"
   - "order csv rows"
-  - "multi column sort"
+  - "natural sort csv"
   - "csv sort online"
   - "free csv sort tool"
 last_update:
-  date: 2026-05-05
-  author: The ZTools team
+  date: 2026-12-27
+  author: "The ZTools team"
 ---
 
 import ToolCTA from '@site/src/components/ToolCTA';
 
 # Sort CSV Data
 
-A CSV sorter reorders the rows of a CSV file by one or more columns — supporting alphabetical, numeric, date, and natural-sort modes — so users can produce ordered output for reports, imports, and audits without opening Excel or writing a one-off script. The ZTools CSV Sorter handles tens of thousands of rows in your browser, supports multi-column sort (sort by status ascending, then by date descending), auto-detects column types, recognizes ISO dates and common formats, preserves the header row, and works on CSVs of any size that fits in browser memory.
+A CSV sorter puts the rows of a CSV in order by one of its columns, so you can prepare a report, an import or a comparison without opening a spreadsheet or writing a script. In the ZTools CSV Sorter you paste the CSV, choose the column and the direction, and the sorted version appears beside it. It recognises a column of numbers and sorts it by value, can sort text in natural order so item2 comes before item10, keeps the header row on top, and keeps blank cells together at the bottom or the top. It runs in your browser.
 
 <ToolCTA href="https://ztools.zaions.com/sort-csv-data" toolName="Sort CSV Data" kind="browser" />
 
@@ -27,11 +27,11 @@ A CSV sorter reorders the rows of a CSV file by one or more columns — supporti
 
 ### Sorting a sales export by date for a quarterly report
 
-A 5,000-row CSV of orders. Sort by order_date descending, take the top 50 — no formulas, no spreadsheet round-trip.
+A CSV of orders. Sort by order_date descending and the newest are on top: no formulas, no spreadsheet round-trip. This works when the dates are written like 2026-05-05.
 
-### Multi-column sort for hierarchical data
+### Sorting by two columns in two passes
 
-Sort by department asc, then by salary desc. Top earners per department surface in order — a common report shape.
+Sort by salary descending, paste the result back as the input, then sort by department. Rows with the same department keep their order, so the top earners come first in each.
 
 ### Pre-sorting before importing into a database
 
@@ -43,80 +43,84 @@ Two CSV exports of the same data may differ only in row order. Sort both by the 
 
 ## How it works
 
-1. **Paste or upload the CSV** — Auto-detects delimiter and header row.
-2. **Pick sort columns** — Click a column header to sort ascending; click again for descending. Shift-click adds a secondary sort key (then tertiary, etc.).
-3. **Choose sort mode per column** — Auto (best guess), alphabetical, numeric, date (ISO/MM-DD-YYYY/etc), natural (handles embedded numbers correctly: "file2" before "file10").
-4. **Preview sorted rows** — Live preview shows the sorted output. Header row stays at top; sort indicators show direction.
-5. **Export sorted CSV** — Download or copy. Original CSV is preserved in case you want to re-sort with different keys.
+1. <strong>Paste the CSV</strong> — The delimiter is detected (comma, semicolon, tab or pipe) and the first row is taken as the header. Both can be changed in the settings.
+2. <strong>Pick the column and the order</strong> — Choose the column by its name under "Sort by column", then Ascending or Descending.
+3. <strong>Choose the sort mode if needed</strong> — Auto sorts by value when every filled cell in the column is a number, and as text otherwise. Or set Text, Number, or Natural, which puts "file2" before "file10".
+4. <strong>Check the sorted rows</strong> — The result updates as you type, with the header on top. Badges show the row count, the sort type used, the delimiter, and any rows with a different number of columns.
+5. <strong>Export sorted CSV</strong> — Copy it or download sorted.csv. It keeps the delimiter of the input, and your original stays on the left, so you can sort again by another column.
 
 ## Examples
 
-**Input:** Sort employees CSV by salary desc
+<strong>Input:</strong>
 
-**Output:** Highest-paid employees at top.
+<pre className="typedSample">{"Sort by salary, descending:\nname,salary\nAnn,5200\nBob,12000\nCy,9800"}</pre>
 
----
+<strong>Output:</strong>
 
-**Input:** Multi-sort: department asc, then salary desc
-
-**Output:** Departments grouped alphabetically, with each group's top earners first.
+<pre className="typedSample">{"name,salary\nBob,12000\nCy,9800\nAnn,5200"}</pre>
 
 ---
 
-**Input:** Sort filenames CSV (file1.txt, file10.txt, file2.txt)
+<strong>Input:</strong> A price column with "1,200" and "900", Auto mode
 
-**Output:** Natural sort: file1, file2, file10. Default lexicographic gives the wrong answer here.
+<strong>Output:</strong> Sorted as numbers: 900, then 1,200. A comma between thousands is read as part of the number, and the cell is written back as it was.
+
+---
+
+<strong>Input:</strong> Sort filenames CSV (file1.txt, file10.txt, file2.txt)
+
+<strong>Output:</strong> Natural mode: file1.txt, file2.txt, file10.txt. Text mode puts file10.txt before file2.txt.
 
 ## Frequently asked questions
 
 <details>
-<summary>**How is this different from sorting in Excel?**</summary>
+<summary><strong>How is this different from sorting in Excel?</strong></summary>
 
-Faster for very large CSVs (Excel struggles past 100k rows), no install, no server, browser-only. Excel has more features (formulas, pivot tables) but for a pure sort, this is quicker.
-
-</details>
-
-<details>
-<summary>**How does it handle dates in different formats?**</summary>
-
-Auto-detection recognizes ISO 8601 ("2026-05-05"), US format ("05/05/2026"), and common variants. For ambiguous cases (is "01/02/2026" Jan 2 or Feb 1?), pick the explicit date format from the menu.
+Nothing to open or install, and every value stays as text, so leading zeros and long IDs are not changed. Excel can sort by several columns at once and has formulas; this tool sorts by one column at a time.
 
 </details>
 
 <details>
-<summary>**Will sorting by multiple columns slow things down?**</summary>
+<summary><strong>How does it handle dates in different formats?</strong></summary>
 
-No — multi-column sort is essentially the same speed as single-column for typical CSVs. The algorithm uses tuple comparison, which is O(n log n) regardless of key count.
-
-</details>
-
-<details>
-<summary>**Does it preserve the header row?**</summary>
-
-Yes — the first row is always preserved as headers (unless you toggle "no header"). Only data rows are sorted.
+Dates are sorted as text. ISO dates ("2026-05-05") come out in the right order that way. "05/05/2026" and similar do not, because the year comes last; change those to ISO format first.
 
 </details>
 
 <details>
-<summary>**Can it handle very large CSVs?**</summary>
+<summary><strong>Can I sort by more than one column?</strong></summary>
 
-Up to ~500k rows in modern browsers. Beyond that, browser memory limits kick in. For larger files, use sort(1), csvkit, or a database.
+Not in one step. Sort by the less important column first, paste the result back as the input, and sort by the main column. Rows with equal values keep the order they had.
+
+</details>
+
+<details>
+<summary><strong>Does it preserve the header row?</strong></summary>
+
+Yes. The first row stays on top as the header unless you switch off "First row is a header". Only data rows are sorted.
+
+</details>
+
+<details>
+<summary><strong>Can it handle very large CSVs?</strong></summary>
+
+There is no fixed limit, but the text has to be pasted and is held in your browser's memory, so a very large file gets slow. For those, use the sort command, csvkit, or a database.
 
 </details>
 
 ## Tips
 
-- For multi-column sorts, plan the order: outermost key (most significant) first, then secondary keys.
-- Numeric columns: switch sort mode to "numeric" so 100 doesn't sort before 20.
-- For natural sort, "file10" goes after "file2" — not what alphabetical does.
+- To sort by two columns, start with the less important one and finish with the main one.
+- If a number column sorts oddly, look at the badge: "Text sort" means at least one cell holds something that is not a plain number, such as a currency sign.
+- For names with numbers in them, choose Natural, so that "file10" comes after "file2".
 - Sort, then export, then diff: a great workflow for finding actual content changes between CSV versions.
 
 ## Try it now
 
-Open Sort CSV Data at **[https://ztools.zaions.com/sort-csv-data](https://ztools.zaions.com/sort-csv-data)** to use the tool.
+Open Sort CSV Data at <strong>[https://ztools.zaions.com/sort-csv-data](https://ztools.zaions.com/sort-csv-data)</strong> to use the tool.
 
 [Open the tool ↗](https://ztools.zaions.com/sort-csv-data)
 
 ---
 
-*Last updated: 2026-05-05 · Author: The ZTools team · [Edit this page on GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/docs/tools/data/sort-csv-data.mdx)*
+<small>Last updated: 2026-12-27 · Author: The ZTools team · [Edit this page on GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/docs/tools/data/sort-csv-data.mdx)</small>

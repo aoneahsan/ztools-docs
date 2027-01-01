@@ -1,7 +1,7 @@
 ---
 id: image-average-color-finder
 title: "Image Average Color Finder — Hex, RGB, HSL, Free"
-description: "Find the average color of any image. Hex, RGB, HSL output. Useful for placeholder colors, theming. Upload a photo and copy one colour that stands for it."
+description: "Find the average colour of an image, or its most common one, as HEX, RGB and HSL. Drag a box to measure only part of the picture. Runs in your browser."
 sidebar_label: "Image Average Color Finder"
 keywords:
   - "image average color"
@@ -10,110 +10,110 @@ keywords:
   - "image color extractor"
   - "placeholder color from image"
 last_update:
-  date: 2026-05-06
-  author: The ZTools team
+  date: 2026-12-26
+  author: "The ZTools team"
 ---
 
 import ToolCTA from '@site/src/components/ToolCTA';
 
 # Image Average Color Finder
 
-The average colour of an image is the mean of all its pixel colours — useful as a low-resolution placeholder while the full image loads (LQIP / BlurHash style), as a brand-derived palette starting point, or for quick mood matching across an image set. The ZTools Image Average Color Finder loads any image, computes the average across all pixels, and outputs the result in hex / RGB / HSL. Optional weighted averaging gives more weight to brighter or larger areas.
+The average colour is what you'd get if you mixed the whole picture together. It makes a good placeholder while an image loads, or a background that suits a photo. The ZTools Image Average Color Finder shows it as HEX, RGB and HSL, each with a copy button. There are three ways to work it out: gamma-correct (the default, closest to how light really mixes), a simple mean, and dominant, which gives the most common colour instead. You can measure the whole picture or drag a box over one part.
 
 <ToolCTA href="https://ztools.zaions.com/image-average-color-finder" toolName="Image Average Color Finder" kind="browser" />
 
 ## Use cases
 
-### Generate placeholder background colours
+### Placeholder while an image loads
 
-Before a hero image loads, show its average colour as the background. Avoids the white-flash effect on slow connections.
+Set the average colour as the background of the image box. Visitors on a slow connection see a matching tone and not a white hole.
 
-### Derive a brand palette
+### Take a colour from a photo
 
-A logo image's average colour is often a good starting point for the brand's primary colour. Pair with a complementary-colour generator for a full palette.
+Turn on "Sample a region only" and drag a box over the sea, the wall or the jacket. You get the colour of that part and nothing else.
 
 ### Match images to a layout
 
-Pick the image whose average colour best fits a section's background. Useful for editorial layouts with mood consistency.
+Three photos could sit on your beige section. Check the average of each and use the one closest to it.
 
-### Generate dominant-colour metadata
+### Tag a photo library by colour
 
-For a media library, store each asset's average colour as metadata. Drives "view by mood" / "view by colour" UIs.
+Note the HEX code beside each picture, and you can sort them by colour later. The tool does one image at a time.
 
 ## How it works
 
-1. **Drop image** — Any format the browser decodes (PNG, JPG, WebP, GIF, SVG with explicit dimensions).
-2. **Compute average** — Walk every pixel, sum R / G / B, divide by pixel count. Optional weighting: brightness-weighted, saturation-weighted, edge-aware.
-3. **Display result** — Hex (#3B82F6), RGB (59, 130, 246), HSL (217, 91%, 60%). Plus a swatch preview.
+1. <strong>Add an image</strong> — Drop it in or browse. PNG, JPG, GIF or WebP, up to 25 MB.
+2. <strong>Read the colour</strong> — It appears at once as a swatch with HEX, RGB and HSL, and a badge that says whether the colour is dark or light.
+3. <strong>Change the method</strong> — Under Advanced settings, choose gamma-correct, simple mean or dominant, include transparent pixels, or measure only a region.
 
 ## Examples
 
-**Input:** Sunset photo (orange-pink-purple)
+<strong>Input:</strong> Half orange #FF8000, half purple #800080
 
-**Output:** Average might be a muted purple-grey (#7B5C7E) — the mean of all the warm and cool tones cancels out into a neutral.
-
----
-
-**Input:** Mostly blue photo
-
-**Output:** Average lands clearly in the blue family. Useful when one colour dominates the composition.
+<strong>Output:</strong> Gamma-correct gives #CD5C5C, a soft red that is in neither half. The simple mean gives #C04040.
 
 ---
 
-**Input:** High-contrast graphic (pure black + pure white)
+<strong>Input:</strong> A plain #3B82F6 square
 
-**Output:** Average is grey ~ #808080. Demonstrates why "average" can be misleading for high-contrast content.
+<strong>Output:</strong> HEX #3B82F6, RGB rgb(59, 130, 246), HSL hsl(217, 91%, 60%).
+
+---
+
+<strong>Input:</strong> Half black, half white
+
+<strong>Output:</strong> Gamma-correct gives #BCBCBC and the simple mean gives #808080. Neither colour is in the picture.
 
 ## Frequently asked questions
 
 <details>
-<summary>**Why is the average always greyish?**</summary>
+<summary><strong>Why does the average look dull?</strong></summary>
 
-Averaging cancels complementary colours. A photo with reds and greens averages to grey because R and G channels balance. For a more meaningful "dominant colour", use a clustering tool (k-means) instead.
-
-</details>
-
-<details>
-<summary>**Average colour vs dominant colour?**</summary>
-
-Average is the arithmetic mean. Dominant is the most-frequent (or largest cluster). Different concepts; use whichever fits.
+Opposite colours cancel out. Half red and half cyan gives a plain grey, #BCBCBC. Switch to Dominant if you want a colour that is really in the picture.
 
 </details>
 
 <details>
-<summary>**What about transparency?**</summary>
+<summary><strong>Average colour vs dominant colour?</strong></summary>
 
-Transparent pixels are skipped (or weighted by alpha). Toggle the behaviour.
-
-</details>
-
-<details>
-<summary>**How accurate is the result?**</summary>
-
-Mathematically exact for the pixel set. Whether it's "useful" depends on the image — see "average vs dominant" above.
+The average mixes every pixel, so it may be a colour you can't find in the image. Dominant sorts pixels into groups of similar colours and gives you the biggest group.
 
 </details>
 
 <details>
-<summary>**Privacy?**</summary>
+<summary><strong>What about transparency?</strong></summary>
 
-All client-side.
+Fully transparent pixels are left out by default; there is a switch to include them. Partly transparent ones count like any other pixel.
+
+</details>
+
+<details>
+<summary><strong>How accurate is the result?</strong></summary>
+
+Pictures over 512 px are measured on a copy scaled down to that size, so a value can differ by a step or so from one worked out on every pixel. You won't see the difference.
+
+</details>
+
+<details>
+<summary><strong>Privacy?</strong></summary>
+
+The colour is worked out in your browser. The picture is not uploaded.
 
 </details>
 
 ## Tips
 
-- For LQIP placeholders, average colour is great. For "matches the photo's mood", dominant colour (k-means) is better.
-- Skip transparent pixels — including them biases the average toward the canvas colour, which is meaningless.
-- For brand palettes, take averages of multiple brand assets and look for the convergent colour — single-image average can mislead.
-- Combine with a colour-quantize tool for an N-colour palette extraction (most photos reduce well to 5-7 colours).
+- For a loading placeholder, use the average. For a button or heading that echoes the photo, try Dominant.
+- Leave "Ignore transparent pixels" on for logos and cut-outs. Their empty areas usually count as black and pull the result down.
+- A logo on white averages out to something pale. Drag a box inside the coloured part.
+- The Dark or Light badge is a quick guide for text: white words on dark, black words on light.
 
 ## Try it now
 
-Open Image Average Color Finder at **[https://ztools.zaions.com/image-average-color-finder](https://ztools.zaions.com/image-average-color-finder)** to use the tool.
+Open Image Average Color Finder at <strong>[https://ztools.zaions.com/image-average-color-finder](https://ztools.zaions.com/image-average-color-finder)</strong> to use the tool.
 
 [Open the tool ↗](https://ztools.zaions.com/image-average-color-finder)
 
 ---
 
-*Last updated: 2026-05-06 · Author: The ZTools team · [Edit this page on GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/docs/tools/image/image-average-color-finder.mdx)*
+<small>Last updated: 2026-12-26 · Author: The ZTools team · [Edit this page on GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/docs/tools/image/image-average-color-finder.mdx)</small>

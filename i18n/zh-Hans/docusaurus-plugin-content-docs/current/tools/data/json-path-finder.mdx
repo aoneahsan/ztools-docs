@@ -1,0 +1,127 @@
+---
+id: json-path-finder
+title: "JSON 路径查找：在你的 JSON 上运行 JSONPath 查询"
+description: "输入 JSONPath 表达式，查看 JSON 中所有匹配的值。支持通配符、切片和递归搜索，并列出每个匹配的确切路径。"
+sidebar_label: "JSON 路径查找"
+keywords:
+  - "json path finder"
+  - "jsonpath tester"
+  - "jsonpath expression"
+  - "jsonpath query"
+  - "json path online"
+  - "free json path tool"
+  - "jsonpath wildcard"
+last_update:
+  date: 2026-12-26
+  author: "ZTools 团队"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# JSON 路径查找
+
+JSON 路径查找工具用 $.users[0].name 这样的路径表达式从 JSON 文档中取值，不用你滚动、数数组索引和追踪嵌套的键。在 ZTools JSON 路径查找中，一侧粘贴 JSON，在上方输入 JSONPath，匹配的值边输入边出现。它支持属性名、方括号写法、从两端计数的索引、切片、通配符、并集和递归下降。打开“显示匹配的路径”，每个值都会附上通往它的确切路径。
+
+<ToolCTA href="https://ztools.zaions.com/json-path-finder" toolName="JSON 路径查找" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"JSONPath 和 JSON Pointer 有什么区别？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"JSONPath（$.foo.bar[0]）是一种查询语言，有通配符、切片和递归，所以一个表达式可以匹配多个值。JSON Pointer（/foo/bar/0）即 RFC 6901，是更简单的写法，只指明一个确切的位置，用于 JSON Patch。这个工具只读写 JSONPath。\"}},{\"@type\":\"Question\",\"name\":\"JSONPath 能表达 JSON Pointer 做不到的内容吗？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"能。JSONPath 有通配符（$.users[*].name）、递归下降（$..name）和筛选（$.items[?(@.price > 10)]）。这个工具支持前两种，不支持筛选。JSON Pointer 只能写确切路径。\"}},{\"@type\":\"Question\",\"name\":\"含有句点或特殊字符的键怎样处理？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"使用带引号的方括号写法：$['my.key']。引号内的句点、空格和其他字符都算作名称的一部分。需要时，工具列出的路径也会这样写。\"}},{\"@type\":\"Question\",\"name\":\"支持嵌套数组吗？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"支持，路径中包含每一级索引。$.matrix[0][2] 表示二维数组中第 0 行、第 2 列的元素。\"}},{\"@type\":\"Question\",\"name\":\"缺少的值或 null 值会怎样？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"存在且值为 null 的键算匹配，显示 null。文档中不存在的键没有匹配，页面会建议 $..key 这样的递归路径，以防它在别的层级。\"}}]}"}</script>
+</head>
+
+## 适用场景
+
+### 把 JSONPath 查询写进代码之前先试一试
+
+需要从嵌套很深的 API 响应中取出 user.profile.email？对着真实的响应输入路径，马上看到能不能返回该值，再粘贴到脚本里。
+
+### 找出某个键出现的所有位置
+
+在很长的 JSON 日志上输入 $..error。你会得到任意深度上存在该键下的每个值；打开“显示匹配的路径”，还能看到各自的位置。
+
+### 从列表中取出一个字段
+
+$.customers[*].name 把对象数组变成只含名称的普通 JSON 数组。复制，或下载为 JSON 文件，用于下一步。
+
+### 嵌套 API 响应的文档
+
+列出通往每个重要值的路径，就能为 API 响应编写文档。查询一个分支，点击“复制路径”，把列表粘贴到文档中。
+
+## 工作原理
+
+1. <strong>粘贴 JSON</strong>：先检查 JSON，有错的 JSON 会给出错误信息而不是结果。“载入示例”会填入一份小型书店文档和一条路径。
+2. <strong>输入路径</strong>：以 $ 开头表示整个文档，再加上名称和索引：$.store.books[0].title。$ 可以省略，空路径返回全部内容。
+3. <strong>或从快速示例开始</strong>：查询框下方有十一条示例路径，从单个值到切片、最后一项和递归搜索。点击一条即可运行，再改成适合你的数据的样子。
+4. <strong>查看匹配结果</strong>：一个匹配直接显示值本身，多个则显示为 JSON 数组，上方是匹配数。如果没有匹配，页面会说明。
+5. <strong>显示路径，然后复制</strong>：“显示匹配的路径”列出每个匹配及其确切路径。选择 2 个空格、4 个空格或压缩，然后复制结果，只复制路径，或下载 JSON。
+
+## 示例
+
+<p><strong>输入：</strong> <bdi lang="en" dir="ltr" translate="no">{"$.users[0].name on {\"users\":[{\"name\":\"Alice\"},{\"name\":\"Bob\"}]}"}</bdi></p>
+
+<p><strong>输出：</strong> <bdi lang="en" dir="ltr" translate="no">{"\"Alice\""}</bdi></p>
+
+---
+
+<p><strong>输入：</strong> <bdi lang="en" dir="ltr" translate="no">{"$..name on the same document, with \"Show matched paths\" on"}</bdi></p>
+
+<p><strong>输出：</strong> <bdi lang="en" dir="ltr" translate="no">{"[{\"path\":\"$.users[0].name\",\"value\":\"Alice\"},{\"path\":\"$.users[1].name\",\"value\":\"Bob\"}]"}</bdi></p>
+
+---
+
+<p><strong>输入：</strong> <bdi lang="en" dir="ltr" translate="no">{"$.scores[-2:] on {\"scores\":[7,9,4,8]}"}</bdi></p>
+
+<p><strong>输出：</strong> <bdi lang="en" dir="ltr" translate="no">{"[4,8], the last two items of the array."}</bdi></p>
+
+## 常见问题
+
+<details>
+<summary><strong>JSONPath 和 JSON Pointer 有什么区别？</strong></summary>
+
+JSONPath（$.foo.bar[0]）是一种查询语言，有通配符、切片和递归，所以一个表达式可以匹配多个值。JSON Pointer（/foo/bar/0）即 RFC 6901，是更简单的写法，只指明一个确切的位置，用于 JSON Patch。这个工具只读写 JSONPath。
+
+</details>
+
+<details>
+<summary><strong>JSONPath 能表达 JSON Pointer 做不到的内容吗？</strong></summary>
+
+能。JSONPath 有通配符（$.users[*].name）、递归下降（$..name）和筛选（$.items[?(@.price &gt; 10)]）。这个工具支持前两种，不支持筛选。JSON Pointer 只能写确切路径。
+
+</details>
+
+<details>
+<summary><strong>含有句点或特殊字符的键怎样处理？</strong></summary>
+
+使用带引号的方括号写法：$['my.key']。引号内的句点、空格和其他字符都算作名称的一部分。需要时，工具列出的路径也会这样写。
+
+</details>
+
+<details>
+<summary><strong>支持嵌套数组吗？</strong></summary>
+
+支持，路径中包含每一级索引。$.matrix[0][2] 表示二维数组中第 0 行、第 2 列的元素。
+
+</details>
+
+<details>
+<summary><strong>缺少的值或 null 值会怎样？</strong></summary>
+
+存在且值为 null 的键算匹配，显示 null。文档中不存在的键没有匹配，页面会建议 $..key 这样的递归路径，以防它在别的层级。
+
+</details>
+
+## 技巧
+
+- jq 有自己的路径语法：JSONPath 中的 $.users[0].name 在 jq 中是 .users[0].name。把简单的路径粘贴过去之前，先去掉 $。
+- 想点击浏览文档并复制任意一行的路径，请用 JSON 树形查看器。
+- 探索陌生的 API 响应时，先用 $.* 看顶层的值，再一层一层深入。
+- 编写检查 API 响应的测试时，先在这里试出通往每个值的路径，不要在测试文件里靠猜。
+
+## 立即试用
+
+前往 <strong>[https://ztools.zaions.com/zh-Hans/json-path-finder](https://ztools.zaions.com/zh-Hans/json-path-finder)</strong> 打开并使用“JSON 路径查找”。
+
+[打开工具 ↗](https://ztools.zaions.com/zh-Hans/json-path-finder)
+
+---
+
+<small>最近更新：2026-12-26 · 作者：ZTools 团队 · [在 GitHub 上编辑此页](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/zh-Hans/docusaurus-plugin-content-docs/current/tools/data/json-path-finder.mdx)</small>

@@ -1,0 +1,130 @@
+---
+id: base64
+title: "Base64 编码与解码：文本、文件、图片（在浏览器中处理）"
+description: "把文本或任意文件编码为 Base64，也能解码还原。支持 UTF-8、二进制文件、data URL 和 URL 安全输出。在你的浏览器中运行，无需上传。"
+sidebar_label: "Base64 编码/解码"
+keywords:
+  - "base64 encoder"
+  - "base64 decoder"
+  - "base64 to text"
+  - "text to base64"
+  - "base64 image"
+  - "data url generator"
+  - "base64 file"
+  - "base64url"
+  - "mime base64"
+last_update:
+  date: 2026-12-26
+  author: "ZTools 团队"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# Base64 编码/解码
+
+Base64 是一种编码，只用 64 个可打印的 ASCII 字符（A–Z、a–z、0–9、+、/）表示任意二进制数据。它是在 HTML/CSS 中以 `data:` URL 嵌入图片、在 JSON 或邮件（MIME）中传输二进制内容，以及通过只接受文本的 API 传递文件内容的标准方式。ZTools Base64 工具可以编码 UTF-8 文本和任意文件的原始字节，也能把 Base64 解码为文本或可下载的文件。它在你的浏览器中直接处理字节，所以带重音的字母、表情符号和二进制文件都能原样还原。
+
+<ToolCTA href="https://ztools.zaions.com/base64" toolName="Base64 编码/解码" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"为什么编码后比原文长？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Base64 用 4 个输出字符（32 位 = 4 × 8）表示 3 个输入字节（24 位），体积固定增加 33%，另外最多加 2 个 = 填充字符用于对齐。除非先压缩输入，否则没有办法让它更短。\"}},{\"@type\":\"Question\",\"name\":\"Base64 和 Base64URL 有什么区别？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"标准 Base64 使用 +、/ 和 =。这些字符在 URL 中有特殊含义（路径分隔符、填充），所以 Base64URL 用 -、_ 代替，并去掉 = 填充。只要编码后的字符串会出现在 URL 或 HTTP 标头中（JWT、OAuth 流程），就用 Base64URL。\"}},{\"@type\":\"Question\",\"name\":\"Base64 是加密吗？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"不是。Base64 是编码，不是加密。这种转换不需要密钥就能完全还原，任何 Base64 编码的内容都可以轻易解码为明文。需要保密时，请先加密数据，例如用 AES 或 PGP；如果必须以文本形式传输，再把结果编码为 Base64。\"}},{\"@type\":\"Question\",\"name\":\"能编码 100 MB 的文件吗？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"页面没有限制大小，但整个文件及其 Base64 文本都会放在内存中，这么大的文件可能让标签页卡死。超过约 50 MB 的文件请用命令行工具（Linux/Mac 上用 base64 \\u003c input > output.b64，Windows 上用 certutil -encode）。\"}},{\"@type\":\"Question\",\"name\":\"为什么我解码别人的 Base64 时，UTF-8 文本会乱码？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"有些 Base64 生成器直接编码 UTF-8 原始字节，有些则先把输入当作 Latin-1。我们的工具始终按 UTF-8 读取字节，不符合时显示 �。如果来源用的是 Latin-1，请点击“下载文件”得到未改动的字节，再用可以选择编码的编辑器打开。\"}},{\"@type\":\"Question\",\"name\":\"什么是 data URL？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"形如 data:[mime];base64,[data] 的 URL，它把文件直接写在里面，而不是指向文件。浏览器可以在 \\u003cimg>、CSS background-image 等处直接显示 data URL。在这里编码文件时，“复制 data URI”一步就能给你完整内容。\"}}]}"}</script>
+</head>
+
+## 适用场景
+
+### 以 data URL 在 CSS 中嵌入小图片
+
+点击“编码文件”，选择一个小图标（约 4 KB 以下），点击“复制 data URI”，然后以 `background-image: url("data:image/png;base64,...")` 的形式粘贴到 CSS 中。每个图标能省去一次 HTTP 请求，对小素材很多的落地页效果明显。超过约 4 KB 后，编码多出的体积（膨胀 33%）就超过省下的请求了。
+
+### 为 HTTP 测试生成 Authorization: Basic 标头
+
+HTTP Basic Auth 需要 `Authorization: Basic &lt;base64(user:password)&gt;`。把 `myuser:mypass` 粘贴到编码器，复制结果，再在前面加上 `Basic `。这适合用 curl 或 Postman 快速测试 API；在生产环境中，绝不要通过未加密的 HTTP 使用 HTTP Basic Auth（解码轻而易举）。
+
+### 解码 JWT 载荷
+
+JWT 由三段用点分隔的 Base64URL 编码内容组成。想查看 JWT，把中间一段粘贴到解码器，就能得到 JSON 声明。（我们专门的“JWT 解码”一步就能完成，不过临时看一眼用 Base64 工具也行。）
+
+### 在 JSON 或 YAML 中存放二进制数据
+
+当 API 需要二进制数据（PDF、私钥、图片）却只接受 JSON 时，把字节编码为 Base64，发送编码后的字符串，接收方再解码还原为原文件。Kubernetes Secrets、AWS Lambda 载荷和 webhook 附件中很常见。
+
+## 工作原理
+
+1. <strong>选择模式</strong>：“编码”（文本 → Base64）或“解码”（Base64 → 文本/文件）。“交换”会反转方向，并把输出移到输入框。
+2. <strong>粘贴文本或选择文件</strong>：文本会先转换为 UTF-8 字节，所以表情符号、中文和带重音的字母都没问题。编码时，也可以用“编码文件”按钮直接读取任意文件的原始字节。
+3. <strong>边输入边看结果</strong>：不需要点任何按钮，每次修改输出都会更新。解码时会忽略空格、换行和缺少的 `=`，并指出第一个不属于 Base64 的字符。
+4. <strong>复制结果</strong>：复制或下载编码后的文本。解码时，文本显示在输出框中，“下载文件”会把准确的字节保存为 decoded.bin。Base64 不携带文件名和类型，请自己把文件改成应有的扩展名。
+5. <strong>按需更改输出格式</strong>：在“高级设置”中，“URL 安全字母表”会把 `+` 和 `/` 换成 `-` 和 `_`，“添加‘=’填充”可以关闭；两项一起改就得到 JWT 式的 Base64URL。“换行”会让输出每 64 个（PEM）或 76 个（MIME）字符换一行。
+
+## 示例
+
+<p><strong>输入：</strong> <bdi lang="en" dir="ltr" translate="no">{"Hello, world!"}</bdi></p>
+
+<p><strong>输出：</strong> <bdi lang="en" dir="ltr" translate="no">{"SGVsbG8sIHdvcmxkIQ=="}</bdi></p>
+
+---
+
+<p><strong>输入：</strong> <bdi lang="en" dir="ltr" translate="no">{"A 4KB PNG icon (binary)"}</bdi></p>
+
+<p><strong>输出：</strong> <bdi lang="en" dir="ltr" translate="no">{"iVBORw0KGgoAAAANSUhEUgAA... (about 5.3 KB of Base64)"}</bdi></p>
+
+## 常见问题
+
+<details>
+<summary><strong>为什么编码后比原文长？</strong></summary>
+
+Base64 用 4 个输出字符（32 位 = 4 × 8）表示 3 个输入字节（24 位），体积固定增加 33%，另外最多加 2 个 `=` 填充字符用于对齐。除非先压缩输入，否则没有办法让它更短。
+
+</details>
+
+<details>
+<summary><strong>Base64 和 Base64URL 有什么区别？</strong></summary>
+
+标准 Base64 使用 `+`、`/` 和 `=`。这些字符在 URL 中有特殊含义（路径分隔符、填充），所以 Base64URL 用 `-`、`_` 代替，并去掉 `=` 填充。只要编码后的字符串会出现在 URL 或 HTTP 标头中（JWT、OAuth 流程），就用 Base64URL。
+
+</details>
+
+<details>
+<summary><strong>Base64 是加密吗？</strong></summary>
+
+不是。Base64 是编码，不是加密。这种转换不需要密钥就能完全还原，任何 Base64 编码的内容都可以轻易解码为明文。需要保密时，请先加密数据，例如用 AES 或 PGP；如果必须以文本形式传输，再把结果编码为 Base64。
+
+</details>
+
+<details>
+<summary><strong>能编码 100 MB 的文件吗？</strong></summary>
+
+页面没有限制大小，但整个文件及其 Base64 文本都会放在内存中，这么大的文件可能让标签页卡死。超过约 50 MB 的文件请用命令行工具（Linux/Mac 上用 `base64 &lt; input &gt; output.b64`，Windows 上用 `certutil -encode`）。
+
+</details>
+
+<details>
+<summary><strong>为什么我解码别人的 Base64 时，UTF-8 文本会乱码？</strong></summary>
+
+有些 Base64 生成器直接编码 UTF-8 原始字节，有些则先把输入当作 Latin-1。我们的工具始终按 UTF-8 读取字节，不符合时显示 �。如果来源用的是 Latin-1，请点击“下载文件”得到未改动的字节，再用可以选择编码的编辑器打开。
+
+</details>
+
+<details>
+<summary><strong>什么是 data URL？</strong></summary>
+
+形如 `data:[mime];base64,[data]` 的 URL，它把文件直接写在里面，而不是指向文件。浏览器可以在 `&lt;img&gt;`、CSS `background-image` 等处直接显示 data URL。在这里编码文件时，“复制 data URI”一步就能给你完整内容。
+
+</details>
+
+## 技巧
+
+- 编码后的值只要会出现在 URL 或查询字符串中，就打开“URL 安全字母表”。
+- 生产环境不要把大图片编码为 Base64，用 `&lt;img src&gt;` 单独请求通常更快（浏览器缓存 + 并行下载）。
+- 通过魔数字节核实解码后的文件，真正的 PNG 以 `89 50 4E 47` 开头。
+- 如果要查看 JWT，请改用我们的“JWT 解码”，它会拆开三段并替你解析 JSON 声明。
+
+## 立即试用
+
+前往 <strong>[https://ztools.zaions.com/zh-Hans/base64](https://ztools.zaions.com/zh-Hans/base64)</strong> 打开并使用“Base64 编码/解码”。
+
+[打开工具 ↗](https://ztools.zaions.com/zh-Hans/base64)
+
+---
+
+<small>最近更新：2026-12-26 · 作者：ZTools 团队 · [在 GitHub 上编辑此页](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/zh-Hans/docusaurus-plugin-content-docs/current/tools/conversion/base64.mdx)</small>

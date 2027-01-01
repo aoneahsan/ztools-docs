@@ -1,0 +1,135 @@
+---
+id: string-escaper
+title: "تهريب النصوص: لـ JSON وJS وPython وJava وC وShell"
+description: "هرّب النصوص لـ JSON وJavaScript وPython وJava وC/C++‎ وHTML وCSV والصدفة. ويعمل إلغاء التهريب أيضًا. اختر الهدف وانسخ نصًا آمنًا للصق."
+sidebar_label: "تهريب النصوص"
+keywords:
+  - "string escaper"
+  - "json escape"
+  - "javascript escape"
+  - "python escape"
+  - "shell escape"
+  - "java escape"
+  - "unescape string"
+last_update:
+  date: 2026-12-26
+  author: "فريق ZTools"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# تهريب النصوص
+
+تحوّل أداة تهريب النصوص النص الخام إلى صيغته المهرَّبة لوضعه في كود مصدري أو صيغة بيانات، فتضيف تسلسلات الشرطة المائلة العكسية التي تشترطها كل لغة للأحرف الخاصة (الأسطر الجديدة وعلامات الجدولة وعلامات الاقتباس ورموز التحكم ورموز هروب Unicode)، وتعكس العملية للفحص. تغطي أداة تهريب النصوص من ZTools ‏JavaScript وJSON وJava وC/C++‎ وPython وHTML وCSV والصدفة. ويمكنها كتابة الأحرف ذات العلامات والإيموجي كرموز هروب Unicode، وتقرأ \\uNNNN و\\xNN و\\u\{NNNN\}‎ عند إلغاء التهريب، وتمنع النص المتعدد الأسطر من كسر الكود المحيط به.
+
+<ToolCTA href="https://ztools.zaions.com/string-escaper" toolName="تهريب النصوص" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"لماذا تختلف قواعد التهريب قليلًا بين JSON وJavaScript؟\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"‏JSON أشد: لا يُسمح إلا بالنصوص بين علامتي اقتباس مزدوجتين. وتسمح JS بالنمطين وتدعم رموز هروب إضافية قليلة (‏\\\\v و\\\\0 و\\\\xNN). وتختار الأداة القواعد الصحيحة لكل هدف.\"}},{\"@type\":\"Question\",\"name\":\"بم يختلف تهريب الصدفة بين sh وbash؟\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"يدعم Bash ‏$'\\\\n' (اقتباس ANSI-C) و$\\\"...\\\" (ترجمة اللغة). وليس في POSIX sh أي منهما. ولا تستخدم الأداة أيًا منهما، فتعمل النتيجة في كليهما. وفي النمط المزدوج تهرّب \\\\ و و$ و\\\"، وقد يتصرف bash التفاعلي مع ! رغم ذلك، ففضّل المفرد.\"}},{\"@type\":\"Question\",\"name\":\"ما أسلم تهريب للصدفة؟\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"ضع كل شيء بين علامتي اقتباس مفردتين، واستبدل كل علامة مفردة في الداخل بـ '\\\\'' (إغلاق الاقتباس، ثم علامة مهرَّبة، ثم فتح الاقتباس). قبيح لكنه لا يحتمل اللبس.\"}},{\"@type\":\"Question\",\"name\":\"هل أستخدم \\\\xNN أم \\\\uNNNN؟\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"يغطي \\\\xNN القيم حتى FF. ويغطي \\\\uNNNN أول 65,536 رمزًا في Unicode. وما بعد ذلك، ومنه الإيموجي، له في JavaScript ‏\\\\u{1F44B}‎ أو رمزا \\\\u، وفي Python ‏\\\\U0001F44B. وتختار الأداة الصيغة المناسبة للهدف.\"}},{\"@type\":\"Question\",\"name\":\"هل تتعامل مع إيموجي Unicode؟\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"نعم. تبقى الإيموجي كما هي ما لم تفعّل خيار ما هو خارج ASCII. عندها تأخذ JavaScript وJSON وJava رمزي \\\\u، وتأخذ C وPython رمز \\\\U واحدًا.\"}},{\"@type\":\"Question\",\"name\":\"هل تضيف الأداة علامتي الاقتباس حول نصي؟\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"ليس في JavaScript أو JSON أو Java أو C أو Python أو HTML: تحصل على النص الداخلي وتضيف العلامتين بنفسك. وناتج الصدفة مقتبس دائمًا، ولا يُقتبس حقل CSV إلا حين يحتوي على فاصلة أو علامة اقتباس أو فاصل سطر.\"}}]}"}</script>
+</head>
+
+## حالات الاستخدام
+
+### وضع نص متعدد الأسطر في الكود
+
+رسالة خطأ طويلة أو قالب يجب أن يكون نصًا حرفيًا. هرّبه ثم الصق النتيجة بين علامتي الاقتباس في كودك، فلا تعود علامات اقتباسه وأسطره تُنهي السلسلة.
+
+### إنتاج JSON بأمان
+
+كتابة JSON يدويًا بنص أيًا كان. اختر JSON، وهرّب النص، وضع النتيجة بين علامتي اقتباس مزدوجتين.
+
+### الاقتباس في الصدفة
+
+تمرير نص معقد كمعامل في سطر الأوامر. اختر «الصدفة (Shell)» ونمط الاقتباس «مفردة»: يُغلّف المعامل كله فلا يعني $ والمسافات و* شيئًا خاصًا.
+
+### النقل بين اللغات
+
+نقل نص حرفي من Python إلى JavaScript (أو العكس). ألغِ تهريبه كـ Python، واضغط «تبديل»، وغيّر الهدف إلى JavaScript، وانسخ.
+
+## طريقة العمل
+
+1. <strong>اختر اللغة المستهدفة</strong> — ‏JavaScript أو JSON أو Java أو C / C++‎ أو Python أو HTML أو CSV أو الصدفة. ولكل منها قواعدها.
+2. <strong>اختر الوضع</strong> — تهريب (خام ← مهرَّب) أو إلغاء التهريب (مهرَّب ← خام).
+3. <strong>الصق نصك</strong> — متعدد الأسطر أو Unicode أو رموز تحكم، أي شيء.
+4. <strong>اضبط الخيارات</strong> — تختار من «إعدادات متقدمة» الاقتباس المفرد أو المزدوج، وتحوّل ما هو خارج ASCII إلى رموز هروب، وتقرر هل تُهرَّب فواصل الأسطر وعلامات الجدولة.
+5. <strong>انسخ أو نزّل</strong> — الصق النتيجة بين علامتي الاقتباس في كودك. ويأتي ناتج الصدفة وCSV بعلامات اقتباسه حين يحتاج إليها.
+
+## أمثلة
+
+<p><strong>الإدخال:</strong> <bdi lang="en" dir="ltr" translate="no">{"Hello\\n\"World\" (JSON)"}</bdi></p>
+
+<p><strong>الناتج:</strong> <bdi lang="en" dir="ltr" translate="no">{"Hello\\\\n\\\"World\\\""}</bdi></p>
+
+---
+
+<p><strong>الإدخال:</strong> <bdi lang="en" dir="ltr" translate="no">{"café (Python, Escape non-ASCII on)"}</bdi></p>
+
+<p><strong>الناتج:</strong> <bdi lang="en" dir="ltr" translate="no">{"caf\\xE9"}</bdi></p>
+
+---
+
+<p><strong>الإدخال:</strong> <bdi lang="en" dir="ltr" translate="no">{"It's a test (shell single-quoted)"}</bdi></p>
+
+<p><strong>الناتج:</strong> <bdi lang="en" dir="ltr" translate="no">{"'It'\\''s a test'"}</bdi></p>
+
+## الأسئلة الشائعة
+
+<details>
+<summary><strong>لماذا تختلف قواعد التهريب قليلًا بين JSON وJavaScript؟</strong></summary>
+
+‏JSON أشد: لا يُسمح إلا بالنصوص بين علامتي اقتباس مزدوجتين. وتسمح JS بالنمطين وتدعم رموز هروب إضافية قليلة (‏\\v و\\0 و\\xNN). وتختار الأداة القواعد الصحيحة لكل هدف.
+
+</details>
+
+<details>
+<summary><strong>بم يختلف تهريب الصدفة بين sh وbash؟</strong></summary>
+
+يدعم Bash ‏`$'\\n'` (اقتباس ANSI-C) و`$"..."` (ترجمة اللغة). وليس في POSIX sh أي منهما. ولا تستخدم الأداة أيًا منهما، فتعمل النتيجة في كليهما. وفي النمط المزدوج تهرّب \\ و` و$ و"، وقد يتصرف bash التفاعلي مع ! رغم ذلك، ففضّل المفرد.
+
+</details>
+
+<details>
+<summary><strong>ما أسلم تهريب للصدفة؟</strong></summary>
+
+ضع كل شيء بين علامتي اقتباس مفردتين، واستبدل كل علامة مفردة في الداخل بـ `'\\''` (إغلاق الاقتباس، ثم علامة مهرَّبة، ثم فتح الاقتباس). قبيح لكنه لا يحتمل اللبس.
+
+</details>
+
+<details>
+<summary><strong>هل أستخدم \\xNN أم \\uNNNN؟</strong></summary>
+
+يغطي \\xNN القيم حتى FF. ويغطي \\uNNNN أول 65,536 رمزًا في Unicode. وما بعد ذلك، ومنه الإيموجي، له في JavaScript ‏\\u\{1F44B\}‎ أو رمزا \\u، وفي Python ‏\\U0001F44B. وتختار الأداة الصيغة المناسبة للهدف.
+
+</details>
+
+<details>
+<summary><strong>هل تتعامل مع إيموجي Unicode؟</strong></summary>
+
+نعم. تبقى الإيموجي كما هي ما لم تفعّل خيار ما هو خارج ASCII. عندها تأخذ JavaScript وJSON وJava رمزي \\u، وتأخذ C وPython رمز \\U واحدًا.
+
+</details>
+
+<details>
+<summary><strong>هل تضيف الأداة علامتي الاقتباس حول نصي؟</strong></summary>
+
+ليس في JavaScript أو JSON أو Java أو C أو Python أو HTML: تحصل على النص الداخلي وتضيف العلامتين بنفسك. وناتج الصدفة مقتبس دائمًا، ولا يُقتبس حقل CSV إلا حين يحتوي على فاصلة أو علامة اقتباس أو فاصل سطر.
+
+</details>
+
+## نصائح
+
+- اختر اللغة المستهدفة صراحة دائمًا، فقواعد التهريب تختلف اختلافًا دقيقًا وصامتًا.
+- اضغط «تبديل» لإلغاء تهريب النتيجة والتأكد من أن شيئًا لم يضع.
+- في الصدفة فضّل الاقتباس المفرد مع الاستبدال على المزدوج، فالمفاجآت مع توسيع ‎$variable أقل.
+- في JSON تحقق من النتيجة بمحلل JSON صارم قبل الاعتماد عليها.
+- عند نقل النصوص بين اللغات ألغِ التهريب بلهجة المصدر أولًا، ثم أعد التهريب للهدف.
+
+## جرّبها الآن
+
+افتح «تهريب النصوص» على <strong>[https://ztools.zaions.com/ar/string-escaper](https://ztools.zaions.com/ar/string-escaper)</strong> لاستخدام الأداة.
+
+[فتح الأداة ↗](https://ztools.zaions.com/ar/string-escaper)
+
+---
+
+<small>آخر تحديث: 2026-12-26 · الكاتب: فريق ZTools · [تعديل هذه الصفحة على GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/ar/docusaurus-plugin-content-docs/current/tools/encoding/string-escaper.mdx)</small>

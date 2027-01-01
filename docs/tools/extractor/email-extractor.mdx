@@ -1,7 +1,7 @@
 ---
 id: email-extractor
 title: "Email Extractor — Pull Email Addresses from Text"
-description: "Extract all email addresses from pasted text or HTML. Deduplicates, lowercases, validates format. Copy a clean list from a messy thread or web page."
+description: "Extract all email addresses from pasted text, HTML or a text file. Lowercases, removes duplicates, checks the format. Copy a clean list or save it as CSV."
 sidebar_label: "Email Extractor"
 keywords:
   - "email extractor"
@@ -11,15 +11,15 @@ keywords:
   - "pull emails from text"
   - "email harvester"
 last_update:
-  date: 2026-05-05
-  author: The ZTools team
+  date: 2026-12-26
+  author: "The ZTools team"
 ---
 
 import ToolCTA from '@site/src/components/ToolCTA';
 
 # Email Extractor
 
-An email extractor scans a block of text — pasted from a document, web page HTML, log file, or contact list — and pulls out every valid email address it contains, deduplicating and normalising them into a clean list ready for use in mail-merge, CRM import, or contact backup. The ZTools Email Extractor runs entirely in the browser, uses RFC-5322-aware regex matching, deduplicates case-insensitively, drops invalid-format candidates, and outputs the cleaned list as plain text or CSV — all client-side, no upload, no server logging.
+An email extractor scans a block of text — pasted from a document, web page HTML, log file, or contact list — and pulls out every valid email address it contains, deduplicating and normalising them into a clean list ready for use in mail-merge, CRM import, or contact backup. The ZTools Email Extractor runs entirely in the browser, matches the usual name@domain.tld pattern, deduplicates case-insensitively, drops invalid-format candidates, and gives you the cleaned list to copy or download as CSV, JSON or plain text — all client-side, no upload.
 
 <ToolCTA href="https://ztools.zaions.com/email-extractor" toolName="Email Extractor" kind="browser" />
 
@@ -43,71 +43,71 @@ Saved HTML page with mixed text and markup. Extractor reads through HTML and fin
 
 ## How it works
 
-1. **Paste source text** — Plain text, HTML, JSON, log files. Mixed content fine — the regex finds emails regardless of surrounding markup.
-2. **Apply pattern match** — RFC-5322-style regex matches local-part + @ + domain.tld. Common edge cases (plus tags, dots) handled.
-3. **Validate format** — Each match is validated against a stricter format check; obvious garbage (no TLD, malformed domain) dropped.
-4. **Deduplicate** — Case-insensitive deduplication (Email@Example.com = email@example.com). Final list is lowercased.
-5. **Export** — Plain text (one per line) or CSV (with optional surrounding-context column). Copy to clipboard or download.
+1. <strong>Paste source text</strong> — Plain text, HTML, JSON, log files, pasted or loaded from a file of up to 15 MB. Mixed content fine — the pattern finds emails regardless of surrounding markup.
+2. <strong>Apply pattern match</strong> — The pattern is local-part + @ + domain.tld. Plus tags, dots, hyphens and subdomains are handled.
+3. <strong>Validate format</strong> — "Validate format" is on by default. It drops matches with a doubled dot or a dot at the start or end of the name. Text with no domain ending never matches in the first place.
+4. <strong>Deduplicate</strong> — Case-insensitive deduplication (Email@Example.com = email@example.com), and the list is lowercased unless you turn on "Case sensitive".
+5. <strong>Export</strong> — Copy all, or download CSV (email, local part, domain, TLD), JSON or plain text (one per line). You can also output only the domains or only the local parts.
 
 ## Examples
 
-**Input:** "Contact alice@example.com or bob@test.org for details"
+<strong>Input:</strong> "Contact alice@example.com or bob@test.org for details"
 
-**Output:** alice@example.com, bob@test.org
-
----
-
-**Input:** HTML: &lt;a href="mailto:hi@site.com"&gt;hi&lt;/a&gt;; text: "fallback: hi@site.com"
-
-**Output:** hi@site.com (deduplicated)
+<strong>Output:</strong> alice@example.com, bob@test.org
 
 ---
 
-**Input:** Long thread with 50 emails (some duplicate)
+<strong>Input:</strong> HTML: &lt;a href="mailto:hi@site.com"&gt;hi&lt;/a&gt;; text: "fallback: hi@site.com"
 
-**Output:** ~30 unique emails after dedupe
+<strong>Output:</strong> hi@site.com (deduplicated)
+
+---
+
+<strong>Input:</strong> Long thread with 50 emails (some duplicate)
+
+<strong>Output:</strong> ~30 unique emails after dedupe
 
 ## Frequently asked questions
 
 <details>
-<summary>**How accurate is the regex?**</summary>
+<summary><strong>How accurate is the regex?</strong></summary>
 
-Catches &gt;99% of real-world email formats. Edge cases (quoted-string local parts, IP-address domains) are rare in practice but can be missed. The full RFC-5322 grammar is complex — pragmatic regex covers the realistic cases.
-
-</details>
-
-<details>
-<summary>**Will it find obfuscated emails (foo [at] bar [dot] com)?**</summary>
-
-Optional "anti-obfuscation" mode normalises common patterns ([at]→@, [dot]→.). Off by default to avoid false positives in technical text.
+It finds the ordinary forms people use, including plus tags and subdomains. Rare forms (quoted local parts, IP-address domains, addresses with accented or non-Latin letters) can be missed. The full RFC 5322 grammar is complex; this pattern covers the realistic cases.
 
 </details>
 
 <details>
-<summary>**Is the input uploaded?**</summary>
+<summary><strong>Will it find obfuscated emails (foo [at] bar [dot] com)?</strong></summary>
+
+No. It only matches real addresses with an @ and a dot. Replace [at] with @ and [dot] with . in a text editor first, then paste the result.
+
+</details>
+
+<details>
+<summary><strong>Is the input uploaded?</strong></summary>
 
 No — entirely client-side. Pasted text never leaves your browser. Privacy by design.
 
 </details>
 
 <details>
-<summary>**Can I use this for cold-email outreach?**</summary>
+<summary><strong>Can I use this for cold-email outreach?</strong></summary>
 
 Technically yes; legally, depends. CAN-SPAM (US), CASL (Canada), GDPR (EU), PIPEDA, and others impose consent rules. Extracting emails ≠ consent to email. Verify legality in your jurisdiction.
 
 </details>
 
 <details>
-<summary>**How do I keep surrounding context?**</summary>
+<summary><strong>Can I filter the list?</strong></summary>
 
-Use the CSV export with "context" column — captures the full sentence around each match. Useful for auditing data sources.
+Yes. Under the advanced settings you can keep only certain domains, exclude common disposable domains, and exclude role addresses such as info@ and support@. The surrounding sentence is not saved.
 
 </details>
 
 <details>
-<summary>**Why are some emails dropped?**</summary>
+<summary><strong>Why are some emails dropped?</strong></summary>
 
-Format validation rejects: missing TLD ("foo@bar"), invalid characters, suspicious patterns ("test@example" — no real TLD). Adjust strictness if you need looser matching.
+There is no match without a domain ending ("foo@bar"), and format validation removes addresses with doubled or misplaced dots. Turn off "Validate format" if you need looser matching.
 
 </details>
 
@@ -115,16 +115,16 @@ Format validation rejects: missing TLD ("foo@bar"), invalid characters, suspicio
 
 - Verify before sending — extracted emails may be stale, role-based (info@, support@), or include unsubscribed contacts.
 - For mail-merge, always run extracted lists through opt-in / suppression filters before sending.
-- Use the CSV-with-context export for audits; valuable when extracting from forums or scraped pages.
-- Combine with the data-cleaner tool to standardise names + emails for CRM import.
+- Turn on "Exclude role-based" when you want people rather than shared inboxes such as info@ or support@.
+- Keep only one domain with the domain filter when you need the contacts of a single company.
 - Honour GDPR / CAN-SPAM / CASL — extraction is just data collection, not consent.
 
 ## Try it now
 
-Open Email Extractor at **[https://ztools.zaions.com/email-extractor](https://ztools.zaions.com/email-extractor)** to use the tool.
+Open Email Extractor at <strong>[https://ztools.zaions.com/email-extractor](https://ztools.zaions.com/email-extractor)</strong> to use the tool.
 
 [Open the tool ↗](https://ztools.zaions.com/email-extractor)
 
 ---
 
-*Last updated: 2026-05-05 · Author: The ZTools team · [Edit this page on GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/docs/tools/extractor/email-extractor.mdx)*
+<small>Last updated: 2026-12-26 · Author: The ZTools team · [Edit this page on GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/docs/tools/extractor/email-extractor.mdx)</small>

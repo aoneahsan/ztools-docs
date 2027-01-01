@@ -1,0 +1,127 @@
+---
+id: word-frequency
+title: "単語の出現回数カウンター — よく使う単語を見つける"
+description: "テキストを分析して、最もよく出てくる単語を見つけます。ストップワードの除外、割合の表示、CSV の書き出しに対応。よくある単語を除くと、何についての文章かがわかります。"
+sidebar_label: "単語の出現回数カウンター"
+keywords:
+  - "word frequency counter"
+  - "word frequency analyzer"
+  - "most common words"
+  - "keyword density"
+  - "word count analyzer"
+  - "text analysis"
+  - "free word frequency tool"
+last_update:
+  date: 2026-12-27
+  author: "ZTools チーム"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# 単語の出現回数カウンター
+
+単語の出現回数カウンターは、テキストを分析し、異なる単語をすべて、出現回数の多い順に並べます。キーワードの確認、内容の分析、語彙の把握、翻訳の準備に役立ちます。ZTools の「単語の出現回数カウンター」は、指定しない限り大文字小文字を区別せず、英語のよくあるストップワード（the、a、and、of…）を除いて意味のある単語を上位に出せます。割合も計算し、表計算ソフトでさらに分析できるように、結果を CSV で書き出します。
+
+<ToolCTA href="https://ztools.zaions.com/word-frequency" toolName="単語の出現回数カウンター" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"ストップワードとは何ですか？除くべきですか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"とてもよく使われる機能語（the、of、and、is、to）で、文章が何についてのものかを示しません。キーワード調査や話題の確認では除きましょう。文体を見たいときや、文章全体に対する割合がほしいときは残してください。\"}},{\"@type\":\"Question\",\"name\":\"「running」「ran」「runs」は、どう扱われますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"初期設定では別の単語として扱います。原形でまとめる（すべてを「run」とする）には、NLTK や spaCy のような見出し語化のツールが必要で、出現回数カウンターの範囲を超えます。\"}},{\"@type\":\"Question\",\"name\":\"HTML や Markdown も分析できますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"はい。HTML のタグは除くので、「div」や「href」は数えません。タグの間にあるものは、スクリプトやスタイルも含めて数えるので、読むための文章だけを貼り付けたほうが、きれいな一覧になります。# や * などの Markdown の記号は飛ばします。\"}},{\"@type\":\"Question\",\"name\":\"キーワード密度は、どう計算しますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"その単語の回数 ÷ 数えた単語の総数 × 100 です。1,500 語の記事に「product」が 15 回出てくれば 1% です。ストップワードや短い単語を除くと総数からも除かれるので、どの割合も高くなります。Google は、理想の密度を公表していません。\"}},{\"@type\":\"Question\",\"name\":\"語順は関係ありますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"いいえ、順序には左右されません。同じ単語なら、どこにあっても同じ表になります。\"}}]}"}</script>
+</head>
+
+## 使いどころ
+
+### SEO のキーワード密度を確かめる
+
+記事の下書きを貼り付け、いちばん多く出てくる単語を見ます。狙ったキーワードがそもそも入っているか、詰め込みに見えるほど繰り返していないかがわかります。
+
+### 語学学習者のための語彙の分析
+
+読む前に章を貼り付け、「上位 250」を選んで、知らない単語を覚えましょう。よく出てくる単語はどんな文章でも大きな割合を占めるので、最初に覚える価値があります。
+
+### 内容の点検と編集の見直し
+
+長い記事で「however」や「moreover」を使いすぎていませんか。回数を見れば口ぐせがはっきりし、編集者が言い回しに変化を付けられます。
+
+### 翻訳メモリと用語集を作る
+
+原文を貼り付け、「よくあるストップワードを無視」をオンにし、「上位 500」を選んで CSV をダウンロードします。翻訳を始める前に取り決める用語集の、よいたたき台になります。
+
+## 仕組み
+
+1. <strong>テキストを貼り付ける</strong>：記事、書き起こし、レビュー、本の章など。結果は入力に合わせて更新されます。
+2. <strong>単語の数え方を決める</strong>：「詳細設定」には、大文字と小文字の区別（オフ）、単語の最小文字数（1〜12）、「don't」を「dont」と数える記号の除去があります。単語の前後のカンマやピリオドは、いつも数えません。
+3. <strong>ストップワードの除外を切り替える</strong>：「よくあるストップワードを無視」は、英語でよく使う 112 語（the、of、and、is）を除くので、内容を表す単語が上位に来ます。ほかの言語の一覧はありません。
+4. <strong>出現回数の表を読む</strong>：各行に、単語、回数、割合、棒グラフが表示されます。上位 10、25、50、100、250、500、またはすべての単語を、回数順か A–Z の順で表示できます。ページに表示するのは最初の 500 語までで、CSV には選んだすべての単語が入ります。
+5. <strong>CSV で書き出す</strong>：CSV のボタンで、Excel、R、Python で使える word-frequency.csv をダウンロードできます。列は、順位、単語、回数、割合です。
+
+## 例
+
+<p><strong>入力：</strong> <bdi lang="en" dir="ltr" translate="no">{"\"the cat sat on the mat. the cat slept.\""}</bdi></p>
+
+<p><strong>出力：</strong> <bdi lang="en" dir="ltr" translate="no">{"the (3), cat (2), mat (1), on (1), sat (1), slept (1)"}</bdi></p>
+
+---
+
+<p><strong>入力：</strong> <bdi lang="en" dir="ltr" translate="no">{"Article with stopwords filtered"}</bdi></p>
+
+<p><strong>出力：</strong> <bdi lang="en" dir="ltr" translate="no">{"product (15), feature (12), customer (10), value (8) — content words ready for SEO review."}</bdi></p>
+
+---
+
+<p><strong>入力：</strong> <bdi lang="en" dir="ltr" translate="no">{"Novel chapter (5,000 words)"}</bdi></p>
+
+<p><strong>出力：</strong> <bdi lang="en" dir="ltr" translate="no">{"Top 10 words shown. Stopwords filtered. Reveals the chapter's thematic vocabulary."}</bdi></p>
+
+## よくある質問
+
+<details>
+<summary><strong>ストップワードとは何ですか？除くべきですか？</strong></summary>
+
+とてもよく使われる機能語（the、of、and、is、to）で、文章が何についてのものかを示しません。キーワード調査や話題の確認では除きましょう。文体を見たいときや、文章全体に対する割合がほしいときは残してください。
+
+</details>
+
+<details>
+<summary><strong>「running」「ran」「runs」は、どう扱われますか？</strong></summary>
+
+初期設定では別の単語として扱います。原形でまとめる（すべてを「run」とする）には、NLTK や spaCy のような見出し語化のツールが必要で、出現回数カウンターの範囲を超えます。
+
+</details>
+
+<details>
+<summary><strong>HTML や Markdown も分析できますか？</strong></summary>
+
+はい。HTML のタグは除くので、「div」や「href」は数えません。タグの間にあるものは、スクリプトやスタイルも含めて数えるので、読むための文章だけを貼り付けたほうが、きれいな一覧になります。# や * などの Markdown の記号は飛ばします。
+
+</details>
+
+<details>
+<summary><strong>キーワード密度は、どう計算しますか？</strong></summary>
+
+その単語の回数 ÷ 数えた単語の総数 × 100 です。1,500 語の記事に「product」が 15 回出てくれば 1% です。ストップワードや短い単語を除くと総数からも除かれるので、どの割合も高くなります。Google は、理想の密度を公表していません。
+
+</details>
+
+<details>
+<summary><strong>語順は関係ありますか？</strong></summary>
+
+いいえ、順序には左右されません。同じ単語なら、どこにあっても同じ表になります。
+
+</details>
+
+## ヒント
+
+- SEO の内容の見直しでは、ストップワードを除いてキーワードを浮かび上がらせましょう。もう一度、除かずに実行すれば、文体のくせが見つかります。
+- 密度の目標に合わせて書かないようにしましょう。気付かずに繰り返している単語を一覧で見つけ、その箇所を声に出して読んでください。
+- 文章を分析するときは、3 文字未満の単語を除きましょう。ほとんどがストップワードか冠詞です。
+- 下書きごとに表を比べると、推敲を重ねるうちに内容がどう変わったかを追えます。
+
+## 今すぐ試す
+
+<strong>[https://ztools.zaions.com/ja/word-frequency](https://ztools.zaions.com/ja/word-frequency)</strong>で単語の出現回数カウンターを開いて使います。
+
+[ツールを開く ↗](https://ztools.zaions.com/ja/word-frequency)
+
+---
+
+<small>最終更新：2026-12-27 · 執筆：ZTools チーム · [このページを GitHub で編集](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/ja/docusaurus-plugin-content-docs/current/tools/text/word-frequency.mdx)</small>

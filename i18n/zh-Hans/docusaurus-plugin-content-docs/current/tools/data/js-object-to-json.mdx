@@ -1,0 +1,125 @@
+---
+id: js-object-to-json
+title: "JS 对象转 JSON：给键和字符串加引号"
+description: "把 JavaScript 对象转换为有效的 JSON：给键加引号，修正单引号，移除注释和尾随逗号。支持嵌套对象，也能反向转换。"
+sidebar_label: "JS 对象转 JSON"
+keywords:
+  - "javascript object to json"
+  - "js to json converter"
+  - "object to json online"
+  - "fix unquoted keys"
+  - "js literal to json"
+  - "free js json tool"
+last_update:
+  date: 2026-12-27
+  author: "ZTools 团队"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# JS 对象转 JSON
+
+JavaScript 对象转 JSON 工具接收 JavaScript 对象字面量，也就是你会写进 `.js` 文件的那种，键没有引号，用单引号，带注释或尾随逗号，输出解析器会接受的严格 JSON。ZTools JS 对象转 JSON 用一个小型分词器读取文本，绝不会把它当作代码运行。它能处理嵌套的对象和数组、反引号字符串、十六进制数和 1_000 这样的分隔写法，把 undefined、NaN 和 Infinity 替换为 null 并告诉你，无法转换的内容会报告所在的行和列。它还能把 JSON 转回 JavaScript 对象。
+
+<ToolCTA href="https://ztools.zaions.com/js-object-to-json" toolName="JS 对象转 JSON" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"为什么我的 JavaScript 对象不是有效的 JSON？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"常见原因：1) 键没有引号（写成 name: 而不是 \\\"name\\\":）。2) 字符串用单引号（'Alice' 而不是 \\\"Alice\\\"）。3) 尾随逗号（{a:1,}）。4) 注释。5) JS 专有的值（undefined、NaN、函数）。工具能处理第 1 到 4 项，并把 undefined 和 NaN 变为 null；函数需要手动移除。\"}},{\"@type\":\"Question\",\"name\":\"日期怎样处理？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"new Date(...) 是代码，所以工具会停在那里，并显示位置。请换成 ISO 日期字符串，例如 \\\"2026-05-05T00:00:00Z\\\"，JSON 可以保存。\"}},{\"@type\":\"Question\",\"name\":\"如果我的对象有方法或函数怎么办？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"JSON 无法保存函数。工具会在该方法处报错停下；移除它，或在那里放一个占位字符串，结果就会出现。\"}},{\"@type\":\"Question\",\"name\":\"能处理嵌套对象吗？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"能，任意深度都可以。每一层都会递归转换，所以嵌套的 JS 对象字面量全部变成有效的 JSON。\"}},{\"@type\":\"Question\",\"name\":\"BigInt 怎样处理？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"123n 这样的 BigInt 字面量会变成普通数字 123。超过 9007199254740991 时，JSON 数字会丢失精度，所以变成带引号的字符串，每一位都保留。\"}}]}"}</script>
+</head>
+
+## 适用场景
+
+### 把 JS 对象字面量粘贴到 JSON 配置文件
+
+你从 JavaScript 文件中复制了 `const config = \{ ... \}`。粘贴从 \{ 到 \} 的部分，得到可用于 `.json` 配置的有效 JSON，不用手动加引号。
+
+### 与非 JS 工具共享 JS 数据
+
+开发者说“数据在这里”，然后贴了一个 JS 对象。转换为 JSON，就能交给 Postman、jq 或任何非 JS 工具。
+
+### 用 JS 示例创建 JSON 测试 fixture
+
+你的测试代码用内联对象做准备。想把它们保存为单独的 `.json` fixture，请逐个转换并下载。
+
+### 清理粘贴来的、其实不是 JSON 的“JSON”
+
+同事发来自己写的配置，说是 JSON。里面有尾随逗号和没加引号的键，其实是 JavaScript。粘贴到这里，拿走有效的 JSON。
+
+## 工作原理
+
+1. <strong>粘贴 JS 对象字面量</strong>：从开头的 \{ 或 [ 粘贴到对应的结束括号，前面不要有 `const x =`，后面不要有分号。尾随逗号、没加引号的键、单引号和注释都能接受。
+2. <strong>文本只读取，不运行</strong>：一个小型分词器逐一读取字面量。函数、变量、`new Date()` 和反引号中的 $\{...\} 是表达式而不是数据，所以会停止转换，并给出指明行和列的信息。
+3. <strong>转换为严格的 JSON</strong>：键和字符串加上双引号，尾随逗号和注释移除。undefined、NaN 和 Infinity 变为 null，结果下方会有说明；如果想要报错，请关闭该选项。
+4. <strong>选择排版并复制</strong>：用 2 个空格（默认）、4 个空格或制表符缩进，或选择“压缩（单行）”。也可以把键按 A 到 Z 排序。然后复制 JSON 或下载 converted.json。
+
+## 示例
+
+<p><strong>输入：</strong> <bdi lang="en" dir="ltr" translate="no">{"{name: 'Alice', age: 30,}"}</bdi></p>
+
+<p><strong>输出：</strong> <bdi lang="en" dir="ltr" translate="no">{"{\"name\":\"Alice\",\"age\":30} (with \"Minify\" chosen as the indentation)"}</bdi></p>
+
+---
+
+<p><strong>输入：</strong> <bdi lang="en" dir="ltr" translate="no">{"{users:[{id:1, role:'admin'},{id:2, role:'user'}]}"}</bdi></p>
+
+<p><strong>输出：</strong> <bdi lang="en" dir="ltr" translate="no">{"{\"users\":[{\"id\":1,\"role\":\"admin\"},{\"id\":2,\"role\":\"user\"}]}"}</bdi></p>
+
+---
+
+<p><strong>输入：</strong> <bdi lang="en" dir="ltr" translate="no">{"{date: new Date(), fn: () => {}}"}</bdi></p>
+
+<p><strong>输出：</strong> <bdi lang="en" dir="ltr" translate="no">{"Error at line 1, column 8: unexpected token \"new\". Only plain data can be converted; expressions, functions and variables can't."}</bdi></p>
+
+## 常见问题
+
+<details>
+<summary><strong>为什么我的 JavaScript 对象不是有效的 JSON？</strong></summary>
+
+常见原因：1) 键没有引号（写成 `name:` 而不是 `"name":`）。2) 字符串用单引号（`'Alice'` 而不是 `"Alice"`）。3) 尾随逗号（`\{a:1,\}`）。4) 注释。5) JS 专有的值（undefined、NaN、函数）。工具能处理第 1 到 4 项，并把 undefined 和 NaN 变为 null；函数需要手动移除。
+
+</details>
+
+<details>
+<summary><strong>日期怎样处理？</strong></summary>
+
+`new Date(...)` 是代码，所以工具会停在那里，并显示位置。请换成 ISO 日期字符串，例如 "2026-05-05T00:00:00Z"，JSON 可以保存。
+
+</details>
+
+<details>
+<summary><strong>如果我的对象有方法或函数怎么办？</strong></summary>
+
+JSON 无法保存函数。工具会在该方法处报错停下；移除它，或在那里放一个占位字符串，结果就会出现。
+
+</details>
+
+<details>
+<summary><strong>能处理嵌套对象吗？</strong></summary>
+
+能，任意深度都可以。每一层都会递归转换，所以嵌套的 JS 对象字面量全部变成有效的 JSON。
+
+</details>
+
+<details>
+<summary><strong>BigInt 怎样处理？</strong></summary>
+
+123n 这样的 BigInt 字面量会变成普通数字 123。超过 9007199254740991 时，JSON 数字会丢失精度，所以变成带引号的字符串，每一位都保留。
+
+</details>
+
+## 技巧
+
+- 日期请使用 "2026-05-05T12:34:56Z" 这样的 ISO 字符串，到处都能解析，也适合 JSON。
+- 很大的 ID 在 JSON 中会保留每一位数字，但用 JSON.parse 读取的程序可能会把它们舍入。请在转换前给这类 ID 加上引号。
+- 粘贴 JS 代码时，请带上外层的括号：粘贴 `\{...\}`，而不是只粘贴 `name: 'Alice'`。
+- 需要反过来？选择“JSON → JS 对象”，键不加引号，字符串用单引号或双引号，符合你的代码风格即可。
+
+## 立即试用
+
+前往 <strong>[https://ztools.zaions.com/zh-Hans/js-object-to-json](https://ztools.zaions.com/zh-Hans/js-object-to-json)</strong> 打开并使用“JS 对象转 JSON”。
+
+[打开工具 ↗](https://ztools.zaions.com/zh-Hans/js-object-to-json)
+
+---
+
+<small>最近更新：2026-12-27 · 作者：ZTools 团队 · [在 GitHub 上编辑此页](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/zh-Hans/docusaurus-plugin-content-docs/current/tools/data/js-object-to-json.mdx)</small>

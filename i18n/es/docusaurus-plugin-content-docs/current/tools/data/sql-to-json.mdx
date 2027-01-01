@@ -1,0 +1,132 @@
+---
+id: sql-to-json
+title: "SQL a JSON: convierte resultados de consultas en JSON"
+description: "Convierte a JSON el resultado de una consulta SQL. Pega la tabla que muestra tu cliente de MySQL, Postgres o SQLite y obtén objetos, columnas o filas."
+sidebar_label: "SQL a JSON"
+keywords:
+  - "sql to json"
+  - "sql query result to json"
+  - "mysql to json"
+  - "postgres to json"
+  - "sql result to json"
+  - "free sql json converter"
+last_update:
+  date: 2026-12-27
+  author: "El equipo de ZTools"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# SQL a JSON
+
+Un conversor de SQL a JSON toma las filas que devolvió una consulta y las convierte en JSON con los nombres de las columnas como claves, para que crees datos de prueba, compartas un resultado o lo uses en herramientas de JSON sin escribir un script. SQL a JSON de ZTools lee la tabla de resultados, no sentencias SQL: las tablas con bordes que muestran las líneas de comandos de MySQL y Postgres, la salida separada por tabulaciones, las columnas alineadas con espacios o las filas simples separadas por comas. Descarta las líneas de borde, detecta el separador y puede convertir números, true, false y NULL en valores JSON reales.
+
+<ToolCTA href="https://ztools.zaions.com/sql-to-json" toolName="SQL a JSON" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"¿Con qué clientes de base de datos funciona?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Con cualquiera cuyo resultado puedas copiar como texto. Lee las tablas con bordes de las líneas de comandos mysql y psql, la salida con tabulaciones de mysql -B, columnas alineadas con espacios y cuadrículas copiadas de un cliente de escritorio, que suelen llegar separadas por tabulaciones.\"}},{\"@type\":\"Question\",\"name\":\"¿Cómo trata NULL?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Con “Detectar tipos” activado, la palabra NULL pasa a ser null de JSON. Desactivado, se queda como el texto \\\"NULL\\\". Las celdas vacías siguen siendo \\\"\\\", salvo que actives también “Las celdas vacías pasan a null”.\"}},{\"@type\":\"Question\",\"name\":\"¿Y las columnas DATE y TIMESTAMP?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Las fechas se conservan como cadenas en su formato de origen. Para las herramientas que vengan después se recomienda ISO 8601 (\\\"2026-05-05\\\"). El conversor no les cambia el formato.\"}},{\"@type\":\"Question\",\"name\":\"¿Puede leer sentencias INSERT o CREATE TABLE?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"No. Lee el resultado de una consulta, no código SQL, y lo dice cuando pegas una sentencia. Haz un SELECT en la tabla y pega las filas que muestra.\"}},{\"@type\":\"Question\",\"name\":\"¿Ejecuta mi consulta?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"No. No hay conexión con ninguna base de datos. Tú haces la consulta en tu propio cliente y pegas aquí el resultado, que se convierte en tu navegador.\"}}]}"}</script>
+</head>
+
+## Casos de uso
+
+### Crear datos de prueba JSON a partir de datos SQL
+
+Haz un SELECT en tu base de datos de pruebas, pega aquí las filas que muestra y guarda el JSON como archivo de datos de prueba. Tus pruebas en JS o TS podrán usarlos sin arrancar la base de datos.
+
+### Pasar datos de ejemplo a una base NoSQL
+
+Consulta unas filas de la base relacional, conviértelas en un arreglo JSON e impórtalas en MongoDB o Firestore como documentos. Suficiente para un prototipo, sin montar ningún proceso.
+
+### Compartir resultados de consultas como datos estructurados
+
+Copia filas de resultados de tu cliente SQL, pégalas aquí y obtén un arreglo JSON. Fácil de adjuntar a un mensaje de Slack o de pegar en un cuaderno.
+
+### Generar respuestas simuladas de API con datos SQL
+
+Para prototipos de frontend, toma unas filas de SQL, conviértelas a JSON y guárdalas como `mock.json`. El frontend puede leerlas sin un backend real.
+
+## Cómo funciona
+
+1. <strong>Haz tu consulta y copia el resultado</strong>: Copia la tabla que muestra tu cliente SQL, con la fila de encabezado. Una última línea como “(2 rows)” puede quedarse; se omite.
+2. <strong>Pega la tabla</strong>: Las líneas de borde como +----+ y ---+--- se omiten. El separador (barra vertical, tabulación, espacios alineados o coma) se detecta; fíjalo tú en la configuración si se equivoca.
+3. <strong>Se leen las columnas y las filas</strong>: La primera fila da los nombres de las columnas. Desactiva “La primera fila es el encabezado de las columnas” y se llamarán column_1, column_2, etc. Las filas con otro ancho se cuentan como desiguales.
+4. <strong>Decide sobre los tipos</strong>: Al principio todos los valores son cadenas. Activa “Detectar tipos” y los números, true, false y NULL se convierten en valores JSON reales. Los ID como 007, los importes como 1.50 y las fechas siguen siendo cadenas.
+5. <strong>Elige una forma y copia el JSON</strong>: Objetos da un objeto por fila; Columnas, un arreglo por columna; Filas, los nombres de las columnas más arreglos de valores. Cópialo o descarga data.json, con sangría de 2 espacios.
+
+## Ejemplos
+
+<strong>Entrada:</strong>
+
+<pre className="typedSample" lang="en" dir="ltr" translate="no">{"id\tname\n007\tBob"}</pre>
+
+<p><strong>Resultado:</strong> <bdi lang="en" dir="ltr" translate="no">{"[{\"id\":\"007\",\"name\":\"Bob\"}]"}</bdi></p>
+
+---
+
+<strong>Entrada:</strong>
+
+<pre className="typedSample" lang="en" dir="ltr" translate="no">{"| id | name | age |\n| 1 | Alice | 30 |"}</pre>
+
+<p><strong>Resultado:</strong> <bdi lang="en" dir="ltr" translate="no">{"[{\"id\":1,\"name\":\"Alice\",\"age\":30}]"}</bdi></p>
+
+---
+
+<strong>Entrada:</strong>
+
+<pre className="typedSample" lang="en" dir="ltr" translate="no">{"1\tAlice\tNULL"}</pre>
+
+<p><strong>Resultado:</strong> <bdi lang="en" dir="ltr" translate="no">{"[{\"column_1\":1,\"column_2\":\"Alice\",\"column_3\":null}]"}</bdi></p>
+
+## Preguntas frecuentes
+
+<details>
+<summary><strong>¿Con qué clientes de base de datos funciona?</strong></summary>
+
+Con cualquiera cuyo resultado puedas copiar como texto. Lee las tablas con bordes de las líneas de comandos mysql y psql, la salida con tabulaciones de mysql -B, columnas alineadas con espacios y cuadrículas copiadas de un cliente de escritorio, que suelen llegar separadas por tabulaciones.
+
+</details>
+
+<details>
+<summary><strong>¿Cómo trata NULL?</strong></summary>
+
+Con “Detectar tipos” activado, la palabra NULL pasa a ser null de JSON. Desactivado, se queda como el texto "NULL". Las celdas vacías siguen siendo "", salvo que actives también “Las celdas vacías pasan a null”.
+
+</details>
+
+<details>
+<summary><strong>¿Y las columnas DATE y TIMESTAMP?</strong></summary>
+
+Las fechas se conservan como cadenas en su formato de origen. Para las herramientas que vengan después se recomienda ISO 8601 ("2026-05-05"). El conversor no les cambia el formato.
+
+</details>
+
+<details>
+<summary><strong>¿Puede leer sentencias INSERT o CREATE TABLE?</strong></summary>
+
+No. Lee el resultado de una consulta, no código SQL, y lo dice cuando pegas una sentencia. Haz un SELECT en la tabla y pega las filas que muestra.
+
+</details>
+
+<details>
+<summary><strong>¿Ejecuta mi consulta?</strong></summary>
+
+No. No hay conexión con ninguna base de datos. Tú haces la consulta en tu propio cliente y pegas aquí el resultado, que se convierte en tu navegador.
+
+</details>
+
+## Consejos
+
+- Activa “Detectar tipos” cuando el JSON vaya a parar a código; déjalo desactivado cuando cada valor deba quedar exactamente como salió.
+- Para los valores NULL, prefiere null de JSON a la cadena "NULL": tiene significado y es más fácil de consultar.
+- Compara el número de filas que aparece debajo del título con el que dio tu cliente SQL, y mira si hay una insignia de filas “desiguales”.
+- Si los valores contienen comas o comillas, exporta un CSV de verdad desde el cliente SQL y usa el Analizador de CSV, que entiende los campos entre comillas.
+
+## Probar ahora
+
+Abre SQL a JSON en <strong>[https://ztools.zaions.com/es/sql-to-json](https://ztools.zaions.com/es/sql-to-json)</strong> para usar la herramienta.
+
+[Abrir la herramienta ↗](https://ztools.zaions.com/es/sql-to-json)
+
+---
+
+<small>Última actualización: 2026-12-27 · Autor: El equipo de ZTools · [Editar esta página en GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/es/docusaurus-plugin-content-docs/current/tools/data/sql-to-json.mdx)</small>

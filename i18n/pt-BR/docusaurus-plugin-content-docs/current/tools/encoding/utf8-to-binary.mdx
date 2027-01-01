@@ -1,0 +1,134 @@
+---
+id: utf8-to-binary
+title: "Conversor de UTF-8 para binário — a codificação do texto em bits"
+description: "Converta texto UTF-8 em binário (0/1). Veja os 8 bits de cada byte, com 4, 8 ou 16 bytes por linha, se quiser. Também decodifica de volta para texto."
+sidebar_label: "Conversor de UTF-8 para binário"
+keywords:
+  - "utf-8 to binary"
+  - "text to binary unicode"
+  - "utf8 bit-level"
+  - "unicode binary view"
+  - "free binary encoder"
+  - "variable-width encoding demo"
+last_update:
+  date: 2026-12-26
+  author: "Equipe do ZTools"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# Conversor de UTF-8 para binário
+
+Um conversor de UTF-8 para binário mostra os 0s e 1s por trás de cada caractere de um texto em UTF-8. Serve para ensinar como funciona uma codificação de largura variável, investigar bytes desalinhados e criar pôsteres nerds ou pistas de enigmas. O Conversor de UTF-8 para binário do ZTools cobre todo o Unicode e escreve cada byte com 8 bits. Ele pode quebrar a saída em linhas de 4, 8 ou 16 bytes e, na mesma página, decodifica o binário de volta para texto.
+
+<ToolCTA href="https://ztools.zaions.com/utf8-to-binary" toolName="Conversor de UTF-8 para binário" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"Como o UTF-8 indica sequências de vários bytes?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Os primeiros bits dizem o tamanho. 0xxxxxxx = 1 byte (ASCII). 110xxxxx = 2 bytes (com um de continuação 10xxxxxx). 1110xxxx = 3 bytes. 11110xxx = 4 bytes. Os bytes de continuação sempre começam com 10.\"}},{\"@type\":\"Question\",\"name\":\"Como diferencio o byte inicial dos de continuação?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Olhe os dois primeiros bits. Um byte que começa com 10 continua um caractere; qualquer outro inicia um. Com um byte por linha, isso fica fácil de ver.\"}},{\"@type\":\"Question\",\"name\":\"Dá para gerar binário sem separadores?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Sim. Ponha o separador de bytes em Nenhum e deixe o tamanho do grupo desativado, e você tem uma sequência única de 0s e 1s.\"}},{\"@type\":\"Question\",\"name\":\"E se o número de bytes de continuação estiver errado?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"O decodificador recusa e diz que os bytes não são texto UTF-8 válido. Ele também confere se o número de bits é múltiplo de 8.\"}},{\"@type\":\"Question\",\"name\":\"Emojis sempre têm 4 bytes?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Muitos têm. Alguns símbolos mais antigos (♥, ☀) precisam só de 3, e emojis feitos de várias partes, como bandeiras, precisam de 8 ou mais.\"}},{\"@type\":\"Question\",\"name\":\"Qual é a diferença para o Conversor de binário e texto?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Em UTF-8 simples, os dois dão os mesmos bits. Este pode quebrar a saída em linhas de 4, 8 ou 16 bytes; o Conversor de binário e texto também oferece pontos de código Unicode e um separador à sua escolha.\"}}]}"}</script>
+</head>
+
+## Casos de uso
+
+### Ensinar codificação de largura variável
+
+Mostre à turma o padrão do primeiro byte em UTF-8: 0xxxxxxx (1 byte), 110xxxxx 10xxxxxx (2 bytes), 1110xxxx 10xxxxxx 10xxxxxx (3 bytes) etc. Um exemplo concreto, bit a bit.
+
+### Criar enigmas educativos
+
+O enigma mostra uma sequência binária; para decodificar, é preciso conhecer UTF-8. Vai mais fundo do que o binário ASCII comum.
+
+### Achar bytes desalinhados
+
+Um protocolo de fluxo de bits leva trechos em UTF-8; compare os bits dele com os daqui para ver onde o texto começa.
+
+### Arte nerd
+
+Um pôster escreve uma citação em 0s e 1s. Gere, formate, imprima.
+
+## Como funciona
+
+1. <strong>Cole o texto</strong> — Unicode — latino, CJK, emoji.
+2. <strong>Codifique em UTF-8</strong> — Cada ponto de código vira de 1 a 4 bytes, pelas regras do UTF-8.
+3. <strong>Formate os bits</strong> — Cada byte aparece com 8 bits. Os bytes são separados por um espaço (o padrão), uma nova linha ou nada. Uma opção acrescenta 0b antes de cada byte.
+4. <strong>Defina o tamanho da linha</strong> — Tamanho do grupo, em Configurações avançadas, começa outra linha a cada 4, 8 ou 16 bytes.
+5. <strong>Copie ou decodifique</strong> — Copie os bits ou baixe em um arquivo .txt. A seta de inverter passa os bits para a entrada e os transforma de volta em texto.
+
+## Exemplos
+
+<p><strong>Entrada:</strong> <bdi lang="en" dir="ltr" translate="no">{"Hi (UTF-8 → binary)"}</bdi></p>
+
+<p><strong>Saída:</strong> <bdi lang="en" dir="ltr" translate="no">{"01001000 01101001"}</bdi></p>
+
+---
+
+<p><strong>Entrada:</strong> <bdi lang="en" dir="ltr" translate="no">{"€ (UTF-8 → binary)"}</bdi></p>
+
+<p><strong>Saída:</strong> <bdi lang="en" dir="ltr" translate="no">{"11100010 10000010 10101100 — leading 1110 indicates 3-byte sequence"}</bdi></p>
+
+---
+
+<p><strong>Entrada:</strong> <bdi lang="en" dir="ltr" translate="no">{"🚀 (UTF-8 → binary)"}</bdi></p>
+
+<p><strong>Saída:</strong> <bdi lang="en" dir="ltr" translate="no">{"11110000 10011111 10011010 10000000 — leading 11110 indicates 4-byte sequence"}</bdi></p>
+
+## Perguntas frequentes
+
+<details>
+<summary><strong>Como o UTF-8 indica sequências de vários bytes?</strong></summary>
+
+Os primeiros bits dizem o tamanho. `0xxxxxxx` = 1 byte (ASCII). `110xxxxx` = 2 bytes (com um de continuação `10xxxxxx`). `1110xxxx` = 3 bytes. `11110xxx` = 4 bytes. Os bytes de continuação sempre começam com `10`.
+
+</details>
+
+<details>
+<summary><strong>Como diferencio o byte inicial dos de continuação?</strong></summary>
+
+Olhe os dois primeiros bits. Um byte que começa com 10 continua um caractere; qualquer outro inicia um. Com um byte por linha, isso fica fácil de ver.
+
+</details>
+
+<details>
+<summary><strong>Dá para gerar binário sem separadores?</strong></summary>
+
+Sim. Ponha o separador de bytes em Nenhum e deixe o tamanho do grupo desativado, e você tem uma sequência única de 0s e 1s.
+
+</details>
+
+<details>
+<summary><strong>E se o número de bytes de continuação estiver errado?</strong></summary>
+
+O decodificador recusa e diz que os bytes não são texto UTF-8 válido. Ele também confere se o número de bits é múltiplo de 8.
+
+</details>
+
+<details>
+<summary><strong>Emojis sempre têm 4 bytes?</strong></summary>
+
+Muitos têm. Alguns símbolos mais antigos (♥, ☀) precisam só de 3, e emojis feitos de várias partes, como bandeiras, precisam de 8 ou mais.
+
+</details>
+
+<details>
+<summary><strong>Qual é a diferença para o Conversor de binário e texto?</strong></summary>
+
+Em UTF-8 simples, os dois dão os mesmos bits. Este pode quebrar a saída em linhas de 4, 8 ou 16 bytes; o Conversor de binário e texto também oferece pontos de código Unicode e um separador à sua escolha.
+
+</details>
+
+## Dicas
+
+- Em aula, use um byte por linha e peça à turma para marcar todas as linhas que começam com 10.
+- Em pôsteres, o binário sem separador faz caber mais caracteres por linha.
+- Decodifique de volta para conferir que a sequência de bits está limpa.
+- Em pesquisas de esteganografia, mantenha bytes inteiros: um bit perdido desloca tudo que vem depois, e o texto não decodifica mais.
+- Quer algo mais curto? O Conversor de UTF-8 para hex mostra os mesmos bytes com dois caracteres cada.
+
+## Testar agora
+
+Abra Conversor de UTF-8 para binário em <strong>[https://ztools.zaions.com/pt-BR/utf8-to-binary](https://ztools.zaions.com/pt-BR/utf8-to-binary)</strong> para usar a ferramenta.
+
+[Abrir a ferramenta ↗](https://ztools.zaions.com/pt-BR/utf8-to-binary)
+
+---
+
+<small>Última atualização: 2026-12-26 · Autoria: Equipe do ZTools · [Editar esta página no GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/pt-BR/docusaurus-plugin-content-docs/current/tools/encoding/utf8-to-binary.mdx)</small>

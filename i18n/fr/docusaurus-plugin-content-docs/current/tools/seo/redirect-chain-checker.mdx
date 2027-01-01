@@ -1,0 +1,103 @@
+---
+id: redirect-chain-checker
+title: "Vérificateur de chaîne de redirections : dans le HTML, gratuit"
+description: "Cherchez dans le HTML d’une page les chaînes et boucles de redirection : meta refresh, redirections JavaScript, balises canonique et og:url en désaccord. Avec correction."
+sidebar_label: "Vérificateur de chaîne de redirections"
+keywords:
+  - "redirect chain checker"
+  - "meta refresh checker"
+  - "detect redirect loop"
+  - "javascript redirect finder"
+  - "canonical og url mismatch"
+last_update:
+  date: 2026-12-27
+  author: "L’équipe ZTools"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# Vérificateur de chaîne de redirections
+
+Une chaîne de redirections se forme quand une URL redirige vers une autre, qui redirige à son tour, et ainsi de suite. Chaque saut ajoute de l’attente et un risque de boucle ; l’idéal est une seule 301 directe. Certaines redirections sont écrites dans la page elle-même, et ce sont celles que trouve le Vérificateur de chaîne de redirections de ZTools : balises meta refresh, redirections JavaScript, et balises qui envoient des signaux contraires, comme une canonique différente de og:url. Collez le HTML ou chargez une URL. Il ne montre pas les réponses 301 et 302 envoyées par un serveur ; l’onglet Réseau de votre navigateur ou curl les affichent.
+
+<ToolCTA href="https://ztools.zaions.com/redirect-chain-checker" toolName="Vérificateur de chaîne de redirections" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"Montre-t-il les redirections 301 et 302 ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Non. Elles sont dans la réponse du serveur, pas dans le HTML. Lancez curl -IL https://example.com, ou ouvrez l’onglet Réseau des outils de développement de votre navigateur et activez l’option qui conserve le journal (« Preserve log »).\"}},{\"@type\":\"Question\",\"name\":\"Quelles redirections JavaScript reconnaît-il ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"window.location ou location seul, avec .href, .replace() ou .assign(), et document.location avec ou sans .href, quand l’adresse est écrite entre guillemets. Les mêmes formes après top., self. ou parent. comptent aussi. Une adresse construite à partir de variables n’est pas trouvée.\"}},{\"@type\":\"Question\",\"name\":\"Et la confidentialité ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Le HTML collé reste dans votre navigateur. Quand vous chargez une URL, c’est notre serveur qui télécharge la page : le site cible enregistre donc une requête venant de nous.\"}}]}"}</script>
+</head>
+
+## Cas d’utilisation
+
+### Auditer les redirections d’une migration
+
+Après un changement de domaine, d’anciens gabarits peuvent garder un meta refresh ou une ligne window.location vers l’ancienne adresse. Collez la page et voyez toutes les cibles.
+
+### Trouver les boucles de redirection
+
+Saisissez l’URL de la page dans les réglages. Un meta refresh ou un script qui renvoie à la même page est signalé comme boucle de redirection.
+
+### Trouver les redirections empilées
+
+Une page qui a deux balises meta refresh, ou à la fois un meta refresh et une redirection par script, est marquée comme un risque de chaîne.
+
+### Repérer les retours vers HTTP
+
+Une redirection de votre page vers une adresse http:// fait sortir le visiteur du HTTPS. L’outil la marque comme une erreur.
+
+## Comment ça marche
+
+1. <strong>Collez du HTML ou chargez une URL</strong> : Le HTML collé ne demande aucun compte. Le chargement d’une URL passe par notre serveur et demande une connexion Google, avec un quota mensuel.
+2. <strong>Ajoutez l’URL de la page</strong> : Facultatif, pour du HTML collé. Elle change les cibles relatives en adresses complètes et permet de détecter les boucles.
+3. <strong>Lisez les constats</strong> : Chaque constat indique son type, sa cible, s’il s’agit d’une erreur ou d’un avertissement, et ce qu’il faut faire.
+4. <strong>Copiez ou téléchargez le rapport</strong> : La liste de tous les constats en texte brut, prête à coller dans un ticket.
+
+## Exemples
+
+<p><strong>Saisie :</strong> <bdi lang="en" dir="ltr" translate="no">{"<meta http-equiv=\"refresh\" content=\"0;url=https://example.com/new\">"}</bdi></p>
+
+<p><strong>Résultat :</strong> <bdi lang="en" dir="ltr" translate="no">{"Error: Meta Refresh (0s) to https://example.com/new, with the advice to use a server-side 301 or 302 instead."}</bdi></p>
+
+---
+
+<p><strong>Saisie :</strong> <bdi lang="en" dir="ltr" translate="no">{"Page URL https://example.com/old, with a 0-second refresh to /old"}</bdi></p>
+
+<p><strong>Résultat :</strong> <bdi lang="en" dir="ltr" translate="no">{"Two errors: Meta Refresh (0s) and Redirect Loop, both to https://example.com/old."}</bdi></p>
+
+## Questions fréquentes
+
+<details>
+<summary><strong>Montre-t-il les redirections 301 et 302 ?</strong></summary>
+
+Non. Elles sont dans la réponse du serveur, pas dans le HTML. Lancez curl -IL https://example.com, ou ouvrez l’onglet Réseau des outils de développement de votre navigateur et activez l’option qui conserve le journal (« Preserve log »).
+
+</details>
+
+<details>
+<summary><strong>Quelles redirections JavaScript reconnaît-il ?</strong></summary>
+
+window.location ou location seul, avec .href, .replace() ou .assign(), et document.location avec ou sans .href, quand l’adresse est écrite entre guillemets. Les mêmes formes après top., self. ou parent. comptent aussi. Une adresse construite à partir de variables n’est pas trouvée.
+
+</details>
+
+<details>
+<summary><strong>Et la confidentialité ?</strong></summary>
+
+Le HTML collé reste dans votre navigateur. Quand vous chargez une URL, c’est notre serveur qui télécharge la page : le site cible enregistre donc une requête venant de nous.
+
+</details>
+
+## Astuces
+
+- Visez 0 ou 1 saut de redirection. Deux restent acceptables ; à partir de 3, le SEO et l’expérience des visiteurs en souffrent.
+- Pour un passage au HTTPS, envoyez http://x.com directement à l’adresse finale en https://. Les doubles redirections (http → https → www) sont courantes mais évitables.
+- Pour un changement de domaine, mettez à jour chaque lien interne vers la nouvelle URL : ne comptez pas sur les redirections.
+
+## Essayer maintenant
+
+Ouvrez Vérificateur de chaîne de redirections sur <strong>[https://ztools.zaions.com/fr/redirect-chain-checker](https://ztools.zaions.com/fr/redirect-chain-checker)</strong> pour utiliser l’outil.
+
+[Ouvrir l’outil ↗](https://ztools.zaions.com/fr/redirect-chain-checker)
+
+---
+
+<small>Dernière mise à jour : 2026-12-27 · Auteur : L’équipe ZTools · [Modifier cette page sur GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/fr/docusaurus-plugin-content-docs/current/tools/seo/redirect-chain-checker.mdx)</small>

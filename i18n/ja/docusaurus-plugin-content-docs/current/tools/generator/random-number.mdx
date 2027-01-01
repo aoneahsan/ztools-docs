@@ -1,0 +1,135 @@
+---
+id: random-number
+title: "乱数ジェネレーター — 整数、小数、範囲指定"
+description: "好きな範囲で整数や小数の乱数を生成。暗号レベルの強い乱数で、一度に最大 10,000 個まで作れます。小数にも、重複なしの抽選にも対応しています。"
+sidebar_label: "乱数ジェネレーター"
+keywords:
+  - "random number generator"
+  - "rng"
+  - "random integer"
+  - "random decimal"
+  - "crypto random"
+  - "bulk random number generator"
+  - "sample without replacement"
+last_update:
+  date: 2026-12-27
+  author: "ZTools チーム"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# 乱数ジェネレーター
+
+乱数ジェネレーターは、選んだ範囲の中で偏りのない数を作るツールです。整数か小数か、1 個かまとめてか、重複なしにするかを選べます。暗号学的に強い乱数源を使うので、抽選、標本の抽出、統計の検定、パスワードの種、ゲームのしくみにも使えます。ZTools の乱数ジェネレーターは、ブラウザー内の Web Crypto API で動作します。整数と、小数点以下 0〜10 桁の小数に対応し、最大値を含めるかどうかを選べ、重複を禁止し、必要なら並べ替えて、最大 10,000 個をコピーまたはテキストファイルでダウンロードできます。
+
+<ToolCTA href="https://ztools.zaions.com/random-number" toolName="乱数ジェネレーター" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"本当にランダムですか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"暗号学的な擬似乱数で、実用上は本物の乱数と区別できません。Web Crypto は OS が集めたエントロピーを使います。抽選、標本抽出、統計に適しています。\"}},{\"@type\":\"Question\",\"name\":\"範囲内のどの数も同じ確率で出ますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"はい。小さい数に偏る原因になる値は、折り返して使わずに捨てています。偏りはたいていここから生まれます。小数は 0.1 や 0.01 などの刻みで抽選するので、両端の値もほかと同じ確率で出ます。\"}},{\"@type\":\"Question\",\"name\":\"重複のない均等な抽出はできますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"はい。「重複なし」は、範囲の一部をシャッフルして最初の N 個を返すので、同じ値が 2 回出ることはありません。範囲にある数より多く指定すると、何個まで出せるかを知らせます。\"}},{\"@type\":\"Question\",\"name\":\"どれくらい広い範囲まで使えますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"JavaScript が安全に扱える整数の範囲（約 9,000 兆）までです。それより大きい数は、「ランダム文字列ジェネレーター」で数字の文字列として作ってください。\"}},{\"@type\":\"Question\",\"name\":\"シードを指定して同じ結果を再現できますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"いいえ。「生成」を押すたびに新しい数を抽選し、シードの設定はありません。残しておきたい一覧は、コピーするかダウンロードしてください。\"}},{\"@type\":\"Question\",\"name\":\"結果を暗号鍵に使っても安全ですか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"いいえ。1 つの数に入るのは最大 53 ビットで、鍵には足りません。256 ビットの鍵には、「ランダム文字列ジェネレーター」の 16 進数のプリセットを長さ 64 で使ってください。\"}}]}"}</script>
+</head>
+
+## 使いどころ
+
+### 抽選とプレゼント企画
+
+1,200 人の応募者から当選者を選ぶなら、1 から 1,200 までの整数を 1 つ生成し、その番号の人を当選とします。抽選にはブラウザーの暗号用の乱数を使うので、誰にも予測できません。応募者に見せたいときは、画面を録画しておきましょう。
+
+### 統計の標本抽出
+
+研究者が 5,000 件の調査 ID から 50 件を無作為に選ぶ場合。[1, 5000] の範囲で重複のない整数を 50 個生成し、データから該当する行を取り出します。
+
+### ゲームやシミュレーションの抽選
+
+ゲームデザイナーがレアドロップを試すとき。[1, 100] で 10,000 回分を生成し、レアの範囲に何回入ったかを数えます。
+
+### テストデータの生成
+
+負荷テスト用に、9.99〜99.99 のランダムな価格が 1,000 個ほしいとき。小数点以下 2 桁で出力すれば、1 行に 1 つの価格を、そのままデータ投入のスクリプトに渡せます。
+
+## 仕組み
+
+1. <strong>範囲を決める</strong>：最小値と最大値を入力するか、1–6、1–100、「宝くじ 6/49」などのプリセットをタップします。2 つの値が逆でも、自動で入れ替わります。
+2. <strong>種類を選ぶ</strong>：「詳細設定」で整数か小数を選びます。小数は小数点以下 0〜10 桁です。「最大値を含む」をオフにしない限り、範囲の両端も出ることがあります。
+3. <strong>個数と重複の有無を選ぶ</strong>：1 個だけでも、まとめて（最大 10,000 個）でも生成できます。「重複なし」をオンにすると、一度出た数は二度と出ません。
+4. <strong>並べ替えて区切る</strong>：出た順のままにするか、小さい順や大きい順に並べ替えます。区切りはカンマ、スペース、改行、セミコロン、パイプから選べます。
+5. <strong>生成してコピーする</strong>：「生成」を押し、一覧をコピーするか、.txt ファイルでダウンロードします。2 個以上なら、最小値、最大値、平均、合計も表示されます。
+
+## 例
+
+<p><strong>入力：</strong> <bdi lang="en" dir="ltr" translate="no">{"Integer 1–100, count 5"}</bdi></p>
+
+<p><strong>出力：</strong> <bdi lang="en" dir="ltr" translate="no">{"47, 12, 88, 3, 61"}</bdi></p>
+
+---
+
+<p><strong>入力：</strong> <bdi lang="en" dir="ltr" translate="no">{"Decimal 0.0–1.0, precision 4, count 3"}</bdi></p>
+
+<p><strong>出力：</strong> <bdi lang="en" dir="ltr" translate="no">{"0.4837, 0.0192, 0.7755"}</bdi></p>
+
+---
+
+<p><strong>入力：</strong> <bdi lang="en" dir="ltr" translate="no">{"Unique integers 1–1000, count 10"}</bdi></p>
+
+<p><strong>出力：</strong> <bdi lang="en" dir="ltr" translate="no">{"Ten distinct integers; perfect for sampling without replacement"}</bdi></p>
+
+## よくある質問
+
+<details>
+<summary><strong>本当にランダムですか？</strong></summary>
+
+暗号学的な擬似乱数で、実用上は本物の乱数と区別できません。Web Crypto は OS が集めたエントロピーを使います。抽選、標本抽出、統計に適しています。
+
+</details>
+
+<details>
+<summary><strong>範囲内のどの数も同じ確率で出ますか？</strong></summary>
+
+はい。小さい数に偏る原因になる値は、折り返して使わずに捨てています。偏りはたいていここから生まれます。小数は 0.1 や 0.01 などの刻みで抽選するので、両端の値もほかと同じ確率で出ます。
+
+</details>
+
+<details>
+<summary><strong>重複のない均等な抽出はできますか？</strong></summary>
+
+はい。「重複なし」は、範囲の一部をシャッフルして最初の N 個を返すので、同じ値が 2 回出ることはありません。範囲にある数より多く指定すると、何個まで出せるかを知らせます。
+
+</details>
+
+<details>
+<summary><strong>どれくらい広い範囲まで使えますか？</strong></summary>
+
+JavaScript が安全に扱える整数の範囲（約 9,000 兆）までです。それより大きい数は、「ランダム文字列ジェネレーター」で数字の文字列として作ってください。
+
+</details>
+
+<details>
+<summary><strong>シードを指定して同じ結果を再現できますか？</strong></summary>
+
+いいえ。「生成」を押すたびに新しい数を抽選し、シードの設定はありません。残しておきたい一覧は、コピーするかダウンロードしてください。
+
+</details>
+
+<details>
+<summary><strong>結果を暗号鍵に使っても安全ですか？</strong></summary>
+
+いいえ。1 つの数に入るのは最大 53 ビットで、鍵には足りません。256 ビットの鍵には、「ランダム文字列ジェネレーター」の 16 進数のプリセットを長さ 64 で使ってください。
+
+</details>
+
+## ヒント
+
+- 抽選では、番号付きの応募者一覧を抽選の前に公開しましょう。あとから変えたと言われずに済みます。
+- 当選者が複数なら、「重複なし」をオンにしましょう。同じ人が 2 回当たることはありません。
+- 範囲や種類を変えたら、もう一度「生成」を押しましょう。押すまで画面の数は前のままです。
+- 表計算ソフトに入れるなら、区切りを「改行」にして貼り付けましょう。数が 1 行に 1 つずつ入ります。
+- 「宝くじ 6/49」のプリセットなら、範囲の設定、重複なし、6 個の数の並べ替えが 1 回のタップで済みます。
+
+## 今すぐ試す
+
+<strong>[https://ztools.zaions.com/ja/random-number](https://ztools.zaions.com/ja/random-number)</strong>で乱数ジェネレーターを開いて使います。
+
+[ツールを開く ↗](https://ztools.zaions.com/ja/random-number)
+
+---
+
+<small>最終更新：2026-12-27 · 執筆：ZTools チーム · [このページを GitHub で編集](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/ja/docusaurus-plugin-content-docs/current/tools/generator/random-number.mdx)</small>

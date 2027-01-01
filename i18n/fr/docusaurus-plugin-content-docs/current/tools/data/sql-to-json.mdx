@@ -1,0 +1,132 @@
+---
+id: sql-to-json
+title: "SQL en JSON : changez un résultat de requête en JSON"
+description: "Convertissez le résultat d’une requête SQL en JSON. Collez le tableau qu’affiche votre client MySQL, Postgres ou SQLite : objets, colonnes ou lignes."
+sidebar_label: "SQL en JSON"
+keywords:
+  - "sql to json"
+  - "sql query result to json"
+  - "mysql to json"
+  - "postgres to json"
+  - "sql result to json"
+  - "free sql json converter"
+last_update:
+  date: 2026-12-27
+  author: "L’équipe ZTools"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# SQL en JSON
+
+Un convertisseur SQL en JSON prend les lignes renvoyées par une requête et les change en JSON avec les noms de colonnes pour clés ; vous pouvez créer des fixtures de test, partager un résultat ou alimenter des outils JSON sans écrire de script. L’outil SQL en JSON de ZTools lit le tableau de résultats, pas des instructions SQL : les tableaux encadrés des lignes de commande MySQL et Postgres, une sortie séparée par des tabulations, des colonnes alignées par des espaces ou de simples lignes séparées par des virgules. Il écarte les lignes de bordure, détecte le séparateur et peut changer les nombres, true, false et NULL en vraies valeurs JSON.
+
+<ToolCTA href="https://ztools.zaions.com/sql-to-json" toolName="SQL en JSON" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"Avec quels clients de base de données fonctionne-t-il ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Tout client dont vous pouvez copier le résultat en texte. Il lit les tableaux encadrés des lignes de commande mysql et psql, la sortie à tabulations de mysql -B, les colonnes alignées par des espaces et les grilles copiées d’un client de bureau, qui arrivent en général séparées par des tabulations.\"}},{\"@type\":\"Question\",\"name\":\"Comment traite-t-il NULL ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Avec « Déduire les types », le mot NULL devient le null du JSON. Sans cette option, il reste le texte \\\"NULL\\\". Les cellules vides restent \\\"\\\", sauf si vous activez aussi « Les cellules vides deviennent null ».\"}},{\"@type\":\"Question\",\"name\":\"Et les colonnes DATE et TIMESTAMP ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Les dates sont gardées en chaînes, dans leur format d’origine. Le format ISO 8601 (\\\"2026-05-05\\\") est recommandé pour les outils en aval. Le convertisseur ne les reformate pas.\"}},{\"@type\":\"Question\",\"name\":\"Lit-il les instructions INSERT ou CREATE TABLE ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Non. Il lit la sortie d’une requête, pas du code SQL, et le dit quand vous collez une instruction. Lancez un SELECT sur la table et collez les lignes affichées.\"}},{\"@type\":\"Question\",\"name\":\"Exécute-t-il ma requête ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Non. Il n’y a aucune connexion à une base de données. Vous lancez la requête dans votre propre client et collez ici le résultat, converti dans votre navigateur.\"}}]}"}</script>
+</head>
+
+## Cas d’utilisation
+
+### Créer une fixture de test JSON à partir de données SQL
+
+Lancez un SELECT sur votre base de test, collez ici les lignes affichées et enregistrez le JSON comme fichier de fixture. Vos tests JS ou TS utilisent alors les données sans démarrer la base.
+
+### Migrer des données d’exemple vers une base NoSQL
+
+Interrogez quelques lignes de la base relationnelle, convertissez-les en tableau JSON et importez-les comme documents dans MongoDB ou Firestore. Suffisant pour un prototype, sans pipeline à construire.
+
+### Partager des résultats de requête sous forme structurée
+
+Copiez des lignes de résultat depuis votre client SQL, collez-les ici et obtenez un tableau JSON. Facile à joindre à un message Slack ou à coller dans un notebook.
+
+### Générer de fausses réponses d’API à partir de données SQL
+
+Pour un prototype de frontend, prenez quelques lignes SQL, convertissez-les en JSON et enregistrez-les sous `mock.json`. Le frontend peut les récupérer sans vrai backend.
+
+## Comment ça marche
+
+1. <strong>Lancez votre requête et copiez le résultat</strong> : Copiez le tableau qu’affiche votre client SQL, ligne d’en-tête comprise. Une dernière ligne comme « (2 rows) » peut rester ; elle est sautée.
+2. <strong>Collez le tableau</strong> : Les lignes de bordure comme +----+ et ---+--- sont sautées. Le séparateur (barre verticale, tabulation, espaces d’alignement ou virgule) est détecté ; fixez-le vous-même dans les paramètres s’il est mal deviné.
+3. <strong>Les colonnes et les lignes sont lues</strong> : La première ligne donne les noms de colonnes. Désactivez « La première ligne est l’en-tête des colonnes », et les noms deviennent column_1, column_2 et ainsi de suite. Les lignes d’une autre largeur sont comptées comme irrégulières.
+4. <strong>Décidez des types</strong> : Au départ, chaque valeur est une chaîne. Activez « Déduire les types », et les nombres, true, false et NULL deviennent de vraies valeurs JSON. Les identifiants comme 007, les montants comme 1.50 et les dates restent des chaînes.
+5. <strong>Choisissez une forme et copiez le JSON</strong> : « Objets » donne un objet par ligne, « Colonnes » un tableau par colonne, « Lignes » les noms de colonnes plus des tableaux de valeurs. Copiez-le ou téléchargez data.json, indenté de 2 espaces.
+
+## Exemples
+
+<strong>Saisie :</strong>
+
+<pre className="typedSample" lang="en" dir="ltr" translate="no">{"id\tname\n007\tBob"}</pre>
+
+<p><strong>Résultat :</strong> <bdi lang="en" dir="ltr" translate="no">{"[{\"id\":\"007\",\"name\":\"Bob\"}]"}</bdi></p>
+
+---
+
+<strong>Saisie :</strong>
+
+<pre className="typedSample" lang="en" dir="ltr" translate="no">{"| id | name | age |\n| 1 | Alice | 30 |"}</pre>
+
+<p><strong>Résultat :</strong> <bdi lang="en" dir="ltr" translate="no">{"[{\"id\":1,\"name\":\"Alice\",\"age\":30}]"}</bdi></p>
+
+---
+
+<strong>Saisie :</strong>
+
+<pre className="typedSample" lang="en" dir="ltr" translate="no">{"1\tAlice\tNULL"}</pre>
+
+<p><strong>Résultat :</strong> <bdi lang="en" dir="ltr" translate="no">{"[{\"column_1\":1,\"column_2\":\"Alice\",\"column_3\":null}]"}</bdi></p>
+
+## Questions fréquentes
+
+<details>
+<summary><strong>Avec quels clients de base de données fonctionne-t-il ?</strong></summary>
+
+Tout client dont vous pouvez copier le résultat en texte. Il lit les tableaux encadrés des lignes de commande mysql et psql, la sortie à tabulations de mysql -B, les colonnes alignées par des espaces et les grilles copiées d’un client de bureau, qui arrivent en général séparées par des tabulations.
+
+</details>
+
+<details>
+<summary><strong>Comment traite-t-il NULL ?</strong></summary>
+
+Avec « Déduire les types », le mot NULL devient le null du JSON. Sans cette option, il reste le texte "NULL". Les cellules vides restent "", sauf si vous activez aussi « Les cellules vides deviennent null ».
+
+</details>
+
+<details>
+<summary><strong>Et les colonnes DATE et TIMESTAMP ?</strong></summary>
+
+Les dates sont gardées en chaînes, dans leur format d’origine. Le format ISO 8601 ("2026-05-05") est recommandé pour les outils en aval. Le convertisseur ne les reformate pas.
+
+</details>
+
+<details>
+<summary><strong>Lit-il les instructions INSERT ou CREATE TABLE ?</strong></summary>
+
+Non. Il lit la sortie d’une requête, pas du code SQL, et le dit quand vous collez une instruction. Lancez un SELECT sur la table et collez les lignes affichées.
+
+</details>
+
+<details>
+<summary><strong>Exécute-t-il ma requête ?</strong></summary>
+
+Non. Il n’y a aucune connexion à une base de données. Vous lancez la requête dans votre propre client et collez ici le résultat, converti dans votre navigateur.
+
+</details>
+
+## Astuces
+
+- Activez « Déduire les types » quand le JSON va dans du code ; laissez-le désactivé quand chaque valeur doit rester exactement telle qu’affichée.
+- Pour NULL, préférez le null du JSON à la chaîne "NULL" : il a un vrai sens et s’interroge plus facilement.
+- Comparez le nombre de lignes sous le titre à celui qu’annonce votre client SQL, et cherchez un badge « irrégulières ».
+- Si des valeurs contiennent des virgules ou des guillemets, exportez un vrai CSV depuis le client SQL et utilisez l’Analyseur CSV, qui comprend les champs entre guillemets.
+
+## Essayer maintenant
+
+Ouvrez SQL en JSON sur <strong>[https://ztools.zaions.com/fr/sql-to-json](https://ztools.zaions.com/fr/sql-to-json)</strong> pour utiliser l’outil.
+
+[Ouvrir l’outil ↗](https://ztools.zaions.com/fr/sql-to-json)
+
+---
+
+<small>Dernière mise à jour : 2026-12-27 · Auteur : L’équipe ZTools · [Modifier cette page sur GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/fr/docusaurus-plugin-content-docs/current/tools/data/sql-to-json.mdx)</small>

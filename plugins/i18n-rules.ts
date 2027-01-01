@@ -112,7 +112,7 @@ const FENCE = /^(\s*)(`{3,}|~{3,})[\s\S]*?^\s*\2\s*$/gm;
 /** What has to be the same in both copies of a page: each tool box's address and kind, the imports, the code samples. */
 const FIXED: readonly {readonly what: string; readonly pattern: RegExp}[] = [
   {what: 'imports', pattern: /^import .+$/gm},
-  {what: 'tool boxes', pattern: /\b(?:href|kind)="[^"]*"/g},
+  {what: 'tool boxes', pattern: /(?<=<[A-Z]\w*\s[^<>]*)\b(?:href|kind)="[^"]*"/g},
 ];
 
 /**

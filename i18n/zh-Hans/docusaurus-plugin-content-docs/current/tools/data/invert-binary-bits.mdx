@@ -1,0 +1,116 @@
+---
+id: invert-binary-bits
+title: "二进制位取反：按位 NOT、反码，免费"
+description: "在浏览器中翻转二进制字符串的每一位（NOT）。逐字节查看翻转前后的位，以及各自的无符号十进制值。"
+sidebar_label: "二进制位取反"
+keywords:
+  - "invert binary bits"
+  - "bitwise NOT online"
+  - "ones complement calculator"
+  - "flip bits tool"
+  - "binary inverter"
+last_update:
+  date: 2026-12-27
+  author: "ZTools 团队"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# 二进制位取反
+
+二进制位取反就是把每个 0 变成 1，每个 1 变成 0，也就是按位 NOT（~）运算，结果又叫反码。结果取决于位宽：0 的 NOT 在一位时是 1，在 8 位时是 11111111（255）。ZTools 二进制位取反翻转你输入的二进制数字，所以输入多少位，位宽就是多少。它把翻转前后的位按 8 位一组显示，并在 256 位以内给出两者的无符号十进制值。适合构造位掩码、学习补码，以及检查位运算代码。
+
+<ToolCTA href="https://ztools.zaions.com/invert-binary-bits" toolName="二进制位取反" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"为什么结果取决于位宽？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"NOT(5) 是 1...11010，但前面有多少个 1，取决于位宽。8 位时是 250（有符号为 −6），16 位时是 65530（有符号为 −6），32 位时是 4294967290（有符号为 −6）。你输入多少位，工具就用多少位，并显示无符号值。\"}},{\"@type\":\"Question\",\"name\":\"JavaScript 中为什么 ~5 = -6？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"JavaScript 的位运算使用 32 位有符号整数。~5 是 0xFFFFFFFA，按有符号解释就是 −6。想在这里看到它，请把 5 写成 32 位：取反后的值是 4294967290，位完全相同，只是没有符号。\"}},{\"@type\":\"Question\",\"name\":\"反码和补码有什么区别？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"反码 = NOT（只翻转所有位）。补码 = NOT + 1（得到干净的相反数）。现代计算机用补码表示负数。\"}},{\"@type\":\"Question\",\"name\":\"隐私有保障吗？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"全部在浏览器中进行。\"}}]}"}</script>
+</head>
+
+## 适用场景
+
+### 构造清除位的掩码
+
+想清除一个值的第 2、3、5 位：先做掩码 0b00101100，取 NOT 得到 0b11010011，再与原值做 AND。
+
+### 学习补码
+
+n 的补码 = NOT(n) + 1（固定位宽）。工具完成 NOT 这一步，1 请自己加。
+
+### 核对代码中的按位 NOT
+
+C、Rust、Python 和 JavaScript 中，NOT 的位宽和符号各不相同。按你的代码使用的位宽输入数字，再比较各位。
+
+### 生成全为 1 的模式
+
+NOT(0) = 全部为 1。输入 32 个 0，复制 32 个 1，就是一个掩码。
+
+## 工作原理
+
+1. <strong>输入二进制数字</strong>：只接受二进制，十六进制或十进制数请先转换。空格没关系，其他字符会忽略。
+2. <strong>用零设定位宽</strong>：没有位宽菜单。要得到 5 的 8 位 NOT，请输入 00000101，不要输入 101。
+3. <strong>查看取反后的输出</strong>：边输入，每个 0 就变成 1，每个 1 就变成 0。在“高级设置”中，可以让输出每 4 位或 8 位一组，或保留你自己的间隔。
+4. <strong>比较并复制</strong>：原来的字节在上，取反后的在下，各附无符号十进制值。复制结果，或下载为文本文件。
+
+## 示例
+
+<p><strong>输入：</strong> <bdi lang="en" dir="ltr" translate="no">{"00000101 (5 in 8 bits)"}</bdi></p>
+
+<p><strong>输出：</strong> <bdi lang="en" dir="ltr" translate="no">{"11111010. Input = 5, inverted = 250. Read as a signed byte, that is −6."}</bdi></p>
+
+---
+
+<p><strong>输入：</strong> <bdi lang="en" dir="ltr" translate="no">{"11110000 (hex 0xF0)"}</bdi></p>
+
+<p><strong>输出：</strong> <bdi lang="en" dir="ltr" translate="no">{"00001111, which is 0x0F. Input = 240, inverted = 15."}</bdi></p>
+
+---
+
+<p><strong>输入：</strong> <bdi lang="en" dir="ltr" translate="no">{"32 ones (hex 0xFFFFFFFF)"}</bdi></p>
+
+<p><strong>输出：</strong> <bdi lang="en" dir="ltr" translate="no">{"32 zeros. NOT of all-1s is all-0s, regardless of width."}</bdi></p>
+
+## 常见问题
+
+<details>
+<summary><strong>为什么结果取决于位宽？</strong></summary>
+
+NOT(5) 是 1...11010，但前面有多少个 1，取决于位宽。8 位时是 250（有符号为 −6），16 位时是 65530（有符号为 −6），32 位时是 4294967290（有符号为 −6）。你输入多少位，工具就用多少位，并显示无符号值。
+
+</details>
+
+<details>
+<summary><strong>JavaScript 中为什么 ~5 = -6？</strong></summary>
+
+JavaScript 的位运算使用 32 位有符号整数。~5 是 0xFFFFFFFA，按有符号解释就是 −6。想在这里看到它，请把 5 写成 32 位：取反后的值是 4294967290，位完全相同，只是没有符号。
+
+</details>
+
+<details>
+<summary><strong>反码和补码有什么区别？</strong></summary>
+
+反码 = NOT（只翻转所有位）。补码 = NOT + 1（得到干净的相反数）。现代计算机用补码表示负数。
+
+</details>
+
+<details>
+<summary><strong>隐私有保障吗？</strong></summary>
+
+全部在浏览器中进行。
+
+</details>
+
+## 技巧
+
+- 用零补足到目标类型的位宽（Java 的 int = 32 位，long = 64 位）。
+- 要做清除位的掩码，请按完整位宽把要清除的位写成 1，再取反。
+- 0b 前缀会忽略，所以 0b0101 得到 1010。
+
+## 立即试用
+
+前往 <strong>[https://ztools.zaions.com/zh-Hans/invert-binary-bits](https://ztools.zaions.com/zh-Hans/invert-binary-bits)</strong> 打开并使用“二进制位取反”。
+
+[打开工具 ↗](https://ztools.zaions.com/zh-Hans/invert-binary-bits)
+
+---
+
+<small>最近更新：2026-12-27 · 作者：ZTools 团队 · [在 GitHub 上编辑此页](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/zh-Hans/docusaurus-plugin-content-docs/current/tools/data/invert-binary-bits.mdx)</small>

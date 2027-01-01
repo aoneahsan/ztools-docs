@@ -1,0 +1,132 @@
+---
+id: yaml-validator
+title: "Validador de YAML: revisa la sangría y la sintaxis (gratis)"
+description: "Valida YAML y detecta errores de sintaxis, sangría y claves duplicadas. Señala la línea y la columna, y muestra el YAML válido como JSON. Gratis."
+sidebar_label: "Validador de YAML"
+keywords:
+  - "yaml validator"
+  - "yaml lint"
+  - "check yaml syntax"
+  - "yaml syntax checker"
+  - "kubernetes yaml validator"
+  - "free yaml tool"
+  - "yaml indentation checker"
+last_update:
+  date: 2026-12-27
+  author: "El equipo de ZTools"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# Validador de YAML
+
+Un validador de YAML analiza un documento e informa de los errores de sintaxis (sangría incorrecta, tabulaciones como sangría, claves duplicadas, secuencias en línea mal formadas, comillas sin cerrar) con su número de línea, para corregirlos antes de que fallen herramientas que dependen de YAML, como Kubernetes, configuraciones de CI, especificaciones OpenAPI o playbooks de Ansible. El Validador de YAML de ZTools funciona por completo en tu navegador con la biblioteca js-yaml, lee los valores según las reglas de YAML 1.1, acepta varios documentos separados por --- y muestra el YAML válido como JSON o con formato nuevo, para que compruebes que significa lo que querías.
+
+<ToolCTA href="https://ztools.zaions.com/yaml-validator" toolName="Validador de YAML" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"¿Por qué YAML es tan exigente con la sangría?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"A diferencia de JSON, que usa llaves, YAML indica el anidamiento con la sangría. Por eso una sangría distinta cambia directamente la estructura. Algunas sangrías equivocadas son errores y se informan aquí; otras son YAML válido con otro significado, y la forma de verlas es la vista previa en JSON.\"}},{\"@type\":\"Question\",\"name\":\"¿Uso tabulaciones o espacios?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Espacios. YAML no permite tabulaciones en la sangría, y este validador las marca como error. Dos espacios por nivel es la costumbre en Kubernetes y en las configuraciones de CI.\"}},{\"@type\":\"Question\",\"name\":\"¿Qué significa “mapping values are not allowed here”?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Es el mensaje que dan muchos analizadores de YAML cuando aparece un segundo :  dentro de un valor, como en title: Notes: part 1. Pon el valor entre comillas. Este validador informa del mismo error como “Bad indentation of a mapping entry”. Dos puntos sin espacio detrás, como en url: http://example.com, no dan problemas.\"}},{\"@type\":\"Question\",\"name\":\"¿Cómo se tratan las claves duplicadas?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"La especificación de YAML dice que las claves deben ser únicas, pero algunos analizadores se quedan con el último valor sin avisar. Este validador trata un duplicado como error y muestra su línea, porque casi siempre es una equivocación.\"}},{\"@type\":\"Question\",\"name\":\"¿Valida con un esquema (p. ej., la API de Kubernetes)?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"No: esta herramienta solo comprueba la sintaxis de YAML. Para validar con los esquemas de Kubernetes, OpenAPI o JSON Schema, usa una herramienta especializada que cargue la definición correspondiente.\"}}]}"}</script>
+</head>
+
+## Casos de uso
+
+### Validar manifiestos de Kubernetes antes de kubectl apply
+
+kubectl rechaza un manifiesto con la sangría rota. Revisarlo antes aquí te da la línea que hay que arreglar sin tocar el clúster. No se comprueban los nombres de los campos, solo el propio YAML.
+
+### YAML de CI / GitHub Actions
+
+Los flujos de GitHub Actions son YAML; una sola sangría mal puesta puede impedir que se ejecute el flujo entero. Valida antes del commit y ahórrate una ejecución fallida.
+
+### Escribir especificaciones OpenAPI / Swagger
+
+Las especificaciones OpenAPI son YAML largo y muy anidado. El validador detecta una sangría rota o una clave repetida, y la vista previa en JSON muestra si cada bloque quedó bajo el elemento correcto.
+
+### Docker Compose y playbooks de Ansible
+
+Un docker-compose.yml o un playbook puede ser YAML válido y tener aun así un ajuste anidado en el lugar equivocado. Mira la vista previa en JSON: las llaves muestran exactamente a qué servicio o tarea pertenece cada ajuste.
+
+## Cómo funciona
+
+1. <strong>Pega tu YAML</strong>: La comprobación se hace mientras escribes. Puedes pegar varios documentos a la vez si los separa ---.
+2. <strong>El analizador lee el documento</strong>: Sigue los niveles de sangría, las listas y los mapas, las anclas y los alias, y las comillas. Se detiene en el primer error, así que arregla ese y aparece el siguiente.
+3. <strong>Lee el error</strong>: Obtienes el motivo, la línea, la columna y un fragmento del texto que lo rodea. Algunos comunes son “Bad indentation of a mapping entry”, “Duplicated mapping key” y “Tab characters must not be used in indentation”.
+4. <strong>Míralo como JSON o como YAML limpio</strong>: Cuando es válido, cambia entre la vista previa en JSON y YAML con formato, elige la sangría, ordena las claves de la A a la Z si quieres, y después copia o descarga. YAML con formato deja fuera los comentarios y escribe completas las anclas.
+
+## Ejemplos
+
+<strong>Entrada:</strong>
+
+<pre className="typedSample" lang="en" dir="ltr" translate="no">{"name: x\n age: 5"}</pre>
+
+<p><strong>Resultado:</strong> <bdi lang="en" dir="ltr" translate="no">{"Bad indentation of a mapping entry. Line 2, column 5."}</bdi></p>
+
+---
+
+<strong>Entrada:</strong>
+
+<pre className="typedSample" lang="en" dir="ltr" translate="no">{"items:\n  - a\n - b"}</pre>
+
+<p><strong>Resultado:</strong> <bdi lang="en" dir="ltr" translate="no">{"Bad indentation of a mapping entry. Line 3, column 2: the second item does not line up with the first."}</bdi></p>
+
+---
+
+<strong>Entrada:</strong>
+
+<pre className="typedSample" lang="en" dir="ltr" translate="no">{"a: 1\na: 2"}</pre>
+
+<p><strong>Resultado:</strong> <bdi lang="en" dir="ltr" translate="no">{"Duplicated mapping key. Line 2, column 1."}</bdi></p>
+
+## Preguntas frecuentes
+
+<details>
+<summary><strong>¿Por qué YAML es tan exigente con la sangría?</strong></summary>
+
+A diferencia de JSON, que usa llaves, YAML indica el anidamiento con la sangría. Por eso una sangría distinta cambia directamente la estructura. Algunas sangrías equivocadas son errores y se informan aquí; otras son YAML válido con otro significado, y la forma de verlas es la vista previa en JSON.
+
+</details>
+
+<details>
+<summary><strong>¿Uso tabulaciones o espacios?</strong></summary>
+
+Espacios. YAML no permite tabulaciones en la sangría, y este validador las marca como error. Dos espacios por nivel es la costumbre en Kubernetes y en las configuraciones de CI.
+
+</details>
+
+<details>
+<summary><strong>¿Qué significa “mapping values are not allowed here”?</strong></summary>
+
+Es el mensaje que dan muchos analizadores de YAML cuando aparece un segundo `: ` dentro de un valor, como en `title: Notes: part 1`. Pon el valor entre comillas. Este validador informa del mismo error como “Bad indentation of a mapping entry”. Dos puntos sin espacio detrás, como en `url: http://example.com`, no dan problemas.
+
+</details>
+
+<details>
+<summary><strong>¿Cómo se tratan las claves duplicadas?</strong></summary>
+
+La especificación de YAML dice que las claves deben ser únicas, pero algunos analizadores se quedan con el último valor sin avisar. Este validador trata un duplicado como error y muestra su línea, porque casi siempre es una equivocación.
+
+</details>
+
+<details>
+<summary><strong>¿Valida con un esquema (p. ej., la API de Kubernetes)?</strong></summary>
+
+No: esta herramienta solo comprueba la sintaxis de YAML. Para validar con los esquemas de Kubernetes, OpenAPI o JSON Schema, usa una herramienta especializada que cargue la definición correspondiente.
+
+</details>
+
+## Consejos
+
+- Configura tu editor para que muestre los espacios y las tabulaciones; sin eso, muchos errores de YAML son invisibles.
+- Pon entre comillas todo valor que contenga dos puntos seguidos de un espacio, un espacio seguido de #, o que empiece con un carácter especial (- ? : @ % y otros).
+- En cadenas de varias líneas, usa los operadores | (literal) o &gt; (plegado) en vez de pelearte con los escapes de comillas.
+- Revisa los números en la vista previa en JSON: según las reglas de YAML 1.1, 010 se convierte en 8 y 1:30 en 90. Ponlos entre comillas si quieres el texto. Aquí las palabras yes, no, on y off siguen siendo palabras, pero algunos analizadores más antiguos las leen como true o false, así que ponlas también entre comillas.
+
+## Probar ahora
+
+Abre Validador de YAML en <strong>[https://ztools.zaions.com/es/yaml-validator](https://ztools.zaions.com/es/yaml-validator)</strong> para usar la herramienta.
+
+[Abrir la herramienta ↗](https://ztools.zaions.com/es/yaml-validator)
+
+---
+
+<small>Última actualización: 2026-12-27 · Autor: El equipo de ZTools · [Editar esta página en GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/es/docusaurus-plugin-content-docs/current/tools/data/yaml-validator.mdx)</small>

@@ -1,0 +1,137 @@
+---
+id: sql-query-generator
+title: "SQL クエリジェネレーター — SELECT、INSERT、UPDATE、DELETE"
+description: "フォームに入力するだけで、SELECT、INSERT、UPDATE、DELETE の文を作成。行数の制限と引用符を MySQL、PostgreSQL、SQLite、SQL Server に合わせます。ブラウザー内で動作します。"
+sidebar_label: "SQL クエリジェネレーター"
+keywords:
+  - "sql query generator"
+  - "sql builder online"
+  - "mysql postgres query generator"
+  - "select insert update generator"
+  - "sql template tool"
+last_update:
+  date: 2026-12-27
+  author: "ZTools チーム"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# SQL クエリジェネレーター
+
+SQL クエリジェネレーターは、フォームのいくつかの欄から、実行できる SQL 文を作るツールです。1 つのテーブルを対象にした SELECT、INSERT、UPDATE、DELETE を書けます。テーブル名、列、値、条件を入力すると、それに合わせて SQL が組み直されます。5 つの方言（MySQL、PostgreSQL、SQLite、SQL Server、標準 SQL）に対応し、行数の制限のしかたと名前の囲み方の 2 つを切り替えます。文字の値は自動で引用符で囲まれ、アポストロフィもエスケープされます。JOIN やサブクエリが必要なら、結果を出発点にして、続きを手で書いてください。
+
+<ToolCTA href="https://ztools.zaions.com/tools/sql-query-generator" toolName="SQL クエリジェネレーター" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"クエリを実行しますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"いいえ、生成するだけです。実行するには、データベースのクライアント（DBeaver、psql、MySQL Workbench）に貼り付けてください。\"}},{\"@type\":\"Question\",\"name\":\"テーブルや列の名前を引用符で囲むべきですか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"order や user のような予約語や、スペースを含む名前なら、オンにしてください。PostgreSQL では、引用符で囲んだ名前は大文字と小文字も区別されるので、\\\"Users\\\" と users は別のテーブルです。初めはオフで、SELECT の列には影響しません。\"}},{\"@type\":\"Question\",\"name\":\"JOIN に対応していますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"フォームからは作れません。対象は 1 つのテーブルです。SELECT をコピーして、JOIN を手で加えてください。\"}},{\"@type\":\"Question\",\"name\":\"プライバシーは守られますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"はい。クエリはブラウザー内で作られ、テーブル名も値もアップロードされません。\"}},{\"@type\":\"Question\",\"name\":\"結果は SQL インジェクションに対して安全ですか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"アプリの中で使うには安全ではありません。値の引用符はエスケープされますが、WHERE と ORDER BY は入力したとおりに入ります。コードでは、プレースホルダーを使ったプリペアドステートメントにして、値はドライバーに渡させてください。\"}},{\"@type\":\"Question\",\"name\":\"アップサートやストアドプロシージャを書けますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"いいえ。書けるのは SELECT、INSERT、UPDATE、DELETE です。アップサートには、ここで INSERT を作り、ON CONFLICT（PostgreSQL、SQLite）か ON DUPLICATE KEY UPDATE（MySQL）を自分で加えてください。\"}}]}"}</script>
+</head>
+
+## 使いどころ
+
+### カンマを数えずに INSERT を書く
+
+列を 1 行に、値を次の行に入力します。文字には引用符が付き、数値はそのままです。2 つの数が合わないと、警告が出ます。
+
+### クエリを別のデータベースに移す
+
+PostgreSQL 用に書いたクエリが、SQL Server でも必要になった。方言を変えれば、LIMIT 10 は SELECT TOP (10) に、名前の囲み方は "users" から [users] になります。
+
+### 実行する前に UPDATE を確かめる
+
+UPDATE や DELETE で WHERE を空にすると、すべての行が影響を受けるという警告が出ます。実行したあとで気づくより、ここで読むほうがずっと安全です。
+
+### SQL を教える
+
+生徒の目の前で方言を切り替えると、同じクエリがその場で変わります。クエリの種類ごとに 1 つずつ、4 つの例をクリックで読み込めます。
+
+## 仕組み
+
+1. <strong>クエリの種類を選ぶ</strong>：SELECT、INSERT、UPDATE、DELETE があります。フォームには、その種類に必要な欄だけが表示されます。例のボタンを押すと、自動で入力されます。
+2. <strong>テーブル、列、値を入力する</strong>：列と値はカンマで区切ります。文字には引用符が付き、数値、NULL、TRUE、FALSE と、NOW() のような呼び出しはそのままです。
+3. <strong>条件を加える</strong>：WHERE は、age &gt; 18 AND status = 'active' のように、出力したい形で書きます。SELECT では、「詳細設定」に ORDER BY と LIMIT があります。どれも、入力したとおりにクエリに入ります。
+4. <strong>方言を選ぶ</strong>：「詳細設定」で、MySQL、PostgreSQL、SQLite、SQL Server、標準 SQL から選びます。隣には、「識別子を引用符で囲む」と「末尾のセミコロン」のスイッチがあります。あとは SQL をコピーするか、.sql ファイルでダウンロードします。
+
+## 例
+
+<p><strong>入力：</strong> <bdi lang="en" dir="ltr" translate="no">{"Table users, WHERE age > 18, ORDER BY name, LIMIT 10, quoted names (MySQL)"}</bdi></p>
+
+<p><strong>出力：</strong> <bdi lang="en" dir="ltr" translate="no">{"SELECT * FROM `users` WHERE age > 18 ORDER BY name LIMIT 10;"}</bdi></p>
+
+---
+
+<p><strong>入力：</strong> <bdi lang="en" dir="ltr" translate="no">{"The same query (SQL Server)"}</bdi></p>
+
+<p><strong>出力：</strong> <bdi lang="en" dir="ltr" translate="no">{"SELECT TOP (10) * FROM [users] WHERE age > 18 ORDER BY name;"}</bdi></p>
+
+---
+
+<p><strong>入力：</strong> <bdi lang="en" dir="ltr" translate="no">{"INSERT into users, columns name, email, values O'Brien, a@example.com, quoted names (PostgreSQL)"}</bdi></p>
+
+<p><strong>出力：</strong> <bdi lang="en" dir="ltr" translate="no">{"INSERT INTO \"users\" (\"name\", \"email\") VALUES ('O''Brien', 'a@example.com');"}</bdi></p>
+
+---
+
+<p><strong>入力：</strong> <bdi lang="en" dir="ltr" translate="no">{"UPDATE orders, columns status, updated_at, values shipped, NOW(), WHERE id = 123"}</bdi></p>
+
+<p><strong>出力：</strong> <bdi lang="en" dir="ltr" translate="no">{"UPDATE orders SET status = 'shipped', updated_at = NOW() WHERE id = 123;"}</bdi></p>
+
+## よくある質問
+
+<details>
+<summary><strong>クエリを実行しますか？</strong></summary>
+
+いいえ、生成するだけです。実行するには、データベースのクライアント（DBeaver、psql、MySQL Workbench）に貼り付けてください。
+
+</details>
+
+<details>
+<summary><strong>テーブルや列の名前を引用符で囲むべきですか？</strong></summary>
+
+order や user のような予約語や、スペースを含む名前なら、オンにしてください。PostgreSQL では、引用符で囲んだ名前は大文字と小文字も区別されるので、"Users" と users は別のテーブルです。初めはオフで、SELECT の列には影響しません。
+
+</details>
+
+<details>
+<summary><strong>JOIN に対応していますか？</strong></summary>
+
+フォームからは作れません。対象は 1 つのテーブルです。SELECT をコピーして、JOIN を手で加えてください。
+
+</details>
+
+<details>
+<summary><strong>プライバシーは守られますか？</strong></summary>
+
+はい。クエリはブラウザー内で作られ、テーブル名も値もアップロードされません。
+
+</details>
+
+<details>
+<summary><strong>結果は SQL インジェクションに対して安全ですか？</strong></summary>
+
+アプリの中で使うには安全ではありません。値の引用符はエスケープされますが、WHERE と ORDER BY は入力したとおりに入ります。コードでは、プレースホルダーを使ったプリペアドステートメントにして、値はドライバーに渡させてください。
+
+</details>
+
+<details>
+<summary><strong>アップサートやストアドプロシージャを書けますか？</strong></summary>
+
+いいえ。書けるのは SELECT、INSERT、UPDATE、DELETE です。アップサートには、ここで INSERT を作り、ON CONFLICT（PostgreSQL、SQLite）か ON DUPLICATE KEY UPDATE（MySQL）を自分で加えてください。
+
+</details>
+
+## ヒント
+
+- カンマを含む値は、一重引用符で囲みましょう。'Doe, Jane' なら 1 つの値のままです。囲まないと 2 つの値と読まれ、数が合わないという警告が出ます。
+- データベースを変えるときは、接続先だけでなく、ここの方言も変えましょう。LIMIT は SQL Server ではエラーになります。
+- UPDATE や DELETE の前に、同じ WHERE で SELECT を実行しましょう。変更される行がわかります。
+- 空の値は NULL になります。空の文字列にするには、一重引用符を 2 つ入力しましょう。
+
+## 今すぐ試す
+
+<strong>[https://ztools.zaions.com/ja/tools/sql-query-generator](https://ztools.zaions.com/ja/tools/sql-query-generator)</strong>でSQL クエリジェネレーターを開いて使います。
+
+[ツールを開く ↗](https://ztools.zaions.com/ja/tools/sql-query-generator)
+
+---
+
+<small>最終更新：2026-12-27 · 執筆：ZTools チーム · [このページを GitHub で編集](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/ja/docusaurus-plugin-content-docs/current/tools/generator/sql-query-generator.mdx)</small>

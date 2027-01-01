@@ -1,0 +1,131 @@
+---
+id: uuid-generator
+title: "UUID 生成器：v4、v7 和 Nil（RFC 9562）"
+description: "生成随机的 v4 或按时间排序的 v7 UUID，一次一个，或最多 1,000 个。使用浏览器的安全随机源。可复制列表，或保存为文本文件。"
+sidebar_label: "UUID 生成器"
+keywords:
+  - "uuid generator"
+  - "guid generator"
+  - "uuid v4"
+  - "uuid v7"
+  - "uuid online"
+  - "random uuid"
+  - "bulk uuid generator"
+  - "rfc 9562 uuid"
+last_update:
+  date: 2026-12-26
+  author: "ZTools 团队"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# UUID 生成器
+
+UUID（通用唯一标识符）是一个 128 位的值，设计上无需协调就能全局唯一：任何人在任何地方都能生成，碰撞的可能性几乎为零。ZTools UUID 生成器按 RFC 9562 生成版本 4（随机，最常见）和版本 7（以时间戳开头，因此按创建时间排序）的 UUID，以及全零的 Nil UUID，一次最多 1,000 个，适合给数据库填充初始数据。随机位来自浏览器的 Web Crypto API，与密码生成器的来源相同，所以这些 UUID 不仅唯一，而且无法预测。
+
+<ToolCTA href="https://ztools.zaions.com/uuid-generator" toolName="UUID 生成器" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"该用哪个 UUID 版本？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"大多数情况下，技术栈支持就用 v7（数据库索引局部性更好，天然可排序），否则用 v4。这个工具可以生成这两种和 Nil。在别处也请避开 v1（可能泄露生成设备的 MAC 地址）和 v3/v5（基于名称，只有需要从命名空间得到固定 UUID 时才有用）。\"}},{\"@type\":\"Question\",\"name\":\"两个 UUID 有可能相同吗？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"理论上可能，实际上不会。10 亿个 v4 UUID 中出现碰撞的概率约为 10^19 分之一。\"}},{\"@type\":\"Question\",\"name\":\"UUID 是机密吗？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"视情况而定。v4 UUID 有 122 位随机性，足够难猜，可以用作会话令牌，前提是你的安全模型其余部分也这样假设。但 v1、v3、v5 和 v7 有一部分可以预测，不要把它们当作机密。\"}},{\"@type\":\"Question\",\"name\":\"为什么 v7 比 v4 更适合作数据库键？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"v7 以时间戳开头，各行大致按时间顺序插入，这与 B 树的页布局相符，能大幅减少 PostgreSQL/MySQL 中的索引碎片。v4 会插入随机位置，不断引起页分裂。\"}},{\"@type\":\"Question\",\"name\":\"怎样批量生成 UUID？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"在数量框中输入最多 1,000 的数字，然后点击“生成”按钮。你会得到每行一个 UUID，可以复制或保存为 .txt 文件。需要超过 1,000 个时，请再运行一次，或使用命令行工具。\"}},{\"@type\":\"Question\",\"name\":\"UUID 是在我的设备上生成的吗？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"是的。它们来自你浏览器自带的 Web Crypto API，没有一个会发送到服务器。\"}}]}"}</script>
+</head>
+
+## 适用场景
+
+### 为数据库新行生成主键
+
+如果数据库支持，请用 UUID v7：开头的时间戳让各行大致按插入先后写入，保持 B 树的局部性，减少索引膨胀。较旧的数据库用 v4 也可以，只是要接受随机的插入顺序。
+
+### HTTP 请求的幂等键
+
+Stripe 和许多其他支付 API 接受 `Idempotency-Key` 标头，这样重试请求就不会重复扣款。在客户端生成一个 UUID v4，附在请求上，每次重试都用同一个。Stripe 至少会把键保留 24 小时。
+
+### 分布式追踪的关联 ID
+
+在 API 网关生成一个 UUID，通过 `X-Request-Id` 标头传给每个微服务。排查问题时，在所有日志中搜索这个 ID，就能还原整个请求流程。与结构化日志搭配正好。
+
+### 分析用的匿名用户 ID
+
+生成一次 UUID v4，存入 localStorage，用作产品分析的用户标识。它不含姓名或邮箱，只是一个用来衡量留存的稳定随机 ID。隐私法律仍可能把这类 ID 视为个人数据，所以请在隐私政策中说明。
+
+## 工作原理
+
+1. <strong>选择版本</strong>：v4（随机，最常见，默认）。v7（以时间戳开头，可排序）。Nil（全零 UUID，用作哨兵值）。
+2. <strong>设置数量</strong>：1（默认）到 1,000。可以输入数字，用 − 和 + 调整，或点 1、5、10、25、100。每个都独立生成，在这个规模下几乎不可能碰撞（大约要生成 2^61 个 v4 UUID，出现一次碰撞的可能性才有 50%）。
+3. <strong>选择格式</strong>：带连字符（`xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx`）是标准格式。“高级设置”中可以移除连字符、改为大写、给每个加上花括号（`\{...\}`），或添加 `urn:uuid:` 前缀。
+4. <strong>点击“生成”</strong>：对 v4，工具会调用 `crypto.randomUUID()`（所有主流浏览器都有），否则改用 `crypto.getRandomValues()` 并按位设置版本/变体字段。对 v7，则按 RFC 9562 的布局组合时间戳和随机字节。
+5. <strong>复制或下载</strong>：每个 UUID 都有自己的复制按钮。批量生成时，“全部复制”会把它们放到剪贴板，每行一个；下载则把同一列表保存为 `.txt` 文件。
+
+## 示例
+
+<p><strong>输入：</strong> <bdi lang="en" dir="ltr" translate="no">{"Version: v4, quantity: 1"}</bdi></p>
+
+<p><strong>输出：</strong> <bdi lang="en" dir="ltr" translate="no">{"a8f5f167-7a8c-4b9e-8f1a-3e7d2c9b4f8a"}</bdi></p>
+
+---
+
+<p><strong>输入：</strong> <bdi lang="en" dir="ltr" translate="no">{"Version: v7, quantity: 3"}</bdi></p>
+
+<strong>输出：</strong>
+
+<pre className="typedSample" lang="en" dir="ltr" translate="no">{"018d4a3a-5f00-7b6f-9c4d-...\n018d4a3a-5f00-7c2d-8a3e-...\n018d4a3a-5f00-7e1a-bf67-..."}</pre>
+
+## 常见问题
+
+<details>
+<summary><strong>该用哪个 UUID 版本？</strong></summary>
+
+大多数情况下，技术栈支持就用 v7（数据库索引局部性更好，天然可排序），否则用 v4。这个工具可以生成这两种和 Nil。在别处也请避开 v1（可能泄露生成设备的 MAC 地址）和 v3/v5（基于名称，只有需要从命名空间得到固定 UUID 时才有用）。
+
+</details>
+
+<details>
+<summary><strong>两个 UUID 有可能相同吗？</strong></summary>
+
+理论上可能，实际上不会。10 亿个 v4 UUID 中出现碰撞的概率约为 10^19 分之一。
+
+</details>
+
+<details>
+<summary><strong>UUID 是机密吗？</strong></summary>
+
+视情况而定。v4 UUID 有 122 位随机性，足够难猜，可以用作会话令牌，前提是你的安全模型其余部分也这样假设。但 v1、v3、v5 和 v7 有一部分可以预测，不要把它们当作机密。
+
+</details>
+
+<details>
+<summary><strong>为什么 v7 比 v4 更适合作数据库键？</strong></summary>
+
+v7 以时间戳开头，各行大致按时间顺序插入，这与 B 树的页布局相符，能大幅减少 PostgreSQL/MySQL 中的索引碎片。v4 会插入随机位置，不断引起页分裂。
+
+</details>
+
+<details>
+<summary><strong>怎样批量生成 UUID？</strong></summary>
+
+在数量框中输入最多 1,000 的数字，然后点击“生成”按钮。你会得到每行一个 UUID，可以复制或保存为 `.txt` 文件。需要超过 1,000 个时，请再运行一次，或使用命令行工具。
+
+</details>
+
+<details>
+<summary><strong>UUID 是在我的设备上生成的吗？</strong></summary>
+
+是的。它们来自你浏览器自带的 Web Crypto API，没有一个会发送到服务器。
+
+</details>
+
+## 技巧
+
+- 没有特别理由要用 v4 时，默认选 v7，它对数据库索引更友好。唯一要注意的是，v7 ID 会透露创建时间。
+- 会话令牌最好用更长的加密随机令牌（32 字节以上），而不是 UUID。由于版本/变体位是固定的，UUID 只有 122 位熵。
+- 填充测试数据时，UUID 只生成一次，并提交到测试 fixtures 中。每次运行都随机生成，会让测试无法重现。
+- 在整个代码库中保持统一的 UUID 格式（始终小写，始终带连字符）。混合格式会让区分大小写的比较出错。
+
+## 立即试用
+
+前往 <strong>[https://ztools.zaions.com/zh-Hans/uuid-generator](https://ztools.zaions.com/zh-Hans/uuid-generator)</strong> 打开并使用“UUID 生成器”。
+
+[打开工具 ↗](https://ztools.zaions.com/zh-Hans/uuid-generator)
+
+---
+
+<small>最近更新：2026-12-26 · 作者：ZTools 团队 · [在 GitHub 上编辑此页](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/zh-Hans/docusaurus-plugin-content-docs/current/tools/generator/uuid-generator.mdx)</small>

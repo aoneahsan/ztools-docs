@@ -1,0 +1,124 @@
+---
+id: jwt-encoder-decoder
+title: "ترميز JWT وفك ترميزه: التوقيع والتحقق مجانًا"
+description: "فك ترميز أي JWT، ووقّع الرموز أو تحقق منها بـ HS256 وHS384 وHS512. غيّر مطالبة، ووقّع الرمز من جديد، واختبر رد واجهتك البرمجية قبل الإطلاق."
+sidebar_label: "ترميز JWT وفك ترميزه"
+keywords:
+  - "jwt encoder decoder"
+  - "jwt online debugger"
+  - "json web token tool"
+  - "sign jwt online"
+  - "verify jwt signature"
+last_update:
+  date: 2026-12-26
+  author: "فريق ZTools"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# ترميز JWT وفك ترميزه
+
+‏JWT ‏(JSON Web Token) صيغة رمز مختصرة وموقّعة تُستخدم للمصادقة ومنح الصلاحيات. وهو ثلاثة أجزاء تفصل بينها نقاط: header.payload.signature، كل منها مرمّز بـ base64-url. تعلن الترويسة خوارزمية التوقيع، وتحوي الحمولة المطالبات (معرّف المستخدم والانتهاء وبيانات مخصصة)، ويثبت التوقيع أن الرمز لم يُعبث به. تفك أداة ترميز JWT وفك ترميزه من ZTools أي JWT من ثلاثة أجزاء لتفحص مطالباته، وترمّز JWT جديدًا بمطالبات من عندك، وتوقّع وتتحقق بـ HS256 أو HS384 أو HS512 (وهي HMAC بسر مشترك). ويمكن هنا فك ترميز RS256 وES256 وغيرهما من رموز المفتاح العام، لا التحقق منها. وكل شيء يعمل في المتصفح.
+
+<ToolCTA href="https://ztools.zaions.com/jwt-encoder-decoder" toolName="ترميز JWT وفك ترميزه" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"هل التوقيع في المتصفح آمن؟\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"يجري التوقيع بـ JavaScript على جهازك، ولا تغادر الأسرار المتصفح أبدًا. وهو مخصص للاختبار. أما رموز الإنتاج فوقّعها على الخادم، ولا تثق أبدًا في الإنتاج بتوقيع يجري لدى العميل.\"}},{\"@type\":\"Question\",\"name\":\"‏HS256 أم RS256 أم ES256؟\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"‏HS256 متماثل (سر مشترك واحد). بسيط، لكنك لا تستطيع مشاركة التحقق دون مشاركة القدرة على التوقيع. وRS256 وES256 غير متماثلين (الخاص يوقّع والعام يتحقق)، وهذا يناسب عدة خدمات أو شركاء. ومفاتيح ES256 وتوقيعاته أقصر. ولا توقّع هذه الأداة ولا تتحقق إلا بعائلة HS.\"}},{\"@type\":\"Question\",\"name\":\"هل أستطيع قراءة الحمولة دون تحقق؟\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"نعم، فـ base64 ترميز لا تشفير. وكل من لديه JWT يستطيع قراءة الحمولة. فلا تضع أسرارًا في حمولة JWT.\"}},{\"@type\":\"Question\",\"name\":\"كيف تُعامل المطالبة \\\"exp\\\"؟\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"المطالبة \\\"exp\\\" طابع زمني بنظام Unix. تكتبه الأداة تاريخًا وتضع على الرمز «منتهي الصلاحية» بعد مروره، وتفحص \\\"nbf\\\" أيضًا. وترفض معظم مكتبات JWT الرموز المنتهية عند التحقق.\"}},{\"@type\":\"Question\",\"name\":\"ماذا عن الخصوصية؟\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"كل شيء في المتصفح.\"}}]}"}</script>
+</head>
+
+## حالات الاستخدام
+
+### فحص JWT أثناء تتبع خطأ
+
+أعادت واجهة برمجية JWT. فك ترميزه لترى المطالبات التي يحملها، وتتأكد من المستخدم والنطاق والانتهاء المتوقعة.
+
+### بناء رمز اختبار مخصص
+
+يحتاج التطوير المحلي إلى JWT موقّع بسر معروف. وينتج وضع الترميز رمزًا موقّعًا أثناء الكتابة.
+
+### التحقق من توقيع رمز
+
+ترفض واجهتك البرمجية رمزًا؟ أدخل السر المشترك وانظر هل يطابق التوقيع. يعمل مع رموز HS256 وHS384 وHS512.
+
+### تعلّم بنية JWT
+
+فك الترميز تفاعليًا وانظر كيف ترتبط الترويسة والحمولة والتوقيع.
+
+## طريقة العمل
+
+1. <strong>فك الترميز والتحقق</strong> — الصق JWT. تقسمه الأداة عند النقاط، وتفك base64 للترويسة والحمولة، وتعرضهما JSON، وتشرح المطالبات القياسية.
+2. <strong>الترميز والتوقيع</strong> — اختر الخوارزمية، وأدخل السر، وعدّل الحمولة. وتُكتب الترويسة عنك، أو تعدّلها في الإعدادات المتقدمة.
+3. <strong>راجع التوقيع</strong> — في عرض فك الترميز أدخل سر التوقيع. فتحسب الأداة HMAC من جديد وتقول هل يطابق. وللأسرار المرمّزة بـ Base64 مفتاح خاص.
+4. <strong>اقرأ النتيجة</strong> — بعد فك الترميز: JSON منسّق والتواريخ مكتوبة. وبعد الترميز: سلسلة header.payload.signature تنسخها أو تنزّلها.
+
+## أمثلة
+
+<p><strong>الإدخال:</strong> <bdi lang="en" dir="ltr" translate="no">{"JWT eyJhbGc...XYZ.abc...123"}</bdi></p>
+
+<p><strong>الناتج:</strong> <bdi lang="en" dir="ltr" translate="no">{"Decoded header: {alg:\"HS256\",typ:\"JWT\"}. Payload: {sub:\"user1\",iat:1700000000,exp:1700003600}."}</bdi></p>
+
+---
+
+<p><strong>الإدخال:</strong> <bdi lang="en" dir="ltr" translate="no">{"Encode: payload {\"sub\":\"alice\",\"exp\":9999999999}, alg HS256, secret \"test\""}</bdi></p>
+
+<p><strong>الناتج:</strong> <bdi lang="en" dir="ltr" translate="no">{"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJhbGljZSIsImV4cCI6OTk5OTk5OTk5OX0.iX-hJHJDTUYheIi7pMHHsu0TfN0RELjEfHxIYjrymQY"}</bdi></p>
+
+---
+
+<p><strong>الإدخال:</strong> <bdi lang="en" dir="ltr" translate="no">{"Verify with wrong secret"}</bdi></p>
+
+<p><strong>الناتج:</strong> <bdi lang="en" dir="ltr" translate="no">{"\"Signature does not match — wrong secret, or the token was altered.\""}</bdi></p>
+
+## الأسئلة الشائعة
+
+<details>
+<summary><strong>هل التوقيع في المتصفح آمن؟</strong></summary>
+
+يجري التوقيع بـ JavaScript على جهازك، ولا تغادر الأسرار المتصفح أبدًا. وهو مخصص للاختبار. أما رموز الإنتاج فوقّعها على الخادم، ولا تثق أبدًا في الإنتاج بتوقيع يجري لدى العميل.
+
+</details>
+
+<details>
+<summary><strong>‏HS256 أم RS256 أم ES256؟</strong></summary>
+
+‏HS256 متماثل (سر مشترك واحد). بسيط، لكنك لا تستطيع مشاركة التحقق دون مشاركة القدرة على التوقيع. وRS256 وES256 غير متماثلين (الخاص يوقّع والعام يتحقق)، وهذا يناسب عدة خدمات أو شركاء. ومفاتيح ES256 وتوقيعاته أقصر. ولا توقّع هذه الأداة ولا تتحقق إلا بعائلة HS.
+
+</details>
+
+<details>
+<summary><strong>هل أستطيع قراءة الحمولة دون تحقق؟</strong></summary>
+
+نعم، فـ base64 ترميز لا تشفير. وكل من لديه JWT يستطيع قراءة الحمولة. فلا تضع أسرارًا في حمولة JWT.
+
+</details>
+
+<details>
+<summary><strong>كيف تُعامل المطالبة "exp"؟</strong></summary>
+
+المطالبة "exp" طابع زمني بنظام Unix. تكتبه الأداة تاريخًا وتضع على الرمز «منتهي الصلاحية» بعد مروره، وتفحص "nbf" أيضًا. وترفض معظم مكتبات JWT الرموز المنتهية عند التحقق.
+
+</details>
+
+<details>
+<summary><strong>ماذا عن الخصوصية؟</strong></summary>
+
+كل شيء في المتصفح.
+
+</details>
+
+## نصائح
+
+- لا تضع أسرارًا أبدًا (كلمات مرور أو رموزًا أو بيانات شخصية) في حمولة JWT، فكل من لديه الرمز يقرؤها.
+- في الإنتاج استخدم RS256 أو ES256 مع تدوير المفاتيح حين يحتاج غيرك إلى التحقق من رموزك. ويناسب HS256 خدمة توقّع الرموز وتفحصها بنفسها.
+- تحقق دائمًا من المطالبات "exp" و"iat" و"nbf" على الخادم. ولا تثق ببنية JWT وحدها.
+- لتتبع الأخطاء اضغط «تحميل عيّنة» وأدخل السر your-256-bit-secret، فيظهر التوقيع متحققًا منه وترى نتيجة صحيحة أولًا.
+
+## جرّبها الآن
+
+افتح «ترميز JWT وفك ترميزه» على <strong>[https://ztools.zaions.com/ar/jwt-encoder-decoder](https://ztools.zaions.com/ar/jwt-encoder-decoder)</strong> لاستخدام الأداة.
+
+[فتح الأداة ↗](https://ztools.zaions.com/ar/jwt-encoder-decoder)
+
+---
+
+<small>آخر تحديث: 2026-12-26 · الكاتب: فريق ZTools · [تعديل هذه الصفحة على GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/ar/docusaurus-plugin-content-docs/current/tools/encoding/jwt-encoder-decoder.mdx)</small>

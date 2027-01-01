@@ -1,0 +1,132 @@
+---
+id: json-to-typescript
+title: "‏JSON إلى TypeScript: أنشئ الواجهات بنقرة واحدة"
+description: "أنشئ واجهات TypeScript من أي كائن JSON. تكتشف الأنواع المتداخلة والحقول الاختيارية والمصفوفات والأنواع المتحدة. الصق رد API."
+sidebar_label: "‏JSON إلى TypeScript"
+keywords:
+  - "json to typescript"
+  - "typescript interface generator"
+  - "json to ts"
+  - "generate typescript from json"
+  - "ts type generator"
+  - "json types"
+  - "free typescript generator"
+last_update:
+  date: 2026-12-26
+  author: "فريق ZTools"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# ‏JSON إلى TypeScript
+
+يحلل محوّل JSON إلى TypeScript عيّنة JSON (رد API عادةً) وينتج تعريفات `interface` المطابقة في TypeScript، ويستنتج تلقائيًا أنواع القيم الأولية والمصفوفات والكائنات المتداخلة والأنواع المتحدة من الأمثلة المتجاورة. تتعامل أداة JSON إلى TypeScript من ZTools مع البنى العميقة التداخل، والحقول الاختيارية (حين تظهر المفاتيح في بعض كائنات المصفوفة دون غيرها)، والأنواع المتحدة (حين تكون القيمة سلسلة أحيانًا وعددًا أحيانًا). ويمكن وضع النتيجة مباشرة في ملف `.ts`.
+
+<ToolCTA href="https://ztools.zaions.com/json-to-typescript" toolName="‏JSON إلى TypeScript" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"كيف تتعامل الأداة مع القيم null؟\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"الحقل الذي يكون null أحيانًا ينتج T | null. والحقل الذي يكون null دائمًا ينتج null فقط، فاستخدم عيّنة له فيها قيمة.\"}},{\"@type\":\"Question\",\"name\":\"ماذا عن الأنواع المتحدة في المصفوفات؟\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"تُدمج كائنات المصفوفة الواحدة في نوع واحد. يعطي [{type: \\\"a\\\", x: 1}, {type: \\\"b\\\", y: 2}] ‏type: string مع x وy اختياريين، لا نوعًا متحدًا مميَّزًا، فاكتبه يدويًا إن احتجت إليه. أما القيم البسيطة المختلطة فتصبح نوعًا متحدًا، فيعطي [1, \\\"a\\\"] ‏(number | string)[].\"}},{\"@type\":\"Question\",\"name\":\"هل يمكنني إنشاء الأنواع من JSON Schema مباشرة؟\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"تستنتج هذه الأداة الأنواع من بيانات نموذجية. لمدخل JSON Schema استخدم حزمة npm ‏json-schema-to-typescript.\"}},{\"@type\":\"Question\",\"name\":\"هل تُكتشف التواريخ تلقائيًا؟\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"ليس في JSON نوع أصلي للتاريخ، فتظهر التواريخ سلاسل. وتستخدم الأداة string افتراضيًا. وتعطيك JSON.parse سلسلة أيضًا، فلا تستخدم Date إلا إذا كان كودك يحوّل القيمة أولًا.\"}},{\"@type\":\"Question\",\"name\":\"هل يستخدم الناتج `interface` أم `type`؟\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"الافتراضي interface (أنسب لأشكال الكائنات ويدعم دمج التصريحات). بدّل «نمط الناتج» إلى «اسم بديل للنوع (type)» إذا كنت تفضّل type. والجذر الذي هو مصفوفة يكون type دائمًا.\"}},{\"@type\":\"Question\",\"name\":\"هل تكشف الأنواع المُنشأة كل اختلاف وقت التشغيل؟\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"هي مستنتجة من عيّنة واحدة، فلا تُكشف الحالات التي ليست فيها (أشكال مختلفة أو null غير متوقعة). تحقق دائمًا عند الحد بـ zod أو io-ts في كود الإنتاج.\"}}]}"}</script>
+</head>
+
+## حالات الاستخدام
+
+### إضافة أمان الأنواع إلى تكامل مع API خارجي
+
+تستدعي REST API ليس له SDK لـ TypeScript. الصق ردًا نموذجيًا وأنشئ الواجهات، فيعرف المترجم ومحررك الحقول، وتنتهي `response: any`.
+
+### إنشاء الأنواع من ملف بيانات اختبار JSON
+
+بيانات اختباراتك ملفات JSON. حوّلها إلى واجهات TypeScript، ثم استورد الأنواع نفسها في الاختبارات وفي كود الإنتاج.
+
+### نقل قاعدة كود JavaScript إلى TypeScript
+
+أثناء النقل التدريجي حوّل أشكال البيانات النموذجية إلى واجهات TypeScript واستخدمها لإضافة الأنواع إلى كود JS الذي كان بلا أنواع.
+
+### توثيق بنية بيانات لأعضاء الفريق الجدد
+
+واجهة TypeScript هي أدق توثيق لشكل البيانات. أنشئها من عيّنة وضعها في الوثائق أو وحدة الأنواع، فيرى المطورون الجدد البنية كلها بنظرة.
+
+## طريقة العمل
+
+1. <strong>الصق عيّنة JSON في خانة الإدخال</strong> — كائن أو مصفوفة أو حتى قيمة مفردة. يجب أن تكون JSON صالحة، وإلا رأيت رسالة المحلل. تمر الأداة على البنية تعاوديًا لتستنتج كل الأنواع المتداخلة.
+2. <strong>اضبط التسمية</strong> — حدد اسم النوع الجذر (الافتراضي `Root`). تأخذ الأنواع المتداخلة أسماء مفاتيحها (`address` → `Address`)، وتأخذ عناصر القائمة صيغة المفرد (`projects` → `Project`).
+3. <strong>اختر «واجهة (interface)» أو «اسم بديل للنوع (type)»</strong> — يتحدث الناتج أثناء الكتابة. وتستطيع من «إعدادات متقدمة» حذف الكلمة `export` أو جعل كل خاصية اختيارية أو للقراءة فقط. وتُكتب الأنواع المتداخلة قبل الأنواع التي تستخدمها.
+4. <strong>راجع الناتج</strong> — تظهر الأنواع في خانة الناتج. وتُعلَّم الحقول الغائبة عن بعض العناصر بالعلامة `?`، وتظهر القيم المختلطة هكذا `string | number`.
+5. <strong>انسخ أو نزّل</strong> — الصقه في مشروعك أو نزّله باسم `types.ts`.
+
+## أمثلة
+
+<p><strong>الإدخال:</strong> <bdi lang="en" dir="ltr" translate="no">{"{ \"name\": \"Ahsan\", \"age\": 32, \"tags\": [\"admin\", \"user\"] }"}</bdi></p>
+
+<strong>الناتج:</strong>
+
+<pre className="typedSample" lang="en" dir="ltr" translate="no">{"export interface Root {\n  name: string;\n  age: number;\n  tags: string[];\n}"}</pre>
+
+---
+
+<p><strong>الإدخال:</strong> <bdi lang="en" dir="ltr" translate="no">{"[{ \"id\": 1, \"label\": \"a\" }, { \"id\": 2, \"label\": \"b\", \"extra\": true }]"}</bdi></p>
+
+<strong>الناتج:</strong>
+
+<pre className="typedSample" lang="en" dir="ltr" translate="no">{"export interface RootItem {\n  id: number;\n  label: string;\n  extra?: boolean;\n}\n\nexport type Root = RootItem[];"}</pre>
+
+## الأسئلة الشائعة
+
+<details>
+<summary><strong>كيف تتعامل الأداة مع القيم null؟</strong></summary>
+
+الحقل الذي يكون null أحيانًا ينتج `T | null`. والحقل الذي يكون null دائمًا ينتج `null` فقط، فاستخدم عيّنة له فيها قيمة.
+
+</details>
+
+<details>
+<summary><strong>ماذا عن الأنواع المتحدة في المصفوفات؟</strong></summary>
+
+تُدمج كائنات المصفوفة الواحدة في نوع واحد. يعطي `[\{type: "a", x: 1\}, \{type: "b", y: 2\}]` ‏`type: string` مع `x` و`y` اختياريين، لا نوعًا متحدًا مميَّزًا، فاكتبه يدويًا إن احتجت إليه. أما القيم البسيطة المختلطة فتصبح نوعًا متحدًا، فيعطي `[1, "a"]` ‏`(number | string)[]`.
+
+</details>
+
+<details>
+<summary><strong>هل يمكنني إنشاء الأنواع من JSON Schema مباشرة؟</strong></summary>
+
+تستنتج هذه الأداة الأنواع من بيانات نموذجية. لمدخل JSON Schema استخدم حزمة npm ‏`json-schema-to-typescript`.
+
+</details>
+
+<details>
+<summary><strong>هل تُكتشف التواريخ تلقائيًا؟</strong></summary>
+
+ليس في JSON نوع أصلي للتاريخ، فتظهر التواريخ سلاسل. وتستخدم الأداة `string` افتراضيًا. وتعطيك `JSON.parse` سلسلة أيضًا، فلا تستخدم `Date` إلا إذا كان كودك يحوّل القيمة أولًا.
+
+</details>
+
+<details>
+<summary><strong>هل يستخدم الناتج `interface` أم `type`؟</strong></summary>
+
+الافتراضي `interface` (أنسب لأشكال الكائنات ويدعم دمج التصريحات). بدّل «نمط الناتج» إلى «اسم بديل للنوع (type)» إذا كنت تفضّل `type`. والجذر الذي هو مصفوفة يكون `type` دائمًا.
+
+</details>
+
+<details>
+<summary><strong>هل تكشف الأنواع المُنشأة كل اختلاف وقت التشغيل؟</strong></summary>
+
+هي مستنتجة من عيّنة واحدة، فلا تُكشف الحالات التي ليست فيها (أشكال مختلفة أو null غير متوقعة). تحقق دائمًا عند الحد بـ `zod` أو `io-ts` في كود الإنتاج.
+
+</details>
+
+## نصائح
+
+- قدّم عيّنة ممثِّلة، والأفضل مصفوفة فيها بضعة سجلات مختلفة، لأن الحقول الغائبة عن بعضها تخرج اختيارية.
+- بعد الإنشاء استبدل `string` بأنواع موسومة (branded) أو باتحادات قيم حرفية حيث تمثل `string` في JSON نوعًا أغنى.
+- للتحقق وقت التشغيل استخدم مع الأنواع المُنشأة مخطط `zod`، فالأنواع وحدها لا تحمي من مدخل معطوب وقت التشغيل.
+- أعد الإنشاء حين يتغير API، وقارن الناتج الجديد بالقديم لتكتشف التغييرات الكاسرة.
+
+## جرّبها الآن
+
+افتح «‏JSON إلى TypeScript» على <strong>[https://ztools.zaions.com/ar/json-to-typescript](https://ztools.zaions.com/ar/json-to-typescript)</strong> لاستخدام الأداة.
+
+[فتح الأداة ↗](https://ztools.zaions.com/ar/json-to-typescript)
+
+---
+
+<small>آخر تحديث: 2026-12-26 · الكاتب: فريق ZTools · [تعديل هذه الصفحة على GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/ar/docusaurus-plugin-content-docs/current/tools/developer/json-to-typescript.mdx)</small>

@@ -1,0 +1,132 @@
+---
+id: json-formatter
+title: "Formatador e validador de JSON — formate, minifique, verifique"
+description: "Cole um JSON e veja na hora a formatação, a validação e a versão minificada. Mostra a linha e a coluna do erro de sintaxe enquanto você digita. Também ordena chaves."
+sidebar_label: "Formatador de JSON"
+keywords:
+  - "json formatter"
+  - "json validator"
+  - "json beautifier"
+  - "json pretty printer"
+  - "json minifier"
+  - "json lint"
+  - "json parser online"
+  - "format json online"
+  - "json syntax checker"
+last_update:
+  date: 2026-12-26
+  author: "Equipe do ZTools"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# Formatador de JSON
+
+Um formatador de JSON lê o texto JSON bruto e o reescreve com recuo consistente, chaves ordenadas se você quiser e um relatório de erros de sintaxe quando a entrada está malformada. O Formatador de JSON do ZTools usa o `JSON.parse` nativo do navegador para verificar o texto e o `JSON.stringify` para reescrevê-lo, e atualiza enquanto você digita. Ele valida pela especificação estrita do JSON (RFC 8259) — sem vírgulas finais, sem comentários, sem chaves sem aspas no estilo JS — e mostra os erros de sintaxe com número de linha e coluna, para você corrigir a origem na hora. Útil para depurar APIs, analisar logs, limpar arquivos de configuração e preparar payloads para o Postman ou o curl.
+
+<ToolCTA href="https://ztools.zaions.com/json-formatter" toolName="Formatador de JSON" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"Qual é a diferença entre JSON e JSON5?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"O JSON5 permite vírgulas finais, comentários, chaves sem aspas e aspas simples. O formatador valida o JSON estrito da RFC 8259; uma entrada JSON5 que use qualquer uma dessas coisas é apontada como erro, com o lugar a corrigir.\"}},{\"@type\":\"Question\",\"name\":\"Ele aguenta arquivos JSON muito grandes?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Não há limite definido, mas o texto inteiro é lido de novo a cada edição, então quem decide é o que seu navegador e sua memória aguentam. A prévia mostra os primeiros 200.000 caracteres. Para logs de centenas de megabytes ou mais, use o jq na linha de comando em vez de colar em um navegador.\"}},{\"@type\":\"Question\",\"name\":\"A ferramenta envia meu JSON para algum lugar?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Não. O formatador inteiro é JavaScript rodando no seu navegador. Seu texto não é salvo nem enviado; abra DevTools → Network enquanto digita para conferir. Isso importa para payloads sensíveis (respostas de API com dados pessoais, arquivos internos de configuração).\"}},{\"@type\":\"Question\",\"name\":\"Ele aceita JSON com comentários (JSONC)?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Não. O JSON estrito não permite comentários, então // e /* */ são apontados como erro, com a linha e uma dica para removê-los. Tire os comentários de um arquivo de configurações no estilo do VS Code antes de colar.\"}},{\"@type\":\"Question\",\"name\":\"Por que a saída com chaves ordenadas é diferente do meu original?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Ordenar chaves coloca em ordem alfabética as chaves de todos os objetos, em todos os níveis. Isso torna as comparações reproduzíveis (dois objetos com o mesmo conteúdo saem idênticos, desde que os arrays estejam na mesma ordem), mas muda a ordem original. Desative Ordenar chaves se a ordem importar (por exemplo, em especificações OpenAPI, onde a ordem é convencional).\"}},{\"@type\":\"Question\",\"name\":\"Como ele informa os erros?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"O JSON.parse para no primeiro problema e diz onde. O formatador transforma isso em linha e coluna, mostra a linha com um cursor sob o ponto e acrescenta uma dica para vírgulas finais, comentários, aspas simples e colchetes sem fechar. Corrija o primeiro erro e o próximo, se houver, aparece.\"}}]}"}</script>
+</head>
+
+## Casos de uso
+
+### Depurar uma resposta de API que “parece errada”
+
+Copie o corpo da resposta em DevTools → Network → aba Response do navegador e cole aqui. O formatador organiza os objetos aninhados, aponta vírgulas faltando e vírgulas finais e mostra a estrutura de relance, o que é mais fácil do que rolar uma única linha minificada no DevTools.
+
+### Limpar um arquivo de configuração editado à mão
+
+Edições manuais em `package.json`, `tsconfig.json` ou `.eslintrc.json` costumam deixar vírgulas finais perdidas ou colchetes sem fechar. Cole o arquivo e você recebe a saída limpa ou um erro com a linha e a coluna, a linha com problema e um cursor sob o ponto exato. Uma vírgula final, um comentário ou uma aspa simples também ganha uma dica clara de como corrigir.
+
+### Minificar JSON para payloads de produção
+
+Mude o modo para Minificar e o formatador tira todos os espaços e quebras de linha de que o JSON não precisa. Um selo acima da saída mostra quanto o resultado ficou menor, para você ver o que a mudança economiza em cada requisição.
+
+### Comparar a estrutura de dois blocos de JSON
+
+Cole o bloco A, formate e copie a saída. Cole o bloco B, formate e copie a saída. Compare as duas saídas formatadas em qualquer editor de texto ou no nosso Comparador de diferenças. Como a formatação é determinística, as diferenças de estrutura saltam aos olhos — igualdade semântica sem percorrer chave por chave.
+
+## Como funciona
+
+1. <strong>Cole o JSON no painel de entrada</strong> — A página abre com um exemplo pequeno. Limpe e cole o seu; a saída acompanha cada edição.
+2. <strong>Escolha Formatar ou Minificar</strong> — Formatar usa recuo de 2 espaços, a menos que você mude. Em Configurações avançadas dá para trocar por 4 espaços ou uma tabulação, conforme o que o linter do seu projeto espera.
+3. <strong>Leia o selo de status</strong> — O `JSON.parse` verifica a entrada. Se ela for lida sem problemas, o selo diz Válido. Se não, o selo dá a linha e a coluna, e a linha com problema aparece abaixo da entrada com um cursor sob o erro.
+4. <strong>Copie ou baixe a saída</strong> — O resultado aparece no painel de saída, pronto para copiar ou salvar como arquivo .json. Uma saída muito longa é cortada na tela nos primeiros 200.000 caracteres, mas copiar e baixar sempre levam tudo.
+5. <strong>Ordene as chaves, se quiser</strong> — Ordenar chaves, em Configurações avançadas, coloca as chaves de cada objeto em ordem alfabética em todos os níveis e deixa os arrays como estão. Prático antes de comparar versões.
+
+## Exemplos
+
+<p><strong>Entrada:</strong> <bdi lang="en" dir="ltr" translate="no">{"{\"name\":\"Ahsan\",\"tools\":519,\"categories\":[\"text\",\"image\",\"data\"]}"}</bdi></p>
+
+<strong>Saída:</strong>
+
+<pre className="typedSample" lang="en" dir="ltr" translate="no">{"{\n  \"name\": \"Ahsan\",\n  \"tools\": 519,\n  \"categories\": [\n    \"text\",\n    \"image\",\n    \"data\"\n  ]\n}"}</pre>
+
+---
+
+<p><strong>Entrada:</strong> <bdi lang="en" dir="ltr" translate="no">{"{ \"a\": 1, \"b\": 2, }"}</bdi></p>
+
+<p><strong>Saída:</strong> <bdi lang="en" dir="ltr" translate="no">{"Invalid JSON: Expected double-quoted property name (line 1, column 19). JSON does not allow a trailing comma before \"}\". Remove the extra comma."}</bdi></p>
+
+## Perguntas frequentes
+
+<details>
+<summary><strong>Qual é a diferença entre JSON e JSON5?</strong></summary>
+
+O JSON5 permite vírgulas finais, comentários, chaves sem aspas e aspas simples. O formatador valida o JSON estrito da RFC 8259; uma entrada JSON5 que use qualquer uma dessas coisas é apontada como erro, com o lugar a corrigir.
+
+</details>
+
+<details>
+<summary><strong>Ele aguenta arquivos JSON muito grandes?</strong></summary>
+
+Não há limite definido, mas o texto inteiro é lido de novo a cada edição, então quem decide é o que seu navegador e sua memória aguentam. A prévia mostra os primeiros 200.000 caracteres. Para logs de centenas de megabytes ou mais, use o `jq` na linha de comando em vez de colar em um navegador.
+
+</details>
+
+<details>
+<summary><strong>A ferramenta envia meu JSON para algum lugar?</strong></summary>
+
+Não. O formatador inteiro é JavaScript rodando no seu navegador. Seu texto não é salvo nem enviado; abra DevTools → Network enquanto digita para conferir. Isso importa para payloads sensíveis (respostas de API com dados pessoais, arquivos internos de configuração).
+
+</details>
+
+<details>
+<summary><strong>Ele aceita JSON com comentários (JSONC)?</strong></summary>
+
+Não. O JSON estrito não permite comentários, então `//` e `/* */` são apontados como erro, com a linha e uma dica para removê-los. Tire os comentários de um arquivo de configurações no estilo do VS Code antes de colar.
+
+</details>
+
+<details>
+<summary><strong>Por que a saída com chaves ordenadas é diferente do meu original?</strong></summary>
+
+Ordenar chaves coloca em ordem alfabética as chaves de todos os objetos, em todos os níveis. Isso torna as comparações reproduzíveis (dois objetos com o mesmo conteúdo saem idênticos, desde que os arrays estejam na mesma ordem), mas muda a ordem original. Desative Ordenar chaves se a ordem importar (por exemplo, em especificações OpenAPI, onde a ordem é convencional).
+
+</details>
+
+<details>
+<summary><strong>Como ele informa os erros?</strong></summary>
+
+O JSON.parse para no primeiro problema e diz onde. O formatador transforma isso em linha e coluna, mostra a linha com um cursor sob o ponto e acrescenta uma dica para vírgulas finais, comentários, aspas simples e colchetes sem fechar. Corrija o primeiro erro e o próximo, se houver, aparece.
+
+</details>
+
+## Dicas
+
+- Adicione esta página aos favoritos (Ctrl+D / Cmd+D) — você vai usá-la mais do que imagina.
+- Para uso frequente na linha de comando, instale o `jq` e passe as respostas de API por ele: `curl ... | jq .`
+- Ao depurar respostas de API, cole-as aqui para ver a estrutura em vez de ficar rolando.
+- Use Ordenar chaves antes de fazer commit de arquivos JSON de configuração — isso elimina as diferenças de “reordenação de chaves” na revisão de código.
+
+## Testar agora
+
+Abra Formatador de JSON em <strong>[https://ztools.zaions.com/pt-BR/json-formatter](https://ztools.zaions.com/pt-BR/json-formatter)</strong> para usar a ferramenta.
+
+[Abrir a ferramenta ↗](https://ztools.zaions.com/pt-BR/json-formatter)
+
+---
+
+<small>Última atualização: 2026-12-26 · Autoria: Equipe do ZTools · [Editar esta página no GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/pt-BR/docusaurus-plugin-content-docs/current/tools/data/json-formatter.mdx)</small>

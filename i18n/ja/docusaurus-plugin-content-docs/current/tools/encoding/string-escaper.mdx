@@ -1,0 +1,135 @@
+---
+id: string-escaper
+title: "文字列エスケープ — JSON、JS、Python、Java、C、シェルに対応"
+description: "JSON、JavaScript、Python、Java、C/C++、HTML、CSV、シェルの文字列をエスケープ。元に戻すこともできます。対象を選び、安全に貼り付けられるテキストをコピーしましょう。"
+sidebar_label: "文字列エスケープ"
+keywords:
+  - "string escaper"
+  - "json escape"
+  - "javascript escape"
+  - "python escape"
+  - "shell escape"
+  - "java escape"
+  - "unescape string"
+last_update:
+  date: 2026-12-26
+  author: "ZTools チーム"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# 文字列エスケープ
+
+文字列エスケープは、そのままの文字列を、ソースコードやデータ形式に埋め込める形に直すツールです。特別な文字（改行、タブ、引用符、制御文字、Unicode エスケープ）に、それぞれの言語で必要なバックスラッシュの表記を加え、調べるときは元に戻します。ZTools の文字列エスケープは、JavaScript、JSON、Java、C/C++、Python、HTML、CSV、シェルに対応しています。アクセント付きの文字や絵文字を Unicode エスケープで書くことができ、元に戻すときは \\uNNNN、\\xNN、\\u\{NNNN\} を読み取り、複数行の文字列が周りのコードを壊さないようにします。
+
+<ToolCTA href="https://ztools.zaions.com/string-escaper" toolName="文字列エスケープ" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"JSON と JavaScript でエスケープの規則が少し違うのはなぜですか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"JSON のほうが厳しく、使えるのは二重引用符の文字列だけです。JS ではどちらの引用符も使え、エスケープもいくつか多くあります（\\\\v、\\\\0、\\\\xNN）。このツールは、対象ごとに正しい規則を選びます。\"}},{\"@type\":\"Question\",\"name\":\"シェルのエスケープは、sh と bash でどう違いますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"bash では $'\\\\n'（ANSI-C の引用）と $\\\"...\\\"（ロケールによる翻訳）を使えます。POSIX の sh には、どちらもありません。このツールはどちらも使わないので、結果は両方で動きます。「二重」では \\\\、、$、\\\" をエスケープしますが、対話モードの bash では ! が働くことがあるので、「一重」のほうがよいでしょう。\"}},{\"@type\":\"Question\",\"name\":\"いちばん安全なシェルのエスケープは何ですか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"すべてを一重引用符で囲み、中の一重引用符を '\\\\''（引用を閉じ、エスケープした引用符を置き、また開く）に置き換えます。見た目は悪いですが、紛れがありません。\"}},{\"@type\":\"Question\",\"name\":\"\\\\xNN と \\\\uNNNN のどちらを使うべきですか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"\\\\xNN は FF までの値、\\\\uNNNN は Unicode の最初の 65,536 文字を表します。絵文字を含むその先の文字には、JavaScript では \\\\u{1F44B} か 2 つの \\\\u、Python では \\\\U0001F44B を使います。このツールは、対象に合った形を選びます。\"}},{\"@type\":\"Question\",\"name\":\"Unicode の絵文字を扱えますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"はい。ASCII 以外のオプションをオンにしなければ、絵文字はそのままです。オンにすると、JavaScript、JSON、Java では 2 つの \\\\u に、C と Python では 1 つの \\\\U になります。\"}},{\"@type\":\"Question\",\"name\":\"文字列を囲む引用符も付きますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"JavaScript、JSON、Java、C、Python、HTML では付きません。中身のテキストだけなので、引用符は自分で付けてください。シェルの出力は必ず引用符で囲まれ、CSV の項目は、カンマ、引用符、改行があるときだけ囲まれます。\"}}]}"}</script>
+</head>
+
+## 使いどころ
+
+### ソースコードに複数行のテキストを埋め込む
+
+長いエラーメッセージやテンプレートを、文字列リテラルとして書きたいとき。エスケープして、コードの引用符の間に貼り付けましょう。中の引用符や改行で、文字列が終わってしまうことがなくなります。
+
+### 安全に JSON を作る
+
+好きなテキストを入れた JSON を手で書くとき。JSON を選んでテキストをエスケープし、結果を二重引用符の間に入れましょう。
+
+### シェルの引用符
+
+複雑な文字列を、コマンドの引数として渡すとき。「シェル」と「一重」の引用符を選びましょう。引数全体が囲まれ、$、スペース、* が特別な意味を持たなくなります。
+
+### 別の言語への移植
+
+文字列リテラルを Python から JavaScript へ（またはその逆に）移すとき。Python として元に戻し、「入れ替え」を押し、対象を JavaScript に変えてコピーしましょう。
+
+## 仕組み
+
+1. <strong>対象の言語を選ぶ</strong>：JavaScript、JSON、Java、C / C++、Python、HTML、CSV、シェルです。それぞれの規則に従います。
+2. <strong>モードを選ぶ</strong>：エスケープ（元 → エスケープ済み）か、元に戻す（エスケープ済み → 元）です。
+3. <strong>テキストを貼り付ける</strong>：複数行、Unicode、制御文字など、何でもかまいません。
+4. <strong>オプションを決める</strong>：「詳細設定」で、二重か一重の引用符を選び、ASCII 以外の文字をエスケープするか、改行とタブをエスケープするかを決めます。
+5. <strong>コピーまたはダウンロードする</strong>：結果を、コードの引用符の間に貼り付けます。シェルと CSV の出力には、必要なときは引用符も付いています。
+
+## 例
+
+<p><strong>入力：</strong> <bdi lang="en" dir="ltr" translate="no">{"Hello\\n\"World\" (JSON)"}</bdi></p>
+
+<p><strong>出力：</strong> <bdi lang="en" dir="ltr" translate="no">{"Hello\\\\n\\\"World\\\""}</bdi></p>
+
+---
+
+<p><strong>入力：</strong> <bdi lang="en" dir="ltr" translate="no">{"café (Python, Escape non-ASCII on)"}</bdi></p>
+
+<p><strong>出力：</strong> <bdi lang="en" dir="ltr" translate="no">{"caf\\xE9"}</bdi></p>
+
+---
+
+<p><strong>入力：</strong> <bdi lang="en" dir="ltr" translate="no">{"It's a test (shell single-quoted)"}</bdi></p>
+
+<p><strong>出力：</strong> <bdi lang="en" dir="ltr" translate="no">{"'It'\\''s a test'"}</bdi></p>
+
+## よくある質問
+
+<details>
+<summary><strong>JSON と JavaScript でエスケープの規則が少し違うのはなぜですか？</strong></summary>
+
+JSON のほうが厳しく、使えるのは二重引用符の文字列だけです。JS ではどちらの引用符も使え、エスケープもいくつか多くあります（\\v、\\0、\\xNN）。このツールは、対象ごとに正しい規則を選びます。
+
+</details>
+
+<details>
+<summary><strong>シェルのエスケープは、sh と bash でどう違いますか？</strong></summary>
+
+bash では `$'\\n'`（ANSI-C の引用）と `$"..."`（ロケールによる翻訳）を使えます。POSIX の sh には、どちらもありません。このツールはどちらも使わないので、結果は両方で動きます。「二重」では \\、`、$、" をエスケープしますが、対話モードの bash では ! が働くことがあるので、「一重」のほうがよいでしょう。
+
+</details>
+
+<details>
+<summary><strong>いちばん安全なシェルのエスケープは何ですか？</strong></summary>
+
+すべてを一重引用符で囲み、中の一重引用符を `'\\''`（引用を閉じ、エスケープした引用符を置き、また開く）に置き換えます。見た目は悪いですが、紛れがありません。
+
+</details>
+
+<details>
+<summary><strong>\\xNN と \\uNNNN のどちらを使うべきですか？</strong></summary>
+
+\\xNN は FF までの値、\\uNNNN は Unicode の最初の 65,536 文字を表します。絵文字を含むその先の文字には、JavaScript では \\u\{1F44B\} か 2 つの \\u、Python では \\U0001F44B を使います。このツールは、対象に合った形を選びます。
+
+</details>
+
+<details>
+<summary><strong>Unicode の絵文字を扱えますか？</strong></summary>
+
+はい。ASCII 以外のオプションをオンにしなければ、絵文字はそのままです。オンにすると、JavaScript、JSON、Java では 2 つの \\u に、C と Python では 1 つの \\U になります。
+
+</details>
+
+<details>
+<summary><strong>文字列を囲む引用符も付きますか？</strong></summary>
+
+JavaScript、JSON、Java、C、Python、HTML では付きません。中身のテキストだけなので、引用符は自分で付けてください。シェルの出力は必ず引用符で囲まれ、CSV の項目は、カンマ、引用符、改行があるときだけ囲まれます。
+
+</details>
+
+## ヒント
+
+- 対象の言語は、必ずはっきり選びましょう。エスケープの規則は少しずつ違い、間違えても何も知らせてくれません。
+- 「入れ替え」を押して結果を元に戻し、何も失われていないことを確かめましょう。
+- シェルでは、二重引用符より、一重引用符で囲んで中を置き換える方法を選びましょう。$variable が展開されて驚くことが減ります。
+- JSON では、結果を使う前に、厳密な JSON パーサーで検証しましょう。
+- 言語の間で文字列を移すときは、必ず先に元の言語でデコードし、そのあとで移す先に合わせてエンコードし直しましょう。
+
+## 今すぐ試す
+
+<strong>[https://ztools.zaions.com/ja/string-escaper](https://ztools.zaions.com/ja/string-escaper)</strong>で文字列エスケープを開いて使います。
+
+[ツールを開く ↗](https://ztools.zaions.com/ja/string-escaper)
+
+---
+
+<small>最終更新：2026-12-26 · 執筆：ZTools チーム · [このページを GitHub で編集](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/ja/docusaurus-plugin-content-docs/current/tools/encoding/string-escaper.mdx)</small>

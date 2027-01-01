@@ -1,0 +1,135 @@
+---
+id: box-shadow
+title: "CSS 阴影生成器：柔和、内阴影和发光效果"
+description: "生成 CSS box-shadow，可设置 x/y 偏移、模糊、扩展、颜色、不透明度和内阴影开关。在卡片、圆形或按钮上实时预览，附带预设。"
+sidebar_label: "阴影设计器"
+keywords:
+  - "box shadow generator"
+  - "css shadow generator"
+  - "css box shadow"
+  - "css glow effect"
+  - "shadow css"
+  - "css inset shadow"
+last_update:
+  date: 2026-12-26
+  author: "ZTools 团队"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# 阴影设计器
+
+阴影生成器制作 CSS 外阴影和内阴影，偏移、模糊半径、扩展、颜色和不透明度都可以控制。ZTools CSS 阴影生成器一次设计一个阴影，可在卡片、圆形或按钮上实时预览，有六个预设（柔和、硬朗、悬浮、边框、发光、内发光），CSS 可直接复制粘贴。想要多层的“Material 高度”效果，请制作两三个阴影，用逗号连接它们的值。纯视觉样式，没有 JavaScript，没有图片。
+
+<ToolCTA href="https://ztools.zaions.com/box-shadow" toolName="阴影设计器" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"应该叠几层阴影？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"简单情况 1 层，想要逼真的层次用 2–3 层。超过 3 层很少有用，还会增加绘制开销。这个工具一次制作一层：复制每个值，在同一个 box-shadow 中用逗号分隔。\"}},{\"@type\":\"Question\",\"name\":\"为什么我的阴影看起来又灰又没生气？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"纯黑阴影像电脑合成的。请用页面背景的主色调暗后的颜色，例如用 10% 的 #0f172a（slate-900）代替 10% 的黑色。阴影会与页面融合，看起来更自然。\"}},{\"@type\":\"Question\",\"name\":\"box-shadow 和 filter: drop-shadow 有什么区别？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"box-shadow 沿着元素的方框，包括圆角，速度快，适合大多数情况。filter: drop-shadow() 沿着实际可见的形状，例如透明 PNG 或 SVG 的轮廓，较慢，但对非矩形内容更准确。\"}},{\"@type\":\"Question\",\"name\":\"对性能有影响吗？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"阴影在每次重绘时都要重新绘制。不要用在几百个滚动的元素上。需要动画时，最好给单独的伪元素的不透明度加过渡。\"}},{\"@type\":\"Question\",\"name\":\"为什么我的阴影在边缘被截断？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"某个父元素设了 overflow: hidden。去掉它，给父元素足够的内边距，或把阴影移到父元素上。\"}},{\"@type\":\"Question\",\"name\":\"负的扩展值有用吗？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"有用。负的扩展值让阴影比元素窄，只从底部露出来。“悬浮”预设就用了 -12px 的扩展。\"}}]}"}</script>
+</head>
+
+## 适用场景
+
+### 卡片的层次感
+
+SaaS 仪表板用淡淡的阴影让卡片浮出画布，通常是 0 4px 12px rgba(0,0,0,0.08) 左右。从“柔和”或“悬浮”预设开始，再调低不透明度。
+
+### 悬停抬升效果
+
+悬停时加大阴影的模糊和偏移，让卡片看起来“升起来”。再配上小幅的 `transform: translateY(-2px)`，抬升的感觉就完整了。
+
+### 输入框的内阴影
+
+`box-shadow: inset 0 1px 2px rgba(0,0,0,0.06)` 让输入框看起来像“压进”页面里。不显眼，却能提升表单的精致感。
+
+### 对话框/抽屉面板
+
+悬浮面板下的强阴影，表达“我在所有内容之上”。Material 风格的对话框使用 0 24px 38px 的叠加阴影。
+
+## 工作原理
+
+1. <strong>设置偏移（x、y）</strong>：各自从 -100 到 100 px。y 为正，阴影在下方；x 为正，阴影在右侧；0 0 则是均匀的光晕。
+2. <strong>设置模糊半径</strong>：0 表示锐利，16 以上表示柔和。逼真的阴影，模糊是 y 偏移的 2–4 倍。
+3. <strong>设置扩展</strong>：负的扩展值让阴影缩到元素下方，正值让它向外扩大。默认 0。
+4. <strong>设置颜色和不透明度</strong>：不透明度 8–20% 的黑色，阴影看起来自然。50% 的纯黑就显得假。
+5. <strong>切换内阴影</strong>：内阴影画在元素内部，用于“按下”或“凹陷”的效果。
+6. <strong>复制 CSS</strong>：只取 `box-shadow` 那一行，或取带有你自己选择器的完整规则，也可以下载 box-shadow.css。面向很旧的浏览器的带前缀代码是可选的。
+
+## 示例
+
+<p><strong>输入：</strong> <bdi lang="en" dir="ltr" translate="no">{"Card lift: offset 0 / 4px, blur 12px, spread 0, black at 8%"}</bdi></p>
+
+<p><strong>输出：</strong> <bdi lang="en" dir="ltr" translate="no">{"`box-shadow: 0px 4px 12px 0px rgba(0, 0, 0, 0.08);` — a light lift for cards."}</bdi></p>
+
+---
+
+<p><strong>输入：</strong> <bdi lang="en" dir="ltr" translate="no">{"Hover state: offset 0 / 8px, blur 24px, spread 0, black at 12%"}</bdi></p>
+
+<p><strong>输出：</strong> <bdi lang="en" dir="ltr" translate="no">{"`box-shadow: 0px 8px 24px 0px rgba(0, 0, 0, 0.12);` — deeper shadow for hover lift; pair with translateY(-2px)."}</bdi></p>
+
+---
+
+<p><strong>输入：</strong> <bdi lang="en" dir="ltr" translate="no">{"Inset input: Inset on, offset 0 / 1px, blur 2px, spread 0, black at 6%"}</bdi></p>
+
+<p><strong>输出：</strong> <bdi lang="en" dir="ltr" translate="no">{"`box-shadow: inset 0px 1px 2px 0px rgba(0, 0, 0, 0.06);` — subtle indent at the top edge of an input."}</bdi></p>
+
+## 常见问题
+
+<details>
+<summary><strong>应该叠几层阴影？</strong></summary>
+
+简单情况 1 层，想要逼真的层次用 2–3 层。超过 3 层很少有用，还会增加绘制开销。这个工具一次制作一层：复制每个值，在同一个 `box-shadow` 中用逗号分隔。
+
+</details>
+
+<details>
+<summary><strong>为什么我的阴影看起来又灰又没生气？</strong></summary>
+
+纯黑阴影像电脑合成的。请用页面背景的主色调暗后的颜色，例如用 10% 的 #0f172a（slate-900）代替 10% 的黑色。阴影会与页面融合，看起来更自然。
+
+</details>
+
+<details>
+<summary><strong>box-shadow 和 filter: drop-shadow 有什么区别？</strong></summary>
+
+`box-shadow` 沿着元素的方框，包括圆角，速度快，适合大多数情况。`filter: drop-shadow()` 沿着实际可见的形状，例如透明 PNG 或 SVG 的轮廓，较慢，但对非矩形内容更准确。
+
+</details>
+
+<details>
+<summary><strong>对性能有影响吗？</strong></summary>
+
+阴影在每次重绘时都要重新绘制。不要用在几百个滚动的元素上。需要动画时，最好给单独的伪元素的不透明度加过渡。
+
+</details>
+
+<details>
+<summary><strong>为什么我的阴影在边缘被截断？</strong></summary>
+
+某个父元素设了 `overflow: hidden`。去掉它，给父元素足够的内边距，或把阴影移到父元素上。
+
+</details>
+
+<details>
+<summary><strong>负的扩展值有用吗？</strong></summary>
+
+有用。负的扩展值让阴影比元素窄，只从底部露出来。“悬浮”预设就用了 -12px 的扩展。
+
+</details>
+
+## 技巧
+
+- 让阴影方向符合页面上唯一的光源（通常在上方：y 偏移为正，x 偏移为 0）。
+- 在一条规则中搭配两个阴影，用逗号分隔：一个模糊较小、清晰的（1–3px）表示接触，一个模糊较大、柔和的（12–24px）表示环境光。
+- 阴影颜色从元素的背景中取，不要用纯黑，看起来更自然。
+- 深色模式中，用有颜色的阴影或淡淡的白色 box-shadow（边缘光），不要在黑底上再叠更深的黑。
+- 在 1× 和 2× DPI 的显示器上都测试一下，阴影模糊半径看起来会不一样。
+
+## 立即试用
+
+前往 <strong>[https://ztools.zaions.com/zh-Hans/box-shadow](https://ztools.zaions.com/zh-Hans/box-shadow)</strong> 打开并使用“阴影设计器”。
+
+[打开工具 ↗](https://ztools.zaions.com/zh-Hans/box-shadow)
+
+---
+
+<small>最近更新：2026-12-26 · 作者：ZTools 团队 · [在 GitHub 上编辑此页](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/zh-Hans/docusaurus-plugin-content-docs/current/tools/generator/box-shadow.mdx)</small>

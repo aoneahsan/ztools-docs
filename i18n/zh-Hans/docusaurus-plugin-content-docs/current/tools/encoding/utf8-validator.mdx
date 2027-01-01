@@ -1,0 +1,117 @@
+---
+id: utf8-validator
+title: "UTF-8 验证：检查编码，在线免费"
+description: "验证文本、十六进制或转义字节的 UTF-8 编码。检测无效序列和 BOM，并指出出错的确切字节及原因。"
+sidebar_label: "UTF-8 验证"
+keywords:
+  - "utf-8 validator online"
+  - "check utf8 encoding"
+  - "detect mojibake"
+  - "utf8 byte validator"
+  - "utf-8 bom check"
+last_update:
+  date: 2026-12-26
+  author: "ZTools 团队"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# UTF-8 验证
+
+UTF-8 是现代网络上最主要的文本编码：向后兼容 ASCII，支持所有 Unicode 字符，长度可变（每个码点 1-4 字节）。用错误的编码读取字节，就会变成乱码（mojibake）；无效的 UTF-8 则会让严格的解析器（Python、Rust、JSON 解析器）直接报错。ZTools UTF-8 验证检查文本、十六进制字节或 \\xC3\\xA9 这样的转义字节是否为有效的 UTF-8 序列，指出第一个无效的字节并说明原因，还能检测字节顺序标记。
+
+<ToolCTA href="https://ztools.zaions.com/utf8-validator" toolName="UTF-8 验证" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"什么是 mojibake（乱码）？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"编码和解码方式不一致造成的乱码。\\\"é\\\" 的两个 UTF-8 字节按 Latin-1 读取，看起来就是 \\\"Ã©\\\"。字节视图能帮你看清发生了什么。\"}},{\"@type\":\"Question\",\"name\":\"BOM 要保留吗？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"对 UTF-8 来说，BOM 可有可无，大多数现代解析器都能处理。也有例外：Python 会把它留在 CSV 第一列的列名中，除非你以 utf-8-sig 打开文件。拿不准就去掉。\"}},{\"@type\":\"Question\",\"name\":\"什么是超长编码？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"用多于所需的字节来写一个字符，例如把 \\\"/\\\"（0x2F）写成 C0 AF。早期的一些解码器会接受，攻击者就能借此绕过路径检查。标准禁止这种写法，验证工具会标出来。\"}},{\"@type\":\"Question\",\"name\":\"隐私有保障吗？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"全部在浏览器中进行。\"}}]}"}</script>
+</head>
+
+## 适用场景
+
+### 排查抓取文本中的乱码
+
+文本显示 "Ã©" 而不是 "é"？粘贴进来，字节视图显示 C3 83 C2 A9：UTF-8 有效，但编码了两次，因为单独的 é 是 C3 A9。
+
+### 检查导入失败的字节
+
+导入停在某个坏字符上。从十六进制查看器中复制它周围的字节，选择“十六进制”，看看哪个字节违反了规则。
+
+### 检查 BOM（字节顺序标记）
+
+有些工具会加上 UTF-8 BOM（0xEF 0xBB 0xBF）。大多数解析器能处理，有些会出错。验证工具会告诉你有没有。
+
+### 判断字节是不是文本
+
+随机的二进制数据很少能通过 UTF-8 验证。以十六进制粘贴其中一段，如果开头附近就出错，说明它很可能不是 UTF-8 文本。
+
+## 工作原理
+
+1. <strong>输入文本或字节</strong>：默认是文本。要输入字节，请在“高级设置”的“输入解读为”中选择十六进制或 \\xNN，或点击一个示例。
+2. <strong>验证</strong>：逐个检查字节。UTF-8 的规则：ASCII（0xxxxxxx）、2 字节（110xxxxx 10xxxxxx）、3 字节、4 字节。每个后续字节都以 10 开头。
+3. <strong>标出问题</strong>：无效的首字节、缺失或错误的后续字节、超长编码、代理项，以及超过 U+10FFFF 的值。
+4. <strong>显示结果</strong>：有效：字节数和码点数，以及前 48 个字符和各自的字节。无效：字节位置和原因。“复制报告”给出文本摘要。
+
+## 示例
+
+<p><strong>输入：</strong> <bdi lang="en" dir="ltr" translate="no">{"Hex \"C3 A9\" (é in UTF-8)"}</bdi></p>
+
+<p><strong>输出：</strong> <bdi lang="en" dir="ltr" translate="no">{"Valid. 2 bytes, 1 code point: \"é\" (U+00E9)."}</bdi></p>
+
+---
+
+<p><strong>输入：</strong> <bdi lang="en" dir="ltr" translate="no">{"Hex \"E9\" (é in Latin-1)"}</bdi></p>
+
+<p><strong>输出：</strong> <bdi lang="en" dir="ltr" translate="no">{"Invalid UTF-8: E9 starts a 3-byte sequence, and the input ends before the other two bytes. A lone E9 often means Latin-1 / Windows-1252."}</bdi></p>
+
+---
+
+<p><strong>输入：</strong> <bdi lang="en" dir="ltr" translate="no">{"Hex \"EF BB BF E2 9C 93\""}</bdi></p>
+
+<p><strong>输出：</strong> <bdi lang="en" dir="ltr" translate="no">{"Valid UTF-8 with BOM (EF BB BF) prefix. The breakdown shows the BOM, then \"✓\"."}</bdi></p>
+
+## 常见问题
+
+<details>
+<summary><strong>什么是 mojibake（乱码）？</strong></summary>
+
+编码和解码方式不一致造成的乱码。"é" 的两个 UTF-8 字节按 Latin-1 读取，看起来就是 "Ã©"。字节视图能帮你看清发生了什么。
+
+</details>
+
+<details>
+<summary><strong>BOM 要保留吗？</strong></summary>
+
+对 UTF-8 来说，BOM 可有可无，大多数现代解析器都能处理。也有例外：Python 会把它留在 CSV 第一列的列名中，除非你以 utf-8-sig 打开文件。拿不准就去掉。
+
+</details>
+
+<details>
+<summary><strong>什么是超长编码？</strong></summary>
+
+用多于所需的字节来写一个字符，例如把 "/"（0x2F）写成 C0 AF。早期的一些解码器会接受，攻击者就能借此绕过路径检查。标准禁止这种写法，验证工具会标出来。
+
+</details>
+
+<details>
+<summary><strong>隐私有保障吗？</strong></summary>
+
+全部在浏览器中进行。
+
+</details>
+
+## 技巧
+
+- 排查乱码时，过程通常是：原编码 → 误按 X 解码 → 再编码为 Y。与正确字符的字节比较，就能看出哪一步出了错。
+- 拼接 UTF-8 文件时一定要去掉 BOM。留在文件中间的 BOM，会变成一个看不见的字符。
+- 用户上传的内容请先验证再处理。无效的 UTF-8 要在入口处拒绝，不要等到流程深处。
+- 要保证来回转换不出错，请按 RFC 3629 的要求使用严格的 UTF-8 解码器（不接受超长形式，也不接受代理项）。
+
+## 立即试用
+
+前往 <strong>[https://ztools.zaions.com/zh-Hans/utf8-validator](https://ztools.zaions.com/zh-Hans/utf8-validator)</strong> 打开并使用“UTF-8 验证”。
+
+[打开工具 ↗](https://ztools.zaions.com/zh-Hans/utf8-validator)
+
+---
+
+<small>最近更新：2026-12-26 · 作者：ZTools 团队 · [在 GitHub 上编辑此页](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/zh-Hans/docusaurus-plugin-content-docs/current/tools/encoding/utf8-validator.mdx)</small>

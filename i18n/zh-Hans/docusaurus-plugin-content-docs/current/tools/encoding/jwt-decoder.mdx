@@ -1,0 +1,133 @@
+---
+id: jwt-decoder
+title: "JWT 解码：查看标头、载荷和签名"
+description: "粘贴 JSON Web Token，读取标头和声明。以本地时间显示过期时间，列出受众，并可检查 HS256、HS384 和 HS512 签名。"
+sidebar_label: "JWT 解码"
+keywords:
+  - "jwt decoder"
+  - "jwt parser"
+  - "jwt inspector"
+  - "json web token decoder"
+  - "oidc decoder"
+  - "oauth jwt decoder"
+  - "jwt online"
+  - "jwt claims viewer"
+last_update:
+  date: 2026-12-26
+  author: "ZTools 团队"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# JWT 解码
+
+JSON Web Token（JWT）是一种紧凑、URL 安全的凭据，包含一个由签发者签名的 JSON 对象。它是 OAuth 2.0、OpenID Connect 和大多数现代 API 认证中最主要的令牌格式。ZTools JWT 解码在两个点处拆开令牌，对标头和载荷做 Base64URL 解码，整齐地显示 JSON 声明，并把标准字段解释清楚（`exp`、`iat` 和 `nbf` 显示为本地日期，还有签发者、主题、受众和令牌 ID）。输入共享密钥后，它还能检查 HS256、HS384 和 HS512 令牌的签名。用密钥对签名的令牌（RS、PS、ES）可以解码，但检查签名需要签发者的公钥，而这个工具不接受公钥。
+
+<ToolCTA href="https://ztools.zaions.com/jwt-decoder" toolName="JWT 解码" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"这个工具会验证签名吗？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"HS256、HS384 和 HS512 会：在“高级设置”中输入共享密钥，就会在你的浏览器中检查。RS、PS 和 ES 令牌不会，因为需要签发者的公钥。尽量使用测试密钥，决定访问权限的检查请交给服务器上的库来做。\"}},{\"@type\":\"Question\",\"name\":\"我解码之后，别人能修改 JWT 吗？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"能，任何人都可以改动标头和载荷，所以 JWT 才需要签名。改了 JSON 却没有重新签名，签名就会无效，接收方应当拒绝。解码器告诉你令牌里有什么，而不是它是否可信。\"}},{\"@type\":\"Question\",\"name\":\"“exp”是什么意思？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"过期时间戳（自 1970 年起的 Unix 秒数）。超过 exp 的令牌应当被拒绝。我们的解码器会转换为本地时间，并标出过期的令牌。iat（签发时间）和 nbf（生效时间）也会转换。OIDC 还有 auth_time，它在载荷中是一个普通数字。\"}},{\"@type\":\"Question\",\"name\":\"粘贴的 JWT 会发送到别处吗？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"不会。令牌和你输入的密钥都在你的浏览器中读取，绝不会上传或保存。你可以打开 DevTools → Network，在粘贴时核实。仍然有效的令牌往往能访问某个 API，所以粘贴到哪里都要小心，最好用已过期或测试用的令牌。\"}},{\"@type\":\"Question\",\"name\":\"JWS 和 JWE 有什么区别？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"大多数人说的“JWT”其实是 JWS（JSON Web Signature）：三段，载荷可见。JWE（JSON Web Encryption）有五段，载荷是加密的。我们的解码器处理 JWS；解密 JWE 需要接收方的私钥。\"}},{\"@type\":\"Question\",\"name\":\"能用于不透明令牌（不是 JWT）吗？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"不能。不透明令牌（有时叫“引用令牌”）没有内部结构，只是随机字符串，由 IdP 在服务器端通过 introspection 查询。如果你的令牌里一个点都没有，几乎可以肯定是不透明令牌。\"}}]}"}</script>
+</head>
+
+## 适用场景
+
+### 排查“401 unauthorized”响应
+
+从 Authorization 标头复制 JWT（Postman、浏览器 DevTools、Charles Proxy），粘贴到这里，看它是否已过期，以及写明了哪个签发者和受众。“已过期”或“尚未生效”标记会立刻回答最常见的问题；然后把受众和签发者与你的 API 所期望的比较。前面的 Bearer 一词可以留着。
+
+### 检查 OIDC ID 令牌
+
+OIDC ID 令牌带有用户身份声明：`sub`、`email`、`email_verified`、`name`、`picture`，以及你的 IdP 加入的自定义声明。解码后就能看到应用实际收到的内容。当 IdP 的声明映射配置有误、应用发现缺少某个字段时很有用。
+
+### 根据标头限制检查令牌大小
+
+许多服务器把请求标头限制在约 8 KB，超出就拒绝。如果只有部分用户失败，请解码其中一人的令牌，找出变大的声明，往往是一长串群组或角色。工具不显示字节数，但过大的声明在载荷中很容易看出来。
+
+### 在安全审查中核实令牌内容
+
+安全审查时，你需要确认令牌的声明没有泄露敏感的个人身份信息（密码、完整的 SSN 等）。解码一个有代表性的令牌，对照应用的数据分级政策检查声明名称。
+
+## 工作原理
+
+1. <strong>粘贴 JWT</strong>：JWT 由三段用点分隔的 Base64URL 编码内容组成：`header.payload.signature`。大多数 JWT 有 200–800 个字符，OIDC 令牌可达几千个。
+2. <strong>工具在点处拆开</strong>：它要求正好三段，而且标头和载荷不能为空。段数不对、有空段或含有不属于 Base64URL 的字符，都会给出相应的消息；五段则会识别为加密的 JWE。
+3. <strong>对标头和载荷做 Base64URL 解码</strong>：标准流程：Base64URL → 字节 → UTF-8 字符串 → JSON.parse。任何一步出错都会标明。
+4. <strong>显示声明和完整的 JSON</strong>：“声明”卡片以本地时间列出时间类声明，并说明是多久之前或多久之后，还有签发者、主题、受众和令牌 ID。标记会显示“已过期”“尚未生效”“有效”或“未设置过期时间”。下方是缩进排版的标头和载荷 JSON，带有复制按钮。
+5. <strong>按需检查 HMAC 签名</strong>：对 HS256、HS384 和 HS512，打开“高级设置”，输入共享密钥。工具会在你的浏览器中重新计算签名，并告诉你是否匹配。
+
+## 示例
+
+<p><strong>输入：</strong> <bdi lang="en" dir="ltr" translate="no">{"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjMiLCJleHAiOjE3MDAwMDAwMDB9.signature"}</bdi></p>
+
+<strong>输出：</strong>
+
+<pre className="typedSample" lang="en" dir="ltr" translate="no">{"Header: { \"alg\": \"HS256\", \"typ\": \"JWT\" }\nPayload: { \"sub\": \"123\", \"exp\": 1700000000 }\nExpires (exp): 14 November 2023, badge: Expired"}</pre>
+
+---
+
+<p><strong>输入：</strong> <bdi lang="en" dir="ltr" translate="no">{"A token with `\"alg\": \"none\"` and an empty signature"}</bdi></p>
+
+<strong>输出：</strong>
+
+<pre className="typedSample" lang="en" dir="ltr" translate="no">{"Header: { \"alg\": \"none\" }\nUnsigned (alg: none): there is nothing to verify, treat it as untrusted."}</pre>
+
+## 常见问题
+
+<details>
+<summary><strong>这个工具会验证签名吗？</strong></summary>
+
+HS256、HS384 和 HS512 会：在“高级设置”中输入共享密钥，就会在你的浏览器中检查。RS、PS 和 ES 令牌不会，因为需要签发者的公钥。尽量使用测试密钥，决定访问权限的检查请交给服务器上的库来做。
+
+</details>
+
+<details>
+<summary><strong>我解码之后，别人能修改 JWT 吗？</strong></summary>
+
+能，任何人都可以改动标头和载荷，所以 JWT 才需要签名。改了 JSON 却没有重新签名，签名就会无效，接收方应当拒绝。解码器告诉你令牌里有什么，而不是它是否可信。
+
+</details>
+
+<details>
+<summary><strong>“exp”是什么意思？</strong></summary>
+
+过期时间戳（自 1970 年起的 Unix 秒数）。超过 `exp` 的令牌应当被拒绝。我们的解码器会转换为本地时间，并标出过期的令牌。`iat`（签发时间）和 `nbf`（生效时间）也会转换。OIDC 还有 `auth_time`，它在载荷中是一个普通数字。
+
+</details>
+
+<details>
+<summary><strong>粘贴的 JWT 会发送到别处吗？</strong></summary>
+
+不会。令牌和你输入的密钥都在你的浏览器中读取，绝不会上传或保存。你可以打开 DevTools → Network，在粘贴时核实。仍然有效的令牌往往能访问某个 API，所以粘贴到哪里都要小心，最好用已过期或测试用的令牌。
+
+</details>
+
+<details>
+<summary><strong>JWS 和 JWE 有什么区别？</strong></summary>
+
+大多数人说的“JWT”其实是 JWS（JSON Web Signature）：三段，载荷可见。JWE（JSON Web Encryption）有五段，载荷是加密的。我们的解码器处理 JWS；解密 JWE 需要接收方的私钥。
+
+</details>
+
+<details>
+<summary><strong>能用于不透明令牌（不是 JWT）吗？</strong></summary>
+
+不能。不透明令牌（有时叫“引用令牌”）没有内部结构，只是随机字符串，由 IdP 在服务器端通过 introspection 查询。如果你的令牌里一个点都没有，几乎可以肯定是不透明令牌。
+
+</details>
+
+## 技巧
+
+- 集成期间，收到的每种 JWT 至少解码一次。IdP 发送的声明常常与文档不一致。
+- 留意生产环境中的 `alg: "none"`，它说明服务器配置有误。
+- 在 OIDC 中，`sub` 是稳定的用户 ID。`email` 可能会变，绝不要用邮箱作为用户主键。
+- 比较 `iat` 和 `exp`，就知道令牌的有效期有多长。访问令牌通常持续几分钟到一小时；如果你的能用好几天，请检查签发服务器的设置。
+
+## 立即试用
+
+前往 <strong>[https://ztools.zaions.com/zh-Hans/jwt-decoder](https://ztools.zaions.com/zh-Hans/jwt-decoder)</strong> 打开并使用“JWT 解码”。
+
+[打开工具 ↗](https://ztools.zaions.com/zh-Hans/jwt-decoder)
+
+---
+
+<small>最近更新：2026-12-26 · 作者：ZTools 团队 · [在 GitHub 上编辑此页](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/zh-Hans/docusaurus-plugin-content-docs/current/tools/encoding/jwt-decoder.mdx)</small>

@@ -1,7 +1,7 @@
 ---
 id: css-grid-generator
 title: "CSS Grid Generator — Visual Grid Layout Builder"
-description: "Visually build CSS Grid layouts: rows, columns, gaps, areas. Live preview, copy CSS code. Name the areas and drag the tracks until the layout is right."
+description: "Set the columns, rows and gaps of a CSS Grid, see the layout at once, and copy the CSS. Supports fr, px, minmax() and repeat(), alignment and auto-flow."
 sidebar_label: "CSS Grid Generator"
 keywords:
   - "css grid generator"
@@ -9,17 +9,16 @@ keywords:
   - "css grid tool"
   - "free grid generator"
   - "visual css grid"
-  - "grid template areas tool"
 last_update:
-  date: 2026-05-05
-  author: The ZTools team
+  date: 2026-12-26
+  author: "The ZTools team"
 ---
 
 import ToolCTA from '@site/src/components/ToolCTA';
 
 # CSS Grid Generator
 
-A CSS Grid generator lets you visually build a CSS Grid layout — rows, columns, gaps, named areas — with a live preview and one-click copy of the resulting CSS, eliminating the trial-and-error of writing grid-template-* properties by hand. The ZTools CSS Grid Generator runs entirely in the browser, supports drag-to-resize columns + rows, named grid areas, gap configuration, and outputs both `display: grid` parent CSS and child `grid-area` placement, ready to paste into any project.
+A CSS Grid generator shows a grid layout while you set it up, so you do not have to guess what grid-template-columns will do. In the ZTools CSS Grid Generator you click the number of columns and rows, move the gap slider, and type your own track sizes when you need them. The preview changes at once, and the CSS for the grid container is ready to copy or download, with sample HTML if you want it. It runs in your browser.
 
 <ToolCTA href="https://ztools.zaions.com/css-grid-generator" toolName="CSS Grid Generator" kind="browser" />
 
@@ -27,104 +26,110 @@ A CSS Grid generator lets you visually build a CSS Grid layout — rows, columns
 
 ### Page-level layout
 
-Header / sidebar / main / footer holy-grail layout. Generator outputs `grid-template-areas: "header header" "sidebar main" "footer footer"` with named placement.
+A fixed sidebar and a wide main area: type 200px 1fr as the column template and 60px 1fr 40px as the row template.
 
 ### Card grids
 
-Responsive card grids using `repeat(auto-fit, minmax(250px, 1fr))`. Generator surfaces the auto-fit / auto-fill distinction visually.
+Cards that fill the row and wrap by themselves: repeat(auto-fit, minmax(250px, 1fr)) works as a column template.
 
 ### Form layouts
 
-2-column form with labels left, inputs right. Grid handles alignment cleanly without absolute positioning hacks.
+Labels on the left and fields on the right: auto 1fr as columns and a small gap keep them in line.
 
 ### Dashboard layouts
 
-Multi-widget dashboard with nested grids. Generator outputs the parent grid; nest child grids in the generated areas.
+A page of tiles in equal columns. Start with 3 or 4 columns and give the busier ones more room, such as 2fr 1fr 1fr.
 
 ## How it works
 
-1. **Set grid dimensions** — Number of columns (1-12) and rows (1-12). Default unit is fr (fractional) — equal sizing across columns.
-2. **Resize tracks** — Drag column / row separators to set sizes (px, fr, %, auto). Mix-and-match supported (1fr / 200px / auto).
-3. **Set gaps** — Row gap and column gap in px / rem / em. Equal in both directions or different per axis.
-4. **(Optional) Name areas** — Click cells to assign to a named area (e.g. "header"). Multiple cells with same name merge.
-5. **Copy CSS** — Output: parent `display: grid` + `grid-template-columns/rows/areas/gap`; child `grid-area: header` etc. Copy + paste into your stylesheet.
+1. <strong>Set columns and rows</strong> — Click 1 to 6 for each. Every track gets 1fr, an equal share of the space.
+2. <strong>Type your own sizes (optional)</strong> — Under Advanced settings, enter any track list, for example 200px 1fr auto. You can use fr, px, %, auto, minmax() and repeat(), and more than six tracks.
+3. <strong>Set gaps</strong> — One slider from 0 to 60 pixels. A switch gives rows and columns their own gap.
+4. <strong>Set alignment and flow (optional)</strong> — Choose justify-items, align-items, justify-content, align-content and grid-auto-flow from lists.
+5. <strong>Copy CSS</strong> — You get one .grid-container rule. Turn on “Include HTML markup in the output” for a matching set of div elements, or download the file.
 
 ## Examples
 
-**Input:** 3-column equal grid with 16px gap
+<strong>Input:</strong> 3 columns, 3 rows, gap 16
 
-**Output:** display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px;
+<strong>Output:</strong>
 
----
-
-**Input:** Holy-grail layout: header + sidebar + main + footer
-
-**Output:** grid-template-areas: "header header" "sidebar main" "footer footer"; grid-template-columns: 200px 1fr; grid-template-rows: 60px 1fr 40px;
+<pre className="typedSample">{".grid-container {\n  display: grid;\n  grid-template-columns: 1fr 1fr 1fr;\n  grid-template-rows: 1fr 1fr 1fr;\n  gap: 16px;\n}"}</pre>
 
 ---
 
-**Input:** Auto-fit card grid
+<strong>Input:</strong> Columns 200px 1fr, rows 60px 1fr 40px, gap 0
 
-**Output:** grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+<strong>Output:</strong>
+
+<pre className="typedSample">{".grid-container {\n  display: grid;\n  grid-template-columns: 200px 1fr;\n  grid-template-rows: 60px 1fr 40px;\n}"}</pre>
+
+---
+
+<strong>Input:</strong> Columns repeat(auto-fit, minmax(250px, 1fr)), rows auto, row gap 24, column gap 16
+
+<strong>Output:</strong>
+
+<pre className="typedSample">{".grid-container {\n  display: grid;\n  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));\n  grid-template-rows: auto;\n  gap: 24px 16px;\n}"}</pre>
 
 ## Frequently asked questions
 
 <details>
-<summary>**Grid vs Flexbox: which to use?**</summary>
+<summary><strong>Grid vs Flexbox: which to use?</strong></summary>
 
-Grid: 2D layouts (rows + columns simultaneously). Flexbox: 1D (single axis). Page layouts → grid; navigation bars → flex; cards inside a grid cell → flex.
-
-</details>
-
-<details>
-<summary>**What's the difference between fr and %?**</summary>
-
-fr = fractional unit; distributes available space after fixed-size tracks. % = percentage of container. fr is more flexible for responsive layouts.
+Grid works in two directions at once, rows and columns. Flexbox works in one. Page layouts and card grids suit Grid; a navigation bar or a row of buttons suits Flexbox.
 
 </details>
 
 <details>
-<summary>**When should I use named areas?**</summary>
+<summary><strong>What's the difference between fr and %?</strong></summary>
 
-When the layout has semantic regions (header, sidebar, main, footer). Names beat numeric line references for readability and refactoring.
+fr shares out the space that is left after fixed tracks and gaps. A percentage is taken from the whole container, so percentages plus gaps can grow wider than the page.
 
 </details>
 
 <details>
-<summary>**Auto-fit vs auto-fill?**</summary>
+<summary><strong>Can I name grid areas here?</strong></summary>
+
+No, the tool writes rows, columns, gaps and alignment. Add grid-template-areas to the copied rule yourself, or place an item with grid-column, for example grid-column: 1 / -1 for a header across the full width.
+
+</details>
+
+<details>
+<summary><strong>Auto-fit vs auto-fill?</strong></summary>
 
 auto-fit: empty tracks collapse to 0 — items expand. auto-fill: empty tracks remain — items don't expand. auto-fit is usually what you want for responsive cards.
 
 </details>
 
 <details>
-<summary>**Is the CSS uploaded?**</summary>
+<summary><strong>Is the CSS uploaded?</strong></summary>
 
-No — generator runs in browser; output stays local until you copy.
+No. The CSS is made in your browser and nothing is stored on a server. The settings are gone when you reload the page.
 
 </details>
 
 <details>
-<summary>**Will this work in older browsers?**</summary>
+<summary><strong>Will this work in older browsers?</strong></summary>
 
-CSS Grid: all modern browsers (98%+ support since 2017). For IE11, fallback to flexbox or table-cell layouts.
+Yes in every current browser. Chrome, Firefox and Safari got CSS Grid in March 2017 and Edge in October 2017. Internet Explorer 11 knows only an older version of it.
 
 </details>
 
 ## Tips
 
-- Start with named areas — semantic markup beats numeric grid lines for maintainability.
-- Use fr for flexible sizing; px for fixed sidebars / headers.
-- Inspect grid in DevTools — Chrome / Firefox both have visual grid overlays for debugging.
-- Combine grid (parent) + flex (child cells) — both excel at different layout problems.
-- For responsive: change grid-template-columns at breakpoints; the structure stays the same.
+- Start with the count buttons, then change the template. The button for 3 columns gives you 1fr 1fr 1fr to edit.
+- Use fr for areas that should grow and px for sidebars and headers with a fixed size.
+- Chrome and Firefox can draw the grid lines over your real page. Look for the grid badge in the developer tools.
+- Use Grid for the page and Flexbox inside the cells. They work well together.
+- For phones, change only grid-template-columns in a media query, for example to 1fr. The HTML can stay the same.
 
 ## Try it now
 
-Open CSS Grid Generator at **[https://ztools.zaions.com/css-grid-generator](https://ztools.zaions.com/css-grid-generator)** to use the tool.
+Open CSS Grid Generator at <strong>[https://ztools.zaions.com/css-grid-generator](https://ztools.zaions.com/css-grid-generator)</strong> to use the tool.
 
 [Open the tool ↗](https://ztools.zaions.com/css-grid-generator)
 
 ---
 
-*Last updated: 2026-05-05 · Author: The ZTools team · [Edit this page on GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/docs/tools/developer/css-grid-generator.mdx)*
+<small>Last updated: 2026-12-26 · Author: The ZTools team · [Edit this page on GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/docs/tools/developer/css-grid-generator.mdx)</small>

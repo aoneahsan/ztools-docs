@@ -1,7 +1,7 @@
 ---
 id: quoted-printable-encoder
 title: "Quoted-Printable Encoder/Decoder — Email-Safe MIME Encoding"
-description: "Encode/decode quoted-printable (RFC 2045). Email-friendly representation of 8-bit data. Read raw email source, with accents and soft line breaks put back."
+description: "Encode/decode quoted-printable (RFC 2045). Read raw email source with its accents restored and the soft line breaks removed. Always UTF-8."
 sidebar_label: "Quoted-Printable Encoder"
 keywords:
   - "quoted printable encoder"
@@ -12,8 +12,8 @@ keywords:
   - "email encoding"
   - "free quoted printable tool"
 last_update:
-  date: 2026-05-05
-  author: The ZTools team
+  date: 2026-12-26
+  author: "The ZTools team"
 ---
 
 import ToolCTA from '@site/src/components/ToolCTA';
@@ -36,7 +36,7 @@ A custom mail-sending script must produce QP for non-ASCII content. Encode messa
 
 ### Debugging mojibake in email
 
-Garbled accented characters in delivered email. Trace through QP encoding to find the wrong-charset step.
+Garbled accented characters in delivered email. Decode the raw text here: if it reads well, the encoding was fine and the wrong charset was declared; if you get a UTF-8 error, the mail was sent in another charset.
 
 ### Forensic email analysis
 
@@ -44,71 +44,71 @@ Investigators read raw `.eml` files. QP decoding makes the content human-readabl
 
 ## How it works
 
-1. **Pick mode** — Encode (raw text → QP) or decode (QP → raw text).
-2. **Paste content** — Raw bytes (with declared charset) for encode; QP-formatted text for decode.
-3. **Apply rules** — Encode: bytes 33–60 + 62–126 pass through; others become `=NN`. Lines wrap at 76 chars with soft `=` line breaks. Decode: reverse, joining soft-broken lines.
-4. **Inspect** — Side-by-side original / encoded view; soft line breaks marked.
-5. **Copy** — Result to clipboard. Round-trip via the inverse mode for verification.
+1. <strong>Pick mode</strong> — Encode (raw text → QP) or decode (QP → raw text).
+2. <strong>Paste content</strong> — Ordinary text to encode, or the quoted-printable body of an email to decode. The character encoding is always UTF-8.
+3. <strong>Read the result</strong> — Encode: bytes 33–60 and 62–126 pass through, as do spaces inside a line; others become `=NN`. Lines wrap at 76 characters with soft `=` line breaks. Decode: reverse, joining soft-broken lines.
+4. <strong>Change the wrapping</strong> — Advanced settings offer lines of 76, 72 or 64 characters or no wrapping at all, and a switch that encodes every space and tab.
+5. <strong>Copy or download</strong> — Copy the result or save it as a .txt file. The swap arrow feeds it back in, so you can check it.
 
 ## Examples
 
-**Input:** Hello, world! → encode
+<strong>Input:</strong> Hello, world! → encode
 
-**Output:** Hello, world! (no special chars; passes through)
-
----
-
-**Input:** café → encode (UTF-8)
-
-**Output:** caf=C3=A9
+<strong>Output:</strong> Hello, world! (no special chars; passes through)
 
 ---
 
-**Input:** caf=C3=A9 → decode
+<strong>Input:</strong> café → encode (UTF-8)
 
-**Output:** café
+<strong>Output:</strong> caf=C3=A9
+
+---
+
+<strong>Input:</strong> caf=C3=A9 → decode
+
+<strong>Output:</strong> café
 
 ## Frequently asked questions
 
 <details>
-<summary>**How is QP different from base64?**</summary>
+<summary><strong>How is QP different from base64?</strong></summary>
 
 Base64 is a safer encoding for arbitrary binary, but inflates size by 33% and is less human-readable. QP is more efficient for mostly-ASCII text with occasional non-ASCII (only inflates the special bytes), and lets readers see most of the content directly.
 
 </details>
 
 <details>
-<summary>**What is a "soft line break"?**</summary>
+<summary><strong>What is a "soft line break"?</strong></summary>
 
 A line ending with `=\\r\\n` (in CRLF) or `=\\n` (LF). The decoder removes these, producing one logical long line. Used to satisfy the 76-character line-length rule without breaking content.
 
 </details>
 
 <details>
-<summary>**Should I encode "=" as "=3D"?**</summary>
+<summary><strong>Should I encode "=" as "=3D"?</strong></summary>
 
-Yes — `=` itself is special and must be encoded as `=3D` always.
-
-</details>
-
-<details>
-<summary>**What about whitespace?**</summary>
-
-Spaces and tabs at end-of-line must be encoded (=20 / =09) because mail relays sometimes strip trailing whitespace.
+Yes, always. The encoder does it for you.
 
 </details>
 
 <details>
-<summary>**Does it preserve UTF-8?**</summary>
+<summary><strong>What about whitespace?</strong></summary>
+
+Spaces and tabs at end-of-line must be encoded (=20 / =09) because mail relays sometimes strip trailing whitespace. The encoder does this on every line.
+
+</details>
+
+<details>
+<summary><strong>Does it preserve UTF-8?</strong></summary>
 
 Yes — multi-byte UTF-8 sequences encode byte-by-byte (e.g. `é` = 0xC3 0xA9 → `=C3=A9`).
 
 </details>
 
 <details>
-<summary>**Why does my decoded email show "=" at end of lines?**</summary>
+<summary><strong>Why do I get an error when I decode an email?</strong></summary>
 
-Those are unencoded soft line breaks that the decoder did not recognise — usually due to wrong line endings (Mac CR vs Unix LF). Normalise line endings first.
+Either an = is followed by something other than two hex digits or a line break, and the message gives its position, or the bytes are not UTF-8. An older email with charset ISO-8859-1 writes é as =E9, which is not valid UTF-8 on its own.
 
 </details>
 
@@ -116,16 +116,16 @@ Those are unencoded soft line breaks that the decoder did not recognise — usua
 
 - For programmatic email, use your language's MIME library rather than hand-encoding QP.
 - When debugging email mojibake, decode QP first, THEN check charset — the order of operations matters.
-- Soft line breaks are the most error-prone part of QP — pay attention to CRLF vs LF normalisation.
+- Copy the raw source with its line breaks intact. The decoder accepts Windows, Unix and old Mac line endings, and spaces after a soft break.
 - Round-trip via decode after encoding to verify nothing was lost.
-- For arbitrary binary, prefer base64 — QP is optimised for mostly-text content only.
+- For arbitrary binary, prefer base64 — quoted-printable suits text that is mostly plain letters.
 
 ## Try it now
 
-Open Quoted-Printable Encoder at **[https://ztools.zaions.com/tools/quoted-printable-encoder](https://ztools.zaions.com/tools/quoted-printable-encoder)** to use the tool.
+Open Quoted-Printable Encoder at <strong>[https://ztools.zaions.com/tools/quoted-printable-encoder](https://ztools.zaions.com/tools/quoted-printable-encoder)</strong> to use the tool.
 
 [Open the tool ↗](https://ztools.zaions.com/tools/quoted-printable-encoder)
 
 ---
 
-*Last updated: 2026-05-05 · Author: The ZTools team · [Edit this page on GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/docs/tools/encoding/quoted-printable-encoder.mdx)*
+<small>Last updated: 2026-12-26 · Author: The ZTools team · [Edit this page on GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/docs/tools/encoding/quoted-printable-encoder.mdx)</small>

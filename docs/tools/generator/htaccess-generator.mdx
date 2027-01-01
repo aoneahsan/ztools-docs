@@ -1,7 +1,7 @@
 ---
 id: htaccess-generator
 title: "htaccess Generator — Redirects, HTTPS, Caching, Free"
-description: "Generate Apache .htaccess rules for redirects, HTTPS, GZIP, caching, hotlink protection, password gates. Each line comes with a plain explanation."
+description: "Generate an Apache .htaccess file: HTTPS, www, redirects, GZIP, caching, security headers, hotlink protection, error pages. Turn on what you need, then copy."
 sidebar_label: ".htaccess Generator"
 keywords:
   - "htaccess generator"
@@ -10,15 +10,15 @@ keywords:
   - "htaccess rules online"
   - "apache config generator"
 last_update:
-  date: 2026-05-06
-  author: The ZTools team
+  date: 2026-12-26
+  author: "The ZTools team"
 ---
 
 import ToolCTA from '@site/src/components/ToolCTA';
 
 # .htaccess Generator
 
-.htaccess is Apache's per-directory config file — it controls URL rewriting, redirects, HTTPS forcing, cache headers, GZIP compression, password protection, hotlink blocking, and IP allow/deny. The syntax is unforgiving; one stray character returns 500. The ZTools .htaccess Generator gives you a UI for the most common rules, validates the output against Apache's spec, and explains each line so you understand what you're shipping. Useful for shared-hosting WordPress / static sites where Apache is the only web server you can configure.
+.htaccess is Apache's per-directory settings file. It controls redirects, HTTPS, cache times, compression, security headers, hotlink blocking and error pages. The syntax is unforgiving: one wrong word and the site returns a 500 error. The ZTools .htaccess Generator has switches for the common rules and writes the file as you change them, with a short comment above each block. It writes Apache 2.4 syntax. It can't test the file on your server, so keep a copy of the old one.
 
 <ToolCTA href="https://ztools.zaions.com/htaccess-generator" toolName=".htaccess Generator" kind="browser" />
 
@@ -26,99 +26,105 @@ import ToolCTA from '@site/src/components/ToolCTA';
 
 ### Force HTTPS site-wide
 
-A few lines of mod_rewrite redirect every HTTP request to HTTPS. Generator emits the canonical pattern.
+One switch adds the mod_rewrite rule that sends every http address to https with a 301. HSTS can be added on top once HTTPS works everywhere.
 
 ### Old domain → new domain redirects
 
-Migrating sites. Generator builds 301 redirects preserving paths (/about → newdomain.com/about) so SEO juice transfers.
+Moving a site? Add a 301 redirect from / to https://newdomain.com/ in the old site's file. Apache keeps the rest of the path, so /about lands on newdomain.com/about.
 
 ### Browser caching headers
 
-Set Cache-Control / Expires per file type — JS/CSS for a year, HTML for 5 minutes. Improves PageSpeed score.
+Pick how long browsers may keep HTML, CSS, JavaScript, images and fonts, from 1 hour to 1 year. Returning visitors then download less.
 
-### Password-protect a directory
+### Close off private files
 
-AuthType Basic + AuthUserFile pointing at a .htpasswd. Generator gives you both files.
+Protect sensitive files refuses requests for .env, .htpasswd, .log, .sql and .bak files. Folder listing is switched off from the start.
 
-### Block hotlinking
+### Stop image hotlinking
 
-Stop other sites from embedding your images and burning your bandwidth. RewriteCond on Referer.
+Keep other sites from showing your images with your bandwidth. Enter your domain; only it and direct visits can load them.
 
 ## How it works
 
-1. **Pick rules** — Checkboxes for HTTPS, www-canonicalisation, redirects, caching, GZIP, hotlink protection, security headers, password protection.
-2. **Configure each** — For redirects, paste old-URL → new-URL pairs. For caching, pick a TTL per file type. For password, set username + password (generator creates .htpasswd).
-3. **Generate output** — Output is a single .htaccess file with comments explaining each block. Optional .htpasswd companion file when password rules are enabled.
-4. **Test before deploying** — Apache fails closed — bad .htaccess = 500 errors. Test on a staging URL first.
+1. <strong>Turn on the common rules</strong> — Force HTTPS, GZIP, browser caching, no folder listing, and with or without www.
+2. <strong>Open Advanced settings for the rest</strong> — Cache times per file type, security headers, file protection, hotlink protection, redirects (301 or 302) and your own pages for 403, 404 and 500 errors.
+3. <strong>Copy or download the file</strong> — The file is rebuilt with every change, with its number of lines and its size. Copy it into your existing .htaccess or download a new one.
+4. <strong>Test before deploying</strong> — A mistake in .htaccess shows up at once as a 500 error. Try it on a test site or in a subfolder first.
 
 ## Examples
 
-**Input:** Force HTTPS
+<strong>Input:</strong> Force HTTPS
 
-**Output:** RewriteEngine On\\nRewriteCond %\{HTTPS\} off\\nRewriteRule ^(.*)$ https://%\{HTTP_HOST\}%\{REQUEST_URI\} [L,R=301]
+<strong>Output:</strong>
 
----
-
-**Input:** Cache JS/CSS for 1 year
-
-**Output:** &lt;IfModule mod_expires.c&gt;\\nExpiresActive On\\nExpiresByType text/css "access plus 1 year"\\nExpiresByType application/javascript "access plus 1 year"\\n&lt;/IfModule&gt;
+<pre className="typedSample">{"<IfModule mod_rewrite.c>\n  RewriteEngine On\n  RewriteCond %{HTTPS} off\n  RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]\n</IfModule>"}</pre>
 
 ---
 
-**Input:** Block hotlinking
+<strong>Input:</strong> Browser caching, CSS and JavaScript set to 1 year
 
-**Output:** RewriteCond %\{HTTP_REFERER\} !^$\\nRewriteCond %\{HTTP_REFERER\} !^https?://(www\\\\.)?yoursite\\\\.com [NC]\\nRewriteRule \\\\.(jpg|jpeg|png|gif)$ - [F]
+<strong>Output:</strong>
+
+<pre className="typedSample">{"<IfModule mod_expires.c>\n  ExpiresActive On\n  ExpiresByType text/css \"access plus 31536000 seconds\"\n  ExpiresByType application/javascript \"access plus 31536000 seconds\"\n</IfModule>, with lines for HTML, images and fonts too"}</pre>
+
+---
+
+<strong>Input:</strong> Image hotlinking blocked for example.com
+
+<strong>Output:</strong>
+
+<pre className="typedSample">{"RewriteCond %{HTTP_REFERER} !^$\nRewriteCond %{HTTP_REFERER} !^https?://(www\\.)?example\\.com/ [NC]\nRewriteRule \\.(jpe?g|png|gif|webp|svg|bmp)$ - [F,NC,L]"}</pre>
 
 ## Frequently asked questions
 
 <details>
-<summary>**Will this work on Nginx?**</summary>
+<summary><strong>Will this work on Nginx?</strong></summary>
 
 No — Nginx uses a totally different config syntax. .htaccess is Apache-specific. For Nginx, use the equivalent location/server blocks.
 
 </details>
 
 <details>
-<summary>**Does my hosting allow .htaccess?**</summary>
+<summary><strong>Does my hosting allow .htaccess?</strong></summary>
 
-Most shared hosting (cPanel, Bluehost, SiteGround) does. Some setups require AllowOverride All in the parent VirtualHost. Check with your host.
-
-</details>
-
-<details>
-<summary>**How do I revert if something breaks?**</summary>
-
-Always back up the existing .htaccess before replacing. If 500 errors appear, restore the backup. Apache reads .htaccess on every request — changes take effect immediately.
+Most shared hosting with Apache or LiteSpeed does. The server's AllowOverride setting decides which rules are accepted, so ask your host if a rule has no effect.
 
 </details>
 
 <details>
-<summary>**Is mod_rewrite always available?**</summary>
+<summary><strong>How do I revert if something breaks?</strong></summary>
 
-On most modern Apache installs, yes. If `RewriteEngine On` errors out, mod_rewrite is disabled and your hosting needs to enable it.
+Put your saved copy of the old file back. Apache reads .htaccess on every request, so the change works at once.
 
 </details>
 
 <details>
-<summary>**Privacy?**</summary>
+<summary><strong>Is mod_rewrite always available?</strong></summary>
 
-All generation in browser. Hosting credentials never asked for.
+Usually. The rules here are wrapped in an IfModule check, so on a server without mod_rewrite they are skipped without an error. If a redirect does nothing, ask your host about the module.
+
+</details>
+
+<details>
+<summary><strong>Privacy?</strong></summary>
+
+Yes. The file is generated in your browser and nothing you type is uploaded. No hosting login is asked for.
 
 </details>
 
 ## Tips
 
-- Always back up the existing .htaccess before deploying changes — Apache offers no rollback.
-- Use 301 redirects for SEO-critical permanent moves; 302 for temporary tests. Wrong choice tanks rankings.
-- Combine GZIP + browser caching for the biggest perceived speed win — easy 30-50% load-time reduction on a typical WordPress site.
-- For URL rewrites, test in a staging directory first — broken rewrites can lock you out of /wp-admin.
+- Save a copy of the existing .htaccess first. WordPress keeps its own rules in it, so add to that file rather than replacing it.
+- Use 301 for a permanent move and 302 for a temporary one. Browsers remember a 301 for a long time, so test with 302.
+- Getting a 500 error? Switch off Disable directory listing first. Some hosts don't allow the Options line it needs.
+- Turn on HSTS last. Browsers remember it for a year, for all subdomains, and it is hard to take back.
 
 ## Try it now
 
-Open .htaccess Generator at **[https://ztools.zaions.com/htaccess-generator](https://ztools.zaions.com/htaccess-generator)** to use the tool.
+Open .htaccess Generator at <strong>[https://ztools.zaions.com/htaccess-generator](https://ztools.zaions.com/htaccess-generator)</strong> to use the tool.
 
 [Open the tool ↗](https://ztools.zaions.com/htaccess-generator)
 
 ---
 
-*Last updated: 2026-05-06 · Author: The ZTools team · [Edit this page on GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/docs/tools/generator/htaccess-generator.mdx)*
+<small>Last updated: 2026-12-26 · Author: The ZTools team · [Edit this page on GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/docs/tools/generator/htaccess-generator.mdx)</small>

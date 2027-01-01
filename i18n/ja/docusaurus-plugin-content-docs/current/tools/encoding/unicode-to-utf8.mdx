@@ -1,0 +1,121 @@
+---
+id: unicode-to-utf8
+title: "Unicode→UTF-8 変換 — テキストとバイトを相互に、無料"
+description: "Unicode のテキストを UTF-8 のバイトに（😀 は F0 9F 98 80）、バイトをテキストに、ブラウザー内で変換します。16 進数、10 進数、8 進数、2 進数をそのままコピーできます。"
+sidebar_label: "Unicode→UTF-8 変換"
+keywords:
+  - "unicode to utf-8 converter"
+  - "text to utf-8 bytes"
+  - "utf-8 encoder"
+  - "unicode hex bytes"
+  - "character encoding converter"
+last_update:
+  date: 2026-12-26
+  author: "ZTools チーム"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# Unicode→UTF-8 変換
+
+Unicode から UTF-8 への変換とは、文字（😀 = U+1F600）を、UTF-8 でその文字を表すバイトの並び（F0 9F 98 80）に変えることです。UTF-8 の長さは可変で、ASCII の文字（0x00-0x7F）は 1 バイト、ASCII 以外の文字は 2〜4 バイトになります。低水準の文字列処理、文字コードの不具合の調査、テキストがバイトになる仕組みの理解に役立ちます。ZTools の「Unicode→UTF-8 変換」に入力するのは、U+0041 のようなコードポイントの表記ではなく、文字そのものです。バイトは 16 進数、10 進数、8 進数、2 進数で書き出します。「デコード」に切り替えると、バイトをテキストに戻せます。
+
+<ToolCTA href="https://ztools.zaions.com/unicode-to-utf8" toolName="Unicode→UTF-8 変換" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"é は 2 バイトなのに、A が 1 バイトなのはなぜですか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"UTF-8 の長さは可変だからです。ASCII（U+0000〜U+007F）は、ASCII との互換性のために 1 バイトに収まります。それより上のコードポイントは、2〜4 バイトで表します。英語のテキストは小さくなり、ラテン文字以外は大きくなります。\"}},{\"@type\":\"Question\",\"name\":\"URL エンコードとはどう違いますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"URL エンコードでは、各バイトの前に % を付けます。UTF-8 のバイト C3 A9 は、URL では %C3%A9 になります。中身は同じで、書き方が違います。このツールではバイトが、「URL エンコーダー/デコーダー」では URL の形がわかります。\"}},{\"@type\":\"Question\",\"name\":\"結合文字に対応していますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"はい。結合アクセント（é を e と結合アキュート U+0301 で表したものなど）は、別々のコードポイントとしてエンコードされ、それぞれが自分の UTF-8 のバイトになります。\"}},{\"@type\":\"Question\",\"name\":\"プライバシーは守られますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"すべてブラウザー内で動作します。\"}}]}"}</script>
+</head>
+
+## 使いどころ
+
+### 文字列の文字コードの問題を調べる
+
+絵文字は UTF-8 で 4 バイトのはずなのに、2 バイトしかない。正しい UTF-8 を表示して、見比べましょう。
+
+### URL のパーセントエンコードを作る
+
+😀（U+1F600）→ F0 9F 98 80。各バイトの前に % を付けると、URL の形の %F0%9F%98%80 になります。「URL エンコーダー/デコーダー」なら、自動で行います。
+
+### テキストをバイトとしてコードに埋め込む
+
+ソースファイルにバイトを書きたい。0x の接頭辞、カンマの区切り、「C 配列」の囲みを選ぶと、「Hi」は \{ 0x48, 0x69 \} になります。
+
+### UTF-8 の仕組みを教える
+
+それぞれの文字がどんなバイトになるかを見せましょう。長さが変わる様子（1〜4 バイト）がよくわかります。
+
+## 仕組み
+
+1. <strong>テキストを貼り付ける</strong>：アクセント付き文字、中国語、アラビア語、絵文字など、どんな文字でもかまいません。U+1F600 や \\u00e9 のようなコードは普通の文字として読むので、文字そのものを貼り付けます。
+2. <strong>エンコードする</strong>：入力に合わせてバイトが表示されます。ASCII は 1 バイト、U+07FF までは 2 バイト、U+FFFF までは 3 バイト、それより上は 4 バイトです。バイトからテキストにするには、「デコード」を選びます。
+3. <strong>形式を決める</strong>：「詳細設定」に、基数、区切り、0x や \\x の接頭辞、配列の囲み、16 進数の大文字があります。決めたら、結果をコピーするかダウンロードします。
+
+## 例
+
+<p><strong>入力：</strong> <bdi lang="en" dir="ltr" translate="no">{"A (U+0041)"}</bdi></p>
+
+<p><strong>出力：</strong> <bdi lang="en" dir="ltr" translate="no">{"1 byte: 41. ASCII range."}</bdi></p>
+
+---
+
+<p><strong>入力：</strong> <bdi lang="en" dir="ltr" translate="no">{"é (U+00E9)"}</bdi></p>
+
+<p><strong>出力：</strong> <bdi lang="en" dir="ltr" translate="no">{"2 bytes: C3 A9."}</bdi></p>
+
+---
+
+<p><strong>入力：</strong> <bdi lang="en" dir="ltr" translate="no">{"€ (U+20AC)"}</bdi></p>
+
+<p><strong>出力：</strong> <bdi lang="en" dir="ltr" translate="no">{"3 bytes: E2 82 AC."}</bdi></p>
+
+---
+
+<p><strong>入力：</strong> <bdi lang="en" dir="ltr" translate="no">{"😀 (U+1F600)"}</bdi></p>
+
+<p><strong>出力：</strong> <bdi lang="en" dir="ltr" translate="no">{"4 bytes: F0 9F 98 80."}</bdi></p>
+
+## よくある質問
+
+<details>
+<summary><strong>é は 2 バイトなのに、A が 1 バイトなのはなぜですか？</strong></summary>
+
+UTF-8 の長さは可変だからです。ASCII（U+0000〜U+007F）は、ASCII との互換性のために 1 バイトに収まります。それより上のコードポイントは、2〜4 バイトで表します。英語のテキストは小さくなり、ラテン文字以外は大きくなります。
+
+</details>
+
+<details>
+<summary><strong>URL エンコードとはどう違いますか？</strong></summary>
+
+URL エンコードでは、各バイトの前に % を付けます。UTF-8 のバイト C3 A9 は、URL では %C3%A9 になります。中身は同じで、書き方が違います。このツールではバイトが、「URL エンコーダー/デコーダー」では URL の形がわかります。
+
+</details>
+
+<details>
+<summary><strong>結合文字に対応していますか？</strong></summary>
+
+はい。結合アクセント（é を e と結合アキュート U+0301 で表したものなど）は、別々のコードポイントとしてエンコードされ、それぞれが自分の UTF-8 のバイトになります。
+
+</details>
+
+<details>
+<summary><strong>プライバシーは守られますか？</strong></summary>
+
+すべてブラウザー内で動作します。
+
+</details>
+
+## ヒント
+
+- URL エンコードでは、先に UTF-8 のバイトに変換してから、パーセントエスケープをしましょう。コードポイントを直接エンコードしてはいけません。
+- バイナリファイルには、バイトの並びを直接書き込みましょう。エンコードし直すおそれのある文字列型を経由しないでください。
+- ほとんどの絵文字は U+FFFF より上にあるので、4 バイトになります。もっと多いものもあり、国旗は 2 つのコードポイントなので 8 バイトです。☺（U+263A）のような古い絵文字には、3 バイトのものもあります。
+
+## 今すぐ試す
+
+<strong>[https://ztools.zaions.com/ja/unicode-to-utf8](https://ztools.zaions.com/ja/unicode-to-utf8)</strong>でUnicode→UTF-8 変換を開いて使います。
+
+[ツールを開く ↗](https://ztools.zaions.com/ja/unicode-to-utf8)
+
+---
+
+<small>最終更新：2026-12-26 · 執筆：ZTools チーム · [このページを GitHub で編集](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/ja/docusaurus-plugin-content-docs/current/tools/encoding/unicode-to-utf8.mdx)</small>

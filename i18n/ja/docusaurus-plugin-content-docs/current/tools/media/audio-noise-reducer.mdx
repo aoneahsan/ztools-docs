@@ -1,0 +1,134 @@
+---
+id: audio-noise-reducer
+title: "音声ノイズ低減 — 背景のヒスノイズやうなり音を取り除く"
+description: "音声の一定した背景ノイズ（ヒスノイズ、うなり音、ファン）を低減。ブラウザー内ではフィルターとゲート、当社のサーバーではより強力な FFT のノイズ除去を使います（無料のログインが必要）。"
+sidebar_label: "音声ノイズ低減"
+keywords:
+  - "audio noise reducer"
+  - "remove background noise"
+  - "noise gate audio"
+  - "audio cleanup tool"
+  - "free noise reduction"
+  - "audio denoiser"
+last_update:
+  date: 2026-12-26
+  author: "ZTools チーム"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# 音声ノイズ低減
+
+音声ノイズ低減は、録音の中で一定して続く背景ノイズ（ファンのうなり、パソコンの動作音、車の低い音、ヒスノイズ）を抑え、ポッドキャスト、動画のナレーション、共有する録音の声を聞きやすくするツールです。ZTools の音声ノイズ低減には、2 つの処理方法があります。「このデバイスで処理」では、Web Audio API でハイパスフィルターと滑らかなノイズゲートをかけます。強さは 1 つのスライダーで決め、個々のフィルターは詳細設定で調整できます。元の音声と結果を並べて聞き比べ、16 ビットの WAV で保存します。何もアップロードされません。「サーバーで処理」では、ffmpeg の FFT ノイズ除去が、弱、中、強の設定で、周波数ごとにノイズを取り除きます。低いうなり音のフィルターは初めからオンで、WAV、MP3、M4A、FLAC で保存できます。サーバーで処理できるのは 100 MB、30 分までのファイルで、無料の Google ログインが必要です。ファイルは処理の直後に削除されます。
+
+<ToolCTA href="https://ztools.zaions.com/tools/audio-noise-reducer" toolName="音声ノイズ低減" kind="server" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"どんなノイズを取り除けますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"一定したノイズです。うなり音、ヒスノイズ、ファン、エアコン、遠くの車の音などです。変化するノイズ（人の話し声、音楽、物がぶつかる音）はずっと難しく、いくらか聞こえたまま残ります。\"}},{\"@type\":\"Question\",\"name\":\"「ミュージカルノイズ」とは何ですか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"ノイズ低減を強くかけすぎたときに出る副作用です。残ったノイズが音程のある短い音になり、水っぽく、または金属的に聞こえます。周波数を抑えすぎることが原因です。弱い設定なら避けられ、強い設定では出るおそれがあります。\"}},{\"@type\":\"Question\",\"name\":\"背景の話し声を消せますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"いいえ。人の声は複雑で、時間とともに変化し、手前の声とも似ています。2 人の声を分けるには AI による音源分離が必要で、このツールにその機能はありません。\"}},{\"@type\":\"Question\",\"name\":\"ノイズがよく減るのは、どちらの方法ですか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"「サーバーで処理」です。FFT のノイズ除去が周波数ごとに働きます。「このデバイスで処理」は、低いうなり音をフィルターで取り、静かな部分をゲートで抑えます。\"}},{\"@type\":\"Question\",\"name\":\"音声はアップロードされますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"「サーバーで処理」を選んだときだけです。音声は HTTPS で当社の処理サーバーに送られ、ファイルも結果も処理の直後に削除されます。「このデバイスで処理」では、何もアップロードされません。\"}},{\"@type\":\"Question\",\"name\":\"低減のあと、声が細くなるのはなぜですか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"設定が強いと、ノイズと重なっていた声の周波数も取り除かれるからです。強さを下げて、もう一度試してください。\"}}]}"}</script>
+</head>
+
+## 使いどころ
+
+### ポッドキャストやインタビューの整音
+
+空調の音やノートパソコンのファンの音がする部屋での録音に。続いている背景音を取り除くと、長い回でも声が聞きやすくなります。
+
+### 屋外の録音の整音
+
+風や車の音が入った屋外の録音に。一定した環境音で聞き取りにくくなった声を、ある程度取り戻せます。ただし限度があり、ノイズが大きすぎると、元の音そのものが失われています。
+
+### 音声メモを整える
+
+音のうるさい家電の近くで録った音声メモに。弱めにかければ、声がこもることなく、うなり音が下がります。
+
+### 文字起こしの前の下準備
+
+背景ノイズがあると、文字起こしの精度は下がります。ノイズの多い録音を先に整えると、特に一定したうなり音やヒスノイズで、結果が良くなることがあります。
+
+## 仕組み
+
+1. <strong>音声ファイルを追加する</strong>：MP3、WAV、OGG、Opus、FLAC、AAC、M4A です。「サーバーで処理」では、音声の入った動画も使えます。
+2. <strong>処理する場所を選ぶ</strong>：「このデバイスで処理」は、アップロードせずにブラウザーで整えます。「サーバーで処理」は、より強力な FFT のノイズ除去を使い、無料の Google ログインが必要です。
+3. <strong>強さを選ぶ</strong>：「このデバイスで処理」では、50% から始めてスライダーで調整します。「サーバーで処理」では、「中」から始めましょう。「強」はノイズをさらに減らしますが、声が細くなったり、水の中のように聞こえたりすることがあります。
+4. <strong>試聴する</strong>：「このデバイスで処理」では、元の音声と結果が並びます。「サーバーで処理」では、結果を再生できます。声が加工されたように聞こえてきたら、強さを下げてください。
+5. <strong>書き出す</strong>：「このデバイスで処理」では 16 ビットの WAV、「サーバーで処理」では WAV、MP3、M4A、FLAC です。元のファイルが変わることはありません。
+
+## 例
+
+<p><strong>入力：</strong> <bdi lang="en" dir="ltr" translate="no">{"5-min podcast with HVAC hum"}</bdi></p>
+
+<p><strong>出力：</strong> <bdi lang="en" dir="ltr" translate="no">{"Hum much lower; voice intact at medium strength."}</bdi></p>
+
+---
+
+<p><strong>入力：</strong> <bdi lang="en" dir="ltr" translate="no">{"Interview with laptop fan whirr"}</bdi></p>
+
+<p><strong>出力：</strong> <bdi lang="en" dir="ltr" translate="no">{"Fan noise reduced; the voice stands out more clearly."}</bdi></p>
+
+---
+
+<p><strong>入力：</strong> <bdi lang="en" dir="ltr" translate="no">{"Outdoor recording with wind gusts"}</bdi></p>
+
+<p><strong>出力：</strong> <bdi lang="en" dir="ltr" translate="no">{"Steady wind reduced; sudden gusts are harder to remove. Use a wind muff in the field for best results."}</bdi></p>
+
+## よくある質問
+
+<details>
+<summary><strong>どんなノイズを取り除けますか？</strong></summary>
+
+一定したノイズです。うなり音、ヒスノイズ、ファン、エアコン、遠くの車の音などです。変化するノイズ（人の話し声、音楽、物がぶつかる音）はずっと難しく、いくらか聞こえたまま残ります。
+
+</details>
+
+<details>
+<summary><strong>「ミュージカルノイズ」とは何ですか？</strong></summary>
+
+ノイズ低減を強くかけすぎたときに出る副作用です。残ったノイズが音程のある短い音になり、水っぽく、または金属的に聞こえます。周波数を抑えすぎることが原因です。弱い設定なら避けられ、強い設定では出るおそれがあります。
+
+</details>
+
+<details>
+<summary><strong>背景の話し声を消せますか？</strong></summary>
+
+いいえ。人の声は複雑で、時間とともに変化し、手前の声とも似ています。2 人の声を分けるには AI による音源分離が必要で、このツールにその機能はありません。
+
+</details>
+
+<details>
+<summary><strong>ノイズがよく減るのは、どちらの方法ですか？</strong></summary>
+
+「サーバーで処理」です。FFT のノイズ除去が周波数ごとに働きます。「このデバイスで処理」は、低いうなり音をフィルターで取り、静かな部分をゲートで抑えます。
+
+</details>
+
+<details>
+<summary><strong>音声はアップロードされますか？</strong></summary>
+
+「サーバーで処理」を選んだときだけです。音声は HTTPS で当社の処理サーバーに送られ、ファイルも結果も処理の直後に削除されます。「このデバイスで処理」では、何もアップロードされません。
+
+</details>
+
+<details>
+<summary><strong>低減のあと、声が細くなるのはなぜですか？</strong></summary>
+
+設定が強いと、ノイズと重なっていた声の周波数も取り除かれるからです。強さを下げて、もう一度試してください。
+
+</details>
+
+## ヒント
+
+- あとの処理に頼る前に、まずきれいに録音しましょう。低減である程度は良くなりますが、ノイズに隠れた音は決して戻りません。
+- 弱か中から始め、必要なときだけ強くしましょう。強い設定は、軽いノイズより耳障りな副作用を生むことがあります。
+- 声より低い車の音やエアコンの音には、低いうなり音のフィルターをオンのままにしましょう（初めの設定では 80 Hz 未満を切ります）。
+- 放送できる品質に近づけるなら、ノイズ低減のあとで EQ とコンプレッサーをかけ、音のバランスを整えましょう。
+- 元のファイルは残しておきましょう。整えたあとの音声を、元に戻すことはできません。
+
+## 今すぐ試す
+
+<strong>[https://ztools.zaions.com/ja/tools/audio-noise-reducer](https://ztools.zaions.com/ja/tools/audio-noise-reducer)</strong>で音声ノイズ低減を開きます。このツールは、処理のために入力内容をサーバーに送ることがあります。
+
+[ツールを開く ↗](https://ztools.zaions.com/ja/tools/audio-noise-reducer)
+
+---
+
+<small>最終更新：2026-12-26 · 執筆：ZTools チーム · [このページを GitHub で編集](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/ja/docusaurus-plugin-content-docs/current/tools/media/audio-noise-reducer.mdx)</small>

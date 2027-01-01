@@ -1,0 +1,133 @@
+---
+id: phone-number-extractor
+title: "電話番号の抽出 — テキストから電話番号を取り出す"
+description: "テキストから電話番号を抽出。米国、英国、EU など各国の形式を読み取り、国番号を付け、番号ごとに有効か未確認かを示します。"
+sidebar_label: "電話番号の抽出"
+keywords:
+  - "phone number extractor"
+  - "extract phone numbers"
+  - "phone scraper"
+  - "free phone extractor"
+  - "phone parser online"
+last_update:
+  date: 2026-12-26
+  author: "ZTools チーム"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# 電話番号の抽出
+
+電話番号の抽出は、米国の (555) 123-4567、英国の +44 20 7946 0958、国際形式の +1 555 123 4567 など、よくある電話番号の形をテキストから探すツールです。区切り方が違っていても見つけ、国番号を付けて（+1 415 555 2671）、重複のないリストにします。ZTools の電話番号の抽出は、libphonenumber-js ライブラリを使い、すべてブラウザー内で動作します。国に合わせた読み取り（初めは米国、ほかに 24 か国）に対応し、国と回線の種類を表示し、番号ごとに有効か未確認かを示します。CSV、JSON、書式なしテキストで書き出せます。
+
+<ToolCTA href="https://ztools.zaions.com/phone-number-extractor" toolName="電話番号の抽出" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"どうやって国を見分けるのですか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"+ の付いた番号は、国がはっきりしています。付いていない番号は、選んだ国の番号として扱います。複数の国が混ざるときは、いちばん多い国を設定し、ほかは + の付いた番号に任せましょう。\"}},{\"@type\":\"Question\",\"name\":\"内線番号はどうなりますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"よくある形（「ext 123」「x123」）なら認識し、国際形式の番号の最後に残します。例：+1 415 555 2671 ext. 99。\"}},{\"@type\":\"Question\",\"name\":\"短い番号（911 や 311 など）も見つかりますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"いいえ。一致するには 7 桁以上が必要です。3 桁の番号は、文章の中の普通の数と見分けられないからです。\"}},{\"@type\":\"Question\",\"name\":\"北米や EU 以外の番号にも対応していますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"はい。インド、パキスタン、日本、ブラジル、ナイジェリアを含む 25 か国から、想定する国を選べます。それ以外の国の番号も、+ と国番号が付いていれば正しく読み取れます。\"}},{\"@type\":\"Question\",\"name\":\"入力した内容はアップロードされますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"いいえ。すべてブラウザー内で処理されます。初めからそのように設計しています。\"}},{\"@type\":\"Question\",\"name\":\"文字の入った番号は、どう扱われますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"変換されません。文字で書かれた番号（1-800-FLOWERS）は飛ばされるので、先に文字を数字に置き換えてください（1-800-356-9377）。\"}}]}"}</script>
+</head>
+
+## 使いどころ
+
+### CRM の整理
+
+顧客のメモに、いろいろな形式の電話番号が入っているときに。形のそろったリストにして、発信や SMS の連携に使えます。
+
+### 会議やイベントの登壇者リスト
+
+連絡先の入った、公開されている登壇者の紹介文に。運営の連絡用に一度で抽出できます。同意のない宣伝には使わないでください。
+
+### 自分のアドレス帳のバックアップ
+
+署名に連絡先がいくつも入ったメールのスレッドに。抽出して、連絡先に取り込めます。
+
+### 複数の国にまたがるチームの名簿
+
+米国、英国、EU の番号が混ざっているときに。+ と国番号が付いた番号は、どの国を設定していても認識されます。出力には必ず国番号が付くので、誰も推測しなくて済みます。
+
+## 仕組み
+
+1. <strong>元のテキストを貼り付ける</strong>：書式なしテキストでも、整形されたものでもかまいません（括弧、ハイフン、ドット、スペースの入った番号に対応）。
+2. <strong>想定する国を選ぶ</strong>：国番号のない番号は、ここで選んだ国の番号として読みます。国際形式（+44、+91）の番号は、設定に関係なく正しく読み取られます。
+3. <strong>見つけて確かめる</strong>：まず libphonenumber が番号を見つけ、次にゆるい条件でもう一度調べて、数字が 7 桁以上あるものを「未確認」として加えます。4 桁の年は短すぎるので、一致しません。注文番号、IP アドレス、長い日付を外すには、「有効な番号だけ」をオンにしてください。
+4. <strong>番号の形式をそろえる</strong>：番号ごとに、書かれていたとおりの形、国際形式（+1 415 555 2671）、国内形式（(415) 555-2671）が表示されます。わかる場合は、国と回線の種類も出ます。
+5. <strong>書き出す</strong>：元の番号、国際形式、国内形式、国、種類、有効かどうかが入った CSV、または JSON、書式なしテキストです。
+
+## 例
+
+<p><strong>入力：</strong> <bdi lang="en" dir="ltr" translate="no">{"\"Call (415) 555-2671 or +44 20 7946 0958 for support\""}</bdi></p>
+
+<p><strong>出力：</strong> <bdi lang="en" dir="ltr" translate="no">{"+1 415 555 2671 (US, valid) and +44 20 7946 0958 (GB, valid)"}</bdi></p>
+
+---
+
+<p><strong>入力：</strong> <bdi lang="en" dir="ltr" translate="no">{"\"Phone: (415) 555-2671 ext 99\""}</bdi></p>
+
+<p><strong>出力：</strong> <bdi lang="en" dir="ltr" translate="no">{"+1 415 555 2671 ext. 99"}</bdi></p>
+
+---
+
+<p><strong>入力：</strong> <bdi lang="en" dir="ltr" translate="no">{"\"Anniversary: 1985, model 4567\""}</bdi></p>
+
+<p><strong>出力：</strong> <bdi lang="en" dir="ltr" translate="no">{"Nothing found: both numbers have fewer than 7 digits."}</bdi></p>
+
+## よくある質問
+
+<details>
+<summary><strong>どうやって国を見分けるのですか？</strong></summary>
+
++ の付いた番号は、国がはっきりしています。付いていない番号は、選んだ国の番号として扱います。複数の国が混ざるときは、いちばん多い国を設定し、ほかは + の付いた番号に任せましょう。
+
+</details>
+
+<details>
+<summary><strong>内線番号はどうなりますか？</strong></summary>
+
+よくある形（「ext 123」「x123」）なら認識し、国際形式の番号の最後に残します。例：+1 415 555 2671 ext. 99。
+
+</details>
+
+<details>
+<summary><strong>短い番号（911 や 311 など）も見つかりますか？</strong></summary>
+
+いいえ。一致するには 7 桁以上が必要です。3 桁の番号は、文章の中の普通の数と見分けられないからです。
+
+</details>
+
+<details>
+<summary><strong>北米や EU 以外の番号にも対応していますか？</strong></summary>
+
+はい。インド、パキスタン、日本、ブラジル、ナイジェリアを含む 25 か国から、想定する国を選べます。それ以外の国の番号も、+ と国番号が付いていれば正しく読み取れます。
+
+</details>
+
+<details>
+<summary><strong>入力した内容はアップロードされますか？</strong></summary>
+
+いいえ。すべてブラウザー内で処理されます。初めからそのように設計しています。
+
+</details>
+
+<details>
+<summary><strong>文字の入った番号は、どう扱われますか？</strong></summary>
+
+変換されません。文字で書かれた番号（1-800-FLOWERS）は飛ばされるので、先に文字を数字に置き換えてください（1-800-356-9377）。
+
+</details>
+
+## ヒント
+
+- 保存には、スペースのない E.164（+14155552671）がいちばん安全です。表計算ソフトで、国際形式の列からスペースを取り除きましょう。
+- 大量に発信する前に、SMS や音声サービスの検証 API で番号を確かめましょう。抽出できたからといって、その番号が使われているとは限りません。
+- 同意が大切です。番号を抽出しても、電話や SMS の許可を得たことにはなりません。各地の法律（TCPA など）が適用されます。
+- 複数の国の連絡先リストでは、振り分けに使えるように、CSV の国の列を残しておきましょう。
+- 発信に使うなら、内線番号は取り除きましょう。残すのは、発信先が接続後の DTMF に対応しているときだけです。
+
+## 今すぐ試す
+
+<strong>[https://ztools.zaions.com/ja/phone-number-extractor](https://ztools.zaions.com/ja/phone-number-extractor)</strong>で電話番号の抽出を開いて使います。
+
+[ツールを開く ↗](https://ztools.zaions.com/ja/phone-number-extractor)
+
+---
+
+<small>最終更新：2026-12-26 · 執筆：ZTools チーム · [このページを GitHub で編集](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/ja/docusaurus-plugin-content-docs/current/tools/extractor/phone-number-extractor.mdx)</small>

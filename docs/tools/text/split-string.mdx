@@ -1,7 +1,7 @@
 ---
 id: split-string
 title: "Split String — Break Text by Separator into Lines (Free)"
-description: "Split a string into lines by any separator — comma, pipe, regex, fixed length. Trim, dedupe, sort options. Break a CSV row or a log line into a list."
+description: "Split a string by any separator — comma, pipe, regex or fixed length — into lines, a numbered list, a JSON array or a CSV row. Trims and drops empty parts."
 sidebar_label: "Split String"
 keywords:
   - "split string"
@@ -11,15 +11,15 @@ keywords:
   - "text splitter"
   - "split by delimiter"
 last_update:
-  date: 2026-05-06
-  author: The ZTools team
+  date: 2026-12-27
+  author: "The ZTools team"
 ---
 
 import ToolCTA from '@site/src/components/ToolCTA';
 
 # Split String
 
-A string splitter divides a single input string into a list of substrings using a separator (literal char, multi-char, or regex pattern), or by fixed length, or by character. Inverse of join-strings. Practical uses: parsing comma-separated config values back into a list, breaking long URLs into query-param pairs, splitting CSV rows, exploding email recipient strings, processing log lines, and converting prose lists into per-line items for further manipulation. The ZTools Split String tool supports literal separators (comma, pipe, semicolon, tab, custom), regex separators, fixed-length chunks, and per-character splitting — with optional trim, dedupe, sort, and empty-removal post-processing.
+A string splitter divides a single input string into a list of substrings using a separator (literal char, multi-char, or regex pattern), or by fixed length, or by character. Inverse of join-strings. Practical uses: parsing comma-separated config values back into a list, breaking long URLs into query-param pairs, exploding email recipient strings, and processing log lines. The ZTools Split String tool supports literal separators (comma, pipe, semicolon, tab, custom), regex separators, fixed-length chunks, and per-character splitting. It can trim each part and drop empty ones, and gives you lines, a numbered list, a JSON array or a CSV row.
 
 <ToolCTA href="https://ztools.zaions.com/split-string" toolName="Split String" kind="browser" />
 
@@ -31,7 +31,7 @@ ENV vars like `ALLOWED_ORIGINS=a.com,b.com,c.com` → list of hostnames for revi
 
 ### Email recipients explode
 
-Long "To:" string with 50 emails → one-per-line list for review, dedupe, or migration to a mailing-list tool.
+Long "To:" string with 50 emails → one-per-line list for review or migration to a mailing-list tool. The part count shows how many there are.
 
 ### CSV cell parsing
 
@@ -43,92 +43,92 @@ Split `?a=1&b=2&c=3` by `&` to inspect each parameter on its own line — helpfu
 
 ### Fixed-length chunking
 
-Break a 64-char hex hash into 4-char groups for human readability, or split ISBN into ISBN-10/-13 chunks.
+Break a 64-char hex hash into 16 groups of 4 so two people can compare it by eye or read it out over the phone.
 
 ## How it works
 
-1. **Paste input string** — Single-line or multi-line; the tool treats the entire input as one string before splitting.
-2. **Pick split mode** — Literal (default), regex, fixed length (every N chars), per character, by whitespace.
-3. **Specify separator** — Common presets (comma, pipe, tab, newline, semicolon) or custom string / regex.
-4. **Post-process options** — Trim each piece, drop empty pieces, dedupe, sort alphabetically/numerically.
-5. **Copy / download** — Clipboard, .txt download, or "convert to JSON array" mode.
+1. <strong>Paste input string</strong> — Single-line or multi-line; the tool treats the entire input as one string before splitting.
+2. <strong>Pick split mode</strong> — Advanced settings, "Split by": Delimiter (default), Regex, Fixed length (every N characters) or Each character. For whitespace, use Regex, which starts as `\\s+`.
+3. <strong>Specify separator</strong> — Buttons for comma, semicolon, pipe, space, tab and newline, or type your own text. In Regex mode, type the pattern without slashes.
+4. <strong>Set clean-up and format</strong> — "Trim parts" and "Remove empty parts" are on by default. Output format can be Lines, Numbered, JSON array or CSV row.
+5. <strong>Copy / download</strong> — Copy the result or download it as .txt, .json or .csv, matching the format.
 
 ## Examples
 
-**Input:** "alice@x.com, bob@x.com,carol@x.com" — split by ","
+<strong>Input:</strong> "alice@x.com, bob@x.com,carol@x.com" — split by ","
 
-**Output:** 3 lines: "alice@x.com", "bob@x.com", "carol@x.com" (with optional trim).
-
----
-
-**Input:** "abcdefgh" — split every 2 chars
-
-**Output:** 4 lines: "ab", "cd", "ef", "gh".
+<strong>Output:</strong> 3 lines: alice@x.com, bob@x.com, carol@x.com. The space before "bob" is trimmed.
 
 ---
 
-**Input:** "key1=v1&key2=v2&key3=v3" — split by "&" then by "="
+<strong>Input:</strong> "abcdefgh" — split every 2 chars
 
-**Output:** Two-pass split for debugging URL query params.
+<strong>Output:</strong> 4 lines: "ab", "cd", "ef", "gh".
+
+---
+
+<strong>Input:</strong> "key1=v1&key2=v2&key3=v3" — regex [&=]
+
+<strong>Output:</strong> 6 lines: key1, v1, key2, v2, key3, v3. Splitting by "&" alone gives the 3 pairs.
 
 ## Frequently asked questions
 
 <details>
-<summary>**Does it support regex separators?**</summary>
+<summary><strong>Does it support regex separators?</strong></summary>
 
 Yes — JavaScript regex syntax. Useful for splitting on whitespace runs (`\\s+`), or "any of [,;|]" via `[,;|]`.
 
 </details>
 
 <details>
-<summary>**How do I keep the separator?**</summary>
+<summary><strong>How do I keep the separator?</strong></summary>
 
-Use a regex separator with a capturing group: `(,)` — JavaScript's String.split keeps captured groups in the result. Or post-process to re-add separators.
+Use a regex with a capturing group, such as `([,;])`: "a,b;c" gives a, ",", b, ";", c. JavaScript's split puts what the group matched between the parts.
 
 </details>
 
 <details>
-<summary>**What about quoted CSV cells?**</summary>
+<summary><strong>What about quoted CSV cells?</strong></summary>
 
 Naive split-by-comma breaks on cells like `"a, b", c, d` (4 cells when you wanted 3). For RFC-4180 CSV, use a proper CSV parser, not split-by-comma.
 
 </details>
 
 <details>
-<summary>**Can I split into a JSON array?**</summary>
+<summary><strong>Can I split into a JSON array?</strong></summary>
 
-Yes — toggle "JSON array output" and the result is `["item1", "item2", "item3"]` ready to paste into code.
-
-</details>
-
-<details>
-<summary>**How is this different from sed/awk?**</summary>
-
-Same conceptual operation; ZTools is browser-native, no shell access needed, and handles regex/fixed-length/per-character in one UI.
+Yes — choose "JSON array" under Output format. The result has one quoted item per line inside square brackets, ready to paste into code.
 
 </details>
 
 <details>
-<summary>**Why does my split produce extra empty lines?**</summary>
+<summary><strong>How is this different from sed/awk?</strong></summary>
 
-Trailing/leading separators (e.g. `,a,b,c,`) produce empty pieces. Toggle "drop empty" to remove them.
+Same conceptual operation; ZTools is browser-native, no shell access needed, and handles delimiter, regex, fixed-length and per-character splitting in one page.
+
+</details>
+
+<details>
+<summary><strong>What happens to empty parts?</strong></summary>
+
+Leading, trailing or doubled separators (e.g. `,a,b,,c,`) produce empty parts. They are removed by default; switch off "Remove empty parts" to keep them, for example when a position matters.
 
 </details>
 
 ## Tips
 
-- Always toggle "trim each piece" + "drop empty" for parsing user-provided strings — covers 90% of edge cases.
+- Leave "Trim parts" and "Remove empty parts" on for text people typed by hand — they clear most stray spaces and commas.
 - For CSV specifically, use a real parser (Papa Parse, or the CSV-to-JSON tool); split-by-comma is unsafe for quoted cells.
-- For regex splits, test the pattern in a regex tester first — bad patterns silently produce surprising splits.
+- For regex splits, look at the part count and the first few lines before you copy; a pattern that matches too much still gives a tidy-looking list.
 - Pair with join-strings for round-trip transforms (split → modify → re-join).
-- Fixed-length chunking is your friend for human-readable hash/ID display (e.g. UUIDs, credit-card numbers).
+- Fixed-length and per-character splits keep every character, spaces too, so "Trim parts" and "Remove empty parts" are not used there.
 
 ## Try it now
 
-Open Split String at **[https://ztools.zaions.com/split-string](https://ztools.zaions.com/split-string)** to use the tool.
+Open Split String at <strong>[https://ztools.zaions.com/split-string](https://ztools.zaions.com/split-string)</strong> to use the tool.
 
 [Open the tool ↗](https://ztools.zaions.com/split-string)
 
 ---
 
-*Last updated: 2026-05-06 · Author: The ZTools team · [Edit this page on GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/docs/tools/text/split-string.mdx)*
+<small>Last updated: 2026-12-27 · Author: The ZTools team · [Edit this page on GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/docs/tools/text/split-string.mdx)</small>

@@ -1,7 +1,7 @@
 ---
 id: ip-lookup
-title: "IP Address Lookup — Geolocation, ISP, ASN, Reverse DNS"
-description: "Look up any IPv4 or IPv6 address — geolocation, ISP, ASN, reverse DNS, and connection type. Includes lookup of your own public IP. Useful when reading logs."
+title: "IP Address Lookup — Location, ISP, ASN and Timezone"
+description: "Look up any IPv4 or IPv6 address — approximate location, ISP, ASN and timezone. Shows your own public IP too. Useful when reading logs."
 sidebar_label: "IP Lookup"
 keywords:
   - "ip lookup"
@@ -10,19 +10,18 @@ keywords:
   - "whois ip"
   - "ip checker"
   - "find my ip"
-  - "reverse ip lookup"
   - "asn lookup"
   - "free ip tool"
 last_update:
-  date: 2026-05-05
-  author: The ZTools team
+  date: 2026-12-26
+  author: "The ZTools team"
 ---
 
 import ToolCTA from '@site/src/components/ToolCTA';
 
 # IP Lookup
 
-An IP address lookup tool reveals everything publicly known about a given IPv4 or IPv6 address: approximate geographic location (country, region, city), the Internet Service Provider (ISP), the Autonomous System Number (ASN) and organization, the reverse DNS (PTR) record, and the connection type (residential, mobile, hosting, business). The ZTools IP Lookup tool queries multiple public databases (ipinfo.io, ipwhois) to combine the most accurate data, and supports lookups of your own public IP (one click, no input required).
+An IP address lookup tool shows what is publicly recorded about an IPv4 or IPv6 address: approximate location (country, region, city), the Internet Service Provider (ISP), the Autonomous System Number (ASN) and organization, the timezone with its local time, and the currency. The ZTools IP Lookup tool gets this from ipwho.is, a public service, so the address you look up is sent there. It looks up your own public IP as soon as the page opens.
 
 <ToolCTA href="https://ztools.zaions.com/ip-lookup" toolName="IP Lookup" kind="browser" />
 
@@ -30,81 +29,81 @@ An IP address lookup tool reveals everything publicly known about a given IPv4 o
 
 ### Diagnosing why a user reports access from the wrong country
 
-User sees "Access from suspicious location" warnings? Look up their IP — if they appear to be in another country (VPN, proxy, mobile carrier routing), you can update fraud heuristics or whitelist their region.
+User sees "Access from suspicious location" warnings? Look up their IP — if they appear to be in another country (VPN, proxy, mobile carrier routing), you know why, and can ask them before changing your fraud rules.
 
 ### Identifying which cloud provider hosts a competing service
 
-Look up the IP behind a competitor's domain (combine with our DNS Lookup). The ASN/Organization field tells you whether they're on AWS, Cloudflare, Vercel, or self-hosted — useful competitive intel.
+Look up the IP behind a competitor's domain (combine with our DNS Lookup). The ASN/Organization field tells you which network the address belongs to, such as Amazon or Cloudflare. If it is Cloudflare or another CDN, the real host stays hidden behind it.
 
 ### Building a server allowlist for office or VPN-only access
 
-Look up your office's public IP (or your VPN's exit IP) and add it to your application's allowlist. The lookup confirms exactly which ASN you'll be coming from.
+Look up your office's public IP (or your VPN's exit IP) and add it to your application's allowlist. The result names the ISP and ASN, so you can see that it is the right connection and not your phone's.
 
 ### Tracking down the source of suspicious traffic
 
-Your logs show repeated requests from 198.51.100.42 — look up the IP, see "Bad Bot Reporter, AS12345" or a known hosting provider, and decide whether to block at the edge.
+Your logs show repeated requests from one address. Look it up, see whether it belongs to a home ISP or a hosting company, and decide whether to block at the edge.
 
 ## How it works
 
-1. **Enter an IP address (or click "My IP")** — Supports IPv4 (e.g., 8.8.8.8) and IPv6 (e.g., 2001:4860:4860::8888). The "My IP" button auto-fills your current public IP.
-2. **Click Lookup** — The tool queries multiple public IP-info APIs in parallel and combines the results. No personal data leaves your browser beyond the IP itself.
-3. **Review geolocation data** — Country, region, city, postal code, latitude/longitude. Accuracy varies: country is usually correct; city may be off by 50-100 km for mobile or VPN IPs.
-4. **Check ISP, ASN, and connection type** — ASN is a 1-6 digit number identifying the network operator globally. Connection type (residential, mobile, hosting, business) helps with fraud heuristics.
-5. **Optionally do a reverse DNS lookup** — Returns the PTR record — the hostname an IP claims to map back to. Useful for verifying the legitimacy of an inbound connection.
+1. <strong>Enter an IP address (or click "My IP")</strong> — Supports IPv4 (e.g., 8.8.8.8) and IPv6 (e.g., 2001:4860:4860::8888). "My IP" looks up your own address, and so does leaving the box empty.
+2. <strong>Click Look up</strong> — Your browser asks ipwho.is directly. That service sees the address you look up and, like any website, your own IP. Your last 10 lookups are kept in your browser until you clear them.
+3. <strong>Check the location</strong> — Country, region, city, postal code, latitude and longitude, with a link to a map. The country is usually right; the city can be far off, above all for mobile and VPN addresses.
+4. <strong>Check the ISP and ASN</strong> — The ASN is a number that identifies the network operator worldwide. When ipwho.is sends warning signs, such as VPN, proxy, Tor or hosting, they are shown too. Treat them as hints, not proof.
+5. <strong>Copy or download the result</strong> — Open "Raw data & export" for the full result as JSON, ready to copy or download for a script or a bug report.
 
 ## Examples
 
-**Input:** 8.8.8.8
+<strong>Input:</strong> 8.8.8.8
 
-**Output:** Google LLC (AS15169), United States, Mountain View, CA. Connection type: hosting. PTR: dns.google.
+<strong>Output:</strong> Google LLC (AS15169), Mountain View, California, United States, with the coordinates, timezone and local time there.
 
 ---
 
-**Input:** 2001:4860:4860::8888
+<strong>Input:</strong> 2001:4860:4860::8888
 
-**Output:** Same Google ASN, IPv6 version of Google Public DNS.
+<strong>Output:</strong> Google again (AS15169). This is the IPv6 address of Google Public DNS.
 
 ## Frequently asked questions
 
 <details>
-<summary>**How accurate is IP geolocation?**</summary>
+<summary><strong>How accurate is IP geolocation?</strong></summary>
 
-Country is ~99% accurate. Region is ~80% accurate. City is ~60% for residential IPs, much lower for mobile (carrier-aggregated) and VPN/proxy IPs. Treat city-level data as approximate, never authoritative.
+The country is usually right, the region less often, and the city is a guess, above all for mobile, VPN and proxy addresses. The location comes from how the address is registered and used, not from the device. Never treat it as someone's home address.
 
 </details>
 
 <details>
-<summary>**What is an ASN?**</summary>
+<summary><strong>What is an ASN?</strong></summary>
 
 An Autonomous System Number — a globally unique identifier (1-65,535 for legacy, up to ~4 billion for ASN32) for a network operator. Each ASN owns a set of IP ranges and exchanges routing info via BGP.
 
 </details>
 
 <details>
-<summary>**Can I look up my own IP?**</summary>
+<summary><strong>Can I look up my own IP?</strong></summary>
 
-Yes — click "My IP" and the tool auto-detects and queries your current public address. The address you see is your network's public-facing IP, not your local LAN address.
-
-</details>
-
-<details>
-<summary>**Why do I see different results from different lookup tools?**</summary>
-
-Different providers use different geolocation databases (MaxMind, IP2Location, ipinfo, etc.) updated at different cadences. Cross-check 2-3 providers for important decisions.
+Yes — it is the first thing you see when the page opens. After looking up another address, click "My IP" to come back to it. The address you see is your network's public-facing IP, not your local LAN address.
 
 </details>
 
 <details>
-<summary>**Does this work for IPv6?**</summary>
+<summary><strong>Why do I see different results from different lookup tools?</strong></summary>
 
-Yes — both IPv4 and IPv6 lookups are supported. IPv6 geolocation tends to be slightly less granular because the IPv6 address space is much newer and less mapped.
+Different providers use different geolocation databases (MaxMind, IP2Location, ipinfo, etc.) updated at different cadences. This tool shows what ipwho.is says, so compare with another service before an important decision.
 
 </details>
 
 <details>
-<summary>**Is the lookup logged?**</summary>
+<summary><strong>Does this work for IPv6?</strong></summary>
 
-The third-party APIs may log the IP queried. If privacy is critical, route through a VPN or use a self-hosted MaxMind GeoLite2 database for queries.
+Yes — both IPv4 and IPv6 lookups are supported. The location of an IPv6 address is often less exact, because fewer of those addresses have been mapped.
+
+</details>
+
+<details>
+<summary><strong>Is the lookup logged?</strong></summary>
+
+We don't store it on our servers. ipwho.is receives the address you look up and may log it. Your browser keeps your last 10 lookups, which Clear history removes. If nobody else may see the address, use a database on your own computer, such as MaxMind GeoLite2.
 
 </details>
 
@@ -112,15 +111,15 @@ The third-party APIs may log the IP queried. If privacy is critical, route throu
 
 - Cross-reference at least two databases for important decisions (fraud, blocking, billing).
 - For mobile traffic, expect city-level accuracy to be poor — carrier-aggregated IPs span entire metros.
-- Combine with reverse DNS to verify "this IP claims to be Googlebot" — Google publishes their bot IP ranges.
-- For server access control, prefer ASN-based allowlists over fixed IP allowlists when possible.
+- To check a visitor that claims to be Googlebot, compare its address with the IP ranges Google publishes. The ASN alone is not proof, because Google Cloud customers use Google addresses too.
+- For server access, allow a fixed office or VPN address, not a whole ASN. An ASN lets in every customer of that network.
 
 ## Try it now
 
-Open IP Lookup at **[https://ztools.zaions.com/ip-lookup](https://ztools.zaions.com/ip-lookup)** to use the tool.
+Open IP Lookup at <strong>[https://ztools.zaions.com/ip-lookup](https://ztools.zaions.com/ip-lookup)</strong> to use the tool.
 
 [Open the tool ↗](https://ztools.zaions.com/ip-lookup)
 
 ---
 
-*Last updated: 2026-05-05 · Author: The ZTools team · [Edit this page on GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/docs/tools/utility/ip-lookup.mdx)*
+<small>Last updated: 2026-12-26 · Author: The ZTools team · [Edit this page on GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/docs/tools/utility/ip-lookup.mdx)</small>

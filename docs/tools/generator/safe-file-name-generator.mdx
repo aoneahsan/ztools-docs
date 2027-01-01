@@ -1,7 +1,7 @@
 ---
 id: safe-file-name-generator
 title: "Safe File Name Generator — Cross-Platform, Free"
-description: "Convert any text to a safe file name across Windows, macOS, Linux, S3, URLs. Strip illegal chars, normalize case. Paste a title, copy a name that works."
+description: "Turn any text into a file name that works on Windows, macOS and Linux. Removes forbidden characters, fixes names like CON, trims length. One name or a list."
 sidebar_label: "Safe File Name Generator"
 keywords:
   - "safe file name generator"
@@ -10,118 +10,118 @@ keywords:
   - "url safe filename"
   - "remove illegal characters filename"
 last_update:
-  date: 2026-05-06
-  author: The ZTools team
+  date: 2026-12-27
+  author: "The ZTools team"
 ---
 
 import ToolCTA from '@site/src/components/ToolCTA';
 
 # Safe File Name Generator
 
-A safe file name is one that survives every filesystem and URL it might pass through — Windows (no &lt;&gt;:"|?* or reserved names like CON, NUL), macOS (no colons), Linux (no slashes / null bytes), S3 (no spaces if you want clean URLs), URLs (no spaces or non-ASCII without encoding). The ZTools Safe File Name Generator takes a free-form string and produces a file name that's legal everywhere. Configurable: lowercase or preserve case, replace spaces with - or _, transliterate accents (café → cafe), keep extension, drop or trim length, prepend a date.
+A safe file name is one that every system you send it to will accept. Windows forbids &lt; &gt; : " / \\ | ? * and a few reserved names such as CON and NUL; Linux and macOS forbid the slash. The ZTools Safe File Name Generator takes any text and removes what the chosen system doesn't allow, or, in Universal mode, what any of them doesn't. It replaces spaces, keeps the file extension, shortens long names, and can write the result in lowercase, kebab-case, snake_case and other styles. Accents, emoji and brackets stay, because all three systems allow them.
 
 <ToolCTA href="https://ztools.zaions.com/safe-file-name-generator" toolName="Safe File Name Generator" kind="browser" />
 
 ## Use cases
 
-### Sanitize user-uploaded file names
+### Clean up a file someone sent you
 
-A user uploads "Résumé - Final (v3) &lt;draft&gt;.pdf". Save as resume-final-v3-draft.pdf to avoid filesystem and URL trouble.
+"Report &lt;2024/Q3&gt;.docx" can't be saved on Windows. Here it becomes Report-2024Q3.docx, with the extension kept.
 
-### Generate IDs for a static file storage
+### A file name from a title
 
-Each blog post needs a permanent slug-like name. Generator turns the title into a stable, lowercase, dash-separated name.
+Paste the title of an article and choose kebab-case. You get lowercase words with hyphens, the way most sites name their files.
 
-### Build batch-rename rules
+### Plan a batch rename
 
-Apply a consistent naming convention across 1000 files (date prefix + slug). Generator outputs the new names; rename script applies them.
+Switch to Bulk list, paste up to 1,000 names, one per line, and copy the cleaned list in the same order. The tool gives you the names; renaming the files is done by your own script or program.
 
-### Prevent filename collisions
+### Put the date in the name
 
-Two uploads named "Document.pdf" — the second overwrites the first. Add a date / hash prefix to disambiguate.
+For a single name, one of the suggested alternatives ends with today's date, such as my-photo-(1)-2026-12-27.jpg. Handy for versions of the same document.
 
 ## How it works
 
-1. **Paste source name** — Free-form string with any characters.
-2. **Pick rules** — Lowercase, replace spaces (-, _, or remove), strip illegal chars, transliterate accents, keep / drop extension, max length, date prefix.
-3. **Generate** — Tool applies rules in order. Shows before / after, plus list of platforms the result is safe for.
-4. **Copy result** — Single name or batch (paste a list, get a list of safe names).
+1. <strong>Type or paste a name</strong> — One name, or a list with one name per line.
+2. <strong>Choose the platform</strong> — Universal uses the strictest rules of all. Windows, macOS and Linux use only their own.
+3. <strong>Set the style</strong> — Under Advanced settings: extension, letter case, what replaces spaces (hyphen, underscore, nothing, or keep them), and a maximum length from 32 to 255.
+4. <strong>Copy result</strong> — The name is shown with its length and a note about what was removed. Up to four alternative styles are listed below. For a list, copy all names or download them as a text file.
 
 ## Examples
 
-**Input:** "Résumé - Final (v3) &lt;draft&gt;.pdf"
+<strong>Input:</strong> "Résumé - Final (v3) &lt;draft&gt;.pdf", kebab-case
 
-**Output:** resume-final-v3-draft.pdf — accents stripped, illegal chars removed, parens dropped, lowercased, dashes between words.
-
----
-
-**Input:** "My Photo (1).jpg" with date prefix
-
-**Output:** 2026-05-06-my-photo-1.jpg — sortable by date, unique within the day, URL-safe.
+<strong>Output:</strong> résumé-final-(v3)-draft.pdf. The &lt; and &gt; are gone, the words are joined with hyphens. The accents and brackets stay.
 
 ---
 
-**Input:** Reserved-name detection: "CON.txt"
+<strong>Input:</strong> "Photo: Beach*Sunset.jpg", snake_case
 
-**Output:** Windows reserved! Suggested rename: con-file.txt. Generator warns and offers a fix.
+<strong>Output:</strong> photo_beach_sunset.jpg
+
+---
+
+<strong>Input:</strong> "CON.txt"
+
+<strong>Output:</strong> CON_file.txt, with a note that CON is a reserved device name on Windows.
 
 ## Frequently asked questions
 
 <details>
-<summary>**What characters are illegal where?**</summary>
+<summary><strong>What characters are illegal where?</strong></summary>
 
-Windows: &lt; &gt; : " / \\ | ? * + reserved names (CON, PRN, AUX, NUL, COM1-9, LPT1-9). macOS: : (slash internally, colon at API level). Linux: / and null. URLs: spaces and most non-ASCII unless encoded.
-
-</details>
-
-<details>
-<summary>**Why transliterate accents?**</summary>
-
-Some platforms (older S3, some Linux fs without UTF-8 locale) mangle accented characters. Transliteration (café → cafe) prevents that. Skip if your target supports UTF-8 fully.
+Windows: &lt; &gt; : " / \\ | ? * and the names CON, PRN, AUX, NUL, COM1–9 and LPT1–9, with or without an extension. macOS: the slash, and the colon in Finder. Linux: only the slash. In a web address, spaces and many symbols are encoded, so hyphens are safer.
 
 </details>
 
 <details>
-<summary>**Is the result reversible?**</summary>
+<summary><strong>Does it turn é into e?</strong></summary>
 
-No — once "café" becomes "cafe", you can't recover the accent. Store the original in a database column if you need it for display.
-
-</details>
-
-<details>
-<summary>**What about emoji in file names?**</summary>
-
-Most filesystems handle them since UTF-8 became standard. Generator can preserve or strip — toggle per use case.
+No. Accented letters and other alphabets are kept, and current versions of Windows, macOS and Linux handle them. If an old system or a web address needs plain letters, change them by hand.
 
 </details>
 
 <details>
-<summary>**Privacy?**</summary>
+<summary><strong>Is the result reversible?</strong></summary>
 
-All processing in browser.
+No. Removed characters are not stored anywhere, so keep the original title if you need it later.
 
 </details>
 
 <details>
-<summary>**Maximum length?**</summary>
+<summary><strong>What about emoji in file names?</strong></summary>
 
-NTFS / APFS: 255 chars. ext4: 255 bytes. URL: 2,000 in practice. Generator defaults to 100 — covers all platforms with margin.
+They are kept. Windows, macOS and Linux all accept them. When a long name is shortened, an emoji is not cut into broken halves.
+
+</details>
+
+<details>
+<summary><strong>Privacy?</strong></summary>
+
+Yes. The names are cleaned in your browser and are not uploaded or logged.
+
+</details>
+
+<details>
+<summary><strong>How long may a file name be?</strong></summary>
+
+Windows allows 255 characters. Linux allows 255 bytes, where an Arabic or accented letter counts as two and an emoji as four. The tool stops at 255 and can go lower: 200, 150, 100, 64 or 32.
 
 </details>
 
 ## Tips
 
-- Always transliterate to ASCII for maximum portability — UTF-8 works in modern systems but breaks in legacy ones.
-- Use date prefix (YYYY-MM-DD-) for sortability — alphabetical sort gives chronological order.
-- Strip Windows reserved names defensively — even on macOS / Linux, the file might end up on a Windows backup drive.
-- Keep extensions intact — strip-and-rename without preserving .pdf breaks every consumer.
+- A few letters straight after the last dot are read as the extension, so "Dr.Smith" becomes Dr.smith. "Dr. Smith" and "Release v1.2" are safe. If a name has no extension, turn off Keep the extension typed in the name.
+- For files that should sort by date, put the date first, as 2026-05-06-name. Year, month, day keeps them in order.
+- Stay on Universal if the file will leave your computer. A name that is fine on a Mac can fail on a colleague's Windows laptop or a USB drive.
+- The length you choose counts characters. At the 255 maximum, Universal also counts bytes, so a name in Arabic or Cyrillic letters stops at about 127.
 
 ## Try it now
 
-Open Safe File Name Generator at **[https://ztools.zaions.com/safe-file-name-generator](https://ztools.zaions.com/safe-file-name-generator)** to use the tool.
+Open Safe File Name Generator at <strong>[https://ztools.zaions.com/safe-file-name-generator](https://ztools.zaions.com/safe-file-name-generator)</strong> to use the tool.
 
 [Open the tool ↗](https://ztools.zaions.com/safe-file-name-generator)
 
 ---
 
-*Last updated: 2026-05-06 · Author: The ZTools team · [Edit this page on GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/docs/tools/generator/safe-file-name-generator.mdx)*
+<small>Last updated: 2026-12-27 · Author: The ZTools team · [Edit this page on GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/docs/tools/generator/safe-file-name-generator.mdx)</small>

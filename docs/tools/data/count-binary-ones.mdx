@@ -1,7 +1,7 @@
 ---
 id: count-binary-ones
 title: "Count Binary Ones — Hamming Weight Calculator, Free"
-description: "Count the 1-bits (population count, Hamming weight) in any binary, hex or decimal number. Paste a list to count each one at once, for parity and bitmaps."
+description: "Count the 1-bits (population count, Hamming weight) in a binary string. Also shows zeros, longest runs, bit transitions and the parity of the ones."
 sidebar_label: "Count Binary Ones"
 keywords:
   - "count binary ones online"
@@ -10,15 +10,15 @@ keywords:
   - "count set bits"
   - "binary 1s counter"
 last_update:
-  date: 2026-05-06
-  author: The ZTools team
+  date: 2026-12-27
+  author: "The ZTools team"
 ---
 
 import ToolCTA from '@site/src/components/ToolCTA';
 
 # Count Binary Ones
 
-Counting 1-bits in a number — also called popcount, population count, or Hamming weight — is a common operation in cryptography (key entropy), error-correcting codes (Hamming distance), low-level optimisation, and bitmap-heavy data structures. The ZTools Count Binary Ones tool accepts numbers in binary (10110001), hex (0xB1), or decimal (177) and returns the number of 1-bits. Bulk mode counts across a list. Useful for quick verification of bit-twiddling code, learning bit operations, and Hamming-distance calculations.
+Counting 1-bits in a number — also called popcount, population count, or Hamming weight — is a common operation in cryptography, error-correcting codes (Hamming distance), low-level optimisation, and bitmap-heavy data structures. The ZTools Count Binary Ones tool takes a string of 0s and 1s, such as 10110001, and counts the 1-bits as you type. It also shows the zeros, the total, the longest run of each, how often the bits flip, and the parity. It reads binary only: convert a hex or decimal number to binary first. Useful for checking bit-twiddling code, learning bit operations, and working out Hamming distances.
 
 <ToolCTA href="https://ztools.zaions.com/count-binary-ones" toolName="Count Binary Ones" kind="browser" />
 
@@ -26,70 +26,70 @@ Counting 1-bits in a number — also called popcount, population count, or Hammi
 
 ### Verify bit-twiddling code
 
-A C function uses Brian Kernighan's algorithm or __builtin_popcount. Use the tool to verify expected outputs against the implementation.
+A C function uses Brian Kernighan's algorithm or __builtin_popcount. Paste the same value in binary and compare the two counts.
 
 ### Compute Hamming distance
 
-XOR two numbers, count the 1-bits in the result — that's the Hamming distance (number of differing bit positions).
+XOR two numbers in your code or on paper, paste the result, and count the 1-bits — that's the Hamming distance (number of differing bit positions).
 
 ### Audit key entropy
 
-A truly random 64-bit key should have ~32 ones on average. Heavy skew suggests a weak RNG.
+A truly random 64-bit key has about 32 ones, and usually between 24 and 40. A count far outside that, key after key, points to a weak generator.
 
 ### Teach binary representations
 
-Convert decimal numbers to binary visually + count 1s — concrete intuition for binary-place values.
+The bit preview colours every 1, so a class can count by eye and then check the total.
 
 ## How it works
 
-1. **Paste number(s)** — Binary, hex (with 0x prefix), or decimal. Tool auto-detects.
-2. **Pick width** — Default: minimum bits needed. Override to a fixed width (8, 16, 32, 64) for context-specific counts.
-3. **Compute** — Walks the bits with bitwise AND + shift, or via Brian Kernighan's algorithm (n & (n-1) clears the lowest set bit).
-4. **Output** — Count of 1-bits + binary representation + count of 0-bits (within the chosen width).
+1. <strong>Paste binary digits</strong> — Only 0 and 1 are counted. Spaces and line breaks are separators; any other character is ignored and you are told how many there were.
+2. <strong>Read the count</strong> — The large number is the count of 1-bits, out of the total bits pasted. A bar shows the share of ones and zeros.
+3. <strong>Check the details</strong> — Below it are the zeros, the percentage of ones, the longest run of 1s and of 0s, the bit transitions, and whether the number of ones is even or odd.
+4. <strong>Copy or download</strong> — Take the report as text, or copy the cleaned bits in groups of 4 or 8. The grouping is under Advanced settings.
 
 ## Examples
 
-**Input:** Decimal 177
+<strong>Input:</strong> 10110001 (decimal 177)
 
-**Output:** Binary 10110001. 1-bits: 4. 0-bits (in 8): 4.
-
----
-
-**Input:** Hex 0xFF
-
-**Output:** Binary 11111111. 1-bits: 8 (all set).
+<strong>Output:</strong> 1-bits: 4. 0-bits: 4. Total: 8. Parity of the ones: even.
 
 ---
 
-**Input:** Hamming distance: 0b1010 ^ 0b1100 = 0b0110
+<strong>Input:</strong> 11111111 (hex 0xFF)
 
-**Output:** XOR result has 2 ones → Hamming distance is 2.
+<strong>Output:</strong> 1-bits: 8 (all set). Longest run of 1s: 8. No transitions.
+
+---
+
+<strong>Input:</strong> Hamming distance: 0b1010 ^ 0b1100 = 0b0110
+
+<strong>Output:</strong> Work out the XOR first, then paste 0110. It has 2 ones → Hamming distance is 2.
 
 ## Frequently asked questions
 
 <details>
-<summary>**Why does popcount matter?**</summary>
+<summary><strong>Why does popcount matter?</strong></summary>
 
-It's O(1) in modern CPUs (POPCNT instruction since Nehalem 2008). Used in chess engines, bloom filters, error correction, and cryptography. Knowing popcount fluently signals low-level fluency.
-
-</details>
-
-<details>
-<summary>**How big a number?**</summary>
-
-JavaScript handles 32-bit bit operations natively. For 64-bit and BigInt, the tool toggles to BigInt mode — slower but supports arbitrary widths.
+Processors have an instruction for it (POPCNT on Intel since Nehalem, 2008). It is used in chess engines, bloom filters, error correction, and cryptography.
 
 </details>
 
 <details>
-<summary>**What's Brian Kernighan's trick?**</summary>
+<summary><strong>How big a number?</strong></summary>
 
-n & (n-1) clears the lowest set bit. Repeat until n is 0; the count of iterations is the popcount. Faster than checking every bit.
+Any length you can paste: the digits are counted as text, so there is no 32-bit or 64-bit limit. The coloured preview shows the first 256 bits, and copying the cleaned bits stops at 100,000.
 
 </details>
 
 <details>
-<summary>**Privacy?**</summary>
+<summary><strong>What's Brian Kernighan's trick?</strong></summary>
+
+n & (n-1) clears the lowest set bit. Repeat until n is 0; the count of iterations is the popcount. It loops once per set bit instead of once per bit. This tool doesn't need it, because it counts the digits you paste.
+
+</details>
+
+<details>
+<summary><strong>Privacy?</strong></summary>
 
 All in browser.
 
@@ -97,16 +97,16 @@ All in browser.
 
 ## Tips
 
-- For Hamming distance, XOR first, then popcount. Two-step procedure beats trying to do both at once.
-- For random-key audits, expect popcount within ~32 ± 8 of half the bit width — significant deviation suggests weak RNG.
-- For competitive programming / bitmask DP, popcount is ubiquitous — practice here before contests.
+- A 0b prefix isn't counted: 0b1011 has 4 bits. A decimal such as 177 counts as a single 1, so convert it to binary first.
+- Several values pasted together are counted as one long string. Paste them one at a time to get a count for each.
+- For bitmask and dynamic-programming exercises, work out the popcount by hand first, then paste the mask to check.
 
 ## Try it now
 
-Open Count Binary Ones at **[https://ztools.zaions.com/count-binary-ones](https://ztools.zaions.com/count-binary-ones)** to use the tool.
+Open Count Binary Ones at <strong>[https://ztools.zaions.com/count-binary-ones](https://ztools.zaions.com/count-binary-ones)</strong> to use the tool.
 
 [Open the tool ↗](https://ztools.zaions.com/count-binary-ones)
 
 ---
 
-*Last updated: 2026-05-06 · Author: The ZTools team · [Edit this page on GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/docs/tools/data/count-binary-ones.mdx)*
+<small>Last updated: 2026-12-27 · Author: The ZTools team · [Edit this page on GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/docs/tools/data/count-binary-ones.mdx)</small>

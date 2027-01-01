@@ -1,0 +1,128 @@
+---
+id: structured-data-validator
+title: "Проверка структурированных данных: JSON-LD и Schema.org"
+description: "Вставьте JSON-LD и проверяйте при вводе: синтаксис, @context, @type, обязательные и рекомендуемые поля для 16 типов Schema.org. Бесплатно, в браузере."
+sidebar_label: "Проверка структурированных данных"
+keywords:
+  - "structured data validator"
+  - "json-ld validator"
+  - "schema.org validator"
+  - "rich results test"
+  - "json-ld syntax checker"
+  - "free schema tester"
+  - "json ld checker"
+last_update:
+  date: 2026-12-27
+  author: "Команда ZTools"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# Проверка структурированных данных
+
+Инструмент проверяет описание страницы для машин до того, как его прочитают поисковые системы. «Проверка структурированных данных» от ZTools работает с JSON-LD — форматом, который советует Google: вставьте код или весь тег `&lt;script&gt;`, и он проверит синтаксис JSON, `@context`, `@type`, вложенные объекты и пустые значения. Для 16 частых типов (Article, NewsArticle, BlogPosting, Product, Offer, Organization, LocalBusiness, Person, WebSite, WebPage, FAQPage, BreadcrumbList, Event, Recipe, VideoObject, SoftwareApplication) видно ещё, каких обязательных и рекомендуемых полей не хватает. Microdata и RDFa не читаются.
+
+<ToolCTA href="https://ztools.zaions.com/structured-data-validator" toolName="Проверка структурированных данных" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"JSON-LD, Microdata или RDFa: что выбрать?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"JSON-LD — формат, который советует Google, и поддерживать его проще всего (он лежит в одном блоке \\u003cscript> в \\u003chead>). У Microdata и RDFa атрибуты вплетены в HTML, управлять ими труднее. Для новых сайтов берите JSON-LD, а старую Microdata переводите при переработке.\"}},{\"@type\":\"Question\",\"name\":\"Если страница подходит для расширенного результата, он точно появится?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Нет. Это необходимо, но недостаточно. Google решает, когда показывать расширенные результаты, ещё и по признакам качества (E-E-A-T, глубина содержания, репутация сайта). Страница может быть безупречной и никогда их не получить.\"}},{\"@type\":\"Question\",\"name\":\"Можно ли поставить несколько блоков JSON-LD на одну страницу?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Да, и нужно, если страница действительно описывает несколько объектов (например, статью и BreadcrumbList или товар и Organization). Сюда можно вставить все теги script сразу: у каждого объекта будет свой отчёт.\"}},{\"@type\":\"Question\",\"name\":\"Чем это отличается от Rich Results Test от Google?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Этот инструмент работает в вашем браузере, обновляется при вводе и проверяет и те типы, для которых расширенных результатов нет, например Person и WebSite. Тест Google умеет загружать опубликованную страницу и применяет полные действующие правила Google. Этим пользуйтесь, пока пишете код, а тестом Google — перед публикацией.\"}},{\"@type\":\"Question\",\"name\":\"А что с злоупотреблением FAQPage, индексируется ли он ещё?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"В августе 2023 года Google оставил расширенные результаты FAQ только известным государственным и медицинским сайтам. Остальные по-прежнему могут публиковать разметку FAQPage, и она всё так же описывает страницу, но раскрывающихся вопросов в поиске не ждите.\"}},{\"@type\":\"Question\",\"name\":\"Поймает ли инструмент повторы и противоречия в схеме?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Нет. Каждый объект проверяется сам по себе, поэтому два блока с одним @id или разными ценами на один товар пройдут оба. Сравните их в отчёте сами.\"}}]}"}</script>
+</head>
+
+## Когда пригодится
+
+### Проверить новый JSON-LD до публикации
+
+Вы добавили схему Article в шаблон блога. Вставьте её и сразу увидите, есть ли заголовок, автор и дата и каких рекомендуемых полей, например image и publisher, ещё нет.
+
+### Понять, почему GSC сообщает об ошибках схемы
+
+GSC пишет, что не хватает поля. Скопируйте блок JSON-LD из кода страницы и вставьте: инструмент назовёт объект и недостающее поле, а код можно править прямо в поле, пока предупреждение не исчезнет.
+
+### Перейти с Microdata на JSON-LD
+
+Напишите JSON-LD вместо старой Microdata и проверьте здесь до замены. Инструмент читает только новый JSON-LD, поэтому поля со старой разметкой сравните сами.
+
+### Проверить разметку Product и Offer до запуска
+
+Для Product обязателен name, а рекомендуются image, brand, offers, sku и рейтинги. Если вставить отдельный Offer, для него обязательны price и priceCurrency. У Google список для товарных результатов длиннее, поэтому закончите проверкой в Rich Results Test.
+
+## Как это работает
+
+1. <strong>Вставьте JSON-LD</strong> — Вставьте только JSON или вместе с тегом `&lt;script type="application/ld+json"&gt;`. Если вставить несколько тегов script, прочитаются и проверятся вместе все их блоки JSON-LD. Поля для URL нет.
+2. <strong>Каждый объект определяется по @type</strong> — Подходят один объект, массив и `@graph`, и у каждого объекта внутри свой отчёт. Тип не из этих 16 получает предупреждение и только общие проверки.
+3. <strong>Поля сверяются со встроенным списком</strong> — У каждого известного типа есть обязательные и рекомендуемые поля. Инструмент проверяет, что они есть и не пусты, но не проверяет, разумны ли дата или цена.
+4. <strong>Просмотрите результаты</strong> — Ошибки: сломанный JSON, нет `@context` или `@type`, нет обязательных полей. Предупреждения: нет рекомендуемых полей, вложенные объекты без типа, пустые строки. «Скрыть пройденные» оставляет только проблемы.
+5. <strong>Скопируйте или скачайте отчёт</strong> — Отчёт — обычный текстовый файл со всеми проверками по каждому объекту.
+
+## Примеры
+
+<p><strong>Исходные данные:</strong> <bdi lang="en" dir="ltr" translate="no">{"JSON-LD Article with @context, @type, headline, author, datePublished"}</bdi></p>
+
+<p><strong>Результат:</strong> <bdi lang="en" dir="ltr" translate="no">{"0 failed, 5 warnings: recommended fields image, dateModified, publisher, description and mainEntityOfPage are missing."}</bdi></p>
+
+---
+
+<p><strong>Исходные данные:</strong> <bdi lang="en" dir="ltr" translate="no">{"JSON-LD FAQPage with 3 questions"}</bdi></p>
+
+<p><strong>Результат:</strong> <bdi lang="en" dir="ltr" translate="no">{"0 failed, 0 warnings. mainEntity is present, and the nested Question and Answer objects are noted as typed. Whether each answer has text is not checked."}</bdi></p>
+
+## Частые вопросы
+
+<details>
+<summary><strong>JSON-LD, Microdata или RDFa: что выбрать?</strong></summary>
+
+JSON-LD — формат, который советует Google, и поддерживать его проще всего (он лежит в одном блоке `&lt;script&gt;` в `&lt;head&gt;`). У Microdata и RDFa атрибуты вплетены в HTML, управлять ими труднее. Для новых сайтов берите JSON-LD, а старую Microdata переводите при переработке.
+
+</details>
+
+<details>
+<summary><strong>Если страница подходит для расширенного результата, он точно появится?</strong></summary>
+
+Нет. Это необходимо, но недостаточно. Google решает, когда показывать расширенные результаты, ещё и по признакам качества (E-E-A-T, глубина содержания, репутация сайта). Страница может быть безупречной и никогда их не получить.
+
+</details>
+
+<details>
+<summary><strong>Можно ли поставить несколько блоков JSON-LD на одну страницу?</strong></summary>
+
+Да, и нужно, если страница действительно описывает несколько объектов (например, статью и BreadcrumbList или товар и Organization). Сюда можно вставить все теги script сразу: у каждого объекта будет свой отчёт.
+
+</details>
+
+<details>
+<summary><strong>Чем это отличается от Rich Results Test от Google?</strong></summary>
+
+Этот инструмент работает в вашем браузере, обновляется при вводе и проверяет и те типы, для которых расширенных результатов нет, например Person и WebSite. Тест Google умеет загружать опубликованную страницу и применяет полные действующие правила Google. Этим пользуйтесь, пока пишете код, а тестом Google — перед публикацией.
+
+</details>
+
+<details>
+<summary><strong>А что с злоупотреблением FAQPage, индексируется ли он ещё?</strong></summary>
+
+В августе 2023 года Google оставил расширенные результаты FAQ только известным государственным и медицинским сайтам. Остальные по-прежнему могут публиковать разметку FAQPage, и она всё так же описывает страницу, но раскрывающихся вопросов в поиске не ждите.
+
+</details>
+
+<details>
+<summary><strong>Поймает ли инструмент повторы и противоречия в схеме?</strong></summary>
+
+Нет. Каждый объект проверяется сам по себе, поэтому два блока с одним `@id` или разными ценами на один товар пройдут оба. Сравните их в отчёте сами.
+
+</details>
+
+## Советы
+
+- Остановитесь на JSON-LD, а от Microdata отказывайтесь по мере переработки.
+- Для Article и BlogPosting всегда указывайте И `datePublished`, И `dateModified`: `dateModified` говорит о свежести.
+- В схеме Product сразу заполните offers с price и priceCurrency: без них цена товара в поиске не появится.
+- Проверяйте заново после каждой правки шаблона CMS: одна ошибка в шаблоне повторяется на всех его страницах.
+
+## Попробовать сейчас
+
+Откройте «Проверка структурированных данных» по адресу <strong>[https://ztools.zaions.com/ru/structured-data-validator](https://ztools.zaions.com/ru/structured-data-validator)</strong>, чтобы начать работу.
+
+[Открыть инструмент ↗](https://ztools.zaions.com/ru/structured-data-validator)
+
+---
+
+<small>Последнее обновление: 2026-12-27 · Автор: Команда ZTools · [Редактировать эту страницу на GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/ru/docusaurus-plugin-content-docs/current/tools/seo/structured-data-validator.mdx)</small>

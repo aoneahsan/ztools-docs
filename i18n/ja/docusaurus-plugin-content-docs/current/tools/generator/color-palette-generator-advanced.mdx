@@ -1,0 +1,134 @@
+---
+id: color-palette-generator-advanced
+title: "カラーパレット生成（高機能版）— 調和の規則と書き出し"
+description: "補色、類似色、3 色配色、4 色配色などの調和の規則を使い、1 つの基準の色からカラーパレットを作成。CSS、SCSS、JSON、リストで書き出せます。"
+sidebar_label: "カラーパレット生成"
+keywords:
+  - "color palette generator"
+  - "advanced color palette"
+  - "complementary color generator"
+  - "triadic color palette"
+  - "css color palette"
+  - "color harmony generator"
+last_update:
+  date: 2026-12-26
+  author: "ZTools チーム"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# カラーパレット生成
+
+色の調和の理論を使い、1 つの基準の色から、よく合う少数の色の組を作るツールです。「補色」「類似色」「3 色配色」「分裂補色」「4 色配色」「単色」から選ぶと、相性の良い 2〜4 色ができます。どの色も HEX、RGB、HSL で表示され、クリックすると値がコピーされます。パレットは、CSS 変数、SCSS 変数、JSON、単純なリストで書き出せます。基準の色が思い浮かばないときは、「ランダム」を押してください。規則は HSL の色相環で働き、コントラストは確かめないので、文字の色は別に確認しましょう。
+
+<ToolCTA href="https://ztools.zaions.com/color-palette-generator-advanced" toolName="カラーパレット生成" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"同じ明度の色なのに、明るさが違って見えるのはなぜですか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"このツールは、HSL の色相を回し、彩度と明度はそのままにするからです。HSL の明度は、目に見える明るさとは違います。50% の黄色は、50% の青よりずっと明るく見えます。OKLCH は、その差をならすために作られた新しい色空間です。明るさをそろえたいときは、そちらを使ってください。\"}},{\"@type\":\"Question\",\"name\":\"パレットには、何色あればよいですか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"このツールでは 2〜4 色ができ、主な色、2 番目の色、アクセントには十分です。ほとんどのブランドは、これに無彩色と、それぞれの明るい段階と暗い段階をいくつか加えます。その段階は、色の濃淡生成で作れます。\"}},{\"@type\":\"Question\",\"name\":\"WCAG の AA と AAA は、どう違いますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"AA は、普通の文字で 4.5:1、大きな文字（24 px 以上、太字なら約 18.7 px 以上）で 3:1 のコントラストです。AAA は、普通の文字で 7:1、大きな文字で 4.5:1 です。アクセシビリティの法律や方針の多くが求めるのは AA です。このツールはコントラストを測らないので、色の組はコントラスト比チェッカーで確かめてください。\"}},{\"@type\":\"Question\",\"name\":\"同じ入力なら、いつも同じパレットになりますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"はい。調和の規則は決まった計算なので、基準の色と規則が同じなら、いつも同じパレットになります。基準の色を変えるのは、「ランダム」のボタンだけです。\"}},{\"@type\":\"Question\",\"name\":\"1 色しか出ないのはなぜですか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"基準の色が、グレー、黒、白だからです。回す色相がないので、「単色」以外の規則ではすべて同じ色になり、重複が取り除かれます。色味のある基準の色を選んでください。\"}},{\"@type\":\"Question\",\"name\":\"印刷すると、パレットの色が違って見えるのはなぜですか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"印刷は CMYK、画面は RGB を使うからです。変換すると色の見え方がずれ、鮮やかな青やオレンジでは特に目立ちます。大量に印刷する前に、必ず試し刷りで確かめてください。\"}}]}"}</script>
+</head>
+
+## 使いどころ
+
+### デザインシステムを始める
+
+ブランドの主な色を選び、調和の規則をそれぞれ試して、気に入ったものを CSS か SCSS の変数で書き出します。明るい段階や暗い段階を作るための土台になります。
+
+### 2 番目の色とアクセントカラーを見つける
+
+すでにあるブランドの色を入力します。「類似色」では 2 番目の色に使える穏やかな近い色が、「補色」では強いアクセントが 1 色できます。
+
+### 宣伝用ランディングページの配色
+
+自由に HEX を選ぶより、「3 色配色」や「補色」のほうが、「きちんとデザインされている」見た目に早くたどり着けます。
+
+### 開発者に色を渡す
+
+JSON の書き出しには、すべての色の名前、HEX、RGB、HSL の値が並びます。スクリーンショットから色を読み取る必要がなくなります。
+
+## 仕組み
+
+1. <strong>基準の色を選ぶ</strong>：カラーピッカーを使うか、#6366f1 や #63f のような HEX コードを入力するか、「ランダム」を押します。
+2. <strong>調和の規則を選ぶ</strong>：「補色」（180°）、「類似色」（±30°）、「3 色配色」（120° ずつ）、「分裂補色」（150° と 210°）、「4 色配色」（90° ずつ）、「単色」（1 つの色相で、明度が 4 段階）です。
+3. <strong>パレットを見る</strong>：基準の色か規則を変えると、すぐに色が変わります。基準の色は、いつも最初に、入力したとおりに残ります。
+4. <strong>色をコピーする</strong>：色見本をクリックすると HEX コードが、カードからは HEX、RGB、HSL の値がコピーできます。「すべての HEX をコピー」では、パレット全体がコピーされます。
+5. <strong>書き出す</strong>：CSS 変数、SCSS 変数、JSON、単純なリストを、コピーかダウンロードします。
+
+## 例
+
+<p><strong>入力：</strong> <bdi lang="en" dir="ltr" translate="no">{"Base #6366f1, triadic"}</bdi></p>
+
+<p><strong>出力：</strong> <bdi lang="en" dir="ltr" translate="no">{"#6366F1 (indigo), #F16366 (coral red) and #66F163 (light green), as `--color-1` to `--color-3` in the CSS export."}</bdi></p>
+
+---
+
+<p><strong>入力：</strong> <bdi lang="en" dir="ltr" translate="no">{"Base #6366f1, monochromatic"}</bdi></p>
+
+<p><strong>出力：</strong> <bdi lang="en" dir="ltr" translate="no">{"Four colors of one hue: #6366F1, #1014B5, #2126EB and #AEAFF8."}</bdi></p>
+
+---
+
+<p><strong>入力：</strong> <bdi lang="en" dir="ltr" translate="no">{"Base #6366f1, complementary"}</bdi></p>
+
+<p><strong>出力：</strong> <bdi lang="en" dir="ltr" translate="no">{"#6366F1 and #F1EE63, a bright yellow. Both have the same HSL lightness, yet the yellow looks far brighter."}</bdi></p>
+
+## よくある質問
+
+<details>
+<summary><strong>同じ明度の色なのに、明るさが違って見えるのはなぜですか？</strong></summary>
+
+このツールは、HSL の色相を回し、彩度と明度はそのままにするからです。HSL の明度は、目に見える明るさとは違います。50% の黄色は、50% の青よりずっと明るく見えます。OKLCH は、その差をならすために作られた新しい色空間です。明るさをそろえたいときは、そちらを使ってください。
+
+</details>
+
+<details>
+<summary><strong>パレットには、何色あればよいですか？</strong></summary>
+
+このツールでは 2〜4 色ができ、主な色、2 番目の色、アクセントには十分です。ほとんどのブランドは、これに無彩色と、それぞれの明るい段階と暗い段階をいくつか加えます。その段階は、色の濃淡生成で作れます。
+
+</details>
+
+<details>
+<summary><strong>WCAG の AA と AAA は、どう違いますか？</strong></summary>
+
+AA は、普通の文字で 4.5:1、大きな文字（24 px 以上、太字なら約 18.7 px 以上）で 3:1 のコントラストです。AAA は、普通の文字で 7:1、大きな文字で 4.5:1 です。アクセシビリティの法律や方針の多くが求めるのは AA です。このツールはコントラストを測らないので、色の組はコントラスト比チェッカーで確かめてください。
+
+</details>
+
+<details>
+<summary><strong>同じ入力なら、いつも同じパレットになりますか？</strong></summary>
+
+はい。調和の規則は決まった計算なので、基準の色と規則が同じなら、いつも同じパレットになります。基準の色を変えるのは、「ランダム」のボタンだけです。
+
+</details>
+
+<details>
+<summary><strong>1 色しか出ないのはなぜですか？</strong></summary>
+
+基準の色が、グレー、黒、白だからです。回す色相がないので、「単色」以外の規則ではすべて同じ色になり、重複が取り除かれます。色味のある基準の色を選んでください。
+
+</details>
+
+<details>
+<summary><strong>印刷すると、パレットの色が違って見えるのはなぜですか？</strong></summary>
+
+印刷は CMYK、画面は RGB を使うからです。変換すると色の見え方がずれ、鮮やかな青やオレンジでは特に目立ちます。大量に印刷する前に、必ず試し刷りで確かめてください。
+
+</details>
+
+## ヒント
+
+- ブランドの主な色 1 つから始め、残りは調和の規則に任せましょう。すべての色を自分で選びたくなっても、我慢しましょう。
+- 結果は出発点と考えましょう。強すぎる色があれば、色相はそのままで、CSS の彩度か明度を下げてください。
+- 実際に使う文字と背景の組み合わせは、すべて WCAG のコントラストを確かめましょう。
+- ブランドの色は 5〜7 色と無彩色までにしましょう。増えるほど、統一感のあるデザインが難しくなります。
+- 書き出した変数の名前を変えましょう。`--color-1` では何もわかりませんが、`--brand` や `--accent` なら、何のための色かが次の人に伝わります。
+
+## 今すぐ試す
+
+<strong>[https://ztools.zaions.com/ja/color-palette-generator-advanced](https://ztools.zaions.com/ja/color-palette-generator-advanced)</strong>でカラーパレット生成を開いて使います。
+
+[ツールを開く ↗](https://ztools.zaions.com/ja/color-palette-generator-advanced)
+
+---
+
+<small>最終更新：2026-12-26 · 執筆：ZTools チーム · [このページを GitHub で編集](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/ja/docusaurus-plugin-content-docs/current/tools/generator/color-palette-generator-advanced.mdx)</small>

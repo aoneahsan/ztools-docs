@@ -1,0 +1,128 @@
+---
+id: base32-encoder
+title: "Encodeur / décodeur Base32 : RFC 4648 et Base32hex, en ligne"
+description: "Encodez du texte en Base32 (RFC 4648) et décodez-le. Insensible à la casse, sans 0, 1, 8 ni 9 à confondre. Sert aux clés d’authentification. Écrit aussi du Base32hex."
+sidebar_label: "Encodeur/décodeur Base32"
+keywords:
+  - "base32 encoder"
+  - "base32 decoder"
+  - "rfc 4648 base32"
+  - "base32 decode online"
+  - "base32hex"
+  - "base32 to text"
+  - "free base32 tool"
+last_update:
+  date: 2026-12-26
+  author: "L’équipe ZTools"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# Encodeur/décodeur Base32
+
+Base32 est un encodage de binaire en texte qui utilise 32 caractères (A-Z et 2-7) et écrit 5 octets en 8 caractères. L’Encodeur / décodeur Base32 de ZTools suit la RFC 4648, avec les variantes Base32 standard (A-Z, 2-7) et Base32hex (0-9, A-V). On trouve Base32 dans les applications d’authentification TOTP (la clé de configuration est une chaîne Base32), les adresses onion de Tor et d’autres identifiants que des personnes lisent ou tapent, parce que les majuscules n’y comptent pas et que les chiffres 0 et 1 n’y figurent jamais ; personne ne les prend donc pour O et I.
+
+<ToolCTA href="https://ztools.zaions.com/base32-encoder" toolName="Encodeur/décodeur Base32" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"En quoi Base32 diffère-t-il de Base64 ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Base64 utilise 64 caractères (A-Z, a-z, 0-9, +, /) et code 3 octets en 4 caractères. Base32 utilise 32 caractères (A-Z, 2-7) et code 5 octets en 8. Le résultat Base32 est environ 20 % plus long, mais il ignore la casse et ne contient ni + ni /.\"}},{\"@type\":\"Question\",\"name\":\"Pourquoi Base32 évite-t-il 0, 1, 8 et 9 ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"L’alphabet n’a besoin que de 32 caractères : 26 lettres et 6 chiffres. La RFC 4648 écarte 0 et 1 parce qu’ils ressemblent à O et à I ou l. Elle garde 2 à 7 ; 8 et 9 sont donc inutiles, et 8 ressemble aussi à B.\"}},{\"@type\":\"Question\",\"name\":\"Le remplissage (`=`) est-il obligatoire ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"La RFC 4648 le demande, sauf si le format qui utilise Base32 dit le contraire, et beaucoup de décodeurs acceptent les deux. L’outil écrit le remplissage par défaut, mais accepte une entrée sans.\"}},{\"@type\":\"Question\",\"name\":\"Qu’est-ce que Base32hex ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Une variante en 0-9 + A-V (au lieu de A-Z + 2-7). Elle conserve l’ordre du binaire : des chaînes Base32hex triées suivent le même ordre que leurs octets décodés, ce qui est utile pour des identifiants triables.\"}},{\"@type\":\"Question\",\"name\":\"Pourquoi les secrets TOTP utilisent-ils Base32 ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Quand on ne peut pas scanner le QR code, on tape la clé sur le clavier du téléphone. En Base32, la casse ne compte pas et il n’y a ni 0 ni 1 à confondre avec une lettre.\"}},{\"@type\":\"Question\",\"name\":\"Mon texte est-il envoyé ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Non. L’outil fonctionne entièrement dans votre navigateur et n’envoie jamais votre saisie.\"}}]}"}</script>
+</head>
+
+## Cas d’utilisation
+
+### Vérifier la clé de configuration d’une application d’authentification
+
+Quand vous ajoutez un compte à la main, le site affiche une clé Base32. Collez-la ici en mode Décoder : si un caractère est faux, un 0 ou un 1 par exemple, le message le nomme. Le texte décodé lui-même n’aura aucun sens, car ces clés sont des octets aléatoires. Traitez la clé comme un mot de passe.
+
+### Créer des codes faciles à lire à voix haute
+
+Une chaîne Base32 se dicte et se tape sans se soucier des majuscules, ce qui convient à des codes cadeaux et à des numéros de référence. Activez Résultat en minuscules si vous les voulez en petites lettres.
+
+### Mettre des données dans un nom DNS ou un nom de fichier
+
+Les noms DNS ignorent la casse, comme beaucoup de systèmes de fichiers ; du Base64 peut donc y être abîmé. Base32 résiste. Désactivez d’abord le remplissage `=`, car `=` est interdit dans un nom d’hôte.
+
+### Comparer Base32 et Base32hex
+
+Les deux alphabets de la RFC 4648 se ressemblent mais ne se mélangent pas. Encodez le même texte avec chacun pour voir la différence. Si une chaîne ne se décode pas, essayez l’autre alphabet. Le Base32 de Crockford et z-base-32 ne sont pas inclus.
+
+## Comment ça marche
+
+1. <strong>Choisissez Encoder ou Décoder, puis collez</strong> : Pour encoder, n’importe quel texte ; il est lu en UTF-8. Pour décoder, une chaîne Base32 : majuscules, espaces, sauts de ligne et remplissage manquant n’ont pas d’importance.
+2. <strong>Choisissez la variante</strong> : Base32 standard (RFC 4648, A-Z + 2-7) ou Base32hex (RFC 4648, 0-9 + A-V). Le choix se trouve dans Paramètres avancés.
+3. <strong>Lisez le résultat pendant la saisie</strong> : Encodage : chaque bloc de 5 octets devient 8 caractères Base32 (avec remplissage `=` pour un bloc incomplet). Décodage : 8 caractères redeviennent 5 octets (le remplissage est ignoré).
+4. <strong>Réglez le format de sortie</strong> : Pour le texte encodé, vous pouvez désactiver le remplissage, passer en minuscules ou couper les lignes à 64, 76 ou 80 caractères.
+5. <strong>Copiez ou téléchargez</strong> : Copiez le résultat ou enregistrez-le en fichier texte. Inverser renvoie le résultat dans l’autre sens.
+
+## Exemples
+
+<p><strong>Saisie :</strong> <bdi lang="en" dir="ltr" translate="no">{"Encode: \"Hello\""}</bdi></p>
+
+<p><strong>Résultat :</strong> <bdi lang="en" dir="ltr" translate="no">{"JBSWY3DP"}</bdi></p>
+
+---
+
+<p><strong>Saisie :</strong> <bdi lang="en" dir="ltr" translate="no">{"Decode: jbsw y3dp"}</bdi></p>
+
+<p><strong>Résultat :</strong> <bdi lang="en" dir="ltr" translate="no">{"Hello"}</bdi></p>
+
+## Questions fréquentes
+
+<details>
+<summary><strong>En quoi Base32 diffère-t-il de Base64 ?</strong></summary>
+
+Base64 utilise 64 caractères (A-Z, a-z, 0-9, `+`, `/`) et code 3 octets en 4 caractères. Base32 utilise 32 caractères (A-Z, 2-7) et code 5 octets en 8. Le résultat Base32 est environ 20 % plus long, mais il ignore la casse et ne contient ni `+` ni `/`.
+
+</details>
+
+<details>
+<summary><strong>Pourquoi Base32 évite-t-il 0, 1, 8 et 9 ?</strong></summary>
+
+L’alphabet n’a besoin que de 32 caractères : 26 lettres et 6 chiffres. La RFC 4648 écarte 0 et 1 parce qu’ils ressemblent à O et à I ou l. Elle garde 2 à 7 ; 8 et 9 sont donc inutiles, et 8 ressemble aussi à B.
+
+</details>
+
+<details>
+<summary><strong>Le remplissage (`=`) est-il obligatoire ?</strong></summary>
+
+La RFC 4648 le demande, sauf si le format qui utilise Base32 dit le contraire, et beaucoup de décodeurs acceptent les deux. L’outil écrit le remplissage par défaut, mais accepte une entrée sans.
+
+</details>
+
+<details>
+<summary><strong>Qu’est-ce que Base32hex ?</strong></summary>
+
+Une variante en 0-9 + A-V (au lieu de A-Z + 2-7). Elle conserve l’ordre du binaire : des chaînes Base32hex triées suivent le même ordre que leurs octets décodés, ce qui est utile pour des identifiants triables.
+
+</details>
+
+<details>
+<summary><strong>Pourquoi les secrets TOTP utilisent-ils Base32 ?</strong></summary>
+
+Quand on ne peut pas scanner le QR code, on tape la clé sur le clavier du téléphone. En Base32, la casse ne compte pas et il n’y a ni 0 ni 1 à confondre avec une lettre.
+
+</details>
+
+<details>
+<summary><strong>Mon texte est-il envoyé ?</strong></summary>
+
+Non. L’outil fonctionne entièrement dans votre navigateur et n’envoie jamais votre saisie.
+
+</details>
+
+## Astuces
+
+- Pour TOTP, prenez toujours le Base32 standard ; c’est ce que les applications d’authentification attendent dans la clé de configuration.
+- Pour des identifiants triables, préférez Base32hex (même ordre que les octets décodés).
+- Si le décodage échoue sur un 0, un 1, un 8 ou un 9, la chaîne est sans doute du Base32hex, ou quelqu’un a mal lu un O, un I ou un B.
+- Le remplissage est facultatif pour beaucoup de décodeurs, mais gardez-le sauf si vous savez que l’autre côté n’en veut pas.
+
+## Essayer maintenant
+
+Ouvrez Encodeur/décodeur Base32 sur <strong>[https://ztools.zaions.com/fr/base32-encoder](https://ztools.zaions.com/fr/base32-encoder)</strong> pour utiliser l’outil.
+
+[Ouvrir l’outil ↗](https://ztools.zaions.com/fr/base32-encoder)
+
+---
+
+<small>Dernière mise à jour : 2026-12-26 · Auteur : L’équipe ZTools · [Modifier cette page sur GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/fr/docusaurus-plugin-content-docs/current/tools/encoding/base32-encoder.mdx)</small>

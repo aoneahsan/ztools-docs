@@ -1,0 +1,127 @@
+---
+id: open-graph-debugger
+title: "Depurador de Open Graph — confira as tags og e veja o card"
+description: "Depure tags Open Graph de um HTML colado ou de uma URL: og:image ausente, links relativos, name= em vez de property=, tamanho da imagem e prévia do card."
+sidebar_label: "Depurador de Open Graph"
+keywords:
+  - "open graph debugger"
+  - "og tag tester"
+  - "facebook preview debugger"
+  - "linkedin preview tester"
+  - "og image checker"
+  - "free open graph tool"
+last_update:
+  date: 2026-12-26
+  author: "Equipe do ZTools"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# Depurador de Open Graph
+
+Um depurador de Open Graph lê as meta tags `og:*` de uma página e mostra de que será feito um link compartilhado. O Depurador de Open Graph do ZTools confere as quatro tags obrigatórias (og:title, og:type, og:image, og:url), as recomendadas (og:description, og:site_name, og:locale) e a largura, a altura e o texto alternativo declarados da imagem, e dá uma pontuação de até 100. Lista todas as tags relacionadas que encontra, inclusive as article: e product:, e desenha um card de compartilhamento como os do Facebook e do LinkedIn. Cole o HTML ou faça login para buscar uma URL pública.
+
+<ToolCTA href="https://ztools.zaions.com/open-graph-debugger" toolName="Depurador de Open Graph" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"Qual é o tamanho recomendado para o og:image?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"1200×630 (proporção 1,91:1) é a recomendação universal, que funciona no Facebook, LinkedIn, Slack, Discord e Twitter (junto com twitter:card summary_large_image). Maior não tem problema; menor traz risco de cortes ou de bordas vazias.\"}},{\"@type\":\"Question\",\"name\":\"Por que a prévia no Slack/Facebook mostra a imagem errada?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Cache. As plataformas guardam a prévia de um link depois do primeiro compartilhamento. No Facebook, abra o Depurador de Compartilhamento e aperte “Extrair novamente”; o Post Inspector do LinkedIn atualiza a cópia do LinkedIn. O Slack não tem um botão público de atualizar, mas a cópia dele expira sozinha.\"}},{\"@type\":\"Question\",\"name\":\"Preciso de Open Graph e de Twitter Cards?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"O OG cobre Facebook, LinkedIn, Slack, Discord, WhatsApp, iMessage — e o Twitter como alternativa. Acrescente twitter:card só quando quiser um visual específico do Twitter (summary_large_image, app card, player card).\"}},{\"@type\":\"Question\",\"name\":\"Posso ter imagens OG diferentes por página?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Sim — e deve. Uma imagem que mostra o tema ou o autor do artigo diz mais às pessoas do que o mesmo banner do site em todos os links.\"}},{\"@type\":\"Question\",\"name\":\"O og:image precisa ser HTTPS?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"É altamente recomendado. Uma imagem em http:// pode não aparecer nas prévias em páginas seguras, e o depurador avisa sobre isso. Sirva sempre as imagens OG por HTTPS.\"}},{\"@type\":\"Question\",\"name\":\"Como gero og:images em grande quantidade?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Use Vercel OG, Cloudinary ou um gerador próprio baseado em Satori, que monta uma imagem por página a partir do título e dos metadados dela.\"}}]}"}</script>
+</head>
+
+## Casos de uso
+
+### Confirmar a prévia social de uma página nova antes do anúncio
+
+Antes de compartilhar um artigo novo, busque a URL dele. Veja a imagem, o título e a descrição que o card vai usar e corrija o que estiver errado antes do anúncio, não depois.
+
+### Descobrir por que o Slack mostra a imagem errada
+
+O Slack, como outros apps, guarda por um tempo uma cópia da prévia de um link. O depurador mostra as tags da página neste momento: se estão certas aqui, a imagem antiga vem do cache; se não, você achou o erro.
+
+### Conferir o tamanho declarado do og:image
+
+1200×630 é a recomendação de costume, e o Facebook precisa de pelo menos 200×200. O depurador lê `og:image:width` e `og:image:height`, mostra a proporção e avisa quando faltam ou são pequenos demais. Ele não mede o arquivo da imagem em si.
+
+### Auditar a cobertura de OG em um lote de páginas
+
+Rode várias URLs, uma após a outra, e veja quais têm OG ausente ou fraco. Muitas vezes a falha é um modelo do CMS que omite o og:image — corrija uma vez e todas as páginas melhoram.
+
+## Como funciona
+
+1. <strong>Cole o HTML ou busque uma URL</strong> — Cole o código-fonte da página ou digite um endereço público. A busca passa pelo nosso servidor e exige um login gratuito. O JavaScript não é executado.
+2. <strong>Todas as tags OG e relacionadas são extraídas</strong> — Cada tag `og:`, `article:`, `product:`, `fb:`, `book:`, `profile:`, `music:` e `video:` aparece em uma tabela com seu valor, e as tags escritas com `name=` em vez de `property=` são marcadas.
+3. <strong>As tags obrigatórias e recomendadas são conferidas</strong> — Tags ausentes ou vazias, duplicatas, endereços relativos ou http://, um título com mais de 90 ou uma descrição com mais de 200 caracteres e um locale mal escrito são todos relatados.
+4. <strong>O card de compartilhamento é desenhado</strong> — Um card no estilo do Facebook e do LinkedIn, com o seu og:image real. Se a imagem não puder ser carregada, o card diz isso. Slack, Discord e WhatsApp leem as mesmas tags, mas as dispõem cada um do seu jeito.
+5. <strong>Copie ou baixe o relatório</strong> — “Mostrar só problemas” oculta o que passou. O relatório é um arquivo de texto com a pontuação, cada verificação e cada tag encontrada.
+
+## Exemplos
+
+<p><strong>Entrada:</strong> <bdi lang="en" dir="ltr" translate="no">{"A page with only og:title, og:description and an https og:image"}</bdi></p>
+
+<p><strong>Saída:</strong> <bdi lang="en" dir="ltr" translate="no">{"Score 56/100 — 3 present, 4 warnings, 2 missing: og:type and og:url are missing; og:site_name, og:locale, image size and image alt are not set."}</bdi></p>
+
+---
+
+<p><strong>Entrada:</strong> <bdi lang="en" dir="ltr" translate="no">{"All tags set, but og:image:width and og:image:height are both 180"}</bdi></p>
+
+<p><strong>Saída:</strong> <bdi lang="en" dir="ltr" translate="no">{"Score 94/100 — 1 warning: 180×180 (1.00:1) — Facebook needs at least 200×200; 1200×630 is recommended."}</bdi></p>
+
+## Perguntas frequentes
+
+<details>
+<summary><strong>Qual é o tamanho recomendado para o og:image?</strong></summary>
+
+1200×630 (proporção 1,91:1) é a recomendação universal, que funciona no Facebook, LinkedIn, Slack, Discord e Twitter (junto com twitter:card summary_large_image). Maior não tem problema; menor traz risco de cortes ou de bordas vazias.
+
+</details>
+
+<details>
+<summary><strong>Por que a prévia no Slack/Facebook mostra a imagem errada?</strong></summary>
+
+Cache. As plataformas guardam a prévia de um link depois do primeiro compartilhamento. No Facebook, abra o Depurador de Compartilhamento e aperte “Extrair novamente”; o Post Inspector do LinkedIn atualiza a cópia do LinkedIn. O Slack não tem um botão público de atualizar, mas a cópia dele expira sozinha.
+
+</details>
+
+<details>
+<summary><strong>Preciso de Open Graph e de Twitter Cards?</strong></summary>
+
+O OG cobre Facebook, LinkedIn, Slack, Discord, WhatsApp, iMessage — e o Twitter como alternativa. Acrescente twitter:card só quando quiser um visual específico do Twitter (summary_large_image, app card, player card).
+
+</details>
+
+<details>
+<summary><strong>Posso ter imagens OG diferentes por página?</strong></summary>
+
+Sim — e deve. Uma imagem que mostra o tema ou o autor do artigo diz mais às pessoas do que o mesmo banner do site em todos os links.
+
+</details>
+
+<details>
+<summary><strong>O og:image precisa ser HTTPS?</strong></summary>
+
+É altamente recomendado. Uma imagem em http:// pode não aparecer nas prévias em páginas seguras, e o depurador avisa sobre isso. Sirva sempre as imagens OG por HTTPS.
+
+</details>
+
+<details>
+<summary><strong>Como gero og:images em grande quantidade?</strong></summary>
+
+Use Vercel OG, Cloudinary ou um gerador próprio baseado em Satori, que monta uma imagem por página a partir do título e dos metadados dela.
+
+</details>
+
+## Dicas
+
+- Use por padrão um og:image de 1200×630 — serve para o Facebook, o LinkedIn e o card grande do X.
+- Defina sempre um og:url absoluto — URLs relativas quebram as prévias do LinkedIn.
+- Confira as páginas importantes depois de cada deploy e atualize a prévia nos depuradores do Facebook e do LinkedIn.
+- Gere og:images por página durante o build com modelos (Vercel OG / Satori).
+
+## Testar agora
+
+Abra Depurador de Open Graph em <strong>[https://ztools.zaions.com/pt-BR/open-graph-debugger](https://ztools.zaions.com/pt-BR/open-graph-debugger)</strong> para usar a ferramenta.
+
+[Abrir a ferramenta ↗](https://ztools.zaions.com/pt-BR/open-graph-debugger)
+
+---
+
+<small>Última atualização: 2026-12-26 · Autoria: Equipe do ZTools · [Editar esta página no GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/pt-BR/docusaurus-plugin-content-docs/current/tools/seo/open-graph-debugger.mdx)</small>

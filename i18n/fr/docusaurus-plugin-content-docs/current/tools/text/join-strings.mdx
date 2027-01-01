@@ -1,0 +1,139 @@
+---
+id: join-strings
+title: "Joindre des chaînes : des lignes réunies par un séparateur"
+description: "Réunissez des lignes en une seule chaîne avec le séparateur de votre choix. Guillemets, préfixe et suffixe au choix. Pour une liste SQL ou CSV."
+sidebar_label: "Joindre des chaînes"
+keywords:
+  - "join strings"
+  - "concatenate lines"
+  - "lines to csv"
+  - "sql in clause builder"
+  - "string joiner"
+  - "merge lines"
+last_update:
+  date: 2026-12-27
+  author: "L’équipe ZTools"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# Joindre des chaînes
+
+Joindre des chaînes, c’est mettre bout à bout une liste de lignes en plaçant un séparateur entre elles : l’inverse de Découper une chaîne. On s’en sert tous les jours pour une liste de valeurs dans un `IN (...)` SQL, une configuration séparée par des virgules, une ligne CSV simple, l’intérieur d’un tableau JSON ou une liste à puces. L’outil Joindre des chaînes de ZTools accepte n’importe quel séparateur (un ou plusieurs caractères, séquences d’échappement comme `\\n` et `\\t`). Il peut encadrer chaque élément de guillemets, d’accents graves ou de crochets, lui ajouter un préfixe et un suffixe, le rogner, et ignorer les lignes vides.
+
+<ToolCTA href="https://ztools.zaions.com/join-strings" toolName="Joindre des chaînes" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"Qu’est-ce que cela change par rapport à la main ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Pour 5 éléments, la main suffit. Pour 50, 500 ou 5000, on se trompe. L’outil n’oublie jamais une virgule, et il écarte pour vous les lignes vides et les espaces perdues.\"}},{\"@type\":\"Question\",\"name\":\"Le séparateur peut-il être une tabulation ou un saut de ligne ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Oui : \\\\t pour la tabulation, \\\\n pour le saut de ligne. L’outil les change en vrais caractères de contrôle avant de joindre.\"}},{\"@type\":\"Question\",\"name\":\"Et si un élément contient le séparateur ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Encadrez chaque élément de guillemets doubles : une virgule à l’intérieur ne le coupera pas. Les guillemets déjà présents dans un élément sont doublés pour vous, comme le veut le CSV.\"}},{\"@type\":\"Question\",\"name\":\"Les sauts de ligne en fin de texte sont-ils bien gérés ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Oui, les lignes vides sont retirées par défaut (désactivez « Retirer les lignes vides » pour les garder). Cela évite l’erreur classique d’un élément vide en trop dans le résultat.\"}},{\"@type\":\"Question\",\"name\":\"Pourquoi mon SQL n’est-il pas sûr à exécuter ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Mettre des chaînes bout à bout NE protège PAS contre l’injection SQL. L’outil aide à écrire un IN statique ; pour des données fournies par des utilisateurs, prenez des requêtes paramétrées.\"}},{\"@type\":\"Question\",\"name\":\"Puis-je échapper les guillemets internes ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"C’est fait pour vous. Quand les éléments sont entre guillemets, un guillemet à l’intérieur est doublé : O'Brien devient 'O''Brien', que SQL et CSV lisent tous deux correctement.\"}}]}"}</script>
+</head>
+
+## Cas d’utilisation
+
+### Composer un IN en SQL
+
+Collez une liste d’identifiants, activez « Encadrer chaque élément » avec des guillemets simples, et obtenez `'id1', 'id2', 'id3'` à placer entre les parenthèses de `IN (...)`.
+
+### Reconstituer un CSV
+
+Réunissez des valeurs en une ligne CSV avec la virgule comme séparateur. Encadrez chaque élément de guillemets doubles quand les valeurs contiennent des virgules.
+
+### Configurations séparées par des virgules
+
+Une variable d’environnement comme `ALLOWED_HOSTS=a.com,b.com,c.com`. Collez les noms d’hôtes ligne par ligne, joignez avec une virgule, collez dans .env.
+
+### Éléments d’un tableau JSON
+
+Obtenez `"item1", "item2", "item3"` à partir d’une liste de noms, avec des guillemets doubles et une virgule, puis tapez les crochets autour.
+
+### Liste à puces Markdown
+
+Mettez « - » suivi d’une espace comme préfixe et Saut de ligne comme séparateur : chaque ligne devient une puce. Un suffixe permet, de même, de finir chaque ligne par un point-virgule.
+
+## Comment ça marche
+
+1. <strong>Collez les lignes</strong> : Un élément par ligne. Une liste de fruits est déjà là comme exemple.
+2. <strong>Choisissez le séparateur</strong> : Boutons rapides pour virgule, virgule + espace, point-virgule, barre verticale, espace, saut de ligne et tabulation, ou tapez n’importe quel texte, y compris des échappements comme `\\n`, `\\t` et `\\u2022`.
+3. <strong>Encadrez (facultatif)</strong> : Dans les paramètres avancés, encadrez chaque élément de guillemets doubles ou simples, d’accents graves, de crochets, de parenthèses ou d’accolades.
+4. <strong>Préfixe et suffixe (facultatif)</strong> : Ils s’ajoutent à chaque élément, pas à l’ensemble : le préfixe « ( » et le suffixe « ) » donnent `(alice), (bob), (carol)` avec une virgule et une espace entre eux.
+5. <strong>Nettoyez d’abord</strong> : « Rogner chaque ligne » et « Retirer les lignes vides » sont activés par défaut. « Séparateur final » en ajoute un après le dernier élément aussi.
+6. <strong>Copiez le résultat</strong> : Le résultat change pendant que vous tapez. Copiez-le, ou téléchargez joined-strings.txt.
+
+## Exemples
+
+<p><strong>Saisie :</strong> <bdi lang="en" dir="ltr" translate="no">{"Lines: alice, bob, carol. Separator: comma + space, wrap in single quotes"}</bdi></p>
+
+<p><strong>Résultat :</strong> <bdi lang="en" dir="ltr" translate="no">{"'alice', 'bob', 'carol' — ready to go inside SQL `IN (...)`."}</bdi></p>
+
+---
+
+<p><strong>Saisie :</strong> <bdi lang="en" dir="ltr" translate="no">{"Lines: 192.168.0.1, 192.168.0.2. Sep: \",\", no quote"}</bdi></p>
+
+<p><strong>Résultat :</strong> <bdi lang="en" dir="ltr" translate="no">{"192.168.0.1,192.168.0.2 — ready for env var."}</bdi></p>
+
+---
+
+<p><strong>Saisie :</strong> <bdi lang="en" dir="ltr" translate="no">{"Lines: red, green, blue. Prefix \"- \", separator: Newline"}</bdi></p>
+
+<p><strong>Résultat :</strong> <bdi lang="en" dir="ltr" translate="no">{"\"- red\", \"- green\" and \"- blue\" on three lines — a Markdown list."}</bdi></p>
+
+## Questions fréquentes
+
+<details>
+<summary><strong>Qu’est-ce que cela change par rapport à la main ?</strong></summary>
+
+Pour 5 éléments, la main suffit. Pour 50, 500 ou 5000, on se trompe. L’outil n’oublie jamais une virgule, et il écarte pour vous les lignes vides et les espaces perdues.
+
+</details>
+
+<details>
+<summary><strong>Le séparateur peut-il être une tabulation ou un saut de ligne ?</strong></summary>
+
+Oui : `\\t` pour la tabulation, `\\n` pour le saut de ligne. L’outil les change en vrais caractères de contrôle avant de joindre.
+
+</details>
+
+<details>
+<summary><strong>Et si un élément contient le séparateur ?</strong></summary>
+
+Encadrez chaque élément de guillemets doubles : une virgule à l’intérieur ne le coupera pas. Les guillemets déjà présents dans un élément sont doublés pour vous, comme le veut le CSV.
+
+</details>
+
+<details>
+<summary><strong>Les sauts de ligne en fin de texte sont-ils bien gérés ?</strong></summary>
+
+Oui, les lignes vides sont retirées par défaut (désactivez « Retirer les lignes vides » pour les garder). Cela évite l’erreur classique d’un élément vide en trop dans le résultat.
+
+</details>
+
+<details>
+<summary><strong>Pourquoi mon SQL n’est-il pas sûr à exécuter ?</strong></summary>
+
+Mettre des chaînes bout à bout NE protège PAS contre l’injection SQL. L’outil aide à écrire un IN statique ; pour des données fournies par des utilisateurs, prenez des requêtes paramétrées.
+
+</details>
+
+<details>
+<summary><strong>Puis-je échapper les guillemets internes ?</strong></summary>
+
+C’est fait pour vous. Quand les éléments sont entre guillemets, un guillemet à l’intérieur est doublé : `O'Brien` devient `'O''Brien'`, que SQL et CSV lisent tous deux correctement.
+
+</details>
+
+## Astuces
+
+- Pour un IN en SQL : guillemets simples et virgule, puis ajoutez vous-même les parenthèses ; vérifiez les règles de guillemets de votre base de données.
+- Pour un CSV, encadrez de guillemets doubles selon la RFC 4180 ; un guillemet dans une valeur est doublé pour vous.
+- Pour un tableau JSON, préférez JSON.stringify sur le vrai tableau. Pour un passage rapide du texte au JSON, les guillemets doubles suffisent tant qu’aucun élément ne contient de guillemet ni de barre oblique inverse.
+- Pour une phrase comme « rouge, vert et bleu », joignez avec une virgule et une espace, puis tapez le « et » à la main.
+- Ajoutez Découper une chaîne (l’outil inverse) pour faire l’aller-retour.
+
+## Essayer maintenant
+
+Ouvrez Joindre des chaînes sur <strong>[https://ztools.zaions.com/fr/join-strings](https://ztools.zaions.com/fr/join-strings)</strong> pour utiliser l’outil.
+
+[Ouvrir l’outil ↗](https://ztools.zaions.com/fr/join-strings)
+
+---
+
+<small>Dernière mise à jour : 2026-12-27 · Auteur : L’équipe ZTools · [Modifier cette page sur GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/fr/docusaurus-plugin-content-docs/current/tools/text/join-strings.mdx)</small>

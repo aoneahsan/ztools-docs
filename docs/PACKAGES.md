@@ -21,3 +21,12 @@ Release gate: `yarn install --immutable`, `yarn typecheck`, `yarn generate:tools
 - Node 26.15.1; indirect packages refreshed inside their ranges.
 - 2027-01-01: every package on its latest version (list 2026-12-31), TypeScript 7 for checking
 - This section replaces older notes below that say otherwise.
+
+## 2027-01-02: two patches for the Hindi search
+
+| Patch in `.yarn/patches/` | Why | Goes when |
+| --- | --- | --- |
+| `lunr-languages` 1.24.0 | `lunr.hi` returns plain strings where lunr 2 needs tokens, so the search index of a second language stops with `token.update is not a function`. Without its own tokenizer, Hindi uses lunr's, which cuts at spaces. | `lunr.hi` builds tokens itself |
+| `@easyops-cn/docusaurus-search-local` 0.55.3 | It loads `wordcut.js`, a 677 KB Thai dictionary, for Hindi too. Hindi never uses it, and webpack can't read it: `Cannot statically analyse 'require(…, …)'`. | The plugin drops `hi` from `LANGUAGES_NEED_WORDCUT` |
+
+On each update of either package: remove its patch, run `node plugins/build-site.ts hi`, and keep the patch only if that fails.

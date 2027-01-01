@@ -1,7 +1,7 @@
 ---
 id: csv-json
-title: "CSV to JSON & JSON to CSV Converter — Bidirectional, Online"
-description: "Convert CSV to JSON or JSON to CSV in your browser. Auto-detects delimiters, handles quoted fields, nested objects flattened safely. Free, no upload."
+title: "CSV to JSON and JSON to CSV Converter — Both Directions"
+description: "Convert CSV to JSON or JSON to CSV in your browser. Auto-detects delimiters, handles quoted fields and turns nested objects into columns. No upload."
 sidebar_label: "CSV to JSON Converter"
 keywords:
   - "csv to json"
@@ -13,15 +13,15 @@ keywords:
   - "rfc 4180 csv"
   - "free csv json tool"
 last_update:
-  date: 2026-05-05
-  author: The ZTools team
+  date: 2026-12-26
+  author: "The ZTools team"
 ---
 
 import ToolCTA from '@site/src/components/ToolCTA';
 
 # CSV to JSON Converter
 
-A CSV-to-JSON converter parses tabular comma-separated values into a JSON array of objects (one object per row, keyed by header), and the reverse operation flattens a JSON array back into a CSV file. The ZTools CSV ↔ JSON tool supports auto-detected delimiters (comma, semicolon, tab, pipe), quoted fields containing commas or newlines per RFC 4180, custom header rows, and configurable null-handling. Everything runs in your browser; even 100 MB CSV exports parse without uploading. The tool is bidirectional: paste either format, click the matching button, and get the other format with consistent escaping.
+A CSV-to-JSON converter parses tabular comma-separated values into a JSON array of objects (one object per row, keyed by header), and the reverse operation flattens a JSON array back into a CSV file. The ZTools CSV ↔ JSON tool supports auto-detected delimiters (comma, semicolon, tab, pipe), quoted fields containing commas or newlines per RFC 4180, and files with or without a header row. Everything runs in your browser, with nothing uploaded. It works both ways: pick the direction, paste your data, and the other format appears as you type.
 
 <ToolCTA href="https://ztools.zaions.com/csv-json" toolName="CSV to JSON Converter" kind="browser" />
 
@@ -33,11 +33,11 @@ Export your Google Sheet or Excel file as CSV, paste it here, convert to JSON, a
 
 ### Exporting API responses to spreadsheets
 
-Many APIs return JSON arrays of objects (users, orders, log entries). Paste the JSON, click "JSON → CSV", and the tool produces a header row plus one data row per object — open directly in Excel, Google Sheets, or Numbers.
+Many APIs return JSON arrays of objects (users, orders, log entries). Choose JSON → CSV, paste the JSON, and the tool produces a header row plus one data row per object — open directly in Excel, Google Sheets, or Numbers.
 
 ### Cleaning a malformed CSV before importing into a database
 
-CSVs from legacy systems often have stray quotes, mixed delimiters, or missing trailing commas. Paste the CSV, convert to JSON to canonicalize, then convert JSON back to CSV. The round trip rewrites every field with consistent quoting and escaping.
+CSVs from legacy systems often have stray quotes or rows with too many or too few fields. Paste the CSV and the tool lists the first problem rows by number. Fix those, press Swap, and you get the CSV back with every field quoted and escaped the same way.
 
 ### Generating fixture data for unit tests
 
@@ -45,88 +45,87 @@ Maintain test data as a CSV (easy to edit in any spreadsheet), then convert to J
 
 ## How it works
 
-1. **Paste your CSV or JSON into the input pane** — The tool auto-detects the format based on the first non-whitespace character. Drag-drop a `.csv` or `.json` file works too.
-2. **Choose the conversion direction** — Click "CSV → JSON" or "JSON → CSV". The opposite-direction button is disabled when the input format does not match.
-3. **Configure options if needed** — Set the delimiter (auto, comma, semicolon, tab, pipe), specify whether the first row is a header, and choose null-value handling (empty string, JSON null, or omit).
-4. **Review the output** — Output appears in the right pane with syntax highlighting. CSV output uses RFC 4180 quoting; JSON output is pretty-printed for readability.
-5. **Copy or download** — One-click copy or download as `.csv` / `.json`. The original input remains untouched in the left pane for re-conversion with different settings.
+1. <strong>Paste your CSV or JSON into the input pane</strong> — Paste the text itself; there is no file upload. Load sample fills the box with an example.
+2. <strong>Choose the conversion direction</strong> — The page opens on CSV → JSON. Pick the other direction at the top, or press Swap to turn round and carry the output over as the new input.
+3. <strong>Configure options if needed</strong> — Set the delimiter (auto, comma, semicolon, tab, pipe), say whether the first row is a header, and choose whether numbers and true/false become real values or stay as text. For CSV output you can flatten nested objects or quote every field.
+4. <strong>Review the output</strong> — Output appears in the right pane, and Preview shows the first five rows as a table. CSV output uses RFC 4180 quoting; JSON output is pretty-printed unless you switch that off.
+5. <strong>Copy or download</strong> — One-click copy or download as `converted.csv` or `converted.json`. Your input stays in the left pane, so you can change a setting and convert again.
 
 ## Examples
 
-**Input:** name,age,city
-Ahsan,32,Lahore
-Fatima,28,Karachi
+<strong>Input:</strong>
 
-**Output:** [
-  \{ "name": "Ahsan", "age": "32", "city": "Lahore" \},
-  \{ "name": "Fatima", "age": "28", "city": "Karachi" \}
-]
+<pre className="typedSample">{"name,age,city\nAhsan,32,Lahore\nFatima,28,Karachi"}</pre>
+
+<strong>Output:</strong>
+
+<pre className="typedSample">{"[\n  {\n    \"name\": \"Ahsan\",\n    \"age\": 32,\n    \"city\": \"Lahore\"\n  },\n  {\n    \"name\": \"Fatima\",\n    \"age\": 28,\n    \"city\": \"Karachi\"\n  }\n]"}</pre>
 
 ---
 
-**Input:** [\{"id":1,"label":"alpha,beta"\},\{"id":2,"label":"gamma"\}]
+<strong>Input:</strong> [\{"id":1,"label":"alpha,beta"\},\{"id":2,"label":"gamma"\}]
 
-**Output:** id,label
-1,"alpha,beta"
-2,gamma
+<strong>Output:</strong>
+
+<pre className="typedSample">{"id,label\n1,\"alpha,beta\"\n2,gamma"}</pre>
 
 ## Frequently asked questions
 
 <details>
-<summary>**Does the tool handle quoted fields with commas inside?**</summary>
+<summary><strong>Does the tool handle quoted fields with commas inside?</strong></summary>
 
 Yes. The parser is RFC 4180 compliant, so a field like `"Smith, John"` is treated as a single value containing a literal comma. Embedded quotes are escaped per spec (doubled `""`).
 
 </details>
 
 <details>
-<summary>**What if my CSV uses semicolons instead of commas?**</summary>
+<summary><strong>What if my CSV uses semicolons instead of commas?</strong></summary>
 
-Set the delimiter to semicolon, or leave it on auto-detect — the tool sniffs the first 1,000 characters to guess the delimiter. Tab-separated values (TSV) and pipe-delimited values are also supported.
-
-</details>
-
-<details>
-<summary>**Can the tool handle large files?**</summary>
-
-Yes — files up to ~100 MB parse comfortably on a modern desktop browser. The conversion happens off the main thread to keep the UI responsive.
+Set the delimiter to semicolon, or leave it on auto-detect — the tool compares the first rows and picks the delimiter that fits. Tab-separated values (TSV) and pipe-delimited values are also supported.
 
 </details>
 
 <details>
-<summary>**How are nested JSON objects flattened to CSV?**</summary>
+<summary><strong>Can the tool handle large files?</strong></summary>
 
-Nested objects are flattened with dot-notation keys (e.g. `address.city`). Arrays inside JSON objects become JSON-stringified strings within the CSV cell. For complex nesting, prefer the JSON format.
-
-</details>
-
-<details>
-<summary>**Is type information preserved?**</summary>
-
-CSV is a string-only format, so number and boolean types are lost on JSON → CSV. On the reverse path, you can opt in to type-coercion (numeric strings become numbers, "true"/"false" become booleans). Disabled by default to avoid silent data loss.
+There is no set limit, but you paste the text and the page converts it as you type, so a file of many megabytes will feel slow. For those, use a library such as Papa Parse in a script.
 
 </details>
 
 <details>
-<summary>**Is my data uploaded anywhere?**</summary>
+<summary><strong>How are nested JSON objects flattened to CSV?</strong></summary>
 
-No. Conversion happens entirely in your browser. Disconnect from the internet after page load and the tool still works — proof that nothing is sent server-side.
+Nested objects are flattened with dot-notation keys (e.g. `address.city`). Arrays go into one cell, their items separated by commas. Turn off "Flatten nested objects" to keep nested values as compact JSON in the cell instead.
+
+</details>
+
+<details>
+<summary><strong>Is type information preserved?</strong></summary>
+
+CSV holds only text, so JSON → CSV loses the types. Going the other way, the tool turns "32" into a number and "true" into a boolean by default. Switch off "Detect numbers & booleans" when you have ZIP codes, phone numbers or long IDs, or leading zeros will disappear.
+
+</details>
+
+<details>
+<summary><strong>Is my data uploaded anywhere?</strong></summary>
+
+No. Conversion happens entirely in your browser. Open DevTools → Network while you paste and you can check that your data is not sent.
 
 </details>
 
 ## Tips
 
-- Always inspect the first 5 output rows to verify headers were detected correctly.
-- For files over 50 MB, increase your browser memory by closing other tabs before converting.
-- When round-tripping CSV → JSON → CSV, expect minor whitespace and quoting normalization — semantically identical, byte-different.
+- Open Preview and look at the first five rows to verify headers were detected correctly.
+- Turn off "Detect numbers & booleans" before converting data with ZIP codes, phone numbers or long ID numbers.
+- When round-tripping CSV → JSON → CSV, expect small differences: header names are trimmed, quotes are rewritten, blank lines go, and "007" becomes 7 unless you keep values as text.
 - For production ETL pipelines, use Papa Parse (CSV) or fast-csv (Node) — this tool is for ad-hoc one-shot conversions.
 
 ## Try it now
 
-Open CSV to JSON Converter at **[https://ztools.zaions.com/csv-json](https://ztools.zaions.com/csv-json)** to use the tool.
+Open CSV to JSON Converter at <strong>[https://ztools.zaions.com/csv-json](https://ztools.zaions.com/csv-json)</strong> to use the tool.
 
 [Open the tool ↗](https://ztools.zaions.com/csv-json)
 
 ---
 
-*Last updated: 2026-05-05 · Author: The ZTools team · [Edit this page on GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/docs/tools/conversion/csv-json.mdx)*
+<small>Last updated: 2026-12-26 · Author: The ZTools team · [Edit this page on GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/docs/tools/conversion/csv-json.mdx)</small>

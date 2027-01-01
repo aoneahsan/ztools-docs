@@ -1,0 +1,135 @@
+---
+id: url-validator
+title: "URL 验证：检查语法，看清每个部分"
+description: "检查 URL 写得对不对，并拆成协议、主机、端口、路径和查询。一次最多粘贴 500 个。它不会打开链接。"
+sidebar_label: "URL 验证"
+keywords:
+  - "url validator"
+  - "link validator"
+  - "url parser"
+  - "url syntax check"
+  - "bulk url validator"
+  - "query string parser"
+  - "free url checker"
+last_update:
+  date: 2026-12-26
+  author: "ZTools 团队"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# URL 验证
+
+URL 验证检查一个字符串在语法上是否为有效的 URL（按 WHATWG URL 规范）：协议、主机、端口、路径、查询和片段是否正确，并告诉你每个部分是什么。ZTools URL 验证可以检查单个 URL 并给出完整明细，也可以检查最多 500 个的列表。它接受 http、https、ftp、mailto、tel 等协议，URL 不通过时会说明原因。你还可以要求必须有协议、只允许 http 或 https，或必须有正规的域名后缀。它只看文本，从不打开地址，所以无法告诉你网页是否还在。
+
+<ToolCTA href="https://ztools.zaions.com/url-validator" toolName="URL 验证" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"能告诉我链接是否失效吗？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"不能。它从不打开 URL，所以写法完全正确的链接也可能指向不存在的网页。要确认，请在标签页中打开它。\"}},{\"@type\":\"Question\",\"name\":\"为什么奇怪的地址也标为有效？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"因为 URL 标准很宽松：foo:bar 和 http://localhost 都是有效的 URL。如果只想要普通网址，请打开“仅 http / https”和“必须有 TLD”。\"}},{\"@type\":\"Question\",\"name\":\"HTTPS 证书的问题能查吗？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"不检查，因为从不连接网站。“安全 (HTTPS)”只表示地址以 https 开头。\"}},{\"@type\":\"Question\",\"name\":\"能粘贴整篇文章吗？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"不能，每一行都会当作一个 URL。请先把链接提取出来，再每行粘贴一个。\"}},{\"@type\":\"Question\",\"name\":\"支持国际化域名吗？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"支持。münchen.de 会读作 xn--mnchen-3ya.de，也就是浏览器使用的形式，并有备注说明。\"}},{\"@type\":\"Question\",\"name\":\"数据会上传吗？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"不会。检查在你的浏览器中运行，我们和列表中的网站都不会知道。\"}}]}"}</script>
+</head>
+
+## 适用场景
+
+### 审核 CMS 内容
+
+编辑会粘贴几百个链接。打开“仅 http / https”和“必须有 TLD”，批量检查就能在读者之前发现“htttp://”和漏写的 .com。
+
+### 清理 CSV/电子表格
+
+电子表格中的“链接”一列格式混乱。粘贴进来，看看有问题的是什么原因，再用“复制有效项”把好的按规范化形式取回。
+
+### 拆解长链接
+
+带十个参数的推广链接很难看懂。明细会逐个列出参数和它的值，都已解码。
+
+### 验证表单输入
+
+在做需要填写主页地址的表单？先在这里试试各种奇怪的输入，看浏览器怎样理解它们。
+
+## 工作原理
+
+1. <strong>粘贴 URL</strong>：选择“单个 URL”，或选择“批量”并每行一个，最多 500 个。没有协议时按 https:// 处理，并会有备注说明。
+2. <strong>查看结论</strong>：URL 由浏览器自带的解析器读取。你会看到有效还是无效及其原因，还有备注，例如“使用 http://”，或链接中含有密码。
+3. <strong>查看各个部分</strong>：单个模式下：规范化的 URL、协议、用户名、密码、主机、端口、路径、查询、片段和源（origin），另附查询参数列表。
+4. <strong>设置更严格的规则（可选）</strong>：在“高级设置”中：必须有协议、只允许 http 和 https、必须有 TLD，或拒绝 localhost 和 IP 地址。
+5. <strong>复制或下载</strong>：单个 URL 可复制明细。列表可复制有效项，或下载 .txt 报告，每个 URL 一行。
+
+## 示例
+
+<p><strong>输入：</strong> <bdi lang="en" dir="ltr" translate="no">{"https://example.com/path?q=1#top"}</bdi></p>
+
+<p><strong>输出：</strong> <bdi lang="en" dir="ltr" translate="no">{"Valid: https, example.com, port 443 (default), path /path, query q=1, fragment #top"}</bdi></p>
+
+---
+
+<p><strong>输入：</strong> <bdi lang="en" dir="ltr" translate="no">{"htttp://broken-typo.com, with \"http / https only\" on"}</bdi></p>
+
+<p><strong>输出：</strong> <bdi lang="en" dir="ltr" translate="no">{"Invalid: scheme \"htttp\" is not allowed, only http and https are"}</bdi></p>
+
+---
+
+<p><strong>输入：</strong> <bdi lang="en" dir="ltr" translate="no">{"münchen.de/straße"}</bdi></p>
+
+<p><strong>输出：</strong> <bdi lang="en" dir="ltr" translate="no">{"Valid, https:// assumed: https://xn--mnchen-3ya.de/stra%C3%9Fe"}</bdi></p>
+
+## 常见问题
+
+<details>
+<summary><strong>能告诉我链接是否失效吗？</strong></summary>
+
+不能。它从不打开 URL，所以写法完全正确的链接也可能指向不存在的网页。要确认，请在标签页中打开它。
+
+</details>
+
+<details>
+<summary><strong>为什么奇怪的地址也标为有效？</strong></summary>
+
+因为 URL 标准很宽松：foo:bar 和 http://localhost 都是有效的 URL。如果只想要普通网址，请打开“仅 http / https”和“必须有 TLD”。
+
+</details>
+
+<details>
+<summary><strong>HTTPS 证书的问题能查吗？</strong></summary>
+
+不检查，因为从不连接网站。“安全 (HTTPS)”只表示地址以 https 开头。
+
+</details>
+
+<details>
+<summary><strong>能粘贴整篇文章吗？</strong></summary>
+
+不能，每一行都会当作一个 URL。请先把链接提取出来，再每行粘贴一个。
+
+</details>
+
+<details>
+<summary><strong>支持国际化域名吗？</strong></summary>
+
+支持。münchen.de 会读作 xn--mnchen-3ya.de，也就是浏览器使用的形式，并有备注说明。
+
+</details>
+
+<details>
+<summary><strong>数据会上传吗？</strong></summary>
+
+不会。检查在你的浏览器中运行，我们和列表中的网站都不会知道。
+
+</details>
+
+## 技巧
+
+- URL 有效不等于能打开：审核内容时，也要把链接点开看看。
+- 导入 CMS 时，把无效的链接连同报告中的原因退给编辑，大多是小错误。
+- 留意备注：URL 中含有用户名和密码时，绝不要分享。
+- 转发链接之前，看看参数列表中有没有 utm_source 之类的跟踪标记。
+- 记录中使用规范化的 URL，这样同一地址不会以两种写法存两次。
+
+## 立即试用
+
+前往 <strong>[https://ztools.zaions.com/zh-Hans/url-validator](https://ztools.zaions.com/zh-Hans/url-validator)</strong> 打开并使用“URL 验证”。
+
+[打开工具 ↗](https://ztools.zaions.com/zh-Hans/url-validator)
+
+---
+
+<small>最近更新：2026-12-26 · 作者：ZTools 团队 · [在 GitHub 上编辑此页](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/zh-Hans/docusaurus-plugin-content-docs/current/tools/utility/url-validator.mdx)</small>

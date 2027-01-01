@@ -1,0 +1,134 @@
+---
+id: number-extractor
+title: "数の抽出 — 整数、小数、金額を取り出す"
+description: "テキストから整数、小数、パーセント、金額、分数を抽出。$1,234.56 や 1.5e6 も読み取り、それぞれの数の種類がわかります。CSV で書き出せます。"
+sidebar_label: "数の抽出"
+keywords:
+  - "number extractor"
+  - "extract numbers from text"
+  - "currency extractor"
+  - "percentage extractor"
+  - "free number parser"
+  - "numeric extraction tool"
+last_update:
+  date: 2026-12-26
+  author: "ZTools チーム"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# 数の抽出
+
+数の抽出は、テキストから整数、小数、パーセント、金額、分数、指数表記の数を探し、整ったリストにするツールです。ZTools の「数の抽出」は、すべてブラウザー内で動作します。米国式の書き方（桁区切りはカンマ、小数点はドット）で読み取り、見つけた数を種類（整数、小数、パーセント、通貨、分数、指数表記）に分けます。リストは、重複を削除し、値の順に並べ、範囲を絞って書き出せます。
+
+<ToolCTA href="https://ztools.zaions.com/number-extractor" toolName="数の抽出" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"日付や電話番号は飛ばされますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"いいえ。ばらばらになって出てきます。5/1/24 は 5、1、24 に、555-1234 は 555 と 1234 になります。先にテキストから消すか、最小値と最大値、種類のスイッチでリストを絞ってください。\"}},{\"@type\":\"Question\",\"name\":\"指数表記はどう扱われますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"「1.5e6」と「6.02E23」は 1 つの数として読みます。「1.5×10^6」はそうならず、1.5、10、6 に分かれます。\"}},{\"@type\":\"Question\",\"name\":\"どの通貨を認識しますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"数の前にあれば、$、€、£、¥、₹、₨、₩、₽、Rs、A$、C$、R$、CHF、kr、zł です。数の後ろにある場合や、USD のようなコードの場合は、数は残りますが、通貨なしで並びます。\"}},{\"@type\":\"Question\",\"name\":\"桁区切りはどう扱われますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"カンマは必ず桁区切り、ドットは必ず小数点として読みます。1,234.56 は 1234.56 になります。1.234,56 のようなヨーロッパ式の数は正しく読めないので、先に記号を入れ替えてください。\"}},{\"@type\":\"Question\",\"name\":\"入力した内容はアップロードされますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"いいえ。ブラウザー内で処理されます。\"}},{\"@type\":\"Question\",\"name\":\"一部の数が出てこないのはなぜですか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"「重複を削除」をオフにしないかぎり、同じ数は 1 回しか並びません。文字とつながった数字（v2、A4）は、わざと飛ばしています。スイッチをオフにした種類も表示されません。\"}}]}"}</script>
+</head>
+
+## 使いどころ
+
+### 請求書やレシートの金額を取り出す
+
+OCR で読み取ったレシートを貼り付けると、金額をすべて取り出します。小計と税が合っているかを、すばやく確かめられます。
+
+### 科学論文のデータを取り出す
+
+方法の章から、数値（統計量、p 値、標本の大きさ）をすべて CSV に取り出し、メタ分析に使えます。
+
+### まとまった数の整理
+
+自由回答の中に、点数が埋もれた顧客アンケートに。「重複を削除」をオフにして同じ点数もすべて数え、リストの上の平均を見てください。
+
+### 商品の仕様を取り出す
+
+商品説明を貼り付け、寸法、重さ、容量を抽出して、表で比べます。単位は保存されないので、元の文章をリストの横に置いておきましょう。
+
+## 仕組み
+
+1. <strong>テキストを貼り付ける</strong>：自由に書かれた文章、貼り付けた文書、または 15 MB までのテキストファイルです。
+2. <strong>数の形を探す</strong>：整数、小数、指数表記（1e6）、金額（$1,234.56）、パーセント（45%）、分数（3/4）です。
+3. <strong>種類に分ける</strong>：整数、小数、パーセント、通貨、分数、指数表記のどれかに分け、$、€、₹ などの記号には通貨コードを付けます。
+4. <strong>絞り込む</strong>：種類ごとのオンとオフ、最小値と最大値、負の数の除外、値の順の並べ替えができます。
+5. <strong>書き出す</strong>：書式なしのリスト、JSON、または元の文字、値、種類、通貨の入った CSV です。
+
+## 例
+
+<p><strong>入力：</strong> <bdi lang="en" dir="ltr" translate="no">{"\"$1,234.56 invoice with 8.5% tax = $1,339.50\""}</bdi></p>
+
+<p><strong>出力：</strong> <bdi lang="en" dir="ltr" translate="no">{"1234.56 (currency, USD), 8.5 (percentage), 1339.5 (currency, USD)."}</bdi></p>
+
+---
+
+<p><strong>入力：</strong> <bdi lang="en" dir="ltr" translate="no">{"\"Sample n=42, p<0.001, age 24.3 ± 3.1 years\""}</bdi></p>
+
+<p><strong>出力：</strong> <bdi lang="en" dir="ltr" translate="no">{"42, 0.001, 24.3, 3.1."}</bdi></p>
+
+---
+
+<p><strong>入力：</strong> <bdi lang="en" dir="ltr" translate="no">{"\"Released v1.2.3 in 2024 with 10000 users\""}</bdi></p>
+
+<p><strong>出力：</strong> <bdi lang="en" dir="ltr" translate="no">{"2024 and 10000. \"v1.2.3\" is skipped because a letter touches it; the year is kept, since it is a number too."}</bdi></p>
+
+## よくある質問
+
+<details>
+<summary><strong>日付や電話番号は飛ばされますか？</strong></summary>
+
+いいえ。ばらばらになって出てきます。5/1/24 は 5、1、24 に、555-1234 は 555 と 1234 になります。先にテキストから消すか、最小値と最大値、種類のスイッチでリストを絞ってください。
+
+</details>
+
+<details>
+<summary><strong>指数表記はどう扱われますか？</strong></summary>
+
+「1.5e6」と「6.02E23」は 1 つの数として読みます。「1.5×10^6」はそうならず、1.5、10、6 に分かれます。
+
+</details>
+
+<details>
+<summary><strong>どの通貨を認識しますか？</strong></summary>
+
+数の前にあれば、$、€、£、¥、₹、₨、₩、₽、Rs、A$、C$、R$、CHF、kr、zł です。数の後ろにある場合や、USD のようなコードの場合は、数は残りますが、通貨なしで並びます。
+
+</details>
+
+<details>
+<summary><strong>桁区切りはどう扱われますか？</strong></summary>
+
+カンマは必ず桁区切り、ドットは必ず小数点として読みます。1,234.56 は 1234.56 になります。1.234,56 のようなヨーロッパ式の数は正しく読めないので、先に記号を入れ替えてください。
+
+</details>
+
+<details>
+<summary><strong>入力した内容はアップロードされますか？</strong></summary>
+
+いいえ。ブラウザー内で処理されます。
+
+</details>
+
+<details>
+<summary><strong>一部の数が出てこないのはなぜですか？</strong></summary>
+
+「重複を削除」をオフにしないかぎり、同じ数は 1 回しか並びません。文字とつながった数字（v2、A4）は、わざと飛ばしています。スイッチをオフにした種類も表示されません。
+
+</details>
+
+## ヒント
+
+- 抽出の前に、元の文章の小数の書き方を確かめましょう。1.234,56 の形なら、先にカンマとドットを入れ替えます。
+- 間違いの許されない抽出では、CSV の元の文字の列を使って、原文と照らし合わせましょう。
+- 金額のデータでは、合計を予想される額と比べましょう。1 つの抜けや重複で、合計は間違ってしまいます。
+- あとの分析をすっきりさせるには、種類を 1 つだけ（通貨、パーセントなど）オンにしましょう。
+- 平均や合計を出すなら、先に「重複を削除」をオフにしましょう。オンのままだと、同じ金額は 1 回しか数えられません。
+
+## 今すぐ試す
+
+<strong>[https://ztools.zaions.com/ja/number-extractor](https://ztools.zaions.com/ja/number-extractor)</strong>で数の抽出を開いて使います。
+
+[ツールを開く ↗](https://ztools.zaions.com/ja/number-extractor)
+
+---
+
+<small>最終更新：2026-12-26 · 執筆：ZTools チーム · [このページを GitHub で編集](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/ja/docusaurus-plugin-content-docs/current/tools/extractor/number-extractor.mdx)</small>

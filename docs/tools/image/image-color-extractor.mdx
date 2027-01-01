@@ -1,7 +1,7 @@
 ---
 id: image-color-extractor
 title: "Image Color Extractor — Pull a Palette from Any Photo"
-description: "Extract the dominant colour palette from any image. 5–20 swatches with hex, RGB, HSL. Free, in-browser, designer-friendly. Click a swatch to copy its value."
+description: "Extract the dominant colour palette from any image. Get 3–16 swatches, click one to copy its hex, or export all as CSS variables, JSON or PNG."
 sidebar_label: "Image Color Extractor"
 keywords:
   - "image color extractor"
@@ -9,17 +9,16 @@ keywords:
   - "dominant colour extractor"
   - "image to palette"
   - "css palette from image"
-  - "tailwind palette generator"
 last_update:
-  date: 2026-05-05
-  author: The ZTools team
+  date: 2026-12-27
+  author: "The ZTools team"
 ---
 
 import ToolCTA from '@site/src/components/ToolCTA';
 
 # Image Color Extractor
 
-An image colour extractor analyses a photograph and returns its dominant colour palette — a small set of representative swatches with hex, RGB, and HSL values — so designers, brand managers, and front-end developers can build interfaces, posters, and brand systems that match a reference image without eyeballing colour values. The ZTools Image Colour Extractor uses k-means clustering on a sampled pixel set to produce 5, 10, 15, or 20 swatches, lets you click any swatch to copy the value, exports the palette as JSON / CSS variables / Tailwind config / Adobe ASE, and runs entirely in the browser so even brand-confidential photos stay on your device.
+An image colour extractor analyses a photograph and returns its dominant colour palette — a small set of representative swatches with their colour values — so designers, brand managers, and front-end developers can build interfaces, posters, and brand systems that match a reference image without eyeballing colour values. The ZTools Image Colour Extractor samples up to about 16,000 pixels, groups them into 3 to 16 swatches with a median-cut or histogram method, copies the hex of any swatch you click, exports the palette as a hex list, CSS variables, JSON or a PNG, and runs entirely in the browser so even brand-confidential photos stay on your device.
 
 <ToolCTA href="https://ztools.zaions.com/image-color-extractor" toolName="Image Color Extractor" kind="browser" />
 
@@ -33,81 +32,81 @@ Marketing wants the site to "feel like" a chosen lifestyle photo. Extract the pa
 
 A poster for a sneaker drop should pull its accent colour from the sneaker. Extract, pick the cleanest swatch, apply.
 
-### Generating Tailwind / CSS variables
+### Generating CSS variables
 
-Front-end devs export the palette as Tailwind colour config or CSS variables — instant theme tokens for the build.
+Copy the palette as a :root block with --color-1, --color-2 and so on, paste it into your stylesheet, and rename the variables to suit your theme.
 
 ### Data visualisation matching imagery
 
-Charts and dashboards built on top of marketing pages look cohesive when the chart palette comes from the page hero. Extract, paste into the chart config.
+Charts and dashboards built on top of marketing pages look cohesive when the chart palette comes from the page hero. Extract, copy all the hex values, and paste them into the chart config.
 
 ## How it works
 
-1. **Upload image** — JPG, PNG, WebP, HEIC. Drag-and-drop or paste.
-2. **Pick palette size** — 5 swatches for hero accents; 10–20 for richer ranges. Larger palettes capture subtler tones.
-3. **Choose algorithm** — K-means (most representative), median cut (faster, fewer noisy swatches), dominant-only (returns the single most common colour).
-4. **Inspect swatches** — Hex, RGB, HSL, CIELAB, plus the percentage of the image each colour occupies.
-5. **Export** — JSON, CSS variables, Tailwind colour fragment, Adobe ASE, or copy individual swatches to clipboard.
+1. <strong>Upload image</strong> — Drop or pick a PNG, JPG, GIF or WebP of up to 25 MB.
+2. <strong>Pick palette size</strong> — It starts at 8 colours. Under Advanced settings, choose 3–16: about 5 for accents, more to catch subtler tones.
+3. <strong>Choose a method (optional)</strong> — Median cut (the default) averages groups of similar pixels for a balanced palette. Histogram picks the shades that appear most often.
+4. <strong>Inspect swatches</strong> — The main colour shows hex, RGB and HSL. Every swatch shows its hex and its share: how much of the picture is closer to it than to any other swatch. You can sort by share, hue or brightness.
+5. <strong>Export</strong> — Copy all hex values, CSS variables or JSON, or download the swatches as palette.png. Click a single swatch to copy its hex.
 
 ## Examples
 
-**Input:** Coffee shop hero photo, 5 swatches
+<strong>Input:</strong> A 200x100 image, left half red, right half white
 
-**Output:** #3B2A22 (espresso brown), #C9A98A (latte beige), #F1E7DA (foam), #1A120E (deep coffee), #DA7D45 (accent orange)
-
----
-
-**Input:** Beach sunset, 10 swatches
-
-**Output:** Pinks, oranges, purples, teals — dominant by warmth
+<strong>Output:</strong> #FF0000 at 50.0% and #FFFFFF at 50.0%
 
 ---
 
-**Input:** Product on white sweep, 5 swatches
+<strong>Input:</strong> The same image, Copy CSS variables
 
-**Output:** White, near-white, plus 3 product colours; ignore-near-white toggle helpful
+<strong>Output:</strong> :root \{ --color-1: #FF0000; /* 50.0% */ --color-2: #FFFFFF; /* 50.0% */ \}
+
+---
+
+<strong>Input:</strong> Product on white sweep, 5 swatches
+
+<strong>Output:</strong> Mostly whites and pale greys; crop close to the product first so its own colours show
 
 ## Frequently asked questions
 
 <details>
-<summary>**How many colours should I extract?**</summary>
+<summary><strong>How many colours should I extract?</strong></summary>
 
-5 for tight brand palettes, 10 for editorial layouts, 20 for data-viz palettes that need range. More than 20 usually over-fits to image noise.
-
-</details>
-
-<details>
-<summary>**K-means vs median-cut — which is better?**</summary>
-
-K-means produces colours that visually summarise the image; median-cut is faster and gives a cleaner, less noisy result. Try both on the same image — visual difference is often subtle.
+5 for tight brand palettes, 8–10 for editorial layouts, and up to the maximum of 16 when you need range, for example for charts.
 
 </details>
 
 <details>
-<summary>**Why are my swatches mostly grey?**</summary>
+<summary><strong>Median cut vs histogram — which is better?</strong></summary>
+
+Median cut gives a spread of colours that sums up the image, so small accents have a better chance to appear. Histogram lists the most common shades, which can be several versions of the same colour. Try both on the same image.
+
+</details>
+
+<details>
+<summary><strong>Why are my swatches mostly grey?</strong></summary>
 
 The image is desaturated or low-contrast. Extracting from a flat photo gives flat colours. Pick a more vibrant source if you need a punchy palette.
 
 </details>
 
 <details>
-<summary>**Can I exclude near-white or near-black backgrounds?**</summary>
+<summary><strong>Can I exclude near-white or near-black backgrounds?</strong></summary>
 
-Yes — the "ignore near-white / near-black" toggle skips pixels close to those extremes, leaving room for genuine product colours to surface.
-
-</details>
-
-<details>
-<summary>**Does it return WCAG-accessible pairs?**</summary>
-
-Not directly — but the palette includes lightness so you can pick contrast pairs manually. Check pairs in the Contrast Checker tool.
+No, only transparent pixels can be ignored. Crop the image first, or remove the background with the AI Background Remover and extract from the transparent PNG.
 
 </details>
 
 <details>
-<summary>**Will the photo be uploaded?**</summary>
+<summary><strong>Does it return WCAG-accessible pairs?</strong></summary>
 
-No. K-means runs in your browser. Brand photos stay on-device.
+Not directly — but you can sort by luminance to see the lightest and darkest colours, then check a pair in the Color Contrast Checker.
+
+</details>
+
+<details>
+<summary><strong>Will the photo be uploaded?</strong></summary>
+
+No. The colours are worked out in your browser. Brand photos stay on-device.
 
 </details>
 
@@ -115,16 +114,16 @@ No. K-means runs in your browser. Brand photos stay on-device.
 
 - Crop to the area of interest before extracting — otherwise dominant background colours dominate the palette.
 - Pick a 5-swatch palette for site theming; rebuild every 6 months as imagery evolves.
-- Export to Tailwind config to land the palette directly in the design system.
+- Use Copy CSS variables to bring the palette straight into your stylesheet.
 - Run extraction on multiple representative photos and merge the top swatches for a brand-wide palette.
 - Store the original photo + the JSON palette together so future designers know the provenance.
 
 ## Try it now
 
-Open Image Color Extractor at **[https://ztools.zaions.com/image-color-extractor](https://ztools.zaions.com/image-color-extractor)** to use the tool.
+Open Image Color Extractor at <strong>[https://ztools.zaions.com/image-color-extractor](https://ztools.zaions.com/image-color-extractor)</strong> to use the tool.
 
 [Open the tool ↗](https://ztools.zaions.com/image-color-extractor)
 
 ---
 
-*Last updated: 2026-05-05 · Author: The ZTools team · [Edit this page on GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/docs/tools/image/image-color-extractor.mdx)*
+<small>Last updated: 2026-12-27 · Author: The ZTools team · [Edit this page on GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/docs/tools/image/image-color-extractor.mdx)</small>

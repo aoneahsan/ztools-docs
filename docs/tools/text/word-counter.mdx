@@ -1,27 +1,26 @@
 ---
 id: word-counter
 title: "Word Counter — Words, Characters, Sentences, Reading Time"
-description: "Count words, characters (with/without spaces), sentences, paragraphs, reading time. Live as you type. Supports CJK, RTL, emoji. Paste an essay to check it."
+description: "Count words, characters with and without spaces, sentences and paragraphs as you type. See reading time, speaking time, readability scores and keyword density."
 sidebar_label: "Word Counter"
 keywords:
   - "word counter"
   - "character counter"
   - "reading time calculator"
-  - "twitter character counter"
   - "sentence counter"
   - "paragraph counter"
   - "wc online"
   - "count words online"
 last_update:
-  date: 2026-05-05
-  author: The ZTools team
+  date: 2026-12-27
+  author: "The ZTools team"
 ---
 
 import ToolCTA from '@site/src/components/ToolCTA';
 
 # Word Counter
 
-A word counter measures the length of a piece of writing along multiple axes — word count, character count (with and without spaces), sentence count, paragraph count, and estimated reading time. The ZTools Word Counter does all of this live as you type, with proper Unicode handling for CJK languages (where words aren't space-separated), RTL scripts, and emoji (which often count as multiple bytes but one visual character). Reading time is computed at the standard 250 words per minute (English silent reading); CJK uses 400 characters per minute. Useful for SEO copy, social-media post limits, academic essays, and anywhere a precise length matters.
+A word counter measures the length of a piece of writing along multiple axes — word count, character count (with and without spaces), sentence count, paragraph count, and estimated reading time. The ZTools Word Counter does all of this live as you type, and counts characters the way you see them, so an emoji or an accented letter is one character. Reading time starts at 200 words per minute and speaking time at 150, and you can change both. It also shows readability scores and the words you use most. Words are split at spaces; Chinese, Japanese and Thai have none, so your browser's own dictionary cuts those texts into words. Useful for SEO copy, social-media post limits, academic essays, and anywhere a precise length matters.
 
 <ToolCTA href="https://ztools.zaions.com/word-counter" toolName="Word Counter" kind="browser" />
 
@@ -29,97 +28,97 @@ A word counter measures the length of a piece of writing along multiple axes —
 
 ### Hitting a word count for an essay or article
 
-Type or paste the draft, watch the count update live. Far less distracting than your word processor's status bar, especially when collaborating in a plain-text editor or markdown source. Set the target (e.g., 1500 words) and the meter shows progress as a bar.
+Type or paste the draft, watch the count update live. Far less distracting than your word processor's status bar, especially when collaborating in a plain-text editor or markdown source. Copy report gives you all the figures to keep with the draft.
 
 ### Fitting a tweet, LinkedIn post, or SMS within character limits
 
-Twitter is 280 chars, LinkedIn 3,000, SMS 160. Each platform counts differently — Twitter uses Unicode "weighted character count" where emoji are 2, URLs are 23. Our tool offers a "Twitter mode" that mirrors this exactly so you don't over-shoot at publish time.
+X (Twitter) allows 280 characters, LinkedIn 3,000, SMS 160. Paste the draft and read the character count. X counts an emoji as 2 and any link as 23, and this tool counts characters as you see them, so leave some room if your post has either.
 
 ### Calculating reading time for blog posts
 
-Reading time is the polite "12 min read" badge at the top of articles. Our calculator uses the empirically standard 250 wpm; toggle to 200 wpm for technical content (denser, slower) or 300 wpm for casual blogs.
+Reading time is the polite "12 min read" badge at the top of articles. The estimate starts at 200 words per minute. In Advanced settings you can set anything from 100 to 400, lower for technical posts and higher for light ones.
 
 ### Auditing meta descriptions and SEO copy
 
-Google truncates meta descriptions at ~155 characters, page titles at ~60. Paste your draft; the counter shows you exactly where the cut will be and renders a Google-style preview so you can see how it will look in search results.
+Google truncates meta descriptions at ~155 characters, page titles at ~60. Paste your draft and check the character count against those figures. The keyword density list shows which words you repeat most.
 
 ## How it works
 
-1. **Type or paste your text** — No size limit on modern desktops; up to ~10 MB before performance degrades. The textarea handles RTL languages with correct visual direction.
-2. **Counts update live** — A `useEffect` debounced at 50ms recomputes all metrics on input change. For most documents this is imperceptible.
-3. **Word count uses regex `\\S+` (non-whitespace runs)** — Matches the GNU `wc -w` definition — sequences of non-whitespace characters separated by whitespace. CJK falls back to character count because there are no spaces.
-4. **Sentence count uses sentence-ending punctuation** — Matches `[.!?]+` followed by space or end-of-text. Won't over-count abbreviations like "Dr." in most cases (uses a small heuristic blacklist).
-5. **Reading time is `(wordCount / wpm)` minutes** — Default 250 wpm (English silent reading). Adjustable. For CJK text the formula is `(charCount / 400)` minutes, the empirically observed Chinese reading rate.
+1. <strong>Type or paste your text</strong> — There is no set limit on length, though a very long text can slow the page down. Load sample fills the box if you want to try it first.
+2. <strong>Counts update live</strong> — Every figure is worked out again each time the text changes. There is no button to press.
+3. <strong>Word count splits the text at spaces</strong> — Matches the GNU `wc -w` definition — sequences of non-whitespace characters separated by whitespace. Chinese, Japanese, Thai, Lao, Khmer and Burmese have no spaces, so there the browser's word dictionary (`Intl.Segmenter`) finds the words.
+4. <strong>Sentence count uses sentence-ending punctuation</strong> — Each run of `.`, `!`, `?` or `…` counts as one sentence end. Abbreviations such as "Dr." count too, so a text full of them shows too many sentences.
+5. <strong>Reading time is `(wordCount / wpm)` minutes</strong> — The default is 200 words per minute, adjustable from 100 to 400 in Advanced settings. Speaking time works the same way and starts at 150.
 
 ## Examples
 
-**Input:** "The quick brown fox jumps over the lazy dog."
+<strong>Input:</strong> "The quick brown fox jumps over the lazy dog."
 
-**Output:** Words: 9, Chars: 44, Chars no spaces: 36, Sentences: 1, Reading time: &lt;1 min.
+<strong>Output:</strong> Words: 9, Chars: 44, Chars no spaces: 36, Sentences: 1, Reading time: 3 sec.
 
 ---
 
-**Input:** "今天的天气真好" (Chinese)
+<strong>Input:</strong> "今天的天气真好" (Chinese)
 
-**Output:** Chars: 7 (CJK), Reading time: &lt;1 min at 400 cpm.
+<strong>Output:</strong> Chars: 7, Words: 4, Reading time: 1 sec.
 
 ## Frequently asked questions
 
 <details>
-<summary>**How are words counted?**</summary>
+<summary><strong>How are words counted?</strong></summary>
 
 Sequences of non-whitespace characters (`\\S+`). "It's" is one word, "state-of-the-art" is one word, "U.S.A." is one word. This matches the GNU `wc -w` and Microsoft Word definitions, which is what most editors and grading systems use.
 
 </details>
 
 <details>
-<summary>**Why does my emoji count as multiple characters?**</summary>
+<summary><strong>How are emoji counted?</strong></summary>
 
-In default mode, we count Unicode code points — so most emoji are 1 char, but compound emoji (👨‍👩‍👧 — 5 code points joined with ZWJ) count as 5. Toggle "grapheme mode" to count user-perceived characters; that compound family becomes 1.
-
-</details>
-
-<details>
-<summary>**How accurate is the reading time?**</summary>
-
-For English prose at 250 wpm, accurate within ±20% for most readers. Technical content reads slower (180 wpm), light fiction faster (300+ wpm). Our toggle lets you pick the rate.
+As one character each, the way you see them. Even a compound emoji (👨‍👩‍👧, five code points joined together) counts as 1. Programming languages and some websites count the parts, so their number can be higher.
 
 </details>
 
 <details>
-<summary>**Does this work for non-English text?**</summary>
+<summary><strong>How accurate is the reading time?</strong></summary>
 
-Yes. RTL (Arabic, Hebrew) renders correctly. CJK falls back to character count for words because spaces don't exist. Mixed-script text counts proportionally.
-
-</details>
-
-<details>
-<summary>**How does Twitter count characters?**</summary>
-
-Twitter uses a "weighted character count" where most emoji = 2 chars, URLs = always 23 chars (regardless of length, due to t.co shortening). Toggle Twitter mode to count this way.
+It is an estimate: your word count divided by a reading speed, 200 words per minute unless you change it. People read dense technical text more slowly and light fiction faster, so set the speed that fits your readers.
 
 </details>
 
 <details>
-<summary>**Is my text saved?**</summary>
+<summary><strong>Does this work for non-English text?</strong></summary>
 
-No. Counting is real-time JavaScript on your local device. Refresh the page and your text is gone — that is intentional. For drafts, copy to a notes app.
+Characters, lines and paragraphs count correctly in any script, and words do in any language that puts spaces between them, including Arabic and Hebrew. Chinese, Japanese and Thai have no spaces, so your browser's dictionary finds the words; browsers can split a phrase differently, so go by the character count when you need an exact figure. Syllables and readability scores are made for English.
+
+</details>
+
+<details>
+<summary><strong>How does Twitter count characters?</strong></summary>
+
+Twitter uses a "weighted character count" where most emoji = 2 chars, URLs = always 23 chars (regardless of length, due to t.co shortening). This tool has no such mode: it counts an emoji as 1 and a link at its full length.
+
+</details>
+
+<details>
+<summary><strong>Is my text saved?</strong></summary>
+
+No. Counting happens in your browser, and a refresh clears the box. The one exception is yours to choose: Share makes a link that contains your text, so anyone with the link can read it.
 
 </details>
 
 ## Tips
 
-- For SEO, target 1,500–2,500 words for most blog posts (the median first-page Google result is around 1,800).
-- Twitter mode is essential for compose tools — the default character counter undercounts emoji-heavy posts.
-- Use the "Reading time at 200 wpm" mode for technical or academic content; 250 wpm overestimates for dense material.
+- For a blog post, let the subject set the length. Google says it has no preferred word count.
+- For a post on X, add 1 for every emoji, because X counts each as 2 characters.
+- For technical or academic text, lower the reading speed in Advanced settings; the default can promise too short a read.
 - Pair with our Lorem Ipsum generator: generate exactly N words of placeholder, paste here to verify.
 
 ## Try it now
 
-Open Word Counter at **[https://ztools.zaions.com/word-counter](https://ztools.zaions.com/word-counter)** to use the tool.
+Open Word Counter at <strong>[https://ztools.zaions.com/word-counter](https://ztools.zaions.com/word-counter)</strong> to use the tool.
 
 [Open the tool ↗](https://ztools.zaions.com/word-counter)
 
 ---
 
-*Last updated: 2026-05-05 · Author: The ZTools team · [Edit this page on GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/docs/tools/text/word-counter.mdx)*
+<small>Last updated: 2026-12-27 · Author: The ZTools team · [Edit this page on GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/docs/tools/text/word-counter.mdx)</small>

@@ -1,0 +1,134 @@
+---
+id: utf8-to-binary
+title: "UTF-8→2 進数変換 — 文字コードをビット単位で見る"
+description: "UTF-8 のテキストを 2 進数（0 と 1）に変換。すべてのバイトの 8 ビットを、必要なら 1 行 4、8、16 バイトで表示。元に戻すこともできます。"
+sidebar_label: "UTF-8→2 進数変換"
+keywords:
+  - "utf-8 to binary"
+  - "text to binary unicode"
+  - "utf8 bit-level"
+  - "unicode binary view"
+  - "free binary encoder"
+  - "variable-width encoding demo"
+last_update:
+  date: 2026-12-26
+  author: "ZTools チーム"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# UTF-8→2 進数変換
+
+UTF-8→2 進数変換は、テキストの文字を UTF-8 で表している 0 と 1 を見せるツールです。文字によって長さが変わる符号化のしくみを教える、バイトの境目の問題を調べる、マニア好みのポスターや謎解きのヒントを作る、といった場面で役立ちます。ZTools の UTF-8→2 進数変換は、Unicode のすべてに対応し、1 バイトを 8 ビットで書き、4、8、16 バイトごとに改行でき、同じページで 2 進数をテキストに戻せます。
+
+<ToolCTA href="https://ztools.zaions.com/utf8-to-binary" toolName="UTF-8→2 進数変換" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"UTF-8 は、複数バイトの文字をどう示しますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"先頭のビットが長さを表します。0xxxxxxx = 1 バイト（ASCII）、110xxxxx = 2 バイト（後続の 10xxxxxx が 1 つ）、1110xxxx = 3 バイト、11110xxx = 4 バイトです。後続のバイトは、必ず 10 で始まります。\"}},{\"@type\":\"Question\",\"name\":\"先頭のバイトと後続のバイトはどう見分けますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"最初の 2 ビットを見てください。10 で始まるバイトは文字の続きで、それ以外は文字の始まりです。1 行に 1 バイトにすると、見やすくなります。\"}},{\"@type\":\"Question\",\"name\":\"区切りのない 2 進数にできますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"はい。バイトの区切りを「なし」にし、まとまりの大きさをオフのままにすると、0 と 1 がひと続きになります。\"}},{\"@type\":\"Question\",\"name\":\"後続のバイトの数が間違っているとどうなりますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"デコードせず、有効な UTF-8 のテキストではないと表示します。ビットの数が 8 の倍数かどうかも確かめます。\"}},{\"@type\":\"Question\",\"name\":\"絵文字は必ず 4 バイトですか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"多くはそうです。古い記号（♥、☀）には 3 バイトで済むものがあり、旗のように複数の部分でできた絵文字は 8 バイト以上になります。\"}},{\"@type\":\"Question\",\"name\":\"「2 進数テキスト変換」とはどう違いますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"普通の UTF-8 なら、どちらも同じビットになります。このツールは 4、8、16 バイトごとに改行でき、「2 進数テキスト変換」では Unicode コードポイントと好きな区切り文字も使えます。\"}}]}"}</script>
+</head>
+
+## 使いどころ
+
+### 可変長の符号化を教える
+
+UTF-8 の先頭バイトのパターンを見せましょう。0xxxxxxx（1 バイト）、110xxxxx 10xxxxxx（2 バイト）、1110xxxx 10xxxxxx 10xxxxxx（3 バイト）などです。ビットの並びで、具体的に理解できます。
+
+### 学習用の謎解きを作る
+
+謎に 2 進数の文字列を出し、UTF-8 を知らないと解けないようにします。ASCII だけの 2 進数より、奥が深くなります。
+
+### バイトの境目の調査
+
+ビット列のプロトコルに UTF-8 の断片が入っているとき。そのビットをここで表示されるものと比べると、テキストがどこから始まるかがわかります。
+
+### マニア好みのアート
+
+名言を 0 と 1 で書いたポスター。変換し、体裁を整えて、印刷しましょう。
+
+## 仕組み
+
+1. <strong>テキストを貼り付ける</strong>：Unicode のテキストです。ラテン文字、中国語、日本語、韓国語、絵文字を使えます。
+2. <strong>UTF-8 にエンコードする</strong>：コードポイントごとに、UTF-8 の規則で 1〜4 バイトになります。
+3. <strong>ビットの書式を決める</strong>：1 バイトは 8 ビットで書かれます。区切りは、スペース（標準）、改行、なしのどれかです。スイッチで、バイトごとに先頭に 0b を付けられます。
+4. <strong>1 行の長さを決める</strong>：「詳細設定」の「まとまりの大きさ」で、4、8、16 バイトごとに改行できます。
+5. <strong>コピーまたはデコードする</strong>：ビットをコピーするか、.txt ファイルでダウンロードします。入れ替えの矢印を押すと、入力に移ってテキストに戻ります。
+
+## 例
+
+<p><strong>入力：</strong> <bdi lang="en" dir="ltr" translate="no">{"Hi (UTF-8 → binary)"}</bdi></p>
+
+<p><strong>出力：</strong> <bdi lang="en" dir="ltr" translate="no">{"01001000 01101001"}</bdi></p>
+
+---
+
+<p><strong>入力：</strong> <bdi lang="en" dir="ltr" translate="no">{"€ (UTF-8 → binary)"}</bdi></p>
+
+<p><strong>出力：</strong> <bdi lang="en" dir="ltr" translate="no">{"11100010 10000010 10101100 — leading 1110 indicates 3-byte sequence"}</bdi></p>
+
+---
+
+<p><strong>入力：</strong> <bdi lang="en" dir="ltr" translate="no">{"🚀 (UTF-8 → binary)"}</bdi></p>
+
+<p><strong>出力：</strong> <bdi lang="en" dir="ltr" translate="no">{"11110000 10011111 10011010 10000000 — leading 11110 indicates 4-byte sequence"}</bdi></p>
+
+## よくある質問
+
+<details>
+<summary><strong>UTF-8 は、複数バイトの文字をどう示しますか？</strong></summary>
+
+先頭のビットが長さを表します。`0xxxxxxx` = 1 バイト（ASCII）、`110xxxxx` = 2 バイト（後続の `10xxxxxx` が 1 つ）、`1110xxxx` = 3 バイト、`11110xxx` = 4 バイトです。後続のバイトは、必ず `10` で始まります。
+
+</details>
+
+<details>
+<summary><strong>先頭のバイトと後続のバイトはどう見分けますか？</strong></summary>
+
+最初の 2 ビットを見てください。10 で始まるバイトは文字の続きで、それ以外は文字の始まりです。1 行に 1 バイトにすると、見やすくなります。
+
+</details>
+
+<details>
+<summary><strong>区切りのない 2 進数にできますか？</strong></summary>
+
+はい。バイトの区切りを「なし」にし、まとまりの大きさをオフのままにすると、0 と 1 がひと続きになります。
+
+</details>
+
+<details>
+<summary><strong>後続のバイトの数が間違っているとどうなりますか？</strong></summary>
+
+デコードせず、有効な UTF-8 のテキストではないと表示します。ビットの数が 8 の倍数かどうかも確かめます。
+
+</details>
+
+<details>
+<summary><strong>絵文字は必ず 4 バイトですか？</strong></summary>
+
+多くはそうです。古い記号（♥、☀）には 3 バイトで済むものがあり、旗のように複数の部分でできた絵文字は 8 バイト以上になります。
+
+</details>
+
+<details>
+<summary><strong>「2 進数テキスト変換」とはどう違いますか？</strong></summary>
+
+普通の UTF-8 なら、どちらも同じビットになります。このツールは 4、8、16 バイトごとに改行でき、「2 進数テキスト変換」では Unicode コードポイントと好きな区切り文字も使えます。
+
+</details>
+
+## ヒント
+
+- 授業では 1 行に 1 バイトにして、10 で始まる行すべてに生徒に印を付けてもらいましょう。
+- マニア好みのポスターでは、区切りなしにすると 1 行に多くの文字が入ります。
+- 元に戻して、ビットの並びに間違いがないことを確かめましょう。
+- 情報を隠す技術（ステガノグラフィ）の研究では、バイトを丸ごと保ちましょう。1 ビット失うと以降がすべてずれ、テキストに戻せなくなります。
+- もっと短くしたいときは、「UTF-8→16 進数変換」なら、同じバイトを 2 文字ずつで表せます。
+
+## 今すぐ試す
+
+<strong>[https://ztools.zaions.com/ja/utf8-to-binary](https://ztools.zaions.com/ja/utf8-to-binary)</strong>でUTF-8→2 進数変換を開いて使います。
+
+[ツールを開く ↗](https://ztools.zaions.com/ja/utf8-to-binary)
+
+---
+
+<small>最終更新：2026-12-26 · 執筆：ZTools チーム · [このページを GitHub で編集](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/ja/docusaurus-plugin-content-docs/current/tools/encoding/utf8-to-binary.mdx)</small>

@@ -1,0 +1,142 @@
+---
+id: bcrypt-generator
+title: "Bcrypt 生成 — パスワード 1 件からリスト全体までハッシュ化"
+description: "4～16 ラウンドのソルトコストで bcrypt ハッシュを生成。1 行に 1 件のリストもまとめて処理し、結果を 1 件ずつ検証して CSV に書き出せます。ブラウザー内で動作します。"
+sidebar_label: "Bcrypt 生成"
+keywords:
+  - "bcrypt generator"
+  - "bcrypt hash online"
+  - "bcrypt password hash"
+  - "bcrypt hash list"
+  - "bcrypt salt rounds"
+  - "password hash generator"
+  - "bcrypt cost factor"
+  - "hash password online"
+last_update:
+  date: 2026-12-27
+  author: "ZTools チーム"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# Bcrypt 生成
+
+Bcrypt 生成は、パスワードや文字列を bcrypt ハッシュに変えるツールです。bcrypt ハッシュは、わざと計算を遅くし、ソルトを加えた一方向の値で、データベースが盗まれてもパスワードに戻せないように設計されています。ZTools の Bcrypt 生成は、bcryptjs をすべてブラウザー内で動かします。4～16 ラウンドのソルトコストを選び、1 つの文字列、または 1 行に 1 件のリストをハッシュ化し、新しいハッシュを元のテキストと照合して、結果を CSV に書き出せます。bcrypt は毎回新しいランダムなソルトを作るので、同じパスワードを 2 回ハッシュ化すると違うハッシュが 2 つでき、どちらも検証に通ります。これは不具合ではなく、このアルゴリズムのねらいです。入力した内容がアップロードされたり、ログに記録されたりすることはありません。
+
+<ToolCTA href="https://ztools.zaions.com/bcrypt" toolName="Bcrypt 生成" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"パスワードはどこかに送信されますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"いいえ。bcryptjs はページに組み込まれていて、ブラウザー内で動作します。テキストはアップロードされません。ハッシュを生成しながらブラウザーのネットワークタブを開けば、確かめられます。\"}},{\"@type\":\"Question\",\"name\":\"同じパスワードなのに、毎回違うハッシュになるのはなぜですか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"bcrypt はハッシュごとに新しいランダムなソルトを作り、出力の文字列の中に保存するからです。1 つのパスワードから作った 2 つのハッシュは違っていても、どちらも正しく検証されます。同じハッシュができる方式では、漏えいしたデータベースの中で、使い回されたパスワードを攻撃者に見つけられてしまいます。\"}},{\"@type\":\"Question\",\"name\":\"コスト係数はいくつにすべきですか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"攻撃者にとってハッシュ化が遅くなるほど高く、ログイン処理が素早く応答できるほど低い値です。このページでは、本番環境に 10～12 を勧めています。適切な値はサーバーの速さによるので、自分のサーバーで試してください。\"}},{\"@type\":\"Question\",\"name\":\"ハッシュから元のパスワードを取り戻せますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"いいえ。bcrypt は、もともと一方向になるように設計されています。パスワードの候補を確かめる方法は、自分のコードか、このページの「ハッシュを照合」で、ハッシュと比べることだけです。\"}},{\"@type\":\"Question\",\"name\":\"本番で使っている本物のパスワードを、ここでハッシュ化してもよいですか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"テストや開発用の値をハッシュ化してください。実際に使っているパスワードは、そのパスワードを使うサービスにだけ入力すべきです。このページでの扱いに関係なく、どのサイトのどの入力欄にも当てはまる心がけです。\"}},{\"@type\":\"Question\",\"name\":\"bcrypt には、パスワードの長さの制限がありますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"はい。bcrypt が見るのは入力のおよそ最初の 72 バイトだけなので、それより後のテキストはハッシュに影響しません。一般的なパスワードではなく、長い文字列をハッシュ化する場合には注意が必要です。\"}},{\"@type\":\"Question\",\"name\":\"SHA-256 のハッシュとは、何が違いますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"SHA-256 は、高速な汎用のハッシュです。パスワードでは、速いことが弱点になります。総当たりの推測が安くすんでしまうからです。bcrypt は、わざと遅くし、ソルトを加えています。チェックサムや完全性の確認には「ハッシュ生成」を、パスワードには bcrypt を使ってください。\"}}]}"}</script>
+</head>
+
+## 使いどころ
+
+### 開発用やテスト用のデータベースに初期データを入れる
+
+アプリケーションが保存するのはパスワードではなく bcrypt ハッシュなので、初期データのファイルには本物のハッシュが必要です。アプリケーションと同じコストでテスト用アカウントごとに 1 つずつ生成し、テストデータに貼り付ければ、ユーザーを作るためにアプリを動かさなくても、手元でログインの流れを試せます。
+
+### ソルト付きのハッシュのふるまいを見る
+
+同じテキストを 2、3 回ハッシュ化して行を比べると、ハッシュは毎回違うのに、「検証」はどれも元のテキストと一致すると示します。ログインで bcrypt.compare を使わなければならず、2 つのハッシュの文字列を比べてはいけない理由が、新しい開発者にもわかります。
+
+### アプリケーションのコスト係数を選ぶ
+
+コストは計算の重さを決める値です。ラウンドを 1 つ増やすごとに、ハッシュの計算時間はおよそ 2 倍になります。攻撃者にとっても、自分のログイン処理にとっても同じです。いくつかのコストで生成すると、待ち時間が延びるのを体感できます。このツールが表示するのは速度と安全性の目安で、ミリ秒の時間ではありません。最終的な値は、自分のサーバーで測って決めてください。
+
+### アカウントの一覧を移行する
+
+一括モードは 1 行に 1 つの文字列を受け取り、それぞれのハッシュを返します。移行や研修のための仮のログイン情報を、一度に用意できます。何行貼り付けても、結果の表には一括分がすべて残ります。
+
+## 仕組み
+
+1. <strong>ソルトコストを決める</strong>：ラウンドのスライダーを 4～16 の間で動かします。最初は 10 で、選んだ値の速度と安全性が表示されます。
+2. <strong>ハッシュ化する内容を入力する</strong>：「1 件のハッシュ」に 1 つの文字列を入力するか貼り付けます。複数の文字列は、「一括ハッシュ」に 1 行に 1 件ずつ入力します。
+3. <strong>生成する</strong>：「ハッシュを生成」または「一括生成」を押します。bcryptjs がブラウザー内で動き、完全な bcrypt ハッシュの文字列を返します。中には、ダイジェストと一緒に、アルゴリズムのバージョン、コスト、ランダムなソルトが入っています。
+4. <strong>結果をコピーする</strong>：生成したハッシュは、初期データのファイル、テストデータ、データベースのレコードにそのままコピーできます。結果は元のテキストと並んで 1 行ずつ表示されます。「CSV を書き出す」を使うと、元のテキストも含めてすべて保存されます。
+5. <strong>行を検証する</strong>：結果の横の「検証」を押すと、そのハッシュと元のテキストに対して bcrypt.compare が実行されます。ほかで作ったハッシュには、「ハッシュを照合」を使ってください。
+
+## 例
+
+<p><strong>入力：</strong> <bdi lang="en" dir="ltr" translate="no">{"Text: \"correct horse battery staple\" · Cost: 10"}</bdi></p>
+
+<p><strong>出力：</strong> <bdi lang="en" dir="ltr" translate="no">{"$2b$10$… — a 60-character bcrypt string beginning with the version and cost."}</bdi></p>
+
+---
+
+<p><strong>入力：</strong> <bdi lang="en" dir="ltr" translate="no">{"The same password hashed twice at the same cost"}</bdi></p>
+
+<p><strong>出力：</strong> <bdi lang="en" dir="ltr" translate="no">{"Two completely different hashes — and both verify against that password."}</bdi></p>
+
+---
+
+<p><strong>入力：</strong> <bdi lang="en" dir="ltr" translate="no">{"Batch: three lines, one password each · Cost: 10"}</bdi></p>
+
+<p><strong>出力：</strong> <bdi lang="en" dir="ltr" translate="no">{"Three rows, each with its text, its own hash, and the number of rounds."}</bdi></p>
+
+## よくある質問
+
+<details>
+<summary><strong>パスワードはどこかに送信されますか？</strong></summary>
+
+いいえ。bcryptjs はページに組み込まれていて、ブラウザー内で動作します。テキストはアップロードされません。ハッシュを生成しながらブラウザーのネットワークタブを開けば、確かめられます。
+
+</details>
+
+<details>
+<summary><strong>同じパスワードなのに、毎回違うハッシュになるのはなぜですか？</strong></summary>
+
+bcrypt はハッシュごとに新しいランダムなソルトを作り、出力の文字列の中に保存するからです。1 つのパスワードから作った 2 つのハッシュは違っていても、どちらも正しく検証されます。同じハッシュができる方式では、漏えいしたデータベースの中で、使い回されたパスワードを攻撃者に見つけられてしまいます。
+
+</details>
+
+<details>
+<summary><strong>コスト係数はいくつにすべきですか？</strong></summary>
+
+攻撃者にとってハッシュ化が遅くなるほど高く、ログイン処理が素早く応答できるほど低い値です。このページでは、本番環境に 10～12 を勧めています。適切な値はサーバーの速さによるので、自分のサーバーで試してください。
+
+</details>
+
+<details>
+<summary><strong>ハッシュから元のパスワードを取り戻せますか？</strong></summary>
+
+いいえ。bcrypt は、もともと一方向になるように設計されています。パスワードの候補を確かめる方法は、自分のコードか、このページの「ハッシュを照合」で、ハッシュと比べることだけです。
+
+</details>
+
+<details>
+<summary><strong>本番で使っている本物のパスワードを、ここでハッシュ化してもよいですか？</strong></summary>
+
+テストや開発用の値をハッシュ化してください。実際に使っているパスワードは、そのパスワードを使うサービスにだけ入力すべきです。このページでの扱いに関係なく、どのサイトのどの入力欄にも当てはまる心がけです。
+
+</details>
+
+<details>
+<summary><strong>bcrypt には、パスワードの長さの制限がありますか？</strong></summary>
+
+はい。bcrypt が見るのは入力のおよそ最初の 72 バイトだけなので、それより後のテキストはハッシュに影響しません。一般的なパスワードではなく、長い文字列をハッシュ化する場合には注意が必要です。
+
+</details>
+
+<details>
+<summary><strong>SHA-256 のハッシュとは、何が違いますか？</strong></summary>
+
+SHA-256 は、高速な汎用のハッシュです。パスワードでは、速いことが弱点になります。総当たりの推測が安くすんでしまうからです。bcrypt は、わざと遅くし、ソルトを加えています。チェックサムや完全性の確認には「ハッシュ生成」を、パスワードには bcrypt を使ってください。
+
+</details>
+
+## ヒント
+
+- コストはハッシュの中に保存されるので、既存のパスワードを使えなくすることなく、新しいパスワードのコストを上げられます。既存のユーザーは、次にログインに成功したときに、新しいコストでハッシュ化し直しましょう。
+- 「一括ハッシュ」でテスト用アカウントをまとめて用意し、次を作る前に「CSV を書き出す」で保存しましょう。新しいハッシュを作ると、最新の 20 件より古い行は消えていきます。
+- データベースのハッシュが検証に通らないときは、一緒にコピーされた空白がないかを確かめましょう。末尾に改行が 1 つあるだけで通らなくなります。
+- 生成する前に、スライダーをアプリケーションのコストに合わせましょう。ページを開くたびに 10 に戻ります。
+
+## 今すぐ試す
+
+<strong>[https://ztools.zaions.com/ja/bcrypt](https://ztools.zaions.com/ja/bcrypt)</strong>でBcrypt 生成を開いて使います。
+
+[ツールを開く ↗](https://ztools.zaions.com/ja/bcrypt)
+
+---
+
+<small>最終更新：2026-12-27 · 執筆：ZTools チーム · [このページを GitHub で編集](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/ja/docusaurus-plugin-content-docs/current/tools/developer/bcrypt-generator.mdx)</small>

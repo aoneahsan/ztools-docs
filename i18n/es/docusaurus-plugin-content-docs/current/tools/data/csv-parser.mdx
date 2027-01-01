@@ -1,0 +1,133 @@
+---
+id: csv-parser
+title: "Analizador de CSV: lee un CSV como tabla, JSON o arreglos"
+description: "Convierte un CSV pegado en tabla, objetos JSON o arreglos. Delimitadores propios, fila de encabezado, campos entre comillas y lista de errores. Gratis."
+sidebar_label: "Analizador de CSV"
+keywords:
+  - "csv parser"
+  - "csv viewer"
+  - "parse csv online"
+  - "csv to table"
+  - "csv reader"
+  - "csv inspector"
+  - "free csv tool"
+last_update:
+  date: 2026-12-26
+  author: "El equipo de ZTools"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# Analizador de CSV
+
+Un analizador de CSV lee valores separados por comas y los convierte en filas y columnas, con todas las complicaciones de los CSV reales: otros delimitadores, campos entre comillas que contienen comas, comillas escapadas y filas con columnas de más o de menos. El Analizador de CSV de ZTools trabaja en tu navegador con el texto que pegas. Detecta solo el delimitador (coma, tabulación, punto y coma, barra vertical), usa la primera fila como encabezado, cuenta las filas cuyo ancho no coincide y muestra el resultado como tabla, como objetos JSON o como arreglos simples, listo para copiar o descargar como JSON.
+
+<ToolCTA href="https://ztools.zaions.com/csv-parser" toolName="Analizador de CSV" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"¿Por qué mis campos se separan mal?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Lo más frecuente: el campo contiene el delimitador pero no está entre comillas, o contiene un salto de línea. El CSV de RFC-4180 exige que los campos con delimitador, salto de línea o comillas vayan entre comillas dobles; comprueba si el archivo de origen cumple esa regla.\"}},{\"@type\":\"Question\",\"name\":\"¿Cómo trata las comillas dentro de campos entre comillas?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Según RFC 4180, una comilla doble literal dentro de un campo entre comillas se escribe como dos comillas dobles (\\\"\\\" → \\\"). El analizador lo resuelve; si el origen escapa con barra inversa (\\\\\\\"), no es estándar y puede leerse mal.\"}},{\"@type\":\"Question\",\"name\":\"¿Puede con archivos de millones de filas?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"No hay límite de filas, pero todo se guarda en la memoria de tu navegador, así que un archivo muy grande se vuelve lento. La página dibuja solo las primeras 300 filas para ir rápido. Para millones de filas, usa un analizador por flujo o una herramienta de importación de bases de datos.\"}},{\"@type\":\"Question\",\"name\":\"¿Y si mi CSV usa un delimitador poco habitual?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Cambia la detección automática: elige coma, tabulación, punto y coma, barra vertical o “personalizado” y escribe el delimitador. Los delimitadores de un solo carácter funcionan sin problema; los de varios necesitan una preparación previa.\"}},{\"@type\":\"Question\",\"name\":\"¿Admite BOM (marca de orden de bytes)?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Sí. Se quita un BOM de UTF-8 al principio del texto. Si no, quedaría un carácter invisible dentro del nombre de la primera columna.\"}}]}"}</script>
+</head>
+
+## Casos de uso
+
+### Ver rápido un CSV sin abrir Excel
+
+Pega una exportación y mira sus columnas, su número de filas y las primeras 300 en una tabla. No hay hoja de cálculo que abrir ni nada cambia de formato al entrar: cada valor se queda exactamente como texto.
+
+### Validar un CSV antes de importarlo a una base de datos
+
+Confirma el número de filas, el de columnas y los nombres del encabezado, y mira la insignia de filas “irregulares”. Detecta el clásico “el proveedor nos mandó un CSV al que le falta una columna en algunas filas” antes de que la importación falle a la mitad.
+
+### Inspeccionar un CSV con delimitadores poco comunes
+
+Las exportaciones europeas suelen usar punto y coma, porque allí la coma separa los decimales. Otros archivos se llaman CSV y usan tabulaciones. El analizador reconoce los dos, y para cualquier otro puedes escribir tú el carácter.
+
+### Revisar por encima un CSV generado por tu propio código
+
+Escribiste una función que genera CSV. Pega una muestra del resultado y mira si se lee bien. Una comilla sin escapar o un campo que falta aparecen aquí antes de que lo sufran los usuarios.
+
+## Cómo funciona
+
+1. <strong>Pega tu CSV</strong>: El delimitador se detecta a partir del texto. Elige coma, tabulación, punto y coma, barra vertical o un carácter propio si la detección se equivoca.
+2. <strong>Indica si hay encabezado</strong>: De forma predeterminada, la primera fila es el encabezado. Desactívalo si tu CSV no tiene, y las columnas se llamarán Columna 1, Columna 2, etc.
+3. <strong>El analizador resuelve las comillas y los escapes</strong>: Los campos entre comillas pueden contener delimitadores, saltos de línea y comillas escapadas ("" dentro de un campo entre comillas), como describe RFC 4180. El carácter de comillas también puede ser una comilla simple o un acento grave.
+4. <strong>Elige Tabla, JSON o Arreglos</strong>: Tabla muestra filas y columnas, JSON da un objeto por fila y Arreglos da un arreglo por fila. La página muestra las primeras 300 filas; “Copiar JSON” y Descargar las incluyen todas.
+5. <strong>Revisa las insignias</strong>: Muestran el número de filas y columnas, el delimitador encontrado, cuántas filas tienen un ancho equivocado (“irregulares”) y cuántos problemas encontró el analizador, como una comilla sin cerrar.
+
+## Ejemplos
+
+<strong>Entrada:</strong>
+
+<pre className="typedSample" lang="en" dir="ltr" translate="no">{"name,age\nAlice,30\nBob,25"}</pre>
+
+<p><strong>Resultado:</strong> <bdi lang="en" dir="ltr" translate="no">{"2 rows, 2 columns, comma. As JSON: [{\"name\":\"Alice\",\"age\":\"30\"},{\"name\":\"Bob\",\"age\":\"25\"}]"}</bdi></p>
+
+---
+
+<strong>Entrada:</strong>
+
+<pre className="typedSample" lang="en" dir="ltr" translate="no">{"name;city\n\"Smith, John\";\"Paris\""}</pre>
+
+<p><strong>Resultado:</strong> <bdi lang="en" dir="ltr" translate="no">{"Semicolon-delimited, quoted fields containing commas handled correctly. Parsed as: name=Smith, John | city=Paris."}</bdi></p>
+
+---
+
+<strong>Entrada:</strong>
+
+<pre className="typedSample" lang="en" dir="ltr" translate="no">{"a,b,c\n1,2\n3,4,5"}</pre>
+
+<p><strong>Resultado:</strong> <bdi lang="en" dir="ltr" translate="no">{"2 rows, 3 columns, 1 ragged: the row \"1,2\" has two values where the header has three."}</bdi></p>
+
+## Preguntas frecuentes
+
+<details>
+<summary><strong>¿Por qué mis campos se separan mal?</strong></summary>
+
+Lo más frecuente: el campo contiene el delimitador pero no está entre comillas, o contiene un salto de línea. El CSV de RFC-4180 exige que los campos con delimitador, salto de línea o comillas vayan entre comillas dobles; comprueba si el archivo de origen cumple esa regla.
+
+</details>
+
+<details>
+<summary><strong>¿Cómo trata las comillas dentro de campos entre comillas?</strong></summary>
+
+Según RFC 4180, una comilla doble literal dentro de un campo entre comillas se escribe como dos comillas dobles ("" → "). El analizador lo resuelve; si el origen escapa con barra inversa (\\"), no es estándar y puede leerse mal.
+
+</details>
+
+<details>
+<summary><strong>¿Puede con archivos de millones de filas?</strong></summary>
+
+No hay límite de filas, pero todo se guarda en la memoria de tu navegador, así que un archivo muy grande se vuelve lento. La página dibuja solo las primeras 300 filas para ir rápido. Para millones de filas, usa un analizador por flujo o una herramienta de importación de bases de datos.
+
+</details>
+
+<details>
+<summary><strong>¿Y si mi CSV usa un delimitador poco habitual?</strong></summary>
+
+Cambia la detección automática: elige coma, tabulación, punto y coma, barra vertical o “personalizado” y escribe el delimitador. Los delimitadores de un solo carácter funcionan sin problema; los de varios necesitan una preparación previa.
+
+</details>
+
+<details>
+<summary><strong>¿Admite BOM (marca de orden de bytes)?</strong></summary>
+
+Sí. Se quita un BOM de UTF-8 al principio del texto. Si no, quedaría un carácter invisible dentro del nombre de la primera columna.
+
+</details>
+
+## Consejos
+
+- Pon siempre entre comillas los campos que puedan contener el delimitador, un salto de línea o una comilla doble: los generadores que se lo saltan producen archivos que rompen los analizadores.
+- Con datos europeos, espera punto y coma en vez de comas; el delimitador detectado aparece en una insignia y se confirma de un vistazo.
+- Al generar CSV, usa UTF-8 sin BOM, salvo que quien lo recibe lo necesite (algunos usuarios de Excel lo necesitan).
+- Si la tabla se ve mal, prueba a pegar solo las 5 primeras filas: el problema suele verse en la muestra pequeña.
+
+## Probar ahora
+
+Abre Analizador de CSV en <strong>[https://ztools.zaions.com/es/csv-parser](https://ztools.zaions.com/es/csv-parser)</strong> para usar la herramienta.
+
+[Abrir la herramienta ↗](https://ztools.zaions.com/es/csv-parser)
+
+---
+
+<small>Última actualización: 2026-12-26 · Autor: El equipo de ZTools · [Editar esta página en GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/es/docusaurus-plugin-content-docs/current/tools/data/csv-parser.mdx)</small>

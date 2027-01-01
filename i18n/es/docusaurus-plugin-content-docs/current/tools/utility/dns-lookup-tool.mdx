@@ -1,0 +1,134 @@
+---
+id: dns-lookup-tool
+title: "Consulta de DNS: registros A, AAAA, MX, TXT, NS y CNAME"
+description: "Consulta los registros DNS de cualquier dominio: A, AAAA, MX, TXT, NS, CNAME, SOA. Mira el TTL de cada uno y compara las respuestas de Google y Cloudflare."
+sidebar_label: "Consulta de DNS"
+keywords:
+  - "dns lookup"
+  - "dns checker"
+  - "dns record lookup"
+  - "mx record lookup"
+  - "txt record lookup"
+  - "spf check"
+  - "dkim check"
+  - "dns propagation check"
+  - "free dns tool"
+last_update:
+  date: 2026-12-26
+  author: "El equipo de ZTools"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# Consulta de DNS
+
+Una herramienta de consulta de DNS pregunta al sistema de nombres de dominio mundial por los registros asociados a un dominio: A (dirección IPv4), AAAA (dirección IPv6), MX (servidor de correo), TXT (registros de texto libre como SPF/DKIM), NS (servidores de nombres), CNAME (alias de nombre canónico) y SOA (inicio de autoridad). La herramienta Consulta de DNS de ZTools pregunta a un servidor público de DNS-over-HTTPS, Google o Cloudflare, y muestra cada registro con su TTL, así que puedes seguir un cambio de DNS, verificar la autenticación de correo SPF/DKIM, revisar la delegación de servidores de nombres o comprobar si un dominio apunta adonde crees.
+
+<ToolCTA href="https://ztools.zaions.com/tools/dns-lookup-tool" toolName="Consulta de DNS" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"¿Por qué mi cambio de DNS no aparece de inmediato?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Los registros DNS se guardan en caché en todos los niveles: tu navegador, tu sistema operativo, el servidor recursivo de tu proveedor de internet y servidores públicos como los de Google. El TTL del registro anterior fija la duración máxima de esa caché. Baja el TTL (p. ej., a 300 segundos) antes de un cambio planeado para que se propague más rápido.\"}},{\"@type\":\"Question\",\"name\":\"¿Qué diferencia hay entre los registros A y AAAA?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"A asocia un nombre de host con una dirección IPv4 (32 bits, p. ej., 93.184.216.34). AAAA lo asocia con una IPv6 (128 bits). Un sitio actual debería publicar los dos para ser accesible por ambas redes.\"}},{\"@type\":\"Question\",\"name\":\"¿Por qué los registros MX llevan un número delante?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Es la preferencia. Los servidores que envían correo prueban primero el número más bajo y pasan al siguiente si falla. Los servidores con el mismo número se reparten el correo.\"}},{\"@type\":\"Question\",\"name\":\"¿Qué significa TTL?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Time To Live, tiempo de vida, en segundos: el tiempo máximo que un servidor DNS puede guardar el registro antes de volver a consultar. Valores comunes: 300 (5 min, cambios rápidos), 3600 (1 hora), 86400 (24 horas).\"}},{\"@type\":\"Question\",\"name\":\"¿Puedo consultar cualquier dominio, incluidos los subdominios?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Sí, cualquier dominio público. Los registros DNS internos o privados (p. ej., hosts 10.0.0.1 en una red corporativa) no se pueden consultar desde internet.\"}},{\"@type\":\"Question\",\"name\":\"¿Por qué usar esto en lugar de `dig` o `nslookup`?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Es rápido, no hace falta una terminal ni recordar opciones, y las respuestas vienen en una tabla que puedes copiar. Para scripts y un control detallado de la consulta, dig es mejor; se complementan.\"}}]}"}</script>
+</head>
+
+## Casos de uso
+
+### Diagnosticar un “el sitio no carga”
+
+Cuando un despliegue sale mal y los usuarios dicen “el sitio está caído”, muchas veces el culpable es el DNS. Consulta los registros A y AAAA de tu dominio: si apuntan a la IP equivocada, tienes una mala configuración de DNS, no un error de la aplicación.
+
+### Verificar SPF, DKIM y DMARC para que el correo llegue
+
+Consulta los registros TXT del dominio desde el que envías para ver tu política SPF (“v=spf1 ...”). Consulta `_dmarc.example.com` para la política DMARC. Consulta `selector._domainkey.example.com` para las claves DKIM. Si algo está mal configurado aquí, los correos terminan en spam.
+
+### Revisar la delegación de servidores de nombres tras cambiar de registrador
+
+Al migrar entre registradores o proveedores de DNS, los registros NS se cambian en el registrador, que los pasa a la zona superior. Usa la herramienta para confirmar que los registros NS publicados son los de tu nuevo proveedor antes de desactivar el anterior.
+
+### Confirmar la propagación del DNS tras cambiar un registro
+
+Después de actualizar un registro A, consulta cada pocos minutos para ver cuándo llega el valor nuevo. El TTL muestra cuántos segundos más puede conservar el servidor DNS la respuesta guardada. Alterna entre Google y Cloudflare para revisar un segundo servidor.
+
+## Cómo funciona
+
+1. <strong>Escribe un nombre de dominio</strong>: Un dominio solo (`example.com`) o un subdominio completo (`mail.example.com`). Puedes pegar una dirección web entera; la herramienta conserva solo el nombre del host. También funcionan los nombres en otros alfabetos.
+2. <strong>Elige el tipo de registro</strong>: A (IPv4), AAAA (IPv6), MX (correo), TXT (texto), NS (servidores de nombres), CNAME (alias), SOA (autoridad de la zona). O “Todos los registros comunes” para pedir los siete a la vez.
+3. <strong>Haz clic en Consultar registros</strong>: Tu navegador envía el dominio directamente al servidor DNS de Google en https://dns.google/resolve, o al de Cloudflare si lo eliges en Servidor DNS. Esa empresa ve el dominio y tu dirección IP. Las últimas consultas se guardan en tu navegador hasta que las borres.
+4. <strong>Lee los resultados</strong>: Cada registro muestra su valor y su TTL (los segundos hasta que vence la copia guardada). Los registros MX incluyen el número de preferencia, y los TXT muestran el texto completo. Una insignia te dice si la respuesta se comprobó con DNSSEC. Copia la lista o descárgala.
+5. <strong>Compara con la configuración esperada</strong>: Si los registros publicados difieren de lo que configuraste, ya encontraste dónde buscar.
+
+## Ejemplos
+
+<p><strong>Entrada:</strong> <bdi lang="en" dir="ltr" translate="no">{"dns.google, type A"}</bdi></p>
+
+<strong>Resultado:</strong>
+
+<pre className="typedSample" lang="en" dir="ltr" translate="no">{"8.8.8.8\n8.8.4.4"}</pre>
+
+---
+
+<p><strong>Entrada:</strong> <bdi lang="en" dir="ltr" translate="no">{"gmail.com, type MX"}</bdi></p>
+
+<strong>Resultado:</strong>
+
+<pre className="typedSample" lang="en" dir="ltr" translate="no">{"5 gmail-smtp-in.l.google.com.\n10 alt1.gmail-smtp-in.l.google.com.\n20 alt2.gmail-smtp-in.l.google.com.\n30 alt3.gmail-smtp-in.l.google.com.\n40 alt4.gmail-smtp-in.l.google.com."}</pre>
+
+## Preguntas frecuentes
+
+<details>
+<summary><strong>¿Por qué mi cambio de DNS no aparece de inmediato?</strong></summary>
+
+Los registros DNS se guardan en caché en todos los niveles: tu navegador, tu sistema operativo, el servidor recursivo de tu proveedor de internet y servidores públicos como los de Google. El TTL del registro anterior fija la duración máxima de esa caché. Baja el TTL (p. ej., a 300 segundos) antes de un cambio planeado para que se propague más rápido.
+
+</details>
+
+<details>
+<summary><strong>¿Qué diferencia hay entre los registros A y AAAA?</strong></summary>
+
+A asocia un nombre de host con una dirección IPv4 (32 bits, p. ej., 93.184.216.34). AAAA lo asocia con una IPv6 (128 bits). Un sitio actual debería publicar los dos para ser accesible por ambas redes.
+
+</details>
+
+<details>
+<summary><strong>¿Por qué los registros MX llevan un número delante?</strong></summary>
+
+Es la preferencia. Los servidores que envían correo prueban primero el número más bajo y pasan al siguiente si falla. Los servidores con el mismo número se reparten el correo.
+
+</details>
+
+<details>
+<summary><strong>¿Qué significa TTL?</strong></summary>
+
+Time To Live, tiempo de vida, en segundos: el tiempo máximo que un servidor DNS puede guardar el registro antes de volver a consultar. Valores comunes: 300 (5 min, cambios rápidos), 3600 (1 hora), 86400 (24 horas).
+
+</details>
+
+<details>
+<summary><strong>¿Puedo consultar cualquier dominio, incluidos los subdominios?</strong></summary>
+
+Sí, cualquier dominio público. Los registros DNS internos o privados (p. ej., hosts 10.0.0.1 en una red corporativa) no se pueden consultar desde internet.
+
+</details>
+
+<details>
+<summary><strong>¿Por qué usar esto en lugar de `dig` o `nslookup`?</strong></summary>
+
+Es rápido, no hace falta una terminal ni recordar opciones, y las respuestas vienen en una tabla que puedes copiar. Para scripts y un control detallado de la consulta, `dig` es mejor; se complementan.
+
+</details>
+
+## Consejos
+
+- Baja el TTL de los registros que piensas cambiar al menos un periodo de TTL antes del cambio.
+- Incluye siempre registros A y AAAA para que tu sitio sea accesible por IPv6.
+- Para que tus correos lleguen, configura SPF, DKIM y DMARC, y verifica los tres con esta herramienta.
+- Por redundancia, aloja los servidores de nombres con al menos dos proveedores (o al menos en redes separadas).
+
+## Probar ahora
+
+Abre Consulta de DNS en <strong>[https://ztools.zaions.com/es/tools/dns-lookup-tool](https://ztools.zaions.com/es/tools/dns-lookup-tool)</strong> para usar la herramienta.
+
+[Abrir la herramienta ↗](https://ztools.zaions.com/es/tools/dns-lookup-tool)
+
+---
+
+<small>Última actualización: 2026-12-26 · Autor: El equipo de ZTools · [Editar esta página en GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/es/docusaurus-plugin-content-docs/current/tools/utility/dns-lookup-tool.mdx)</small>

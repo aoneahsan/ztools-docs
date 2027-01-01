@@ -1,0 +1,127 @@
+---
+id: twitter-card-validator
+title: "Twitter 卡片验证：预览 X（Twitter）链接卡片"
+description: "验证粘贴的 HTML 或网址中的 twitter:card 标签，并预览 X 上的卡片。检查卡片类型、标题、图片、账号名和 Open Graph 后备。免费。"
+sidebar_label: "Twitter 卡片验证"
+keywords:
+  - "twitter card validator"
+  - "x card validator"
+  - "twitter preview tester"
+  - "twitter:card debugger"
+  - "free twitter card tool"
+  - "x link preview"
+last_update:
+  date: 2026-12-26
+  author: "ZTools 团队"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# Twitter 卡片验证
+
+Twitter 卡片验证工具读取页面的 `twitter:*` meta 标签，显示链接在 X 的帖子中可能的样子。ZTools Twitter 卡片验证检查卡片类型（summary、summary_large_image、app 或 player）、标题和描述的长度、图片地址、@账号名和图片 alt 文本。缺少某个 `twitter:*` 标签时，它会告诉你 X 将改用哪个 Open Graph 标签。预览会绘制小图和大图两种卡片，并测量真实图片。
+
+<ToolCTA href="https://ztools.zaions.com/twitter-card-validator" toolName="Twitter 卡片验证" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"summary 和 summary_large_image 有什么区别？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"summary 在文字旁边显示方形小缩略图。summary_large_image 在文字上方显示横向的宽幅图片。大图适合文章和任何有好图片的内容；summary 适合徽标或个人资料。\"}},{\"@type\":\"Question\",\"name\":\"有了 Open Graph，还需要 twitter:* 标签吗？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Twitter 会以 OG 为后备，所以不需要重复的字段。但必须有 twitter:card 来声明卡片类型。所以最低要求是：\\u003cmeta name=\\\"twitter:card\\\" content=\\\"summary_large_image\\\">，加上完整的一组 OG 标签。\"}},{\"@type\":\"Question\",\"name\":\"X 的卡片支持哪些图片格式？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"JPG、PNG、WebP 和 GIF，最大 5 MB。动态 GIF 只用第一帧，不支持 SVG。验证工具不检查格式和文件大小。\"}},{\"@type\":\"Question\",\"name\":\"为什么我的卡片在 X 上不显示？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"常见原因：图片太小、图片不是 HTTPS、图片太大（>5 MB）、网址需要登录、缺少 twitter:card。验证工具检查标签和图片的像素尺寸；文件大小和登录限制需要你自己检查。\"}},{\"@type\":\"Question\",\"name\":\"官方的 Twitter Card Validator 没有了吗？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"X 在 2022 年从自己的验证工具中移除了预览。像这样的工具是按公开的规则重建卡片，所以会非常接近，但不能保证完全一致。\"}},{\"@type\":\"Question\",\"name\":\"还支持 app 卡片吗？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"X 的文档中仍有 app 卡片：把 twitter:card 设为“app”，再加上各商店的应用名称和 ID。这个验证工具认识该类型并列出标签，但不检查这些字段。\"}}]}"}</script>
+</head>
+
+## 适用场景
+
+### 确认新文章在 X 上会显示大图卡片
+
+summary_large_image 在文字上方显示宽幅图片；summary 在文字旁边显示方形小缩略图。发布前，验证工具会确认你的标签要求的是哪一种。
+
+### 排查 X 为什么去掉图片，只显示链接
+
+常见原因：既没有 twitter:image 也没有 og:image，图片用了相对地址，图片是 http://，或文件超过 X 的 5 MB 上限。验证工具会标出前三种，并显示图片能否载入；文件大小请自己检查。
+
+### 为移动应用添加应用卡片
+
+应用卡片（twitter:card 为“app”）指向 App Store 或 Google Play 中的应用。验证工具接受这种卡片类型，并列出找到的每个 twitter:app: 标签，方便你对照 X 的文档。它不检查应用 ID。
+
+### 确认没有设置 twitter:* 时由 OG 后备补上
+
+不需要两者都写。设置 Open Graph 标签，再加上 twitter:card “summary_large_image”，Twitter 就会从 OG 读取标题、描述和图片。验证工具会指出每个使用后备的字段。
+
+## 工作原理
+
+1. <strong>粘贴 HTML 或抓取网址</strong>：粘贴页面源代码，或输入公开地址。抓取通过我们的服务器进行，需要免费登录。
+2. <strong>提取 twitter:* 和 OG 标签</strong>：两组都会提取，因为缺少 twitter:* 标签时，X 会改用 OG。每个 twitter: 标签都列在表格中，重复的标签会指出来。
+3. <strong>验证标签</strong>：卡片类型必须是 X 认识的。标题超过 70 个字符或描述超过 200 个字符会得到警告，@账号名必须以 @ 开头。只属于 app 和 player 卡片的字段不检查。
+4. <strong>测量图片</strong>：地址必须是绝对的 https:// 链接。预览随后载入图片，把它的尺寸与最小值比较：summary 为 144×144，summary_large_image 为 300×157。你可以关闭载入。
+5. <strong>查看预览并保存报告</strong>：预览根据卡片类型显示大图或小缩略图；app 和 player 卡片显示为 summary 卡片。报告可以复制，或下载为文本。
+
+## 示例
+
+<p><strong>输入：</strong> <bdi lang="en" dir="ltr" translate="no">{"Page with twitter:card summary_large_image, an https twitter:image of 1200×675 and Open Graph title and description"}</bdi></p>
+
+<p><strong>输出：</strong> <bdi lang="en" dir="ltr" translate="no">{"2 passed, 5 warnings: title and description come from Open Graph; site, creator and image alt are not set. Large image card, 1200×675 px."}</bdi></p>
+
+---
+
+<p><strong>输入：</strong> <bdi lang="en" dir="ltr" translate="no">{"Page with Open Graph tags but no twitter: tags"}</bdi></p>
+
+<p><strong>输出：</strong> <bdi lang="en" dir="ltr" translate="no">{"1 missing (twitter:card, treated as summary), 5 warnings. Title, description and image all fall back to Open Graph, shown as a small-thumbnail card."}</bdi></p>
+
+## 常见问题
+
+<details>
+<summary><strong>summary 和 summary_large_image 有什么区别？</strong></summary>
+
+summary 在文字旁边显示方形小缩略图。summary_large_image 在文字上方显示横向的宽幅图片。大图适合文章和任何有好图片的内容；summary 适合徽标或个人资料。
+
+</details>
+
+<details>
+<summary><strong>有了 Open Graph，还需要 twitter:* 标签吗？</strong></summary>
+
+Twitter 会以 OG 为后备，所以不需要重复的字段。但必须有 twitter:card 来声明卡片类型。所以最低要求是：`&lt;meta name="twitter:card" content="summary_large_image"&gt;`，加上完整的一组 OG 标签。
+
+</details>
+
+<details>
+<summary><strong>X 的卡片支持哪些图片格式？</strong></summary>
+
+JPG、PNG、WebP 和 GIF，最大 5 MB。动态 GIF 只用第一帧，不支持 SVG。验证工具不检查格式和文件大小。
+
+</details>
+
+<details>
+<summary><strong>为什么我的卡片在 X 上不显示？</strong></summary>
+
+常见原因：图片太小、图片不是 HTTPS、图片太大（&gt;5 MB）、网址需要登录、缺少 twitter:card。验证工具检查标签和图片的像素尺寸；文件大小和登录限制需要你自己检查。
+
+</details>
+
+<details>
+<summary><strong>官方的 Twitter Card Validator 没有了吗？</strong></summary>
+
+X 在 2022 年从自己的验证工具中移除了预览。像这样的工具是按公开的规则重建卡片，所以会非常接近，但不能保证完全一致。
+
+</details>
+
+<details>
+<summary><strong>还支持 app 卡片吗？</strong></summary>
+
+X 的文档中仍有 app 卡片：把 twitter:card 设为“app”，再加上各商店的应用名称和 ID。这个验证工具认识该类型并列出标签，但不检查这些字段。
+
+</details>
+
+## 技巧
+
+- 文章和产品页面如果有好的宽幅图片，请用 summary_large_image。
+- twitter:image 保持在 5 MB 以内，并避免 SVG，X 的卡片不显示 SVG 图片。
+- 即使其他内容都靠 OG，也要明确设置 twitter:card，Twitter 需要卡片类型的声明。
+- 发布前先在验证工具中测试，X 会把卡片的第一份副本保存一段时间。
+
+## 立即试用
+
+前往 <strong>[https://ztools.zaions.com/zh-Hans/twitter-card-validator](https://ztools.zaions.com/zh-Hans/twitter-card-validator)</strong> 打开并使用“Twitter 卡片验证”。
+
+[打开工具 ↗](https://ztools.zaions.com/zh-Hans/twitter-card-validator)
+
+---
+
+<small>最近更新：2026-12-26 · 作者：ZTools 团队 · [在 GitHub 上编辑此页](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/zh-Hans/docusaurus-plugin-content-docs/current/tools/seo/twitter-card-validator.mdx)</small>

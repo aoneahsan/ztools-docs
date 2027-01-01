@@ -1,25 +1,25 @@
 ---
 id: typescript-to-js
 title: "TypeScript to JS Converter — Free Strip Types Online"
-description: "Strip TypeScript types and emit clean JavaScript. Free, instant, browser-only. Pick target ES version (ES5, ES2017, ESNext). Comments stay where they were."
+description: "Strip TypeScript types and get clean JavaScript in your browser. It converts as you type and leaves your formatting, comments and JSX where they were."
 sidebar_label: "TypeScript to JavaScript Converter"
 keywords:
   - "typescript to js"
   - "typescript to javascript"
   - "strip typescript types"
   - "tsx to jsx"
-  - "compile typescript"
-  - "tsc online"
+  - "ts to js online"
+  - "remove typescript types"
 last_update:
-  date: 2026-05-06
-  author: The ZTools team
+  date: 2026-12-26
+  author: "The ZTools team"
 ---
 
 import ToolCTA from '@site/src/components/ToolCTA';
 
 # TypeScript to JavaScript Converter
 
-A TypeScript-to-JavaScript converter removes type annotations and emits plain JS — useful for: showing TS code to a JS-only audience, embedding snippets where TS isn't supported, debugging compiled output, learning what TS adds vs JS, and quick removal of TS for prototyping in JS-only contexts. The ZTools TypeScript to JS Converter uses the official TypeScript compiler with configurable target (ES5 / ES2017 / ES2020 / ESNext), preserves comments, supports React TSX → JSX, and handles modern features (decorators, async/await, optional chaining).
+A TypeScript-to-JavaScript converter removes type annotations and gives you plain JS. That is useful for showing TS code to a JS-only audience, embedding snippets where TS isn't supported, learning what TS adds vs JS, and prototyping in JS-only contexts. The ZTools TypeScript to JS Converter is a type eraser: it parses your code with Babel's TypeScript-aware parser and removes only the TypeScript syntax, so formatting, comments and JSX stay as you wrote them. It doesn't change modern JavaScript for older browsers, and it flags what can't simply be erased, such as enums and namespaces.
 
 <ToolCTA href="https://ztools.zaions.com/typescript-to-js" toolName="TypeScript to JavaScript Converter" kind="browser" />
 
@@ -27,104 +27,104 @@ A TypeScript-to-JavaScript converter removes type annotations and emits plain JS
 
 ### StackOverflow / blog where TS isn't welcome
 
-Question/answer audience expects JS. Quick conversion strips types without manual work.
+The question or answer is for JS readers. Strip the types here instead of deleting them by hand.
 
 ### Quick prototyping in JS sandbox
 
-CodePen, JSFiddle don't support TS without setup. Strip types, paste, run.
+A browser console or a plain script tag doesn't run TS. Strip types, paste, run.
 
 ### Learning TypeScript
 
-See how TS code compiles to JS — understand what types add (none at runtime) and what TS does at compile time.
+Load the sample and compare the two sides. Interfaces and annotations disappear completely; enums are flagged because they are more than types.
 
-### Debugging compile output
+### Reading typed code
 
-Suspect a TS bug? See exactly what JS is being emitted; check for unexpected transformations.
+Heavy generics can hide simple logic. Remove the types and read what the function actually does.
 
 ## How it works
 
-1. **Paste TypeScript** — Standalone code, modules, classes, JSX/TSX all supported.
-2. **Pick target ES version** — ES5 (legacy compat), ES2017 (async/await native), ES2020 (optional chaining native), ESNext (latest).
-3. **Pick module system** — ES modules / CommonJS / UMD / None.
-4. **Convert** — TypeScript compiler removes types, optionally lowers syntax to target ES version.
-5. **Copy / download** — .js file ready to use.
+1. <strong>Paste TypeScript</strong> — Functions, modules, classes and JSX/TSX. Load sample shows a typical file.
+2. <strong>Read the JavaScript</strong> — It appears beside your code as you type. If the TypeScript can't be parsed, you get the line and column of the problem.
+3. <strong>Check the warnings</strong> — Enums and namespaces are removed and flagged. Constructor shortcuts such as `constructor(private x)` are flagged too, because plain JS won't assign the field.
+4. <strong>Tidy output (optional)</strong> — On by default: it closes up the blank lines that removed types leave behind. Turn it off under Advanced settings.
+5. <strong>Copy / download</strong> — Clipboard, or a file named converted.js.
 
 ## Examples
 
-**Input:** `function add(a: number, b: number): number \{ return a + b; \}`
+<strong>Input:</strong> `function add(a: number, b: number): number \{ return a + b; \}`
 
-**Output:** `function add(a, b) \{ return a + b; \}` — types removed.
-
----
-
-**Input:** TSX: `const Btn = (props: \{ label: string \}) =&gt; &lt;button&gt;\{props.label\}&lt;/button&gt;`
-
-**Output:** JSX: `const Btn = (props) =&gt; &lt;button&gt;\{props.label\}&lt;/button&gt;` — types stripped, JSX preserved.
+<strong>Output:</strong> `function add(a, b) \{ return a + b; \}` — types removed.
 
 ---
 
-**Input:** Class with private fields, ES5 target
+<strong>Input:</strong> TSX: `const Btn = (props: \{ label: string \}) =&gt; &lt;button&gt;\{props.label\}&lt;/button&gt;`
 
-**Output:** IIFE-wrapped function with prototype methods — full lowering for old browsers.
+<strong>Output:</strong> JSX: `const Btn = (props) =&gt; &lt;button&gt;\{props.label\}&lt;/button&gt;` — types stripped, JSX preserved.
+
+---
+
+<strong>Input:</strong> `import \{ type User, load \} from './api';`
+
+<strong>Output:</strong> `import \{ load \} from './api';` — the type goes, the function stays.
 
 ## Frequently asked questions
 
 <details>
-<summary>**Why does the output differ between targets?**</summary>
+<summary><strong>Can I choose a target such as ES5?</strong></summary>
 
-TS lowers modern syntax to older equivalents. Target ES5: async/await becomes generator + Promise polyfill. Target ESNext: keep async/await as-is.
-
-</details>
-
-<details>
-<summary>**Are decorators preserved?**</summary>
-
-Yes — TS Stage 3 decorators emit cleanly to ES2022+. For earlier targets, lowered to function calls.
+No. The converter removes types and leaves the JavaScript as you wrote it, so async/await and optional chaining stay. To support old browsers, run the result through Babel, esbuild or `tsc`.
 
 </details>
 
 <details>
-<summary>**Will my JSX still work?**</summary>
+<summary><strong>Are decorators preserved?</strong></summary>
+
+Yes, they are kept as they are. Browsers don't run them yet, so you still need a compiler for that code.
+
+</details>
+
+<details>
+<summary><strong>Will my JSX still work?</strong></summary>
 
 TSX → JSX strips types; JSX itself is preserved. Use a JSX-aware bundler (Vite, Webpack) to compile JSX → React.createElement calls.
 
 </details>
 
 <details>
-<summary>**What about type-only imports?**</summary>
+<summary><strong>What about type-only imports?</strong></summary>
 
-Removed entirely — they have no runtime effect. `import type \{ User \}` becomes nothing.
-
-</details>
-
-<details>
-<summary>**Will the JS run identically?**</summary>
-
-Yes — TS types are erased at compile, so the JS behaves the same. Only edge case: enum / namespace / decorator emit JS code that didn't exist in TS source.
+Removed: `import type \{ User \}` disappears. In a mixed import, only names marked `type` go. A type imported without that keyword stays in the import line, so delete it yourself.
 
 </details>
 
 <details>
-<summary>**How is this different from `tsc`?**</summary>
+<summary><strong>Will the JS run identically?</strong></summary>
 
-Same compiler, browser-friendly UI. For a project, run `tsc` from CLI; for one-off conversion, this tool.
+For code that uses only types, yes, because types do nothing at runtime. Enums, namespaces and constructor parameter properties do produce code in TypeScript, so read the warnings and rewrite those parts.
+
+</details>
+
+<details>
+<summary><strong>How is this different from `tsc`?</strong></summary>
+
+`tsc` checks your types and can rewrite code for older targets. This tool does neither: it only erases types. For a project, run `tsc`, esbuild or swc; for a snippet, use this.
 
 </details>
 
 ## Tips
 
-- Pick target ESNext for modern dev; ES5 only for legacy browser support.
-- Type-only imports (`import type`) are tree-shaken automatically.
-- JSX preserved — use a JSX bundler downstream.
+- Mark type imports with `import type` before converting, and they are removed cleanly.
+- Replace enums with a plain object first (`const Role = \{ Admin: 'admin' \}`), since the converter removes them.
+- JSX is preserved, so the result still needs a JSX-aware bundler such as Vite.
 - For libraries, ship both: `.ts` source + compiled `.js` + `.d.ts` declarations.
 - For runtime-checked types, TS doesn't help — use Zod / io-ts / etc. for runtime validation.
 
 ## Try it now
 
-Open TypeScript to JavaScript Converter at **[https://ztools.zaions.com/typescript-to-js](https://ztools.zaions.com/typescript-to-js)** to use the tool.
+Open TypeScript to JavaScript Converter at <strong>[https://ztools.zaions.com/typescript-to-js](https://ztools.zaions.com/typescript-to-js)</strong> to use the tool.
 
 [Open the tool ↗](https://ztools.zaions.com/typescript-to-js)
 
 ---
 
-*Last updated: 2026-05-06 · Author: The ZTools team · [Edit this page on GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/docs/tools/conversion/typescript-to-js.mdx)*
+<small>Last updated: 2026-12-26 · Author: The ZTools team · [Edit this page on GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/docs/tools/conversion/typescript-to-js.mdx)</small>

@@ -1,0 +1,139 @@
+---
+id: join-strings
+title: "文字列の結合 — 好きな区切り文字で行を 1 つに、無料"
+description: "複数の行を、カンマ、縦線など好きな区切り文字で 1 つの文字列に結合。引用符、接頭辞、接尾辞も付けられ、1 列のデータを SQL や CSV のリストに変えられます。"
+sidebar_label: "文字列の結合"
+keywords:
+  - "join strings"
+  - "concatenate lines"
+  - "lines to csv"
+  - "sql in clause builder"
+  - "string joiner"
+  - "merge lines"
+last_update:
+  date: 2026-12-27
+  author: "ZTools チーム"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# 文字列の結合
+
+行のリストを、選んだ区切り文字でつないで 1 つの文字列にするツールです。文字列の分割の逆にあたります。SQL の `IN (...)` 句の値のリスト、カンマ区切りの設定、簡単な CSV の行、JSON 配列の中身、箇条書きなど、普段の作業に使えます。ZTools の「文字列の結合」では、どんな区切り文字（1 文字、複数の文字、`\\n` や `\\t` のようなエスケープシーケンス）も使えます。項目ごとに引用符、バッククォート、括弧で囲み、接頭辞と接尾辞を付け、前後の空白を取り除き、空行を飛ばせます。
+
+<ToolCTA href="https://ztools.zaions.com/join-strings" toolName="文字列の結合" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"手で入力するのと、どう違いますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"5 項目なら、手作業で十分です。50、500、5000 項目になると、間違えやすくなります。このツールは、カンマを付け忘れることがなく、空行や余分なスペースも飛ばします。\"}},{\"@type\":\"Question\",\"name\":\"区切り文字にタブや改行を使えますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"はい。タブは \\\\t、改行は \\\\n です。結合の前に、実際の制御文字に変換されます。\"}},{\"@type\":\"Question\",\"name\":\"項目の中に区切り文字が入っている場合は、どうなりますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"項目を二重引用符で囲めば、中のカンマで分かれることはありません。項目の中に初めからある引用符は、CSV の決まりどおり、自動で 2 つ重ねられます。\"}},{\"@type\":\"Question\",\"name\":\"末尾の改行は、正しく扱われますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"はい。空行は初めの設定で取り除かれます（残すには「空行を取り除く」をオフにしてください）。余分な空の項目が出力に入る、よくある不具合を防げます。\"}},{\"@type\":\"Question\",\"name\":\"SQL の出力を、そのまま実行してはいけないのはなぜですか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"文字列をつないで作った SQL は、SQL インジェクションに対して安全ではないからです。このツールは、内容の決まった IN 句を作るためのものです。利用者が入力したデータには、パラメーター化クエリを使ってください。\"}},{\"@type\":\"Question\",\"name\":\"中にある引用符をエスケープできますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"自動で行われます。項目を引用符で囲むと、中の引用符は 2 つ重ねられます。O'Brien は 'O''Brien' になり、SQL でも CSV でも正しく読み取られます。\"}}]}"}</script>
+</head>
+
+## 使いどころ
+
+### SQL の IN 句を作る
+
+ユーザー ID のリストを貼り付け、「各項目を囲む」をオンにして一重引用符を選ぶと、`IN (...)` の括弧の中に入れる `'id1', 'id2', 'id3'` ができます。
+
+### CSV の組み直し
+
+値を、カンマ区切りの CSV の行に戻します。値にカンマが入っているときは、項目を二重引用符で囲んでください。
+
+### カンマ区切りの設定
+
+`ALLOWED_HOSTS=a.com,b.com,c.com` のような環境変数に。ホスト名を 1 行ずつ貼り付け、カンマで結合し、.env に貼り付けます。
+
+### JSON 配列の項目
+
+名前のリストから、二重引用符とカンマで `"item1", "item2", "item3"` を作り、まわりに角括弧を入力します。
+
+### Markdown の箇条書き
+
+接頭辞を「- 」、区切り文字を「改行」にすると、どの行も箇条書きになります。同じように接尾辞を使えば、行の最後にセミコロンを付けられます。
+
+## 仕組み
+
+1. <strong>行を貼り付ける</strong>：1 行に 1 項目です。初めから、果物のサンプルのリストが入っています。
+2. <strong>区切り文字を選ぶ</strong>：カンマ、カンマ + スペース、セミコロン、縦線、スペース、改行、タブのボタンを使うか、好きな文字を入力します。`\\n`、`\\t`、`\\u2022` のようなエスケープも使えます。
+3. <strong>項目を囲む（任意）</strong>：「詳細設定」で、項目ごとに二重引用符、一重引用符、バッククォート、角括弧、丸括弧、波括弧で囲めます。
+4. <strong>接頭辞と接尾辞（任意）</strong>：結果全体ではなく、項目ごとに付きます。接頭辞を「(」、接尾辞を「)」にすると、カンマとスペースを挟んで `(alice), (bob), (carol)` になります。
+5. <strong>先に整える</strong>：「各行の前後の空白を削除」と「空行を取り除く」は、初めからオンです。「末尾にも区切り文字を付ける」では、最後の項目の後にも付きます。
+6. <strong>結果をコピーする</strong>：結果は、入力に合わせて変わります。コピーするか、joined-strings.txt をダウンロードしてください。
+
+## 例
+
+<p><strong>入力：</strong> <bdi lang="en" dir="ltr" translate="no">{"Lines: alice, bob, carol. Separator: comma + space, wrap in single quotes"}</bdi></p>
+
+<p><strong>出力：</strong> <bdi lang="en" dir="ltr" translate="no">{"'alice', 'bob', 'carol' — ready to go inside SQL `IN (...)`."}</bdi></p>
+
+---
+
+<p><strong>入力：</strong> <bdi lang="en" dir="ltr" translate="no">{"Lines: 192.168.0.1, 192.168.0.2. Sep: \",\", no quote"}</bdi></p>
+
+<p><strong>出力：</strong> <bdi lang="en" dir="ltr" translate="no">{"192.168.0.1,192.168.0.2 — ready for env var."}</bdi></p>
+
+---
+
+<p><strong>入力：</strong> <bdi lang="en" dir="ltr" translate="no">{"Lines: red, green, blue. Prefix \"- \", separator: Newline"}</bdi></p>
+
+<p><strong>出力：</strong> <bdi lang="en" dir="ltr" translate="no">{"\"- red\", \"- green\" and \"- blue\" on three lines — a Markdown list."}</bdi></p>
+
+## よくある質問
+
+<details>
+<summary><strong>手で入力するのと、どう違いますか？</strong></summary>
+
+5 項目なら、手作業で十分です。50、500、5000 項目になると、間違えやすくなります。このツールは、カンマを付け忘れることがなく、空行や余分なスペースも飛ばします。
+
+</details>
+
+<details>
+<summary><strong>区切り文字にタブや改行を使えますか？</strong></summary>
+
+はい。タブは `\\t`、改行は `\\n` です。結合の前に、実際の制御文字に変換されます。
+
+</details>
+
+<details>
+<summary><strong>項目の中に区切り文字が入っている場合は、どうなりますか？</strong></summary>
+
+項目を二重引用符で囲めば、中のカンマで分かれることはありません。項目の中に初めからある引用符は、CSV の決まりどおり、自動で 2 つ重ねられます。
+
+</details>
+
+<details>
+<summary><strong>末尾の改行は、正しく扱われますか？</strong></summary>
+
+はい。空行は初めの設定で取り除かれます（残すには「空行を取り除く」をオフにしてください）。余分な空の項目が出力に入る、よくある不具合を防げます。
+
+</details>
+
+<details>
+<summary><strong>SQL の出力を、そのまま実行してはいけないのはなぜですか？</strong></summary>
+
+文字列をつないで作った SQL は、SQL インジェクションに対して安全ではないからです。このツールは、内容の決まった IN 句を作るためのものです。利用者が入力したデータには、パラメーター化クエリを使ってください。
+
+</details>
+
+<details>
+<summary><strong>中にある引用符をエスケープできますか？</strong></summary>
+
+自動で行われます。項目を引用符で囲むと、中の引用符は 2 つ重ねられます。`O'Brien` は `'O''Brien'` になり、SQL でも CSV でも正しく読み取られます。
+
+</details>
+
+## ヒント
+
+- SQL の IN 句では、一重引用符とカンマを使い、括弧は自分で加えましょう。使っているデータベースの引用符の規則と照らし合わせてください。
+- CSV では、RFC 4180 に従って二重引用符で囲みましょう。値の中の引用符は、自動で 2 つ重ねられます。
+- JSON 配列には、実際の配列に JSON.stringify を使うのがいちばんです。手早くテキストを JSON にするだけなら、項目に引用符やバックスラッシュがないかぎり、二重引用符で囲む方法でも大丈夫です。
+- 「red, green, and blue」のような文にするには、カンマとスペースで結合し、「and」は手で入力しましょう。
+- 逆の働きをする文字列の分割と組み合わせると、分けて直してから、元の形に戻せます。
+
+## 今すぐ試す
+
+<strong>[https://ztools.zaions.com/ja/join-strings](https://ztools.zaions.com/ja/join-strings)</strong>で文字列の結合を開いて使います。
+
+[ツールを開く ↗](https://ztools.zaions.com/ja/join-strings)
+
+---
+
+<small>最終更新：2026-12-27 · 執筆：ZTools チーム · [このページを GitHub で編集](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/ja/docusaurus-plugin-content-docs/current/tools/text/join-strings.mdx)</small>

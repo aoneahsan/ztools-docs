@@ -1,0 +1,133 @@
+---
+id: spoof-unicode-text
+title: "Unicode 形似文字：形似字符替换工具（免费）"
+description: "用 Unicode 形似字符（主要是西里尔字母）替换拉丁字母，并查看每个码位。用于同形异义字攻击的研究和演示。请遵守道德使用。"
+sidebar_label: "Unicode 形似文字"
+keywords:
+  - "unicode spoof"
+  - "homoglyph generator"
+  - "lookalike text"
+  - "idn homograph"
+  - "confusable text"
+  - "unicode confusables"
+last_update:
+  date: 2026-12-27
+  author: "ZTools 团队"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# Unicode 形似文字
+
+Unicode“伪装”也叫“同形异义字替换”，是用其他文字中几乎一样的字符替换拉丁字符：用西里尔字母“а”（U+0430）代替拉丁字母“a”（U+0061），用西里尔字母“о”（U+043E）代替拉丁字母“o”（U+006F），用希腊字母“Υ”（U+03A5）代替拉丁字母“Y”（U+0059）。结果肉眼看来一样，底层却是不同的字符串。安全研究人员和教育工作者用它演示 IDN（国际化域名）同形异义字攻击、钓鱼风险，以及软件对 Unicode 易混淆字符的检测。ZTools Unicode 形似文字用于研究、提高防范意识和测试，不得用于恶意欺骗。不要用它欺骗真实用户。
+
+<ToolCTA href="https://ztools.zaions.com/spoof-unicode-text" toolName="Unicode 形似文字" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"使用它合法吗？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"工具本身是合法的。用输出内容欺骗用户（钓鱼、诈骗），在大多数司法管辖区是违法的（CFAA、计算机滥用相关法律）。只用于培训、研究、安全测试和提高防范意识。\"}},{\"@type\":\"Question\",\"name\":\"为什么西里尔字母 а 看起来和拉丁字母 a 一模一样？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"两种文字都源自希腊字母，字体设计师也把这些字母画成一样。Unicode 仍把它们编码为不同的字符，因为它们属于不同的字母表，所以在软件看来是两个不同的字母。\"}},{\"@type\":\"Question\",\"name\":\"怎样在我的应用中检测同形异义字攻击？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"使用 Unicode UTS #39 的易混淆字符数据，并标记混用多种文字的名称。对于域名，请比较 Punycode 形式。Python 的 confusable_homoglyphs 等库实现了其中一部分。\"}},{\"@type\":\"Question\",\"name\":\"浏览器会警告我遇到同形异义字网址吗？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"经常会。Chrome、Firefox 和 Safari 会把许多混用文字的域名显示为 Punycode（“xn--...”），Chrome 还会检查只由西里尔形似字母组成的名称。各浏览器的规则不同，也无法覆盖所有情况，所以请自己核对地址。\"}},{\"@type\":\"Question\",\"name\":\"为什么不能用表情符号来替换？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"表情符号不是字母字形，而是图形。工具只替换字母和数字。\"}},{\"@type\":\"Question\",\"name\":\"在手机上能用吗？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"能，用手机浏览器即可。替换后的文本是普通的 Unicode，可以复制到其他应用中，不过那里的字体决定了形似字符有多像。\"}}]}"}</script>
+</head>
+
+## 适用场景
+
+### 安全培训和防范意识演示
+
+向同事说明为什么“раураl.com”（含西里尔字母“р”“а”和“у”）不是“paypal.com”。钓鱼活动就是用形似字符串欺骗用户，现场演示比幻灯片上的警告更让人印象深刻。
+
+### 反钓鱼研究
+
+生成测试字符串，验证 URL 过滤器、邮件网关和品牌保护工具中的同形异义字检测规则。
+
+### 用户名抢注测试
+
+有些服务会把形似字符规范化，有些不会。测试你的平台是否允许管理员/员工用户名的同形异义字变体，如果允许，就要修复。
+
+### 漏洞悬赏和渗透测试
+
+仅限获得授权的渗透测试：检查应用比较身份时是按字节比较，还是先规范化，并把对照列表中的码位复制到你的发现记录中。
+
+## 工作原理
+
+1. <strong>输入或粘贴文字</strong>：只想试一试的话，可以用“载入示例”和四个例子（域名、邮箱、登录网址和数字）。
+2. <strong>选择样式</strong>：“同形异义字符”把字母换成西里尔或希腊的形似字母。“全角”（ａｂｃ）和“带圈”（ⓐⓑⓒ）是装饰性的，很容易看出来。
+3. <strong>设置强度</strong>：100% 时，每个有形似字符的字母都会替换。在“高级设置”中调低，就只随机替换一部分；按“重新随机”可以换一批。
+4. <strong>查看对照</strong>：原始文本和替换后的文本并排显示。下方列出每个字母、它的形似字符和两者的码位，例如 U+0061 → U+0430。结果可以复制或下载。
+
+## 示例
+
+<p><strong>输入：</strong> <bdi lang="en" dir="ltr" translate="no">{"\"paypal\" — Homoglyph, 100%"}</bdi></p>
+
+<p><strong>输出：</strong> <bdi lang="en" dir="ltr" translate="no">{"\"раураӏ\" — six Cyrillic letters: р, а, у, р, а and ӏ."}</bdi></p>
+
+---
+
+<p><strong>输入：</strong> <bdi lang="en" dir="ltr" translate="no">{"\"admin\" — Homoglyph, 100%"}</bdi></p>
+
+<p><strong>输出：</strong> <bdi lang="en" dir="ltr" translate="no">{"\"аdmіn\" — \"a\" and \"i\" are now Cyrillic; d, m and n are unchanged."}</bdi></p>
+
+---
+
+<p><strong>输入：</strong> <bdi lang="en" dir="ltr" translate="no">{"\"google.com\" — domain-spoofing demo"}</bdi></p>
+
+<p><strong>输出：</strong> <bdi lang="en" dir="ltr" translate="no">{"\"ɡооɡӏе.соm\" — 8 characters replaced. The \"ɡ\" is U+0261, a phonetic letter, and can look slightly different from g in some fonts."}</bdi></p>
+
+## 常见问题
+
+<details>
+<summary><strong>使用它合法吗？</strong></summary>
+
+工具本身是合法的。用输出内容欺骗用户（钓鱼、诈骗），在大多数司法管辖区是违法的（CFAA、计算机滥用相关法律）。只用于培训、研究、安全测试和提高防范意识。
+
+</details>
+
+<details>
+<summary><strong>为什么西里尔字母 а 看起来和拉丁字母 a 一模一样？</strong></summary>
+
+两种文字都源自希腊字母，字体设计师也把这些字母画成一样。Unicode 仍把它们编码为不同的字符，因为它们属于不同的字母表，所以在软件看来是两个不同的字母。
+
+</details>
+
+<details>
+<summary><strong>怎样在我的应用中检测同形异义字攻击？</strong></summary>
+
+使用 Unicode UTS #39 的易混淆字符数据，并标记混用多种文字的名称。对于域名，请比较 Punycode 形式。Python 的 confusable_homoglyphs 等库实现了其中一部分。
+
+</details>
+
+<details>
+<summary><strong>浏览器会警告我遇到同形异义字网址吗？</strong></summary>
+
+经常会。Chrome、Firefox 和 Safari 会把许多混用文字的域名显示为 Punycode（“xn--...”），Chrome 还会检查只由西里尔形似字母组成的名称。各浏览器的规则不同，也无法覆盖所有情况，所以请自己核对地址。
+
+</details>
+
+<details>
+<summary><strong>为什么不能用表情符号来替换？</strong></summary>
+
+表情符号不是字母字形，而是图形。工具只替换字母和数字。
+
+</details>
+
+<details>
+<summary><strong>在手机上能用吗？</strong></summary>
+
+能，用手机浏览器即可。替换后的文本是普通的 Unicode，可以复制到其他应用中，不过那里的字体决定了形似字符有多像。
+
+</details>
+
+## 技巧
+
+- 分享替换过的字符串时，一定要说明，绝不能用来误导他人。
+- 演示时，把文本和对照列表一起展示。亲眼看到 U+0061 变成 U+0430，比警告更有说服力。
+- 如果你的应用接受用户名，请在注册时做 NFKC 规范化，并检测是否混用多种文字。
+- 品牌保护：用 DNStwist 等工具监测与你商标相关的 IDN 注册，同形异义字抢注很常见。
+- 使用“同形异义字符”样式时，数字保持不变，因为其他文字中没有看起来一样的数字。
+
+## 立即试用
+
+前往 <strong>[https://ztools.zaions.com/zh-Hans/spoof-unicode-text](https://ztools.zaions.com/zh-Hans/spoof-unicode-text)</strong> 打开并使用“Unicode 形似文字”。
+
+[打开工具 ↗](https://ztools.zaions.com/zh-Hans/spoof-unicode-text)
+
+---
+
+<small>最近更新：2026-12-27 · 作者：ZTools 团队 · [在 GitHub 上编辑此页](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/zh-Hans/docusaurus-plugin-content-docs/current/tools/text/spoof-unicode-text.mdx)</small>

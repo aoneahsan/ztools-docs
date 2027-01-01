@@ -1,0 +1,116 @@
+---
+id: hilbert-curve
+title: "Generador de curvas de Hilbert: el fractal que llena el plano"
+description: "Genera curvas de Hilbert de orden 1 a 7 y mira cómo una línea llena un cuadrado. Elige el color y el grosor, anímala y expórtala en SVG o PNG."
+sidebar_label: "Generador de curvas de Hilbert"
+keywords:
+  - "hilbert curve generator"
+  - "space filling curve online"
+  - "hilbert fractal svg"
+  - "hilbert curve animation"
+  - "recursive curve fractal"
+last_update:
+  date: 2026-12-26
+  author: "El equipo de ZTools"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# Generador de curvas de Hilbert
+
+La curva de Hilbert es un fractal que lleva una línea de una dimensión a un cuadrado de dos y que, con infinitas repeticiones, pasa por todos sus puntos. Cada orden N da una curva que visita exactamente una vez cada celda de una cuadrícula de 2^N × 2^N, y los puntos que están cerca en la línea siguen cerca en el cuadrado (conserva la localidad). Se usa en el tramado de imágenes, en índices espaciales como la biblioteca S2 de Google y en gráficos por computadora, para recorrer los datos aprovechando la caché. El Generador de curvas de Hilbert de ZTools dibuja los órdenes 1 a 7 con el color de línea, el fondo y el grosor que elijas, y puede animar el recorrido de principio a fin.
+
+<ToolCTA href="https://ztools.zaions.com/hilbert-curve" toolName="Generador de curvas de Hilbert" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"¿Por qué se conserva la localidad?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Cada paso de la línea lleva a la celda de al lado, así que los puntos cercanos en la línea siempre están cerca en el cuadrado. Al revés suele cumplirse, pero no siempre: dos celdas que se tocan pueden estar lejos en la línea. Si guardas los píxeles de una imagen en orden de Hilbert, los vecinos suelen quedar cerca en la memoria, lo que ayuda a la caché.\"}},{\"@type\":\"Question\",\"name\":\"¿Hilbert u orden Z (Morton)?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Las dos son curvas que llenan el plano. El orden Z se calcula más rápido (basta con intercalar bits), pero conserva peor la localidad, con saltos largos al cambiar de cuadrante. Hilbert la conserva mejor, a cambio de más cálculo.\"}},{\"@type\":\"Question\",\"name\":\"¿Hasta qué orden llega?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"En esta herramienta, hasta 7 (16,383 segmentos). En un lienzo de 600 px las líneas quedan entonces a unos 4 px, así que con órdenes mayores se verían como un bloque sólido.\"}},{\"@type\":\"Question\",\"name\":\"¿Y la privacidad?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Todo ocurre en el navegador.\"}}]}"}</script>
+</head>
+
+## Casos de uso
+
+### Ver curvas que llenan el plano
+
+Para clases de informática: ¿cómo se pasa de una dimensión a dos sin perder la localidad? Muestra la curva de Hilbert con órdenes cada vez mayores.
+
+### Explicar los índices espaciales
+
+La biblioteca S2 de Google numera las celdas del mapa a lo largo de una curva de Hilbert. El dibujo muestra por qué las celdas con números próximos están cerca en el mapa.
+
+### Arte generativo
+
+Una curva de orden alto en un solo color intenso sirve de póster o de patrón de fondo. Color al azar propone un nuevo color de línea.
+
+### Enseñar recursión e inducción estructural
+
+Cada orden se construye con 4 copias del anterior, giradas y unidas por tres líneas cortas.
+
+## Cómo funciona
+
+1. <strong>Elige el orden</strong>: De 1 (una simple forma de U) a 7 (16,384 puntos unidos por 16,383 segmentos).
+2. <strong>Elige el estilo</strong>: En Configuración avanzada, define el grosor de la línea (de 1 a 10 px), el tamaño del lienzo, el color de la línea y el fondo, que también puede ser transparente. Toda la curva es de un solo color.
+3. <strong>Anima</strong>: Pulsa Animar para ver cómo se dibuja la línea del primer punto al último. Una cifra de progreso muestra cuánto lleva.
+4. <strong>Exporta</strong>: SVG con la curva en un solo trazo, PNG del tamaño del lienzo o Copiar SVG para el código.
+
+## Ejemplos
+
+<p><strong>Entrada:</strong> <bdi lang="en" dir="ltr" translate="no">{"order 1"}</bdi></p>
+
+<p><strong>Resultado:</strong> <bdi lang="en" dir="ltr" translate="no">{"Simple U: 4 cells visited."}</bdi></p>
+
+---
+
+<p><strong>Entrada:</strong> <bdi lang="en" dir="ltr" translate="no">{"order 4"}</bdi></p>
+
+<p><strong>Resultado:</strong> <bdi lang="en" dir="ltr" translate="no">{"256 cells joined by 255 segments. This is what the page opens with."}</bdi></p>
+
+---
+
+<p><strong>Entrada:</strong> <bdi lang="en" dir="ltr" translate="no">{"order 6, press Animate"}</bdi></p>
+
+<p><strong>Resultado:</strong> <bdi lang="en" dir="ltr" translate="no">{"4,096 cells filled in about two and a half seconds, so you can follow which part of the square comes first and which comes last."}</bdi></p>
+
+## Preguntas frecuentes
+
+<details>
+<summary><strong>¿Por qué se conserva la localidad?</strong></summary>
+
+Cada paso de la línea lleva a la celda de al lado, así que los puntos cercanos en la línea siempre están cerca en el cuadrado. Al revés suele cumplirse, pero no siempre: dos celdas que se tocan pueden estar lejos en la línea. Si guardas los píxeles de una imagen en orden de Hilbert, los vecinos suelen quedar cerca en la memoria, lo que ayuda a la caché.
+
+</details>
+
+<details>
+<summary><strong>¿Hilbert u orden Z (Morton)?</strong></summary>
+
+Las dos son curvas que llenan el plano. El orden Z se calcula más rápido (basta con intercalar bits), pero conserva peor la localidad, con saltos largos al cambiar de cuadrante. Hilbert la conserva mejor, a cambio de más cálculo.
+
+</details>
+
+<details>
+<summary><strong>¿Hasta qué orden llega?</strong></summary>
+
+En esta herramienta, hasta 7 (16,383 segmentos). En un lienzo de 600 px las líneas quedan entonces a unos 4 px, así que con órdenes mayores se verían como un bloque sólido.
+
+</details>
+
+<details>
+<summary><strong>¿Y la privacidad?</strong></summary>
+
+Todo ocurre en el navegador.
+
+</details>
+
+## Consejos
+
+- Para explicar la localidad, pulsa Animar y mira con atención: la línea llena una mitad del cuadrado antes de entrar en la otra.
+- Con orden 6 o 7, usa una línea de 1 o 2 px y el lienzo de 1000 px. Las líneas gruesas se tocan entre sí.
+- Para índices espaciales de verdad, usa una biblioteca como hilbertcurve, de Python. Esta página es para ver cómo funciona la curva.
+
+## Probar ahora
+
+Abre Generador de curvas de Hilbert en <strong>[https://ztools.zaions.com/es/hilbert-curve](https://ztools.zaions.com/es/hilbert-curve)</strong> para usar la herramienta.
+
+[Abrir la herramienta ↗](https://ztools.zaions.com/es/hilbert-curve)
+
+---
+
+<small>Última actualización: 2026-12-26 · Autor: El equipo de ZTools · [Editar esta página en GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/es/docusaurus-plugin-content-docs/current/tools/generator/hilbert-curve.mdx)</small>

@@ -1,0 +1,129 @@
+---
+id: whois-lookup
+title: "WHOIS 検索 — レジストラ、登録日、有効期限"
+description: "ドメインのレジストラ、登録日と有効期限、状態、ネームサーバー、登録者（公開されている場合）を調べます。ドメイン名がいつ切れるかもわかります。"
+sidebar_label: "WHOIS 検索"
+keywords:
+  - "whois lookup"
+  - "domain whois"
+  - "domain lookup"
+  - "domain registration check"
+  - "domain expiry check"
+  - "whois domain"
+  - "free whois tool"
+  - "domain owner lookup"
+last_update:
+  date: 2026-12-26
+  author: "ZTools チーム"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# WHOIS 検索
+
+WHOIS 検索は、公開されている登録記録に、ドメイン名の情報を問い合わせます。レジストラ、最初の登録日、有効期限、最終更新日、ネームサーバー、登録者の連絡先（プライバシー保護サービスや GDPR で伏せられていない場合）がわかります。ZTools の WHOIS 検索は、WHOIS の後継で Web ベースの RDAP を使い、答えをわかりやすい項目で表示します。`.com`、`.net`、`.org` と、`.app` や `.dev` などの新しいドメインに対応しています。国別のドメインはまちまちで、RDAP のデータを公開しているところと、していないところがあります。
+
+<ToolCTA href="https://ztools.zaions.com/tools/whois-lookup" toolName="WHOIS 検索" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"登録者の情報が隠されているのはなぜですか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"2018年5月に GDPR が施行されてから、レジストラは個人情報を標準で隠し、多くは会社にも同じ扱いをしています。所有者に連絡するには、レジストラのサイトで問い合わせフォームか転送用アドレスを探してください。記録にサイトの情報があれば、ツールがリンクを表示します。\"}},{\"@type\":\"Question\",\"name\":\"ドメインを登録できるかどうかは、どうすればわかりますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"登録記録が見つからないと表示されたら、多くの場合、まだ誰も登録していません。ただし、サブドメインを入力したか、その種類のドメインが RDAP のデータを公開していない可能性もあります。当てにする前に、レジストラで確かめてください。\"}},{\"@type\":\"Question\",\"name\":\"「clientTransferProhibited」とは何ですか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"所有者が先に外さない限り、別のレジストラに移管できないようにする、レジストラのロックです。すべてのドメインでオンにしているレジストラも多くあります。このツールでは「client transfer prohibited」と表示し、状態にポインターを合わせると説明が出ます。\"}},{\"@type\":\"Question\",\"name\":\"ドメインの種類によって、表示される情報が少ないのはなぜですか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\".com や .jp のような種類ごとにレジストリがあり、公開する内容を決めています。国別のレジストリには、RDAP のデータを出さないところや、ブラウザーからの問い合わせを認めないところがあります。その場合は、レジストリのサイトにある検索ページを使ってください。\"}},{\"@type\":\"Question\",\"name\":\"過去の WHOIS の記録を調べられますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"いいえ。このツールが表示するのは現在の記録だけです。DomainTools や WhoisXML API などの会社が、過去の記録を有料で提供しています。\"}},{\"@type\":\"Question\",\"name\":\"調べたドメインは、誰に見えますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"rdap.org と、その種類のドメインのレジストリが、お使いの IP アドレスと一緒に受け取り、記録することがあります。ZTools のサーバーには何も保存しません。最近の一覧は、消すまでブラウザーに残ります。\"}}]}"}</script>
+</head>
+
+## 使いどころ
+
+### 競合のドメインがいつ登録されたかを調べる
+
+「登録日」は現在の登録が始まった日で、プロジェクトや会社が始まった時期に近いことがよくあります。一度失効して買い直されたドメインでは、後の日付が表示されます。
+
+### 移管や更新の前にドメインを確かめる
+
+移管を始める前に、現在のレジストラと有効期限を確かめましょう。状態も見てください。「client transfer prohibited」なら、先にロックを外す必要があります。登録または移管から 60 日以内のドメインは、たいていまだ移せません。
+
+### 取得を狙って、使われていないドメインや期限の近いドメインを見つける
+
+ネームサーバーがないか、レジストラの駐車用サーバーだけのドメインは、持ち主がもう必要としていないのかもしれません。有効期限が近い、または状態が「redemption period」や「pending delete」なら、解放されたときにバックオーダーサービスで取得できる可能性があります。
+
+### フィッシングや商標の悪用を調べる
+
+怪しいドメインを調べてみましょう。登録から数日しかたっていないのは、よくある警戒のしるしです。所有者が隠されているのは普通のことで、何の証拠にもなりません。レジストラの不正利用の窓口のメールと電話番号が公開されていれば、そこに報告します。
+
+## 仕組み
+
+1. <strong>ドメイン名を入力する</strong>：ドメインだけ（`example.com`）でも、Web アドレス全体でも構いません。ツールがホスト名だけを残し、`www.` を外します。`shop.example.com` には独自の登録がないので、ほかのサブドメインは外してください。
+2. <strong>「調べる」をクリックする</strong>：ブラウザーが公開サービスの rdap.org に問い合わせ、そこからドメインの種類を管理するレジストリに伝わります。両方に、ドメインとお使いの IP アドレスが見えます。最近調べたものは、いくつかブラウザーに残ります。
+3. <strong>登録データを読む</strong>：レジストラ、登録日、最終更新日、有効期限、状態、DNSSEC、ネームサーバーが表示されます。連絡先と元データは「登録者、不正利用の連絡先、元データ」の中にあります。
+4. <strong>伏せられた情報に注意する</strong>：GDPR（2018年）以降、所有者の名前、メール、住所はほとんど隠されています。会社名や国は表示されることもあります。
+5. <strong>DNS の検索と照らし合わせる</strong>：DNS ルックアップと組み合わせましょう。このツールではドメインがどこで、いつまで登録されているかが、DNS では今どこを指しているかがわかります。
+
+## 例
+
+<p><strong>入力：</strong> <bdi lang="en" dir="ltr" translate="no">{"google.com"}</bdi></p>
+
+<p><strong>出力：</strong> <bdi lang="en" dir="ltr" translate="no">{"Registrar: MarkMonitor Inc. Registered: September 15, 1997. Expires: September 14, 2028. Status includes: client delete prohibited, client transfer prohibited, client update prohibited."}</bdi></p>
+
+---
+
+<p><strong>入力：</strong> <bdi lang="en" dir="ltr" translate="no">{"example.com"}</bdi></p>
+
+<p><strong>出力：</strong> <bdi lang="en" dir="ltr" translate="no">{"Registrar: RESERVED-Internet Assigned Numbers Authority. Registered: August 14, 1995."}</bdi></p>
+
+## よくある質問
+
+<details>
+<summary><strong>登録者の情報が隠されているのはなぜですか？</strong></summary>
+
+2018年5月に GDPR が施行されてから、レジストラは個人情報を標準で隠し、多くは会社にも同じ扱いをしています。所有者に連絡するには、レジストラのサイトで問い合わせフォームか転送用アドレスを探してください。記録にサイトの情報があれば、ツールがリンクを表示します。
+
+</details>
+
+<details>
+<summary><strong>ドメインを登録できるかどうかは、どうすればわかりますか？</strong></summary>
+
+登録記録が見つからないと表示されたら、多くの場合、まだ誰も登録していません。ただし、サブドメインを入力したか、その種類のドメインが RDAP のデータを公開していない可能性もあります。当てにする前に、レジストラで確かめてください。
+
+</details>
+
+<details>
+<summary><strong>「clientTransferProhibited」とは何ですか？</strong></summary>
+
+所有者が先に外さない限り、別のレジストラに移管できないようにする、レジストラのロックです。すべてのドメインでオンにしているレジストラも多くあります。このツールでは「client transfer prohibited」と表示し、状態にポインターを合わせると説明が出ます。
+
+</details>
+
+<details>
+<summary><strong>ドメインの種類によって、表示される情報が少ないのはなぜですか？</strong></summary>
+
+.com や .jp のような種類ごとにレジストリがあり、公開する内容を決めています。国別のレジストリには、RDAP のデータを出さないところや、ブラウザーからの問い合わせを認めないところがあります。その場合は、レジストリのサイトにある検索ページを使ってください。
+
+</details>
+
+<details>
+<summary><strong>過去の WHOIS の記録を調べられますか？</strong></summary>
+
+いいえ。このツールが表示するのは現在の記録だけです。DomainTools や WhoisXML API などの会社が、過去の記録を有料で提供しています。
+
+</details>
+
+<details>
+<summary><strong>調べたドメインは、誰に見えますか？</strong></summary>
+
+rdap.org と、その種類のドメインのレジストリが、お使いの IP アドレスと一緒に受け取り、記録することがあります。ZTools のサーバーには何も保存しません。最近の一覧は、消すまでブラウザーに残ります。
+
+</details>
+
+## ヒント
+
+- レジストラでドメインの自動更新を設定しておきましょう。失効した隙に横取りされるのは、インフラの失敗の中でも特に痛いものです。
+- ドメインの乗っ取りを防ぐため、レジストラで移管ロックと 2 要素認証を有効にしてください。
+- ブランドを見守るには、重要な競合や提携先のドメインの有効期限を、カレンダーのリマインダーに登録しておきましょう。
+- ここに出るネームサーバーを、DNS ルックアップの NS レコードと比べてください。違っていれば、移転の途中か、やり残しの可能性があります。
+
+## 今すぐ試す
+
+<strong>[https://ztools.zaions.com/ja/tools/whois-lookup](https://ztools.zaions.com/ja/tools/whois-lookup)</strong>でWHOIS 検索を開いて使います。
+
+[ツールを開く ↗](https://ztools.zaions.com/ja/tools/whois-lookup)
+
+---
+
+<small>最終更新：2026-12-26 · 執筆：ZTools チーム · [このページを GitHub で編集](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/ja/docusaurus-plugin-content-docs/current/tools/utility/whois-lookup.mdx)</small>

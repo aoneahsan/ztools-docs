@@ -1,7 +1,7 @@
 ---
 id: sitemap-xml-generator
 title: "Sitemap XML Generator — Build sitemap.xml for Search"
-description: "Generate a valid sitemap.xml from a URL list or by crawling a site. Adds lastmod, changefreq, priority. Splits >50K URLs into a sitemap index. Free."
+description: "Turn a list of page URLs into a valid sitemap.xml as you type. Set lastmod, changefreq and priority for all URLs or one by one. Removes duplicates. Free."
 sidebar_label: "Sitemap XML Generator"
 keywords:
   - "sitemap xml generator"
@@ -12,15 +12,15 @@ keywords:
   - "free sitemap generator"
   - "sitemap for google"
 last_update:
-  date: 2026-05-05
-  author: The ZTools team
+  date: 2026-12-26
+  author: "The ZTools team"
 ---
 
 import ToolCTA from '@site/src/components/ToolCTA';
 
 # Sitemap XML Generator
 
-A sitemap XML generator produces a sitemap.xml file that lists every URL you want search engines to know about, with optional `&lt;lastmod&gt;`, `&lt;changefreq&gt;`, and `&lt;priority&gt;` hints. The ZTools Sitemap XML Generator accepts either a manual URL list or a starting URL it will crawl, validates each URL's reachability, dedupes, and emits a sitemap.xml conformant to the sitemaps.org 0.9 protocol — automatically splitting into a sitemap index when the count exceeds 50,000 URLs (the per-file maximum). Submit the result to Google Search Console, Bing Webmaster Tools, and IndexNow for fast indexing.
+A sitemap XML generator produces a sitemap.xml file that lists every URL you want search engines to know about, with optional `&lt;lastmod&gt;`, `&lt;changefreq&gt;`, and `&lt;priority&gt;` hints. The ZTools Sitemap XML Generator takes a list of URLs you paste or enter one by one, skips lines that are not full http:// or https:// addresses, removes duplicates, and emits a sitemap.xml conformant to the sitemaps.org 0.9 protocol. It warns you when the file passes 50,000 URLs or 50 MB (the per-file maximum). It does not crawl your site. Submit the result in Google Search Console and Bing Webmaster Tools.
 
 <ToolCTA href="https://ztools.zaions.com/sitemap-xml-generator" toolName="Sitemap XML Generator" kind="browser" />
 
@@ -28,81 +28,81 @@ A sitemap XML generator produces a sitemap.xml file that lists every URL you wan
 
 ### Bootstrapping a sitemap for a new website
 
-A new domain has no sitemap. List your top 20-50 URLs (homepage, services, blog index, about, contact, key landing pages), generate, upload to `/sitemap.xml`, submit to GSC. Indexing typically begins within days.
+A new domain has no sitemap. List your top 20-50 URLs (homepage, services, blog index, about, contact, key landing pages), generate, upload to `/sitemap.xml`, submit to GSC. Expect anything from a few days to a few weeks before the pages are crawled.
 
 ### Adding `&lt;lastmod&gt;` to an existing static-export sitemap
 
-Static-site generators sometimes omit `&lt;lastmod&gt;`. Re-generate with current dates so search engines know which pages are fresh — meaningful re-crawl signal.
+Static-site generators sometimes omit `&lt;lastmod&gt;`. In Detailed mode, give each URL the date its content really changed, so search engines know which pages are worth fetching again.
 
 ### Building a sitemap for a documentation site or knowledge base
 
-Crawl mode discovers every internal link from a starting URL, ideal for docs, help centers, or wiki structures where the URL list isn't obvious.
+Copy the page addresses from your docs navigation or your CMS export, paste them all at once, and get one clean file. Pasted links can be separated by line breaks or spaces.
 
-### Splitting a giant sitemap into a sitemap index for compliance
+### Checking a big list against the size limits
 
-Sitemaps over 50,000 URLs or 50 MB are rejected by Google. The generator auto-splits into multiple sitemap files plus a sitemap-index.xml — submit only the index URL to GSC.
+Google rejects sitemaps over 50,000 URLs or 50 MB. The generator shows the URL count and file size and warns when you cross either limit. Paste the list in parts, save each file, and list them in a sitemap index you write yourself.
 
 ## How it works
 
-1. **Choose input mode** — Manual URL list (paste) or Crawl (provide a start URL; the tool follows internal links up to a configurable depth/page-cap).
-2. **Configure per-URL hints** — Set `lastmod` (auto-fill with today, or pull from HTTP Last-Modified headers when crawling), `changefreq` (always/hourly/daily/weekly/monthly/yearly/never), `priority` (0.0-1.0).
-3. **Click Generate** — URLs are validated (HTTP 200 only by default), deduped, sorted, and emitted as XML matching the sitemaps.org schema.
-4. **Auto-split if needed** — If the URL count exceeds 50,000 or the file would exceed 50 MB, the tool produces multiple sitemap files plus a sitemap-index.xml.
-5. **Download and upload** — Save sitemap.xml (and the index file if present) to your site root. Reference in robots.txt as `Sitemap: https://example.com/sitemap.xml` and submit via GSC.
+1. <strong>Choose input mode</strong> — "Quick paste" takes a whole list and gives every URL the same settings. "Detailed" gives each URL its own row.
+2. <strong>Set the hints</strong> — Set `lastmod` (none, today or a date you pick), `changefreq` (always/hourly/daily/weekly/monthly/yearly/never, or none) and `priority` (0.0-1.0).
+3. <strong>Read the live result</strong> — The XML updates as you type, in the order you entered the URLs. Invalid lines and duplicates are left out, with a note for each kind. The tool does not visit the pages, so check for dead links separately.
+4. <strong>Choose the output shape</strong> — Under Advanced settings you can leave out the XML declaration or minify the file to a single line.
+5. <strong>Download and upload</strong> — Save sitemap.xml and upload it to your site root. Reference in robots.txt as `Sitemap: https://example.com/sitemap.xml` and submit via GSC.
 
 ## Examples
 
-**Input:** List of 50 URLs with today's lastmod, weekly changefreq, priority 0.7
+<strong>Input:</strong> List of 50 URLs in Quick paste, lastmod Today, weekly changefreq, priority 0.7
 
-**Output:** sitemap.xml with 50 `&lt;url&gt;` entries, each containing `&lt;loc&gt;`, `&lt;lastmod&gt;`, `&lt;changefreq&gt;`, `&lt;priority&gt;` — ready to upload
+<strong>Output:</strong> sitemap.xml with 50 `&lt;url&gt;` entries, each containing `&lt;loc&gt;`, `&lt;lastmod&gt;`, `&lt;changefreq&gt;`, `&lt;priority&gt;` — ready to upload
 
 ---
 
-**Input:** Crawl https://example.com depth 3, max 1000 pages
+<strong>Input:</strong> https://example.com/, https://example.com/about (twice) and example.com/contact
 
-**Output:** sitemap.xml with all discovered internal HTML pages, lastmod from HTTP headers, ready for submission
+<strong>Output:</strong> sitemap.xml with 2 `&lt;url&gt;` entries, plus two notes: "Skipped “example.com/contact” — a URL must start with http:// or https://." and "Removed 1 duplicate URL."
 
 ## Frequently asked questions
 
 <details>
-<summary>**Does Google use the `&lt;priority&gt;` and `&lt;changefreq&gt;` hints?**</summary>
+<summary><strong>Does Google use the `&lt;priority&gt;` and `&lt;changefreq&gt;` hints?</strong></summary>
 
-Mostly no. Google has stated that `&lt;changefreq&gt;` and `&lt;priority&gt;` are largely ignored in favor of their own crawl-frequency signals (page changes detected, link patterns). `&lt;lastmod&gt;` IS used — keep it accurate and update it when content actually changes.
+No. Google's documentation says it ignores `&lt;changefreq&gt;` and `&lt;priority&gt;`. It does use `&lt;lastmod&gt;`, provided the dates prove accurate — keep it honest and update it when content actually changes.
 
 </details>
 
 <details>
-<summary>**How big can a sitemap be?**</summary>
+<summary><strong>How big can a sitemap be?</strong></summary>
 
 50,000 URLs OR 50 MB uncompressed (whichever first). Beyond that, use a sitemap-index referring to multiple sitemap files.
 
 </details>
 
 <details>
-<summary>**Should every URL be in the sitemap?**</summary>
+<summary><strong>Should every URL be in the sitemap?</strong></summary>
 
 Only canonical, indexable URLs you want in search results. Skip noindex pages, redirects, error pages, and duplicates. A clean sitemap with 1,000 important URLs beats a dump with 100,000 mixed.
 
 </details>
 
 <details>
-<summary>**Should I include images and videos in the sitemap?**</summary>
+<summary><strong>Should I include images and videos in the sitemap?</strong></summary>
 
-Optional but recommended for image-heavy sites. Use `&lt;image:image&gt;` and `&lt;video:video&gt;` extensions. Helps Google Images and Google Video discover media that might not be inferred from HTML.
-
-</details>
-
-<details>
-<summary>**How often should I regenerate the sitemap?**</summary>
-
-Whenever URLs are added, removed, or substantively changed. For high-frequency sites (news, e-commerce), automate as part of the build/publish pipeline. For static sites, weekly is a sensible floor.
+Optional, and mostly worth it for image- or video-heavy sites. It is done with the `&lt;image:image&gt;` and `&lt;video:video&gt;` extensions, which this tool does not write: its entries hold page addresses only.
 
 </details>
 
 <details>
-<summary>**Do I need to ping Google after updating the sitemap?**</summary>
+<summary><strong>How often should I regenerate the sitemap?</strong></summary>
 
-GSC has dropped sitemap-ping support; resubmit via the GSC interface or set up IndexNow for instant URL submission to Bing/Yandex.
+Whenever URLs are added, removed, or substantively changed. For high-frequency sites (news, e-commerce), automate as part of the build/publish pipeline. For a static site, whenever you publish is enough.
+
+</details>
+
+<details>
+<summary><strong>Do I need to ping Google after updating the sitemap?</strong></summary>
+
+No. Google retired its sitemap ping address in 2023. Keep the `Sitemap:` line in robots.txt, submit the file once in Search Console, and Google will come back for it. For Bing and Yandex you can also send changed URLs through IndexNow.
 
 </details>
 
@@ -110,15 +110,15 @@ GSC has dropped sitemap-ping support; resubmit via the GSC interface or set up I
 
 - Always include `&lt;lastmod&gt;` — it's the signal Google actually uses; bump it only when content materially changes.
 - Reference your sitemap in robots.txt with an absolute URL.
-- Submit the sitemap to Google Search Console AND Bing Webmaster Tools — they index different things.
+- Submit the sitemap to Google Search Console AND Bing Webmaster Tools — the two search engines keep separate indexes.
 - For large sites, use a sitemap-index file even when not strictly required — easier to add categories later.
 
 ## Try it now
 
-Open Sitemap XML Generator at **[https://ztools.zaions.com/sitemap-xml-generator](https://ztools.zaions.com/sitemap-xml-generator)** to use the tool.
+Open Sitemap XML Generator at <strong>[https://ztools.zaions.com/sitemap-xml-generator](https://ztools.zaions.com/sitemap-xml-generator)</strong> to use the tool.
 
 [Open the tool ↗](https://ztools.zaions.com/sitemap-xml-generator)
 
 ---
 
-*Last updated: 2026-05-05 · Author: The ZTools team · [Edit this page on GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/docs/tools/seo/sitemap-xml-generator.mdx)*
+<small>Last updated: 2026-12-26 · Author: The ZTools team · [Edit this page on GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/docs/tools/seo/sitemap-xml-generator.mdx)</small>

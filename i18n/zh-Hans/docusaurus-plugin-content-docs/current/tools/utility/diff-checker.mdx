@@ -1,0 +1,135 @@
+---
+id: diff-checker
+title: "差异对比：并排比较文本、代码和 JSON"
+description: "并排比较两段文本或代码，标出添加和移除的行，以及具体改动的单词。在你的浏览器中运行。"
+sidebar_label: "差异对比"
+keywords:
+  - "diff checker"
+  - "text diff"
+  - "compare text online"
+  - "diff tool"
+  - "side by side diff"
+  - "code diff online"
+  - "json diff"
+  - "free diff checker"
+last_update:
+  date: 2026-12-26
+  author: "ZTools 团队"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# 差异对比
+
+差异对比工具比较两段文本，并高亮每一处不同的行：添加为绿色，删除为红色。改动过的行会同时显示新旧两版，并标出改动的单词。ZTools 差异对比会找出两段文本共有的最长行序列，`git diff` 也是同样的思路。工具完全在你的浏览器中运行，不会上传文本。没有 git 时审查代码、比较合同修订、对比 JSON 或 YAML 配置，或任何需要并排比较文本的场合都可以用。
+
+<ToolCTA href="https://ztools.zaions.com/text-diff" toolName="差异对比" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"差异对比会上传我的文本吗？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"不会。比较用 JavaScript 完全在你的浏览器中进行。边输入边打开 DevTools → Network，就能确认文本没有发送出去。\"}},{\"@type\":\"Question\",\"name\":\"能比较多大的文件？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"没有固定的上限。如果有几千行不同，工具会改用更简单的逐行匹配，并告诉你行的对齐是近似的。页面显示前 2,000 行，“复制”和“下载”会给你完整的差异。非常大的文件请用 git diff。\"}},{\"@type\":\"Question\",\"name\":\"为什么改动的行里会单独标出某些单词？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"在每个改动过的行内，还会再做一次单词级比较，高亮具体改动的部分。长段落中只有一个词不同时，这很有帮助。可以在“比较选项”中关闭。\"}},{\"@type\":\"Question\",\"name\":\"可以忽略空白差异吗？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"可以。打开“忽略空白”，只有缩进或行尾空格不同的行就会视为相同。打开“忽略大小写”，比较时就不区分大小写。\"}},{\"@type\":\"Question\",\"name\":\"这和 git 用的是同一种算法吗？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"不完全一样。两者都会寻找两段文本共有的最长行序列，但 git 默认使用 Myers 算法，而这个工具使用经典的比较表，所以选中的行可能不同。要精确重现 git 的输出，请直接用 git diff。\"}},{\"@type\":\"Question\",\"name\":\"能比较二进制文件吗？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"不能，这个工具只处理文本。比较二进制文件请用 xxd | diff 或 vbindiff 之类的专用工具。\"}}]}"}</script>
+</head>
+
+## 适用场景
+
+### 在 git 之外审查代码改动
+
+同事在 Slack 上发来“改前”和“改后”两段代码。把两段都粘贴进来，差异一目了然，不用建 git 仓库就能写审查意见。如果代码放在 CMS、无代码工具或没有版本控制的配置界面中，尤其有用。
+
+### 比较合同、政策或法律文件的两个版本
+
+律师、合同经理和合规团队常要给两个版本的文件做修订标注。粘贴版本 A 和版本 B，每个改动的词都会标出来，还能下载差异，作为谈判内容的记录。
+
+### 对比两个 JSON 或 YAML 配置文件
+
+两个环境，两份配置。并排粘贴，立即发现缺少的键或改过的值，不用陷入“在我机器上没问题”的反复调试。配合我们的“JSON 格式化”（先统一格式），能很快发现结构上的偏差。
+
+### 确认复制粘贴是否完整
+
+把一大段文本从一个应用粘贴到另一个应用时（例如在编辑器之间搬移 SQL 查询），把两份都粘贴到差异对比工具，它会告诉你两段文本是否完全相同。要做精确检查，请不要打开那两个忽略选项。
+
+## 工作原理
+
+1. <strong>在左侧粘贴原始文本</strong>：粘贴文本本身，这里不能上传文件。空行、行尾空格和制表符都算在内。
+2. <strong>在右侧粘贴新文本</strong>：“交换”会对调两侧，“载入示例”会显示一个简短的例子。
+3. <strong>边输入边看结果</strong>：不需要点任何按钮。每一行显示为添加（绿色）、移除（红色）或未更改，顶部有各自的数量。
+4. <strong>切换视图模式</strong>：可在“合并视图”（一个列表，按顺序显示更改）和“并排”之间切换。两种视图都会标出行内改动的单词。
+5. <strong>调整空白的处理方式</strong>：打开“忽略空白”或“忽略大小写”，滤掉只影响外观的差异，专注于实质改动。
+
+## 示例
+
+<strong>输入：</strong>
+
+<pre className="typedSample" lang="en" dir="ltr" translate="no">{"Left: \"Hello world\"\nRight: \"Hello there\""}</pre>
+
+<strong>输出：</strong>
+
+<pre className="typedSample" lang="en" dir="ltr" translate="no">{"- Hello world\n+ Hello there"}</pre>
+
+---
+
+<strong>输入：</strong>
+
+<pre className="typedSample" lang="en" dir="ltr" translate="no">{"Left: { \"version\": 1, \"features\": [\"a\", \"b\"] }\nRight: { \"version\": 2, \"features\": [\"a\", \"b\", \"c\"] }"}</pre>
+
+<p><strong>输出：</strong> <bdi lang="en" dir="ltr" translate="no">{"One line removed and one added, with 1, 2 and the new , \"c\" marked"}</bdi></p>
+
+## 常见问题
+
+<details>
+<summary><strong>差异对比会上传我的文本吗？</strong></summary>
+
+不会。比较用 JavaScript 完全在你的浏览器中进行。边输入边打开 DevTools → Network，就能确认文本没有发送出去。
+
+</details>
+
+<details>
+<summary><strong>能比较多大的文件？</strong></summary>
+
+没有固定的上限。如果有几千行不同，工具会改用更简单的逐行匹配，并告诉你行的对齐是近似的。页面显示前 2,000 行，“复制”和“下载”会给你完整的差异。非常大的文件请用 `git diff`。
+
+</details>
+
+<details>
+<summary><strong>为什么改动的行里会单独标出某些单词？</strong></summary>
+
+在每个改动过的行内，还会再做一次单词级比较，高亮具体改动的部分。长段落中只有一个词不同时，这很有帮助。可以在“比较选项”中关闭。
+
+</details>
+
+<details>
+<summary><strong>可以忽略空白差异吗？</strong></summary>
+
+可以。打开“忽略空白”，只有缩进或行尾空格不同的行就会视为相同。打开“忽略大小写”，比较时就不区分大小写。
+
+</details>
+
+<details>
+<summary><strong>这和 git 用的是同一种算法吗？</strong></summary>
+
+不完全一样。两者都会寻找两段文本共有的最长行序列，但 git 默认使用 Myers 算法，而这个工具使用经典的比较表，所以选中的行可能不同。要精确重现 git 的输出，请直接用 `git diff`。
+
+</details>
+
+<details>
+<summary><strong>能比较二进制文件吗？</strong></summary>
+
+不能，这个工具只处理文本。比较二进制文件请用 `xxd | diff` 或 `vbindiff` 之类的专用工具。
+
+</details>
+
+## 技巧
+
+- 比较 JSON 或 YAML 之前先格式化，让结构上的改动各占一行。
+- 比较被 linter 重新排版过的代码时，请打开“忽略空白”。
+- 比较文章时，“合并视图”比“并排”更容易阅读。
+- “下载”会保存一份 unified diff（`.diff`），开发者可以阅读或应用。给其他人看，“并排”视图的截图更好懂。
+
+## 立即试用
+
+前往 <strong>[https://ztools.zaions.com/zh-Hans/text-diff](https://ztools.zaions.com/zh-Hans/text-diff)</strong> 打开并使用“差异对比”。
+
+[打开工具 ↗](https://ztools.zaions.com/zh-Hans/text-diff)
+
+---
+
+<small>最近更新：2026-12-26 · 作者：ZTools 团队 · [在 GitHub 上编辑此页](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/zh-Hans/docusaurus-plugin-content-docs/current/tools/utility/diff-checker.mdx)</small>

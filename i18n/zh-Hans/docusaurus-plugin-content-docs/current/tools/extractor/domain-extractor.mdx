@@ -1,0 +1,133 @@
+---
+id: domain-extractor
+title: "域名提取：从 URL、邮箱和文本中获取域名"
+description: "粘贴 URL、邮箱或日志，取得每个域名：https://blog.example.com/post 得到 blog.example.com，关闭子域名则得到 example.com，不含重复。"
+sidebar_label: "域名提取"
+keywords:
+  - "domain extractor"
+  - "extract domain from url"
+  - "subdomain extractor"
+  - "free domain parser"
+  - "url to domain"
+last_update:
+  date: 2026-12-26
+  author: "ZTools 团队"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# 域名提取
+
+粘贴一串 URL、邮箱地址或日志，域名提取会返回其中每个域名：https://blog.example.com/post?id=1 得到 blog.example.com，ana@shop.bbc.co.uk 得到 shop.bbc.co.uk。去除子域名后，只保留根域名（example.com、bbc.co.uk）。.co.uk 这样的两段式后缀能正确处理；photo.jpg 这样的文件名会跳过，除非它来自 URL；列表还可以去重和排序。审查链接、记录事件、整理长长的参考链接时都用得上。它在你的浏览器中运行，核对时使用内置的国家后缀和常见通用 TLD 列表，而不是完整的公共后缀列表，所以遇到少见的后缀，可能需要关闭“仅限已知 TLD”。
+
+<ToolCTA href="https://ztools.zaions.com/domain-extractor" toolName="域名提取" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"什么是公共后缀列表？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"由社区维护的“有效顶级域名”列表（publicsuffix.org），包含 co.uk、com.au、github.io 这样的复合后缀。浏览器用它决定 Cookie 的作用范围。这个工具使用自己的一份较短的常见两段式后缀列表。\"}},{\"@type\":\"Question\",\"name\":\"子域名、域名和 TLD 有什么区别？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"以“blog.example.co.uk”为例：TLD = .uk，公共后缀 = co.uk，可注册域名 = example.co.uk，子域名 = blog。只按点拆分会弄错复合后缀，用后缀列表就不会。\"}},{\"@type\":\"Question\",\"name\":\"为什么不直接取最后两段？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"对“sub.foo.co.uk”来说，那样得到的是 co.uk，这是后缀，不是域名。内置列表认识 co.uk、com.au、com.br 和另外约 75 个后缀，所以你得到的是 foo.co.uk。不在列表中的后缀（例如 github.io）会当作普通域名处理。\"}},{\"@type\":\"Question\",\"name\":\"使用 IP 地址的 URL 怎么处理？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"会跳过，因为 IP 地址没有域名。这类请用 IP 地址提取。\"}},{\"@type\":\"Question\",\"name\":\"输入会上传吗？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"不会，只在你的设备上处理。后缀列表内置在页面中，不需要联网查询。\"}},{\"@type\":\"Question\",\"name\":\"可以提取路径或查询吗？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"不可以，只提取主机名。URL 提取会列出带有路径和查询的完整链接。\"}}]}"}</script>
+</head>
+
+## 适用场景
+
+### SEO 出站链接审查
+
+粘贴你博客文章中的 URL，并去除子域名。你链接到的每个网站只列一次，方便找出不想再支持的那些。
+
+### 分析反向链接来源
+
+从 Ahrefs / SEMrush 导出的反向链接列表，归并到根域名。列表上方的标记会显示有多少个不同的引用域名（重要的 SEO 指标）。
+
+### 分析安全日志中的域名
+
+从钓鱼日志的可疑 URL 中提取域名，再把 CSV 按根域名排序，找出攻击活动的规律。
+
+### 盘点子域名
+
+给出同一根域名下的一组 URL，列出其中出现的每个子域名，用于安全或内容审查。
+
+## 工作原理
+
+1. <strong>粘贴 URL 列表或原始文本</strong>：每行一个 URL、随意书写的文本、邮箱地址，或最大 15 MB 的文本文件。
+2. <strong>解析每个 URL</strong>：只保留主机名：协议（http://）、用户名、端口（:80）、路径（/foo）和查询（?bar）都会去掉。
+3. <strong>找出根域名</strong>：用内置的两段式后缀列表找出根域名。对于“blog.example.co.uk”，co.uk 在列表中，所以根域名是 example.co.uk。
+4. <strong>查看各列</strong>：每行显示域名、根域名（example.co.uk）和子域名（blog）。“去除子域名”会把每一条缩减为根域名。
+5. <strong>排序并导出</strong>：按 A–Z 排序，需要时只保留某些 TLD，然后复制列表，或下载 CSV、JSON、纯文本。
+
+## 示例
+
+<p><strong>输入：</strong> <bdi lang="en" dir="ltr" translate="no">{"URLs: https://blog.example.com/a, https://shop.example.com/b, https://other.org/c (subdomains stripped)"}</bdi></p>
+
+<p><strong>输出：</strong> <bdi lang="en" dir="ltr" translate="no">{"example.com and other.org."}</bdi></p>
+
+---
+
+<p><strong>输入：</strong> <bdi lang="en" dir="ltr" translate="no">{"URL: https://api.user.example.co.uk"}</bdi></p>
+
+<p><strong>输出：</strong> <bdi lang="en" dir="ltr" translate="no">{"Root domain: example.co.uk; Subdomain: api.user"}</bdi></p>
+
+---
+
+<p><strong>输入：</strong> <bdi lang="en" dir="ltr" translate="no">{"500 URLs across many domains"}</bdi></p>
+
+<p><strong>输出：</strong> <bdi lang="en" dir="ltr" translate="no">{"Each domain once, with the number of unique root domains and of entries that have a subdomain."}</bdi></p>
+
+## 常见问题
+
+<details>
+<summary><strong>什么是公共后缀列表？</strong></summary>
+
+由社区维护的“有效顶级域名”列表（publicsuffix.org），包含 co.uk、com.au、github.io 这样的复合后缀。浏览器用它决定 Cookie 的作用范围。这个工具使用自己的一份较短的常见两段式后缀列表。
+
+</details>
+
+<details>
+<summary><strong>子域名、域名和 TLD 有什么区别？</strong></summary>
+
+以“blog.example.co.uk”为例：TLD = .uk，公共后缀 = co.uk，可注册域名 = example.co.uk，子域名 = blog。只按点拆分会弄错复合后缀，用后缀列表就不会。
+
+</details>
+
+<details>
+<summary><strong>为什么不直接取最后两段？</strong></summary>
+
+对“sub.foo.co.uk”来说，那样得到的是 co.uk，这是后缀，不是域名。内置列表认识 co.uk、com.au、com.br 和另外约 75 个后缀，所以你得到的是 foo.co.uk。不在列表中的后缀（例如 github.io）会当作普通域名处理。
+
+</details>
+
+<details>
+<summary><strong>使用 IP 地址的 URL 怎么处理？</strong></summary>
+
+会跳过，因为 IP 地址没有域名。这类请用 IP 地址提取。
+
+</details>
+
+<details>
+<summary><strong>输入会上传吗？</strong></summary>
+
+不会，只在你的设备上处理。后缀列表内置在页面中，不需要联网查询。
+
+</details>
+
+<details>
+<summary><strong>可以提取路径或查询吗？</strong></summary>
+
+不可以，只提取主机名。URL 提取会列出带有路径和查询的完整链接。
+
+</details>
+
+## 技巧
+
+- 分析反向链接时，数不重复的根域名，不要数不重复的 URL，因为一个网站可能链接你一百次。
+- 每个域名只列一次，不计数。要统计每个网站的链接数，用 URL 提取的 CSV，对域名一列计数。
+- 这个工具只列出你文本中的子域名。要发现其他子域名，请使用被动 DNS 或扫描工具，并且只针对你获准测试的域名。
+- 分析竞争对手前，先过滤掉你自己的域名，内部链接会让数量虚高。
+- 如果结果中缺了少见的后缀，请关闭“仅限已知 TLD”再提取一次。
+
+## 立即试用
+
+前往 <strong>[https://ztools.zaions.com/zh-Hans/domain-extractor](https://ztools.zaions.com/zh-Hans/domain-extractor)</strong> 打开并使用“域名提取”。
+
+[打开工具 ↗](https://ztools.zaions.com/zh-Hans/domain-extractor)
+
+---
+
+<small>最近更新：2026-12-26 · 作者：ZTools 团队 · [在 GitHub 上编辑此页](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/zh-Hans/docusaurus-plugin-content-docs/current/tools/extractor/domain-extractor.mdx)</small>

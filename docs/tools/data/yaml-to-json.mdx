@@ -1,7 +1,7 @@
 ---
 id: yaml-to-json
-title: "YAML to JSON Converter — Both Directions, Spec-Compliant"
-description: "Convert YAML to JSON or JSON to YAML in seconds. Handles anchors, multi-line strings, and nested structures. 100% client-side — no upload. Both directions."
+title: "YAML to JSON Converter — Both Directions, With Error Lines"
+description: "Convert YAML to JSON or JSON to YAML as you type. Handles anchors, multi-line text and nesting. Shows the line and column of any mistake. No upload."
 sidebar_label: "YAML to JSON"
 keywords:
   - "yaml to json"
@@ -13,27 +13,27 @@ keywords:
   - "kubernetes yaml to json"
   - "free yaml tool"
 last_update:
-  date: 2026-05-05
-  author: The ZTools team
+  date: 2026-12-27
+  author: "The ZTools team"
 ---
 
 import ToolCTA from '@site/src/components/ToolCTA';
 
 # YAML to JSON
 
-A YAML-to-JSON converter parses YAML 1.2 documents and re-emits them as equivalent JSON, preserving structure, type information, and string semantics. The ZTools YAML ↔ JSON tool uses a bundled YAML parser (js-yaml-style behavior) to handle anchors, aliases, multi-line scalars (literal `|` and folded `&gt;`), explicit type tags (`!!str`, `!!int`), and nested mappings/sequences. Common applications include converting Kubernetes manifests, GitHub Actions workflows, Docker Compose files, and Ansible playbooks between the two formats for tooling that only accepts one.
+A YAML-to-JSON converter reads YAML documents and writes the same data as JSON, with lists, mappings, numbers and strings kept as they were. The ZTools YAML ↔ JSON tool uses the js-yaml library to handle anchors, aliases, multi-line scalars (literal `|` and folded `&gt;`), explicit type tags (`!!str`, `!!int`), and nested mappings/sequences. Common applications include converting Kubernetes manifests, GitHub Actions workflows, Docker Compose files, and Ansible playbooks between the two formats for tooling that only accepts one.
 
 <ToolCTA href="https://ztools.zaions.com/tools/yaml-to-json" toolName="YAML to JSON" kind="browser" />
 
 ## Use cases
 
-### Converting a Kubernetes manifest from YAML to JSON for kubectl --output
+### Converting a Kubernetes manifest from YAML to JSON
 
 Most Kubernetes resources are authored in YAML, but tools like Pulumi, CDK8s, or custom controllers often need JSON. Paste the YAML, convert to JSON, and feed the output to your tool of choice without rewriting the manifest by hand.
 
 ### Inspecting a CI/CD workflow file
 
-GitHub Actions, GitLab CI, and CircleCI all use YAML. When debugging an "anchor not found" or "duplicate key" error, converting to JSON exposes the resolved structure with explicit types and no aliases — making the actual execution graph visible.
+GitHub Actions, GitLab CI, and CircleCI all use YAML. Paste the file and a missing anchor or a repeated key is reported with its line and column. When it converts, the JSON shows the structure with every alias filled in, and the `on:` key of a GitHub Actions file keeps its name.
 
 ### Migrating configuration from JSON to YAML for human editing
 
@@ -41,97 +41,91 @@ A `config.json` with deep nesting becomes painful to edit. Convert to YAML for t
 
 ### Validating YAML by round-tripping through JSON
 
-A successful YAML → JSON conversion proves the YAML parses cleanly. If conversion fails, the error message points to the exact line and column. Round-tripping JSON → YAML → JSON should produce the same JSON tree.
+A successful YAML → JSON conversion proves the YAML parses cleanly. If conversion fails, the error message gives the line and column and shows the place in the text. Going JSON → YAML → JSON should give you the same JSON back.
 
 ## How it works
 
-1. **Paste YAML or JSON into the input pane** — Drag-drop `.yaml`, `.yml`, or `.json` files. The tool auto-detects format from the input.
-2. **Choose the direction** — Click "YAML → JSON" or "JSON → YAML". Opposite-direction button is disabled when input doesn't match.
-3. **Parse and validate** — YAML 1.2 parser resolves anchors and aliases, applies tag-based type coercion, and produces an in-memory tree. Errors include line and column numbers.
-4. **Re-emit as the target format** — JSON output is pretty-printed with 2-space indent. YAML output uses block style with sensible defaults.
-5. **Copy or download** — One-click copy. Original input stays available for re-conversion with adjusted indentation.
+1. <strong>Paste YAML or JSON into the input pane</strong> — Paste the text itself; there is no file upload. Load sample fills the box with an example.
+2. <strong>Choose the direction</strong> — The page opens on YAML → JSON. Pick the other direction at the top, or press Swap to turn round and carry the output over as the new input.
+3. <strong>Parse and validate</strong> — js-yaml fills in anchors and aliases and applies type tags as you type. Errors come with a line and column number.
+4. <strong>Re-emit as the target format</strong> — The indent is 2 spaces unless you choose 4 or, for JSON, a tab. You can also sort the keys, put the JSON on one line, or write YAML in the compact flow style.
+5. <strong>Copy or download</strong> — Copy with one click or download as `converted.json` or `converted.yaml`. Your input stays on the left, so you can change a setting and convert again.
 
 ## Examples
 
-**Input:** name: ZTools
-tools: 519
-categories:
-  - text
-  - image
-  - data
+<strong>Input:</strong>
 
-**Output:** \{
-  "name": "ZTools",
-  "tools": 519,
-  "categories": ["text", "image", "data"]
-\}
+<pre className="typedSample">{"name: ZTools\ntools: 519\ncategories:\n  - text\n  - image\n  - data"}</pre>
+
+<strong>Output:</strong>
+
+<pre className="typedSample">{"{\n  \"name\": \"ZTools\",\n  \"tools\": 519,\n  \"categories\": [\n    \"text\",\n    \"image\",\n    \"data\"\n  ]\n}"}</pre>
 
 ---
 
-**Input:** \{ "version": 1, "services": \{ "web": \{ "port": 8080 \} \} \}
+<strong>Input:</strong> \{ "version": 1, "services": \{ "web": \{ "port": 8080 \} \} \}
 
-**Output:** version: 1
-services:
-  web:
-    port: 8080
+<strong>Output:</strong>
+
+<pre className="typedSample">{"version: 1\nservices:\n  web:\n    port: 8080"}</pre>
 
 ## Frequently asked questions
 
 <details>
-<summary>**Which YAML version does the tool support?**</summary>
+<summary><strong>Which YAML version does the tool support?</strong></summary>
 
-YAML 1.2 with the most common YAML 1.1 quirks (boolean coercion of "yes"/"no") explicitly disabled to match modern parser defaults.
+A mix that suits config files. Unquoted yes, no, on and off stay words, as in YAML 1.2; only true and false become booleans. Numbers and dates follow YAML 1.1, so 010 is read as the octal number 8 and 1:30 as 90. Put such values in quotes to keep them as text.
 
 </details>
 
 <details>
-<summary>**Are YAML anchors and aliases preserved?**</summary>
+<summary><strong>Are YAML anchors and aliases preserved?</strong></summary>
 
 They are resolved during parsing — the JSON output contains the fully expanded structure. On the reverse path, the YAML output does not auto-introduce anchors; if you need them, add them by hand after conversion.
 
 </details>
 
 <details>
-<summary>**How are multi-line strings handled?**</summary>
+<summary><strong>How are multi-line strings handled?</strong></summary>
 
 Literal block scalars (`|`) preserve newlines; folded scalars (`&gt;`) join lines with spaces. Both convert to standard JSON strings with `\\n` escapes.
 
 </details>
 
 <details>
-<summary>**What happens to comments?**</summary>
+<summary><strong>What happens to comments?</strong></summary>
 
 YAML comments are stripped during parsing — JSON does not support them. If you need to preserve comments, keep the original YAML alongside the converted JSON.
 
 </details>
 
 <details>
-<summary>**Does the tool support YAML's explicit type tags?**</summary>
+<summary><strong>Does the tool support YAML's explicit type tags?</strong></summary>
 
-Yes — `!!str`, `!!int`, `!!float`, `!!bool`, `!!null`, `!!seq`, `!!map`, and `!!timestamp` are all recognized.
+Yes — `!!str`, `!!int`, `!!float`, `!!bool`, `!!null`, `!!seq`, `!!map`, and `!!timestamp` are all recognized. Dates come out as ISO text such as 2024-11-05T00:00:00.000Z. JSON has no form for `!!set` and `!!binary`, so a set becomes a list and binary data stays Base64 text.
 
 </details>
 
 <details>
-<summary>**Can the tool handle multi-document YAML?**</summary>
+<summary><strong>Can the tool handle multi-document YAML?</strong></summary>
 
-Single-document YAML is the common case and fully supported. Multi-document YAML (`---` separators) converts to a JSON array, one element per document.
+Yes. Multi-document YAML (`---` separators) converts to a JSON array, one element per document.
 
 </details>
 
 ## Tips
 
 - Validate YAML syntax by attempting conversion — a successful conversion is a strong correctness signal.
-- Avoid YAML 1.1 boolean traps ("yes"/"no" becoming `true`/`false`) by quoting strings that look like booleans.
-- For GitHub Actions debugging, convert workflow.yml to JSON to see the exact resolved job graph.
+- Other YAML 1.1 parsers may still turn "yes" and "no" into `true` and `false`, although this tool keeps them as words. Quote them in files that other programs read.
+- For GitHub Actions debugging, convert workflow.yml to JSON to see every job and step with its anchors filled in.
 - When converting back to YAML, prefer block style for readability and flow style only for short inline structures.
 
 ## Try it now
 
-Open YAML to JSON at **[https://ztools.zaions.com/tools/yaml-to-json](https://ztools.zaions.com/tools/yaml-to-json)** to use the tool.
+Open YAML to JSON at <strong>[https://ztools.zaions.com/tools/yaml-to-json](https://ztools.zaions.com/tools/yaml-to-json)</strong> to use the tool.
 
 [Open the tool ↗](https://ztools.zaions.com/tools/yaml-to-json)
 
 ---
 
-*Last updated: 2026-05-05 · Author: The ZTools team · [Edit this page on GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/docs/tools/data/yaml-to-json.mdx)*
+<small>Last updated: 2026-12-27 · Author: The ZTools team · [Edit this page on GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/docs/tools/data/yaml-to-json.mdx)</small>

@@ -1,0 +1,124 @@
+---
+id: column-extractor
+title: "Extracteur de colonnes : sortir une colonne d’un CSV"
+description: "Extrayez une seule colonne d’un CSV ou d’un TSV, par numéro ou par nom d’en-tête, et obtenez une liste. Collez un export de tableur, copiez seulement les e-mails."
+sidebar_label: "Extracteur de colonnes"
+keywords:
+  - "column extractor online"
+  - "extract csv column"
+  - "pull single column csv"
+  - "csv field extractor"
+  - "csv to list"
+last_update:
+  date: 2026-12-27
+  author: "L’équipe ZTools"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# Extracteur de colonnes
+
+Extraire une colonne d’un CSV, c’est prendre un seul champ dans toutes les lignes : un tableau à deux dimensions devient une simple liste. Le cas type : « il me faut juste la colonne e-mail de ce CSV à 50 colonnes ». Excel sait le faire, mais l’ouvrir pour si peu est exagéré. L’Extracteur de colonnes de ZTools lit le CSV dans le navigateur et montre ses colonnes sous forme de boutons. Cliquez sur une, ou plusieurs : vous obtenez les valeurs, une ligne par enregistrement, dans l’ordre de colonnes que vous voulez. Il gère les champs entre guillemets, détecte le séparateur (virgule, tabulation, point-virgule ou barre verticale) et peut rogner les espaces.
+
+<ToolCTA href="https://ztools.zaions.com/column-extractor" toolName="Extracteur de colonnes" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"Que fait-il des champs entre guillemets ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Il suit la RFC 4180 : une virgule entre guillemets ne coupe pas le champ, et des guillemets doublés dans une valeur donnent un guillemet littéral.\"}},{\"@type\":\"Question\",\"name\":\"Puis-je extraire plusieurs colonnes ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Oui. Cliquez sur autant de colonnes que nécessaire et réglez leur ordre avec les flèches. Une valeur qui contient le séparateur est mise entre guillemets : le résultat s’ouvre correctement en CSV.\"}},{\"@type\":\"Question\",\"name\":\"L’en-tête est-il détecté ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"La première ligne est traitée comme un en-tête par défaut ; désactivez ce réglage si votre CSV n’en a pas.\"}},{\"@type\":\"Question\",\"name\":\"Quels délimiteurs sont pris en charge ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Virgule, tabulation, point-virgule, barre verticale, espaces, et n’importe quel caractère de votre choix. La détection automatique reconnaît les plus courants dans vos données.\"}},{\"@type\":\"Question\",\"name\":\"Et la confidentialité ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Toute l’analyse se fait dans le navigateur. Le CSV n’est jamais envoyé.\"}}]}"}</script>
+</head>
+
+## Cas d’utilisation
+
+### Sortir les e-mails d’un CSV de contacts
+
+Un export du CRM à 30 colonnes, et vous n’avez besoin que des e-mails. Extrayez la colonne et collez-la dans votre outil de messagerie.
+
+### Préparer une clause SQL IN
+
+Il vous faut WHERE id IN (...). Extrayez la colonne id, remplacez les sauts de ligne par des virgules dans votre éditeur, puis collez le résultat dans la requête.
+
+### Comparer deux colonnes de fichiers différents
+
+Extrayez la colonne « name » de chaque fichier et comparez-les avec les Opérations sur les listes. Un contrôle rapide quand les données divergent.
+
+### Construire une liste de référence
+
+Le tableur a 5000 lignes et votre code a besoin de la première colonne sous forme de liste. Extrayez-la, une valeur par ligne, et enregistrez-la dans un fichier texte que votre code peut lire.
+
+## Comment ça marche
+
+1. <strong>Collez le CSV ou le TSV</strong> : L’outil le lit avec PapaParse. Par défaut, la première ligne est traitée comme un en-tête, et ses noms deviennent les boutons des colonnes.
+2. <strong>Choisissez les colonnes</strong> : Cliquez sur une colonne pour l’ajouter, une seconde fois pour la retirer. Ou tapez des numéros, des plages ou des noms sous « Paramètres avancés », comme 1,3 ou 2-4 ou email. La numérotation commence à 1.
+3. <strong>Réglez la sortie</strong> : Choisissez ce qui sépare les colonnes : virgule, tabulation, point-virgule, barre verticale, votre propre texte, ou une valeur par ligne. Vous pouvez aussi rogner les cellules et ignorer les lignes vides.
+4. <strong>Copiez ou téléchargez</strong> : Copiez le résultat, ou téléchargez-le en fichier .csv. La ligne d’en-tête n’y figure pas.
+
+## Exemples
+
+<p><strong>Saisie :</strong> <bdi lang="en" dir="ltr" translate="no">{"name,email,age\\nAlice,alice@x.com,30\\nBob,bob@y.com,25"}</bdi></p>
+
+<p><strong>Résultat :</strong> <bdi lang="en" dir="ltr" translate="no">{"Column \"email\": alice@x.com and bob@y.com, each on its own line."}</bdi></p>
+
+---
+
+<p><strong>Saisie :</strong> <bdi lang="en" dir="ltr" translate="no">{"TSV with tab delimiter"}</bdi></p>
+
+<p><strong>Résultat :</strong> <bdi lang="en" dir="ltr" translate="no">{"Detected automatically. If the guess is ever wrong, set \"Input delimiter\" to Tab."}</bdi></p>
+
+---
+
+<p><strong>Saisie :</strong> <bdi lang="en" dir="ltr" translate="no">{"Quoted field: \"Smith, John\",jsmith@x.com,40"}</bdi></p>
+
+<p><strong>Résultat :</strong> <bdi lang="en" dir="ltr" translate="no">{"Extract name: \"Smith, John\" stays one value. It keeps its quotes while the output separator is a comma; choose one value per line to get it without them."}</bdi></p>
+
+## Questions fréquentes
+
+<details>
+<summary><strong>Que fait-il des champs entre guillemets ?</strong></summary>
+
+Il suit la RFC 4180 : une virgule entre guillemets ne coupe pas le champ, et des guillemets doublés dans une valeur donnent un guillemet littéral.
+
+</details>
+
+<details>
+<summary><strong>Puis-je extraire plusieurs colonnes ?</strong></summary>
+
+Oui. Cliquez sur autant de colonnes que nécessaire et réglez leur ordre avec les flèches. Une valeur qui contient le séparateur est mise entre guillemets : le résultat s’ouvre correctement en CSV.
+
+</details>
+
+<details>
+<summary><strong>L’en-tête est-il détecté ?</strong></summary>
+
+La première ligne est traitée comme un en-tête par défaut ; désactivez ce réglage si votre CSV n’en a pas.
+
+</details>
+
+<details>
+<summary><strong>Quels délimiteurs sont pris en charge ?</strong></summary>
+
+Virgule, tabulation, point-virgule, barre verticale, espaces, et n’importe quel caractère de votre choix. La détection automatique reconnaît les plus courants dans vos données.
+
+</details>
+
+<details>
+<summary><strong>Et la confidentialité ?</strong></summary>
+
+Toute l’analyse se fait dans le navigateur. Le CSV n’est jamais envoyé.
+
+</details>
+
+## Astuces
+
+- Le champ de résultat montre les 500 premières lignes ; Copier et Télécharger les prennent toutes. Pour des centaines de milliers de lignes, un outil en ligne de commande comme csvkit ou Miller convient mieux.
+- L’export contient des espaces parasites ? Activez « Rogner les espaces des cellules », désactivé par défaut.
+- Les cellules vides restent des lignes vides : la liste garde l’ordre et la longueur de votre tableau.
+- Les noms tapés sous « Choisir les colonnes par texte » ne tiennent pas compte de la casse : EMAIL trouve email. Si un nom contient une virgule, cliquez plutôt sur la colonne.
+
+## Essayer maintenant
+
+Ouvrez Extracteur de colonnes sur <strong>[https://ztools.zaions.com/fr/column-extractor](https://ztools.zaions.com/fr/column-extractor)</strong> pour utiliser l’outil.
+
+[Ouvrir l’outil ↗](https://ztools.zaions.com/fr/column-extractor)
+
+---
+
+<small>Dernière mise à jour : 2026-12-27 · Auteur : L’équipe ZTools · [Modifier cette page sur GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/fr/docusaurus-plugin-content-docs/current/tools/data/column-extractor.mdx)</small>

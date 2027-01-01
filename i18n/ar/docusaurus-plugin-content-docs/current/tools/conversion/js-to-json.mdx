@@ -1,0 +1,133 @@
+---
+id: js-to-json
+title: "محوّل JavaScript إلى JSON: من كائن إلى JSON صارم"
+description: "حوّل كائن JavaScript (اقتباس مفرد وفواصل ختامية وتعليقات) إلى JSON صارم وصالح في متصفحك فورًا. الصق الإعدادات من كودك مباشرة."
+sidebar_label: "محوّل JavaScript إلى JSON"
+keywords:
+  - "js to json"
+  - "javascript to json"
+  - "js object to json"
+  - "object literal to json"
+  - "js to json converter"
+last_update:
+  date: 2026-12-26
+  author: "فريق ZTools"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# محوّل JavaScript إلى JSON
+
+يحوّل محوّل JavaScript إلى JSON صياغة الكائنات الحرفية في JavaScript إلى JSON صارم: يضع المفاتيح بين علامات اقتباس مزدوجة، ويبدّل الاقتباس المفرد بالمزدوج، ويزيل الفواصل الختامية والتعليقات، ويهرّب الأحرف الخاصة. فصياغة JavaScript أكثر تساهلًا من JSON ذي القواعد الصارمة. وكثيرًا ما يأتي الكود الملصق من وحدة التحكم أو المقتطفات أو إعدادات مكتوبة يدويًا، فلا يُقرأ كـ JSON. يتعامل المحوّل في ZTools مع المفاتيح غير المقتبسة والاقتباس المفرد والفواصل الختامية والتعليقات (‎//‎ و‎/* */‎)، ومع undefined وNaN وInfinity (وتصبح null)، ومع الأعداد الست عشرية والثنائية والمفصولة بشرطة سفلية. أما الدوال والتواريخ وغيرها مما لا يحمله JSON فتوقف التحويل، مع ذكر سطر المشكلة وعمودها.
+
+<ToolCTA href="https://ztools.zaions.com/js-to-json" toolName="محوّل JavaScript إلى JSON" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"ماذا يحدث للقيم التي لا يحملها JSON؟\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"تصبح undefined وNaN وInfinity وخانات المصفوفة الفارغة null، وتخبرك بذلك ملاحظة. أما الدوال وتعابير new والمتغيرات والقوالب النصية التي تحتوي على ${...} فتوقف التحويل بخطأ، فلا يختفي شيء بصمت.\"}},{\"@type\":\"Question\",\"name\":\"هل تبقى التعليقات؟\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"لا، فلا تعليقات في مواصفة JSON. تزيل الأداة تعليقات ‎//‎ و‎/* */‎ معًا. وإذا أردت JSON بتعليقات فاستخدم JSONC (المستخدم في إعدادات VS Code)، وهو صيغة مختلفة.\"}},{\"@type\":\"Question\",\"name\":\"ماذا عن الفواصل الختامية؟\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"تُزال. فمواصفة JSON لا تسمح بها، وJavaScript يسمح.\"}},{\"@type\":\"Question\",\"name\":\"ماذا عن BigInt والتواريخ والتعابير النمطية؟\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"لا تُقبل. يعطي كل من 10n وnew Date() و/regex/ خطأ مع موضعه. اكتبها بالشكل الذي تريد حفظها به، كالتاريخ سلسلة ISO 8601 وBigInt بين علامتي اقتباس.\"}},{\"@type\":\"Question\",\"name\":\"هل أستطيع الذهاب من JSON إلى JavaScript والعودة؟\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"نعم للكائنات العادية. يضيف محوّل JSON إلى JavaScript الجزء const data = وفاصلة منقوطة، فاتركهما حين تلصق نتيجته هنا.\"}},{\"@type\":\"Question\",\"name\":\"هل يدعم JSON5؟\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"يعمل معظم JSON5 لأنه يستخدم القواعد المتساهلة نفسها: التعليقات والفواصل الختامية والاقتباس المفرد والمفاتيح غير المقتبسة والأعداد الست عشرية. والناتج دائمًا JSON صارم.\"}}]}"}</script>
+</head>
+
+## حالات الاستخدام
+
+### من وحدة التحكم إلى حمولة API
+
+نسخت كائنًا من وحدة التحكم وتريد إرساله عبر curl بصيغة JSON. الصقه هنا وانسخ الصيغة الصارمة.
+
+### إعدادات مكتوبة يدويًا إلى JSON
+
+كتبت `\{name: "x", value: 42, // important\}` على عجل، وتحتاج إلى JSON صارم لأداة تشترطه.
+
+### الترحيل من إعدادات JavaScript إلى JSON
+
+من `config.js` الذي يصدّر كائنًا إلى `config.json`. الصق الجزء من `\{` إلى `\}` فقط، واترك `export default` والفاصلة المنقوطة الأخيرة.
+
+### بيانات الاختبار
+
+تستخدم اختبارات JavaScript كائنات حرفية، وتريد اللغات الأخرى والأدوات الخارجية JSON. حوّل البيانات ونزّلها باسم converted.json.
+
+## طريقة العمل
+
+1. <strong>الصق كائن JavaScript</strong> — كائن `\{...\}` أو مصفوفة `[...]`. اترك `const x =` من البداية والفاصلة المنقوطة من النهاية.
+2. <strong>حوّل</strong> — يحلل أثناء الكتابة ويكتب النتيجة JSON صارمًا.
+3. <strong>خيارات التنسيق</strong> — في «إعدادات متقدمة»: مسافتان أو 4 مسافات أو علامة جدولة، أو مصغّر، أو مفاتيح مرتّبة أبجديًا في كل المستويات.
+4. <strong>اقرأ الملاحظات</strong> — يذكر الخطأ السطر والعمود. وتسرد ملاحظة تحت الناتج ما تحوّل إلى null.
+5. <strong>انسخ أو نزّل</strong> — الحافظة، أو ملف باسم converted.json.
+
+## أمثلة
+
+<p><strong>الإدخال:</strong> <bdi lang="en" dir="ltr" translate="no">{"`{name: 'Alice', age: 30, // age in years\\n active: true,}`"}</bdi></p>
+
+<p><strong>الناتج:</strong> <bdi lang="en" dir="ltr" translate="no">{"`{\"name\":\"Alice\",\"age\":30,\"active\":true}` — keys quoted, comments removed, trailing comma stripped (shown minified)."}</bdi></p>
+
+---
+
+<p><strong>الإدخال:</strong> <bdi lang="en" dir="ltr" translate="no">{"`{ undefined: undefined, fn: () => {} }`"}</bdi></p>
+
+<p><strong>الناتج:</strong> <bdi lang="en" dir="ltr" translate="no">{"Error at line 1, column 29: a function has no JSON form. Take `fn` out and you get `{\"undefined\": null}`."}</bdi></p>
+
+---
+
+<p><strong>الإدخال:</strong> <bdi lang="en" dir="ltr" translate="no">{"`{ color: 0xff, big: 1_000, rate: NaN }`"}</bdi></p>
+
+<p><strong>الناتج:</strong> <bdi lang="en" dir="ltr" translate="no">{"`{ \"color\": 255, \"big\": 1000, \"rate\": null }`, with a note that NaN became null."}</bdi></p>
+
+## الأسئلة الشائعة
+
+<details>
+<summary><strong>ماذا يحدث للقيم التي لا يحملها JSON؟</strong></summary>
+
+تصبح `undefined` و`NaN` و`Infinity` وخانات المصفوفة الفارغة null، وتخبرك بذلك ملاحظة. أما الدوال وتعابير `new` والمتغيرات والقوالب النصية التي تحتوي على `$\{...\}` فتوقف التحويل بخطأ، فلا يختفي شيء بصمت.
+
+</details>
+
+<details>
+<summary><strong>هل تبقى التعليقات؟</strong></summary>
+
+لا، فلا تعليقات في مواصفة JSON. تزيل الأداة تعليقات ‎//‎ و‎/* */‎ معًا. وإذا أردت JSON بتعليقات فاستخدم JSONC (المستخدم في إعدادات VS Code)، وهو صيغة مختلفة.
+
+</details>
+
+<details>
+<summary><strong>ماذا عن الفواصل الختامية؟</strong></summary>
+
+تُزال. فمواصفة JSON لا تسمح بها، وJavaScript يسمح.
+
+</details>
+
+<details>
+<summary><strong>ماذا عن BigInt والتواريخ والتعابير النمطية؟</strong></summary>
+
+لا تُقبل. يعطي كل من `10n` و`new Date()` و`/regex/` خطأ مع موضعه. اكتبها بالشكل الذي تريد حفظها به، كالتاريخ سلسلة ISO 8601 وBigInt بين علامتي اقتباس.
+
+</details>
+
+<details>
+<summary><strong>هل أستطيع الذهاب من JSON إلى JavaScript والعودة؟</strong></summary>
+
+نعم للكائنات العادية. يضيف محوّل JSON إلى JavaScript الجزء `const data =` وفاصلة منقوطة، فاتركهما حين تلصق نتيجته هنا.
+
+</details>
+
+<details>
+<summary><strong>هل يدعم JSON5؟</strong></summary>
+
+يعمل معظم JSON5 لأنه يستخدم القواعد المتساهلة نفسها: التعليقات والفواصل الختامية والاقتباس المفرد والمفاتيح غير المقتبسة والأعداد الست عشرية. والناتج دائمًا JSON صارم.
+
+</details>
+
+## نصائح
+
+- قواعد JSON الصارم: اقتباس مزدوج فقط، ولا تعليقات ولا فواصل ختامية ولا دوال ولا undefined.
+- للإعدادات التي تحتاج إلى تعليقات استخدم JSONC (صيغة JSON بتعليقات) أو YAML، لا JSON.
+- نسّق دائمًا ملف JSON الذي يحرره الناس، وصغّره للنقل عبر الشبكة ولتقليل الحجم.
+- فعّل «ترتيب المفاتيح» قبل مقارنة كائنين، فلا تظهر إلا الفروق الحقيقية.
+- للتواريخ استخدم سلاسل ISO 8601، فهي مقروءة في كل اللغات.
+
+## جرّبها الآن
+
+افتح «محوّل JavaScript إلى JSON» على <strong>[https://ztools.zaions.com/ar/js-to-json](https://ztools.zaions.com/ar/js-to-json)</strong> لاستخدام الأداة.
+
+[فتح الأداة ↗](https://ztools.zaions.com/ar/js-to-json)
+
+---
+
+<small>آخر تحديث: 2026-12-26 · الكاتب: فريق ZTools · [تعديل هذه الصفحة على GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/ar/docusaurus-plugin-content-docs/current/tools/conversion/js-to-json.mdx)</small>

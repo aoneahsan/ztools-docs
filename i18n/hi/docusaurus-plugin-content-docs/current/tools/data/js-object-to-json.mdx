@@ -1,0 +1,125 @@
+---
+id: js-object-to-json
+title: "JS ऑब्जेक्ट से JSON — कुंजियाँ और स्ट्रिंग उद्धरण में"
+description: "JavaScript ऑब्जेक्ट को सही JSON में बदलें: कुंजियों पर उद्धरण, इकहरे उद्धरण ठीक, टिप्पणियाँ और अंत के कॉमा बाहर। अंदर के ऑब्जेक्ट भी, और उलटी दिशा भी।"
+sidebar_label: "JS ऑब्जेक्ट से JSON"
+keywords:
+  - "javascript object to json"
+  - "js to json converter"
+  - "object to json online"
+  - "fix unquoted keys"
+  - "js literal to json"
+  - "free js json tool"
+last_update:
+  date: 2026-12-27
+  author: "ZTools टीम"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# JS ऑब्जेक्ट से JSON
+
+JavaScript ऑब्जेक्ट से JSON कन्वर्टर JavaScript का object literal लेता है, वैसा जो `.js` फ़ाइल में लिखा जाता है, बिना उद्धरण की कुंजियों, इकहरे उद्धरण चिह्नों, टिप्पणियों या अंत के कॉमा के साथ, और ऐसा सख़्त JSON देता है जिसे पार्सर स्वीकार करें। ZTools का "JS ऑब्जेक्ट से JSON" टूल टेक्स्ट को एक छोटे tokeniser से पढ़ता है और उसे कभी कोड की तरह नहीं चलाता। अंदर के ऑब्जेक्ट और ऐरे, बैकटिक वाली स्ट्रिंग, hexadecimal संख्याएँ और 1_000 जैसे विभाजक सँभालता है, undefined, NaN और Infinity की जगह null रखता है और यह बता देता है, और जिसे न बदल सके उसकी लाइन और कॉलम दिखाता है। यह JSON को वापस JavaScript ऑब्जेक्ट में भी बदलता है।
+
+<ToolCTA href="https://ztools.zaions.com/js-object-to-json" toolName="JS ऑब्जेक्ट से JSON" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"मेरा JavaScript ऑब्जेक्ट सही JSON क्यों नहीं है?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"आम वजहें: 1) कुंजियों पर उद्धरण नहीं (\\\"name\\\": की जगह name:)। 2) स्ट्रिंग पर इकहरे उद्धरण (\\\"Alice\\\" की जगह 'Alice')। 3) अंत के कॉमा ({a:1,})। 4) टिप्पणियाँ। 5) सिर्फ़ JS में चलने वाले मान (undefined, NaN, फ़ंक्शन)। कन्वर्टर 1-4 सँभालता है और undefined और NaN को null बनाता है; फ़ंक्शन हाथ से हटाने होते हैं।\"}},{\"@type\":\"Question\",\"name\":\"यह तारीख़ों का क्या करता है?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"new Date(...) कोड है, इसलिए कन्वर्टर वहीं रुकता है और दिखाता है कि वह कहाँ है। उसकी जगह \\\"2026-05-05T00:00:00Z\\\" जैसी ISO तारीख़ रखें, जो JSON में रह सकती है।\"}},{\"@type\":\"Question\",\"name\":\"मेरे ऑब्जेक्ट में method या फ़ंक्शन हों, तो?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"JSON में फ़ंक्शन रखने का कोई तरीक़ा नहीं है। कन्वर्टर method पर ग़लती के साथ रुक जाता है; उसे हटाएँ या उसकी जगह कोई स्ट्रिंग रखें, और नतीजा आ जाता है।\"}},{\"@type\":\"Question\",\"name\":\"क्या यह ऑब्जेक्ट के अंदर के ऑब्जेक्ट सँभालता है?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"हाँ — कितनी भी गहराई तक। हर स्तर बारी-बारी से बदला जाता है, इसलिए अंदर के सारे JS object literal सही JSON बन जाते हैं।\"}},{\"@type\":\"Question\",\"name\":\"यह BigInt का क्या करता है?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"123n जैसा BigInt साधारण संख्या 123 बन जाता है। 9007199254740991 से ऊपर, जहाँ JSON की संख्या के अंक बिगड़ जाते, वह उद्धरण चिह्नों में स्ट्रिंग बनता है, हर अंक के साथ।\"}}]}"}</script>
+</head>
+
+## कहाँ काम आता है
+
+### JS का object literal JSON कॉन्फ़िग में डालना
+
+JavaScript फ़ाइल से `const config = \{ ... \}` कॉपी किया है। \{ से \} तक का हिस्सा पेस्ट करें और `.json` कॉन्फ़िग के लिए सही JSON पाएँ, हाथ से उद्धरण लगाए बिना।
+
+### JS का डेटा दूसरे टूल के साथ साझा करना
+
+कोई डेवलपर "ये रहा डेटा" कहकर JS ऑब्जेक्ट भेजता है। उसे JSON में बदलें और Postman, jq या किसी भी ऐसे टूल में डालें जो JS नहीं समझता।
+
+### JS के उदाहरणों से JSON fixture बनाना
+
+आपके टेस्ट का कोड शुरुआती डेटा के लिए ऑब्जेक्ट सीधे लिखता है। उन्हें अलग `.json` fixture में रखने के लिए हर एक को बदलें और डाउनलोड करें।
+
+### वह "JSON" साफ़ करना जो असल में JSON नहीं है
+
+टीम का कोई साथी अपनी लिखी कॉन्फ़िग JSON कहकर भेजता है। उसमें अंत के कॉमा और बिना उद्धरण की कुंजियाँ हैं, यानी वह असल में JavaScript है। यहाँ पेस्ट करें और सही JSON ले जाएँ।
+
+## यह कैसे काम करता है
+
+1. <strong>JS का object literal पेस्ट करें</strong> — खुलने वाले \{ या [ से उसके बंद होने वाले कोष्ठक तक पेस्ट करें, आगे `const x =` या पीछे सेमीकोलन के बिना। अंत के कॉमा, बिना उद्धरण की कुंजियाँ, इकहरे उद्धरण चिह्न और टिप्पणियाँ, सब चलते हैं।
+2. <strong>टेक्स्ट पढ़ा जाता है, चलाया नहीं जाता</strong> — एक छोटा tokeniser literal को पढ़ता है। फ़ंक्शन, वेरिएबल, `new Date()` और बैकटिक के अंदर $\{...\} डेटा नहीं, एक्सप्रेशन हैं, इसलिए इन पर बदलना रुक जाता है और संदेश लाइन और कॉलम बताता है।
+3. <strong>सख़्त JSON में बदलना</strong> — कुंजियों और स्ट्रिंग को दोहरे उद्धरण चिह्न मिलते हैं, अंत के कॉमा और टिप्पणियाँ हटती हैं। undefined, NaN और Infinity null बन जाते हैं और नतीजे के नीचे एक नोट आता है; इसकी जगह ग़लती चाहिए, तो वह विकल्प बंद करें।
+4. <strong>रूप चुनें और कॉपी करें</strong> — 2 स्पेस (डिफ़ॉल्ट), 4 स्पेस या टैब का इंडेंट लें, या एक लाइन के लिए "मिनिफ़ाई करें" चुनें। कुंजियाँ A से Z भी लगाई जा सकती हैं। फिर JSON कॉपी करें या converted.json डाउनलोड करें।
+
+## उदाहरण
+
+<p><strong>इनपुट:</strong> <bdi lang="en" dir="ltr" translate="no">{"{name: 'Alice', age: 30,}"}</bdi></p>
+
+<p><strong>आउटपुट:</strong> <bdi lang="en" dir="ltr" translate="no">{"{\"name\":\"Alice\",\"age\":30} (with \"Minify\" chosen as the indentation)"}</bdi></p>
+
+---
+
+<p><strong>इनपुट:</strong> <bdi lang="en" dir="ltr" translate="no">{"{users:[{id:1, role:'admin'},{id:2, role:'user'}]}"}</bdi></p>
+
+<p><strong>आउटपुट:</strong> <bdi lang="en" dir="ltr" translate="no">{"{\"users\":[{\"id\":1,\"role\":\"admin\"},{\"id\":2,\"role\":\"user\"}]}"}</bdi></p>
+
+---
+
+<p><strong>इनपुट:</strong> <bdi lang="en" dir="ltr" translate="no">{"{date: new Date(), fn: () => {}}"}</bdi></p>
+
+<p><strong>आउटपुट:</strong> <bdi lang="en" dir="ltr" translate="no">{"Error at line 1, column 8: unexpected token \"new\". Only plain data can be converted; expressions, functions and variables can't."}</bdi></p>
+
+## अक्सर पूछे जाने वाले सवाल
+
+<details>
+<summary><strong>मेरा JavaScript ऑब्जेक्ट सही JSON क्यों नहीं है?</strong></summary>
+
+आम वजहें: 1) कुंजियों पर उद्धरण नहीं (`"name":` की जगह `name:`)। 2) स्ट्रिंग पर इकहरे उद्धरण (`"Alice"` की जगह `'Alice'`)। 3) अंत के कॉमा (`\{a:1,\}`)। 4) टिप्पणियाँ। 5) सिर्फ़ JS में चलने वाले मान (undefined, NaN, फ़ंक्शन)। कन्वर्टर 1-4 सँभालता है और undefined और NaN को null बनाता है; फ़ंक्शन हाथ से हटाने होते हैं।
+
+</details>
+
+<details>
+<summary><strong>यह तारीख़ों का क्या करता है?</strong></summary>
+
+`new Date(...)` कोड है, इसलिए कन्वर्टर वहीं रुकता है और दिखाता है कि वह कहाँ है। उसकी जगह "2026-05-05T00:00:00Z" जैसी ISO तारीख़ रखें, जो JSON में रह सकती है।
+
+</details>
+
+<details>
+<summary><strong>मेरे ऑब्जेक्ट में method या फ़ंक्शन हों, तो?</strong></summary>
+
+JSON में फ़ंक्शन रखने का कोई तरीक़ा नहीं है। कन्वर्टर method पर ग़लती के साथ रुक जाता है; उसे हटाएँ या उसकी जगह कोई स्ट्रिंग रखें, और नतीजा आ जाता है।
+
+</details>
+
+<details>
+<summary><strong>क्या यह ऑब्जेक्ट के अंदर के ऑब्जेक्ट सँभालता है?</strong></summary>
+
+हाँ — कितनी भी गहराई तक। हर स्तर बारी-बारी से बदला जाता है, इसलिए अंदर के सारे JS object literal सही JSON बन जाते हैं।
+
+</details>
+
+<details>
+<summary><strong>यह BigInt का क्या करता है?</strong></summary>
+
+123n जैसा BigInt साधारण संख्या 123 बन जाता है। 9007199254740991 से ऊपर, जहाँ JSON की संख्या के अंक बिगड़ जाते, वह उद्धरण चिह्नों में स्ट्रिंग बनता है, हर अंक के साथ।
+
+</details>
+
+## सुझाव
+
+- तारीख़ों के लिए "2026-05-05T12:34:56Z" जैसी ISO स्ट्रिंग रखें — हर जगह पढ़ी जाती है और JSON में आराम से बैठती है।
+- बहुत बड़ी ID के सारे अंक JSON में बने रहते हैं, पर JSON.parse से पढ़ने वाला प्रोग्राम उन्हें राउंड कर सकता है। बदलने से पहले ऐसी ID उद्धरण चिह्नों में रखें।
+- JS का कोड पेस्ट करते समय बाहर के कोष्ठक भी लें — `\{...\}` पेस्ट करें, अकेला `name: 'Alice'` नहीं।
+- उलटा चाहिए? "JSON → JS ऑब्जेक्ट" चुनें, तो बिना उद्धरण की कुंजियाँ मिलती हैं, और इकहरे या दोहरे उद्धरण चिह्न, जो भी आपके कोड का ढंग हो।
+
+## अभी आज़माएँ
+
+टूल इस्तेमाल करने के लिए "JS ऑब्जेक्ट से JSON" को <strong>[https://ztools.zaions.com/hi/js-object-to-json](https://ztools.zaions.com/hi/js-object-to-json)</strong> पर खोलें।
+
+[टूल खोलें ↗](https://ztools.zaions.com/hi/js-object-to-json)
+
+---
+
+<small>पिछला अपडेट: 2026-12-27 · लेखक: ZTools टीम · [इस पेज को GitHub पर बदलें](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/hi/docusaurus-plugin-content-docs/current/tools/data/js-object-to-json.mdx)</small>

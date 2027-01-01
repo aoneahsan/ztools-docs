@@ -1,0 +1,132 @@
+---
+id: sql-to-json
+title: "SQL para JSON — transforme resultados de consultas em JSON"
+description: "Converta em JSON o resultado de uma consulta SQL. Cole a tabela que o MySQL, Postgres ou SQLite imprime e receba objetos, colunas ou linhas para copiar."
+sidebar_label: "SQL para JSON"
+keywords:
+  - "sql to json"
+  - "sql query result to json"
+  - "mysql to json"
+  - "postgres to json"
+  - "sql result to json"
+  - "free sql json converter"
+last_update:
+  date: 2026-12-27
+  author: "Equipe do ZTools"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# SQL para JSON
+
+Um conversor de SQL para JSON pega as linhas que uma consulta devolveu e as transforma em JSON com os nomes das colunas como chaves, para você montar fixtures de teste, compartilhar um resultado ou usá-lo em ferramentas baseadas em JSON sem escrever um script. O conversor SQL para JSON do ZTools lê a tabela do resultado, não comandos SQL: as tabelas com bordas impressas pelas linhas de comando do MySQL e do Postgres, saídas separadas por tabulação, colunas alinhadas com espaços ou linhas simples separadas por vírgula. Ele descarta as linhas de borda, detecta o separador e pode transformar números, true, false e NULL em valores JSON de verdade.
+
+<ToolCTA href="https://ztools.zaions.com/sql-to-json" toolName="SQL para JSON" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"Com quais clientes de banco de dados funciona?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Com qualquer um cujo resultado você possa copiar como texto. Ele lê as tabelas com bordas das linhas de comando mysql e psql, a saída com tabulações do mysql -B, colunas alinhadas com espaços e grades copiadas de um cliente para computador, que em geral chegam separadas por tabulação.\"}},{\"@type\":\"Question\",\"name\":\"Como ele trata NULL?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Com “Inferir tipos” ativado, a palavra NULL vira o null do JSON. Desativado, continua o texto \\\"NULL\\\". Células vazias continuam \\\"\\\", a menos que você também ative “Células vazias viram null”.\"}},{\"@type\":\"Question\",\"name\":\"E as colunas DATE e TIMESTAMP?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"As datas são mantidas como texto no formato de origem. O formato ISO 8601 (\\\"2026-05-05\\\") é o recomendado para as ferramentas seguintes. O conversor não as reformata.\"}},{\"@type\":\"Question\",\"name\":\"Ele lê comandos INSERT ou CREATE TABLE?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Não. Ele lê a saída de uma consulta, não código SQL, e avisa quando você cola um comando. Rode um SELECT na tabela e cole as linhas que ele imprime.\"}},{\"@type\":\"Question\",\"name\":\"Ele executa minha consulta?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Não. Não há conexão com banco de dados. Você roda a consulta no seu próprio cliente e cola o resultado aqui para ser convertido no seu navegador.\"}}]}"}</script>
+</head>
+
+## Casos de uso
+
+### Montar uma fixture de teste JSON a partir de dados SQL
+
+Rode um SELECT no seu banco de testes, cole aqui as linhas impressas e salve o JSON como arquivo de fixture. Seus testes em JS ou TS podem então usar os dados sem subir o banco.
+
+### Migrar dados de amostra para um banco NoSQL
+
+Consulte algumas linhas do banco relacional, converta em um array JSON e importe no MongoDB ou no Firestore como documentos. O bastante para um protótipo, sem um pipeline para montar.
+
+### Compartilhar resultados de consultas como dados estruturados
+
+Copie as linhas do resultado no seu cliente SQL, cole aqui e receba um array JSON. Fácil de anexar a uma mensagem no Slack ou colar em um notebook.
+
+### Gerar respostas de API simuladas a partir de dados SQL
+
+Para prototipar o frontend, pegue algumas linhas de SQL, converta em JSON e salve como `mock.json`. O frontend pode buscá-lo sem um backend de verdade.
+
+## Como funciona
+
+1. <strong>Rode sua consulta e copie o resultado</strong> — Copie a tabela que o seu cliente SQL imprime, com a linha de cabeçalho. Uma última linha como "(2 rows)" pode ficar; ela é pulada.
+2. <strong>Cole a tabela</strong> — Linhas de borda como +----+ e ---+--- são puladas. O separador (barra vertical, tabulação, espaços alinhados ou vírgula) é detectado; defina-o nas configurações se a detecção errar.
+3. <strong>Colunas e linhas são lidas</strong> — A primeira linha dá os nomes das colunas. Desative “A primeira linha é o cabeçalho das colunas” e os nomes ficam column_1, column_2 e assim por diante. Linhas de largura diferente são contadas como irregulares.
+4. <strong>Decida sobre os tipos</strong> — No começo, todo valor é um texto. Ative “Inferir tipos” e números, true, false e NULL viram valores JSON de verdade. IDs como 007, valores como 1.50 e datas continuam textos.
+5. <strong>Escolha um formato e copie o JSON</strong> — Objetos dá um objeto por linha; Colunas, um array por coluna; Linhas, os nomes das colunas mais arrays de valores. Copie ou baixe data.json, com recuo de 2 espaços.
+
+## Exemplos
+
+<strong>Entrada:</strong>
+
+<pre className="typedSample" lang="en" dir="ltr" translate="no">{"id\tname\n007\tBob"}</pre>
+
+<p><strong>Saída:</strong> <bdi lang="en" dir="ltr" translate="no">{"[{\"id\":\"007\",\"name\":\"Bob\"}]"}</bdi></p>
+
+---
+
+<strong>Entrada:</strong>
+
+<pre className="typedSample" lang="en" dir="ltr" translate="no">{"| id | name | age |\n| 1 | Alice | 30 |"}</pre>
+
+<p><strong>Saída:</strong> <bdi lang="en" dir="ltr" translate="no">{"[{\"id\":1,\"name\":\"Alice\",\"age\":30}]"}</bdi></p>
+
+---
+
+<strong>Entrada:</strong>
+
+<pre className="typedSample" lang="en" dir="ltr" translate="no">{"1\tAlice\tNULL"}</pre>
+
+<p><strong>Saída:</strong> <bdi lang="en" dir="ltr" translate="no">{"[{\"column_1\":1,\"column_2\":\"Alice\",\"column_3\":null}]"}</bdi></p>
+
+## Perguntas frequentes
+
+<details>
+<summary><strong>Com quais clientes de banco de dados funciona?</strong></summary>
+
+Com qualquer um cujo resultado você possa copiar como texto. Ele lê as tabelas com bordas das linhas de comando mysql e psql, a saída com tabulações do mysql -B, colunas alinhadas com espaços e grades copiadas de um cliente para computador, que em geral chegam separadas por tabulação.
+
+</details>
+
+<details>
+<summary><strong>Como ele trata NULL?</strong></summary>
+
+Com “Inferir tipos” ativado, a palavra NULL vira o null do JSON. Desativado, continua o texto "NULL". Células vazias continuam "", a menos que você também ative “Células vazias viram null”.
+
+</details>
+
+<details>
+<summary><strong>E as colunas DATE e TIMESTAMP?</strong></summary>
+
+As datas são mantidas como texto no formato de origem. O formato ISO 8601 ("2026-05-05") é o recomendado para as ferramentas seguintes. O conversor não as reformata.
+
+</details>
+
+<details>
+<summary><strong>Ele lê comandos INSERT ou CREATE TABLE?</strong></summary>
+
+Não. Ele lê a saída de uma consulta, não código SQL, e avisa quando você cola um comando. Rode um SELECT na tabela e cole as linhas que ele imprime.
+
+</details>
+
+<details>
+<summary><strong>Ele executa minha consulta?</strong></summary>
+
+Não. Não há conexão com banco de dados. Você roda a consulta no seu próprio cliente e cola o resultado aqui para ser convertido no seu navegador.
+
+</details>
+
+## Dicas
+
+- Ative “Inferir tipos” quando o JSON for para o código; deixe desativado quando cada valor deve ficar exatamente como foi impresso.
+- Para tratar NULL, prefira o null do JSON ao texto "NULL" — tem significado próprio e é mais fácil de consultar.
+- Compare a contagem de linhas embaixo do título com a que o seu cliente SQL informou e veja se há um selo “irregulares”.
+- Se os valores contêm vírgulas ou aspas, exporte um CSV de verdade do cliente SQL e use o Leitor de CSV, que entende campos entre aspas.
+
+## Testar agora
+
+Abra SQL para JSON em <strong>[https://ztools.zaions.com/pt-BR/sql-to-json](https://ztools.zaions.com/pt-BR/sql-to-json)</strong> para usar a ferramenta.
+
+[Abrir a ferramenta ↗](https://ztools.zaions.com/pt-BR/sql-to-json)
+
+---
+
+<small>Última atualização: 2026-12-27 · Autoria: Equipe do ZTools · [Editar esta página no GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/pt-BR/docusaurus-plugin-content-docs/current/tools/data/sql-to-json.mdx)</small>

@@ -1,0 +1,137 @@
+---
+id: fake-data
+title: "ダミーデータの生成 — 名前、メール、住所、JSON、SQL"
+description: "名前、メール、電話番号、住所、会社、日付など、本物らしいダミーデータを生成。JSON、CSV、SQL の INSERT で書き出し、テスト用データベースやデモに使えます。"
+sidebar_label: "ダミーデータの生成"
+keywords:
+  - "fake data generator"
+  - "mock data generator"
+  - "seed database"
+  - "test data generator"
+  - "json mock data"
+  - "csv mock data"
+  - "faker"
+last_update:
+  date: 2026-12-27
+  author: "ZTools チーム"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# ダミーデータの生成
+
+ダミーデータの生成は、本物らしい架空のレコード（名前、メール、電話番号、住所、会社、生年月日、商品、取引）を作るツールです。本物の個人データを使って GDPR や HIPAA の問題を招くことなく、開発用データベースの準備、フォームのテスト、デモの作成、アプリの負荷テストができます。ZTools のダミーデータの生成は、5 種類のレコード（個人、ユーザーアカウント、製品、会社、取引）を一度に 100 件まで作り、JSON、CSV、SQL の INSERT 文で出力します。シードの数値を指定すると、同じデータをもう一度作れます。すべてブラウザー内で行われ、サーバーには何も送信されません。
+
+<ToolCTA href="https://ztools.zaions.com/dummy-data" toolName="ダミーデータの生成" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"データは本当に架空のものですか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"オープンソースの Faker ライブラリーが、単語の一覧から名前、通り、都市をランダムに選びます。メールの末尾は、見本用に予約されている example.com、example.net、example.org なので、実在の人に届くことはありません。電話番号は偶然に本物と一致することがあるので、電話をかけたりメッセージを送ったりは決してしないでください。\"}},{\"@type\":\"Question\",\"name\":\"自分の国の電話番号の形式にできますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"いいえ。電話番号、州、郵便番号はアメリカの形式で、国の項目はランダムな国になります。ほかの国のデータが必要なら、書き出したあとでその列を編集してください。\"}},{\"@type\":\"Question\",\"name\":\"メールアドレスが重なることはありますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"最大 100 件なので、まずありませんが、確認はしていません。レコードには 1 件ずつ固有の UUID があるので、それをキーにしてください。\"}},{\"@type\":\"Question\",\"name\":\"IBAN やクレジットカード番号も作れますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"ここでは作れません。取引には、ランダムな口座番号と通貨コードが入ります。IBAN は「テスト用 IBAN 生成」、カード番号は「テスト用クレジットカード番号の生成」をお使いください。\"}},{\"@type\":\"Question\",\"name\":\"同じデータをもう一度作れますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"はい。「詳細設定」でシードを指定し、種類と件数と一緒に書き留めておいてください。同じ 3 つを入力すれば、どのコンピューターでも同じレコードになります。\"}},{\"@type\":\"Question\",\"name\":\"GDPR や HIPAA の点で安全ですか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"はい。レコードは架空のもので、誰かのデータから取ったものではありません。ただし、スクリーンショットやデモで公開するデータが、本物の書き出しではなく、本当にこのツールで作ったものかどうかは確かめてください。\"}}]}"}</script>
+</head>
+
+## 使いどころ
+
+### 開発用データベースにデータを入れる
+
+空のテーブルには、確認用の行が必要です。「個人」を選び、件数を 100 にし、SQL を選んでテーブル名を入力し、できた INSERT 文を psql や mysql で実行しましょう。
+
+### フォームの検証とデモ
+
+手作業のテストには、ありそうな入力が必要です。50 行を一度作れば、回帰テストのたびに使い回せます。電話番号と郵便番号はアメリカの形式なので、外国のものは手で何件か足してください。
+
+### フロントエンドのモックデータ
+
+API ができる前に UI を作ることもよくあります。JSON で書き出し、React アプリにテストデータとして読み込みましょう。
+
+### 個人情報を出さないデモ
+
+社内の CRM を公開の場で見せるとき、本物の顧客名は使えません。本物のデータを架空のものに置き換えましょう。
+
+## 仕組み
+
+1. <strong>データの種類を選ぶ</strong>：個人、ユーザーアカウント、製品、会社、取引から選びます。種類ごとに項目が決まっていて、ボタンの下に表示されます。個人には、ID、名、姓、メール、電話番号、アバターのリンク、生年月日、住所があります。
+2. <strong>件数を決める</strong>：1〜100 件です。種類や件数を変えると、すぐに新しいレコードが表示されます。
+3. <strong>同じデータをくり返すならシードを決める</strong>：「詳細設定」で 42 などの数値を入力します。シード、種類、件数が同じなら、日付も含めていつも同じレコードになります。
+4. <strong>出力形式を選ぶ</strong>：JSON（整形または 1 行）、CSV、または好きなテーブル名の SQL INSERT です。形式を切り替えても、レコードは変わりません。
+5. <strong>コピーまたはダウンロードする</strong>：出力をコピーするか、.json、.csv、.sql のファイルで保存します。アップロードはされません。
+
+## 例
+
+<p><strong>入力：</strong> <bdi lang="en" dir="ltr" translate="no">{"Product, 1 record, CSV, seed 42"}</bdi></p>
+
+<strong>出力：</strong>
+
+<pre className="typedSample" lang="en" dir="ltr" translate="no">{"id,name,description,price,category,material,color,inStock,rating,reviews\n5fb9220d-9b0f-4d32-a248-6492457c3890,Ergonomic Aluminum Towels,\"Paucek, Kunze and Gerlach's most advanced Pizza technology increases miserly capabilities\",547.11,Outdoors,Wooden,turquoise,false,4.7,88"}</pre>
+
+---
+
+<p><strong>入力：</strong> <bdi lang="en" dir="ltr" translate="no">{"Transaction, 100 records, SQL, table seed_payments"}</bdi></p>
+
+<p><strong>出力：</strong> <bdi lang="en" dir="ltr" translate="no">{"INSERT INTO seed_payments (id, amount, currency, transactionType, account, date, description, status) VALUES (...); — 100 statements, one per line"}</bdi></p>
+
+---
+
+<p><strong>入力：</strong> <bdi lang="en" dir="ltr" translate="no">{"User account, 10 records, JSON"}</bdi></p>
+
+<p><strong>出力：</strong> <bdi lang="en" dir="ltr" translate="no">{"A pretty-printed JSON array of 10 objects with username, email, password, last login, bio, job title and more"}</bdi></p>
+
+## よくある質問
+
+<details>
+<summary><strong>データは本当に架空のものですか？</strong></summary>
+
+オープンソースの Faker ライブラリーが、単語の一覧から名前、通り、都市をランダムに選びます。メールの末尾は、見本用に予約されている example.com、example.net、example.org なので、実在の人に届くことはありません。電話番号は偶然に本物と一致することがあるので、電話をかけたりメッセージを送ったりは決してしないでください。
+
+</details>
+
+<details>
+<summary><strong>自分の国の電話番号の形式にできますか？</strong></summary>
+
+いいえ。電話番号、州、郵便番号はアメリカの形式で、国の項目はランダムな国になります。ほかの国のデータが必要なら、書き出したあとでその列を編集してください。
+
+</details>
+
+<details>
+<summary><strong>メールアドレスが重なることはありますか？</strong></summary>
+
+最大 100 件なので、まずありませんが、確認はしていません。レコードには 1 件ずつ固有の UUID があるので、それをキーにしてください。
+
+</details>
+
+<details>
+<summary><strong>IBAN やクレジットカード番号も作れますか？</strong></summary>
+
+ここでは作れません。取引には、ランダムな口座番号と通貨コードが入ります。IBAN は「テスト用 IBAN 生成」、カード番号は「テスト用クレジットカード番号の生成」をお使いください。
+
+</details>
+
+<details>
+<summary><strong>同じデータをもう一度作れますか？</strong></summary>
+
+はい。「詳細設定」でシードを指定し、種類と件数と一緒に書き留めておいてください。同じ 3 つを入力すれば、どのコンピューターでも同じレコードになります。
+
+</details>
+
+<details>
+<summary><strong>GDPR や HIPAA の点で安全ですか？</strong></summary>
+
+はい。レコードは架空のもので、誰かのデータから取ったものではありません。ただし、スクリーンショットやデモで公開するデータが、本物の書き出しではなく、本当にこのツールで作ったものかどうかは確かめてください。
+
+</details>
+
+## ヒント
+
+- シード、種類、件数をリポジトリに書いておきましょう。どの開発者も同じデータを作れます。
+- SQL の INSERT では、テスト用のテーブル名をそろえましょう（例：seed_users）。あとで削除しやすくなります。
+- UI のデモには、React のテストデータとして読み込みやすい JSON が最適です。
+- 扱いにくい行も手で何件か足しましょう（アクセント付きの名前、外国の郵便番号、とても長い通りの名前）。整ったアメリカ式のデータだけでは、検証のバグが隠れてしまいます。
+- デモではシードを決めておきましょう。何度実行しても、スクリーンショットが同じになります。
+
+## 今すぐ試す
+
+<strong>[https://ztools.zaions.com/ja/dummy-data](https://ztools.zaions.com/ja/dummy-data)</strong>でダミーデータの生成を開いて使います。
+
+[ツールを開く ↗](https://ztools.zaions.com/ja/dummy-data)
+
+---
+
+<small>最終更新：2026-12-27 · 執筆：ZTools チーム · [このページを GitHub で編集](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/ja/docusaurus-plugin-content-docs/current/tools/generator/fake-data.mdx)</small>

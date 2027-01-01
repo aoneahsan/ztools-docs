@@ -1,0 +1,129 @@
+---
+id: json-tree-viewer
+title: "Visionneuse d’arbre JSON : parcourez un JSON imbriqué"
+description: "Affichez un JSON en arbre interactif : nœuds repliables, nombre d’éléments, types en couleur et recherche. Copiez le JSONPath de chaque ligne d’un clic."
+sidebar_label: "Visionneuse d’arbre JSON"
+keywords:
+  - "json tree viewer"
+  - "json viewer online"
+  - "json browser"
+  - "json explorer"
+  - "view json online"
+  - "json structure viewer"
+  - "free json viewer"
+last_update:
+  date: 2026-12-26
+  author: "L’équipe ZTools"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# Visionneuse d’arbre JSON
+
+Une visionneuse d’arbre JSON montre un document JSON comme un ensemble de nœuds imbriqués et repliables ; vous vous déplacez dans des réponses d’API et des fichiers de configuration très imbriqués au lieu de faire défiler un long texte. Dans la Visionneuse d’arbre JSON de ZTools, chaque objet et chaque tableau s’ouvre et se ferme d’un clic et montre combien de clés ou d’éléments il contient, les valeurs sont colorées selon leur type, la recherche surligne les clés et les valeurs trouvées et ouvre les branches où elles sont, et une icône sur chaque ligne copie son JSONPath. Elle fonctionne dans votre navigateur.
+
+<ToolCTA href="https://ztools.zaions.com/json-tree-viewer" toolName="Visionneuse d’arbre JSON" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"En quoi est-ce différent d’un formateur JSON ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Un formateur met un texte en forme. Une visionneuse d’arbre montre la structure : vous pouvez fermer des branches, voir les types et les nombres d’éléments, et copier un chemin. Prenez un formateur pour un texte facile à comparer, une visionneuse pour explorer.\"}},{\"@type\":\"Question\",\"name\":\"Gère-t-elle de très gros fichiers JSON ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Il n’y a pas de limite fixe, et les grands documents s’ouvrent repliés pour qu’il y ait peu à dessiner. Tout ouvrir dans un très gros fichier est lent, car chaque ligne ouverte est placée dans la page. Pour des fichiers énormes, pensez à jq ou à une visionneuse spécialisée.\"}},{\"@type\":\"Question\",\"name\":\"Puis-je ouvrir un fichier .json ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Pas directement. Ouvrez le fichier dans un éditeur de texte, copiez son contenu et collez-le dans le champ. Le texte reste dans votre navigateur ; rien n’est envoyé.\"}},{\"@type\":\"Question\",\"name\":\"L’arbre me montrera-t-il des valeurs cachées comme __proto__ ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Non : la visionneuse ne montre que le vrai contenu JSON du document, pas les propriétés propres à JavaScript. Les objets internes du navigateur n’apparaissent pas.\"}},{\"@type\":\"Question\",\"name\":\"Puis-je modifier des valeurs dans l’arbre ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"L’arbre est en lecture seule. Pour changer quelque chose, modifiez le texte dans le champ de saisie, et l’arbre suit.\"}}]}"}</script>
+</head>
+
+## Cas d’utilisation
+
+### Explorer une réponse d’API complexe
+
+Une longue réponse REST. Repliez tout, puis n’ouvrez que les branches utiles. Les objets fermés montrent encore leurs premières clés ; vous savez donc où aller ensuite.
+
+### Examiner un export de documents Firestore
+
+Les documents exportés ont des maps imbriquées et des tableaux de maps. L’arbre rend la structure explicite ; un simple texte mis en forme l’enterre sous l’indentation.
+
+### Déboguer des fichiers de configuration très imbriqués
+
+Une configuration d’application de 200 clés. Cherchez « timeout » : chaque correspondance est surlignée et sa branche ouverte. Copiez le chemin de l’une d’elles pour voir à quelle partie de la configuration elle appartient.
+
+### Enseigner la structure du JSON
+
+L’arbre distingue clairement objet et tableau, clé et valeur, et montre le type de chaque valeur par sa couleur. Plus facile pour débuter qu’un texte dense.
+
+## Comment ça marche
+
+1. <strong>Collez votre JSON</strong> : Le JSON est d’abord vérifié ; une erreur montre la ligne et la colonne quand votre navigateur indique une position. L’arbre apparaît ensuite ; « Utiliser l’exemple » charge un petit échantillon.
+2. <strong>Dépliez et repliez les nœuds</strong> : Cliquez sur une ligne avec une flèche, ou pressez Entrée ou Espace dessus. « Tout déplier » et « Tout replier » agissent sur l’arbre entier. Les documents de 800 nœuds au plus s’ouvrent dépliés ; les plus grands sont repliés dès le premier niveau.
+3. <strong>Examinez chaque nœud</strong> : Les chaînes sont en vert, les nombres en orange, les booléens en violet et null en gris. Les objets montrent \{\} et un nombre de clés, les tableaux [] et un nombre d’éléments ; vous connaissez donc la taille avant d’ouvrir.
+4. <strong>Cherchez et copiez des chemins</strong> : Tapez un terme : les clés et les valeurs qui correspondent sont surlignées, avec ou sans majuscules. L’icône de lien au bout d’une ligne copie son JSONPath, par exemple $.address.city.
+5. <strong>Copiez ou téléchargez le JSON</strong> : Les boutons au-dessus de l’arbre copient le document entier avec une indentation de 2 espaces, ou le téléchargent sous le nom formatted.json.
+
+## Exemples
+
+<p><strong>Saisie :</strong> <bdi lang="en" dir="ltr" translate="no">{"{\"a\":{\"b\":[1,2,3]}}"}</bdi></p>
+
+<strong>Résultat :</strong>
+
+<pre className="typedSample" lang="en" dir="ltr" translate="no">{"\"a\": {} 1 key\n  \"b\": [] 3 items\n    [0]: 1\n    [1]: 2\n    [2]: 3"}</pre>
+
+---
+
+<p><strong>Saisie :</strong> <bdi lang="en" dir="ltr" translate="no">{"A document with more than 800 nodes"}</bdi></p>
+
+<p><strong>Résultat :</strong> <bdi lang="en" dir="ltr" translate="no">{"Opens with only its top-level keys showing. Open the branches you need, or press \"Expand all\"."}</bdi></p>
+
+---
+
+<p><strong>Saisie :</strong> <bdi lang="en" dir="ltr" translate="no">{"Search \"timeout\" in {\"timeout\":5,\"db\":{\"timeout\":3,\"timeoutMsg\":\"slow\"}}"}</bdi></p>
+
+<p><strong>Résultat :</strong> <bdi lang="en" dir="ltr" translate="no">{"3 matches: $.timeout, $.db.timeout and $.db.timeoutMsg."}</bdi></p>
+
+## Questions fréquentes
+
+<details>
+<summary><strong>En quoi est-ce différent d’un formateur JSON ?</strong></summary>
+
+Un formateur met un texte en forme. Une visionneuse d’arbre montre la structure : vous pouvez fermer des branches, voir les types et les nombres d’éléments, et copier un chemin. Prenez un formateur pour un texte facile à comparer, une visionneuse pour explorer.
+
+</details>
+
+<details>
+<summary><strong>Gère-t-elle de très gros fichiers JSON ?</strong></summary>
+
+Il n’y a pas de limite fixe, et les grands documents s’ouvrent repliés pour qu’il y ait peu à dessiner. Tout ouvrir dans un très gros fichier est lent, car chaque ligne ouverte est placée dans la page. Pour des fichiers énormes, pensez à jq ou à une visionneuse spécialisée.
+
+</details>
+
+<details>
+<summary><strong>Puis-je ouvrir un fichier .json ?</strong></summary>
+
+Pas directement. Ouvrez le fichier dans un éditeur de texte, copiez son contenu et collez-le dans le champ. Le texte reste dans votre navigateur ; rien n’est envoyé.
+
+</details>
+
+<details>
+<summary><strong>L’arbre me montrera-t-il des valeurs cachées comme __proto__ ?</strong></summary>
+
+Non : la visionneuse ne montre que le vrai contenu JSON du document, pas les propriétés propres à JavaScript. Les objets internes du navigateur n’apparaissent pas.
+
+</details>
+
+<details>
+<summary><strong>Puis-je modifier des valeurs dans l’arbre ?</strong></summary>
+
+L’arbre est en lecture seule. Pour changer quelque chose, modifiez le texte dans le champ de saisie, et l’arbre suit.
+
+</details>
+
+## Astuces
+
+- Devant des données inconnues, pressez d’abord « Tout replier » et ouvrez une branche à la fois ; les nombres d’éléments vous disent où se trouve l’essentiel.
+- Pour partager une trouvaille avec des collègues, copiez le chemin d’une valeur plutôt que la valeur : il désigne l’endroit exact dans la structure.
+- Pour trouver une valeur dans un document de 1 000 clés, la recherche est plus rapide que le défilement.
+- La recherche trouve aussi les positions des tableaux : tapez [0] pour surligner le premier élément de chaque liste.
+
+## Essayer maintenant
+
+Ouvrez Visionneuse d’arbre JSON sur <strong>[https://ztools.zaions.com/fr/json-tree-viewer](https://ztools.zaions.com/fr/json-tree-viewer)</strong> pour utiliser l’outil.
+
+[Ouvrir l’outil ↗](https://ztools.zaions.com/fr/json-tree-viewer)
+
+---
+
+<small>Dernière mise à jour : 2026-12-26 · Auteur : L’équipe ZTools · [Modifier cette page sur GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/fr/docusaurus-plugin-content-docs/current/tools/data/json-tree-viewer.mdx)</small>

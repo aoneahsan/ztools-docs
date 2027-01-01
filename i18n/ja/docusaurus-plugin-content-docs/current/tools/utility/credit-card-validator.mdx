@@ -1,0 +1,134 @@
+---
+id: credit-card-validator
+title: "クレジットカード番号の検証 — Luhn とカードブランド"
+description: "カード番号の Luhn チェックサム、桁数、ブランド（Visa、Mastercard、Amex とほか 4 つ）を確認。形式だけを調べ、使えるカードかどうかは確かめません。"
+sidebar_label: "クレジットカード番号の検証"
+keywords:
+  - "credit card validator"
+  - "luhn check online"
+  - "card number validator"
+  - "card brand checker"
+  - "visa mastercard validator"
+  - "free card validator"
+last_update:
+  date: 2026-12-27
+  author: "ZTools チーム"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# クレジットカード番号の検証
+
+クレジットカード番号の検証は、カード番号の Luhn チェックサムを検証し、先頭の数字からブランド（Visa、Mastercard、Amex、Discover、JCB、Diners Club、UnionPay）を見分け、桁数がそのブランドに合うかを確かめるツールです。ZTools のクレジットカード番号の検証は、すべてブラウザー内で動作します。入力するそばから番号を 1 つ確かめ、最初の 6 桁と 8 桁を示し、ブランドごとにテスト用の番号を用意しています。フォームのテストのためのもので、銀行には問い合わせず、カードが実在するかどうかはわかりません。
+
+<ToolCTA href="https://ztools.zaions.com/credit-card-validator" toolName="クレジットカード番号の検証" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"Luhn の検証に合格すれば、カードは本物ですか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"いいえ。Luhn が示すのは、数字のつじつまが合うことだけです。合格した番号でも、未発行、期限切れ、利用停止、盗難のカードかもしれません。承認には、決済事業者への問い合わせが必要です。\"}},{\"@type\":\"Question\",\"name\":\"カード番号をそのまま保存すべきですか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"いいえ、自分のシステムには保存しないでください。決済サービスのフォームで入力してもらえば、番号が自分のサーバーに届くことはありません。\"}},{\"@type\":\"Question\",\"name\":\"銀行はわかりますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"いいえ。銀行を表す最初の 6 桁と 8 桁は表示しますが、照らし合わせる銀行の一覧は持っていません。\"}},{\"@type\":\"Question\",\"name\":\"19 桁の Visa に対応していますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"はい。Visa には 13 桁、16 桁、19 桁があり、ここではどれも桁数の検査に合格します。\"}},{\"@type\":\"Question\",\"name\":\"データはアップロードされますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"いいえ。検査はブラウザー内で行われ、番号は送信も保存もされません。それでも、ここではご自身のカードではなく、テスト用の番号を使ってください。\"}},{\"@type\":\"Question\",\"name\":\"実際の承認の確認とはどう違いますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"承認は、口座が存在し、残高があり、停止されていないことをカードネットワークに確かめる手続きです。このツールは番号の形だけを調べます。承認には決済事業者が必要です。\"}}]}"}</script>
+</head>
+
+## 使いどころ
+
+### フロントエンドのフォームの検証
+
+購入フォームを作るなら、その判定をこのページと比べましょう。1 桁の間違いは、決済を送る前にはじかれるべきです。
+
+### 不正検知ルールの開発
+
+不正対策チームが BIN の先頭番号でルールを書くとき。試しに先頭番号を入力すると、どのブランドのもので、何桁が必要かがわかります。
+
+### 検証用と架空のテストデータ
+
+「テスト用クレジットカード番号の生成」と組み合わせましょう。Luhn に合うテスト用の番号を作ってこのツールで確かめ、自分のフォームの読み取りが正しいか照らし合わせます。
+
+### 打ち間違えた桁を見つける
+
+長いテスト用の番号を手で写すとき。チェックサムは、1 桁の間違いならすべて、隣どうしの入れ替えならほとんど見つけます。
+
+## 仕組み
+
+1. <strong>番号を入力するか貼り付ける</strong>：番号は 1 つ、19 桁までです。スペースやハイフンがあってもかまいません。「サンプル」を押すと、テスト用の番号が入ります。
+2. <strong>Luhn チェックサム</strong>：標準の mod 10 の計算で、最後の桁がほかの桁と合うかを確かめます。
+3. <strong>ブランドの判定</strong>：先頭の数字で見分けます。Visa は 4、Mastercard は 51〜55 か 2221〜2720、Amex は 34/37、Discover は 6011、644〜649、65、Diners は 300〜305、36、38、39、JCB は 3528〜3589、UnionPay は 62 です。
+4. <strong>検証項目を見る</strong>：「検証とテスト用カード」を開くと、Luhn と桁数の検査結果が 1 つずつ見られます。大きな「有効」には両方が必要なので、チェックディジットが正しくても、ブランドに合わない桁数の番号は有効になりません。
+5. <strong>テスト用カードを試す</strong>：7 つのブランドそれぞれに、公開されているサンプルの番号があります。「番号をコピー」を押すと、ブランドに合わせた区切りのスペース付きでコピーされます。
+
+## 例
+
+<p><strong>入力：</strong> <bdi lang="en" dir="ltr" translate="no">{"4242 4242 4242 4242"}</bdi></p>
+
+<p><strong>出力：</strong> <bdi lang="en" dir="ltr" translate="no">{"Valid, Visa, 16 digits, first eight 42424242"}</bdi></p>
+
+---
+
+<p><strong>入力：</strong> <bdi lang="en" dir="ltr" translate="no">{"5555 5555 5555 4444"}</bdi></p>
+
+<p><strong>出力：</strong> <bdi lang="en" dir="ltr" translate="no">{"Valid, Mastercard, 16 digits"}</bdi></p>
+
+---
+
+<p><strong>入力：</strong> <bdi lang="en" dir="ltr" translate="no">{"4242 4242 4242 4243"}</bdi></p>
+
+<p><strong>出力：</strong> <bdi lang="en" dir="ltr" translate="no">{"Invalid: fails the Luhn checksum"}</bdi></p>
+
+## よくある質問
+
+<details>
+<summary><strong>Luhn の検証に合格すれば、カードは本物ですか？</strong></summary>
+
+いいえ。Luhn が示すのは、数字のつじつまが合うことだけです。合格した番号でも、未発行、期限切れ、利用停止、盗難のカードかもしれません。承認には、決済事業者への問い合わせが必要です。
+
+</details>
+
+<details>
+<summary><strong>カード番号をそのまま保存すべきですか？</strong></summary>
+
+いいえ、自分のシステムには保存しないでください。決済サービスのフォームで入力してもらえば、番号が自分のサーバーに届くことはありません。
+
+</details>
+
+<details>
+<summary><strong>銀行はわかりますか？</strong></summary>
+
+いいえ。銀行を表す最初の 6 桁と 8 桁は表示しますが、照らし合わせる銀行の一覧は持っていません。
+
+</details>
+
+<details>
+<summary><strong>19 桁の Visa に対応していますか？</strong></summary>
+
+はい。Visa には 13 桁、16 桁、19 桁があり、ここではどれも桁数の検査に合格します。
+
+</details>
+
+<details>
+<summary><strong>データはアップロードされますか？</strong></summary>
+
+いいえ。検査はブラウザー内で行われ、番号は送信も保存もされません。それでも、ここではご自身のカードではなく、テスト用の番号を使ってください。
+
+</details>
+
+<details>
+<summary><strong>実際の承認の確認とはどう違いますか？</strong></summary>
+
+承認は、口座が存在し、残高があり、停止されていないことをカードネットワークに確かめる手続きです。このツールは番号の形だけを調べます。承認には決済事業者が必要です。
+
+</details>
+
+## ヒント
+
+- 入力ミスに早く気づけるように、この検証をフロントエンドで使いましょう。カード番号の全桁は、決してログに残さないでください。
+- PCI-DSS の対象範囲を狭めるには、カード情報を利用者のブラウザーから決済事業者のトークン化の仕組みへ直接送りましょう。自分のサーバーが見るのは、トークンだけにします。
+- カードブランドは今、銀行を 6 桁ではなく 8 桁で表します。自分のルールは両方で試しましょう。
+- この検証の結果は参考情報です。注文を処理する前に、必ず決済事業者の承認を待ってください。
+- 検証用のデータには、生成した番号より、決済事業者が文書で示しているテスト用カード番号を使いましょう。決まった流れを再現できます。
+
+## 今すぐ試す
+
+<strong>[https://ztools.zaions.com/ja/credit-card-validator](https://ztools.zaions.com/ja/credit-card-validator)</strong>でクレジットカード番号の検証を開いて使います。
+
+[ツールを開く ↗](https://ztools.zaions.com/ja/credit-card-validator)
+
+---
+
+<small>最終更新：2026-12-27 · 執筆：ZTools チーム · [このページを GitHub で編集](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/ja/docusaurus-plugin-content-docs/current/tools/utility/credit-card-validator.mdx)</small>

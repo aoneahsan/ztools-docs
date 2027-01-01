@@ -1,0 +1,142 @@
+---
+id: bcrypt-generator
+title: "Generador de bcrypt: una contraseña o una lista entera"
+description: "Genera hashes bcrypt con un costo de 4 a 16 rondas, calcula los de una lista con un texto por línea, verifica cada resultado y exporta un CSV. En tu navegador."
+sidebar_label: "Generador de bcrypt"
+keywords:
+  - "bcrypt generator"
+  - "bcrypt hash online"
+  - "bcrypt password hash"
+  - "bcrypt hash list"
+  - "bcrypt salt rounds"
+  - "password hash generator"
+  - "bcrypt cost factor"
+  - "hash password online"
+last_update:
+  date: 2026-12-27
+  author: "El equipo de ZTools"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# Generador de bcrypt
+
+Un generador de bcrypt convierte una contraseña o cadena en un hash bcrypt: un valor con sal, de una sola dirección y lento a propósito, diseñado para que una base de datos robada no se pueda convertir de nuevo en contraseñas. El Generador de bcrypt de ZTools ejecuta bcryptjs por completo en tu navegador. Elige un costo de entre 4 y 16 rondas, calcula el hash de una sola cadena o de una lista con una por línea, comprueba cada hash nuevo con su texto y exporta los resultados en CSV. Como bcrypt genera cada vez una sal aleatoria nueva, la misma contraseña da dos hashes distintos, y los dos se verifican bien: esa es la idea del algoritmo, no un error. Nada de lo que escribes se sube ni se registra.
+
+<ToolCTA href="https://ztools.zaions.com/bcrypt" toolName="Generador de bcrypt" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"¿Se envía mi contraseña a algún sitio?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"No. bcryptjs viene incluido en la página y se ejecuta en tu navegador. El texto no se sube; puedes confirmarlo si abres la pestaña de red del navegador mientras generas un hash.\"}},{\"@type\":\"Question\",\"name\":\"¿Por qué la misma contraseña da un hash distinto cada vez?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"bcrypt genera una sal aleatoria nueva para cada hash y la guarda dentro de la cadena de salida. Dos hashes de una misma contraseña serán distintos, y los dos se verificarán bien. Un sistema que diera hashes idénticos permitiría a un atacante detectar contraseñas repetidas en una base de datos filtrada.\"}},{\"@type\":\"Question\",\"name\":\"¿Qué factor de costo uso?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Uno tan alto que calcular el hash sea lento para un atacante, y tan bajo que tu endpoint de inicio de sesión siga respondiendo con rapidez. La página sugiere de 10 a 12 para producción. Prueba el número en tu propio servidor, porque el adecuado depende de su velocidad.\"}},{\"@type\":\"Question\",\"name\":\"¿Puedo recuperar la contraseña original a partir de un hash?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"No. bcrypt está diseñado para ir en una sola dirección. La única forma de probar una contraseña candidata es compararla con el hash, en tu propio código o aquí, en “Comprobar un hash”.\"}},{\"@type\":\"Question\",\"name\":\"¿Conviene usar aquí contraseñas reales de producción?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Usa valores de prueba y de desarrollo. Una contraseña que de verdad utilizas solo debería escribirse en el servicio al que pertenece: es una buena práctica general para cualquier campo de cualquier sitio, sin importar lo que esta página haga con ella.\"}},{\"@type\":\"Question\",\"name\":\"¿bcrypt tiene un límite de longitud para la contraseña?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Sí. bcrypt solo tiene en cuenta aproximadamente los primeros 72 bytes de la entrada, así que el texto que pase de ahí no afecta al hash. Importa si calculas el hash de cadenas largas y no de contraseñas típicas.\"}},{\"@type\":\"Question\",\"name\":\"¿Qué diferencia hay entre esto y un hash SHA-256?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"SHA-256 es un hash rápido de uso general, y con las contraseñas ser rápido es un problema, porque abarata los intentos por fuerza bruta. bcrypt es lento a propósito y lleva sal. Usa el Generador de hash para sumas de verificación e integridad, y bcrypt para contraseñas.\"}}]}"}</script>
+</head>
+
+## Casos de uso
+
+### Llenar una base de datos de desarrollo o de pruebas
+
+Las aplicaciones guardan hashes bcrypt, no contraseñas, así que un archivo de datos iniciales necesita hashes reales. Genera uno para cada cuenta de prueba con el mismo costo que usa tu aplicación, pégalos en tus datos de prueba y el inicio de sesión funcionará en local sin tener que abrir la aplicación para crear un usuario.
+
+### Ver cómo se comportan los hashes con sal
+
+Calcula el hash del mismo texto dos o tres veces y compara las filas: cada hash es distinto, pero Verificar confirma cada uno con el texto. Así, quien empieza a programar ve por qué un inicio de sesión debe usar bcrypt.compare y nunca comparar dos cadenas de hash.
+
+### Elegir el factor de costo de tu aplicación
+
+El costo es un factor de trabajo: cada ronda más duplica, aproximadamente, el tiempo de calcular un hash, tanto para un atacante como para tu endpoint de inicio de sesión. Genera hashes con varios costos y notarás cómo crece la espera. La herramienta muestra una etiqueta de velocidad y seguridad, no un tiempo en milisegundos, así que mide la elección final en tu propio servidor.
+
+### Migrar una lista de cuentas
+
+El modo por lote toma una cadena por línea y devuelve un hash para cada una, así que puedes preparar de una vez las credenciales temporales de una migración o un taller. La tabla de resultados conserva el lote completo, por muchas líneas que pegues.
+
+## Cómo funciona
+
+1. <strong>Fija el costo de la sal</strong>: Mueve el control de rondas entre 4 y 16. Empieza en 10, y una etiqueta muestra la velocidad y la seguridad del valor que elijas.
+2. <strong>Escribe el texto para el hash</strong>: Escribe o pega una sola cadena en Un hash, o varias, una por línea, en Hashes por lote.
+3. <strong>Genera</strong>: Pulsa Generar hash o Generar lote. bcryptjs se ejecuta en tu navegador y devuelve una cadena de hash bcrypt completa, que lleva dentro la versión del algoritmo, el costo y la sal aleatoria junto al hash en sí.
+4. <strong>Copia el resultado</strong>: Copia cualquier hash generado directamente a un archivo de datos iniciales, a tus datos de prueba o a un registro de la base de datos. Los resultados aparecen fila por fila junto a su texto, y Exportar CSV los guarda todos, incluido el texto sin formato.
+5. <strong>Verifica una fila</strong>: Pulsa Verificar junto a un resultado para ejecutar bcrypt.compare con ese hash y su propio texto. Para un hash que viene de otro sitio, usa “Comprobar un hash”.
+
+## Ejemplos
+
+<p><strong>Entrada:</strong> <bdi lang="en" dir="ltr" translate="no">{"Text: \"correct horse battery staple\" · Cost: 10"}</bdi></p>
+
+<p><strong>Resultado:</strong> <bdi lang="en" dir="ltr" translate="no">{"$2b$10$… — a 60-character bcrypt string beginning with the version and cost."}</bdi></p>
+
+---
+
+<p><strong>Entrada:</strong> <bdi lang="en" dir="ltr" translate="no">{"The same password hashed twice at the same cost"}</bdi></p>
+
+<p><strong>Resultado:</strong> <bdi lang="en" dir="ltr" translate="no">{"Two completely different hashes — and both verify against that password."}</bdi></p>
+
+---
+
+<p><strong>Entrada:</strong> <bdi lang="en" dir="ltr" translate="no">{"Batch: three lines, one password each · Cost: 10"}</bdi></p>
+
+<p><strong>Resultado:</strong> <bdi lang="en" dir="ltr" translate="no">{"Three rows, each with its text, its own hash, and the number of rounds."}</bdi></p>
+
+## Preguntas frecuentes
+
+<details>
+<summary><strong>¿Se envía mi contraseña a algún sitio?</strong></summary>
+
+No. bcryptjs viene incluido en la página y se ejecuta en tu navegador. El texto no se sube; puedes confirmarlo si abres la pestaña de red del navegador mientras generas un hash.
+
+</details>
+
+<details>
+<summary><strong>¿Por qué la misma contraseña da un hash distinto cada vez?</strong></summary>
+
+bcrypt genera una sal aleatoria nueva para cada hash y la guarda dentro de la cadena de salida. Dos hashes de una misma contraseña serán distintos, y los dos se verificarán bien. Un sistema que diera hashes idénticos permitiría a un atacante detectar contraseñas repetidas en una base de datos filtrada.
+
+</details>
+
+<details>
+<summary><strong>¿Qué factor de costo uso?</strong></summary>
+
+Uno tan alto que calcular el hash sea lento para un atacante, y tan bajo que tu endpoint de inicio de sesión siga respondiendo con rapidez. La página sugiere de 10 a 12 para producción. Prueba el número en tu propio servidor, porque el adecuado depende de su velocidad.
+
+</details>
+
+<details>
+<summary><strong>¿Puedo recuperar la contraseña original a partir de un hash?</strong></summary>
+
+No. bcrypt está diseñado para ir en una sola dirección. La única forma de probar una contraseña candidata es compararla con el hash, en tu propio código o aquí, en “Comprobar un hash”.
+
+</details>
+
+<details>
+<summary><strong>¿Conviene usar aquí contraseñas reales de producción?</strong></summary>
+
+Usa valores de prueba y de desarrollo. Una contraseña que de verdad utilizas solo debería escribirse en el servicio al que pertenece: es una buena práctica general para cualquier campo de cualquier sitio, sin importar lo que esta página haga con ella.
+
+</details>
+
+<details>
+<summary><strong>¿bcrypt tiene un límite de longitud para la contraseña?</strong></summary>
+
+Sí. bcrypt solo tiene en cuenta aproximadamente los primeros 72 bytes de la entrada, así que el texto que pase de ahí no afecta al hash. Importa si calculas el hash de cadenas largas y no de contraseñas típicas.
+
+</details>
+
+<details>
+<summary><strong>¿Qué diferencia hay entre esto y un hash SHA-256?</strong></summary>
+
+SHA-256 es un hash rápido de uso general, y con las contraseñas ser rápido es un problema, porque abarata los intentos por fuerza bruta. bcrypt es lento a propósito y lleva sal. Usa el Generador de hash para sumas de verificación e integridad, y bcrypt para contraseñas.
+
+</details>
+
+## Consejos
+
+- El costo se guarda dentro del hash, así que puedes subirlo para las contraseñas nuevas sin estropear las existentes: vuelve a calcular el hash de cada usuario con el costo nuevo la próxima vez que inicie sesión correctamente.
+- Usa Hashes por lote para preparar de una vez todo un conjunto de cuentas de prueba, y guárdalo con Exportar CSV antes de generar más: los hashes nuevos sacan de la lista las filas que pasen de las 20 más recientes.
+- Cuando un hash de tu base de datos se niega a verificarse, comprueba si se copió con espacios de más: basta un salto de línea al final para estropearlo.
+- Antes de generar, pon el control en el costo que usa tu aplicación: empieza en 10 cada vez que abres la página.
+
+## Probar ahora
+
+Abre Generador de bcrypt en <strong>[https://ztools.zaions.com/es/bcrypt](https://ztools.zaions.com/es/bcrypt)</strong> para usar la herramienta.
+
+[Abrir la herramienta ↗](https://ztools.zaions.com/es/bcrypt)
+
+---
+
+<small>Última actualización: 2026-12-27 · Autor: El equipo de ZTools · [Editar esta página en GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/es/docusaurus-plugin-content-docs/current/tools/developer/bcrypt-generator.mdx)</small>

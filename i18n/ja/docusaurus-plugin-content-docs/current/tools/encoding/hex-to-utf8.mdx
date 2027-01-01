@@ -1,0 +1,135 @@
+---
+id: hex-to-utf8
+title: "16 進数から UTF-8 に変換 — バイトを読めるテキストに"
+description: "並んだ 16 進数のバイトを UTF-8 のテキストに戻します。区切りや接頭辞があってもかまいません。寛容モードでは、壊れたバイトがエラーではなく印になります。"
+sidebar_label: "16 進数から UTF-8 に変換"
+keywords:
+  - "hex to utf-8"
+  - "hex to text"
+  - "decode hex utf8"
+  - "unicode hex decoder"
+  - "free hex decoder"
+  - "byte stream to text"
+  - "utf8 hex round-trip"
+last_update:
+  date: 2026-12-26
+  author: "ZTools チーム"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# 16 進数から UTF-8 に変換
+
+16 進数から UTF-8 に変換は、16 進数で書かれたバイトの並びを読み取り、UTF-8 のテキストに戻すツールです。UTF-8 から 16 進数への変換の逆で、16 進エディター、パケットキャプチャ、ログ、スタックトレースからバイトの値をコピーし、元の文字列を見たいときに役立ちます。ZTools の 16 進数から UTF-8 に変換は、入力の書き方にうるさくありません（スペース、カンマ、0x の接頭辞、改行のどれもかまいません）。標準では、有効な UTF-8 ではない部分を U+FFFD（置換文字）にするので、読める部分はそのまま見えます。厳密な設定では、代わりにエラーになります。
+
+<ToolCTA href="https://ztools.zaions.com/hex-to-utf8" toolName="16 進数から UTF-8 に変換" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"デコードすると、意味のない文字になります\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"おそらく、バイトが UTF-8 ではありません。古い Windows のファイルは、é が e9 の 1 バイトになる Windows-1252 をよく使います。このツールは UTF-8 だけをデコードするので、その文字コードに合った変換ツールを使ってください。\"}},{\"@type\":\"Question\",\"name\":\"出力の \\\"U+FFFD\\\" は何ですか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Unicode の置換文字です。バイトが有効な UTF-8 でないところに入ります。その前後のテキストから、16 進数のどのあたりを見ればよいか見当が付きます。\"}},{\"@type\":\"Question\",\"name\":\"大文字と小文字が混ざった 16 進数をデコードできますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"はい。大文字、小文字、混在のどれも使えます。\"}},{\"@type\":\"Question\",\"name\":\"入力に 0x が付いているとどうなりますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"自動で取り除かれます。0x48 0x65 0x6c は正しくデコードされます。\"}},{\"@type\":\"Question\",\"name\":\"デコードした文字数がバイト数と違うのはなぜですか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"UTF-8 では、1 文字が複数のバイトになることがあるからです。6 バイトは、漢字 2 文字（1 文字 3 バイト）のことも、普通の英字 6 文字のこともあります。\"}},{\"@type\":\"Question\",\"name\":\"バイナリデータに役立ちますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"UTF-8 のテキストが入っている場合だけです。純粋なバイナリ（画像、実行ファイル）は意味のない文字になるので、16 進ビューアーを使ってください。\"}}]}"}</script>
+</head>
+
+## 使いどころ
+
+### ログの 16 進数を読む
+
+ログには、16 進数のかたまり（"48 65 6c 6c 6f"）が書き出されることがあります。"Hello" にデコードして、システムが実際に何を見たかを確かめましょう。
+
+### 16 進エディターでの調査
+
+バイナリファイルを 16 進エディターで開き、文字列らしい部分をコピーしてデコードすれば、何が書いてあるかがわかります。
+
+### ネットワークパケットの解析
+
+Wireshark には、ペイロードのバイトが表示されます。デコードして、JSON か、SOAP のエンベロープか、読めるテキストかを見ましょう。
+
+### 往復の確認
+
+テキスト → 16 進数 → テキストと往復しても、何も失われないはずです。違いがあれば、文字コードの不具合が見つかります。
+
+## 仕組み
+
+1. <strong>16 進数を貼り付ける</strong>：スペース区切り、区切りなし、0x 付き、カンマ区切り、1 行に 1 つのどれでもかまいません。スペース、0x と \\x の接頭辞、記号の , ; : | . _ - は無視されます。
+2. <strong>メッセージに出たものを直す</strong>：1 バイトには 2 桁が必要です。桁の数が奇数だったり、A から F 以外の文字があったりすると、何が違うかを示すメッセージが出ます。
+3. <strong>UTF-8 としてデコードする</strong>：入力するそばからテキストが出ます。有効な UTF-8 でないバイトは � になります。「厳密な UTF-8」をオンにすると、代わりにエラーが表示されます。
+4. <strong>印を変える</strong>：「詳細設定」で、� を 8 文字までの好きなテキストに変えるか、欄を空にして壊れたバイトを取り除けます。
+5. <strong>コピーまたはダウンロードする</strong>：テキストをコピーするか、.txt ファイルでダウンロードします。
+
+## 例
+
+<p><strong>入力：</strong> <bdi lang="en" dir="ltr" translate="no">{"48 65 6c 6c 6f"}</bdi></p>
+
+<p><strong>出力：</strong> <bdi lang="en" dir="ltr" translate="no">{"Hello"}</bdi></p>
+
+---
+
+<p><strong>入力：</strong> <bdi lang="en" dir="ltr" translate="no">{"e2 82 ac"}</bdi></p>
+
+<p><strong>出力：</strong> <bdi lang="en" dir="ltr" translate="no">{"€"}</bdi></p>
+
+---
+
+<p><strong>入力：</strong> <bdi lang="en" dir="ltr" translate="no">{"f0 9f 9a 80"}</bdi></p>
+
+<p><strong>出力：</strong> <bdi lang="en" dir="ltr" translate="no">{"🚀"}</bdi></p>
+
+## よくある質問
+
+<details>
+<summary><strong>デコードすると、意味のない文字になります</strong></summary>
+
+おそらく、バイトが UTF-8 ではありません。古い Windows のファイルは、é が e9 の 1 バイトになる Windows-1252 をよく使います。このツールは UTF-8 だけをデコードするので、その文字コードに合った変換ツールを使ってください。
+
+</details>
+
+<details>
+<summary><strong>出力の "U+FFFD" は何ですか？</strong></summary>
+
+Unicode の置換文字です。バイトが有効な UTF-8 でないところに入ります。その前後のテキストから、16 進数のどのあたりを見ればよいか見当が付きます。
+
+</details>
+
+<details>
+<summary><strong>大文字と小文字が混ざった 16 進数をデコードできますか？</strong></summary>
+
+はい。大文字、小文字、混在のどれも使えます。
+
+</details>
+
+<details>
+<summary><strong>入力に 0x が付いているとどうなりますか？</strong></summary>
+
+自動で取り除かれます。`0x48 0x65 0x6c` は正しくデコードされます。
+
+</details>
+
+<details>
+<summary><strong>デコードした文字数がバイト数と違うのはなぜですか？</strong></summary>
+
+UTF-8 では、1 文字が複数のバイトになることがあるからです。6 バイトは、漢字 2 文字（1 文字 3 バイト）のことも、普通の英字 6 文字のこともあります。
+
+</details>
+
+<details>
+<summary><strong>バイナリデータに役立ちますか？</strong></summary>
+
+UTF-8 のテキストが入っている場合だけです。純粋なバイナリ（画像、実行ファイル）は意味のない文字になるので、16 進ビューアーを使ってください。
+
+</details>
+
+## ヒント
+
+- テキストがおかしく見えるなら、元は Windows-1252、Latin-1、UTF-16 かもしれません。1 文字ごとに 00 が続くなら、UTF-16 の可能性があります。
+- 往復を確かめるには、「UTF-8→16 進数変換」でテキストをエンコードし、結果をここに貼り付けて比べましょう。
+- テキストの途中におかしなバイトが 1 つあるときは、� がどこで壊れたかを示します。
+- バイトの並びに問題がないかどうかだけを知りたいときは、「厳密な UTF-8」をオンにしましょう。
+- 先頭のバイト順マーク（ef bb bf）はテキストから外れます。3 バイト足りないように見えても、驚かないでください。
+
+## 今すぐ試す
+
+<strong>[https://ztools.zaions.com/ja/hex-to-utf8](https://ztools.zaions.com/ja/hex-to-utf8)</strong>で16 進数から UTF-8 に変換を開いて使います。
+
+[ツールを開く ↗](https://ztools.zaions.com/ja/hex-to-utf8)
+
+---
+
+<small>最終更新：2026-12-26 · 執筆：ZTools チーム · [このページを GitHub で編集](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/ja/docusaurus-plugin-content-docs/current/tools/encoding/hex-to-utf8.mdx)</small>

@@ -1,0 +1,137 @@
+---
+id: sql-encoder
+title: "SQL स्ट्रिंग एस्केप करना: क्वेरी में छूटा उद्धरण चिह्न ढूँढें"
+description: "MySQL, PostgreSQL या SQLite की SQL स्ट्रिंग में बिना एस्केप का उद्धरण चिह्न ढूँढें। क्वेरी पेस्ट करें: बंद न हुई स्ट्रिंग पर चेतावनी आती है, और लेआउट जगह दिखाता है।"
+sidebar_label: "SQL एस्केप चेकर"
+keywords:
+  - "sql escape"
+  - "sql unescaped quote"
+  - "sql unclosed string"
+  - "mysql escape"
+  - "postgresql escape"
+  - "sql literal escape"
+  - "sql query check"
+last_update:
+  date: 2026-12-27
+  author: "ZTools टीम"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# SQL एस्केप चेकर
+
+SQL स्ट्रिंग एस्केप करने का मतलब है उसके अंदर का उद्धरण चिह्न ऐसे लिखना कि डेटाबेस उसे स्ट्रिंग का अंत न समझ ले: सारे आम डेटाबेस में दोहरा (`''`), या MySQL में बैकस्लैश के साथ (`\\'`)। यह पेज ZTools का SQL फ़ॉर्मैटर है। यह मान ख़ुद एस्केप नहीं करता, पर उद्धरण चिह्न वैसे ही पढ़ता है जैसे चुना हुआ डेटाबेस, स्ट्रिंग बंद न हो तो चेतावनी देता है, और क्वेरी को ऐसे सजाता है कि टूटी जगह अलग दिखे। **जो मान यूज़र से आते हैं, उनके लिए हमेशा parameterised क्वेरी लें: SQL injection से बचाव का पहला साधन bind parameter वाले prepared statement ही हैं।**
+
+<ToolCTA href="https://ztools.zaions.com/sql-formatter" toolName="SQL एस्केप चेकर" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"क्या यह पेज मेरा मान एस्केप कर देता है?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"नहीं। यह पहले से लिखी क्वेरी जाँचता और सजाता है। एक बार की स्क्रिप्ट हो, तो अपने एडिटर में मान के हर ' को '' से बदलें। चालू सिस्टम के कोड में parameterised क्वेरी (bind parameter वाले prepared statement) ही होनी चाहिए; हाथ से एस्केप करने का अंत देर-सबेर SQL injection में होता है।\"}},{\"@type\":\"Question\",\"name\":\"अलग-अलग डेटाबेस में एस्केप अलग क्यों है?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Standard SQL उद्धरण चिह्न दोहरा करता है (''), और PostgreSQL, SQLite, SQL Server और Oracle यही मानते हैं। MySQL इसे भी लेता है और साथ में C जैसे बैकस्लैश वाले एस्केप भी, इसलिए MySQL की स्ट्रिंग में बैकस्लैश को भी दोहरा लिखना पड़ता है।\"}},{\"@type\":\"Question\",\"name\":\"क्या यह NUL बाइट सँभालता है?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"यह उन्हें नहीं ढूँढता। PostgreSQL टेक्स्ट में NUL बाइट नहीं लेने देता; MySQL उसे \\\\0 लिखता है।\"}},{\"@type\":\"Question\",\"name\":\"Unicode / इमोजी का क्या?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"आज के ज़्यादातर डेटाबेस Unicode को सीधे UTF-8 में रखते हैं। उन्हें वैसे ही रहने दें; एस्केप की ज़रूरत नहीं, और फ़ॉर्मैटर उन्हें नहीं छेड़ता।\"}},{\"@type\":\"Question\",\"name\":\"parameterised क्वेरी कैसे बनती है?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"इस टूल के बाहर — आपकी भाषा का डेटाबेस ड्राइवर bind parameter की सुविधा देता है (जैसे ? और मानों की सूची)। फ़ॉर्मैटर ?, $1, :name और @var जैसे चिह्न पहचानता है और उन्हें नहीं छेड़ता।\"}},{\"@type\":\"Question\",\"name\":\"क्या stored procedure को दिए मानों के नियम अलग हैं?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"स्ट्रिंग के नियम वही हैं। जहाँ चलें, वहाँ bind parameter फिर भी बेहतर हैं।\"}}]}"}</script>
+</head>
+
+## कहाँ काम आता है
+
+### एक बार का डेटा माइग्रेशन
+
+CSV को एक बार SQL में बदलना है। फ़ाइल लोड करने से पहले कुछ INSERT लाइनें यहाँ पेस्ट करें; O'Reilly जैसे नाम में एक ही उद्धरण चिह्न हो, तो चेतावनी आ जाती है।
+
+### हाथ से लिखी क्वेरी से गड़बड़ी पकड़ना
+
+ऐसे इनपुट से गड़बड़ी दोहरानी है जिसमें apostrophe या बैकस्लैश हैं। उद्धरण चिह्न दोहरा करें, क्वेरी पेस्ट करें, और चलाने से पहले देख लें कि चेतावनी नहीं आती।
+
+### डेटा भरने की स्क्रिप्ट बनाना
+
+टेस्ट डेटा में कई भाषाओं का टेक्स्ट है (apostrophe, मात्राओं वाले अक्षर, घुमावदार उद्धरण चिह्न)। मात्राओं और घुमावदार चिह्नों को एस्केप नहीं करना पड़ता; सिर्फ़ सीधे ' को करना होता है। फ़ॉर्मैटर स्ट्रिंग के अंदर का टेक्स्ट कभी नहीं बदलता।
+
+### SQL लिखने वाले रिपोर्ट टूल
+
+कोई रिपोर्ट अपनी क्वेरी कोड में बनाती है और उनमें से एक नहीं चलती। लॉग से कॉपी करें, यहाँ पेस्ट करें, और देखें कि स्ट्रिंग कहाँ समय से पहले ख़त्म हो रही है।
+
+## यह कैसे काम करता है
+
+1. <strong>डेटाबेस का प्रकार चुनें</strong> — Standard SQL, MySQL, PostgreSQL, SQLite, MS SQL Server या Oracle। MySQL बैकस्लैश को एस्केप मानता है; PostgreSQL सिर्फ़ E'…' लिखी स्ट्रिंग में।
+2. <strong>क्वेरी पेस्ट करें</strong> — पूरा statement, जिसमें स्ट्रिंग पहले से उद्धरण चिह्नों में हों। नतीजा लिखते-लिखते आता है।
+3. <strong>चेतावनी देखें</strong> — स्ट्रिंग बंद न होने की चेतावनी का मतलब है कि उद्धरण चिह्नों की गिनती मेल नहीं खाती। कोष्ठक बराबर न हों, तो भी टूल चेतावनी देता है।
+4. <strong>उद्धरण चिह्न दोहरा करें</strong> — जो भी `'` टेक्स्ट का हिस्सा हो, उसकी जगह `''` लिखें। स्ट्रिंग सही जगह बंद होते ही चेतावनी चली जाती है।
+5. <strong>कॉपी या डाउनलोड करें</strong> — सँवारी या मिनिफ़ाई की हुई क्वेरी ले जाएँ। चालू सिस्टम का SQL कभी यूज़र के लिखे टेक्स्ट से जोड़कर न बनाएँ।
+
+## उदाहरण
+
+<p><strong>इनपुट:</strong> <bdi lang="en" dir="ltr" translate="no">{"INSERT INTO authors (name) VALUES ('O'Reilly');"}</bdi></p>
+
+<p><strong>आउटपुट:</strong> <bdi lang="en" dir="ltr" translate="no">{"Warning: an unclosed string literal. The string ends after O, and the last quote opens a new one."}</bdi></p>
+
+---
+
+<p><strong>इनपुट:</strong> <bdi lang="en" dir="ltr" translate="no">{"SELECT * FROM authors WHERE name = 'O''Reilly'"}</bdi></p>
+
+<strong>आउटपुट:</strong>
+
+<pre className="typedSample" lang="en" dir="ltr" translate="no">{"SELECT *\nFROM\n  authors\nWHERE\n  name = 'O''Reilly'"}</pre>
+
+---
+
+<p><strong>इनपुट:</strong> <bdi lang="en" dir="ltr" translate="no">{"SELECT * FROM t WHERE name = 'It\\'s'"}</bdi></p>
+
+<p><strong>आउटपुट:</strong> <bdi lang="en" dir="ltr" translate="no">{"No warning with MySQL. With PostgreSQL the string counts as unclosed, because a backslash is an ordinary character there."}</bdi></p>
+
+## अक्सर पूछे जाने वाले सवाल
+
+<details>
+<summary><strong>क्या यह पेज मेरा मान एस्केप कर देता है?</strong></summary>
+
+नहीं। यह पहले से लिखी क्वेरी जाँचता और सजाता है। एक बार की स्क्रिप्ट हो, तो अपने एडिटर में मान के हर ' को '' से बदलें। चालू सिस्टम के कोड में parameterised क्वेरी (bind parameter वाले prepared statement) ही होनी चाहिए; हाथ से एस्केप करने का अंत देर-सबेर SQL injection में होता है।
+
+</details>
+
+<details>
+<summary><strong>अलग-अलग डेटाबेस में एस्केप अलग क्यों है?</strong></summary>
+
+Standard SQL उद्धरण चिह्न दोहरा करता है (`''`), और PostgreSQL, SQLite, SQL Server और Oracle यही मानते हैं। MySQL इसे भी लेता है और साथ में C जैसे बैकस्लैश वाले एस्केप भी, इसलिए MySQL की स्ट्रिंग में बैकस्लैश को भी दोहरा लिखना पड़ता है।
+
+</details>
+
+<details>
+<summary><strong>क्या यह NUL बाइट सँभालता है?</strong></summary>
+
+यह उन्हें नहीं ढूँढता। PostgreSQL टेक्स्ट में NUL बाइट नहीं लेने देता; MySQL उसे `\\0` लिखता है।
+
+</details>
+
+<details>
+<summary><strong>Unicode / इमोजी का क्या?</strong></summary>
+
+आज के ज़्यादातर डेटाबेस Unicode को सीधे UTF-8 में रखते हैं। उन्हें वैसे ही रहने दें; एस्केप की ज़रूरत नहीं, और फ़ॉर्मैटर उन्हें नहीं छेड़ता।
+
+</details>
+
+<details>
+<summary><strong>parameterised क्वेरी कैसे बनती है?</strong></summary>
+
+इस टूल के बाहर — आपकी भाषा का डेटाबेस ड्राइवर bind parameter की सुविधा देता है (जैसे `?` और मानों की सूची)। फ़ॉर्मैटर `?`, `$1`, `:name` और `@var` जैसे चिह्न पहचानता है और उन्हें नहीं छेड़ता।
+
+</details>
+
+<details>
+<summary><strong>क्या stored procedure को दिए मानों के नियम अलग हैं?</strong></summary>
+
+स्ट्रिंग के नियम वही हैं। जहाँ चलें, वहाँ bind parameter फिर भी बेहतर हैं।
+
+</details>
+
+## सुझाव
+
+- आदत parameterised क्वेरी की रखें — हाथ से एस्केप करना एक बार की स्क्रिप्ट के लिए है।
+- डेटाबेस का सही प्रकार चुनें। उद्धरण चिह्न से पहले बैकस्लैश MySQL में सही है और PostgreSQL की आम स्ट्रिंग में ग़लत।
+- कई लाइनों की स्ट्रिंग में डेटाबेस का अपना एस्केप लिखें (MySQL में `\\n`, PostgreSQL में `E'\\n'`) या उद्धरण चिह्नों के अंदर ही लाइन तोड़ दें।
+- चेतावनी न आने से यह साबित नहीं होता कि क्वेरी सही है: दो फ़ालतू उद्धरण चिह्न एक-दूसरे को छिपा देते हैं। असली डेटा से पहले टेस्ट डेटाबेस पर चलाएँ।
+- मशीन से बने SQL पर साफ़ लिख दें — पढ़ने वाले को शायद पता न चले कि मान किसी टेम्पलेट से आए हैं।
+
+## अभी आज़माएँ
+
+टूल इस्तेमाल करने के लिए "SQL एस्केप चेकर" को <strong>[https://ztools.zaions.com/hi/sql-formatter](https://ztools.zaions.com/hi/sql-formatter)</strong> पर खोलें।
+
+[टूल खोलें ↗](https://ztools.zaions.com/hi/sql-formatter)
+
+---
+
+<small>पिछला अपडेट: 2026-12-27 · लेखक: ZTools टीम · [इस पेज को GitHub पर बदलें](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/hi/docusaurus-plugin-content-docs/current/tools/encoding/sql-encoder.mdx)</small>

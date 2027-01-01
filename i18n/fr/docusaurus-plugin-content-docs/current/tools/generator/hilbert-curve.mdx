@@ -1,0 +1,116 @@
+---
+id: hilbert-curve
+title: "Générateur de courbes de Hilbert : fractale qui remplit le plan"
+description: "Générez des courbes de Hilbert des ordres 1 à 7 et voyez comment une ligne remplit un carré. Couleur et largeur de trait, animation, export en SVG ou PNG."
+sidebar_label: "Générateur de courbes de Hilbert"
+keywords:
+  - "hilbert curve generator"
+  - "space filling curve online"
+  - "hilbert fractal svg"
+  - "hilbert curve animation"
+  - "recursive curve fractal"
+last_update:
+  date: 2026-12-26
+  author: "L’équipe ZTools"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# Générateur de courbes de Hilbert
+
+La courbe de Hilbert est une fractale qui replie une ligne à une dimension dans un carré ; après une infinité d’étapes, elle en remplit tous les points. À l’ordre N, elle passe exactement une fois par chaque case d’une grille de 2^N × 2^N, et des points voisins sur la ligne restent voisins dans le carré (la localité est conservée). On la retrouve dans le tramage d’images, dans des index spatiaux comme la bibliothèque S2 de Google, et en infographie, pour parcourir des données en ménageant le cache. Le Générateur de courbes de Hilbert de ZTools trace les ordres 1 à 7 avec la couleur de trait, le fond et la largeur de votre choix, et peut animer le tracé du début à la fin.
+
+<ToolCTA href="https://ztools.zaions.com/hilbert-curve" toolName="Générateur de courbes de Hilbert" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"Pourquoi la localité est-elle conservée ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Chaque pas sur la ligne mène à la case d’à côté : des points proches sur la ligne le sont donc toujours dans le carré. L’inverse est vrai le plus souvent, pas toujours : deux cases qui se touchent peuvent être très éloignées sur la ligne. Si vous stockez les pixels d’une image dans l’ordre de Hilbert, les pixels voisins sont en général proches en mémoire, ce qui aide le cache.\"}},{\"@type\":\"Question\",\"name\":\"Hilbert ou Z-order (Morton) ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Les deux sont des courbes remplissantes. Le Z-order se calcule plus vite (il suffit d’entrelacer des bits) mais sa localité est moins bonne, avec de longs sauts aux limites des quadrants. Hilbert garde mieux la localité mais coûte plus cher à calculer.\"}},{\"@type\":\"Question\",\"name\":\"Quel est l’ordre maximal ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"7 dans cet outil (16 383 segments). Sur un canvas de 600 px, les lignes sont alors à environ 4 px l’une de l’autre ; au-delà, elles se fondraient en un bloc plein.\"}},{\"@type\":\"Question\",\"name\":\"Et la confidentialité ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Tout se fait dans le navigateur.\"}}]}"}</script>
+</head>
+
+## Cas d’utilisation
+
+### Voir une courbe remplissante
+
+En cours d’informatique : comment passer d’une dimension à deux en gardant la localité ? Montrez la courbe de Hilbert à des ordres croissants.
+
+### Expliquer l’indexation spatiale
+
+La bibliothèque S2 de Google numérote les cellules d’une carte le long d’une courbe de Hilbert. Le dessin montre pourquoi des numéros proches sont proches sur la carte.
+
+### Art génératif
+
+Une courbe d’ordre élevé dans une seule couleur franche fait une affiche ou un motif de fond. « Couleur au hasard » propose une nouvelle couleur de trait.
+
+### Enseigner la récursion et l’induction structurelle
+
+Chaque ordre est fait de 4 copies du précédent, tournées et reliées par trois petits traits.
+
+## Comment ça marche
+
+1. <strong>Choisissez l’ordre</strong> : De 1 (un simple U) à 7 (16 384 points reliés par 16 383 segments).
+2. <strong>Choisissez le style</strong> : Dans les paramètres avancés, réglez la largeur de trait (1 à 10 px), la taille du canvas, la couleur du trait et le fond, ou rendez le fond transparent. Toute la courbe est d’une seule couleur.
+3. <strong>Animez</strong> : Pressez « Animer » pour voir la ligne se tracer du premier au dernier point. Un pourcentage indique où elle en est.
+4. <strong>Exportez</strong> : SVG avec la courbe en un seul tracé, PNG à la taille du canvas, ou « Copier le SVG » pour le code.
+
+## Exemples
+
+<p><strong>Saisie :</strong> <bdi lang="en" dir="ltr" translate="no">{"order 1"}</bdi></p>
+
+<p><strong>Résultat :</strong> <bdi lang="en" dir="ltr" translate="no">{"Simple U: 4 cells visited."}</bdi></p>
+
+---
+
+<p><strong>Saisie :</strong> <bdi lang="en" dir="ltr" translate="no">{"order 4"}</bdi></p>
+
+<p><strong>Résultat :</strong> <bdi lang="en" dir="ltr" translate="no">{"256 cells joined by 255 segments. This is what the page opens with."}</bdi></p>
+
+---
+
+<p><strong>Saisie :</strong> <bdi lang="en" dir="ltr" translate="no">{"order 6, press Animate"}</bdi></p>
+
+<p><strong>Résultat :</strong> <bdi lang="en" dir="ltr" translate="no">{"4,096 cells filled in about two and a half seconds, so you can follow which part of the square comes first and which comes last."}</bdi></p>
+
+## Questions fréquentes
+
+<details>
+<summary><strong>Pourquoi la localité est-elle conservée ?</strong></summary>
+
+Chaque pas sur la ligne mène à la case d’à côté : des points proches sur la ligne le sont donc toujours dans le carré. L’inverse est vrai le plus souvent, pas toujours : deux cases qui se touchent peuvent être très éloignées sur la ligne. Si vous stockez les pixels d’une image dans l’ordre de Hilbert, les pixels voisins sont en général proches en mémoire, ce qui aide le cache.
+
+</details>
+
+<details>
+<summary><strong>Hilbert ou Z-order (Morton) ?</strong></summary>
+
+Les deux sont des courbes remplissantes. Le Z-order se calcule plus vite (il suffit d’entrelacer des bits) mais sa localité est moins bonne, avec de longs sauts aux limites des quadrants. Hilbert garde mieux la localité mais coûte plus cher à calculer.
+
+</details>
+
+<details>
+<summary><strong>Quel est l’ordre maximal ?</strong></summary>
+
+7 dans cet outil (16 383 segments). Sur un canvas de 600 px, les lignes sont alors à environ 4 px l’une de l’autre ; au-delà, elles se fondraient en un bloc plein.
+
+</details>
+
+<details>
+<summary><strong>Et la confidentialité ?</strong></summary>
+
+Tout se fait dans le navigateur.
+
+</details>
+
+## Astuces
+
+- Pour enseigner la localité, pressez « Animer » et regardez bien : la ligne remplit une moitié du carré avant d’entrer dans l’autre.
+- À l’ordre 6 ou 7, prenez une largeur de trait de 1 ou 2 px et le canvas de 1000 px. Des lignes épaisses se touchent.
+- Pour une vraie indexation spatiale, prenez une bibliothèque comme hilbertcurve pour Python. Cette page sert à voir comment la courbe fonctionne.
+
+## Essayer maintenant
+
+Ouvrez Générateur de courbes de Hilbert sur <strong>[https://ztools.zaions.com/fr/hilbert-curve](https://ztools.zaions.com/fr/hilbert-curve)</strong> pour utiliser l’outil.
+
+[Ouvrir l’outil ↗](https://ztools.zaions.com/fr/hilbert-curve)
+
+---
+
+<small>Dernière mise à jour : 2026-12-26 · Auteur : L’équipe ZTools · [Modifier cette page sur GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/fr/docusaurus-plugin-content-docs/current/tools/generator/hilbert-curve.mdx)</small>

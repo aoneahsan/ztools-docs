@@ -1,7 +1,7 @@
 ---
 id: twitter-card-validator
 title: "Twitter Card Validator — Preview X (Twitter) Link Cards"
-description: "Validate twitter:card meta tags. Preview summary, summary_large_image, app, and player cards. Image-size warnings, fallback-to-OG check. Free. Paste a URL."
+description: "Validate twitter:card tags from pasted HTML or a URL and preview the card on X. Checks card type, title, image, handles and the Open Graph fallback. Free."
 sidebar_label: "Twitter Card Validator"
 keywords:
   - "twitter card validator"
@@ -11,15 +11,15 @@ keywords:
   - "free twitter card tool"
   - "x link preview"
 last_update:
-  date: 2026-05-05
-  author: The ZTools team
+  date: 2026-12-26
+  author: "The ZTools team"
 ---
 
 import ToolCTA from '@site/src/components/ToolCTA';
 
 # Twitter Card Validator
 
-A Twitter Card validator fetches a URL, extracts every `twitter:*` meta tag (with Open Graph fallback when twitter:* is absent), and renders the link card as it would appear in a tweet. The ZTools Twitter Card Validator supports all four card types — summary, summary_large_image, app, player — with per-type field validation, image dimension and file-size checks against current X (Twitter) rules, and a fallback report showing which fields would be inherited from Open Graph if twitter:* is missing.
+A Twitter Card validator reads a page's `twitter:*` meta tags and shows how the link could look in a post on X. The ZTools Twitter Card Validator checks the card type (summary, summary_large_image, app or player), the title and description length, the image address, the @handles and the image alt text. Where a `twitter:*` tag is absent, it tells you which Open Graph tag X will use instead. The preview draws the summary and large-image cards and measures the real image.
 
 <ToolCTA href="https://ztools.zaions.com/twitter-card-validator" toolName="Twitter Card Validator" kind="browser" />
 
@@ -27,97 +27,97 @@ A Twitter Card validator fetches a URL, extracts every `twitter:*` meta tag (wit
 
 ### Verifying a new article will display a large image card on X
 
-summary_large_image is dramatically more clickable than summary (small thumbnail). The validator confirms your tags trigger the large-image variant before you tweet.
+summary_large_image shows a wide picture above the text; summary shows a small square thumbnail beside it. The validator confirms which one your tags ask for before you post.
 
 ### Diagnosing why X strips your image and shows just a link
 
-Common causes: twitter:image missing (and og:image too), image format unsupported (X rejects WebP for cards as of 2026), image &gt; 5 MB, image not HTTPS-accessible. The validator flags each.
+Common causes: no twitter:image and no og:image either, a relative image address, an http:// image, or a file over X's 5 MB limit. The validator flags the first three and shows whether the image loads; check the file size yourself.
 
 ### Adding app cards for a mobile app
 
-App cards (twitter:card "app") deep-link to App Store / Play Store with metadata. The validator checks every required field for both stores so the install card renders correctly.
+App cards (twitter:card "app") point to an app in the App Store or Google Play. The validator accepts the card type and lists every twitter:app: tag it finds, so you can compare them with X's documentation. It does not check the app IDs.
 
 ### Confirming OG fallback covers when you don't set twitter:*
 
-You don't need both. Set OG comprehensively, and twitter:card "summary_large_image" — Twitter pulls title/description/image from OG. The validator confirms the fallback works.
+You don't need both. Set the Open Graph tags, add twitter:card "summary_large_image" — Twitter pulls title/description/image from OG. The validator names each field that falls back.
 
 ## How it works
 
-1. **Enter a URL** — Public HTTP/HTTPS URL. The tool fetches and parses the `&lt;head&gt;`.
-2. **Extract twitter:* and OG tags** — Both sets, because Twitter falls back to OG for missing twitter:*. The validator shows which value will actually be used per field.
-3. **Validate twitter:card type and required fields** — summary needs title + description + image (≥120×120). summary_large_image needs an image at least 300×157 (recommended 1200×675). app and player have their own required fields.
-4. **Validate image dimensions and size** — Format (JPG, PNG, GIF, WebP — but WebP not supported for X cards), max size 5 MB, min 120×120 for summary, recommended 1200×675 for large.
-5. **Render the preview** — See exactly how X will display the card. Large image vs small thumbnail vs full app install card.
+1. <strong>Paste HTML or fetch a URL</strong> — Paste the page source, or enter a public address. Fetching goes through our server and needs a free sign-in.
+2. <strong>Extract twitter:* and OG tags</strong> — Both sets, because X falls back to OG for missing twitter:* tags. Every twitter: tag is listed in a table, and repeated tags are pointed out.
+3. <strong>The tags are validated</strong> — The card type must be one X knows. A title over 70 or a description over 200 characters gets a warning, and @handles must start with @. Fields that belong only to app and player cards are not checked.
+4. <strong>The image is measured</strong> — The address must be an absolute https:// link. The preview then loads the image and compares its size with the minimum: 144×144 for summary, 300×157 for summary_large_image. You can switch the loading off.
+5. <strong>See the preview and save the report</strong> — The preview shows a large image or a small thumbnail, depending on the card type; app and player cards are shown as a summary card. Copy the report or download it as text.
 
 ## Examples
 
-**Input:** https://example.com (twitter:card summary_large_image, twitter:image 1200×675)
+<strong>Input:</strong> Page with twitter:card summary_large_image, an https twitter:image of 1200×675 and Open Graph title and description
 
-**Output:** Card type: summary_large_image. Image: 1200×675 ✓. Title from OG. Description from OG. Renders large image card.
+<strong>Output:</strong> 2 passed, 5 warnings: title and description come from Open Graph; site, creator and image alt are not set. Large image card, 1200×675 px.
 
 ---
 
-**Input:** https://example.com/page (no twitter:* tags)
+<strong>Input:</strong> Page with Open Graph tags but no twitter: tags
 
-**Output:** No twitter:* tags. OG fallback: title ✓, description ✓, image ✓ but in WebP — X will strip image. Convert to JPG/PNG.
+<strong>Output:</strong> 1 missing (twitter:card, treated as summary), 5 warnings. Title, description and image all fall back to Open Graph, shown as a small-thumbnail card.
 
 ## Frequently asked questions
 
 <details>
-<summary>**What's the difference between summary and summary_large_image?**</summary>
+<summary><strong>What's the difference between summary and summary_large_image?</strong></summary>
 
-summary shows a small square thumbnail next to text. summary_large_image shows a wide horizontal image above text. Large is dramatically more clickable; default to it for content sites.
+summary shows a small square thumbnail next to text. summary_large_image shows a wide horizontal image above text. Large suits articles and anything with a good picture; summary suits a logo or a profile.
 
 </details>
 
 <details>
-<summary>**Do I need twitter:* tags if I have Open Graph?**</summary>
+<summary><strong>Do I need twitter:* tags if I have Open Graph?</strong></summary>
 
 Twitter falls back to OG, so you don't need duplicate fields. You DO need twitter:card to declare the card type. So the minimum: `&lt;meta name="twitter:card" content="summary_large_image"&gt;` plus a complete OG set.
 
 </details>
 
 <details>
-<summary>**What image formats does X support for cards?**</summary>
+<summary><strong>What image formats does X support for cards?</strong></summary>
 
-JPG, PNG, GIF, BMP. WebP and AVIF are NOT supported for X cards (as of 2026), even though they work fine elsewhere. If your og:image is WebP, also set twitter:image to a JPG/PNG variant.
-
-</details>
-
-<details>
-<summary>**Why is my card not rendering on X?**</summary>
-
-Common: image too small, image not HTTPS, image too large (&gt;5 MB), URL behind authentication, twitter:card missing. The validator checks each.
+JPG, PNG, WebP and GIF, up to 5 MB. Only the first frame of an animated GIF is used, and SVG is not supported. The validator does not check the format or the file size.
 
 </details>
 
 <details>
-<summary>**Did the official Twitter Card Validator go away?**</summary>
+<summary><strong>Why is my card not rendering on X?</strong></summary>
 
-The official validator was discontinued. Third-party tools (this one included) reproduce the card-rendering logic from public spec — the previews match real X behavior.
+Common: image too small, image not HTTPS, image too large (&gt;5 MB), URL behind authentication, twitter:card missing. The validator checks the tags and the image's size in pixels; file size and logins are yours to check.
 
 </details>
 
 <details>
-<summary>**Are app cards still supported?**</summary>
+<summary><strong>Did the official Twitter Card Validator go away?</strong></summary>
 
-Yes — `twitter:card="app"` for mobile app deep-link cards. Required fields for both iOS and Android variants must be set; validator covers both.
+X removed the preview from its own validator in 2022. Tools like this one rebuild the card from the published rules, so expect a close likeness, not a guarantee.
+
+</details>
+
+<details>
+<summary><strong>Are app cards still supported?</strong></summary>
+
+App cards are still in X's documentation: twitter:card set to "app" plus the app names and IDs for each store. This validator recognizes the type and lists the tags but does not check those fields.
 
 </details>
 
 ## Tips
 
-- Default to summary_large_image for content sites — much higher click-through.
-- Use a JPG or PNG for twitter:image even if your og:image is WebP — X doesn't support WebP cards.
+- Use summary_large_image for articles and product pages that have a good wide picture.
+- Keep twitter:image under 5 MB and avoid SVG — X doesn't show SVG images in cards.
 - Set twitter:card explicitly even when relying on OG for the rest — Twitter needs the card type declaration.
-- Test in the validator before tweeting; X caches aggressively after the first scrape.
+- Test in the validator before posting; X keeps its first copy of a card for a while.
 
 ## Try it now
 
-Open Twitter Card Validator at **[https://ztools.zaions.com/twitter-card-validator](https://ztools.zaions.com/twitter-card-validator)** to use the tool.
+Open Twitter Card Validator at <strong>[https://ztools.zaions.com/twitter-card-validator](https://ztools.zaions.com/twitter-card-validator)</strong> to use the tool.
 
 [Open the tool ↗](https://ztools.zaions.com/twitter-card-validator)
 
 ---
 
-*Last updated: 2026-05-05 · Author: The ZTools team · [Edit this page on GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/docs/tools/seo/twitter-card-validator.mdx)*
+<small>Last updated: 2026-12-26 · Author: The ZTools team · [Edit this page on GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/docs/tools/seo/twitter-card-validator.mdx)</small>

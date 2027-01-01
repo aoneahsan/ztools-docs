@@ -1,0 +1,130 @@
+---
+id: regex-tester
+title: "正则表达式测试：实时匹配、捕获分组和替换"
+description: "实时测试 JavaScript 正则表达式。突出显示匹配，列出捕获分组，预览替换结果，支持标志 gimsuy。在你的浏览器中运行。"
+sidebar_label: "正则表达式测试"
+keywords:
+  - "regex tester"
+  - "regular expression tester"
+  - "regex builder"
+  - "javascript regex"
+  - "regex online"
+  - "regex match"
+  - "regex replace"
+last_update:
+  date: 2026-12-26
+  author: "ZTools 团队"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# 正则表达式测试
+
+正则表达式测试工具用示例文本检验正则表达式，实时显示匹配、捕获分组和命名分组，让你反复修改模式，不必在编辑器和运行环境之间来回切换。ZTools 正则表达式测试使用 JavaScript 语法（与 `String.match` 所用的引擎相同），支持 `g`、`i`、`m`、`s`、`u` 和 `y` 标志，在文本中突出显示每处匹配，并用表格列出编号分组和命名分组。七个常用表达式一键载入，“替换预览”显示替换后的结果，还有一行速查列出基础语法。
+
+<ToolCTA href="https://ztools.zaions.com/regex-tester" toolName="正则表达式测试" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"使用的是哪种正则语法？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"JavaScript，由你自己的浏览器执行。Node.js 使用相同的语法。这里不提供较新的 d 和 v 标志。Python（re 模块）、Java、.NET 或 PCRE 特有的语法，请用对应语法的测试工具。大多数模式可以通用，但后行断言、命名分组和 Unicode 属性转义有所不同。\"}},{\"@type\":\"Question\",\"name\":\"为什么我的反向引用正则不起作用？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"JavaScript 在模式内部用 \\\\1、\\\\2 表示反向引用（匹配之前捕获的文本），在替换字符串中用 $1、$2。把两者弄混，也就是在模式里写 $1 或在替换里写 \\\\1，是最常见的正则错误。\"}},{\"@type\":\"Question\",\"name\":\"怎样匹配换行符？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"默认情况下，. 不匹配 \\\\n。加上 s（点号匹配全部）标志后，. 会匹配包括换行符在内的所有字符。也可以用 [\\\\s\\\\S]，无论什么标志，它始终匹配任意字符。\"}},{\"@type\":\"Question\",\"name\":\"贪婪量词和惰性量词有什么区别？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"* 和 + 是贪婪的，先尽可能多地匹配，再回溯。*? 和 +? 是惰性的，先尽可能少地匹配，再扩展。用 \\u003c.*> 匹配 \\u003ca>\\u003cb> 时，贪婪会匹配整个字符串；\\u003c.*?> 只匹配 \\u003ca>。\"}},{\"@type\":\"Question\",\"name\":\"能用于非拉丁文字吗？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"能，需要加 u 标志。这时 \\\\p{L} 匹配任意字母，\\\\p{N} 匹配任意数字，\\\\p{Script=Arabic} 匹配阿拉伯字母，依此类推。没有 u 时，\\\\w 只认 ASCII，遇到西里尔字母或中日韩文字就会失效。\"}},{\"@type\":\"Question\",\"name\":\"用正则解析 HTML 合适吗？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"几乎从来都不合适。HTML 不是正则语言，各种边缘情况会让你焦头烂额。请用 DOM 解析器（浏览器中的 DOMParser，Node 中的 cheerio 或 jsdom）。从整洁的 HTML 中提取简单稳定的模式，用正则没问题，但完整解析是另一回事。\"}}]}"}</script>
+</head>
+
+## 适用场景
+
+### 验证用户输入的格式（邮箱、电话、邮政编码）
+
+写好模式，粘贴 20 个示例输入（有对有错），看高亮就知道到底匹配了什么。这样反复试，能在把正则放进表单验证之前发现边缘情况，例如第一版模式拒绝了的邮箱 `+plus@aliases`。
+
+### 从日志文件或非结构化文本中提取数据
+
+粘贴 1000 行日志，写一个带捕获分组的模式来取时间戳、严重级别和消息，工具会用表格列出匹配及每个分组。“复制匹配项”把所有完整匹配放到剪贴板，每行一个，可以直接粘贴到电子表格。偶尔翻查日志时，比临时写个 Python 脚本快。
+
+### 为重构编写查找替换模式
+
+对整个代码库运行之前，先用有代表性的源代码测试模式和替换内容。在“匹配分组和替换”中打开“替换”即可预览结果。它能在弄乱 500 个文件之前，发现把 `\\1` 和 `$1` 搞混的问题（JS 用 `$1`）。
+
+### 从现成的模式中学习正则
+
+“常用表达式”中有邮箱、URL、美国电话、IPv4、日期、十六进制颜色和命名分组的按钮。点击一个载入，然后每次改一个字符，看高亮怎样变化。想弄懂贪婪 `*` 和惰性 `*?` 的区别，最好的办法就是看它们在同一段输入上匹配出不同的结果。
+
+## 工作原理
+
+1. <strong>在模式框中输入正则</strong>：不用写两端的斜杠，工具已经包好了模式。正则无效时，错误会直接显示在旁边。
+2. <strong>切换标志</strong>：g（全局）、i（不区分大小写）、m（多行）、s（点号匹配全部）、u（Unicode）、y（粘连）。大多数模式用 g + i。
+3. <strong>粘贴示例文本</strong>：匹配边输入边高亮。很长的文本只匹配前 500,000 个字符，达到 10,000 处匹配后工具会停止。
+4. <strong>查看匹配和分组</strong>：打开“匹配分组和替换”，表格会列出前 300 处匹配的位置、完整文本，以及编号分组和命名分组。
+5. <strong>试试替换</strong>：在同一部分打开“替换”，输入替换内容。`$1` 到 `$9` 插入编号分组，`$&lt;name&gt;` 插入命名分组，`$&` 插入整个匹配。预览有自己的复制按钮。没有 `g` 标志时，只替换第一处匹配。
+
+## 示例
+
+<strong>输入：</strong>
+
+<pre className="typedSample" lang="en" dir="ltr" translate="no">{"Pattern: `(\\w+)@(\\w+\\.\\w+)` flags: gi  Text: \"alice@example.com bob@test.org\""}</pre>
+
+<p><strong>输出：</strong> <bdi lang="en" dir="ltr" translate="no">{"2 matches. Match 1: \"alice@example.com\" — Groups: alice / example.com. Match 2: \"bob@test.org\" — Groups: bob / test.org."}</bdi></p>
+
+---
+
+<p><strong>输入：</strong> <bdi lang="en" dir="ltr" translate="no">{"Pattern: `\\d{3}-\\d{4}` Text: \"Call 555-1234 or 800-9999.\""}</bdi></p>
+
+<p><strong>输出：</strong> <bdi lang="en" dir="ltr" translate="no">{"2 matches: \"555-1234\", \"800-9999\"."}</bdi></p>
+
+## 常见问题
+
+<details>
+<summary><strong>使用的是哪种正则语法？</strong></summary>
+
+JavaScript，由你自己的浏览器执行。Node.js 使用相同的语法。这里不提供较新的 `d` 和 `v` 标志。Python（re 模块）、Java、.NET 或 PCRE 特有的语法，请用对应语法的测试工具。大多数模式可以通用，但后行断言、命名分组和 Unicode 属性转义有所不同。
+
+</details>
+
+<details>
+<summary><strong>为什么我的反向引用正则不起作用？</strong></summary>
+
+JavaScript 在模式内部用 `\\1`、`\\2` 表示反向引用（匹配之前捕获的文本），在替换字符串中用 `$1`、`$2`。把两者弄混，也就是在模式里写 `$1` 或在替换里写 `\\1`，是最常见的正则错误。
+
+</details>
+
+<details>
+<summary><strong>怎样匹配换行符？</strong></summary>
+
+默认情况下，`.` 不匹配 `\\n`。加上 `s`（点号匹配全部）标志后，`.` 会匹配包括换行符在内的所有字符。也可以用 `[\\s\\S]`，无论什么标志，它始终匹配任意字符。
+
+</details>
+
+<details>
+<summary><strong>贪婪量词和惰性量词有什么区别？</strong></summary>
+
+`*` 和 `+` 是贪婪的，先尽可能多地匹配，再回溯。`*?` 和 `+?` 是惰性的，先尽可能少地匹配，再扩展。用 `&lt;.*&gt;` 匹配 `&lt;a&gt;&lt;b&gt;` 时，贪婪会匹配整个字符串；`&lt;.*?&gt;` 只匹配 `&lt;a&gt;`。
+
+</details>
+
+<details>
+<summary><strong>能用于非拉丁文字吗？</strong></summary>
+
+能，需要加 `u` 标志。这时 `\\p\{L\}` 匹配任意字母，`\\p\{N\}` 匹配任意数字，`\\p\{Script=Arabic\}` 匹配阿拉伯字母，依此类推。没有 `u` 时，`\\w` 只认 ASCII，遇到西里尔字母或中日韩文字就会失效。
+
+</details>
+
+<details>
+<summary><strong>用正则解析 HTML 合适吗？</strong></summary>
+
+几乎从来都不合适。HTML 不是正则语言，各种边缘情况会让你焦头烂额。请用 DOM 解析器（浏览器中的 `DOMParser`，Node 中的 `cheerio` 或 `jsdom`）。从整洁的 HTML 中提取简单稳定的模式，用正则没问题，但完整解析是另一回事。
+
+</details>
+
+## 技巧
+
+- 先写得具体，再按需放宽。即使两者都能匹配，`\\d\{3\}-\\d\{4\}` 也比 `\\d+\\W\\d+` 容易调试。模式调好后，把它连同测试文本一起保存，以后再打开；登录后，保存的模式会同步。
+- 模式中的捕获超过 2 个时，请用命名分组 `(?&lt;year&gt;\\d\{4\})`，以后的你会感谢自己。
+- 觉得正则太长时，多半就是真的太长。把两个简单的正则接起来用，比一个庞然大物好维护。
+- 至少用 5 个反例（不应匹配的输入）测试。大多数正则错误是匹配得太多，而不是太少。
+
+## 立即试用
+
+前往 <strong>[https://ztools.zaions.com/zh-Hans/regex-tester](https://ztools.zaions.com/zh-Hans/regex-tester)</strong> 打开并使用“正则表达式测试”。
+
+[打开工具 ↗](https://ztools.zaions.com/zh-Hans/regex-tester)
+
+---
+
+<small>最近更新：2026-12-26 · 作者：ZTools 团队 · [在 GitHub 上编辑此页](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/zh-Hans/docusaurus-plugin-content-docs/current/tools/utility/regex-tester.mdx)</small>

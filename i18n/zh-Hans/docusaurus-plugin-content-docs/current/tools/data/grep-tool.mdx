@@ -1,0 +1,130 @@
+---
+id: grep-tool
+title: "Grep 工具：在浏览器中按模式搜索，支持正则，免费"
+description: "用正则或普通字符串在任何文本中查找匹配的行，就像浏览器里的 grep。高亮显示并计数，无需安装。粘贴日志，只留下你需要的。"
+sidebar_label: "Grep 工具"
+keywords:
+  - "grep online"
+  - "browser grep tool"
+  - "regex search lines"
+  - "pattern match text online"
+  - "grep without terminal"
+last_update:
+  date: 2026-12-26
+  author: "ZTools 团队"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# Grep 工具
+
+Grep 是 Unix 上搜索纯文本的经典工具：给出模式（普通文本或正则），它返回匹配的行。ZTools Grep 工具把同样的能力带到浏览器：粘贴任何文本，输入模式（普通子串或 JavaScript 正则），就能看到高亮的匹配行和匹配数。手边没有终端，或内容在剪贴板而不在文件里时，特别方便。支持不区分大小写、反向匹配（不含该模式的行）、上下文行（-A / -B）、全词匹配和行号前缀。
+
+<ToolCTA href="https://ztools.zaions.com/grep-tool" toolName="Grep 工具" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"这是真正的 grep，还是 JavaScript 仿制的？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"是用 JavaScript 实现的同一种工具。常用选项（-i、-v、-w、-n、-o、-A 和 -B）的作用大致相同。模式使用 JavaScript 正则语法，搜索的是你粘贴的文本，不是文件或文件夹。\"}},{\"@type\":\"Question\",\"name\":\"是 PCRE 还是 JS 正则？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"JavaScript 正则。后行断言需要较新的浏览器，支持命名分组。只有 PCRE 才有的功能（递归模式、条件判断），请使用桌面工具。\"}},{\"@type\":\"Question\",\"name\":\"能处理多长的输入？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"搜索前 300,000 行。结果框最多显示 5,000 行，“复制”和“下载”会给出所有匹配的行。文件更大时，请在命令行中使用 grep 或 ripgrep。\"}},{\"@type\":\"Question\",\"name\":\"隐私方面呢？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"输入绝不会离开浏览器。不上传，也不记录。\"}},{\"@type\":\"Question\",\"name\":\"可以同时搜索多个文件吗？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"只支持一份输入。要搜索多个文件，请使用 ripgrep 或 VS Code 的搜索。\"}}]}"}</script>
+</head>
+
+## 适用场景
+
+### 筛选粘贴来的日志
+
+没有 shell 访问权限，只有同事发来的 5,000 行日志。搜索 ERROR，只看失败的部分。
+
+### 在粘贴的代码中查找用法
+
+从屏幕共享中粘贴了 1000 行的文件。搜索“TODO”或某个函数名，马上找到位置。
+
+### 按模式筛选 CSV 行
+
+只要邮箱列含有“@gmail.com”的行。用正则搜索，比载入电子表格省事。
+
+### 测试正则
+
+粘贴示例文本，输入模式，看看匹配到什么。比在 shell 里反复运行 grep 更快看到效果。
+
+## 工作原理
+
+1. <strong>粘贴输入</strong>：粘贴文本或日志。最多搜索 300,000 行，不会上传任何内容。
+2. <strong>输入模式</strong>：默认是纯文本，所以 . 和 * 这类字符只匹配它们自己。要使用 JavaScript 正则表达式，请打开“使用正则”。默认忽略大小写，除非你关闭它。
+3. <strong>设置方式</strong>：在“高级设置”中：反向匹配（-v）、全词匹配（-w，仅限纯文本）、仅匹配内容（-o），以及每个匹配的前置行数（-B）和后置行数（-A）。
+4. <strong>查看输出</strong>：显示匹配的行，打开行号后会带上行号。下方的框用颜色标出每个匹配，数量显示在模式旁边。
+
+## 示例
+
+<p><strong>输入：</strong> <bdi lang="en" dir="ltr" translate="no">{"Pattern: ERROR; input: 1000 log lines"}</bdi></p>
+
+<p><strong>输出：</strong> <bdi lang="en" dir="ltr" translate="no">{"Only the lines that contain \"error\" in any case, with the count beside the pattern, for example 47 matching lines."}</bdi></p>
+
+---
+
+<p><strong>输入：</strong> <bdi lang="en" dir="ltr" translate="no">{"Regex: ^\\d{4}-\\d{2}-\\d{2}"}</bdi></p>
+
+<p><strong>输出：</strong> <bdi lang="en" dir="ltr" translate="no">{"Returns only lines starting with a YYYY-MM-DD date — useful for filtering log entries by date format."}</bdi></p>
+
+---
+
+<p><strong>输入：</strong> <bdi lang="en" dir="ltr" translate="no">{"Pattern DEBUG with \"Invert match (-v)\" on"}</bdi></p>
+
+<p><strong>输出：</strong> <bdi lang="en" dir="ltr" translate="no">{"Returns all lines that DON'T contain DEBUG — drop the noisy debug lines."}</bdi></p>
+
+---
+
+<p><strong>输入：</strong> <bdi lang="en" dir="ltr" translate="no">{"\"Lines before (-B)\" 2 and \"Lines after (-A)\" 2"}</bdi></p>
+
+<p><strong>输出：</strong> <bdi lang="en" dir="ltr" translate="no">{"Each match shows the 2 lines before and 2 lines after — better situational context for log triage."}</bdi></p>
+
+## 常见问题
+
+<details>
+<summary><strong>这是真正的 grep，还是 JavaScript 仿制的？</strong></summary>
+
+是用 JavaScript 实现的同一种工具。常用选项（-i、-v、-w、-n、-o、-A 和 -B）的作用大致相同。模式使用 JavaScript 正则语法，搜索的是你粘贴的文本，不是文件或文件夹。
+
+</details>
+
+<details>
+<summary><strong>是 PCRE 还是 JS 正则？</strong></summary>
+
+JavaScript 正则。后行断言需要较新的浏览器，支持命名分组。只有 PCRE 才有的功能（递归模式、条件判断），请使用桌面工具。
+
+</details>
+
+<details>
+<summary><strong>能处理多长的输入？</strong></summary>
+
+搜索前 300,000 行。结果框最多显示 5,000 行，“复制”和“下载”会给出所有匹配的行。文件更大时，请在命令行中使用 grep 或 ripgrep。
+
+</details>
+
+<details>
+<summary><strong>隐私方面呢？</strong></summary>
+
+输入绝不会离开浏览器。不上传，也不记录。
+
+</details>
+
+<details>
+<summary><strong>可以同时搜索多个文件吗？</strong></summary>
+
+只支持一份输入。要搜索多个文件，请使用 ripgrep 或 VS Code 的搜索。
+
+</details>
+
+## 技巧
+
+- 搜索很短的标识符时，请使用全词匹配（-w），避免匹配到更长单词的内部。
+- 先用几行示例测试正则。边试边改，好过用错误的模式去跑整个文件。
+- 反向匹配（-v）是去掉噪音（DEBUG 行）、专注重要信息（WARN/ERROR）的最快方法。
+- 超过 300,000 行时，请使用命令行工具 ripgrep，它就是为大文件设计的。
+
+## 立即试用
+
+前往 <strong>[https://ztools.zaions.com/zh-Hans/grep-tool](https://ztools.zaions.com/zh-Hans/grep-tool)</strong> 打开并使用“Grep 工具”。
+
+[打开工具 ↗](https://ztools.zaions.com/zh-Hans/grep-tool)
+
+---
+
+<small>最近更新：2026-12-26 · 作者：ZTools 团队 · [在 GitHub 上编辑此页](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/zh-Hans/docusaurus-plugin-content-docs/current/tools/data/grep-tool.mdx)</small>

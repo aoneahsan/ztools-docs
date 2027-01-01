@@ -1,0 +1,130 @@
+---
+id: base64
+title: "Encodeur/décodeur Base64 : texte, fichiers, images (local)"
+description: "Encodez du texte ou n’importe quel fichier en Base64, et décodez-le. UTF-8, fichiers binaires, URI de données et sortie compatible URL. Dans votre navigateur, sans envoi."
+sidebar_label: "Encodeur/décodeur Base64"
+keywords:
+  - "base64 encoder"
+  - "base64 decoder"
+  - "base64 to text"
+  - "text to base64"
+  - "base64 image"
+  - "data url generator"
+  - "base64 file"
+  - "base64url"
+  - "mime base64"
+last_update:
+  date: 2026-12-26
+  author: "L’équipe ZTools"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# Encodeur/décodeur Base64
+
+Base64 est un encodage qui représente des données binaires quelconques avec seulement 64 caractères ASCII imprimables (A–Z, a–z, 0–9, +, /). C’est la méthode standard pour intégrer des images dans du HTML/CSS sous forme d’URL `data:`, transmettre des données binaires en JSON ou par e-mail (MIME), et faire passer un fichier par une API qui n’accepte que du texte. L’outil Base64 de ZTools encode du texte UTF-8 et les octets bruts de n’importe quel fichier, puis redécode le Base64 en texte ou en fichier à télécharger. Il travaille directement sur les octets dans votre navigateur ; accents, emojis et fichiers binaires ressortent donc exactement tels qu’ils sont entrés.
+
+<ToolCTA href="https://ztools.zaions.com/base64" toolName="Encodeur/décodeur Base64" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"Pourquoi la version encodée est-elle plus longue que l’original ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Base64 représente 3 octets d’entrée (24 bits) par 4 caractères de sortie (32 bits = 4 × 8). Cela fait 33 % de plus, toujours, et jusqu’à 2 caractères = de remplissage pour l’alignement. Impossible de réduire sans compresser l’entrée d’abord.\"}},{\"@type\":\"Question\",\"name\":\"Quelle est la différence entre Base64 et Base64URL ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Le Base64 standard utilise les caractères +, / et =. Ils ont un sens particulier dans une URL (séparateur de chemin, remplissage) ; Base64URL remplace donc les deux premiers par - et _, et supprime le remplissage =. Prenez Base64URL dès que la chaîne finit dans une URL ou un en-tête HTTP (JWT, flux OAuth).\"}},{\"@type\":\"Question\",\"name\":\"Base64, est-ce du chiffrement ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Non. Base64 est un encodage, pas un chiffrement. La transformation est entièrement réversible, sans clé : tout ce qui est encodé en Base64 se décode trivialement. Pour la confidentialité, chiffrez d’abord les données, avec AES ou PGP par exemple, puis encodez le résultat en Base64 s’il doit voyager sous forme de texte.\"}},{\"@type\":\"Question\",\"name\":\"Puis-je encoder un fichier de 100 Mo ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"La page ne fixe pas de limite de taille, mais le fichier entier et son texte Base64 sont gardés en mémoire ; un fichier de cette taille peut donc bloquer l’onglet. Au-delà de ~50 Mo, utilisez un outil en ligne de commande (base64 \\u003c input > output.b64 sous Linux/Mac, certutil -encode sous Windows).\"}},{\"@type\":\"Question\",\"name\":\"Pourquoi mon texte UTF-8 est-il illisible quand je décode le Base64 de quelqu’un d’autre ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Certains générateurs Base64 encodent les octets UTF-8 bruts, d’autres traitent d’abord l’entrée comme du Latin-1. Notre outil lit toujours les octets en UTF-8 et affiche � là où ils n’en sont pas. Si la source était en Latin-1, pressez Télécharger le fichier pour récupérer les octets intacts, puis ouvrez-les dans un éditeur qui laisse choisir l’encodage.\"}},{\"@type\":\"Question\",\"name\":\"Qu’est-ce qu’une URL de données ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Une URL de la forme data:[mime];base64,[data] qui contient le fichier au lieu de pointer vers lui. Les navigateurs l’affichent nativement dans \\u003cimg>, background-image en CSS, etc. Quand vous encodez un fichier ici, Copier l’URI de données vous donne le tout en une étape.\"}}]}"}</script>
+</head>
+
+## Cas d’utilisation
+
+### Intégrer de petites images dans du CSS en URL de données
+
+Pressez Encoder un fichier, choisissez une petite icône (moins de ~4 Ko), pressez Copier l’URI de données et collez-la dans votre CSS : `background-image: url("data:image/png;base64,...")`. Vous évitez une requête HTTP par icône, ce qui compte sur une page d’accueil chargée de petits visuels. Au-delà de ~4 Ko, le surpoids de l’encodage (33 %) dépasse le gain en requêtes.
+
+### Générer des en-têtes Authorization: Basic pour tester en HTTP
+
+L’authentification HTTP Basic exige `Authorization: Basic &lt;base64(user:password)&gt;`. Collez `myuser:mypass` dans l’encodeur, copiez le résultat et ajoutez `Basic ` devant. Réservez cela aux tests rapides d’API avec curl ou Postman ; n’utilisez jamais HTTP Basic sur du HTTP non chiffré en production (il se décode trivialement).
+
+### Décoder le contenu d’un JWT
+
+Un JWT est fait de trois parties encodées en Base64URL et séparées par des points. Pour l’inspecter, collez la partie du milieu dans le décodeur : vous obtenez les revendications en JSON. (Notre Décodeur JWT le fait en une étape, mais l’outil Base64 suffit pour un coup d’œil.)
+
+### Stocker des données binaires dans du JSON ou du YAML
+
+Quand une API demande des données binaires (un PDF, une clé privée, une image) mais n’accepte que du JSON, encodez les octets en Base64 et envoyez la chaîne. Le destinataire la redécode en fichier d’origine. Courant dans les Secrets Kubernetes, les données AWS Lambda et les pièces jointes de webhooks.
+
+## Comment ça marche
+
+1. <strong>Choisissez le mode</strong> : Encoder (texte → Base64) ou Décoder (Base64 → texte/fichier). Inverser change le sens et déplace le résultat dans l’entrée.
+2. <strong>Collez du texte ou choisissez un fichier</strong> : Le texte est d’abord converti en octets UTF-8 ; emojis, chinois et lettres accentuées passent donc sans risque. À l’encodage, le bouton Encoder un fichier lit à la place les octets bruts de n’importe quel fichier.
+3. <strong>Lisez le résultat pendant la saisie</strong> : Aucun bouton à presser : le résultat change à chaque modification. Le décodage ignore les espaces, les sauts de ligne et les `=` manquants, et nomme le premier caractère qui n’est pas du Base64.
+4. <strong>Copiez le résultat</strong> : Copiez ou téléchargez le texte encodé. Au décodage, le texte s’affiche dans la zone de sortie, et Télécharger le fichier enregistre les octets exacts sous decoded.bin. Le Base64 ne transporte ni nom ni type de fichier ; renommez donc le fichier avec l’extension que vous attendez.
+5. <strong>Changez le format de sortie si besoin</strong> : Dans Paramètres avancés, Alphabet compatible URL remplace `+` et `/` par `-` et `_`, et Ajouter le remplissage « = » peut être désactivé ; combinez les deux pour du Base64URL à la JWT. Retour à la ligne coupe le résultat tous les 64 (PEM) ou 76 (MIME) caractères.
+
+## Exemples
+
+<p><strong>Saisie :</strong> <bdi lang="en" dir="ltr" translate="no">{"Hello, world!"}</bdi></p>
+
+<p><strong>Résultat :</strong> <bdi lang="en" dir="ltr" translate="no">{"SGVsbG8sIHdvcmxkIQ=="}</bdi></p>
+
+---
+
+<p><strong>Saisie :</strong> <bdi lang="en" dir="ltr" translate="no">{"A 4KB PNG icon (binary)"}</bdi></p>
+
+<p><strong>Résultat :</strong> <bdi lang="en" dir="ltr" translate="no">{"iVBORw0KGgoAAAANSUhEUgAA... (about 5.3 KB of Base64)"}</bdi></p>
+
+## Questions fréquentes
+
+<details>
+<summary><strong>Pourquoi la version encodée est-elle plus longue que l’original ?</strong></summary>
+
+Base64 représente 3 octets d’entrée (24 bits) par 4 caractères de sortie (32 bits = 4 × 8). Cela fait 33 % de plus, toujours, et jusqu’à 2 caractères `=` de remplissage pour l’alignement. Impossible de réduire sans compresser l’entrée d’abord.
+
+</details>
+
+<details>
+<summary><strong>Quelle est la différence entre Base64 et Base64URL ?</strong></summary>
+
+Le Base64 standard utilise les caractères `+`, `/` et `=`. Ils ont un sens particulier dans une URL (séparateur de chemin, remplissage) ; Base64URL remplace donc les deux premiers par `-` et `_`, et supprime le remplissage `=`. Prenez Base64URL dès que la chaîne finit dans une URL ou un en-tête HTTP (JWT, flux OAuth).
+
+</details>
+
+<details>
+<summary><strong>Base64, est-ce du chiffrement ?</strong></summary>
+
+Non. Base64 est un encodage, pas un chiffrement. La transformation est entièrement réversible, sans clé : tout ce qui est encodé en Base64 se décode trivialement. Pour la confidentialité, chiffrez d’abord les données, avec AES ou PGP par exemple, puis encodez le résultat en Base64 s’il doit voyager sous forme de texte.
+
+</details>
+
+<details>
+<summary><strong>Puis-je encoder un fichier de 100 Mo ?</strong></summary>
+
+La page ne fixe pas de limite de taille, mais le fichier entier et son texte Base64 sont gardés en mémoire ; un fichier de cette taille peut donc bloquer l’onglet. Au-delà de ~50 Mo, utilisez un outil en ligne de commande (`base64 &lt; input &gt; output.b64` sous Linux/Mac, `certutil -encode` sous Windows).
+
+</details>
+
+<details>
+<summary><strong>Pourquoi mon texte UTF-8 est-il illisible quand je décode le Base64 de quelqu’un d’autre ?</strong></summary>
+
+Certains générateurs Base64 encodent les octets UTF-8 bruts, d’autres traitent d’abord l’entrée comme du Latin-1. Notre outil lit toujours les octets en UTF-8 et affiche � là où ils n’en sont pas. Si la source était en Latin-1, pressez Télécharger le fichier pour récupérer les octets intacts, puis ouvrez-les dans un éditeur qui laisse choisir l’encodage.
+
+</details>
+
+<details>
+<summary><strong>Qu’est-ce qu’une URL de données ?</strong></summary>
+
+Une URL de la forme `data:[mime];base64,[data]` qui contient le fichier au lieu de pointer vers lui. Les navigateurs l’affichent nativement dans `&lt;img&gt;`, `background-image` en CSS, etc. Quand vous encodez un fichier ici, Copier l’URI de données vous donne le tout en une étape.
+
+</details>
+
+## Astuces
+
+- Activez Alphabet compatible URL pour toute valeur encodée qui finit dans une URL ou une chaîne de requête.
+- N’encodez pas de grandes images en Base64 pour la production ; `&lt;img src&gt;` avec une requête séparée est en général plus rapide (cache du navigateur et téléchargement parallèle).
+- Vérifiez les fichiers décodés à leurs octets de signature : un vrai PNG commence par `89 50 4E 47`.
+- Pour inspecter un JWT, prenez plutôt notre Décodeur JWT ; il sépare les trois parties et lit les revendications JSON pour vous.
+
+## Essayer maintenant
+
+Ouvrez Encodeur/décodeur Base64 sur <strong>[https://ztools.zaions.com/fr/base64](https://ztools.zaions.com/fr/base64)</strong> pour utiliser l’outil.
+
+[Ouvrir l’outil ↗](https://ztools.zaions.com/fr/base64)
+
+---
+
+<small>Dernière mise à jour : 2026-12-26 · Auteur : L’équipe ZTools · [Modifier cette page sur GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/fr/docusaurus-plugin-content-docs/current/tools/conversion/base64.mdx)</small>

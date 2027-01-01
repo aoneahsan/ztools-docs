@@ -1,0 +1,130 @@
+---
+id: image-base64
+title: "Convertisseur image ⇄ Base64 : intégrez en CSS, HTML, JSON"
+description: "Changez une image en URI de données base64 pour CSS, HTML, JSON ou Markdown, ou collez du base64 pour voir et télécharger l’image. 15 Mo au plus, dans votre navigateur."
+sidebar_label: "Image en Base64"
+keywords:
+  - "image to base64"
+  - "base64 image encoder"
+  - "data uri converter"
+  - "image base64 decoder"
+  - "inline image css"
+  - "png to base64"
+  - "jpg to base64"
+  - "svg to base64"
+  - "free base64 image tool"
+last_update:
+  date: 2026-12-26
+  author: "L’équipe ZTools"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# Image en Base64
+
+Un encodeur d’image en base64 change une image binaire (JPG, PNG, WebP, GIF, SVG) en URI de données, une chaîne de la forme `data:image/png;base64,iVBORw0KG...`. L’outil de ZTools encode n’importe quelle image jusqu’à 15 Mo en une URI à copier, pour du CSS `background: url(data:...)`, du HTML `&lt;img src="data:..."&gt;`, des données JSON, des documents Markdown, ou partout où il vous faut une image sans fichier séparé. Il marche aussi dans l’autre sens : collez une URI de données, et elle redevient une image à voir et à télécharger.
+
+<ToolCTA href="https://ztools.zaions.com/image-base64" toolName="Image en Base64" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"Quand intégrer une image en base64 plutôt que de lier un fichier ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Seulement sous ~5 Ko, ou si l’image est nécessaire au premier affichage. Au-delà de ~5 Ko, le coût en bande passante et en analyse dépasse la requête HTTP évitée, surtout avec le multiplexage HTTP/2.\"}},{\"@type\":\"Question\",\"name\":\"De combien une image grossit-elle en base64 ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"D’environ 33 % (3 octets binaires deviennent 4 caractères base64), plus le préfixe data:image/png;base64,. Si votre serveur compresse la page avec gzip, l’essentiel de ce surpoids disparaît.\"}},{\"@type\":\"Question\",\"name\":\"L’intégration nuit-elle au cache du navigateur ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Oui : une image intégrée ne peut pas être mise en cache à part du document. Pour une image reprise sur plusieurs pages, préférez un vrai fichier avec de bons en-têtes de cache.\"}},{\"@type\":\"Question\",\"name\":\"Puis-je redécoder une chaîne base64 en image à télécharger ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Oui : collez une URI de données complète (avec le préfixe data:image/...;base64,, ou seulement le base64), et l’outil l’affiche et vous laisse la télécharger. Si le type ne se devine pas à partir du base64 nu, choisissez-le dans Options de décodage.\"}},{\"@type\":\"Question\",\"name\":\"L’encodage base64, est-ce du chiffrement ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Non, base64 est un encodage, pas un chiffrement. N’importe qui peut le redécoder sans effort. N’utilisez jamais base64 pour « cacher » le contenu sensible d’une image.\"}},{\"@type\":\"Question\",\"name\":\"Mon image est-elle envoyée ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Non. Votre navigateur fait l’encodage et le décodage ; l’image et le texte base64 restent donc sur votre appareil.\"}}]}"}</script>
+</head>
+
+## Cas d’utilisation
+
+### Intégrer une petite icône ou un logo dans le CSS
+
+Placer une icône de 1 à 2 Ko en arrière-plan base64 évite une requête HTTP. Pour une icône nécessaire au premier affichage (logo principal, bouton de menu), c’est une attente de moins sur une connexion lente. Choisissez « CSS background url() » comme style de sortie pour obtenir la règle entière.
+
+### Envoyer une image dans des données JSON
+
+Certaines API (surtout anciennes, ou sans prise en charge du multipart) veulent l’image dans un champ texte du JSON. Convertissez-la ici en base64, collez-la dans le JSON et envoyez. Le serveur la redécode en octets.
+
+### Intégrer des images dans un rapport HTML autonome
+
+Un rapport enregistré en un seul fichier HTML garde ses graphiques et son logo où qu’on le copie, parce que les images sont dedans. Ne comptez pas dessus pour les e-mails : Gmail et Outlook n’affichent pas les images base64 ; mettez-y un lien vers une image hébergée.
+
+### Mettre des images dans une documentation Markdown sans fichiers externes
+
+Pour un document qui circule seul ou se lit sans internet, les images base64 gardent tout dans un même fichier, sans lien qui casse. Le fichier grossit, et certains sites, dont GitHub, n’affichent pas les images en URI de données.
+
+## Comment ça marche
+
+1. <strong>Glissez ou choisissez une image</strong> : JPG, PNG, WebP, GIF, SVG et BMP, jusqu’à 15 Mo. Un gros fichier donne une chaîne trop longue pour la plupart des usages.
+2. <strong>Le navigateur lit le fichier en binaire</strong> : Le `FileReader` du navigateur charge l’image en mémoire. Elle n’est jamais envoyée à un serveur.
+3. <strong>Les octets sont encodés en base64</strong> : Le même `FileReader` renvoie la chaîne encodée, déjà précédée du type de l’image, par exemple image/png.
+4. <strong>Le résultat sort en URI de données complète</strong> : Format : `data:image/png;base64,iVBORw0KG...`. Les options de sortie vous donnent une règle CSS prête à l’emploi, une balise HTML `&lt;img&gt;`, le base64 nu sans préfixe, ou des lignes coupées à 76 caractères.
+5. <strong>Copiez en un clic</strong> : Vous pouvez aussi télécharger le résultat en fichier. Pour l’inverse, choisissez Base64 → Image et collez ; vous voyez l’image et pouvez la télécharger.
+
+## Exemples
+
+<p><strong>Saisie :</strong> <bdi lang="en" dir="ltr" translate="no">{"64×64 PNG logo (3.2 KB)"}</bdi></p>
+
+<p><strong>Résultat :</strong> <bdi lang="en" dir="ltr" translate="no">{"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAAC..."}</bdi></p>
+
+---
+
+<p><strong>Saisie :</strong> <bdi lang="en" dir="ltr" translate="no">{"data:image/svg+xml;base64,PHN2Zy..."}</bdi></p>
+
+<p><strong>Résultat :</strong> <bdi lang="en" dir="ltr" translate="no">{"<previewable, downloadable SVG image>"}</bdi></p>
+
+## Questions fréquentes
+
+<details>
+<summary><strong>Quand intégrer une image en base64 plutôt que de lier un fichier ?</strong></summary>
+
+Seulement sous ~5 Ko, ou si l’image est nécessaire au premier affichage. Au-delà de ~5 Ko, le coût en bande passante et en analyse dépasse la requête HTTP évitée, surtout avec le multiplexage HTTP/2.
+
+</details>
+
+<details>
+<summary><strong>De combien une image grossit-elle en base64 ?</strong></summary>
+
+D’environ 33 % (3 octets binaires deviennent 4 caractères base64), plus le préfixe `data:image/png;base64,`. Si votre serveur compresse la page avec gzip, l’essentiel de ce surpoids disparaît.
+
+</details>
+
+<details>
+<summary><strong>L’intégration nuit-elle au cache du navigateur ?</strong></summary>
+
+Oui : une image intégrée ne peut pas être mise en cache à part du document. Pour une image reprise sur plusieurs pages, préférez un vrai fichier avec de bons en-têtes de cache.
+
+</details>
+
+<details>
+<summary><strong>Puis-je redécoder une chaîne base64 en image à télécharger ?</strong></summary>
+
+Oui : collez une URI de données complète (avec le préfixe `data:image/...;base64,`, ou seulement le base64), et l’outil l’affiche et vous laisse la télécharger. Si le type ne se devine pas à partir du base64 nu, choisissez-le dans Options de décodage.
+
+</details>
+
+<details>
+<summary><strong>L’encodage base64, est-ce du chiffrement ?</strong></summary>
+
+Non, base64 est un encodage, pas un chiffrement. N’importe qui peut le redécoder sans effort. N’utilisez jamais base64 pour « cacher » le contenu sensible d’une image.
+
+</details>
+
+<details>
+<summary><strong>Mon image est-elle envoyée ?</strong></summary>
+
+Non. Votre navigateur fait l’encodage et le décodage ; l’image et le texte base64 restent donc sur votre appareil.
+
+</details>
+
+## Astuces
+
+- N’intégrez en base64 que des images de moins de 5 Ko ; au-delà, un fichier lié et mis en cache l’emporte.
+- Pour une image SVG, intégrez plutôt directement son code (plus léger et modifiable en CSS) au lieu de l’encoder en base64.
+- Pour tout un jeu d’icônes, utilisez un fichier sprite SVG. Il est mis en cache une seule fois et se recolore plus facilement.
+- Combinez avec notre Compresseur d’images pour réduire le fichier source avant de l’encoder.
+
+## Essayer maintenant
+
+Ouvrez Image en Base64 sur <strong>[https://ztools.zaions.com/fr/image-base64](https://ztools.zaions.com/fr/image-base64)</strong> pour utiliser l’outil.
+
+[Ouvrir l’outil ↗](https://ztools.zaions.com/fr/image-base64)
+
+---
+
+<small>Dernière mise à jour : 2026-12-26 · Auteur : L’équipe ZTools · [Modifier cette page sur GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/fr/docusaurus-plugin-content-docs/current/tools/image/image-base64.mdx)</small>

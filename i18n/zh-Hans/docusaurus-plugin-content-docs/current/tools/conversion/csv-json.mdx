@@ -1,0 +1,135 @@
+---
+id: csv-json
+title: "CSV 转 JSON、JSON 转 CSV：双向转换"
+description: "在你的浏览器中把 CSV 转换为 JSON，或把 JSON 转换为 CSV。自动检测分隔符，正确处理带引号的字段，并把嵌套对象变成列。无需上传。"
+sidebar_label: "CSV 转 JSON 转换器"
+keywords:
+  - "csv to json"
+  - "json to csv"
+  - "csv json converter"
+  - "convert csv to json online"
+  - "json to csv online"
+  - "csv parser"
+  - "rfc 4180 csv"
+  - "free csv json tool"
+last_update:
+  date: 2026-12-26
+  author: "ZTools 团队"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# CSV 转 JSON 转换器
+
+CSV 转 JSON 工具会把以逗号分隔的表格数据解析为 JSON 对象数组（每行一个对象，以表头为键），反向则把 JSON 数组展平为 CSV 文件。ZTools CSV ↔ JSON 工具支持自动检测分隔符（逗号、分号、制表符、竖线），按 RFC 4180 处理含有逗号或换行的带引号字段，有没有表头行都可以。全部在你的浏览器中运行，不会上传任何内容。两个方向都能用：选择方向，粘贴数据，另一种格式就会边输入边显示。
+
+<ToolCTA href="https://ztools.zaions.com/csv-json" toolName="CSV 转 JSON 转换器" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"工具能处理引号内含有逗号的字段吗？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"能。解析器符合 RFC 4180，所以 \\\"Smith, John\\\" 这样的字段会当作一个含有逗号的值。字段内的引号按规范转义（写成两个 \\\"\\\"）。\"}},{\"@type\":\"Question\",\"name\":\"我的 CSV 用分号而不是逗号，怎么办？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"把分隔符设为分号，或保留自动检测，工具会比较前几行，选出合适的分隔符。也支持制表符分隔（TSV）和竖线分隔的数据。\"}},{\"@type\":\"Question\",\"name\":\"能处理大文件吗？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"没有固定的上限，但文本需要粘贴进来，页面会边输入边转换，几 MB 甚至更大的文件会比较慢。这类文件请在脚本中使用 Papa Parse 之类的库。\"}},{\"@type\":\"Question\",\"name\":\"嵌套的 JSON 对象怎样展开为 CSV？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"嵌套对象以点号连接的键展开（例如 address.city）。数组放进一个单元格，各项以逗号分隔。关闭“展开嵌套对象”，嵌套的值就会以紧凑的 JSON 保留在单元格中。\"}},{\"@type\":\"Question\",\"name\":\"会保留类型信息吗？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"CSV 只有文本，所以 JSON → CSV 会丢失类型。反方向时，工具默认把“32”变成数字，把“true”变成布尔值。如果数据中有邮政编码、电话号码或长 ID，请关闭“识别数字和布尔值”，否则开头的零会消失。\"}},{\"@type\":\"Question\",\"name\":\"我的数据会上传到别处吗？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"不会。转换完全在你的浏览器中进行。粘贴时打开 DevTools → Network，就能确认数据没有发送出去。\"}}]}"}</script>
+</head>
+
+## 适用场景
+
+### 把电子表格数据导入 JavaScript 应用
+
+把 Google Sheet 或 Excel 文件导出为 CSV，粘贴到这里转换为 JSON，再把结果直接复制到 `.json` 数据文件或内存中的模拟数据集。只导入一次的任务，不必在构建流程中绕道 Papa Parse 或 csv-parser。
+
+### 把 API 响应导出到电子表格
+
+许多 API 返回 JSON 对象数组（用户、订单、日志条目）。选择 JSON → CSV，粘贴 JSON，工具会生成一行表头，每个对象再占一行数据，可以直接在 Excel、Google Sheets 或 Numbers 中打开。
+
+### 导入数据库前清理格式有误的 CSV
+
+旧系统导出的 CSV 常有多余的引号，或某些行的字段过多或过少。粘贴 CSV，工具会按行号列出最先出问题的几行。改好后点击“交换”，就能得到所有字段都以同样方式加引号和转义的 CSV。
+
+### 为单元测试生成 fixture 数据
+
+把测试数据保存为 CSV（任何电子表格都能轻松编辑），在测试启动时转换为 JSON。这样非开发人员（QA、产品经理）看得懂，测试运行器也能直接使用。
+
+## 工作原理
+
+1. <strong>把 CSV 或 JSON 粘贴到输入框</strong>：粘贴文本本身，这里不能上传文件。“载入示例”会填入一个例子。
+2. <strong>选择转换方向</strong>：页面打开时是 CSV → JSON。可在顶部选择另一个方向，或点击“交换”反转方向，并把输出作为新的输入。
+3. <strong>需要时设置选项</strong>：设置分隔符（自动、逗号、分号、制表符、竖线），说明第一行是不是表头，并选择把数字和 true/false 变成真正的值还是保留为文本。输出 CSV 时，可以展开嵌套对象，或给每个字段加引号。
+4. <strong>检查输出</strong>：输出显示在右侧，“预览”以表格显示前五行。CSV 输出按 RFC 4180 加引号；JSON 输出默认带缩进，你也可以关闭。
+5. <strong>复制或下载</strong>：一键复制，或下载为 `converted.csv` 或 `converted.json`。输入会留在左侧，你可以改个设置再转换一次。
+
+## 示例
+
+<strong>输入：</strong>
+
+<pre className="typedSample" lang="en" dir="ltr" translate="no">{"name,age,city\nAhsan,32,Lahore\nFatima,28,Karachi"}</pre>
+
+<strong>输出：</strong>
+
+<pre className="typedSample" lang="en" dir="ltr" translate="no">{"[\n  {\n    \"name\": \"Ahsan\",\n    \"age\": 32,\n    \"city\": \"Lahore\"\n  },\n  {\n    \"name\": \"Fatima\",\n    \"age\": 28,\n    \"city\": \"Karachi\"\n  }\n]"}</pre>
+
+---
+
+<p><strong>输入：</strong> <bdi lang="en" dir="ltr" translate="no">{"[{\"id\":1,\"label\":\"alpha,beta\"},{\"id\":2,\"label\":\"gamma\"}]"}</bdi></p>
+
+<strong>输出：</strong>
+
+<pre className="typedSample" lang="en" dir="ltr" translate="no">{"id,label\n1,\"alpha,beta\"\n2,gamma"}</pre>
+
+## 常见问题
+
+<details>
+<summary><strong>工具能处理引号内含有逗号的字段吗？</strong></summary>
+
+能。解析器符合 RFC 4180，所以 `"Smith, John"` 这样的字段会当作一个含有逗号的值。字段内的引号按规范转义（写成两个 `""`）。
+
+</details>
+
+<details>
+<summary><strong>我的 CSV 用分号而不是逗号，怎么办？</strong></summary>
+
+把分隔符设为分号，或保留自动检测，工具会比较前几行，选出合适的分隔符。也支持制表符分隔（TSV）和竖线分隔的数据。
+
+</details>
+
+<details>
+<summary><strong>能处理大文件吗？</strong></summary>
+
+没有固定的上限，但文本需要粘贴进来，页面会边输入边转换，几 MB 甚至更大的文件会比较慢。这类文件请在脚本中使用 Papa Parse 之类的库。
+
+</details>
+
+<details>
+<summary><strong>嵌套的 JSON 对象怎样展开为 CSV？</strong></summary>
+
+嵌套对象以点号连接的键展开（例如 `address.city`）。数组放进一个单元格，各项以逗号分隔。关闭“展开嵌套对象”，嵌套的值就会以紧凑的 JSON 保留在单元格中。
+
+</details>
+
+<details>
+<summary><strong>会保留类型信息吗？</strong></summary>
+
+CSV 只有文本，所以 JSON → CSV 会丢失类型。反方向时，工具默认把“32”变成数字，把“true”变成布尔值。如果数据中有邮政编码、电话号码或长 ID，请关闭“识别数字和布尔值”，否则开头的零会消失。
+
+</details>
+
+<details>
+<summary><strong>我的数据会上传到别处吗？</strong></summary>
+
+不会。转换完全在你的浏览器中进行。粘贴时打开 DevTools → Network，就能确认数据没有发送出去。
+
+</details>
+
+## 技巧
+
+- 打开“预览”，看看前五行，确认表头识别正确。
+- 转换含有邮政编码、电话号码或长 ID 的数据之前，先关闭“识别数字和布尔值”。
+- 按 CSV → JSON → CSV 来回转换时，会有些小差异：表头名称首尾的空格会去掉，引号会重写，空行会消失；除非把值保留为文本，否则“007”会变成 7。
+- 生产环境的 ETL 流程请用 Papa Parse（CSV）或 fast-csv（Node），这个工具适合临时的一次性转换。
+
+## 立即试用
+
+前往 <strong>[https://ztools.zaions.com/zh-Hans/csv-json](https://ztools.zaions.com/zh-Hans/csv-json)</strong> 打开并使用“CSV 转 JSON 转换器”。
+
+[打开工具 ↗](https://ztools.zaions.com/zh-Hans/csv-json)
+
+---
+
+<small>最近更新：2026-12-26 · 作者：ZTools 团队 · [在 GitHub 上编辑此页](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/zh-Hans/docusaurus-plugin-content-docs/current/tools/conversion/csv-json.mdx)</small>

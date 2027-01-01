@@ -1,0 +1,116 @@
+---
+id: count-binary-zeros
+title: "Compter les 0 binaires en ligne : gratuit, dans le navigateur"
+description: "Comptez les bits à 0 d’une chaîne binaire pendant la frappe, avec le pourcentage de zéros, la plus longue suite de 0 et un aperçu qui marque chaque zéro."
+sidebar_label: "Compter les 0 binaires"
+keywords:
+  - "count binary zeros"
+  - "count 0 bits"
+  - "longest run of zeros"
+  - "percentage of zero bits"
+  - "bit count zeros"
+last_update:
+  date: 2026-12-27
+  author: "L’équipe ZTools"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# Compter les 0 binaires
+
+Compter les bits à 0, c’est l’inverse du popcount : le total des bits moins le popcount. La réponse dépend du nombre de chiffres écrits : 5, écrit 101, a un seul 0, mais sur 8 bits (00000101) il en a six. L’outil Compter les 0 binaires de ZTools compte exactement les chiffres que vous collez : écrivez donc les zéros de tête quand la largeur compte. Il ne prend que du binaire, et montre les zéros, les uns, le total, les deux pourcentages et la plus longue suite de 0. Utile pour la densité d’un bitmap, le contrôle d’un remplissage et la vérification de masques de bits.
+
+<ToolCTA href="https://ztools.zaions.com/count-binary-zeros" toolName="Compter les 0 binaires" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"Pourquoi la largeur compte-t-elle autant ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Dans un champ de largeur fixe (8, 16, 32, 64), les zéros de tête sont de vrais bits. Dans un entier sans limite, ils sont implicites et ne se comptent pas. Tapez autant de chiffres que votre champ en a.\"}},{\"@type\":\"Question\",\"name\":\"Zéros de fin ou zéros de tête ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"De fin : les 0 après le bit à 1 le plus bas (instruction CTZ). De tête : les 0 avant le bit à 1 le plus haut (instruction CLZ). L’outil ne les sépare pas ; il donne le total et la plus longue suite, où qu’elle se trouve.\"}},{\"@type\":\"Question\",\"name\":\"Peut-on détecter une puissance de 2 ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Un nombre est une puissance de 2 si et seulement s’il a exactement un bit à 1. Pour cela, prenez Compter les 1 binaires, pas les 0.\"}},{\"@type\":\"Question\",\"name\":\"Et la confidentialité ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Tout se fait dans le navigateur.\"}}]}"}</script>
+</head>
+
+## Cas d’utilisation
+
+### Vérifier un alignement ou une puissance de 2
+
+Une puissance de 2 est un 1 suivi de zéros. Collez-la sans zéros de tête : la plus longue suite de 0 donne son alignement. 1000000 en a six ; il est donc aligné sur 64.
+
+### Contrôler un bitmap clairsemé
+
+10 uns dans un champ de 64 bits = 54 zéros. La densité d’un bitmap se vérifie vite.
+
+### Vérifier des opérations sur les bits
+
+Après avoir effacé des bits, comptez les zéros avant et après pour confirmer combien ont changé.
+
+### Complément de la distance de Hamming
+
+Nombre de bits identiques = total − distance de Hamming. Utile en théorie des codes.
+
+## Comment ça marche
+
+1. <strong>Collez des chiffres binaires</strong> : Seuls 0 et 1 comptent. Les espaces passent ; les autres caractères sont ignorés, et une note dit combien.
+2. <strong>Écrivez toute la largeur</strong> : Il n’y a pas de réglage de largeur. Pour une réponse sur 8 bits, tapez les 8 chiffres, zéros de tête compris ; sans eux, « compter les zéros » est ambigu.
+3. <strong>Lisez le résultat</strong> : Le nombre de 0, sa part de tous les bits, et une barre des zéros et des uns, mis à jour pendant la frappe.
+4. <strong>Copiez ou téléchargez</strong> : Copiez le compte seul, copiez le résumé, ou téléchargez-le en fichier texte. L’aperçu marque chaque 0 des 512 premiers bits.
+
+## Exemples
+
+<p><strong>Saisie :</strong> <bdi lang="en" dir="ltr" translate="no">{"00000101 (decimal 5 in 8 bits)"}</bdi></p>
+
+<p><strong>Résultat :</strong> <bdi lang="en" dir="ltr" translate="no">{"0-bits: 6. 1-bits: 2. Longest run of 0s: 5."}</bdi></p>
+
+---
+
+<p><strong>Saisie :</strong> <bdi lang="en" dir="ltr" translate="no">{"0000000000000101 (decimal 5 in 16 bits)"}</bdi></p>
+
+<p><strong>Résultat :</strong> <bdi lang="en" dir="ltr" translate="no">{"0-bits: 14. 1-bits: 2. Same number, different width."}</bdi></p>
+
+---
+
+<p><strong>Saisie :</strong> <bdi lang="en" dir="ltr" translate="no">{"11110000 (hex 0xF0)"}</bdi></p>
+
+<p><strong>Résultat :</strong> <bdi lang="en" dir="ltr" translate="no">{"0-bits: 4. 1-bits: 4. Both are 50%."}</bdi></p>
+
+## Questions fréquentes
+
+<details>
+<summary><strong>Pourquoi la largeur compte-t-elle autant ?</strong></summary>
+
+Dans un champ de largeur fixe (8, 16, 32, 64), les zéros de tête sont de vrais bits. Dans un entier sans limite, ils sont implicites et ne se comptent pas. Tapez autant de chiffres que votre champ en a.
+
+</details>
+
+<details>
+<summary><strong>Zéros de fin ou zéros de tête ?</strong></summary>
+
+De fin : les 0 après le bit à 1 le plus bas (instruction CTZ). De tête : les 0 avant le bit à 1 le plus haut (instruction CLZ). L’outil ne les sépare pas ; il donne le total et la plus longue suite, où qu’elle se trouve.
+
+</details>
+
+<details>
+<summary><strong>Peut-on détecter une puissance de 2 ?</strong></summary>
+
+Un nombre est une puissance de 2 si et seulement s’il a exactement un bit à 1. Pour cela, prenez Compter les 1 binaires, pas les 0.
+
+</details>
+
+<details>
+<summary><strong>Et la confidentialité ?</strong></summary>
+
+Tout se fait dans le navigateur.
+
+</details>
+
+## Astuces
+
+- Vous pouvez laisser le préfixe 0b : 0b1011 a un seul 0, car celui du préfixe n’est pas compté.
+- Pour un alignement, comptez les zéros de fin : n est aligné sur 2^k s’il se termine par au moins k zéros.
+- Pour la densité d’un bitmap clairsemé, lisez le pourcentage de 0 ; le résumé contient les deux pourcentages.
+
+## Essayer maintenant
+
+Ouvrez Compter les 0 binaires sur <strong>[https://ztools.zaions.com/fr/count-binary-zeros](https://ztools.zaions.com/fr/count-binary-zeros)</strong> pour utiliser l’outil.
+
+[Ouvrir l’outil ↗](https://ztools.zaions.com/fr/count-binary-zeros)
+
+---
+
+<small>Dernière mise à jour : 2026-12-27 · Auteur : L’équipe ZTools · [Modifier cette page sur GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/fr/docusaurus-plugin-content-docs/current/tools/data/count-binary-zeros.mdx)</small>

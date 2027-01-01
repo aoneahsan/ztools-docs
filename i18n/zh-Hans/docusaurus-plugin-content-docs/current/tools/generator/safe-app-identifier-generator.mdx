@@ -1,0 +1,117 @@
+---
+id: safe-app-identifier-generator
+title: "安全应用标识符生成器：反向 DNS 格式，免费"
+description: "用应用名称和域名生成有效的 Android 包名和 iOS Bundle ID，例如 com.acmecorp.mycoolapp，并检查两者的格式规则。"
+sidebar_label: "安全应用标识符生成器"
+keywords:
+  - "app identifier generator"
+  - "bundle id generator"
+  - "android package name generator"
+  - "reverse dns app id"
+  - "capacitor app id"
+last_update:
+  date: 2026-12-27
+  author: "ZTools 团队"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# 安全应用标识符生成器
+
+应用标识符（也叫包名或 Bundle ID）是反向 DNS 样式的字符串，用来唯一标识一个应用，例如 `com.company.appname`。Android 和 iOS 都用这种格式，规则却不同。在 Android 上，每段必须以字母开头，不能用连字符，也不能用 `class` 这样的 Java 保留字；在 iOS 上，可以用连字符，不能用下划线。ZTools 安全应用标识符生成器根据应用名称和域名，为每个平台各写一个标识符，并按这些规则检查。它只检查格式，不检查名称是否已被使用。
+
+<ToolCTA href="https://ztools.zaions.com/safe-app-identifier-generator" toolName="安全应用标识符生成器" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"发布后还能更改标识符吗？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"不能。应用以 com.x.y 发布之后，换一个 ID 就是另一个应用：现有用户不会收到更新，评分和安装量也从零开始。\"}},{\"@type\":\"Question\",\"name\":\"能用连字符吗？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Android 的包名不允许，iOS 允许。所以工具在 Android 名称中去掉连字符，在 iOS 名称中则用它分隔单词。\"}},{\"@type\":\"Question\",\"name\":\"怎样占用一个名称？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"在 Google Play 上，第一个以某个包名上传的应用拥有这个包名。在 Apple 平台，要在开发者账户中注册 Bundle ID。请从你拥有的域名开始，这样别人就没有理由选同一个。\"}},{\"@type\":\"Question\",\"name\":\"隐私有保障吗？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"全部在浏览器中进行。\"}}]}"}</script>
+</head>
+
+## 适用场景
+
+### 为新项目选择应用 ID
+
+Capacitor、Flutter 和 React Native 项目都需要应用 ID。输入应用名称和你的域名，就能复制一个格式正确的标识符。
+
+### 处理带特殊字符的名称
+
+“Café Finder”变成 `cafefinder`；“2048 Game”在 Android 上变成 `a2048game`，因为那里的每一段都不能以数字开头。
+
+### 上线前确定 ID
+
+应用一旦发布，标识符就不能更改：换了标识符，就是一个新应用。备选列表还会给出几种写法，供你先比较。
+
+### 让 Android 和 iOS 保持一致
+
+两个标识符出自同一个名称和域名，并排显示，这样两个应用不会用上毫不相干的 ID。
+
+## 工作原理
+
+1. <strong>输入应用名称和域名</strong>：应用名称随意，域名要用你自己的，例如 acmecorp.com。可以粘贴完整网址，https://、www 和路径会去掉。
+2. <strong>查看标识符</strong>：域名会倒过来写（acmecorp.com 变成 com.acmecorp），再加上小写的应用名称。每个结果都标为“有效”或“无效”，并说明原因。
+3. <strong>调整形式</strong>：在“高级设置”中，可以在 Android 的单词之间加下划线，在末尾追加“app”，或只显示一个平台。
+4. <strong>复制或下载</strong>：复制任意一个标识符，点击备选即可复制，或把两者下载为 app-identifiers.txt。
+
+## 示例
+
+<p><strong>输入：</strong> <bdi lang="en" dir="ltr" translate="no">{"app \"My Cool App\", domain \"acmecorp.com\""}</bdi></p>
+
+<p><strong>输出：</strong> <bdi lang="en" dir="ltr" translate="no">{"Android: com.acmecorp.mycoolapp. iOS: com.acmecorp.my-cool-app."}</bdi></p>
+
+---
+
+<p><strong>输入：</strong> <bdi lang="en" dir="ltr" translate="no">{"app \"Privacy Tool 2\", domain \"z-tools.io\""}</bdi></p>
+
+<p><strong>输出：</strong> <bdi lang="en" dir="ltr" translate="no">{"Android: io.ztools.privacytool2, with the hyphen dropped. iOS: io.z-tools.privacy-tool-2, with it kept."}</bdi></p>
+
+---
+
+<p><strong>输入：</strong> <bdi lang="en" dir="ltr" translate="no">{"app \"Class\", domain \"acmecorp.com\""}</bdi></p>
+
+<p><strong>输出：</strong> <bdi lang="en" dir="ltr" translate="no">{"Android: com.acmecorp.class_app, because class is a Java reserved word. iOS: com.acmecorp.class."}</bdi></p>
+
+## 常见问题
+
+<details>
+<summary><strong>发布后还能更改标识符吗？</strong></summary>
+
+不能。应用以 com.x.y 发布之后，换一个 ID 就是另一个应用：现有用户不会收到更新，评分和安装量也从零开始。
+
+</details>
+
+<details>
+<summary><strong>能用连字符吗？</strong></summary>
+
+Android 的包名不允许，iOS 允许。所以工具在 Android 名称中去掉连字符，在 iOS 名称中则用它分隔单词。
+
+</details>
+
+<details>
+<summary><strong>怎样占用一个名称？</strong></summary>
+
+在 Google Play 上，第一个以某个包名上传的应用拥有这个包名。在 Apple 平台，要在开发者账户中注册 Bundle ID。请从你拥有的域名开始，这样别人就没有理由选同一个。
+
+</details>
+
+<details>
+<summary><strong>隐私有保障吗？</strong></summary>
+
+全部在浏览器中进行。
+
+</details>
+
+## 技巧
+
+- 用你拥有的域名作前缀，这是避免冲突最简单的办法。
+- 保持简短。往后好几年，你都要在控制台、配置文件和命令中输入它。
+- 域名留空时，工具会填入 com.example。这时 Android 名称会标为“无效”，因为 Google Play 不接受它，所以请输入你自己的域名。
+- 两个平台要用相同的 ID？请用不带下划线的 Android 形式，它在 iOS 上同样有效。
+
+## 立即试用
+
+前往 <strong>[https://ztools.zaions.com/zh-Hans/safe-app-identifier-generator](https://ztools.zaions.com/zh-Hans/safe-app-identifier-generator)</strong> 打开并使用“安全应用标识符生成器”。
+
+[打开工具 ↗](https://ztools.zaions.com/zh-Hans/safe-app-identifier-generator)
+
+---
+
+<small>最近更新：2026-12-27 · 作者：ZTools 团队 · [在 GitHub 上编辑此页](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/zh-Hans/docusaurus-plugin-content-docs/current/tools/generator/safe-app-identifier-generator.mdx)</small>

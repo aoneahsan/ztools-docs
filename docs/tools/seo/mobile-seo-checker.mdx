@@ -1,7 +1,7 @@
 ---
 id: mobile-seo-checker
 title: "Mobile SEO Checker — Mobile-Friendliness and Tap Targets"
-description: "Audit mobile SEO — viewport meta, font sizes, tap-target spacing, image responsiveness, mobile speed signals. Mobile-first index ready. Free. Enter any URL."
+description: "Check a page's HTML for mobile problems: viewport tag, small fonts, tight tap targets, wide images, fixed widths, line height. Nine checks, one score."
 sidebar_label: "Mobile SEO Checker"
 keywords:
   - "mobile seo checker"
@@ -11,15 +11,15 @@ keywords:
   - "mobile responsiveness checker"
   - "free mobile seo tool"
 last_update:
-  date: 2026-05-05
-  author: The ZTools team
+  date: 2026-12-26
+  author: "The ZTools team"
 ---
 
 import ToolCTA from '@site/src/components/ToolCTA';
 
 # Mobile SEO Checker
 
-A mobile SEO checker audits a page for the signals Google uses in its mobile-first index — the index used to rank every site since 2023. The ZTools Mobile SEO Checker covers viewport meta tag, minimum font sizes (16 px body recommended), tap-target spacing (48×48 px minimum per WCAG and Google's mobile-friendly rules), image responsiveness (`srcset` / `&lt;picture&gt;` usage), text-to-tap-target ratio, mobile speed signals (LCP, CLS), and content parity (mobile content matches desktop). Each issue is reported with the affected element so fixes are immediate.
+A mobile SEO checker looks for the things that make a page hard to use on a phone, which matters because Google indexes the mobile version of sites. The ZTools Mobile SEO Checker runs nine checks on the HTML and the CSS inside it: viewport meta tag, character encoding, font sizes, media queries, tap-target padding, image scaling, fixed widths that cause sideways scrolling, touch-action and line height. It reads the code without rendering the page, so styles in separate CSS files are not seen and speed is not measured.
 
 <ToolCTA href="https://ztools.zaions.com/mobile-seo-checker" toolName="Mobile SEO Checker" kind="browser" />
 
@@ -27,81 +27,81 @@ A mobile SEO checker audits a page for the signals Google uses in its mobile-fir
 
 ### Pre-launch mobile readiness check
 
-Before announcing a new site, run the mobile checker. Catches the easy mistakes — missing viewport meta, 12 px body text, tap targets too close — before mobile users (and Google's mobile crawler) experience them.
+Before announcing a new site, run the mobile checker. Catches the easy mistakes — missing viewport meta, 10 px text, tables 960 px wide — before mobile users (and Google's mobile crawler) experience them.
 
-### Diagnosing a sudden mobile-rankings drop
+### Checking a page after a CSS change
 
-A page that ranked well on mobile suddenly doesn't? Often a recent CSS change broke the mobile layout (text too small, buttons too close). The checker surfaces the regression.
+A new style can shrink text or fix a box at 800 px. If your critical CSS sits in the page, the checker surfaces both. For a separate stylesheet, paste its rules inside a `&lt;style&gt;` tag with the HTML.
 
-### Auditing tap-target accessibility (WCAG 2.5.5)
+### A first look at tap targets
 
-WCAG AAA requires 44×44 px touch targets. The checker maps every interactive element's actual size on a 375 px viewport and flags violations.
+WCAG 2.5.5 (level AAA) asks for 44×44 px targets, and 2.5.8 (AA) for at least 24×24. The checker counts links, buttons and form fields and flags those with less than 8 px of inline padding. It can't measure the final size, so confirm on a phone.
 
-### Verifying mobile/desktop content parity
+### Setting your own limits for a team
 
-Some sites hide content on mobile via `display: none` — Google's mobile-first index then misses that content for ranking. The checker compares mobile and desktop content trees.
+Move the minimum font size and the assumed screen width, and switch off checks that don't apply to your project. Then everyone tests pages against the same numbers.
 
 ## How it works
 
-1. **Enter a URL** — Public HTTP/HTTPS URL. The tool fetches the page and renders it at a 375×812 mobile viewport (iPhone X size).
-2. **Check viewport meta tag** — Missing viewport meta is the #1 mobile SEO killer. Tool flags absence and recommends `&lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;`.
-3. **Audit text sizes** — Every text element measured at the rendered mobile viewport. Body text below 14 px flagged; below 12 px flagged as critical (Google's mobile-friendly rule).
-4. **Audit tap-target sizes and spacing** — Every link, button, and input rendered. Targets under 44×44 px or with neighbors closer than 8 px flagged.
-5. **Mobile speed signals** — LCP, CLS, FID/INP estimated from the page load on a throttled mobile connection. Detailed perf audit in our Page Speed Analyzer.
+1. <strong>Paste HTML or fetch a URL</strong> — Paste the page source, or enter a public address. Fetching goes through our server and needs a free sign-in. The page is read as code, not opened in a phone-sized window.
+2. <strong>The viewport tag is checked</strong> — A missing tag, or one without `width=device-width`, is a fail. Blocking zoom with `user-scalable=no` is a warning. The usual form is `&lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;`.
+3. <strong>Text is checked</strong> — Font sizes below 12 px (you can change that) fail, with em and rem counted at 16 px. A line height under 1.4 is a warning.
+4. <strong>Layout and tap targets are checked</strong> — The tool looks for width-based media queries, images that scale, pixel widths wider than 480 px (adjustable) and links or buttons with very little padding.
+5. <strong>Read the score and save the report</strong> — A pass counts as one, a warning as half. Copy the report or download it as text. For loading speed, use our Page Speed Analyzer.
 
 ## Examples
 
-**Input:** https://example.com (viewport meta present, body 16px, tap targets ≥48px)
+<strong>Input:</strong> Page with a viewport tag, UTF-8, 16px text, line-height 1.5, a max-width media query and max-width: 100% on images
 
-**Output:** PASS. Viewport ✓. Font sizes ✓. Tap targets ✓. LCP 2.1s ✓.
+<strong>Output:</strong> Score 94/100 — 8 passed, 1 warning: no touch-action property found (optional).
 
 ---
 
-**Input:** https://example.com/legacy (no viewport, 12px body, links 24px tall)
+<strong>Input:</strong> Old page: no viewport tag, 10px text, a 960px wide layout, no media queries, no line-height, no images
 
-**Output:** CRITICAL: viewport meta missing. ERROR: body text 12px (rec 16px). ERROR: 8 links under 44px.
+<strong>Output:</strong> Score 50/100 with UTF-8 declared — 3 passed, 3 warnings, 3 failed: viewport missing, font below 12px, fixed width wider than 480px.
 
 ## Frequently asked questions
 
 <details>
-<summary>**Is mobile SEO different from regular SEO?**</summary>
+<summary><strong>Is mobile SEO different from regular SEO?</strong></summary>
 
-Since 2023, Google indexes the mobile version of pages first. So "mobile SEO" IS regular SEO; the desktop-only mistakes (popups that block mobile, tiny text, slow mobile load) directly hurt rankings.
-
-</details>
-
-<details>
-<summary>**What's the minimum body font size for mobile?**</summary>
-
-Google's mobile-friendly rule: 12 px minimum, 16 px recommended. Below 16 px on mobile is uncomfortable for most readers; below 12 px Google flags as mobile-unfriendly.
+Google finished moving to mobile-first indexing in 2023, so the mobile version of a page is the one it reads. "Mobile SEO" is regular SEO: popups that block the screen, tiny text and slow loading are problems for the page as a whole.
 
 </details>
 
 <details>
-<summary>**What's the minimum tap-target size?**</summary>
+<summary><strong>What's the minimum body font size for mobile?</strong></summary>
 
-Google: 48×48 dp. WCAG AAA: 44×44 px. Apple HIG: 44×44 pt. The checker uses 48 px as the practical minimum and 44 px as the absolute floor.
-
-</details>
-
-<details>
-<summary>**Should mobile content match desktop?**</summary>
-
-Yes for Google's mobile-first index — content shown only on desktop is essentially invisible to Google. If you must collapse content on mobile, use accordions or "show more" toggles (still in DOM) rather than `display: none`.
+There is no official Google minimum. 16 px is the usual size for body text, and 12 px is the smallest most people accept for captions. The checker fails anything under 12 px unless you move that limit.
 
 </details>
 
 <details>
-<summary>**Will the checker handle SPAs?**</summary>
+<summary><strong>What's the minimum tap-target size?</strong></summary>
 
-It analyzes the initial HTML response. For JS-rendered SPAs, the bot view is what matters for SEO — the checker correctly shows that view.
+Google: 48×48 dp. WCAG AAA: 44×44 px. Apple HIG: 44×44 pt. The checker can't measure rendered size, so it looks at padding and reminds you to aim for 48×48.
 
 </details>
 
 <details>
-<summary>**What about the AMP format — is it still relevant?**</summary>
+<summary><strong>Should mobile content match desktop?</strong></summary>
 
-No — Google deprecated AMP's SERP boost in 2021. Modern responsive HTML with good Core Web Vitals is the recommended path. Don't invest in new AMP work.
+Yes. Google reads the mobile version, so text that exists only on desktop may not be indexed. Content folded into tabs or accordions is fine as long as it is in the mobile page's HTML.
+
+</details>
+
+<details>
+<summary><strong>Will the checker handle SPAs?</strong></summary>
+
+Only the HTML that the server sends. If an app builds its page with JavaScript, fetch will show an almost empty page; copy the rendered HTML from DevTools and paste that instead.
+
+</details>
+
+<details>
+<summary><strong>What about the AMP format — is it still relevant?</strong></summary>
+
+Not for most sites. In 2021 Google stopped requiring AMP for its Top Stories. Modern responsive HTML with good Core Web Vitals is the recommended path. Don't invest in new AMP work.
 
 </details>
 
@@ -110,14 +110,14 @@ No — Google deprecated AMP's SERP boost in 2021. Modern responsive HTML with g
 - Always set the viewport meta — single biggest mobile-SEO fix for legacy sites.
 - Default body text to 16 px on mobile; nothing under 14 px without a strong reason.
 - Tap targets minimum 48×48 px with at least 8 px gap from neighbors.
-- Avoid mobile popups that block content — Google penalizes intrusive interstitials.
+- Avoid mobile popups that block content — Google may rank pages with intrusive interstitials lower.
 
 ## Try it now
 
-Open Mobile SEO Checker at **[https://ztools.zaions.com/mobile-seo-checker](https://ztools.zaions.com/mobile-seo-checker)** to use the tool.
+Open Mobile SEO Checker at <strong>[https://ztools.zaions.com/mobile-seo-checker](https://ztools.zaions.com/mobile-seo-checker)</strong> to use the tool.
 
 [Open the tool ↗](https://ztools.zaions.com/mobile-seo-checker)
 
 ---
 
-*Last updated: 2026-05-05 · Author: The ZTools team · [Edit this page on GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/docs/tools/seo/mobile-seo-checker.mdx)*
+<small>Last updated: 2026-12-26 · Author: The ZTools team · [Edit this page on GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/docs/tools/seo/mobile-seo-checker.mdx)</small>

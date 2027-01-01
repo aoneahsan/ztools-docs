@@ -1,0 +1,130 @@
+---
+id: html-encoder
+title: "Encodeur/décodeur HTML : échappez les caractères spéciaux"
+description: "Encodez les caractères spéciaux du HTML en entités (& → &amp;) ou décodez-les. Aide à bloquer le XSS et à corriger les défauts d’affichage, dans votre navigateur."
+sidebar_label: "Encodeur/décodeur HTML"
+keywords:
+  - "html encoder"
+  - "html decoder"
+  - "html entity converter"
+  - "escape html"
+  - "unescape html"
+  - "html entities online"
+  - "xss prevention"
+  - "html character encoder"
+  - "free html encoder"
+last_update:
+  date: 2026-12-26
+  author: "L’équipe ZTools"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# Encodeur/décodeur HTML
+
+Un encodeur HTML change les caractères qui ont un sens particulier en HTML (`&lt;`, `&gt;`, `&`, `"`, `'`) en entités nommées ou numériques (`&lt;`, `&gt;`, `&amp;`, `&quot;`, `&apos;`), pour qu’ils s’affichent comme du texte au lieu d’être lus comme du balisage. Celui de ZTools marche dans les deux sens : Encoder pour du texte brut, Décoder pour retrouver les caractères derrière les entités. L’encodage est la première défense contre le cross-site scripting (XSS) quand on insère dans du HTML des données venues d’utilisateurs, et il est indispensable pour montrer des exemples de code, des extraits JSON ou de la syntaxe de template dans un article.
+
+<ToolCTA href="https://ztools.zaions.com/html-entities" toolName="Encodeur/décodeur HTML" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"Pourquoi faut-il encoder le HTML ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Sans encodage, le navigateur lit \\u003cimg onerror=…>, \\u003cscript> et les balises semblables comme de vrais éléments, ce qui ouvre la porte au cross-site scripting (XSS). L’encodage en fait du texte inoffensif.\"}},{\"@type\":\"Question\",\"name\":\"Quelle est la différence entre entités nommées et numériques ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Les entités nommées comme &amp; sont lisibles mais limitées à une liste fixe. Les entités numériques comme &#38; ou &#x26; marchent pour n’importe quel point de code Unicode. Dans un document UTF-8 moderne, les entités nommées suffisent pour les caractères spéciaux du HTML ; tout le reste peut rester en UTF-8 brut.\"}},{\"@type\":\"Question\",\"name\":\"Faut-il encoder tous les caractères ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Non, seuls les cinq caractères spéciaux du HTML (\\u003c, >, &, \\\", ') ont besoin d’être encodés dans un document UTF-8 moderne. Trop encoder alourdit votre HTML et peut gêner le copier-coller de ceux qui ne sont pas développeurs.\"}},{\"@type\":\"Question\",\"name\":\"Comment éviter le double encodage ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Encodez une seule fois, à la frontière où le texte non fiable entre dans le HTML. Si votre framework échappe automatiquement (Jinja, Mustache, React JSX, templates Vue), n’encodez pas une seconde fois.\"}},{\"@type\":\"Question\",\"name\":\"L’encodage HTML est-il le même que l’encodage d’URL ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Non. L’encodage d’URL (en pourcentage) sert aux chaînes de requête et aux chemins (par ex. %20 pour une espace). L’encodage HTML sert au texte et aux valeurs d’attributs HTML. Prenez celui qui convient au contexte ; les mélanger donne un résultat cassé.\"}},{\"@type\":\"Question\",\"name\":\"L’outil gère-t-il les caractères non ASCII ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Oui. Choisissez « Tous les caractères non ASCII » et chacun devient une entité : un nom quand l’outil en connaît un (© → &copy;), sinon un nombre (é → &#233;). Avec « Seulement les spéciaux », le non-ASCII reste en UTF-8, comme on le recommande aujourd’hui.\"}}]}"}</script>
+</head>
+
+## Cas d’utilisation
+
+### Montrer du code dans un article ou une page de documentation
+
+Vous voulez montrer `&lt;script&gt;alert("xss")&lt;/script&gt;` tel quel à vos lecteurs ? Encodez-le d’abord en `&lt;script&gt;alert(&quot;xss&quot;)&lt;/script&gt;` : le navigateur affiche les caractères au lieu d’exécuter le script.
+
+### Voir à quoi doit ressembler un contenu d’utilisateur une fois échappé
+
+Formulaires de commentaires, biographies de profil et avis acceptent souvent du texte libre. C’est à votre propre code d’échapper ce texte avant qu’il n’atteigne `innerHTML` ; collez ici un commentaire suspect pour voir exactement la version échappée attendue, et comparez-la à ce qu’affiche votre page. Un seul `&lt;` non encodé peut suffire à laisser entrer un script.
+
+### Placer un extrait HTML dans un attribut XML ou HTML
+
+Un extrait HTML dans un attribut comme `srcdoc` ou `data-content` casse au premier guillemet. Encodez les cinq caractères spéciaux et l’attribut reste entier ; l’analyseur le retransforme en HTML quand il lit la valeur.
+
+### Comprendre « pourquoi mon HTML s’affiche en texte »
+
+Si vous voyez `&lt;div&gt;` au lieu d’un vrai div, collez la source dans le décodeur. Il décode un niveau à la fois ; s’il reste des entités après le premier passage, les données ont été encodées deux fois quelque part (un bug courant quand un framework échappe automatiquement des valeurs déjà échappées).
+
+## Comment ça marche
+
+1. <strong>Choisissez Encoder ou Décoder</strong> : Le sélecteur du haut fixe le sens. Inverser le change et déplace le résultat dans l’entrée, ce qui permet de vérifier vite un aller-retour.
+2. <strong>Collez votre texte à gauche</strong> : Encoder remplace `&lt;`, `&gt;`, `&`, `"`, `'` par des entités. Décoder remplace les entités décimales et hexadécimales, plus environ 75 entités nommées courantes comme `&copy;` et `&rarr;`. Un nom inconnu reste tel quel.
+3. <strong>Choisissez ce qu’il faut encoder</strong> : Dans Paramètres avancés, choisissez seulement les cinq caractères spéciaux, ou tous les caractères non ASCII aussi. Le premier choix convient au HTML en général ; le second, aux vieux systèmes qui gèrent mal l’UTF-8. Vous pouvez aussi choisir des entités nommées, décimales ou hexadécimales.
+4. <strong>Lisez le résultat pendant la saisie</strong> : Il n’y a pas de bouton Convertir. La zone de droite se met à jour à chaque changement, et un badge compte les entités.
+5. <strong>Copiez ou téléchargez</strong> : Copiez le résultat ou enregistrez-le en fichier texte. Votre entrée ne bouge pas ; vous pouvez donc changer les réglages et comparer.
+
+## Exemples
+
+<p><strong>Saisie :</strong> <bdi lang="en" dir="ltr" translate="no">{"<div class=\"alert\">Hello & welcome!</div>"}</bdi></p>
+
+<p><strong>Résultat :</strong> <bdi lang="en" dir="ltr" translate="no">{"&lt;div class=&quot;alert&quot;&gt;Hello &amp; welcome!&lt;/div&gt;"}</bdi></p>
+
+---
+
+<p><strong>Saisie :</strong> <bdi lang="en" dir="ltr" translate="no">{"&copy; 2026 ZTools &mdash; Free &amp; Open"}</bdi></p>
+
+<p><strong>Résultat :</strong> <bdi lang="en" dir="ltr" translate="no">{"© 2026 ZTools — Free & Open"}</bdi></p>
+
+## Questions fréquentes
+
+<details>
+<summary><strong>Pourquoi faut-il encoder le HTML ?</strong></summary>
+
+Sans encodage, le navigateur lit `&lt;img onerror=…&gt;`, `&lt;script&gt;` et les balises semblables comme de vrais éléments, ce qui ouvre la porte au cross-site scripting (XSS). L’encodage en fait du texte inoffensif.
+
+</details>
+
+<details>
+<summary><strong>Quelle est la différence entre entités nommées et numériques ?</strong></summary>
+
+Les entités nommées comme `&amp;` sont lisibles mais limitées à une liste fixe. Les entités numériques comme `&#38;` ou `&#x26;` marchent pour n’importe quel point de code Unicode. Dans un document UTF-8 moderne, les entités nommées suffisent pour les caractères spéciaux du HTML ; tout le reste peut rester en UTF-8 brut.
+
+</details>
+
+<details>
+<summary><strong>Faut-il encoder tous les caractères ?</strong></summary>
+
+Non, seuls les cinq caractères spéciaux du HTML (`&lt;`, `&gt;`, `&`, `"`, `'`) ont besoin d’être encodés dans un document UTF-8 moderne. Trop encoder alourdit votre HTML et peut gêner le copier-coller de ceux qui ne sont pas développeurs.
+
+</details>
+
+<details>
+<summary><strong>Comment éviter le double encodage ?</strong></summary>
+
+Encodez une seule fois, à la frontière où le texte non fiable entre dans le HTML. Si votre framework échappe automatiquement (Jinja, Mustache, React JSX, templates Vue), n’encodez pas une seconde fois.
+
+</details>
+
+<details>
+<summary><strong>L’encodage HTML est-il le même que l’encodage d’URL ?</strong></summary>
+
+Non. L’encodage d’URL (en pourcentage) sert aux chaînes de requête et aux chemins (par ex. `%20` pour une espace). L’encodage HTML sert au texte et aux valeurs d’attributs HTML. Prenez celui qui convient au contexte ; les mélanger donne un résultat cassé.
+
+</details>
+
+<details>
+<summary><strong>L’outil gère-t-il les caractères non ASCII ?</strong></summary>
+
+Oui. Choisissez « Tous les caractères non ASCII » et chacun devient une entité : un nom quand l’outil en connaît un (`©` → `&copy;`), sinon un nombre (`é` → `&#233;`). Avec « Seulement les spéciaux », le non-ASCII reste en UTF-8, comme on le recommande aujourd’hui.
+
+</details>
+
+## Astuces
+
+- Encodez à la frontière, une seule fois, quand une donnée non fiable entre dans le HTML. N’encodez jamais deux fois.
+- Fiez-vous à l’échappement automatique de votre moteur de templates (Jinja, Mustache, JSX) et n’encodez pas la même valeur à la main.
+- Pour une chaîne JavaScript, utilisez `JSON.stringify()` et non l’encodage HTML ; les règles d’échappement sont différentes.
+- Quand du HTML s’affiche en texte, vérifiez si les données ont été encodées deux fois en amont.
+
+## Essayer maintenant
+
+Ouvrez Encodeur/décodeur HTML sur <strong>[https://ztools.zaions.com/fr/html-entities](https://ztools.zaions.com/fr/html-entities)</strong> pour utiliser l’outil.
+
+[Ouvrir l’outil ↗](https://ztools.zaions.com/fr/html-entities)
+
+---
+
+<small>Dernière mise à jour : 2026-12-26 · Auteur : L’équipe ZTools · [Modifier cette page sur GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/fr/docusaurus-plugin-content-docs/current/tools/encoding/html-encoder.mdx)</small>

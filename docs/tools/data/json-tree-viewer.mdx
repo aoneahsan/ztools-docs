@@ -1,7 +1,7 @@
 ---
 id: json-tree-viewer
 title: "JSON Tree Viewer — Browse Nested JSON as a Tree"
-description: "View JSON as an interactive expandable tree. Collapsible nodes, type indicators, search, copy paths. Open to the depth you want and copy a path."
+description: "View JSON as an interactive tree with collapsible nodes, item counts, coloured value types and search. Copy the JSONPath of any row with one click."
 sidebar_label: "JSON Tree Viewer"
 keywords:
   - "json tree viewer"
@@ -12,15 +12,15 @@ keywords:
   - "json structure viewer"
   - "free json viewer"
 last_update:
-  date: 2026-05-05
-  author: The ZTools team
+  date: 2026-12-26
+  author: "The ZTools team"
 ---
 
 import ToolCTA from '@site/src/components/ToolCTA';
 
 # JSON Tree Viewer
 
-A JSON tree viewer renders a JSON document as a hierarchical interactive tree — each object and array becomes a collapsible node, primitives display with type indicators (string, number, boolean, null) — making deeply nested API responses and configuration files navigable instead of having to scroll through thousands of lines of formatted JSON. The ZTools JSON Tree Viewer handles megabytes of JSON, supports collapse-all and expand-to-depth (1, 2, 3), highlights matched values when searching, shows the path to any node, and renders even large arrays performantly using virtualization so a 100,000-element array doesn't freeze the browser.
+A JSON tree viewer shows a JSON document as a set of nested, collapsible nodes, so you can move through deeply nested API responses and configuration files instead of scrolling through long formatted text. In the ZTools JSON Tree Viewer each object and array opens and closes with a click and shows how many keys or items it holds, values are coloured by type, search highlights matching keys and values and opens the branches they are in, and an icon on every row copies its JSONPath. It runs in your browser.
 
 <ToolCTA href="https://ztools.zaions.com/json-tree-viewer" toolName="JSON Tree Viewer" kind="browser" />
 
@@ -28,101 +28,98 @@ A JSON tree viewer renders a JSON document as a hierarchical interactive tree �
 
 ### Exploring a complex API response
 
-A 5,000-line REST response. Collapse to top level, expand only the branches that matter. Find the field you need in seconds instead of scrolling for minutes.
+A long REST response. Collapse all, then open only the branches that matter. Closed objects still show their first few keys, so you can tell where to go next.
 
 ### Inspecting a Firestore document export
 
-Documents have nested maps and arrays of maps. The tree view makes the structure explicit; the formatted-text view buries it in indentation.
+Exported documents have nested maps and arrays of maps. The tree makes the structure explicit; plain formatted text buries it in indentation.
 
 ### Debugging deeply nested config files
 
-A 200-key application config. Search for "timeout" — every match highlighted. Each match has its full path shown so you know which subsystem owns it.
+A 200-key application config. Search for "timeout" and every match is highlighted with its branch opened. Copy the path of a match to see which part of the config owns it.
 
 ### Teaching JSON structure
 
-Visual tree clearly shows object vs array, key vs value, types of each leaf. Easier for learners than dense text.
+The tree clearly shows object against array, key against value, and the type of each value by its colour. Easier for learners than dense text.
 
 ## How it works
 
-1. **Paste your JSON** — Validates first; malformed JSON shows an error with line/column. After parsing, the tree appears.
-2. **Expand and collapse nodes** — Click triangles next to objects/arrays. Buttons for "expand all", "collapse all", "expand to depth N".
-3. **Inspect each node** — Type indicators (string, number, boolean, null, array, object) on each value. Array sizes shown ([12 items]) so you don't expand huge arrays accidentally.
-4. **Search and copy paths** — Type a search term; matches highlight in the tree. Click any node to copy its JSONPath to your clipboard.
-5. **Switch to text view** — Toggle between tree and pretty-printed text. Same data, different rendering — useful for copying full subtrees or for diff comparison.
+1. <strong>Paste your JSON</strong> — The JSON is checked first, and an error shows the line and column where your browser reports a position. Then the tree appears; "Use Example" loads a small sample.
+2. <strong>Expand and collapse nodes</strong> — Click a row with an arrow, or press Enter or Space on it. "Expand all" and "Collapse all" do the whole tree. Documents of up to 800 nodes start fully open; larger ones start closed at the top level.
+3. <strong>Inspect each node</strong> — Strings are green, numbers orange, booleans purple and null grey. Objects show \{\} and a key count, arrays [] and an item count, so you know the size before you open one.
+4. <strong>Search and copy paths</strong> — Type a search term and matching keys and values are highlighted, whatever their capitals. The link icon at the end of a row copies its JSONPath, such as $.address.city.
+5. <strong>Copy or download the JSON</strong> — The buttons above the tree copy the whole document with 2-space indentation, or download it as formatted.json.
 
 ## Examples
 
-**Input:** \{"a":\{"b":[1,2,3]\}\}
+<strong>Input:</strong> \{"a":\{"b":[1,2,3]\}\}
 
-**Output:** Tree:
-• a (object)
-  • b (array, 3 items)
-    • [0]: 1
-    • [1]: 2
-    • [2]: 3
+<strong>Output:</strong>
+
+<pre className="typedSample">{"\"a\": {} 1 key\n  \"b\": [] 3 items\n    [0]: 1\n    [1]: 2\n    [2]: 3"}</pre>
 
 ---
 
-**Input:** Array of 50,000 user objects
+<strong>Input:</strong> A document with more than 800 nodes
 
-**Output:** Virtualized rendering — only visible rows are mounted. Scrolling stays smooth.
+<strong>Output:</strong> Opens with only its top-level keys showing. Open the branches you need, or press "Expand all".
 
 ---
 
-**Input:** Search "timeout" in a config
+<strong>Input:</strong> Search "timeout" in \{"timeout":5,"db":\{"timeout":3,"timeoutMsg":"slow"\}\}
 
-**Output:** Highlights 7 matches across nested paths. Click any to see the full path.
+<strong>Output:</strong> 3 matches: $.timeout, $.db.timeout and $.db.timeoutMsg.
 
 ## Frequently asked questions
 
 <details>
-<summary>**How does this differ from a JSON formatter?**</summary>
+<summary><strong>How does this differ from a JSON formatter?</strong></summary>
 
-A formatter pretty-prints text. A tree viewer renders structure interactively — you can collapse nodes, see types, navigate hierarchies. Use a formatter for diff-friendly text; a viewer for exploration.
-
-</details>
-
-<details>
-<summary>**Can it handle very large JSON files?**</summary>
-
-Yes — virtualization renders only visible nodes. Megabytes of JSON work; gigabytes need a streaming parser. For massive files, consider jq or a dedicated viewer.
+A formatter pretty-prints text. A tree viewer shows the structure: you can close branches, see types and counts, and copy a path. Use a formatter for diff-friendly text; a viewer for exploration.
 
 </details>
 
 <details>
-<summary>**Does it support drag-and-drop file upload?**</summary>
+<summary><strong>Can it handle very large JSON files?</strong></summary>
 
-Yes — drop a .json file onto the tree to load it. File contents stay in your browser; nothing is uploaded.
+There is no fixed limit, and large documents start closed so that little is drawn. Opening everything in a very large file is slow, because every open row is put on the page. For massive files, consider jq or a dedicated viewer.
 
 </details>
 
 <details>
-<summary>**Will the tree show me hidden values like __proto__?**</summary>
+<summary><strong>Can I open a .json file?</strong></summary>
+
+Not directly. Open the file in a text editor, copy its contents and paste them into the box. The text stays in your browser; nothing is uploaded.
+
+</details>
+
+<details>
+<summary><strong>Will the tree show me hidden values like __proto__?</strong></summary>
 
 No — the viewer shows only the document's actual JSON content, not JavaScript-specific properties. Internal browser objects don't show up.
 
 </details>
 
 <details>
-<summary>**Can I edit values in the tree?**</summary>
+<summary><strong>Can I edit values in the tree?</strong></summary>
 
-This viewer is read-only. For inline editing, use a JSON editor with an edit toggle. Read-only avoids accidental edits when you're just exploring.
+The tree is read-only. To change something, edit the text in the input box and the tree follows.
 
 </details>
 
 ## Tips
 
-- For unfamiliar data, "expand to depth 2" is often the sweet spot — enough structure visible without drowning.
+- For unfamiliar data, press "Collapse all" first and open one branch at a time; the counts tell you where the bulk of the data is.
 - When sharing a finding with teammates, copy the path to a value rather than the value itself — pinpoints the structure.
 - Search is faster than scrolling for finding a value in a 1,000-key document.
-- Switch between tree and text view to suit the task — explore in tree, copy/diff in text.
+- Search also finds array positions: typing [0] highlights the first item of every list.
 
 ## Try it now
 
-Open JSON Tree Viewer at **[https://ztools.zaions.com/json-tree-viewer](https://ztools.zaions.com/json-tree-viewer)** to use the tool.
+Open JSON Tree Viewer at <strong>[https://ztools.zaions.com/json-tree-viewer](https://ztools.zaions.com/json-tree-viewer)</strong> to use the tool.
 
 [Open the tool ↗](https://ztools.zaions.com/json-tree-viewer)
 
 ---
 
-*Last updated: 2026-05-05 · Author: The ZTools team · [Edit this page on GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/docs/tools/data/json-tree-viewer.mdx)*
+<small>Last updated: 2026-12-26 · Author: The ZTools team · [Edit this page on GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/docs/tools/data/json-tree-viewer.mdx)</small>

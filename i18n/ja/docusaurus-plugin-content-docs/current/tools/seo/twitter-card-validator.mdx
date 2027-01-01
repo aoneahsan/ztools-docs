@@ -1,0 +1,127 @@
+---
+id: twitter-card-validator
+title: "Twitter カード検証ツール — X（Twitter）のカードをプレビュー"
+description: "貼り付けた HTML か URL の twitter:card タグを検証し、X でのカードをプレビュー。カードの種類、タイトル、画像、ハンドル、Open Graph での代用を確認。無料。"
+sidebar_label: "Twitter カード検証ツール"
+keywords:
+  - "twitter card validator"
+  - "x card validator"
+  - "twitter preview tester"
+  - "twitter:card debugger"
+  - "free twitter card tool"
+  - "x link preview"
+last_update:
+  date: 2026-12-26
+  author: "ZTools チーム"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# Twitter カード検証ツール
+
+Twitter カード検証ツールは、ページの `twitter:*` メタタグを読み、X の投稿でリンクがどう見えそうかを示します。ZTools の Twitter カード検証ツールは、カードの種類（summary、summary_large_image、app、player）、タイトルと説明の長さ、画像のアドレス、@ハンドル、画像の代替テキストを確認します。`twitter:*` のタグがないときは、代わりに X がどの Open Graph タグを使うかを知らせます。プレビューは summary と大きな画像のカードを描き、本物の画像の大きさを測ります。
+
+<ToolCTA href="https://ztools.zaions.com/twitter-card-validator" toolName="Twitter カード検証ツール" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"summary と summary_large_image の違いは何ですか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"summary は文字の横に小さな正方形の画像を、summary_large_image は文字の上に横長の画像を表示します。記事やよい写真があるものには大きいほう、ロゴやプロフィールには summary が向いています。\"}},{\"@type\":\"Question\",\"name\":\"Open Graph があれば、twitter:* のタグは要りませんか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Twitter は OG で補うので、同じ項目を重ねる必要はありません。ただし、カードの種類を宣言する twitter:card は必要です。最小の構成は、\\u003cmeta name=\\\"twitter:card\\\" content=\\\"summary_large_image\\\"> と、そろった OG のタグです。\"}},{\"@type\":\"Question\",\"name\":\"X のカードは、どの画像形式に対応していますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"JPG、PNG、WebP、GIF で、5 MB までです。アニメーション GIF は最初のコマだけが使われ、SVG には対応していません。このツールは、形式やファイルサイズを確認しません。\"}},{\"@type\":\"Question\",\"name\":\"X でカードが表示されないのはなぜですか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"よくあるのは、画像が小さすぎる、画像が HTTPS ではない、画像が大きすぎる（5 MB 超）、URL が認証の内側にある、twitter:card がない、のどれかです。このツールはタグと画像のピクセル数を確認します。ファイルサイズとログインは、自分で確かめてください。\"}},{\"@type\":\"Question\",\"name\":\"公式の Twitter Card Validator はなくなったのですか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"X は 2022年に、自社の検証ツールからプレビューを取り除きました。このようなツールは、公開されたルールからカードを再現しています。よく似ていますが、保証ではありません。\"}},{\"@type\":\"Question\",\"name\":\"app カードは今も使えますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"app カードは今も X のドキュメントにあり、twitter:card を「app」にし、ストアごとのアプリ名と ID を加えます。このツールは種類を認めてタグを並べますが、それらの項目は確認しません。\"}}]}"}</script>
+</head>
+
+## 使いどころ
+
+### 新しい記事が X で大きな画像のカードになるか確かめる
+
+summary_large_image は文字の上に横長の画像を、summary は横に小さな正方形の画像を表示します。投稿する前に、タグがどちらを求めているかを確かめられます。
+
+### X で画像が消え、リンクだけになる原因を調べる
+
+よくある原因は、twitter:image も og:image もない、画像のアドレスが相対、画像が http://、ファイルが X の上限 5 MB を超えている、のどれかです。最初の 3 つはこのツールが指摘し、画像を読み込めるかどうかも示します。ファイルサイズは自分で確かめてください。
+
+### モバイルアプリ用に app カードを加える
+
+app カード（twitter:card が「app」）は、App Store や Google Play のアプリを指します。このツールはこの種類を認め、見つけた twitter:app: のタグをすべて並べるので、X のドキュメントと照らし合わせられます。アプリの ID は確認しません。
+
+### twitter:* を設定しないとき、OG で補われるか確かめる
+
+両方は要りません。Open Graph のタグを設定し、twitter:card「summary_large_image」を加えれば、Twitter は OG からタイトル、説明、画像を取ります。どの項目が OG で補われるかも表示されます。
+
+## 仕組み
+
+1. <strong>HTML を貼り付けるか、URL を取得する</strong>：ページのソースを貼り付けるか、公開アドレスを入力します。取得は ZTools のサーバーを通り、無料のログインが必要です。
+2. <strong>twitter:* と OG のタグを取り出す</strong>：X は足りない twitter:* を OG で補うので、両方を取り出します。twitter: のタグはすべて表に並び、重複も示されます。
+3. <strong>タグが検証される</strong>：カードの種類は、X が知っているものでなければなりません。70 文字を超えるタイトルや 200 文字を超える説明には警告が付き、@ハンドルは @ で始まる必要があります。app と player のカードだけの項目は確認しません。
+4. <strong>画像の大きさを測る</strong>：アドレスは、絶対の https:// でなければなりません。プレビューが画像を読み込み、最小の大きさと比べます。summary は 144×144、summary_large_image は 300×157 です。読み込みはオフにもできます。
+5. <strong>プレビューを見て、レポートを保存する</strong>：カードの種類に応じて、大きな画像か小さなサムネイルが表示されます。app と player のカードは、summary のカードとして表示されます。レポートはコピーするか、テキストとしてダウンロードします。
+
+## 例
+
+<p><strong>入力：</strong> <bdi lang="en" dir="ltr" translate="no">{"Page with twitter:card summary_large_image, an https twitter:image of 1200×675 and Open Graph title and description"}</bdi></p>
+
+<p><strong>出力：</strong> <bdi lang="en" dir="ltr" translate="no">{"2 passed, 5 warnings: title and description come from Open Graph; site, creator and image alt are not set. Large image card, 1200×675 px."}</bdi></p>
+
+---
+
+<p><strong>入力：</strong> <bdi lang="en" dir="ltr" translate="no">{"Page with Open Graph tags but no twitter: tags"}</bdi></p>
+
+<p><strong>出力：</strong> <bdi lang="en" dir="ltr" translate="no">{"1 missing (twitter:card, treated as summary), 5 warnings. Title, description and image all fall back to Open Graph, shown as a small-thumbnail card."}</bdi></p>
+
+## よくある質問
+
+<details>
+<summary><strong>summary と summary_large_image の違いは何ですか？</strong></summary>
+
+summary は文字の横に小さな正方形の画像を、summary_large_image は文字の上に横長の画像を表示します。記事やよい写真があるものには大きいほう、ロゴやプロフィールには summary が向いています。
+
+</details>
+
+<details>
+<summary><strong>Open Graph があれば、twitter:* のタグは要りませんか？</strong></summary>
+
+Twitter は OG で補うので、同じ項目を重ねる必要はありません。ただし、カードの種類を宣言する twitter:card は必要です。最小の構成は、`&lt;meta name="twitter:card" content="summary_large_image"&gt;` と、そろった OG のタグです。
+
+</details>
+
+<details>
+<summary><strong>X のカードは、どの画像形式に対応していますか？</strong></summary>
+
+JPG、PNG、WebP、GIF で、5 MB までです。アニメーション GIF は最初のコマだけが使われ、SVG には対応していません。このツールは、形式やファイルサイズを確認しません。
+
+</details>
+
+<details>
+<summary><strong>X でカードが表示されないのはなぜですか？</strong></summary>
+
+よくあるのは、画像が小さすぎる、画像が HTTPS ではない、画像が大きすぎる（5 MB 超）、URL が認証の内側にある、twitter:card がない、のどれかです。このツールはタグと画像のピクセル数を確認します。ファイルサイズとログインは、自分で確かめてください。
+
+</details>
+
+<details>
+<summary><strong>公式の Twitter Card Validator はなくなったのですか？</strong></summary>
+
+X は 2022年に、自社の検証ツールからプレビューを取り除きました。このようなツールは、公開されたルールからカードを再現しています。よく似ていますが、保証ではありません。
+
+</details>
+
+<details>
+<summary><strong>app カードは今も使えますか？</strong></summary>
+
+app カードは今も X のドキュメントにあり、twitter:card を「app」にし、ストアごとのアプリ名と ID を加えます。このツールは種類を認めてタグを並べますが、それらの項目は確認しません。
+
+</details>
+
+## ヒント
+
+- よい横長の画像がある記事や商品ページには、summary_large_image を使いましょう。
+- twitter:image は 5 MB 未満にし、SVG は避けましょう。X はカードに SVG 画像を表示しません。
+- ほかを OG に頼るときも、twitter:card は明示しましょう。Twitter にはカードの種類の宣言が必要です。
+- 投稿する前に、このツールでテストしましょう。X は、最初に読んだカードをしばらく保存します。
+
+## 今すぐ試す
+
+<strong>[https://ztools.zaions.com/ja/twitter-card-validator](https://ztools.zaions.com/ja/twitter-card-validator)</strong>でTwitter カード検証ツールを開いて使います。
+
+[ツールを開く ↗](https://ztools.zaions.com/ja/twitter-card-validator)
+
+---
+
+<small>最終更新：2026-12-26 · 執筆：ZTools チーム · [このページを GitHub で編集](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/ja/docusaurus-plugin-content-docs/current/tools/seo/twitter-card-validator.mdx)</small>

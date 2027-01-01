@@ -1,7 +1,7 @@
 ---
 id: user-agent
-title: "User Agent Detector — See Your Browser, OS & Device Info"
-description: "Detect your User Agent string, browser, OS, device type, and capabilities. Test bot detection, debug device-specific bugs. Shows the newer Client Hints as well."
+title: "User Agent Parser — See Your Browser, OS and Device"
+description: "See your own user agent string or paste any other, and read the browser, version, engine, operating system and device. Spots search bots and AI crawlers."
 sidebar_label: "User Agent Parser"
 keywords:
   - "user agent"
@@ -9,122 +9,122 @@ keywords:
   - "browser detector"
   - "my user agent"
   - "ua string"
-  - "browser fingerprint"
+  - "user agent parser"
 last_update:
-  date: 2026-05-06
-  author: The ZTools team
+  date: 2026-12-27
+  author: "The ZTools team"
 ---
 
 import ToolCTA from '@site/src/components/ToolCTA';
 
 # User Agent Parser
 
-A user agent detector reveals the User-Agent (UA) string your browser sends with every HTTP request — the identification of browser name, version, rendering engine, operating system, and device type. Used by web servers for analytics, conditional content (mobile vs desktop layouts), bot detection, and debugging device-specific bugs. The ZTools User Agent Detector parses the current request UA, displays it in a structured way (browser / version / OS / engine / device / type), and shows the modern Client Hints values (browsers progressively replacing the UA string). Useful for QA, debugging, and bot/automation testing.
+A user agent is the line of text your browser sends with every request to say what it is: its name and version, its engine, the operating system and sometimes the device. Websites use it for statistics, for spotting bots and for tracing faults on one kind of device. The ZTools User Agent Parser shows yours as soon as you open the page and reads any other string you paste. It lists each part in a table, marks search bots, AI crawlers and AI assistants, and lets you copy or download the result as JSON.
 
 <ToolCTA href="https://ztools.zaions.com/user-agent" toolName="User Agent Parser" kind="browser" />
 
 ## Use cases
 
-### Mobile / desktop testing
+### Test your own detection
 
-Verify your "is this a mobile device?" detection works correctly across iPhone, Android, iPad, desktop, etc.
+Paste strings from an iPhone, an iPad and an Android phone and compare the answer here with the one your code gives.
 
-### Bug reporting
+### Better bug reports
 
-When filing a browser-specific bug, attach UA + parsed details to the report — saves the engineer triage time.
+Ask the person with the problem to open this page and send you the JSON. You know the browser and system without asking again.
 
-### Bot detection debugging
+### Read a server log
 
-Test how your site treats different UAs — bot-like UAs should not get challenged. Whitelist known good bots (Googlebot, Bingbot).
+A strange visitor in your log? Paste its user agent to see whether it calls itself Googlebot, GPTBot or an ordinary browser. Anyone can copy such a string, so check the IP address before you trust it.
 
-### Compatibility checks
+### Old browsers
 
-Old browser UAs help confirm whether your site renders correctly on legacy users (or whether to drop support).
+See which version a user really has before you decide whether to keep supporting it.
 
 ## How it works
 
-1. **View current UA** — Displays your browser's User-Agent header verbatim.
-2. **Parsed breakdown** — Browser name + version, OS name + version, rendering engine (Blink / Gecko / WebKit), device type (desktop / mobile / tablet / TV / wearable).
-3. **Client Hints** — Modern browsers send `Sec-CH-UA-*` headers; tool displays available values.
-4. **Capabilities check** — Touch, WebGL, WebRTC, Service Workers, Web Push — quick capability summary.
-5. **Copy raw UA** — For pasting into bug reports.
+1. <strong>Start with your own</strong> — Your browser's user agent is filled in when the page opens. Use my browser brings it back at any time.
+2. <strong>Or paste another</strong> — Paste any string, or press one of the eight samples, such as Safari on iPhone, Firefox on Linux, Googlebot or GPTBot.
+3. <strong>Read the result</strong> — Four cards show browser, engine, OS and device. The table below adds versions, maker, model and processor type where the string contains them.
+4. <strong>Copy it</strong> — Copy the string itself, or copy or download all the details as JSON.
+5. <strong>Go back to earlier ones</strong> — Press Save to keep a string. The last 12 stay under Parse history in this browser until you clear them.
 
 ## Examples
 
-**Input:** iPhone 16 Pro Safari
+<strong>Input:</strong> The Safari on iPhone sample
 
-**Output:** `Mozilla/5.0 (iPhone; CPU iPhone OS 18_3...)` parsed as: Safari 18 / iOS 18 / Mobile / WebKit.
-
----
-
-**Input:** Chrome desktop
-
-**Output:** `Mozilla/5.0 (Windows NT 10.0...)` parsed as: Chrome 138 / Windows 10 / Desktop / Blink.
+<strong>Output:</strong> Mobile Safari 17.0, WebKit, iOS 17.0, Mobile, iPhone.
 
 ---
 
-**Input:** Googlebot UA
+<strong>Input:</strong> The Chrome on Windows 11 sample
 
-**Output:** `Mozilla/5.0 (compatible; Googlebot/2.1; +https://...)` flagged as Bot / Crawler.
+<strong>Output:</strong> Chrome 120, Blink, Windows 10, Desktop. Windows 11 browsers still say "Windows NT 10.0", so the string can't tell the two apart.
+
+---
+
+<strong>Input:</strong> The Googlebot sample
+
+<strong>Output:</strong> Marked "Bot / crawler", and the Device card says the same. The string names no browser or system, so the other cards say Unknown.
 
 ## Frequently asked questions
 
 <details>
-<summary>**Why does the UA say "Mozilla/5.0" even for non-Mozilla browsers?**</summary>
+<summary><strong>Why does every user agent start with "Mozilla/5.0"?</strong></summary>
 
-Historical: in 1990s, sites required "Mozilla" to ship modern HTML. Browsers spoofed it for compatibility, and the convention stuck. Every modern browser starts UA with "Mozilla/5.0" for legacy reasons.
-
-</details>
-
-<details>
-<summary>**What's "Client Hints"?**</summary>
-
-Modern (post-2020) replacement for the UA string. Servers request specific hints (browser brand, model, full version) via HTTP headers, reducing fingerprinting surface area while preserving useful signals.
+It is a leftover from the 1990s. Sites sent their better pages only to Netscape, whose code name was Mozilla, so other browsers began to use the name too. Removing it now would break old sites.
 
 </details>
 
 <details>
-<summary>**Can I spoof my UA?**</summary>
+<summary><strong>Does it show Client Hints?</strong></summary>
 
-Yes — browsers expose dev-tool UA override (Chrome DevTools → ⋮ → More tools → Network conditions). Useful for testing mobile-vs-desktop responsive views.
-
-</details>
-
-<details>
-<summary>**Why does my UA have "iPad" but the site treats me as desktop?**</summary>
-
-iPadOS 13+ defaults to desktop UA on iPad to encourage desktop-class web experience. Some sites are catching up; iPad-specific detection often requires Touch capability + screen size, not UA.
+No, only the user agent string. Client Hints are separate headers that Chrome and other Chromium browsers send with the brand, the version and the platform. You can see them in the Network panel of your browser's developer tools.
 
 </details>
 
 <details>
-<summary>**Is my UA unique enough to fingerprint me?**</summary>
+<summary><strong>Can I change my user agent?</strong></summary>
 
-Combined with screen size, fonts, timezone, etc., yes — UA contributes meaningfully to browser fingerprinting. Modern browsers (Brave, Firefox with strict mode) randomise/reduce UA precision to mitigate.
+Yes. In Chrome, open the developer tools, then More tools, then Network conditions, and pick or type another one. It lasts while the developer tools are open.
 
 </details>
 
 <details>
-<summary>**Should I do UA detection in my code?**</summary>
+<summary><strong>Why does my iPad show up as a Mac?</strong></summary>
 
-Prefer feature detection (`if (navigator.serviceWorker)`) over UA detection — UAs lie, features tell the truth. Reserve UA for analytics and bot detection.
+Since iPadOS 13, Safari on the iPad asks for desktop sites and sends the same user agent as a Mac. The string alone can't tell them apart.
+
+</details>
+
+<details>
+<summary><strong>Can a site recognise me by my user agent?</strong></summary>
+
+Not by that alone, since many people share the same one. Together with your screen size, fonts and time zone it can help to tell your browser from others. That is one reason browsers now put less detail in it.
+
+</details>
+
+<details>
+<summary><strong>Should I do UA detection in my code?</strong></summary>
+
+Only when you must. Checking whether a feature exists, such as `'serviceWorker' in navigator`, is more reliable than guessing from the browser's name. Keep the user agent for statistics and logs.
 
 </details>
 
 ## Tips
 
-- Always include UA + browser version in bug reports — saves engineering triage time.
-- For detection logic, prefer feature detection over UA parsing — more reliable.
-- Test UA spoofing in DevTools when QAing mobile responsiveness from desktop.
-- Watch out for iPad-as-desktop UA gotcha — affects ~5% of users.
-- Modern Client Hints will replace UA over coming years — design for both.
+- Put the full string in a bug report, not just "Chrome". The version often explains the fault.
+- In your own code, test for the feature you need instead of the browser's name.
+- Changing the user agent only changes the text. To test a phone layout, use the device view in your developer tools or a real phone.
+- Don't count iPads from user agents alone. Many of them are reported as Macs.
+- Version numbers can be rounded. Chrome sends 120.0.0.0 instead of the full version, and macOS is often given as 10.15.7 on newer systems.
 
 ## Try it now
 
-Open User Agent Parser at **[https://ztools.zaions.com/user-agent](https://ztools.zaions.com/user-agent)** to use the tool.
+Open User Agent Parser at <strong>[https://ztools.zaions.com/user-agent](https://ztools.zaions.com/user-agent)</strong> to use the tool.
 
 [Open the tool ↗](https://ztools.zaions.com/user-agent)
 
 ---
 
-*Last updated: 2026-05-06 · Author: The ZTools team · [Edit this page on GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/docs/tools/utility/user-agent.mdx)*
+<small>Last updated: 2026-12-27 · Author: The ZTools team · [Edit this page on GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/docs/tools/utility/user-agent.mdx)</small>

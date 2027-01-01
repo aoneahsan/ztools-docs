@@ -1,7 +1,7 @@
 ---
 id: utf8-to-binary
 title: "UTF-8 to Binary Converter — Bit-Level View of Text Encoding"
-description: "Convert UTF-8 text to its binary (0/1) form. View the bit-level encoding for learning and debugging. Bits are grouped in eights, with lead bytes marked."
+description: "Convert UTF-8 text to its binary (0/1) form. See the 8 bits of every byte, with 4, 8 or 16 bytes per line if you like. Decodes too."
 sidebar_label: "UTF-8 to Binary Converter"
 keywords:
   - "utf-8 to binary"
@@ -11,15 +11,15 @@ keywords:
   - "free binary encoder"
   - "variable-width encoding demo"
 last_update:
-  date: 2026-05-05
-  author: The ZTools team
+  date: 2026-12-26
+  author: "The ZTools team"
 ---
 
 import ToolCTA from '@site/src/components/ToolCTA';
 
 # UTF-8 to Binary Converter
 
-A UTF-8 to binary converter shows the underlying 0s and 1s that represent each character of a text string under UTF-8 encoding — useful for teaching how variable-width encoding works, debugging byte-alignment issues, and producing nerd-aesthetic posters or puzzle clues. The ZTools UTF-8 to Binary converter handles full Unicode, formats output with byte-level grouping (8 bits per group), highlights the UTF-8 leading-byte structure (1xxxxxxx 10xxxxxx etc.), and includes an inverse decoder so binary streams can round-trip back to text.
+A UTF-8 to binary converter shows the underlying 0s and 1s that represent each character of a text string under UTF-8 encoding — useful for teaching how variable-width encoding works, debugging byte-alignment issues, and producing nerd-aesthetic posters or puzzle clues. The ZTools UTF-8 to Binary converter handles full Unicode, writes every byte as 8 bits, can wrap the output into rows of 4, 8 or 16 bytes, and decodes binary back to text on the same page.
 
 <ToolCTA href="https://ztools.zaions.com/utf8-to-binary" toolName="UTF-8 to Binary Converter" kind="browser" />
 
@@ -35,7 +35,7 @@ A puzzle shows a binary string; readers must know UTF-8 to decode. Adds depth be
 
 ### Debugging byte alignment
 
-A bit-stream protocol embeds UTF-8 fragments; binary view confirms alignment.
+A bit-stream protocol embeds UTF-8 fragments; compare its bits with the ones shown here to see where the text starts.
 
 ### Nerd-aesthetic art
 
@@ -43,88 +43,88 @@ A poster spells out a quote in 0s and 1s. Generate, format, print.
 
 ## How it works
 
-1. **Paste text** — Unicode — Latin, CJK, emoji.
-2. **Encode UTF-8** — Each codepoint becomes 1–4 bytes per UTF-8 rules.
-3. **Format bits** — Each byte rendered as 8 bits. Bytes separated by space (default), no separator, or newline.
-4. **Highlight structure** — Optional colour-coding shows leading-byte vs continuation-byte patterns.
-5. **Copy or decode** — Output to clipboard. Inverse decoder recovers the text.
+1. <strong>Paste text</strong> — Unicode — Latin, CJK, emoji.
+2. <strong>Encode UTF-8</strong> — Each codepoint becomes 1–4 bytes per UTF-8 rules.
+3. <strong>Format bits</strong> — Each byte rendered as 8 bits. Bytes are separated by a space (default), a new line or nothing. A switch adds 0b in front of each byte.
+4. <strong>Set the row length</strong> — Group size in Advanced settings starts a new line after every 4, 8 or 16 bytes.
+5. <strong>Copy or decode</strong> — Copy the bits or download them as a .txt file. The swap arrow moves them to the input and turns them back into text.
 
 ## Examples
 
-**Input:** Hi (UTF-8 → binary)
+<strong>Input:</strong> Hi (UTF-8 → binary)
 
-**Output:** 01001000 01101001
-
----
-
-**Input:** € (UTF-8 → binary)
-
-**Output:** 11100010 10000010 10101100 — leading 1110 indicates 3-byte sequence
+<strong>Output:</strong> 01001000 01101001
 
 ---
 
-**Input:** 🚀 (UTF-8 → binary)
+<strong>Input:</strong> € (UTF-8 → binary)
 
-**Output:** 11110000 10011111 10011010 10000000 — leading 11110 indicates 4-byte sequence
+<strong>Output:</strong> 11100010 10000010 10101100 — leading 1110 indicates 3-byte sequence
+
+---
+
+<strong>Input:</strong> 🚀 (UTF-8 → binary)
+
+<strong>Output:</strong> 11110000 10011111 10011010 10000000 — leading 11110 indicates 4-byte sequence
 
 ## Frequently asked questions
 
 <details>
-<summary>**How does UTF-8 indicate multi-byte sequences?**</summary>
+<summary><strong>How does UTF-8 indicate multi-byte sequences?</strong></summary>
 
 Leading bits encode length. `0xxxxxxx` = 1 byte (ASCII). `110xxxxx` = 2 bytes (with one continuation `10xxxxxx`). `1110xxxx` = 3 bytes. `11110xxx` = 4 bytes. Continuation bytes always start with `10`.
 
 </details>
 
 <details>
-<summary>**Why does the converter highlight leading vs continuation bytes?**</summary>
+<summary><strong>How do I tell leading and continuation bytes apart?</strong></summary>
 
-Visual reinforcement of the structure. Once you see the pattern, decoding UTF-8 by eye becomes possible for short sequences.
-
-</details>
-
-<details>
-<summary>**Can I produce a binary stream with no separators?**</summary>
-
-Yes — toggle "no separator" for a flat 0/1 stream. Useful for steganography or byte-alignment work.
+Look at the first two bits. A byte that starts with 10 continues a character; any other byte starts one. With one byte per line this is easy to see.
 
 </details>
 
 <details>
-<summary>**What if the binary stream has a wrong number of continuation bytes?**</summary>
+<summary><strong>Can I produce a binary stream with no separators?</strong></summary>
 
-The decoder reports the offending position and substitutes U+FFFD in lenient mode.
-
-</details>
-
-<details>
-<summary>**Are emoji always 4 bytes?**</summary>
-
-Most modern emoji yes (codepoints ≥ U+10000). Some older symbols (♥, ☀) are still in BMP and require only 3 bytes.
+Yes. Set the byte separator to None and leave the group size off, and you get one flat run of 0s and 1s.
 
 </details>
 
 <details>
-<summary>**Does this differ from "binary text" tools?**</summary>
+<summary><strong>What if the binary stream has a wrong number of continuation bytes?</strong></summary>
 
-It is one specific encoding (UTF-8). Other tools may default to plain ASCII or Latin-1; UTF-8 is the modern correct default for any Unicode-aware system.
+The decoder refuses it and says that the bytes are not valid UTF-8 text. It also checks that the number of bits is a multiple of 8.
+
+</details>
+
+<details>
+<summary><strong>Are emoji always 4 bytes?</strong></summary>
+
+Many are. Some older symbols (♥, ☀) need only 3 bytes, and emoji made of several parts, such as flags, need 8 or more.
+
+</details>
+
+<details>
+<summary><strong>How is this different from the Binary Text Converter?</strong></summary>
+
+For plain UTF-8 both give the same bits. This one can break the output into rows of 4, 8 or 16 bytes; the Binary Text Converter also offers Unicode code points and a separator of your own.
 
 </details>
 
 ## Tips
 
-- For teaching, run text through the colour-coded view — students grasp the pattern faster than reading the spec.
+- For teaching, set one byte per line and let students mark every line that starts with 10.
 - For nerd-aesthetic posters, no-separator binary fits more characters per line.
 - Round-trip via decode to verify your bit-stream is clean.
-- For steganography research, ensure the bit-stream is bit-aligned at the byte boundary — drift breaks decode.
-- Pair with the hex view for two complementary debug perspectives on the same bytes.
+- For steganography research, keep whole bytes: one lost bit shifts everything after it, and the text no longer decodes.
+- Need something shorter? The UTF-8 to Hex Converter shows the same bytes in two characters each.
 
 ## Try it now
 
-Open UTF-8 to Binary Converter at **[https://ztools.zaions.com/utf8-to-binary](https://ztools.zaions.com/utf8-to-binary)** to use the tool.
+Open UTF-8 to Binary Converter at <strong>[https://ztools.zaions.com/utf8-to-binary](https://ztools.zaions.com/utf8-to-binary)</strong> to use the tool.
 
 [Open the tool ↗](https://ztools.zaions.com/utf8-to-binary)
 
 ---
 
-*Last updated: 2026-05-05 · Author: The ZTools team · [Edit this page on GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/docs/tools/encoding/utf8-to-binary.mdx)*
+<small>Last updated: 2026-12-26 · Author: The ZTools team · [Edit this page on GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/docs/tools/encoding/utf8-to-binary.mdx)</small>

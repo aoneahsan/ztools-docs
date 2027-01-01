@@ -1,0 +1,127 @@
+---
+id: canonical-url-checker
+title: "Verificador de URL canônica: ausente, dupla ou errada"
+description: "Confira a tag canonical no HTML de uma página: ausente, duplicada, relativa, em HTTP, no body, com query ou hash, ou diferente do og:url e da página."
+sidebar_label: "Verificador de URL canônica"
+keywords:
+  - "canonical url checker"
+  - "canonical tag checker"
+  - "rel canonical validator"
+  - "canonical tag test"
+  - "canonical seo"
+  - "free canonical tool"
+last_update:
+  date: 2026-12-26
+  author: "Equipe do ZTools"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# Verificador de URL canônica
+
+Um verificador de URL canônica lê o `&lt;link rel="canonical"&gt;` de uma página e diz se está configurado corretamente. O Verificador de URL canônica do ZTools funciona com HTML que você cola ou com uma URL pública que ele busca depois do login. Procura um canonical ausente ou repetido, um endereço vazio ou relativo, HTTP em vez de HTTPS, uma tag colocada no body, query strings e fragmentos de hash, e compara o canonical com o `og:url` e com o endereço da própria página. Lê só o HTML: não abre o destino do canonical nem olha os cabeçalhos HTTP.
+
+<ToolCTA href="https://ztools.zaions.com/canonical-url-checker" toolName="Verificador de URL canônica" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"Toda página deve ter um canonical autorreferente?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"É uma boa prática — até páginas únicas ganham com um canonical autorreferente explícito, porque ele ajuda a evitar que duplicatas com parâmetros de URL (?utm_source=...) sejam tratadas como páginas separadas.\"}},{\"@type\":\"Question\",\"name\":\"O que é uma “cadeia de canonicals” e por que ela é ruim?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"É quando a página A tem B como canônica e B tem C. Isso dá aos buscadores instruções misturadas, e o Google pode escolher outro canonical por conta própria. Esta ferramenta lê uma página por vez, então, para seguir uma cadeia, confira A e depois o endereço que ela indica.\"}},{\"@type\":\"Question\",\"name\":\"O canonical pode apontar para outro domínio?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Sim — canonicals entre domínios são válidos e usados na republicação de conteúdo (a fonte original aponta para si mesma; o site que republica aponta para o original). Se você não republica, provavelmente é um erro. O verificador mostra os dois endereços quando o canonical difere da página, mas não julga o domínio.\"}},{\"@type\":\"Question\",\"name\":\"Por que o Google pode ignorar meu canonical?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Motivos comuns: o canonical aponta para um redirecionamento ou 404, cadeia de canonicals (A→B→C), sinais conflitantes (o canonical diz X, mas o sitemap e os links internos apontam para Y) ou diferença de qualidade (a página de destino do canonical é muito mais fraca que a de origem).\"}},{\"@type\":\"Question\",\"name\":\"O canonical deve usar URL absoluta ou relativa?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Sempre absoluta. O Google aceita as duas, conforme a especificação, mas recomenda as absolutas, porque um caminho relativo dá errado assim que a página também é servida de um domínio de testes ou por HTTP.\"}},{\"@type\":\"Question\",\"name\":\"Como canonical e `noindex` interagem?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"São sinais diferentes. canonical diz “indexe este conteúdo na URL X”. noindex diz “não indexe de jeito nenhum”. Não use os dois na mesma página — eles se contradizem; escolha um.\"}}]}"}</script>
+</head>
+
+## Casos de uso
+
+### Auditar os canonicals de um site antes de um grande esforço de SEO
+
+Separe uma amostra de 10-20 páginas representativas. Confirme que cada uma tem um canonical autorreferente (ou um que aponta de propósito para a página principal). Isso pega um framework que escreve o canonical errado em todas as páginas.
+
+### Descobrir por que uma página não está no índice
+
+Uma página sumiu do Google? Confira o canonical dela — muitas vezes ele aponta para outra página, que o Google indexou no lugar. A verificação “Autorreferente” mostra os dois endereços quando são diferentes.
+
+### Verificar se URLs paginadas, filtradas ou ordenadas têm o canonical certo
+
+Variantes ordenadas e filtradas (`?sort=newest`, `?color=red`) em geral devem apontar para a URL principal, enquanto o Google aconselha dar a cada página de uma lista paginada (`?page=2`) seu próprio canonical. Passe várias pelo verificador para confirmar.
+
+### Confirmar que a migração para HTTPS não deixou canonicals em HTTP
+
+Depois de migrar para HTTPS, cada página HTTP deve redirecionar para HTTPS E o canonical de cada página HTTPS deve ser a URL HTTPS (não a HTTP). O verificador avisa sempre que um canonical ainda usa HTTP.
+
+## Como funciona
+
+1. <strong>Cole o HTML ou busque uma URL</strong> — Cole o código-fonte da página ou digite um endereço público. A busca passa pelo nosso servidor e exige um login gratuito.
+2. <strong>Se colou o HTML, informe o endereço da página</strong> — Em Configurações avançadas, digite a URL da página para a ferramenta resolver um canonical relativo e conferir se ele aponta de volta para a página. Uma página buscada já preenche isso sozinha.
+3. <strong>A tag canonical é conferida</strong> — Existe exatamente uma, ela tem endereço, é absoluta, é HTTPS, está no `&lt;head&gt;` e não tem query strings nem fragmentos `#`?
+4. <strong>Ela é comparada com o og:url e com a página</strong> — Uma diferença com o `og:url` gera um aviso. Um canonical que indica outra página aparece como informação, porque pode ser intencional. Até uma barra no final é relatada.
+5. <strong>Leia as notas e copie o relatório</strong> — Cada verificação tem uma frase que diz o que está errado e o que fazer. Se não houver canonical, mas houver um `og:url`, esse endereço é oferecido como ponto de partida.
+
+## Exemplos
+
+<p><strong>Entrada:</strong> <bdi lang="en" dir="ltr" translate="no">{"Fetched page https://example.com/blog/post with a canonical and og:url of the same address"}</bdi></p>
+
+<p><strong>Saída:</strong> <bdi lang="en" dir="ltr" translate="no">{"8 passed, 0 failed, 0 warnings: one canonical, absolute, HTTPS, in the head, matches og:url, self-referencing, no query string."}</bdi></p>
+
+---
+
+<p><strong>Entrada:</strong> <bdi lang="en" dir="ltr" translate="no">{"Fetched page https://example.com/page?utm_source=email, canonical and og:url https://example.com/page"}</bdi></p>
+
+<p><strong>Saída:</strong> <bdi lang="en" dir="ltr" translate="no">{"7 passed, 0 failed, 0 warnings. Self-referencing shows as information: the canonical points to a different URL than this page, which is right for a tracking link."}</bdi></p>
+
+## Perguntas frequentes
+
+<details>
+<summary><strong>Toda página deve ter um canonical autorreferente?</strong></summary>
+
+É uma boa prática — até páginas únicas ganham com um canonical autorreferente explícito, porque ele ajuda a evitar que duplicatas com parâmetros de URL (`?utm_source=...`) sejam tratadas como páginas separadas.
+
+</details>
+
+<details>
+<summary><strong>O que é uma “cadeia de canonicals” e por que ela é ruim?</strong></summary>
+
+É quando a página A tem B como canônica e B tem C. Isso dá aos buscadores instruções misturadas, e o Google pode escolher outro canonical por conta própria. Esta ferramenta lê uma página por vez, então, para seguir uma cadeia, confira A e depois o endereço que ela indica.
+
+</details>
+
+<details>
+<summary><strong>O canonical pode apontar para outro domínio?</strong></summary>
+
+Sim — canonicals entre domínios são válidos e usados na republicação de conteúdo (a fonte original aponta para si mesma; o site que republica aponta para o original). Se você não republica, provavelmente é um erro. O verificador mostra os dois endereços quando o canonical difere da página, mas não julga o domínio.
+
+</details>
+
+<details>
+<summary><strong>Por que o Google pode ignorar meu canonical?</strong></summary>
+
+Motivos comuns: o canonical aponta para um redirecionamento ou 404, cadeia de canonicals (A→B→C), sinais conflitantes (o canonical diz X, mas o sitemap e os links internos apontam para Y) ou diferença de qualidade (a página de destino do canonical é muito mais fraca que a de origem).
+
+</details>
+
+<details>
+<summary><strong>O canonical deve usar URL absoluta ou relativa?</strong></summary>
+
+Sempre absoluta. O Google aceita as duas, conforme a especificação, mas recomenda as absolutas, porque um caminho relativo dá errado assim que a página também é servida de um domínio de testes ou por HTTP.
+
+</details>
+
+<details>
+<summary><strong>Como canonical e `noindex` interagem?</strong></summary>
+
+São sinais diferentes. `canonical` diz “indexe este conteúdo na URL X”. `noindex` diz “não indexe de jeito nenhum”. Não use os dois na mesma página — eles se contradizem; escolha um.
+
+</details>
+
+## Dicas
+
+- Emita canonicals absolutos e autorreferentes como padrão em todas as páginas.
+- Com parâmetros de URL, aponte todas as variantes para a URL limpa.
+- Depois de mudar modelos no CMS, separe 10-20 URLs para confirmar que os canonicals continuam saindo certos.
+- Na migração para HTTPS, audite os canonicals como uma tarefa própria depois da migração.
+
+## Testar agora
+
+Abra Verificador de URL canônica em <strong>[https://ztools.zaions.com/pt-BR/canonical-url-checker](https://ztools.zaions.com/pt-BR/canonical-url-checker)</strong> para usar a ferramenta.
+
+[Abrir a ferramenta ↗](https://ztools.zaions.com/pt-BR/canonical-url-checker)
+
+---
+
+<small>Última atualização: 2026-12-26 · Autoria: Equipe do ZTools · [Editar esta página no GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/pt-BR/docusaurus-plugin-content-docs/current/tools/seo/canonical-url-checker.mdx)</small>

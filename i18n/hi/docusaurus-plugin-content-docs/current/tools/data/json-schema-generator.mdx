@@ -1,0 +1,128 @@
+---
+id: json-schema-generator
+title: "JSON Schema जनरेटर — नमूना डेटा से स्कीमा बनाएँ"
+description: "किसी भी JSON नमूने से JSON Schema बनाएँ। प्रकार, ज़रूरी फ़ील्ड और ईमेल और तारीख़ जैसे फ़ॉर्मैट पहचानता है। Draft 7, 2020-12 और Draft 4 के लिए।"
+sidebar_label: "JSON Schema जनरेटर"
+keywords:
+  - "json schema generator"
+  - "infer json schema"
+  - "json to schema"
+  - "json schema draft 2020-12"
+  - "json schema from sample"
+  - "free json schema tool"
+  - "json to json schema"
+last_update:
+  date: 2026-12-27
+  author: "ZTools टीम"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# JSON Schema जनरेटर
+
+JSON Schema जनरेटर JSON का नमूना पढ़कर उससे मेल खाता JSON Schema लिखता है — डेटा की बनावट का औपचारिक ब्योरा, जो चलते समय की जाँच, API के दस्तावेज़ और कोड बनाने में काम आता है। ZTools का JSON Schema जनरेटर प्रकार, ज़रूरी और वैकल्पिक फ़ील्ड (जो कुंजी ऐरे के कुछ ऑब्जेक्ट में न हो, वह वैकल्पिक है) और फ़ॉर्मैट के इशारे (`date-time`, `date`, `email`, `uuid`, `uri` और IP पते, सीधे टेक्स्ट से) पहचानता है। आउटपुट पर Draft 7 (डिफ़ॉल्ट), Draft 2020-12 (सबसे नया) या Draft 4 (पुराना) लिखा जा सकता है।
+
+<ToolCTA href="https://ztools.zaions.com/tools/json-schema-generator" toolName="JSON Schema जनरेटर" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"टूल कैसे तय करता है कि कौन-से फ़ील्ड ज़रूरी हैं?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"कुंजी तब ज़रूरी है जब एक ही ऐरे के हर ऑब्जेक्ट में हो। अकेले ऑब्जेक्ट में इसका मतलब उसकी सारी कुंजियाँ हैं, इसलिए कुछ फ़ील्ड वैकल्पिक हों, तो रिकॉर्ड का ऐरे पेस्ट करें। जिस कुंजी का मान null हो, वह भी मौजूद मानी जाती है।\"}},{\"@type\":\"Question\",\"name\":\"JSON Schema के ड्राफ़्ट में क्या फ़र्क़ है?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Draft 4 पुराना है (2013); Draft 7 (2018) ज़्यादातर जाँचने वाले टूल में चलता है, Ajv में भी; Draft 2020-12 मौजूदा है और OpenAPI 3.1 यही लेता है। यहाँ बने स्कीमा में बुनियादी कीवर्ड होते हैं, जिनका मतलब तीनों में एक है, इसलिए वही ड्राफ़्ट चुनें जो आपका जाँचने वाला टूल माँगता हो।\"}},{\"@type\":\"Question\",\"name\":\"क्या बना हुआ स्कीमा जाँच में इस्तेमाल हो सकता है?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"हाँ — उसे Ajv (Node.js / ब्राउज़र), Python के jsonschema, Go के xeipuuv/gojsonschema, या JSON Schema जाँचने वाले किसी भी टूल को दें। Ajv में ajv-formats पैकेज जोड़ें, ताकि format की भी जाँच हो।\"}},{\"@type\":\"Question\",\"name\":\"क्या अंदर के ऑब्जेक्ट और ऐरे चलते हैं?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"हाँ — हर परत तक। अंदर के ऑब्जेक्ट से अंदर के properties ब्लॉक बनते हैं; ऐरे के सारे आइटम मिलकर एक items बनते हैं। ख़ाली ऐरे से items: {} मिलता है, जिसमें कुछ भी चल जाता है।\"}},{\"@type\":\"Question\",\"name\":\"एक मान के एक से ज़्यादा प्रकार हों, तो?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"प्रकार साथ-साथ लिखे जाते हैं। [1, \\\"a\\\", true] से \\\"type\\\": [\\\"string\\\", \\\"integer\\\", \\\"boolean\\\"] मिलता है, और जो फ़ील्ड कभी-कभी null हो उससे [\\\"integer\\\", \\\"null\\\"]। टूल anyOf, oneOf या enum नहीं लिखता।\"}},{\"@type\":\"Question\",\"name\":\"क्या स्कीमा चलते समय की हर गड़बड़ पकड़ेगा?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"वह बनावट और प्रकार की गड़बड़ पकड़ता है, मतलब की शर्तें नहीं (जैसे \\\"यह संख्या धनात्मक हो\\\", \\\"यह स्ट्रिंग ≤ 50 अक्षर की हो\\\")। वे बनाने के बाद हाथ से जोड़ें।\"}}]}"}</script>
+</head>
+
+## कहाँ काम आता है
+
+### API के जवाबों की चलते समय जाँच के लिए स्कीमा बनाना
+
+API का नमूना जवाब पेस्ट करें, JSON Schema पाएँ, और उसे Ajv जैसे जाँचने वाले टूल में लगाएँ। API की बनावट बदले, तो तीन स्क्रीन बाद की किसी अजीब गड़बड़ की जगह सीधे साफ़ ग़लती दिखती है।
+
+### मौजूदा API के लिए OpenAPI का ब्योरा बनाना
+
+OpenAPI 3.1 अनुरोध और जवाब की बनावट के लिए JSON Schema 2020-12 लेता है। नमूना पेलोड से स्कीमा बनाएँ, `$schema` वाली लाइन हटाएँ और उसे `components` में रखें। OpenAPI 3.0 का अपना रूप है, इसलिए वहाँ `["string", "null"]` जैसी प्रकारों की सूची को `nullable: true` बनाना पड़ता है।
+
+### पेचीदा JSON फ़ाइल फ़ॉर्मैट समझाना
+
+अच्छे नामों वाला JSON Schema किसी JSON फ़ाइल फ़ॉर्मैट का सबसे सटीक दस्तावेज़ है। असली उदाहरण से बनाएँ, विवरण सुधारें, और अपने ब्योरे के रूप में दें — इंसान भी पढ़ लें और टूल भी।
+
+### कोड बनाना: किसी भी भाषा में प्रकारों वाले क्लाइंट
+
+JSON Schema `quicktype` का इनपुट है (TypeScript, Go, Java, C#, Python, Rust, ...)। स्कीमा यहाँ बनाएँ, quicktype चलाएँ, और आपकी टीम की हर भाषा में प्रकारों वाले क्लाइंट मिल जाते हैं।
+
+## यह कैसे काम करता है
+
+1. <strong>एक JSON नमूना पेस्ट करें</strong> — JSON का एक मान। कई रिकॉर्ड देने हों, तो उन्हें ऐरे में रखें: टूल इसी से जानता है कि कौन-से फ़ील्ड वैकल्पिक हैं। ग़लती लाइन और कॉलम के साथ दिखती है।
+2. <strong>ड्राफ़्ट चुनें</strong> — Draft 7 (डिफ़ॉल्ट), 2020-12 (सबसे नया) या Draft 4 (पुराना)। इससे `$schema` वाली लाइन बदलती है; कीवर्ड वही रहते हैं, बस Draft 4 में `examples` नहीं है और उसमें वह नहीं जोड़ा जाता।
+3. <strong>विकल्प तय करें</strong> — उन्नत सेटिंग में: ज़रूरी फ़ील्ड लिखें और स्ट्रिंग के फ़ॉर्मैट पहचानें (दोनों चालू), `additionalProperties: false` से ऑब्जेक्ट बंद करें, नमूने के मान `examples` में जोड़ें, या स्कीमा एक लाइन में लिखें।
+4. <strong>स्कीमा लिखते-लिखते पढ़ें</strong> — टूल पूरे JSON से गुज़रकर हर मान को एक प्रकार देता है। पूरी संख्याएँ `integer` बनती हैं, बाकी `number`। ऐरे के आइटम मिलकर एक `items` स्कीमा बनते हैं।
+5. <strong>देखें और सुधारें</strong> — स्कीमा कॉपी करें या `schema.json` के नाम से डाउनलोड करें, और लोग उसे पढ़ेंगे तो `title` और `description` हाथ से जोड़ें।
+
+## उदाहरण
+
+<p><strong>इनपुट:</strong> <bdi lang="en" dir="ltr" translate="no">{"{ \"id\": 1, \"name\": \"Ahsan\", \"email\": \"a@b.com\" }"}</bdi></p>
+
+<p><strong>आउटपुट:</strong> <bdi lang="en" dir="ltr" translate="no">{"{\"$schema\":\"http://json-schema.org/draft-07/schema#\",\"type\":\"object\",\"properties\":{\"id\":{\"type\":\"integer\"},\"name\":{\"type\":\"string\"},\"email\":{\"type\":\"string\",\"format\":\"email\"}},\"required\":[\"id\",\"name\",\"email\"]}"}</bdi></p>
+
+---
+
+<p><strong>इनपुट:</strong> <bdi lang="en" dir="ltr" translate="no">{"[{\"x\":1,\"y\":2}, {\"x\":3}]"}</bdi></p>
+
+<p><strong>आउटपुट:</strong> <bdi lang="en" dir="ltr" translate="no">{"{\"$schema\":\"http://json-schema.org/draft-07/schema#\",\"type\":\"array\",\"items\":{\"type\":\"object\",\"properties\":{\"x\":{\"type\":\"integer\"},\"y\":{\"type\":\"integer\"}},\"required\":[\"x\"]}}"}</bdi></p>
+
+## अक्सर पूछे जाने वाले सवाल
+
+<details>
+<summary><strong>टूल कैसे तय करता है कि कौन-से फ़ील्ड ज़रूरी हैं?</strong></summary>
+
+कुंजी तब ज़रूरी है जब एक ही ऐरे के हर ऑब्जेक्ट में हो। अकेले ऑब्जेक्ट में इसका मतलब उसकी सारी कुंजियाँ हैं, इसलिए कुछ फ़ील्ड वैकल्पिक हों, तो रिकॉर्ड का ऐरे पेस्ट करें। जिस कुंजी का मान `null` हो, वह भी मौजूद मानी जाती है।
+
+</details>
+
+<details>
+<summary><strong>JSON Schema के ड्राफ़्ट में क्या फ़र्क़ है?</strong></summary>
+
+Draft 4 पुराना है (2013); Draft 7 (2018) ज़्यादातर जाँचने वाले टूल में चलता है, Ajv में भी; Draft 2020-12 मौजूदा है और OpenAPI 3.1 यही लेता है। यहाँ बने स्कीमा में बुनियादी कीवर्ड होते हैं, जिनका मतलब तीनों में एक है, इसलिए वही ड्राफ़्ट चुनें जो आपका जाँचने वाला टूल माँगता हो।
+
+</details>
+
+<details>
+<summary><strong>क्या बना हुआ स्कीमा जाँच में इस्तेमाल हो सकता है?</strong></summary>
+
+हाँ — उसे Ajv (Node.js / ब्राउज़र), Python के `jsonschema`, Go के `xeipuuv/gojsonschema`, या JSON Schema जाँचने वाले किसी भी टूल को दें। Ajv में `ajv-formats` पैकेज जोड़ें, ताकि `format` की भी जाँच हो।
+
+</details>
+
+<details>
+<summary><strong>क्या अंदर के ऑब्जेक्ट और ऐरे चलते हैं?</strong></summary>
+
+हाँ — हर परत तक। अंदर के ऑब्जेक्ट से अंदर के `properties` ब्लॉक बनते हैं; ऐरे के सारे आइटम मिलकर एक `items` बनते हैं। ख़ाली ऐरे से `items: \{\}` मिलता है, जिसमें कुछ भी चल जाता है।
+
+</details>
+
+<details>
+<summary><strong>एक मान के एक से ज़्यादा प्रकार हों, तो?</strong></summary>
+
+प्रकार साथ-साथ लिखे जाते हैं। `[1, "a", true]` से `"type": ["string", "integer", "boolean"]` मिलता है, और जो फ़ील्ड कभी-कभी null हो उससे `["integer", "null"]`। टूल `anyOf`, `oneOf` या `enum` नहीं लिखता।
+
+</details>
+
+<details>
+<summary><strong>क्या स्कीमा चलते समय की हर गड़बड़ पकड़ेगा?</strong></summary>
+
+वह बनावट और प्रकार की गड़बड़ पकड़ता है, मतलब की शर्तें नहीं (जैसे "यह संख्या धनात्मक हो", "यह स्ट्रिंग ≤ 50 अक्षर की हो")। वे बनाने के बाद हाथ से जोड़ें।
+
+</details>
+
+## सुझाव
+
+- कई असली रिकॉर्ड एक ऐरे में रखें, ताकि टूल ज़रूरी और वैकल्पिक फ़ील्ड अलग कर सके।
+- बनाने के बाद हर फ़ील्ड में `title` और `description` जोड़ें — स्कीमा ख़ुद दस्तावेज़ बन जाता है।
+- JavaScript/TypeScript प्रोजेक्ट में चलते समय की जाँच के लिए साथ में Ajv लें।
+- सबसे पक्के नियम चाहिए, तो मतलब की शर्तें (minimum, maximum, pattern, enum) हाथ से लिखें। नमूना उन्हें नहीं दिखा सकता।
+
+## अभी आज़माएँ
+
+टूल इस्तेमाल करने के लिए "JSON Schema जनरेटर" को <strong>[https://ztools.zaions.com/hi/tools/json-schema-generator](https://ztools.zaions.com/hi/tools/json-schema-generator)</strong> पर खोलें।
+
+[टूल खोलें ↗](https://ztools.zaions.com/hi/tools/json-schema-generator)
+
+---
+
+<small>पिछला अपडेट: 2026-12-27 · लेखक: ZTools टीम · [इस पेज को GitHub पर बदलें](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/hi/docusaurus-plugin-content-docs/current/tools/data/json-schema-generator.mdx)</small>

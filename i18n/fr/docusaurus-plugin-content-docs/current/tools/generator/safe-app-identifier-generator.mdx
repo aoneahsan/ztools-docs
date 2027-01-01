@@ -1,0 +1,117 @@
+---
+id: safe-app-identifier-generator
+title: "Générateur d’identifiants d’application sûrs : DNS inversé"
+description: "À partir d’un nom et d’un domaine, obtenez un nom de package Android et un bundle ID iOS valides, comme com.acmecorp.mycoolapp. Les règles des deux sont vérifiées."
+sidebar_label: "Générateur d’identifiants d’application sûrs"
+keywords:
+  - "app identifier generator"
+  - "bundle id generator"
+  - "android package name generator"
+  - "reverse dns app id"
+  - "capacitor app id"
+last_update:
+  date: 2026-12-27
+  author: "L’équipe ZTools"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# Générateur d’identifiants d’application sûrs
+
+Un identifiant d’application (nom de package ou bundle ID) est une chaîne en DNS inversé qui désigne une application et une seule, comme `com.company.appname`. Android et iOS emploient tous deux ce format, avec des règles différentes. Sur Android, chaque partie doit commencer par une lettre, les traits d’union sont interdits, et les mots de Java comme `class` aussi ; sur iOS, les traits d’union passent, pas les tirets bas. Le Générateur d’identifiants d’application sûrs de ZTools prend le nom de votre application et un domaine, écrit un identifiant par plateforme et vérifie les deux selon ces règles. Il contrôle seulement le format, pas si un nom est déjà pris.
+
+<ToolCTA href="https://ztools.zaions.com/safe-app-identifier-generator" toolName="Générateur d’identifiants d’application sûrs" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"Puis-je changer l’identifiant après la publication ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Non. Une fois l’application sortie avec l’identifiant com.x.y, un autre identifiant en fait une autre application : les utilisateurs actuels ne la reçoivent pas en mise à jour, et ses notes et installations repartent de zéro.\"}},{\"@type\":\"Question\",\"name\":\"Et les traits d’union ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Android les interdit dans un nom de package ; iOS les accepte. L’outil les laisse donc de côté dans le nom Android et les place entre les mots dans celui d’iOS.\"}},{\"@type\":\"Question\",\"name\":\"Comment réserver un nom ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Sur Google Play, la première application envoyée sous un nom de package le garde. Chez Apple, vous enregistrez le bundle ID dans votre compte de développeur. Partez d’un domaine qui vous appartient : personne d’autre n’aura de raison de prendre le même.\"}},{\"@type\":\"Question\",\"name\":\"Et la confidentialité ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Tout se fait dans le navigateur.\"}}]}"}</script>
+</head>
+
+## Cas d’utilisation
+
+### Choisir l’identifiant d’un nouveau projet
+
+Les projets Capacitor, Flutter et React Native en demandent tous un. Tapez le nom de l’application et votre domaine, et copiez un identifiant déjà en bonne forme.
+
+### Corriger un nom aux caractères gênants
+
+« Café Finder » devient `cafefinder`, et « 2048 Game » devient `a2048game` sur Android, où une partie ne peut pas commencer par un chiffre.
+
+### Fixer l’identifiant avant le lancement
+
+Une fois l’application publiée, son identifiant ne change plus : un nouveau, c’est une nouvelle application. La liste des autres possibilités vous donne quelques formes à comparer d’abord.
+
+### Garder Android et iOS assortis
+
+Les deux identifiants viennent du même nom et du même domaine, côte à côte : vos deux applications n’auront pas des noms sans rapport.
+
+## Comment ça marche
+
+1. <strong>Tapez le nom de l’application et le domaine</strong> : N’importe quel nom convient, avec un domaine qui vous appartient, comme acmecorp.com. Vous pouvez coller une adresse web entière ; https://, www et le chemin sont retirés.
+2. <strong>Lisez les identifiants</strong> : Le domaine est retourné (acmecorp.com devient com.acmecorp) et le nom de l’application ajouté en minuscules. Chaque résultat est marqué « Valide » ou « Non valide », avec la raison.
+3. <strong>Ajustez la forme</strong> : Les paramètres avancés peuvent mettre des tirets bas entre les mots sur Android, ajouter « app » à la fin, ou n’afficher qu’une plateforme.
+4. <strong>Copiez ou téléchargez</strong> : Copiez l’un des identifiants, touchez une autre possibilité pour la copier, ou téléchargez les deux sous app-identifiers.txt.
+
+## Exemples
+
+<p><strong>Saisie :</strong> <bdi lang="en" dir="ltr" translate="no">{"app \"My Cool App\", domain \"acmecorp.com\""}</bdi></p>
+
+<p><strong>Résultat :</strong> <bdi lang="en" dir="ltr" translate="no">{"Android: com.acmecorp.mycoolapp. iOS: com.acmecorp.my-cool-app."}</bdi></p>
+
+---
+
+<p><strong>Saisie :</strong> <bdi lang="en" dir="ltr" translate="no">{"app \"Privacy Tool 2\", domain \"z-tools.io\""}</bdi></p>
+
+<p><strong>Résultat :</strong> <bdi lang="en" dir="ltr" translate="no">{"Android: io.ztools.privacytool2, with the hyphen dropped. iOS: io.z-tools.privacy-tool-2, with it kept."}</bdi></p>
+
+---
+
+<p><strong>Saisie :</strong> <bdi lang="en" dir="ltr" translate="no">{"app \"Class\", domain \"acmecorp.com\""}</bdi></p>
+
+<p><strong>Résultat :</strong> <bdi lang="en" dir="ltr" translate="no">{"Android: com.acmecorp.class_app, because class is a Java reserved word. iOS: com.acmecorp.class."}</bdi></p>
+
+## Questions fréquentes
+
+<details>
+<summary><strong>Puis-je changer l’identifiant après la publication ?</strong></summary>
+
+Non. Une fois l’application sortie avec l’identifiant com.x.y, un autre identifiant en fait une autre application : les utilisateurs actuels ne la reçoivent pas en mise à jour, et ses notes et installations repartent de zéro.
+
+</details>
+
+<details>
+<summary><strong>Et les traits d’union ?</strong></summary>
+
+Android les interdit dans un nom de package ; iOS les accepte. L’outil les laisse donc de côté dans le nom Android et les place entre les mots dans celui d’iOS.
+
+</details>
+
+<details>
+<summary><strong>Comment réserver un nom ?</strong></summary>
+
+Sur Google Play, la première application envoyée sous un nom de package le garde. Chez Apple, vous enregistrez le bundle ID dans votre compte de développeur. Partez d’un domaine qui vous appartient : personne d’autre n’aura de raison de prendre le même.
+
+</details>
+
+<details>
+<summary><strong>Et la confidentialité ?</strong></summary>
+
+Tout se fait dans le navigateur.
+
+</details>
+
+## Astuces
+
+- Prenez pour préfixe un domaine qui vous appartient. C’est le moyen le plus simple d’éviter un conflit.
+- Faites court. Vous le taperez dans des consoles, des fichiers de configuration et des commandes pendant des années.
+- Si le domaine reste vide, l’outil met com.example. Le nom Android est alors marqué « Non valide », car Google Play le refuse : entrez votre propre domaine.
+- Il vous faut le même identifiant sur les deux plateformes ? Prenez la forme Android sans tirets bas ; elle est valable aussi sur iOS.
+
+## Essayer maintenant
+
+Ouvrez Générateur d’identifiants d’application sûrs sur <strong>[https://ztools.zaions.com/fr/safe-app-identifier-generator](https://ztools.zaions.com/fr/safe-app-identifier-generator)</strong> pour utiliser l’outil.
+
+[Ouvrir l’outil ↗](https://ztools.zaions.com/fr/safe-app-identifier-generator)
+
+---
+
+<small>Dernière mise à jour : 2026-12-27 · Auteur : L’équipe ZTools · [Modifier cette page sur GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/fr/docusaurus-plugin-content-docs/current/tools/generator/safe-app-identifier-generator.mdx)</small>

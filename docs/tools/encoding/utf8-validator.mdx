@@ -1,24 +1,24 @@
 ---
 id: utf8-validator
 title: "UTF-8 Validator — Check Encoding, Free Online"
-description: "Validate UTF-8 encoding of text or hex bytes. Detect invalid sequences, BOM, mixed encodings. Paste hex or upload a file to find the byte that breaks it."
+description: "Validate UTF-8 encoding of text, hex or escaped bytes. Detect invalid sequences and a BOM, and see the exact byte that breaks it, with the reason."
 sidebar_label: "UTF-8 Validator"
 keywords:
   - "utf-8 validator online"
   - "check utf8 encoding"
   - "detect mojibake"
   - "utf8 byte validator"
-  - "encoding checker"
+  - "utf-8 bom check"
 last_update:
-  date: 2026-05-06
-  author: The ZTools team
+  date: 2026-12-26
+  author: "The ZTools team"
 ---
 
 import ToolCTA from '@site/src/components/ToolCTA';
 
 # UTF-8 Validator
 
-UTF-8 is the dominant text encoding on the modern web — backwards-compatible with ASCII, supports all Unicode characters, variable-width (1-4 bytes per code point). Invalid UTF-8 sequences cause "mojibake" (garbled text) when interpreted with a different encoding, or outright errors in strict parsers (Python, Rust, JSON parsers). The ZTools UTF-8 Validator checks input bytes (paste hex or upload binary) for valid UTF-8 sequencing, flags invalid bytes, detects byte-order marks, and identifies likely alternative encodings (Latin-1, Windows-1252, GB2312).
+UTF-8 is the dominant text encoding on the modern web — backwards-compatible with ASCII, supports all Unicode characters, variable-width (1-4 bytes per code point). Bytes read with the wrong encoding turn into "mojibake" (garbled text), and invalid UTF-8 causes outright errors in strict parsers (Python, Rust, JSON parsers). The ZTools UTF-8 Validator checks text, hex bytes or escaped bytes such as \\xC3\\xA9 for valid UTF-8 sequencing, points to the first invalid byte and says why, and detects a byte-order mark.
 
 <ToolCTA href="https://ztools.zaions.com/utf8-validator" toolName="UTF-8 Validator" kind="browser" />
 
@@ -26,70 +26,70 @@ UTF-8 is the dominant text encoding on the modern web — backwards-compatible w
 
 ### Debug "mojibake" in scraped text
 
-Text shows "Ã©" instead of "é". Validator reveals the bytes are valid UTF-8 but were decoded as Latin-1.
+Text shows "Ã©" instead of "é". Paste it and the byte view reads C3 83 C2 A9: valid UTF-8, but encoded twice, since é alone is C3 A9.
 
-### Validate user uploads
+### Check bytes from a failed import
 
-CSV upload with mixed encodings. Validator detects which rows have invalid UTF-8.
+An import stops on a bad character. Copy the bytes around it from a hex viewer, choose Hex, and see which byte breaks the rule.
 
 ### Check for BOM (Byte Order Mark)
 
-Some tools add a UTF-8 BOM (0xEF 0xBB 0xBF). Most parsers handle it; some choke. Validator flags it.
+Some tools add a UTF-8 BOM (0xEF 0xBB 0xBF). Most parsers handle it; some choke. Validator shows whether one is there.
 
-### Verify a binary file is text
+### Check whether bytes are text
 
-Random binary won't parse as valid UTF-8. Validator confirms or refutes.
+Random binary rarely passes as valid UTF-8. Paste a stretch of it as hex: an error near the start suggests it is not UTF-8 text.
 
 ## How it works
 
-1. **Paste text or hex bytes** — Auto-detect: if hex chars only, treat as bytes; otherwise treat as already-decoded text.
-2. **Validate** — Walk bytes. UTF-8 rules: ASCII (0xxxxxxx), 2-byte (110xxxxx 10xxxxxx), 3-byte, 4-byte. Each continuation byte starts with 10.
-3. **Flag issues** — Invalid lead bytes, missing continuation bytes, overlong encodings, invalid surrogates.
-4. **Display** — Valid: ✓ + decoded text. Invalid: byte position + suggested encoding (often Latin-1 / Windows-1252).
+1. <strong>Enter text or bytes</strong> — Text is the default. For bytes, choose Hex or \\xNN under "Interpret input as" in Advanced settings, or click an example.
+2. <strong>Validate</strong> — Walk bytes. UTF-8 rules: ASCII (0xxxxxxx), 2-byte (110xxxxx 10xxxxxx), 3-byte, 4-byte. Each continuation byte starts with 10.
+3. <strong>Flag issues</strong> — Invalid lead bytes, missing or wrong continuation bytes, overlong encodings, surrogates, and values above U+10FFFF.
+4. <strong>Display</strong> — Valid: byte and code point counts, plus the first 48 characters with their bytes. Invalid: byte position + reason. "Copy report" gives a text summary.
 
 ## Examples
 
-**Input:** Hex "C3 A9" (é in UTF-8)
+<strong>Input:</strong> Hex "C3 A9" (é in UTF-8)
 
-**Output:** Valid. Decodes to "é".
-
----
-
-**Input:** Hex "E9" (é in Latin-1)
-
-**Output:** Invalid UTF-8 (orphan continuation byte). Likely Latin-1 / Windows-1252.
+<strong>Output:</strong> Valid. 2 bytes, 1 code point: "é" (U+00E9).
 
 ---
 
-**Input:** Hex "EF BB BF E2 9C 93"
+<strong>Input:</strong> Hex "E9" (é in Latin-1)
 
-**Output:** Valid UTF-8 with BOM (EF BB BF) prefix. Decodes to "✓".
+<strong>Output:</strong> Invalid UTF-8: E9 starts a 3-byte sequence, and the input ends before the other two bytes. A lone E9 often means Latin-1 / Windows-1252.
+
+---
+
+<strong>Input:</strong> Hex "EF BB BF E2 9C 93"
+
+<strong>Output:</strong> Valid UTF-8 with BOM (EF BB BF) prefix. The breakdown shows the BOM, then "✓".
 
 ## Frequently asked questions
 
 <details>
-<summary>**What's mojibake?**</summary>
+<summary><strong>What's mojibake?</strong></summary>
 
-Garbled text caused by encoding/decoding mismatches. "Ã©" is "é" decoded as Latin-1 then re-encoded as UTF-8. Validator helps trace the chain.
-
-</details>
-
-<details>
-<summary>**BOM — should I keep it?**</summary>
-
-For UTF-8, BOM is optional and most modern parsers handle it. Some (Python's csv module) don't. Strip if unsure.
+Garbled text caused by encoding/decoding mismatches. "Ã©" is what the two UTF-8 bytes of "é" look like when they are read as Latin-1. The byte view helps you see what happened.
 
 </details>
 
 <details>
-<summary>**Overlong encoding?**</summary>
+<summary><strong>BOM — should I keep it?</strong></summary>
 
-Older UTF-8 spec allowed encoding ASCII as multi-byte (e.g. 0x2F as C0 AF). Modern strict UTF-8 forbids — security risk (path traversal). Validator flags.
+For UTF-8, BOM is optional and most modern parsers handle it. Some don't: Python keeps it in the first column name of a CSV unless you open the file as utf-8-sig. Strip if unsure.
 
 </details>
 
 <details>
-<summary>**Privacy?**</summary>
+<summary><strong>Overlong encoding?</strong></summary>
+
+Writing a character in more bytes than it needs, e.g. "/" (0x2F) as C0 AF. Some early decoders accepted it, which let attackers slip past path checks. The standard forbids it, and the validator flags it.
+
+</details>
+
+<details>
+<summary><strong>Privacy?</strong></summary>
 
 All in browser.
 
@@ -97,17 +97,17 @@ All in browser.
 
 ## Tips
 
-- For "mojibake" debugging, the chain is usually: source encoding → mis-decoded as X → re-encoded as Y. Validator helps identify each step.
-- Always strip BOM when concatenating UTF-8 files — multiple BOMs in one file confuse parsers.
+- For "mojibake" debugging, the chain is usually: source encoding → mis-decoded as X → re-encoded as Y. Comparing the bytes with those of the right character shows which step went wrong.
+- Always strip BOM when concatenating UTF-8 files — a BOM in the middle of a file stays there as an invisible character.
 - For user uploads, validate before processing. Reject invalid UTF-8 at the boundary, not deep in the pipeline.
-- For round-trip safety, use modern strict UTF-8 (no overlong, no surrogates) — the modern spec.
+- For round-trip safety, use a strict UTF-8 decoder (no overlong forms, no surrogates), as RFC 3629 requires.
 
 ## Try it now
 
-Open UTF-8 Validator at **[https://ztools.zaions.com/utf8-validator](https://ztools.zaions.com/utf8-validator)** to use the tool.
+Open UTF-8 Validator at <strong>[https://ztools.zaions.com/utf8-validator](https://ztools.zaions.com/utf8-validator)</strong> to use the tool.
 
 [Open the tool ↗](https://ztools.zaions.com/utf8-validator)
 
 ---
 
-*Last updated: 2026-05-06 · Author: The ZTools team · [Edit this page on GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/docs/tools/encoding/utf8-validator.mdx)*
+<small>Last updated: 2026-12-26 · Author: The ZTools team · [Edit this page on GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/docs/tools/encoding/utf8-validator.mdx)</small>

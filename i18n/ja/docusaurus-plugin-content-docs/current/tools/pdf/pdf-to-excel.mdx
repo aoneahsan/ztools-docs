@@ -1,0 +1,128 @@
+---
+id: pdf-to-excel
+title: "PDF→Excel 変換 — 表を XLSX に取り出す"
+description: "PDF の表を、編集できる Excel（.xlsx）のシートに変えます。行と列は文字の配置から見つけ、プレビューと列の設定付き。透かしなし。"
+sidebar_label: "PDF→Excel 変換"
+keywords:
+  - "pdf to excel"
+  - "pdf to xlsx"
+  - "extract pdf tables"
+  - "pdf table converter"
+  - "pdf to spreadsheet"
+  - "free pdf to excel"
+  - "pdf data extractor"
+last_update:
+  date: 2026-12-27
+  author: "ZTools チーム"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# PDF→Excel 変換
+
+PDF から Excel への変換は、PDF の表のデータを取り出し、編集できる Microsoft Excel の `.xlsx` ブックとして組み立て直します。ZTools の「PDF→Excel 変換」は、`pdf.js` でテキストを座標と一緒に取り出し、行と列にそろえます。ページごとに 1 シートにするか、全ページを 1 シートにまとめるかを選べます。表だけでなくページのすべてのテキストを入れるので、余分な行をいくつか削除することになります。財務報告書、請求書、価格表など、ほとんどが表の PDF に向いています。
+
+<ToolCTA href="https://ztools.zaions.com/pdf-to-excel" toolName="PDF→Excel 変換" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"表はどれくらい正確に見つかりますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"列の間がはっきり空いている表で、いちばんうまくいきます。描かれた罫線ではなく文字の位置を見るので、結合したセル、折り返した文字、表の上の見出しは手直しが必要なことがあります。1 ページの列は 40 までです。\"}},{\"@type\":\"Question\",\"name\":\"PDF はアップロードされますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"いいえ。抽出は pdf.js を使ってすべてブラウザー内で行い、PDF がどこかに送信されることはありません。\"}},{\"@type\":\"Question\",\"name\":\"スキャンした（画像の）PDF を変換できますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"直接はできません。このツールは、PDF にすでにあるテキストの層を読むからです。「PDF OCR テキスト抽出」なら、スキャンからプレーンテキストを取り出せますが、表にはなりません。\"}},{\"@type\":\"Question\",\"name\":\"表が複数のページにまたがっている場合は？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"標準では、ページごとに別のシートになります。「1 シートにまとめる」を選ぶと、すべてのページが、間に空の行を挟んで 1 つに重なります。列はページごとに割り出すので、そろっているかを確かめてください。\"}},{\"@type\":\"Question\",\"name\":\"数式は残りますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"PDF に数式はなく、計算結果の文字があるだけです。1200 や 12.50 のような単純な数は、数値として出力されます。桁区切りや通貨記号の付いた数は文字列のままなので、数式を加える前に Excel で変換してください（データ → 区切り位置、または VALUE 関数）。\"}},{\"@type\":\"Question\",\"name\":\"代わりに CSV で書き出せますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"XLSX に変換した後、Excel か Google スプレッドシートで開き、そのシートを CSV として保存してください。\"}}]}"}</script>
+</head>
+
+## 使いどころ
+
+### 四半期報告書から財務データを取り出す
+
+上場企業の報告書には、損益計算書、貸借対照表、セグメント別の内訳など、何十もの表があります。何百もの数値を打ち直す代わりに、表のあるページを選んで変換しましょう。
+
+### 取引先の請求書を、1 つの管理表にまとめる
+
+取引先ごとに、請求書が PDF で届きます。1 つずつ Excel に変換し、明細を買掛金の表にコピーしてください。
+
+### PDF で公開された研究データを扱う
+
+論文のデータは、PDF の表に埋もれていることがよくあります。XLSX に変換し、CSV で書き出せば、Python や R で分析できます。
+
+### 古いレポートを新しい BI ツールに移す
+
+何年分もの古い PDF レポート → Excel の表 → BI ツールに取り込んで傾向を分析。
+
+## 仕組み
+
+1. <strong>PDF をドラッグ＆ドロップする</strong>：ファイルはブラウザーのメモリに読み込まれます。上限は 50 MB です。
+2. <strong>必要ならページの範囲を選ぶ</strong>：「詳細設定」で、表のあるページを入力します。文章だけのページを含めても、後で削除する行が増えるだけです。
+3. <strong>プレビューを確かめる</strong>：ページの最初の 15 行が、見つかった行数と列数と一緒に格子で表示されます。列は、文字の間のすき間から割り出しています。
+4. <strong>列を調整する</strong>：2 つの列がくっついているなら「列を分ける間隔」を下げ、1 つの列が 2 つに切れているなら上げます。動かすとプレビューが変わります。ページごとに 1 シートか、すべてを 1 シートにするかも選べます。
+5. <strong>XLSX としてダウンロードする</strong>：変換してダウンロードするボタンを押します。ブックは Excel、Google スプレッドシート、LibreOffice で開けます。
+
+## 例
+
+<p><strong>入力：</strong> <bdi lang="en" dir="ltr" translate="no">{"10-page financial report with tables on 6 pages, \"Pages to convert\" set to those 6"}</bdi></p>
+
+<p><strong>出力：</strong> <bdi lang="en" dir="ltr" translate="no">{"XLSX with 6 worksheets, one per page and named \"Page 3\", \"Page 4\" and so on; two tables on one page share a sheet"}</bdi></p>
+
+---
+
+<p><strong>入力：</strong> <bdi lang="en" dir="ltr" translate="no">{"20-page invoice batch (one table per page)"}</bdi></p>
+
+<p><strong>出力：</strong> <bdi lang="en" dir="ltr" translate="no">{"XLSX with 20 worksheets named by page number, or a single sheet with a blank row between pages"}</bdi></p>
+
+## よくある質問
+
+<details>
+<summary><strong>表はどれくらい正確に見つかりますか？</strong></summary>
+
+列の間がはっきり空いている表で、いちばんうまくいきます。描かれた罫線ではなく文字の位置を見るので、結合したセル、折り返した文字、表の上の見出しは手直しが必要なことがあります。1 ページの列は 40 までです。
+
+</details>
+
+<details>
+<summary><strong>PDF はアップロードされますか？</strong></summary>
+
+いいえ。抽出は `pdf.js` を使ってすべてブラウザー内で行い、PDF がどこかに送信されることはありません。
+
+</details>
+
+<details>
+<summary><strong>スキャンした（画像の）PDF を変換できますか？</strong></summary>
+
+直接はできません。このツールは、PDF にすでにあるテキストの層を読むからです。「PDF OCR テキスト抽出」なら、スキャンからプレーンテキストを取り出せますが、表にはなりません。
+
+</details>
+
+<details>
+<summary><strong>表が複数のページにまたがっている場合は？</strong></summary>
+
+標準では、ページごとに別のシートになります。「1 シートにまとめる」を選ぶと、すべてのページが、間に空の行を挟んで 1 つに重なります。列はページごとに割り出すので、そろっているかを確かめてください。
+
+</details>
+
+<details>
+<summary><strong>数式は残りますか？</strong></summary>
+
+PDF に数式はなく、計算結果の文字があるだけです。1200 や 12.50 のような単純な数は、数値として出力されます。桁区切りや通貨記号の付いた数は文字列のままなので、数式を加える前に Excel で変換してください（データ → 区切り位置、または VALUE 関数）。
+
+</details>
+
+<details>
+<summary><strong>代わりに CSV で書き出せますか？</strong></summary>
+
+XLSX に変換した後、Excel か Google スプレッドシートで開き、そのシートを CSV として保存してください。
+
+</details>
+
+## ヒント
+
+- 大きな報告書では、表のあるページだけを変換しましょう。「変換するページ」で指定します。
+- 列は、ダウンロードする前に「列を分ける間隔」で直しましょう。Excel で直すより早く済みます。
+- スキャンした PDF からは、何も見つかりません。読めるのは、PDF にすでにあるテキストだけです。
+- 変換した後、Excel の「データの取得と変換」（Power Query）で、レイアウトの乱れを整えましょう。
+
+## 今すぐ試す
+
+<strong>[https://ztools.zaions.com/ja/pdf-to-excel](https://ztools.zaions.com/ja/pdf-to-excel)</strong>でPDF→Excel 変換を開いて使います。
+
+[ツールを開く ↗](https://ztools.zaions.com/ja/pdf-to-excel)
+
+---
+
+<small>最終更新：2026-12-27 · 執筆：ZTools チーム · [このページを GitHub で編集](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/ja/docusaurus-plugin-content-docs/current/tools/pdf/pdf-to-excel.mdx)</small>

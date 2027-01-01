@@ -1,7 +1,7 @@
 ---
 id: hmac-generator
-title: "HMAC Generator — SHA-256, SHA-512, SHA-3 & More, Online"
-description: "Generate a keyed HMAC signature from a message and secret across 9 hash algorithms, with hex, Base64 or Base64-URL output. Browser-only. For webhook tests."
+title: "HMAC Generator — SHA-256, SHA-512, SHA-1 & More, Online"
+description: "Generate a keyed HMAC signature from a message and secret with SHA-256, SHA-512 and seven more hashes, in hex, Base64 or Base64-URL. Runs in your browser."
 sidebar_label: "HMAC Generator"
 keywords:
   - "hmac generator"
@@ -11,10 +11,10 @@ keywords:
   - "webhook signature verify"
   - "hmac base64"
   - "api request signing"
-  - "hmac sha3"
+  - "hmac sha1"
 last_update:
-  date: 2026-07-25
-  author: The ZTools team
+  date: 2026-12-27
+  author: "The ZTools team"
 ---
 
 import ToolCTA from '@site/src/components/ToolCTA';
@@ -29,7 +29,7 @@ An HMAC generator produces a Hash-based Message Authentication Code — a signat
 
 ### Verifying an incoming webhook signature
 
-Most webhook providers sign each payload with a shared secret and send the result in a header. When your handler rejects a delivery, paste the raw request body and your signing secret here to compute the expected signature yourself, then compare it to the header. If they match, your verification code has a bug; if not, your secret or payload handling is wrong.
+Most webhook providers sign each payload with a shared secret and send the result in a header. When your handler rejects a delivery, paste the raw request body and your signing secret here to compute the expected signature yourself, then compare it to the header. If they match, look for the bug in your verification code; if not, check the secret and the payload you captured.
 
 ### Signing an API request during development
 
@@ -45,70 +45,70 @@ After rotating a signing secret, confirm that a sample payload produces the sign
 
 ## How it works
 
-1. **Pick the algorithm** — Choose from HMAC-SHA256, SHA512, SHA384, SHA1, SHA224, SHA3-256, SHA3-512, MD5 or RIPEMD160. SHA-256 is the most common choice in modern APIs.
-2. **Enter the secret key** — Paste the shared secret. It is used only to compute the HMAC in your browser and is never transmitted.
-3. **Enter the message** — Paste the exact bytes being signed — for a webhook, that is the raw request body, before any JSON parsing or re-serialisation.
-4. **Choose the output encoding** — Select hexadecimal, Base64 or Base64-URL to match the format the other system uses. The same signature looks completely different in each.
-5. **Generate and compare** — The signature is computed immediately. Compare it against the value you received, character for character.
+1. <strong>Pick the algorithm</strong> — Choose HMAC-SHA256, SHA512, SHA384, SHA1, SHA224, SHA3-256, SHA3-512, MD5 or RIPEMD160. SHA-256 is a common choice in modern APIs. Pick the one the other side uses, because each gives a different value.
+2. <strong>Enter the secret key</strong> — Paste the shared secret; it is read as plain text, so a hex or Base64 secret is not decoded first. It is used only to compute the HMAC in your browser and is never transmitted.
+3. <strong>Enter the message</strong> — Paste the exact bytes being signed — for a webhook, that is the raw request body, before any JSON parsing or re-serialisation.
+4. <strong>Choose the output encoding</strong> — Select hexadecimal, Base64 or Base64-URL to match the format the other system uses. The same signature looks completely different in each.
+5. <strong>Copy and compare</strong> — The signature appears as soon as both boxes have text and updates as you type. Copy it and compare it with the value you received, character for character.
 
 ## Examples
 
-**Input:** Algorithm: HMAC-SHA256 · Key: "key" · Message: "The quick brown fox jumps over the lazy dog"
+<strong>Input:</strong> Algorithm: HMAC-SHA256 · Key: "key" · Message: "The quick brown fox jumps over the lazy dog"
 
-**Output:** f7bc83f430538424b13298e6aa6fb143ef4d59a14946175997479dbc2d1a3cd8
+<strong>Output:</strong> f7bc83f430538424b13298e6aa6fb143ef4d59a14946175997479dbc2d1a3cd8
 
 ---
 
-**Input:** The same key and message, output switched from hex to Base64
+<strong>Input:</strong> The same key and message, output switched from hex to Base64
 
-**Output:** 97vIP0MFOCSxMpjmqm+xQ+9NWaFJRhdZl0edvC0aPNg=
+<strong>Output:</strong> 97yD9DBThCSxMpjmqm+xQ+9NWaFJRhdZl0edvC0aPNg=
 
 ## Frequently asked questions
 
 <details>
-<summary>**What is the difference between an HMAC and a plain hash?**</summary>
+<summary><strong>What is the difference between an HMAC and a plain hash?</strong></summary>
 
 A plain hash depends only on the message, so anyone can compute it. An HMAC also depends on a secret key, so only holders of that key can produce or verify it. That is what makes it useful for authentication rather than just integrity.
 
 </details>
 
 <details>
-<summary>**Are my key and message sent to a server?**</summary>
+<summary><strong>Are my key and message sent to a server?</strong></summary>
 
 No. The hashing code is bundled with the page and everything is computed in your browser. There is no network request involved in generating a signature.
 
 </details>
 
 <details>
-<summary>**Why does my computed signature not match the one in the webhook header?**</summary>
+<summary><strong>Why does my computed signature not match the one in the webhook header?</strong></summary>
 
-Almost always the message bytes differ. Sign the raw request body exactly as received — parsing JSON and re-serialising it changes whitespace and key order, and therefore changes the signature. Check the encoding and any prefix the provider adds to the header value too.
+Usually the message bytes differ. Sign the raw request body exactly as received — parsing JSON and re-serialising it changes whitespace and key order, and therefore changes the signature. Check the encoding and any prefix the provider adds to the header value too.
 
 </details>
 
 <details>
-<summary>**Is HMAC-MD5 or HMAC-SHA1 safe to use?**</summary>
+<summary><strong>Is HMAC-MD5 or HMAC-SHA1 safe to use?</strong></summary>
 
 MD5 and SHA-1 are broken for collision resistance, and HMAC constructions built on them have held up better than the bare hashes — but there is no reason to choose them for anything new. They are included here because existing systems still use them and you sometimes have to interoperate. Use SHA-256 or stronger for new work.
 
 </details>
 
 <details>
-<summary>**When should I use Base64-URL instead of Base64?**</summary>
+<summary><strong>When should I use Base64-URL instead of Base64?</strong></summary>
 
-When the signature travels in a URL or a JWT. Base64-URL replaces the "+" and "/" characters and drops padding, so the value survives being placed in a query string or path segment unescaped.
+When the signature travels in a URL or a JWT. Base64-URL uses "-" and "_" in place of "+" and "/" and drops padding, so the value survives being placed in a query string or path segment unescaped.
 
 </details>
 
 <details>
-<summary>**Does the key need to be a particular length?**</summary>
+<summary><strong>Does the key need to be a particular length?</strong></summary>
 
 No. HMAC accepts a key of any length — internally it pads short keys and hashes over-long ones. A key at least as long as the hash output is a sensible target for real use.
 
 </details>
 
 <details>
-<summary>**Should I compare signatures with a normal string comparison?**</summary>
+<summary><strong>Should I compare signatures with a normal string comparison?</strong></summary>
 
 Not in production code. Use a constant-time comparison so that timing differences cannot leak information about the expected value. Comparing by eye on this page is fine; comparing with == in a request handler is not.
 
@@ -116,17 +116,17 @@ Not in production code. Use a constant-time comparison so that timing difference
 
 ## Tips
 
-- Start from the published HMAC-SHA256 test vector above to confirm the tool matches your implementation before debugging your own key and message.
+- Start from the published HMAC-SHA256 example above to confirm the tool matches your implementation before debugging your own key and message.
 - When debugging a webhook, always sign the raw body — capture it before any middleware parses it.
 - If the signature is right but verification still fails, check whether the provider prefixes the header value with the algorithm name.
-- Switch encodings before assuming the algorithm is wrong; hex versus Base64 is the most frequent mismatch.
+- Switch encodings before assuming the algorithm is wrong; hex versus Base64 is an easy mismatch to miss.
 
 ## Try it now
 
-Open HMAC Generator at **[https://ztools.zaions.com/hmac-generator](https://ztools.zaions.com/hmac-generator)** to use the tool.
+Open HMAC Generator at <strong>[https://ztools.zaions.com/hmac-generator](https://ztools.zaions.com/hmac-generator)</strong> to use the tool.
 
 [Open the tool ↗](https://ztools.zaions.com/hmac-generator)
 
 ---
 
-*Last updated: 2026-07-25 · Author: The ZTools team · [Edit this page on GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/docs/tools/developer/hmac-generator.mdx)*
+<small>Last updated: 2026-12-27 · Author: The ZTools team · [Edit this page on GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/docs/tools/developer/hmac-generator.mdx)</small>

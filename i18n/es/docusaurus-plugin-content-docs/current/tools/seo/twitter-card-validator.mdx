@@ -1,0 +1,127 @@
+---
+id: twitter-card-validator
+title: "Validador de Twitter Cards: vista previa de enlaces en X"
+description: "Valida las etiquetas twitter:card desde HTML o una URL y mira la tarjeta en X. Revisa tipo, título, imagen, @usuarios y la alternativa de Open Graph. Gratis."
+sidebar_label: "Validador de Twitter Cards"
+keywords:
+  - "twitter card validator"
+  - "x card validator"
+  - "twitter preview tester"
+  - "twitter:card debugger"
+  - "free twitter card tool"
+  - "x link preview"
+last_update:
+  date: 2026-12-26
+  author: "El equipo de ZTools"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# Validador de Twitter Cards
+
+Un validador de tarjetas de Twitter lee las metaetiquetas `twitter:*` de una página y muestra cómo podría verse el enlace en una publicación de X. El Validador de Twitter Cards de ZTools revisa el tipo de tarjeta (summary, summary_large_image, app o player), la longitud del título y la descripción, la dirección de la imagen, los @usuarios y el texto alternativo de la imagen. Donde falta una etiqueta `twitter:*`, te dice qué etiqueta de Open Graph usará X en su lugar. La vista previa dibuja las tarjetas summary y de imagen grande, y mide la imagen real.
+
+<ToolCTA href="https://ztools.zaions.com/twitter-card-validator" toolName="Validador de Twitter Cards" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"¿Qué diferencia hay entre summary y summary_large_image?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"summary muestra una miniatura cuadrada pequeña junto al texto. summary_large_image muestra una imagen horizontal ancha encima del texto. La grande va bien con artículos y todo lo que tenga una buena imagen; summary, con un logotipo o un perfil.\"}},{\"@type\":\"Question\",\"name\":\"¿Necesito etiquetas twitter:* si ya tengo Open Graph?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Twitter recurre a OG, así que no hace falta duplicar campos. SÍ necesitas twitter:card para declarar el tipo de tarjeta. El mínimo es \\u003cmeta name=\\\"twitter:card\\\" content=\\\"summary_large_image\\\"> más un conjunto OG completo.\"}},{\"@type\":\"Question\",\"name\":\"¿Qué formatos de imagen admite X en las tarjetas?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"JPG, PNG, WebP y GIF, de hasta 5 MB. De un GIF animado solo se usa el primer cuadro, y SVG no se admite. El validador no comprueba el formato ni el peso del archivo.\"}},{\"@type\":\"Question\",\"name\":\"¿Por qué mi tarjeta no aparece en X?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Lo habitual: imagen demasiado pequeña, imagen sin HTTPS, imagen demasiado pesada (>5 MB), URL detrás de un inicio de sesión o twitter:card ausente. El validador revisa las etiquetas y el tamaño de la imagen en píxeles; el peso del archivo y los inicios de sesión te tocan a ti.\"}},{\"@type\":\"Question\",\"name\":\"¿Desapareció el validador oficial de Twitter Cards?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"X quitó la vista previa de su propio validador en 2022. Herramientas como esta reconstruyen la tarjeta a partir de las reglas publicadas, así que espera un gran parecido, no una garantía.\"}},{\"@type\":\"Question\",\"name\":\"¿Todavía se admiten las tarjetas de aplicación?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Siguen en la documentación de X: twitter:card con el valor “app” más los nombres y los ID de la aplicación en cada tienda. Este validador reconoce el tipo y muestra las etiquetas, pero no comprueba esos campos.\"}}]}"}</script>
+</head>
+
+## Casos de uso
+
+### Verificar que un artículo nuevo mostrará una imagen grande en X
+
+summary_large_image muestra una imagen ancha encima del texto; summary, una miniatura cuadrada pequeña al lado. El validador confirma cuál piden tus etiquetas antes de que publiques.
+
+### Averiguar por qué X quita tu imagen y muestra solo un enlace
+
+Causas comunes: no hay twitter:image ni og:image, la dirección de la imagen es relativa, la imagen es http:// o el archivo pasa del límite de 5 MB de X. El validador señala las tres primeras y muestra si la imagen carga; el peso del archivo revísalo tú.
+
+### Agregar tarjetas de aplicación para una app móvil
+
+Las tarjetas de aplicación (twitter:card “app”) apuntan a una aplicación en App Store o Google Play. El validador acepta el tipo de tarjeta y muestra todas las etiquetas twitter:app: que encuentra, para que las compares con la documentación de X. No comprueba los ID de la aplicación.
+
+### Confirmar que OG cubre lo que no defines con twitter:*
+
+No necesitas las dos. Define las etiquetas de Open Graph y agrega twitter:card “summary_large_image”: Twitter toma el título, la descripción y la imagen de OG. El validador nombra cada campo que se toma de ahí.
+
+## Cómo funciona
+
+1. <strong>Pega HTML o lee una URL</strong>: Pega el código fuente de la página o escribe una dirección pública. Leer una URL pasa por nuestro servidor y pide iniciar sesión gratis.
+2. <strong>Extraer las etiquetas twitter:* y OG</strong>: Los dos grupos, porque X recurre a OG cuando faltan etiquetas twitter:*. Todas las twitter: aparecen en una tabla, y se señalan las repetidas.
+3. <strong>Se validan las etiquetas</strong>: El tipo de tarjeta debe ser uno que X conozca. Un título de más de 70 caracteres o una descripción de más de 200 reciben una advertencia, y los @usuarios deben empezar con @. Los campos exclusivos de las tarjetas app y player no se comprueban.
+4. <strong>Se mide la imagen</strong>: La dirección debe ser un enlace https:// absoluto. Después la vista previa carga la imagen y compara su tamaño con el mínimo: 144×144 para summary, 300×157 para summary_large_image. Puedes desactivar esa carga.
+5. <strong>Mira la vista previa y guarda el informe</strong>: La vista previa muestra una imagen grande o una miniatura, según el tipo de tarjeta; las tarjetas app y player se muestran como una summary. Copia el informe o descárgalo como texto.
+
+## Ejemplos
+
+<p><strong>Entrada:</strong> <bdi lang="en" dir="ltr" translate="no">{"Page with twitter:card summary_large_image, an https twitter:image of 1200×675 and Open Graph title and description"}</bdi></p>
+
+<p><strong>Resultado:</strong> <bdi lang="en" dir="ltr" translate="no">{"2 passed, 5 warnings: title and description come from Open Graph; site, creator and image alt are not set. Large image card, 1200×675 px."}</bdi></p>
+
+---
+
+<p><strong>Entrada:</strong> <bdi lang="en" dir="ltr" translate="no">{"Page with Open Graph tags but no twitter: tags"}</bdi></p>
+
+<p><strong>Resultado:</strong> <bdi lang="en" dir="ltr" translate="no">{"1 missing (twitter:card, treated as summary), 5 warnings. Title, description and image all fall back to Open Graph, shown as a small-thumbnail card."}</bdi></p>
+
+## Preguntas frecuentes
+
+<details>
+<summary><strong>¿Qué diferencia hay entre summary y summary_large_image?</strong></summary>
+
+summary muestra una miniatura cuadrada pequeña junto al texto. summary_large_image muestra una imagen horizontal ancha encima del texto. La grande va bien con artículos y todo lo que tenga una buena imagen; summary, con un logotipo o un perfil.
+
+</details>
+
+<details>
+<summary><strong>¿Necesito etiquetas twitter:* si ya tengo Open Graph?</strong></summary>
+
+Twitter recurre a OG, así que no hace falta duplicar campos. SÍ necesitas twitter:card para declarar el tipo de tarjeta. El mínimo es `&lt;meta name="twitter:card" content="summary_large_image"&gt;` más un conjunto OG completo.
+
+</details>
+
+<details>
+<summary><strong>¿Qué formatos de imagen admite X en las tarjetas?</strong></summary>
+
+JPG, PNG, WebP y GIF, de hasta 5 MB. De un GIF animado solo se usa el primer cuadro, y SVG no se admite. El validador no comprueba el formato ni el peso del archivo.
+
+</details>
+
+<details>
+<summary><strong>¿Por qué mi tarjeta no aparece en X?</strong></summary>
+
+Lo habitual: imagen demasiado pequeña, imagen sin HTTPS, imagen demasiado pesada (&gt;5 MB), URL detrás de un inicio de sesión o twitter:card ausente. El validador revisa las etiquetas y el tamaño de la imagen en píxeles; el peso del archivo y los inicios de sesión te tocan a ti.
+
+</details>
+
+<details>
+<summary><strong>¿Desapareció el validador oficial de Twitter Cards?</strong></summary>
+
+X quitó la vista previa de su propio validador en 2022. Herramientas como esta reconstruyen la tarjeta a partir de las reglas publicadas, así que espera un gran parecido, no una garantía.
+
+</details>
+
+<details>
+<summary><strong>¿Todavía se admiten las tarjetas de aplicación?</strong></summary>
+
+Siguen en la documentación de X: twitter:card con el valor “app” más los nombres y los ID de la aplicación en cada tienda. Este validador reconoce el tipo y muestra las etiquetas, pero no comprueba esos campos.
+
+</details>
+
+## Consejos
+
+- Usa summary_large_image en artículos y páginas de producto que tengan una buena imagen ancha.
+- Mantén twitter:image por debajo de 5 MB y evita SVG: X no muestra imágenes SVG en las tarjetas.
+- Define twitter:card de forma explícita aunque dejes lo demás a OG: Twitter necesita que declares el tipo de tarjeta.
+- Prueba en el validador antes de publicar; X conserva durante un tiempo su primera copia de una tarjeta.
+
+## Probar ahora
+
+Abre Validador de Twitter Cards en <strong>[https://ztools.zaions.com/es/twitter-card-validator](https://ztools.zaions.com/es/twitter-card-validator)</strong> para usar la herramienta.
+
+[Abrir la herramienta ↗](https://ztools.zaions.com/es/twitter-card-validator)
+
+---
+
+<small>Última actualización: 2026-12-26 · Autor: El equipo de ZTools · [Editar esta página en GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/es/docusaurus-plugin-content-docs/current/tools/seo/twitter-card-validator.mdx)</small>

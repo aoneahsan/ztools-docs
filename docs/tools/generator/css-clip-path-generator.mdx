@@ -11,15 +11,15 @@ keywords:
   - "diagonal section divider"
   - "css clip path maker"
 last_update:
-  date: 2026-05-05
-  author: The ZTools team
+  date: 2026-12-26
+  author: "The ZTools team"
 ---
 
 import ToolCTA from '@site/src/components/ToolCTA';
 
 # CSS Clip Path Generator
 
-A CSS clip-path generator builds the `clip-path` property visually — letting you drag polygon points, set circle/ellipse radii, or define inset rectangles directly on a preview element rather than computing percentages by hand. The ZTools CSS Clip-Path Generator supports polygon (any number of points), circle, ellipse, inset (with rounded corners), and SVG path() clipping; offers preset shapes (chevron, hexagon, parallelogram, message bubble, star, blob); and emits clean CSS plus a Tailwind 4 arbitrary-value utility for instant pasting.
+A CSS clip-path generator builds the `clip-path` property visually — letting you drag polygon points, set circle/ellipse radii, or define inset rectangles directly on a preview element rather than computing percentages by hand. The ZTools CSS Clip-Path Generator supports polygon (three points or more), circle, ellipse and inset with rounded corners; has 22 polygon presets, from triangle and hexagon to chevrons, star and message bubble; and writes a CSS rule with the -webkit- prefix to copy or download.
 
 <ToolCTA href="https://ztools.zaions.com/css-clip-path-generator" toolName="CSS Clip Path Generator" kind="browser" />
 
@@ -35,96 +35,96 @@ Crop a profile photo to a hexagon or circle without an SVG mask. Apply clip-path
 
 ### Reveal animations
 
-Animate clip-path between two states for a wipe-reveal effect. Build the start and end shapes here, transition between them in CSS.
+Animate clip-path between two states for a wipe. Build the start shape and copy it, move the same points to the end shape and copy that, then transition between them in CSS.
 
 ### Decorative ornaments
 
-Star, blob, parallelogram, chevron — non-rectangular shapes anchor brand graphics without exporting SVG for every variant.
+Star, arrow, parallelogram, chevron — non-rectangular shapes anchor brand graphics without exporting SVG for every variant.
 
 ## How it works
 
-1. **Pick a shape type** — Polygon (custom point list), circle, ellipse, inset (rectangle with optional rounded corners), or path() with raw SVG.
-2. **Drag points / radii** — For polygons, drag any vertex on the preview; add or remove points. For circle/ellipse, drag radius and centre.
-3. **Tune precisely** — Type exact percentages for snap accuracy. Toggle pixel vs percent units.
-4. **Preview at multiple sizes** — Square, landscape, portrait — clip-paths often look different at different aspect ratios.
-5. **Copy CSS** — Plain CSS, Tailwind 4 arbitrary value, or a CSS custom property declaration.
+1. <strong>Pick a shape type</strong> — Polygon (a list of points), circle, ellipse, or inset (a rectangle with optional rounded corners). For polygons, start from a preset.
+2. <strong>Drag points or move sliders</strong> — For polygons, drag any point on the preview; "Add point" puts a new one on the longest side. Circle, ellipse and inset have sliders.
+3. <strong>Tune precisely</strong> — Under Advanced settings, type exact percentages for each polygon point or delete one. The centre of a circle and the corner radius of an inset are there too.
+4. <strong>Check the preview</strong> — The preview is a square. All values are percentages, so on a wide or tall element the same shape stretches.
+5. <strong>Copy CSS</strong> — "Copy CSS" gives a full .clipped rule with the -webkit- line; "Copy value" gives the clip-path line alone. You can also download a .css file.
 
 ## Examples
 
-**Input:** Diagonal hero (polygon)
+<strong>Input:</strong> Diagonal hero, four points
 
-**Output:** clip-path: polygon(0 0, 100% 0, 100% 85%, 0 100%);
-
----
-
-**Input:** Circle avatar
-
-**Output:** clip-path: circle(50% at 50% 50%);
+<strong>Output:</strong> clip-path: polygon(0% 0%, 100% 0%, 100% 85%, 0% 100%);
 
 ---
 
-**Input:** Hexagon
+<strong>Input:</strong> Circle, radius 50%, centred
 
-**Output:** clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+<strong>Output:</strong> clip-path: circle(50% at 50% 50%);
+
+---
+
+<strong>Input:</strong> Hexagon
+
+<strong>Output:</strong> clip-path: polygon(25% 0%, 75% 0%, 100% 50%, 75% 100%, 25% 100%, 0% 50%);
 
 ## Frequently asked questions
 
 <details>
-<summary>**Is clip-path supported in all browsers?**</summary>
+<summary><strong>Is clip-path supported in all browsers?</strong></summary>
 
-All modern browsers (Chrome, Firefox, Safari, Edge). Older Safari requires the -webkit- prefix; the generator emits both for safety.
+All modern browsers (Chrome, Firefox, Safari, Edge). Older Safari requires the -webkit- prefix; the copied rule has both lines.
 
 </details>
 
 <details>
-<summary>**Can I animate clip-path?**</summary>
+<summary><strong>Can I animate clip-path?</strong></summary>
 
 Yes — animating between two polygons with the same point count works smoothly. Different point counts produce visual jumps.
 
 </details>
 
 <details>
-<summary>**How does clip-path differ from mask-image?**</summary>
+<summary><strong>How does clip-path differ from mask-image?</strong></summary>
 
 clip-path is a binary cut: pixels are either in or out. mask-image supports alpha gradients (soft edges). Use clip-path for sharp shapes, mask-image for soft fades.
 
 </details>
 
 <details>
-<summary>**Will it impact performance?**</summary>
+<summary><strong>Will it impact performance?</strong></summary>
 
-Clip-path is GPU-accelerated. Performance is fine even on mobile for hundreds of clipped elements.
-
-</details>
-
-<details>
-<summary>**Why is my clip-path producing the wrong shape?**</summary>
-
-Polygon points are clockwise from top-left, expressed as percentages of the element's box. The generator visualises this so you cannot get it wrong.
+A still clip-path costs very little. Animating one makes the browser repaint the element on every frame, so keep animated shapes few and small, and test on a phone.
 
 </details>
 
 <details>
-<summary>**Can I export an SVG path version?**</summary>
+<summary><strong>Why is my clip-path producing the wrong shape?</strong></summary>
 
-Yes — the generator emits clip-path: path('M…') for cases where polygon does not fit (curves, complex shapes).
+Usually the points are out of order. The browser joins them in the order listed, so two swapped points make the sides cross. Look at the dashed outline in the preview, and remember 0% 0% is the top left corner.
+
+</details>
+
+<details>
+<summary><strong>Can I export an SVG path version?</strong></summary>
+
+No, it makes polygon, circle, ellipse and inset. For curves, draw the shape in a vector editor and put its path data in clip-path: path() yourself.
 
 </details>
 
 ## Tips
 
 - For diagonal section dividers, drag only one corner — the asymmetric cut feels more intentional than a symmetric diagonal.
-- Save common shapes (avatar circle, hexagon, chevron) as snippets in your CSS library.
+- The shape is not kept after a reload, so save the ones you reuse as snippets in your CSS.
 - For animations, ensure the start and end polygons have the same point count — otherwise the transition jumps.
-- When images get clipped, set the original image as a background so SEO-friendly alt text still works on a wrapper.
+- You can clip an &lt;img&gt; directly. Its alt text stays in place, and the hidden corners stop catching clicks.
 - Test the shape at multiple aspect ratios — polygons tied to a specific shape can break in responsive contexts.
 
 ## Try it now
 
-Open CSS Clip Path Generator at **[https://ztools.zaions.com/css-clip-path-generator](https://ztools.zaions.com/css-clip-path-generator)** to use the tool.
+Open CSS Clip Path Generator at <strong>[https://ztools.zaions.com/css-clip-path-generator](https://ztools.zaions.com/css-clip-path-generator)</strong> to use the tool.
 
 [Open the tool ↗](https://ztools.zaions.com/css-clip-path-generator)
 
 ---
 
-*Last updated: 2026-05-05 · Author: The ZTools team · [Edit this page on GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/docs/tools/generator/css-clip-path-generator.mdx)*
+<small>Last updated: 2026-12-26 · Author: The ZTools team · [Edit this page on GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/docs/tools/generator/css-clip-path-generator.mdx)</small>

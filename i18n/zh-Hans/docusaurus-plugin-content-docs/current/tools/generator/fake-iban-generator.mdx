@@ -1,0 +1,123 @@
+---
+id: fake-iban-generator
+title: "虚假 IBAN 生成器：格式有效的测试数据，免费"
+description: "一次最多生成 100 个测试 IBAN，可选 35 个国家之一，也可混合。长度、格式和 MOD-97 校验位都正确，账户是编造的。"
+sidebar_label: "虚假 IBAN 生成器"
+keywords:
+  - "fake iban generator"
+  - "test iban valid format"
+  - "iban for testing"
+  - "mod 97 iban generator"
+  - "sample iban generator"
+last_update:
+  date: 2026-12-26
+  author: "ZTools 团队"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# 虚假 IBAN 生成器
+
+IBAN（国际银行账号）格式严格：国家代码（2 个字母）+ 校验位（2 位）+ 国内账号（最多 30 个字符），并带有 MOD-97 校验和。ZTools 虚假 IBAN 生成器编造的 IBAN 能通过格式和校验和验证，但不会查询任何银行或账户。可以用来测试表单验证和付款流程，也可以用在不适合出现真实 IBAN 的地方，例如公开仓库中的测试数据。它支持 35 个欧洲国家，每个国家都有自己的长度和结构。
+
+<ToolCTA href="https://ztools.zaions.com/fake-iban-generator" toolName="虚假 IBAN 生成器" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"这些 IBAN 可以放心使用吗？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"用于测试可以。它们是随机的，没有与真实账户核对，所以请只留在测试系统中，绝不要向它们汇款。\"}},{\"@type\":\"Question\",\"name\":\"能通过我的验证器吗？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"能，只要它检查的是格式和 MOD-97 校验和：每个 IBAN 显示之前，都用 ibantools 库检查过。如果服务还会查询银行，通常会拒绝，因为银行代码是随机的。\"}},{\"@type\":\"Question\",\"name\":\"虚假 IBAN 会不会正好是某个真实账户？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"可能性很小，但谁也不能完全排除：银行代码和账号都是随机的，工具也没有真实账户的名单。所以它们只应该出现在测试系统中。\"}},{\"@type\":\"Question\",\"name\":\"隐私有保障吗？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"全部在浏览器中进行。\"}}]}"}</script>
+</head>
+
+## 适用场景
+
+### 测试表单验证
+
+付款表单要验证 IBAN 格式，需要 50 个来自不同国家的有效样本，才能测到边界情况。
+
+### 数据库测试数据
+
+给集成测试填入看起来正确、又不来自任何客户记录的 IBAN。
+
+### API 契约测试
+
+付款 API 的模拟响应需要 IBAN 形式的字符串。生成的值能通过验证器，表现也正常。
+
+### 界面和无障碍检查
+
+测试长 IBAN 能否放进表单字段：马耳他的 IBAN 有 31 个字符，挪威的只有 15 个。
+
+## 工作原理
+
+1. <strong>选择国家</strong>：从 35 个国家中选一个，或选“混合国家”，让每一行随机使用一个国家。
+2. <strong>选择数量</strong>：一次 1、5、10、25、50 或 100 个。在“高级设置”中，可以切换分组（每 4 个字符一个空格）和紧凑（无空格）。
+3. <strong>生成</strong>：账号部分按该国的格式填入随机字符，两位校验位用 MOD-97 算出。法国、西班牙和比利时等国还有第二道国内校验，这里也会算对。
+4. <strong>复制或下载</strong>：复制单个 IBAN，用“全部复制”，或把列表下载为 fake-ibans.txt，每行一个。向其中任何一个转账都应该失败，因为没有开立过这样的账户。
+
+## 示例
+
+<p><strong>输入：</strong> <bdi lang="en" dir="ltr" translate="no">{"Country: GB (UK)"}</bdi></p>
+
+<p><strong>输出：</strong> <bdi lang="en" dir="ltr" translate="no">{"GB17 JYRY 1966 0500 5055 20: 22 characters, with 4 letters for the bank. Yours will differ each time."}</bdi></p>
+
+---
+
+<p><strong>输入：</strong> <bdi lang="en" dir="ltr" translate="no">{"Country: DE (Germany)"}</bdi></p>
+
+<p><strong>输出：</strong> <bdi lang="en" dir="ltr" translate="no">{"DE22 3648 4850 1082 9815 61: 22 characters, all digits after the country code."}</bdi></p>
+
+---
+
+<p><strong>输入：</strong> <bdi lang="en" dir="ltr" translate="no">{"Country: NO (Norway)"}</bdi></p>
+
+<p><strong>输出：</strong> <bdi lang="en" dir="ltr" translate="no">{"NO33 2981 5396 853: 15 characters, the shortest IBAN there is."}</bdi></p>
+
+---
+
+<p><strong>输入：</strong> <bdi lang="en" dir="ltr" translate="no">{"Country: MT (Malta)"}</bdi></p>
+
+<p><strong>输出：</strong> <bdi lang="en" dir="ltr" translate="no">{"MT69 RWOT 8680 3QWF KFML O5WA I16U M8R: 31 characters, the longest of the 35 countries."}</bdi></p>
+
+## 常见问题
+
+<details>
+<summary><strong>这些 IBAN 可以放心使用吗？</strong></summary>
+
+用于测试可以。它们是随机的，没有与真实账户核对，所以请只留在测试系统中，绝不要向它们汇款。
+
+</details>
+
+<details>
+<summary><strong>能通过我的验证器吗？</strong></summary>
+
+能，只要它检查的是格式和 MOD-97 校验和：每个 IBAN 显示之前，都用 ibantools 库检查过。如果服务还会查询银行，通常会拒绝，因为银行代码是随机的。
+
+</details>
+
+<details>
+<summary><strong>虚假 IBAN 会不会正好是某个真实账户？</strong></summary>
+
+可能性很小，但谁也不能完全排除：银行代码和账号都是随机的，工具也没有真实账户的名单。所以它们只应该出现在测试系统中。
+
+</details>
+
+<details>
+<summary><strong>隐私有保障吗？</strong></summary>
+
+全部在浏览器中进行。
+
+</details>
+
+## 技巧
+
+- 一定要把测试数据清楚地标为“TEST_ONLY”。虚假 IBAN 混进生产日志，会干扰排查。
+- 需要更多时，每次生成 100 个，再合并下载的文件。选择“混合国家”，一个文件里就有许多不同的长度。
+- 测试界面的边界情况时，请选用 IBAN 较短的国家（挪威、比利时）和较长的国家（马耳他、塞浦路斯），检查字段宽度。
+- 如果你的表单不接受空格，复制前请把“显示格式”切换为“紧凑（无空格）”。
+
+## 立即试用
+
+前往 <strong>[https://ztools.zaions.com/zh-Hans/fake-iban-generator](https://ztools.zaions.com/zh-Hans/fake-iban-generator)</strong> 打开并使用“虚假 IBAN 生成器”。
+
+[打开工具 ↗](https://ztools.zaions.com/zh-Hans/fake-iban-generator)
+
+---
+
+<small>最近更新：2026-12-26 · 作者：ZTools 团队 · [在 GitHub 上编辑此页](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/zh-Hans/docusaurus-plugin-content-docs/current/tools/generator/fake-iban-generator.mdx)</small>

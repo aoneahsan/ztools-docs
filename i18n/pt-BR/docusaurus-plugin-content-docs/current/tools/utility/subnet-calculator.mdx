@@ -1,0 +1,135 @@
+---
+id: subnet-calculator
+title: "Calculadora de sub-rede — CIDR IPv4, máscara e faixa de hosts"
+description: "Calcule qualquer sub-rede IPv4 a partir de um endereço e um prefixo: rede, broadcast, primeiro e último host, hosts utilizáveis, máscara e máscara curinga."
+sidebar_label: "Calculadora de sub-rede"
+keywords:
+  - "subnet calculator"
+  - "cidr calculator"
+  - "ip subnet calculator"
+  - "ipv4 subnetting"
+  - "subnet mask calculator"
+  - "wildcard mask calculator"
+  - "network calculator"
+last_update:
+  date: 2026-12-26
+  author: "Equipe do ZTools"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# Calculadora de sub-rede
+
+Uma calculadora de sub-rede acha os detalhes de uma rede IP a partir de um endereço e um prefixo, como 192.168.1.0/24. Quem cuida de redes a usa para planejar endereços, configurar roteadores e localizar falhas. A Calculadora de sub-rede do ZTools trabalha com IPv4 de /0 a /32. Mostra os endereços de rede e de broadcast, o primeiro e o último host utilizável, o número de hosts, a máscara de sub-rede e a máscara curinga, além da classe do endereço e se ele é privado ou público. Também mostra os mesmos valores em binário.
+
+<ToolCTA href="https://ztools.zaions.com/subnet-calculator" toolName="Calculadora de sub-rede" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"Por que uma /24 tem 254 hosts e não 256?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"O primeiro endereço (.0) dá nome à rede, e o último (.255) é o de broadcast, então nenhum dos dois pode ir para um dispositivo. Sobram 254. Na AWS, sobram 251, porque ela reserva mais três.\"}},{\"@type\":\"Question\",\"name\":\"O que é VLSM?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Máscara de sub-rede de tamanho variável: dividir uma faixa em sub-redes de tamanhos diferentes, como uma /24 em uma /25 e duas /26. Esta ferramenta mostra uma sub-rede por vez, então confira cada bloco em separado.\"}},{\"@type\":\"Question\",\"name\":\"Qual é a diferença entre /24 e 255.255.255.0?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Dizem a mesma coisa. /24 significa que a máscara começa com 24 uns, e 255.255.255.0 em binário é 11111111.11111111.11111111.00000000.\"}},{\"@type\":\"Question\",\"name\":\"Funciona com IPv6?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Não, só IPv4. O IPv6 usa a mesma notação com barra, em geral uma /64 para cada rede local, mas não tem endereço de broadcast nem precisa contar hosts.\"}},{\"@type\":\"Question\",\"name\":\"As sub-redes da AWS são diferentes?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Sim. A AWS reserva cinco endereços em cada sub-rede: os quatro primeiros e o último. Tire 5 do total de endereços, não dos hosts utilizáveis.\"}},{\"@type\":\"Question\",\"name\":\"Para que serve uma /31?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Para a ligação entre dois roteadores. Ela tem só dois endereços, e os dois podem ser usados, como permite a RFC 3021. A ferramenta mostra 2 hosts utilizáveis em uma /31 e 1 em uma /32.\"}}]}"}</script>
+</head>
+
+## Casos de uso
+
+### Projeto de rede e VLANs
+
+Escolha um tamanho para cada VLAN, escritório ou cliente. Uma /24 tem 256 endereços, muito para dez dispositivos; uma /28 tem 16. Mude o prefixo e veja na hora o número de hosts.
+
+### Redes na nuvem
+
+Confira o primeiro e o último endereço de cada bloco antes de criá-lo na AWS, no Azure ou no Google Cloud, para não se sobrepor à rede do escritório. A AWS reserva para si 5 endereços em cada sub-rede.
+
+### Regras de firewall e ACLs
+
+Veja exatamente que endereços uma regra cobre: 192.168.5.0/27 vai de .0 a .31. A máscara curinga que as listas de acesso da Cisco pedem está ali para copiar.
+
+### Estudo para CCNA e outras certificações de rede
+
+Sub-redes são um tema central no CCNA e no CompTIA Network+. Resolva à mão e confira aqui, com a visão em binário se errou.
+
+## Como funciona
+
+1. <strong>Digite um endereço IP</strong> — Digite um endereço IPv4 ou cole um com o prefixo, como 192.168.1.10/24, para preencher os dois campos de uma vez.
+2. <strong>Escolha o prefixo ou a máscara</strong> — Escolha um prefixo CIDR de /0 a /32 ou a máscara de sub-rede na lista dela. Os dois sempre combinam, então 255.255.255.0 define /24.
+3. <strong>Leia os resultados</strong> — Rede, broadcast, primeiro e último host utilizável, hosts utilizáveis, máscara de sub-rede, máscara curinga e total de endereços. Cada um tem seu botão de copiar.
+4. <strong>Confira o tipo de endereço</strong> — Uma etiqueta mostra se o endereço é público, privado, loopback, link-local, compartilhado (CGNAT), multicast ou reservado, ao lado da classe.
+5. <strong>Ative a visão em binário</strong> — Em Configurações avançadas, Detalhamento binário mostra o endereço, a máscara, a rede e o broadcast em bits.
+
+## Exemplos
+
+<p><strong>Entrada:</strong> <bdi lang="en" dir="ltr" translate="no">{"192.168.1.0/24"}</bdi></p>
+
+<p><strong>Saída:</strong> <bdi lang="en" dir="ltr" translate="no">{"Network 192.168.1.0, broadcast 192.168.1.255, hosts 192.168.1.1 to 192.168.1.254 (254 usable), mask 255.255.255.0."}</bdi></p>
+
+---
+
+<p><strong>Entrada:</strong> <bdi lang="en" dir="ltr" translate="no">{"10.0.64.0/18"}</bdi></p>
+
+<p><strong>Saída:</strong> <bdi lang="en" dir="ltr" translate="no">{"Hosts 10.0.64.1 to 10.0.127.254, 16,382 usable. This is the second of the four /18 blocks inside 10.0.0.0/16."}</bdi></p>
+
+---
+
+<p><strong>Entrada:</strong> <bdi lang="en" dir="ltr" translate="no">{"172.16.5.130/27"}</bdi></p>
+
+<p><strong>Saída:</strong> <bdi lang="en" dir="ltr" translate="no">{"Network 172.16.5.128, broadcast 172.16.5.159, 30 usable hosts, mask 255.255.255.224, wildcard 0.0.0.31."}</bdi></p>
+
+## Perguntas frequentes
+
+<details>
+<summary><strong>Por que uma /24 tem 254 hosts e não 256?</strong></summary>
+
+O primeiro endereço (.0) dá nome à rede, e o último (.255) é o de broadcast, então nenhum dos dois pode ir para um dispositivo. Sobram 254. Na AWS, sobram 251, porque ela reserva mais três.
+
+</details>
+
+<details>
+<summary><strong>O que é VLSM?</strong></summary>
+
+Máscara de sub-rede de tamanho variável: dividir uma faixa em sub-redes de tamanhos diferentes, como uma /24 em uma /25 e duas /26. Esta ferramenta mostra uma sub-rede por vez, então confira cada bloco em separado.
+
+</details>
+
+<details>
+<summary><strong>Qual é a diferença entre /24 e 255.255.255.0?</strong></summary>
+
+Dizem a mesma coisa. /24 significa que a máscara começa com 24 uns, e 255.255.255.0 em binário é `11111111.11111111.11111111.00000000`.
+
+</details>
+
+<details>
+<summary><strong>Funciona com IPv6?</strong></summary>
+
+Não, só IPv4. O IPv6 usa a mesma notação com barra, em geral uma /64 para cada rede local, mas não tem endereço de broadcast nem precisa contar hosts.
+
+</details>
+
+<details>
+<summary><strong>As sub-redes da AWS são diferentes?</strong></summary>
+
+Sim. A AWS reserva cinco endereços em cada sub-rede: os quatro primeiros e o último. Tire 5 do total de endereços, não dos hosts utilizáveis.
+
+</details>
+
+<details>
+<summary><strong>Para que serve uma /31?</strong></summary>
+
+Para a ligação entre dois roteadores. Ela tem só dois endereços, e os dois podem ser usados, como permite a RFC 3021. A ferramenta mostra 2 hosts utilizáveis em uma /31 e 1 em uma /32.
+
+</details>
+
+## Dicas
+
+- Deixe folga para crescer ao dimensionar uma sub-rede. Renumerar uma rede cheia mais tarde dá muito mais trabalho.
+- Escreva o plano de sub-redes antes de montar, em uma planilha ou em uma ferramenta de gestão de endereços IP. Copiar resultados dá cada bloco como texto.
+- Para uma sub-rede na AWS, conte com os 5 endereços que não pode usar.
+- Dentro da sua própria rede, use as faixas privadas: 10.0.0.0/8, 172.16.0.0/12 e 192.168.0.0/16.
+- Não dê a dispositivos endereços de 169.254.0.0/16, que é link-local, nem de 224.0.0.0/4, que é multicast.
+
+## Testar agora
+
+Abra Calculadora de sub-rede em <strong>[https://ztools.zaions.com/pt-BR/subnet-calculator](https://ztools.zaions.com/pt-BR/subnet-calculator)</strong> para usar a ferramenta.
+
+[Abrir a ferramenta ↗](https://ztools.zaions.com/pt-BR/subnet-calculator)
+
+---
+
+<small>Última atualização: 2026-12-26 · Autoria: Equipe do ZTools · [Editar esta página no GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/pt-BR/docusaurus-plugin-content-docs/current/tools/utility/subnet-calculator.mdx)</small>

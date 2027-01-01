@@ -1,0 +1,128 @@
+---
+id: ascii85-encoder-decoder
+title: "Encodeur/décodeur ASCII85 : plus compact que Base64"
+description: "Encodez du texte en ASCII85 (Base85) et décodez-le. Environ 6 % plus court que Base64. ASCII85 d’Adobe pour PDF et PostScript, plus les variantes btoa et Z85."
+sidebar_label: "Encodeur/décodeur ASCII85"
+keywords:
+  - "ascii85 encoder"
+  - "base85 encoder"
+  - "ascii85 decoder"
+  - "base85 decoder"
+  - "z85 encoder"
+  - "postscript ascii85"
+  - "free ascii85 tool"
+last_update:
+  date: 2026-12-26
+  author: "L’équipe ZTools"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# Encodeur/décodeur ASCII85
+
+ASCII85 (ou Base85) est un encodage de binaire en texte qui utilise 85 caractères ASCII imprimables et écrit 4 octets en 5 caractères ; il ajoute donc 25 % à la taille, contre 33 % pour Base64. L’Encodeur/décodeur ASCII85 de ZTools propose trois variantes : Adobe (celle de PDF et PostScript, encadrée par `&lt;~` et `~&gt;`), le btoa d’origine, et Z85 de ZeroMQ. Il lit et écrit du texte, qu’il traite comme des octets UTF-8.
+
+<ToolCTA href="https://ztools.zaions.com/tools/ascii85-encoder-decoder" toolName="Encodeur/décodeur ASCII85" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"En quoi ASCII85 diffère-t-il de Base64 ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"ASCII85 utilise 85 caractères imprimables (64 pour Base64) et code 4 octets en 5 caractères (3 octets en 4 pour Base64). Résultat : 25 % de taille en plus contre 33 %, soit environ 6 % plus court, mais avec davantage de caractères « spéciaux » à échapper dans certains contextes (URL, chaînes JSON).\"}},{\"@type\":\"Question\",\"name\":\"Quand utiliser ASCII85 plutôt que Base64 ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Quand vous travaillez avec PDF ou PostScript, où c’est l’un des filtres standard, ou avec un système qui l’attend déjà. Pour le transport HTTP et la plupart des API JSON, restez sur Base64 ; son jeu de caractères est plus simple.\"}},{\"@type\":\"Question\",\"name\":\"Quelle est la différence entre les variantes Adobe, btoa et Z85 ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Adobe et btoa partagent un même alphabet, de ! à u. Adobe encadre le résultat par \\u003c~ et ~> ; btoa non, et il abrège quatre espaces en y. Les deux abrègent quatre octets nuls en z. Z85 est la version de ZeroMQ, avec un alphabet choisi pour être sûr dans du code source et des chaînes JSON.\"}},{\"@type\":\"Question\",\"name\":\"ASCII85 et Base85, est-ce la même chose ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Presque. Base85 est le nom de la famille ; ASCII85 est le membre qu’utilise Adobe. D’autres variantes (RFC 1924, Z85) ont un autre jeu de caractères mais le même principe en base 85.\"}},{\"@type\":\"Question\",\"name\":\"Puis-je encoder n’importe quelles données binaires ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Non. Il prend du texte, encode ses octets UTF-8 et montre les octets décodés comme du texte. Pour une image ou un autre fichier binaire, utilisez un outil en ligne de commande ou une bibliothèque.\"}},{\"@type\":\"Question\",\"name\":\"Mon texte est-il envoyé ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Non. Encodage et décodage se font dans votre navigateur.\"}}]}"}</script>
+</head>
+
+## Cas d’utilisation
+
+### Lire un flux de texte dans un fichier PDF
+
+Un PDF peut stocker des flux avec le filtre ASCII85Decode ; les données se terminent par `~&gt;`. Collez-en un ici pour le lire. Cela marche quand le flux contient du texte simple, comme des instructions de page non compressées ou des métadonnées. S’il est aussi compressé (FlateDecode) ou si c’est une image, le résultat est illisible, car l’outil montre les octets décodés comme du texte.
+
+### Lire ou écrire des chaînes PostScript
+
+PostScript accepte depuis le niveau 2 des chaînes ASCII85 entre `&lt;~` et `~&gt;`. Encodez ici une ligne de texte à coller dans un fichier écrit à la main, ou décodez-en une pour voir ce qu’elle dit.
+
+### Vérifier votre propre code Base85
+
+Vous écrivez un encodeur ? Passez le même texte sur cette page et comparez. Les trois variantes diffèrent par l’alphabet et les raccourcis ; choisissez celle que vous implémentez. Les patchs Git et le `b85encode` de Python utilisent un quatrième alphabet, absent de cette page.
+
+### Faire tenir du texte dans un champ limité, en texte seul
+
+Quand un champ n’accepte que des caractères imprimables et que chaque octet compte, ASCII85 est environ 6 % plus court que Base64. Le revers : il utilise `&lt;`, `&gt;`, `&`, `"` et `\\`, à échapper en HTML et en JSON. Z85 écarte les guillemets et la barre oblique inverse ; il est donc sûr dans une chaîne JSON.
+
+## Comment ça marche
+
+1. <strong>Collez du texte dans la zone d’entrée</strong> : Pour encoder, n’importe quel texte, emojis compris. Pour décoder, une chaîne ASCII85 avec ou sans les marqueurs `&lt;~` et `~&gt;`. Les espaces et les sauts de ligne sont ignorés.
+2. <strong>Choisissez le sens et la variante</strong> : Encoder ou Décoder en haut ; la variante se trouve dans Paramètres avancés. Adobe ajoute `&lt;~` `~&gt;` et écrit quatre octets nuls sous la forme `z`. btoa n’a pas de marqueurs et écrit aussi quatre espaces sous la forme `y`. Z85 a son propre alphabet et aucun raccourci.
+3. <strong>Lisez le résultat pendant la saisie</strong> : Encodage : chaque bloc de 4 octets devient 5 caractères ASCII85. Décodage : chaque bloc de 5 caractères redevient 4 octets ; en Adobe et btoa, le dernier bloc peut être plus court. Z85 demande un nombre entier de blocs de 4 octets et vous prévient si ce n’est pas le cas.
+4. <strong>Vérifiez les comptes</strong> : Une ligne sous le résultat indique les octets en entrée et les caractères en sortie. Si quelque chose ne se décode pas, le message nomme le caractère et sa position.
+5. <strong>Copiez ou téléchargez</strong> : Copiez le résultat ou enregistrez-le en fichier texte. Vous pouvez aussi couper le texte encodé à la largeur de votre choix, et Inverser renvoie le résultat dans l’autre sens.
+
+## Exemples
+
+<p><strong>Saisie :</strong> <bdi lang="en" dir="ltr" translate="no">{"Encode: \"Hello\""}</bdi></p>
+
+<p><strong>Résultat :</strong> <bdi lang="en" dir="ltr" translate="no">{"<~87cURDZ~>"}</bdi></p>
+
+---
+
+<p><strong>Saisie :</strong> <bdi lang="en" dir="ltr" translate="no">{"Decode: <~87cURDZ~>"}</bdi></p>
+
+<p><strong>Résultat :</strong> <bdi lang="en" dir="ltr" translate="no">{"Hello"}</bdi></p>
+
+## Questions fréquentes
+
+<details>
+<summary><strong>En quoi ASCII85 diffère-t-il de Base64 ?</strong></summary>
+
+ASCII85 utilise 85 caractères imprimables (64 pour Base64) et code 4 octets en 5 caractères (3 octets en 4 pour Base64). Résultat : 25 % de taille en plus contre 33 %, soit environ 6 % plus court, mais avec davantage de caractères « spéciaux » à échapper dans certains contextes (URL, chaînes JSON).
+
+</details>
+
+<details>
+<summary><strong>Quand utiliser ASCII85 plutôt que Base64 ?</strong></summary>
+
+Quand vous travaillez avec PDF ou PostScript, où c’est l’un des filtres standard, ou avec un système qui l’attend déjà. Pour le transport HTTP et la plupart des API JSON, restez sur Base64 ; son jeu de caractères est plus simple.
+
+</details>
+
+<details>
+<summary><strong>Quelle est la différence entre les variantes Adobe, btoa et Z85 ?</strong></summary>
+
+Adobe et btoa partagent un même alphabet, de `!` à `u`. Adobe encadre le résultat par `&lt;~` et `~&gt;` ; btoa non, et il abrège quatre espaces en `y`. Les deux abrègent quatre octets nuls en `z`. Z85 est la version de ZeroMQ, avec un alphabet choisi pour être sûr dans du code source et des chaînes JSON.
+
+</details>
+
+<details>
+<summary><strong>ASCII85 et Base85, est-ce la même chose ?</strong></summary>
+
+Presque. Base85 est le nom de la famille ; ASCII85 est le membre qu’utilise Adobe. D’autres variantes (RFC 1924, Z85) ont un autre jeu de caractères mais le même principe en base 85.
+
+</details>
+
+<details>
+<summary><strong>Puis-je encoder n’importe quelles données binaires ?</strong></summary>
+
+Non. Il prend du texte, encode ses octets UTF-8 et montre les octets décodés comme du texte. Pour une image ou un autre fichier binaire, utilisez un outil en ligne de commande ou une bibliothèque.
+
+</details>
+
+<details>
+<summary><strong>Mon texte est-il envoyé ?</strong></summary>
+
+Non. Encodage et décodage se font dans votre navigateur.
+
+</details>
+
+## Astuces
+
+- Pour PDF/PostScript, prenez la variante Adobe ; c’est l’alphabet que les deux formats attendent. Dans un flux PDF, retirez le `&lt;~` d’ouverture.
+- Pour un encodage compatible URL, préférez Base64URL. ASCII85 et Z85 contiennent tous deux des caractères comme `?`, `#` et `%`, qui ont un sens dans une URL.
+- ASCII85 avec les raccourcis `z` (Adobe) gagne encore des octets sur des données qui contiennent des suites de zéros.
+- Pour la densité maximale, pensez à Base91, mais peu d’outils le prennent en charge.
+
+## Essayer maintenant
+
+Ouvrez Encodeur/décodeur ASCII85 sur <strong>[https://ztools.zaions.com/fr/tools/ascii85-encoder-decoder](https://ztools.zaions.com/fr/tools/ascii85-encoder-decoder)</strong> pour utiliser l’outil.
+
+[Ouvrir l’outil ↗](https://ztools.zaions.com/fr/tools/ascii85-encoder-decoder)
+
+---
+
+<small>Dernière mise à jour : 2026-12-26 · Auteur : L’équipe ZTools · [Modifier cette page sur GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/fr/docusaurus-plugin-content-docs/current/tools/encoding/ascii85-encoder-decoder.mdx)</small>

@@ -10,8 +10,8 @@ keywords:
   - "dedupe email list"
   - "remove duplicates from list"
 last_update:
-  date: 2026-05-06
-  author: The ZTools team
+  date: 2026-12-26
+  author: "The ZTools team"
 ---
 
 import ToolCTA from '@site/src/components/ToolCTA';
@@ -30,11 +30,11 @@ A merged contact import has 5,000 rows but only 4,200 unique emails. Deduplicate
 
 ### Remove duplicate log lines
 
-Same warning fires 1,000 times. Dedupe gives one copy plus a count — useful for triage.
+Same warning fires 1,000 times. Dedupe leaves one copy of each line, so you can read what actually happened. To see how often each one appears, use the Find Duplicate List Items tool.
 
 ### Build a vocabulary from text
 
-Tokenise prose, dedupe, sort — instant unique-word list for analysis or anki cards.
+Split by spaces, turn off "Case sensitive" and sort A → Z, and a text becomes a list of the words it uses. Remove the punctuation first.
 
 ### Find ID conflicts in a migration
 
@@ -42,86 +42,86 @@ After dedupe, compare original count vs unique count. The diff is the number of 
 
 ## How it works
 
-1. **Paste the list** — One item per line. Tool counts input lines and shows the result count side by side.
-2. **Choose comparison rules** — Case-sensitive / case-insensitive, trim whitespace, ignore blank lines, treat number "1" as same as "01".
-3. **Pick keep policy** — Keep first occurrence (default — preserves original order) or keep last (overrides).
-4. **Copy result** — Output deduplicated list plus a stats panel: \{input: 5000, unique: 4200, duplicates removed: 800\}.
+1. <strong>Paste the list</strong> — One item per line. Commas, semicolons, pipes, tabs, spaces or your own separator work too: set "Split list by" under Advanced settings.
+2. <strong>Choose comparison rules</strong> — Case-sensitive by default, with the spaces around each item trimmed. Turn case off for names and emails, and turn on "Remove empty items" to drop blank lines.
+3. <strong>Pick keep policy</strong> — Keep the first copy (the default) or the last. If you keep the last, the item also moves to that later position.
+4. <strong>Copy result</strong> — Copy the list or download it as a text file. A note below it says how many duplicates were removed and how many unique items are left.
 
 ## Examples
 
-**Input:** ["apple","Apple","apple "]
+<strong>Input:</strong> apple, Apple, and apple with a space after it
 
-**Output:** Default (case-sensitive, no trim): all three remain. Case-insensitive + trim: ["apple"] only.
-
----
-
-**Input:** Duplicate count: ["a","b","a","c","b"]
-
-**Output:** Unique: ["a","b","c"]. Removed: 2.
+<strong>Output:</strong> By default, apple and Apple are left: spaces are trimmed, but capitals count. With "Case sensitive" off, only apple is left.
 
 ---
 
-**Input:** Blank-line policy
+<strong>Input:</strong> a, b, a, c, b (split by comma)
 
-**Output:** Input has 50 blank lines from copy-paste artifacts. Toggle "ignore blanks" — the result drops them all.
+<strong>Output:</strong> Unique: a, b, c. Removed: 2.
+
+---
+
+<strong>Input:</strong> A list with 50 blank lines
+
+<strong>Output:</strong> One blank line is kept, because the others are duplicates of it. Turn on "Remove empty items" to drop them all.
 
 ## Frequently asked questions
 
 <details>
-<summary>**Does it preserve order?**</summary>
+<summary><strong>Does it preserve order?</strong></summary>
 
-Yes — the first occurrence stays where it was, subsequent duplicates are removed. Toggle "keep last" to invert.
-
-</details>
-
-<details>
-<summary>**Can I see WHICH lines were duplicates?**</summary>
-
-Yes — toggle "show duplicates" mode to output only the duplicates instead of the deduped list. Useful for finding sources of duplication.
+Yes — the first occurrence stays where it was, and later duplicates are removed. You can also keep the last one, or sort the result A → Z or Z → A.
 
 </details>
 
 <details>
-<summary>**How does it compare numbers vs strings?**</summary>
+<summary><strong>Can I see WHICH lines were duplicates?</strong></summary>
 
-By default, string comparison — so "1" ≠ 1. Toggle "numeric coercion" to canonicalise numeric forms before comparing.
-
-</details>
-
-<details>
-<summary>**Will it handle Unicode normalisation?**</summary>
-
-Optional — toggle NFC normalisation if your inputs come from mixed sources (one system uses combining accents, another uses precomposed forms).
+Not here: this tool shows only the cleaned list. The Find Duplicate List Items tool shows each repeated item with its count.
 
 </details>
 
 <details>
-<summary>**How big a list can it handle?**</summary>
+<summary><strong>How does it compare numbers vs strings?</strong></summary>
 
-Set-based dedupe is O(n) on average. Million-line inputs work fine in modern browsers.
+As text, so 1, 01 and 1.0 are three different items. Write them the same way first if they should match.
 
 </details>
 
 <details>
-<summary>**Does it work with JSON arrays?**</summary>
+<summary><strong>Will it handle Unicode normalisation?</strong></summary>
 
-Paste a JSON array; toggle JSON mode. Output is a deduped JSON array — same elements, no duplicates.
+No. An é stored as one character and an é stored as e plus an accent look the same but count as different. If your list mixes the two, normalize it to NFC before you paste it.
+
+</details>
+
+<details>
+<summary><strong>How big a list can it handle?</strong></summary>
+
+There is no set limit. The result box shows the first 5,000 items to stay fast, and Copy and Download always give you the full list.
+
+</details>
+
+<details>
+<summary><strong>Does it work with JSON arrays?</strong></summary>
+
+Not as JSON: the brackets and quotes would count as part of the items. Paste the bare values, one per line or separated by commas.
 
 </details>
 
 ## Tips
 
-- Always trim whitespace — the most common source of "duplicates that don't match" is invisible spaces.
-- Email lists: case-insensitive plus lowercase normalisation. Email addresses are case-insensitive in the local part by RFC, even though some servers behave otherwise.
-- Combine with sort to produce a sorted unique list in one step.
+- Leave "Trim each item" on. Invisible spaces are a common reason why duplicates don't match.
+- For email lists, turn off "Case sensitive". By the standard, the part before the @ may be case-sensitive, but in practice mail providers ignore case.
+- Set "Sort result" to A → Z to get a sorted unique list in one step.
 - For "near-duplicates" (typos, partial matches), use a fuzzy-dedupe tool — exact dedup won't catch them.
 
 ## Try it now
 
-Open List Deduplicator at **[https://ztools.zaions.com/list-dedup](https://ztools.zaions.com/list-dedup)** to use the tool.
+Open List Deduplicator at <strong>[https://ztools.zaions.com/list-dedup](https://ztools.zaions.com/list-dedup)</strong> to use the tool.
 
 [Open the tool ↗](https://ztools.zaions.com/list-dedup)
 
 ---
 
-*Last updated: 2026-05-06 · Author: The ZTools team · [Edit this page on GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/docs/tools/data/list-dedup.mdx)*
+<small>Last updated: 2026-12-26 · Author: The ZTools team · [Edit this page on GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/docs/tools/data/list-dedup.mdx)</small>

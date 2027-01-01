@@ -1,0 +1,134 @@
+---
+id: htaccess-generator
+title: ".htaccess जनरेटर — रीडायरेक्ट, HTTPS, कैशिंग, मुफ़्त"
+description: "Apache की .htaccess फ़ाइल बनाएँ: HTTPS, www, रीडायरेक्ट, GZIP, कैशिंग, सुरक्षा हेडर, हॉटलिंक से सुरक्षा, गड़बड़ी वाले पेज। जो चाहिए चालू करें, फिर कॉपी करें।"
+sidebar_label: ".htaccess जनरेटर"
+keywords:
+  - "htaccess generator"
+  - "apache redirect generator"
+  - "force https htaccess"
+  - "htaccess rules online"
+  - "apache config generator"
+last_update:
+  date: 2026-12-26
+  author: "ZTools टीम"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# .htaccess जनरेटर
+
+.htaccess Apache में किसी फ़ोल्डर की अपनी सेटिंग फ़ाइल है। रीडायरेक्ट, HTTPS, कैश की अवधि, कंप्रेशन, सुरक्षा हेडर, हॉटलिंक रोकना और गड़बड़ी वाले पेज, सब इसी से तय होते हैं। इसका सिंटैक्स माफ़ नहीं करता: एक शब्द ग़लत और साइट 500 एरर देने लगती है। ZTools के .htaccess जनरेटर में आम नियमों के स्विच हैं; उन्हें बदलते ही फ़ाइल बनती जाती है, और हर हिस्से के ऊपर एक छोटी टिप्पणी होती है। सिंटैक्स Apache 2.4 का है। यह फ़ाइल को आपके सर्वर पर नहीं जाँच सकता, इसलिए पुरानी फ़ाइल की प्रति रखें।
+
+<ToolCTA href="https://ztools.zaions.com/htaccess-generator" toolName=".htaccess जनरेटर" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"क्या यह Nginx पर चलेगा?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"नहीं — Nginx का कॉन्फ़िग सिंटैक्स बिल्कुल अलग है। .htaccess सिर्फ़ Apache के लिए है। Nginx में इसके बराबर के location/server ब्लॉक लिखें।\"}},{\"@type\":\"Question\",\"name\":\"क्या मेरी होस्टिंग में .htaccess चलता है?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Apache या LiteSpeed वाली ज़्यादातर साझा होस्टिंग में चलता है। कौन-से नियम माने जाएँगे, यह सर्वर की AllowOverride सेटिंग तय करती है, इसलिए किसी नियम का असर न हो, तो अपनी होस्टिंग कंपनी से पूछें।\"}},{\"@type\":\"Question\",\"name\":\"कुछ बिगड़ जाए, तो वापस कैसे जाएँ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"पुरानी फ़ाइल की सहेजी हुई प्रति वापस रख दें। Apache हर अनुरोध पर .htaccess पढ़ता है, इसलिए बदलाव तुरंत लागू होता है।\"}},{\"@type\":\"Question\",\"name\":\"क्या mod_rewrite हमेशा होता है?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"आम तौर पर हाँ। यहाँ के नियम IfModule की जाँच के अंदर हैं, इसलिए mod_rewrite के बिना वाले सर्वर पर वे बिना एरर के छूट जाते हैं। रीडायरेक्ट से कुछ न हो, तो होस्टिंग कंपनी से मॉड्यूल के बारे में पूछें।\"}},{\"@type\":\"Question\",\"name\":\"निजता?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"हाँ। फ़ाइल आपके ब्राउज़र में बनती है और लिखा हुआ कुछ भी अपलोड नहीं होता। होस्टिंग का लॉग इन नहीं माँगा जाता।\"}}]}"}</script>
+</head>
+
+## कहाँ काम आता है
+
+### पूरी साइट पर HTTPS अनिवार्य करना
+
+एक स्विच mod_rewrite का वह नियम जोड़ता है जो हर http पते को 301 के साथ https पर भेजता है। HTTPS हर जगह चलने लगे, तो ऊपर से HSTS जोड़ा जा सकता है।
+
+### पुराने डोमेन से नए डोमेन पर
+
+साइट कहीं और ले जा रहे हैं? पुरानी साइट की फ़ाइल में / से https://newdomain.com/ तक 301 रीडायरेक्ट जोड़ें। Apache पाथ का बाकी हिस्सा बनाए रखता है, इसलिए /about पहुँचता है newdomain.com/about पर।
+
+### ब्राउज़र कैश के हेडर
+
+चुनें कि ब्राउज़र HTML, CSS, JavaScript, इमेज और फ़ॉन्ट कितनी देर रखें, 1 घंटे से 1 साल तक। दोबारा आने वालों को कम डाउनलोड करना पड़ता है।
+
+### निजी फ़ाइलें बंद करना
+
+"संवेदनशील फ़ाइलें सुरक्षित करें" .env, .htpasswd, .log, .sql और .bak फ़ाइलों के अनुरोध ठुकरा देता है। फ़ोल्डर की सूची दिखाना शुरू से बंद है।
+
+### इमेज की हॉटलिंकिंग रोकना
+
+दूसरी साइटें आपकी इमेज आपकी बैंडविड्थ से न दिखा पाएँ। अपना डोमेन लिखें; इमेज सिर्फ़ उसी से और सीधे आने वालों को मिलती हैं।
+
+## यह कैसे काम करता है
+
+1. <strong>आम नियम चालू करें</strong> — HTTPS अनिवार्य, GZIP, ब्राउज़र कैशिंग, फ़ोल्डर की सूची नहीं, और www के साथ या बिना।
+2. <strong>बाकी के लिए उन्नत सेटिंग खोलें</strong> — फ़ाइल के प्रकार के हिसाब से कैश की अवधि, सुरक्षा हेडर, फ़ाइलों की सुरक्षा, हॉटलिंक से सुरक्षा, रीडायरेक्ट (301 या 302) और 403, 404 और 500 के लिए आपके अपने पेज।
+3. <strong>फ़ाइल कॉपी या डाउनलोड करें</strong> — हर बदलाव पर फ़ाइल फिर से बनती है, लाइनों की गिनती और आकार के साथ। अपनी मौजूदा .htaccess में कॉपी करें या नई डाउनलोड करें।
+4. <strong>लगाने से पहले जाँचें</strong> — .htaccess की ग़लती तुरंत 500 एरर बनकर दिखती है। पहले टेस्ट साइट या किसी सबफ़ोल्डर में आज़माएँ।
+
+## उदाहरण
+
+<p><strong>इनपुट:</strong> <bdi lang="en" dir="ltr" translate="no">{"Force HTTPS"}</bdi></p>
+
+<strong>आउटपुट:</strong>
+
+<pre className="typedSample" lang="en" dir="ltr" translate="no">{"<IfModule mod_rewrite.c>\n  RewriteEngine On\n  RewriteCond %{HTTPS} off\n  RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]\n</IfModule>"}</pre>
+
+---
+
+<p><strong>इनपुट:</strong> <bdi lang="en" dir="ltr" translate="no">{"Browser caching, CSS and JavaScript set to 1 year"}</bdi></p>
+
+<strong>आउटपुट:</strong>
+
+<pre className="typedSample" lang="en" dir="ltr" translate="no">{"<IfModule mod_expires.c>\n  ExpiresActive On\n  ExpiresByType text/css \"access plus 31536000 seconds\"\n  ExpiresByType application/javascript \"access plus 31536000 seconds\"\n</IfModule>, with lines for HTML, images and fonts too"}</pre>
+
+---
+
+<p><strong>इनपुट:</strong> <bdi lang="en" dir="ltr" translate="no">{"Image hotlinking blocked for example.com"}</bdi></p>
+
+<strong>आउटपुट:</strong>
+
+<pre className="typedSample" lang="en" dir="ltr" translate="no">{"RewriteCond %{HTTP_REFERER} !^$\nRewriteCond %{HTTP_REFERER} !^https?://(www\\.)?example\\.com/ [NC]\nRewriteRule \\.(jpe?g|png|gif|webp|svg|bmp)$ - [F,NC,L]"}</pre>
+
+## अक्सर पूछे जाने वाले सवाल
+
+<details>
+<summary><strong>क्या यह Nginx पर चलेगा?</strong></summary>
+
+नहीं — Nginx का कॉन्फ़िग सिंटैक्स बिल्कुल अलग है। .htaccess सिर्फ़ Apache के लिए है। Nginx में इसके बराबर के location/server ब्लॉक लिखें।
+
+</details>
+
+<details>
+<summary><strong>क्या मेरी होस्टिंग में .htaccess चलता है?</strong></summary>
+
+Apache या LiteSpeed वाली ज़्यादातर साझा होस्टिंग में चलता है। कौन-से नियम माने जाएँगे, यह सर्वर की AllowOverride सेटिंग तय करती है, इसलिए किसी नियम का असर न हो, तो अपनी होस्टिंग कंपनी से पूछें।
+
+</details>
+
+<details>
+<summary><strong>कुछ बिगड़ जाए, तो वापस कैसे जाएँ?</strong></summary>
+
+पुरानी फ़ाइल की सहेजी हुई प्रति वापस रख दें। Apache हर अनुरोध पर .htaccess पढ़ता है, इसलिए बदलाव तुरंत लागू होता है।
+
+</details>
+
+<details>
+<summary><strong>क्या mod_rewrite हमेशा होता है?</strong></summary>
+
+आम तौर पर हाँ। यहाँ के नियम IfModule की जाँच के अंदर हैं, इसलिए mod_rewrite के बिना वाले सर्वर पर वे बिना एरर के छूट जाते हैं। रीडायरेक्ट से कुछ न हो, तो होस्टिंग कंपनी से मॉड्यूल के बारे में पूछें।
+
+</details>
+
+<details>
+<summary><strong>निजता?</strong></summary>
+
+हाँ। फ़ाइल आपके ब्राउज़र में बनती है और लिखा हुआ कुछ भी अपलोड नहीं होता। होस्टिंग का लॉग इन नहीं माँगा जाता।
+
+</details>
+
+## सुझाव
+
+- पहले मौजूदा .htaccess की प्रति सहेजें। WordPress उसमें अपने नियम रखता है, इसलिए फ़ाइल बदलने की जगह उसमें जोड़ें।
+- हमेशा के लिए ले जाना हो तो 301, कुछ समय के लिए 302। ब्राउज़र 301 को लंबे समय तक याद रखते हैं, इसलिए आज़माएँ 302 से।
+- 500 एरर आ रहा है? पहले "फ़ोल्डर की सूची दिखाना बंद करें" का स्विच बंद करें। कुछ होस्टिंग उसके लिए ज़रूरी Options लाइन नहीं मानतीं।
+- HSTS सबसे आख़िर में चालू करें। ब्राउज़र उसे साल भर याद रखते हैं, सभी सबडोमेन के लिए, और उसे वापस लेना मुश्किल है।
+
+## अभी आज़माएँ
+
+टूल इस्तेमाल करने के लिए ".htaccess जनरेटर" को <strong>[https://ztools.zaions.com/hi/htaccess-generator](https://ztools.zaions.com/hi/htaccess-generator)</strong> पर खोलें।
+
+[टूल खोलें ↗](https://ztools.zaions.com/hi/htaccess-generator)
+
+---
+
+<small>पिछला अपडेट: 2026-12-26 · लेखक: ZTools टीम · [इस पेज को GitHub पर बदलें](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/hi/docusaurus-plugin-content-docs/current/tools/generator/htaccess-generator.mdx)</small>

@@ -1,7 +1,7 @@
 ---
 id: mac-address-generator
 title: "MAC Address Generator — Random Unicast or Local Addresses"
-description: "Generate random MAC addresses (unicast / multicast, locally-administered). Multiple formats. Bulk export. Set the local bit to avoid real vendors."
+description: "Generate random MAC addresses: unicast or multicast, local or global, with colons, hyphens or Cisco dots. Up to 1,000 at once, or start from a vendor prefix."
 sidebar_label: "MAC Address Generator"
 keywords:
   - "mac address generator"
@@ -9,17 +9,16 @@ keywords:
   - "locally administered mac"
   - "mac generator bulk"
   - "mac for testing"
-  - "eui-64 generator"
 last_update:
-  date: 2026-05-05
-  author: The ZTools team
+  date: 2026-12-26
+  author: "The ZTools team"
 ---
 
 import ToolCTA from '@site/src/components/ToolCTA';
 
 # MAC Address Generator
 
-A MAC address generator produces random media-access-control addresses in any of the standard formats — colon-separated (00:1A:2B:3C:4D:5E), hyphen-separated (00-1A-2B-3C-4D-5E), or dot-separated Cisco style (001A.2B3C.4D5E) — useful for testing network code, seeding fake-data fixtures, simulating new devices in a lab, and demonstrating MAC-related logic in tutorials. The ZTools MAC Address Generator can emit unicast or multicast addresses, force the locally-administered bit so the result will not collide with real OUI-assigned addresses, output specific OUI prefixes (Apple, Cisco, Intel, etc.) when you need realism, and export bulk batches as CSV or JSON.
+A MAC address generator produces random media-access-control addresses in any of the standard formats — colon-separated (00:1A:2B:3C:4D:5E), hyphen-separated (00-1A-2B-3C-4D-5E), or dot-separated Cisco style (001A.2B3C.4D5E) — useful for testing network code, seeding fake-data fixtures, simulating new devices in a lab, and demonstrating MAC-related logic in tutorials. The ZTools MAC Address Generator makes up to 1,000 different addresses at once, unicast or multicast. It sets the locally-administered bit by default, so the result stays out of the range vendors are assigned, or it starts from a prefix such as Apple, Cisco or Intel when you need realism. Copy one, copy all, or download a text file.
 
 <ToolCTA href="https://ztools.zaions.com/mac-address-generator" toolName="MAC Address Generator" kind="browser" />
 
@@ -33,9 +32,9 @@ Build a tutorial on ARP / DHCP. Generate a fleet of MACs to populate the demo ne
 
 Asset-tracking software queries by MAC. Seed the database with synthetic but valid MACs to test reporting.
 
-### Spoofing for privacy on home labs
+### MAC randomisation on home labs
 
-Researchers test MAC randomisation features on Wi-Fi. Generate randomised MACs with the locally-administered bit set.
+Researchers test MAC randomisation features on Wi-Fi. Generate sample addresses with the locally-administered bit set, the way phones do it.
 
 ### Mock IoT device fleets
 
@@ -43,88 +42,88 @@ IoT platform demos need 500 fake device IDs. MAC addresses are a common identifi
 
 ## How it works
 
-1. **Pick the type** — Unicast (default) or multicast. The least-significant bit of the first octet flips between them.
-2. **Choose administration scope** — Locally-administered (default safe) sets the second-least-significant bit of the first octet — guarantees no collision with real OUI-assigned addresses.
-3. **Optional OUI prefix** — Force the first 3 octets to a known vendor (Apple 04:0C:CE, Cisco 00:1B:0C, Intel 00:1B:21) for realism in demos.
-4. **Format** — Colon, hyphen, or Cisco dot-format. Lowercase or uppercase.
-5. **Bulk and export** — 1–10,000 addresses per batch. Copy or download CSV/JSON.
+1. <strong>Pick the type</strong> — Unicast (default) or multicast. The least-significant bit of the first octet flips between them.
+2. <strong>Choose administration scope</strong> — Locally-administered (default safe) sets the second-least-significant bit of the first octet — keeps it out of the space where vendors get their OUIs. Global clears the bit.
+3. <strong>Optional OUI prefix</strong> — Type 1 to 3 octets, or tap Apple, Intel, Cisco, Dell, Samsung or HP. The prefix then decides the first octet, so the two choices above are switched off.
+4. <strong>Format</strong> — Colon, hyphen, Cisco dots or no separator, in upper or lower case. Changing it rewrites the addresses you already have.
+5. <strong>Generate and copy</strong> — 1 to 1,000 addresses, none repeated in a batch. Copy one or all of them, or download a .txt file with one per line.
 
 ## Examples
 
-**Input:** Random unicast, locally-administered, colon format
+<strong>Input:</strong> Random unicast, locally-administered, colon format
 
-**Output:** 02:7A:F1:9C:33:8D
-
----
-
-**Input:** OUI prefix Apple 04:0C:CE
-
-**Output:** 04:0C:CE:5B:91:42
+<strong>Output:</strong> 02:7A:F1:9C:33:8D
 
 ---
 
-**Input:** Bulk 5, Cisco format
+<strong>Input:</strong> Apple prefix 00:1C:B3
 
-**Output:** 027A.F19C.338D / 023B.C152.6F94 / 02CD.E831.4A07 / 0269.AB37.94F1 / 0245.6B82.D3A0
+<strong>Output:</strong> 00:1C:B3:5B:91:42
+
+---
+
+<strong>Input:</strong> Bulk 5, Cisco format
+
+<strong>Output:</strong> 027A.F19C.338D / 023B.C152.6F94 / 02CD.E831.4A07 / 0269.AB37.94F1 / 0245.6B82.D3A0
 
 ## Frequently asked questions
 
 <details>
-<summary>**Will the generated MAC collide with a real device?**</summary>
+<summary><strong>Will the generated MAC collide with a real device?</strong></summary>
 
-When the locally-administered bit is set (default), the address is in the LAA space and will never collide with real OUI-assigned addresses by definition.
+When the locally-administered bit is set (default), it cannot match an address burned in by a vendor. It could in theory match another made-up one, such as a phone's private Wi-Fi address, but with 46 random bits that is very unlikely.
 
 </details>
 
 <details>
-<summary>**What is the difference between unicast and multicast?**</summary>
+<summary><strong>What is the difference between unicast and multicast?</strong></summary>
 
 Least significant bit of the first octet. 0 = unicast (one device), 1 = multicast (group). Almost always you want unicast.
 
 </details>
 
 <details>
-<summary>**Can I spoof a real device's MAC?**</summary>
+<summary><strong>Can I use a real vendor prefix?</strong></summary>
 
-You can set any prefix you want — but actually using a duplicate MAC on the same LAN causes ARP confusion. Use an OUI prefix only for demos and labs.
-
-</details>
-
-<details>
-<summary>**Are MACs case-sensitive?**</summary>
-
-Hex digits are not case-sensitive (00:aa:bb is the same as 00:AA:BB). Convention varies — Linux prefers lowercase, Cisco prefers uppercase.
+Yes, any prefix of up to three octets. Keep it to demos and labs: two devices with the same MAC on one LAN knock each other off the network.
 
 </details>
 
 <details>
-<summary>**How many bits of randomness in the locally-administered space?**</summary>
+<summary><strong>Are MACs case-sensitive?</strong></summary>
 
-46 bits (the 2 administration bits are fixed). Plenty for collision-free batches.
+Hex digits are not case-sensitive (00:aa:bb is the same as 00:AA:BB). Convention varies: Linux and Cisco IOS print lowercase, Windows prints uppercase with hyphens.
 
 </details>
 
 <details>
-<summary>**Are EUI-64 addresses supported?**</summary>
+<summary><strong>How many bits of randomness in the locally-administered space?</strong></summary>
 
-Yes — toggle EUI-64 mode for IPv6 SLAAC-style 64-bit identifiers.
+46 bits (the unicast and local bits are fixed). Plenty for collision-free batches.
+
+</details>
+
+<details>
+<summary><strong>Are EUI-64 addresses supported?</strong></summary>
+
+No, only 48-bit addresses. To turn one into an EUI-64 interface identifier by hand, put FF:FE in the middle and flip the second-lowest bit of the first octet.
 
 </details>
 
 ## Tips
 
-- Always set the locally-administered bit when using generated MACs in shared networks — guarantees no collision with real hardware.
-- For tutorials, prefix with a known OUI so readers see "Apple device" or "Cisco switch" naturally.
-- Bulk-export to CSV when seeding a database; JSON when feeding a JS test fixture.
+- Always set the locally-administered bit when using generated MACs in shared networks — they cannot match an address a vendor has assigned.
+- For tutorials, use a vendor prefix so lookup tools show "Apple" or "Cisco".
+- For a database or a spreadsheet, use Copy all: one address per line pastes straight into a column.
 - Document in your test data that MACs are synthetic — future debuggers will not confuse them with real-hardware logs.
-- For spoofing privacy tests, also rotate the lower 24 bits — keeping the OUI but changing the device-specific portion.
+- Need several devices from one vendor? Keep the prefix and generate a batch: only the last three octets change.
 
 ## Try it now
 
-Open MAC Address Generator at **[https://ztools.zaions.com/mac-address-generator](https://ztools.zaions.com/mac-address-generator)** to use the tool.
+Open MAC Address Generator at <strong>[https://ztools.zaions.com/mac-address-generator](https://ztools.zaions.com/mac-address-generator)</strong> to use the tool.
 
 [Open the tool ↗](https://ztools.zaions.com/mac-address-generator)
 
 ---
 
-*Last updated: 2026-05-05 · Author: The ZTools team · [Edit this page on GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/docs/tools/generator/mac-address-generator.mdx)*
+<small>Last updated: 2026-12-26 · Author: The ZTools team · [Edit this page on GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/docs/tools/generator/mac-address-generator.mdx)</small>

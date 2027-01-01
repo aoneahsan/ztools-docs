@@ -1,0 +1,133 @@
+---
+id: domain-extractor
+title: "ドメイン抽出：URL、メールアドレス、テキストからドメインを取り出す"
+description: "URL、メールアドレス、ログを貼り付けると、それぞれのドメインがわかります。https://blog.example.com/post なら blog.example.com、サブドメインを取り除けば example.com。重複もまとめます。"
+sidebar_label: "ドメイン抽出"
+keywords:
+  - "domain extractor"
+  - "extract domain from url"
+  - "subdomain extractor"
+  - "free domain parser"
+  - "url to domain"
+last_update:
+  date: 2026-12-26
+  author: "ZTools チーム"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# ドメイン抽出
+
+URL、メールアドレス、ログの行を貼り付けると、ドメイン抽出がそれぞれのドメインを返します。https://blog.example.com/post?id=1 なら blog.example.com、ana@shop.bbc.co.uk なら shop.bbc.co.uk です。サブドメインを取り除けば、ルートドメイン（example.com、bbc.co.uk）だけが残ります。.co.uk のような 2 つに分かれた末尾にも対応し、photo.jpg のようなファイル名は、URL から出てきたものでなければ飛ばします。重複の削除と並べ替えもできます。リンクの点検、インシデントの記録、長い参考リストの整理に役立ちます。処理はブラウザー内で行われます。照合に使うのは、完全な Public Suffix List ではなく、国別とよくある汎用の TLD を集めた組み込みのリストなので、珍しい末尾では「認識できる TLD のみ」をオフにする必要があるかもしれません。
+
+<ToolCTA href="https://ztools.zaions.com/domain-extractor" toolName="ドメイン抽出" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"Public Suffix List とは何ですか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"co.uk、com.au、github.io のような複合の末尾も含む、「実質的なトップレベルドメイン」を、コミュニティが管理しているリスト（publicsuffix.org）です。ブラウザーは、Cookie の範囲を決めるために使います。このツールは、その代わりに、よくある 2 つに分かれた末尾の、独自の短いリストを使っています。\"}},{\"@type\":\"Question\",\"name\":\"サブドメイン、ドメイン、TLD は、どう違いますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"「blog.example.co.uk」では、TLD = .uk、パブリックサフィックス = co.uk、登録できるドメイン = example.co.uk、サブドメイン = blog です。ドットで区切るだけでは複合の末尾を間違えますが、末尾のリストを使えば間違えません。\"}},{\"@type\":\"Question\",\"name\":\"最後の 2 つの部分を取るだけでは、だめですか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"「sub.foo.co.uk」では co.uk になりますが、それは末尾であって、ドメインではありません。組み込みのリストには co.uk、com.au、com.br と、ほかに約 75 個があるので、foo.co.uk が得られます。github.io のようにリストにない末尾は、普通のドメインとして扱われます。\"}},{\"@type\":\"Question\",\"name\":\"IP アドレスの URL は、どう扱われますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"IP アドレスにはドメインがないので、飛ばされます。IP アドレス抽出を使ってください。\"}},{\"@type\":\"Question\",\"name\":\"入力した内容はアップロードされますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"いいえ。処理はブラウザー内だけです。末尾のリストはページに組み込まれているので、外部への問い合わせもありません。\"}},{\"@type\":\"Question\",\"name\":\"パスやクエリも抽出できますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"いいえ。ホスト名だけです。パスとクエリの付いた完全なリンクは、URL 抽出で並べられます。\"}}]}"}</script>
+</head>
+
+## 使いどころ
+
+### 外部リンクの SEO 点検
+
+ブログ記事の URL を貼り付け、サブドメインを取り除きます。リンク先のサイトが 1 回ずつ並ぶので、もう応援したくないサイトがないかを確かめられます。
+
+### 被リンク元の分析
+
+Ahrefs や SEMrush の被リンクのリストを、ルートドメインにまとめます。リストの上のバッジで、重複を除いた参照元ドメインの数（SEO の大事な指標）がわかります。
+
+### セキュリティログのドメイン分析
+
+フィッシングのログにある疑わしい URL からドメインを抽出し、CSV をルートドメインで並べ替えると、攻撃の傾向が見えます。
+
+### サブドメインの一覧
+
+1 つのルートドメインの URL のリストから、出てくるサブドメインをすべて並べ、セキュリティや内容の点検に使えます。
+
+## 仕組み
+
+1. <strong>URL のリストかテキストを貼り付ける</strong>：1 行に 1 つの URL、自由に書かれた文章、メールアドレス、または 15 MB までのテキストファイルです。
+2. <strong>URL を分解する</strong>：ホストだけを残します。スキーム（http://）、ユーザー名、ポート（:80）、パス（/foo）、クエリ（?bar）は取り除かれます。
+3. <strong>ルートドメインを見つける</strong>：2 つに分かれた末尾の、組み込みのリストを使います。「blog.example.co.uk」では、co.uk がリストにあるので、ルートドメインは example.co.uk です。
+4. <strong>列を見る</strong>：行ごとに、ドメイン、ルートドメイン（example.co.uk）、サブドメイン（blog）が表示されます。「サブドメインを取り除く」をオンにすると、すべてルートドメインになります。
+5. <strong>並べ替えて書き出す</strong>：A～Z 順に並べ、必要なら特定の TLD だけを残して、リストをコピーするか、CSV、JSON、書式なしテキストでダウンロードします。
+
+## 例
+
+<p><strong>入力：</strong> <bdi lang="en" dir="ltr" translate="no">{"URLs: https://blog.example.com/a, https://shop.example.com/b, https://other.org/c (subdomains stripped)"}</bdi></p>
+
+<p><strong>出力：</strong> <bdi lang="en" dir="ltr" translate="no">{"example.com and other.org."}</bdi></p>
+
+---
+
+<p><strong>入力：</strong> <bdi lang="en" dir="ltr" translate="no">{"URL: https://api.user.example.co.uk"}</bdi></p>
+
+<p><strong>出力：</strong> <bdi lang="en" dir="ltr" translate="no">{"Root domain: example.co.uk; Subdomain: api.user"}</bdi></p>
+
+---
+
+<p><strong>入力：</strong> <bdi lang="en" dir="ltr" translate="no">{"500 URLs across many domains"}</bdi></p>
+
+<p><strong>出力：</strong> <bdi lang="en" dir="ltr" translate="no">{"Each domain once, with the number of unique root domains and of entries that have a subdomain."}</bdi></p>
+
+## よくある質問
+
+<details>
+<summary><strong>Public Suffix List とは何ですか？</strong></summary>
+
+co.uk、com.au、github.io のような複合の末尾も含む、「実質的なトップレベルドメイン」を、コミュニティが管理しているリスト（publicsuffix.org）です。ブラウザーは、Cookie の範囲を決めるために使います。このツールは、その代わりに、よくある 2 つに分かれた末尾の、独自の短いリストを使っています。
+
+</details>
+
+<details>
+<summary><strong>サブドメイン、ドメイン、TLD は、どう違いますか？</strong></summary>
+
+「blog.example.co.uk」では、TLD = .uk、パブリックサフィックス = co.uk、登録できるドメイン = example.co.uk、サブドメイン = blog です。ドットで区切るだけでは複合の末尾を間違えますが、末尾のリストを使えば間違えません。
+
+</details>
+
+<details>
+<summary><strong>最後の 2 つの部分を取るだけでは、だめですか？</strong></summary>
+
+「sub.foo.co.uk」では co.uk になりますが、それは末尾であって、ドメインではありません。組み込みのリストには co.uk、com.au、com.br と、ほかに約 75 個があるので、foo.co.uk が得られます。github.io のようにリストにない末尾は、普通のドメインとして扱われます。
+
+</details>
+
+<details>
+<summary><strong>IP アドレスの URL は、どう扱われますか？</strong></summary>
+
+IP アドレスにはドメインがないので、飛ばされます。IP アドレス抽出を使ってください。
+
+</details>
+
+<details>
+<summary><strong>入力した内容はアップロードされますか？</strong></summary>
+
+いいえ。処理はブラウザー内だけです。末尾のリストはページに組み込まれているので、外部への問い合わせもありません。
+
+</details>
+
+<details>
+<summary><strong>パスやクエリも抽出できますか？</strong></summary>
+
+いいえ。ホスト名だけです。パスとクエリの付いた完全なリンクは、URL 抽出で並べられます。
+
+</details>
+
+## ヒント
+
+- 被リンクの分析では、URL の数ではなく、重複を除いたルートドメインの数を数えましょう。1 つのサイトから 100 回リンクされることもあります。
+- ドメインは 1 回ずつ並ぶだけで、数は数えません。サイトごとのリンク数を数えるには、URL 抽出の CSV を使い、ドメインの列を数えてください。
+- このツールが並べるのは、テキストの中にあるサブドメインだけです。ほかを見つけるには、調査が許されているドメインで、パッシブ DNS かスキャンのツールを使ってください。
+- 競合の分析の前に、自分のドメインを除きましょう。内部リンクがあると、数がふくらみます。
+- 珍しい末尾が結果に出ないときは、「認識できる TLD のみ」をオフにして、もう一度抽出しましょう。
+
+## 今すぐ試す
+
+<strong>[https://ztools.zaions.com/ja/domain-extractor](https://ztools.zaions.com/ja/domain-extractor)</strong>でドメイン抽出を開いて使います。
+
+[ツールを開く ↗](https://ztools.zaions.com/ja/domain-extractor)
+
+---
+
+<small>最終更新：2026-12-26 · 執筆：ZTools チーム · [このページを GitHub で編集](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/ja/docusaurus-plugin-content-docs/current/tools/extractor/domain-extractor.mdx)</small>

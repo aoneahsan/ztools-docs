@@ -1,0 +1,134 @@
+---
+id: typescript-to-js
+title: "TypeScript 转 JavaScript 转换器：免费在线去除类型"
+description: "去除 TypeScript 类型，在浏览器中得到干净的 JavaScript。边输入边转换，格式、注释和 JSX 都留在原处。"
+sidebar_label: "TypeScript 转 JavaScript 转换器"
+keywords:
+  - "typescript to js"
+  - "typescript to javascript"
+  - "strip typescript types"
+  - "tsx to jsx"
+  - "ts to js online"
+  - "remove typescript types"
+last_update:
+  date: 2026-12-26
+  author: "ZTools 团队"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# TypeScript 转 JavaScript 转换器
+
+TypeScript 转 JavaScript 转换器去掉类型注解，留下普通的 JS。给只懂 JS 的读者看 TS 代码，在不支持 TS 的地方嵌入代码片段，了解 TS 比 JS 多了什么，或在只能运行 JS 的环境中做原型，都会用到它。ZTools TypeScript 转 JavaScript 转换器是一个类型擦除工具：它用 Babel 支持 TypeScript 的解析器读取代码，只去掉 TypeScript 语法，所以格式、注释和 JSX 都和你写的一样。它不会为旧浏览器改写现代 JavaScript；枚举和命名空间这类不能简单擦除的内容，它会标出来。
+
+<ToolCTA href="https://ztools.zaions.com/typescript-to-js" toolName="TypeScript 转 JavaScript 转换器" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"可以选择 ES5 之类的目标版本吗？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"不可以。转换器只去掉类型，JavaScript 保持你写的样子，所以 async/await 和可选链都会留下。要支持旧浏览器，请再用 Babel、esbuild 或 tsc 处理结果。\"}},{\"@type\":\"Question\",\"name\":\"装饰器会保留吗？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"会，原样保留。浏览器还不能运行装饰器，所以这样的代码仍需要编译器。\"}},{\"@type\":\"Question\",\"name\":\"我的 JSX 还能用吗？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"TSX → JSX 只去掉类型，JSX 本身保留。请用支持 JSX 的打包工具（Vite、Webpack）把 JSX 编译为 React.createElement 调用。\"}},{\"@type\":\"Question\",\"name\":\"只导入类型的语句怎么处理？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"会移除：import type { User } 整条消失。混合导入中，只去掉标有 type 的名称。没有用这个关键字导入的类型会留在导入语句中，请自己删除。\"}},{\"@type\":\"Question\",\"name\":\"转换后的 JS 运行起来完全一样吗？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"只用到类型的代码会一样，因为类型在运行时不起作用。枚举、命名空间和构造函数参数属性在 TypeScript 中会生成代码，所以请看警告，并改写这些部分。\"}},{\"@type\":\"Question\",\"name\":\"它和 `tsc` 有什么不同？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"tsc 会检查类型，也能把代码改写为较旧的目标版本。这个工具两样都不做，只擦除类型。项目请用 tsc、esbuild 或 swc，代码片段用这个工具。\"}}]}"}</script>
+</head>
+
+## 适用场景
+
+### 不适合用 TS 的 StackOverflow 或博客
+
+问题或回答是给 JS 读者看的。在这里去掉类型，不用一个个手工删除。
+
+### 在 JS 沙盒中快速做原型
+
+浏览器控制台和普通的 script 标签不能运行 TS。去掉类型，粘贴，运行。
+
+### 学习 TypeScript
+
+载入示例，对比两边。接口和注解完全消失；枚举会被标出，因为它不只是类型。
+
+### 阅读带类型的代码
+
+大量的泛型会掩盖简单的逻辑。去掉类型，看看函数到底做了什么。
+
+## 工作原理
+
+1. <strong>粘贴 TypeScript</strong>：函数、模块、类和 JSX/TSX 都可以。“载入示例”会显示一个典型文件。
+2. <strong>查看 JavaScript</strong>：边输入边显示在你的代码旁边。如果无法解析 TypeScript，会告诉你问题在第几行第几列。
+3. <strong>查看警告</strong>：枚举和命名空间会被移除并标出。`constructor(private x)` 这样的构造函数简写也会标出，因为普通 JS 不会给这个字段赋值。
+4. <strong>整理输出（可选）</strong>：默认开启：去掉移除类型后留下的空行。可以在“高级设置”中关闭。
+5. <strong>复制或下载</strong>：复制到剪贴板，或下载名为 converted.js 的文件。
+
+## 示例
+
+<p><strong>输入：</strong> <bdi lang="en" dir="ltr" translate="no">{"`function add(a: number, b: number): number { return a + b; }`"}</bdi></p>
+
+<p><strong>输出：</strong> <bdi lang="en" dir="ltr" translate="no">{"`function add(a, b) { return a + b; }` — types removed."}</bdi></p>
+
+---
+
+<p><strong>输入：</strong> <bdi lang="en" dir="ltr" translate="no">{"TSX: `const Btn = (props: { label: string }) => <button>{props.label}</button>`"}</bdi></p>
+
+<p><strong>输出：</strong> <bdi lang="en" dir="ltr" translate="no">{"JSX: `const Btn = (props) => <button>{props.label}</button>` — types stripped, JSX preserved."}</bdi></p>
+
+---
+
+<p><strong>输入：</strong> <bdi lang="en" dir="ltr" translate="no">{"`import { type User, load } from './api';`"}</bdi></p>
+
+<p><strong>输出：</strong> <bdi lang="en" dir="ltr" translate="no">{"`import { load } from './api';` — the type goes, the function stays."}</bdi></p>
+
+## 常见问题
+
+<details>
+<summary><strong>可以选择 ES5 之类的目标版本吗？</strong></summary>
+
+不可以。转换器只去掉类型，JavaScript 保持你写的样子，所以 async/await 和可选链都会留下。要支持旧浏览器，请再用 Babel、esbuild 或 `tsc` 处理结果。
+
+</details>
+
+<details>
+<summary><strong>装饰器会保留吗？</strong></summary>
+
+会，原样保留。浏览器还不能运行装饰器，所以这样的代码仍需要编译器。
+
+</details>
+
+<details>
+<summary><strong>我的 JSX 还能用吗？</strong></summary>
+
+TSX → JSX 只去掉类型，JSX 本身保留。请用支持 JSX 的打包工具（Vite、Webpack）把 JSX 编译为 React.createElement 调用。
+
+</details>
+
+<details>
+<summary><strong>只导入类型的语句怎么处理？</strong></summary>
+
+会移除：`import type \{ User \}` 整条消失。混合导入中，只去掉标有 `type` 的名称。没有用这个关键字导入的类型会留在导入语句中，请自己删除。
+
+</details>
+
+<details>
+<summary><strong>转换后的 JS 运行起来完全一样吗？</strong></summary>
+
+只用到类型的代码会一样，因为类型在运行时不起作用。枚举、命名空间和构造函数参数属性在 TypeScript 中会生成代码，所以请看警告，并改写这些部分。
+
+</details>
+
+<details>
+<summary><strong>它和 `tsc` 有什么不同？</strong></summary>
+
+`tsc` 会检查类型，也能把代码改写为较旧的目标版本。这个工具两样都不做，只擦除类型。项目请用 `tsc`、esbuild 或 swc，代码片段用这个工具。
+
+</details>
+
+## 技巧
+
+- 转换前用 `import type` 标明类型导入，它们就能干净地移除。
+- 先把枚举换成普通对象（`const Role = \{ Admin: 'admin' \}`），因为转换器会移除枚举。
+- JSX 会保留，所以结果仍需要 Vite 之类支持 JSX 的打包工具。
+- 发布库时，请同时提供 `.ts` 源码、编译后的 `.js` 和 `.d.ts` 声明。
+- 需要在运行时检查类型，TS 帮不上忙，请使用 Zod、io-ts 等做运行时验证。
+
+## 立即试用
+
+前往 <strong>[https://ztools.zaions.com/zh-Hans/typescript-to-js](https://ztools.zaions.com/zh-Hans/typescript-to-js)</strong> 打开并使用“TypeScript 转 JavaScript 转换器”。
+
+[打开工具 ↗](https://ztools.zaions.com/zh-Hans/typescript-to-js)
+
+---
+
+<small>最近更新：2026-12-26 · 作者：ZTools 团队 · [在 GitHub 上编辑此页](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/zh-Hans/docusaurus-plugin-content-docs/current/tools/conversion/typescript-to-js.mdx)</small>

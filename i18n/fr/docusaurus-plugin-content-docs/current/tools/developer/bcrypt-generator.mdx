@@ -1,0 +1,142 @@
+---
+id: bcrypt-generator
+title: "Générateur bcrypt : hacher un mot de passe ou une liste"
+description: "Générez des hachages bcrypt avec un coût de 4 à 16 tours, hachez une liste ligne par ligne, vérifiez chaque résultat et exportez un CSV. Dans votre navigateur."
+sidebar_label: "Générateur bcrypt"
+keywords:
+  - "bcrypt generator"
+  - "bcrypt hash online"
+  - "bcrypt password hash"
+  - "bcrypt hash list"
+  - "bcrypt salt rounds"
+  - "password hash generator"
+  - "bcrypt cost factor"
+  - "hash password online"
+last_update:
+  date: 2026-12-27
+  author: "L’équipe ZTools"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# Générateur bcrypt
+
+Un générateur bcrypt transforme un mot de passe ou une chaîne en hachage bcrypt : une valeur à sens unique, salée et lente à dessein, pour qu’une base de données volée ne redonne pas les mots de passe. Celui de ZTools fait tourner bcryptjs entièrement dans votre navigateur. Choisissez un coût entre 4 et 16 tours, hachez une chaîne seule ou une liste à raison d’une par ligne, vérifiez chaque nouveau hachage avec son texte et exportez les résultats en CSV. Comme bcrypt tire un nouveau sel aléatoire à chaque fois, le même mot de passe haché deux fois donne deux hachages différents, et les deux se vérifient : c’est le but de l’algorithme, pas un défaut. Rien de ce que vous tapez n’est envoyé ni consigné.
+
+<ToolCTA href="https://ztools.zaions.com/bcrypt" toolName="Générateur bcrypt" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"Mon mot de passe est-il envoyé quelque part ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Non. bcryptjs est livré avec la page et tourne dans votre navigateur. Le texte n’est pas envoyé ; vous pouvez le constater en ouvrant l’onglet réseau du navigateur pendant que vous générez un hachage.\"}},{\"@type\":\"Question\",\"name\":\"Pourquoi le même mot de passe donne-t-il chaque fois un autre hachage ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"bcrypt tire un nouveau sel aléatoire pour chaque hachage et le range dans la chaîne produite. Deux hachages d’un même mot de passe diffèrent, et les deux se vérifient. Un système aux hachages identiques laisserait un attaquant repérer les mots de passe répétés dans une base qui a fuité.\"}},{\"@type\":\"Question\",\"name\":\"Quel facteur de coût choisir ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Assez élevé pour que le hachage soit lent pour un attaquant, assez bas pour que la connexion reste rapide. La page suggère 10 à 12 en production. Testez la valeur sur votre serveur, car la bonne dépend de sa vitesse.\"}},{\"@type\":\"Question\",\"name\":\"Puis-je retrouver le mot de passe d’origine à partir d’un hachage ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Non. bcrypt est à sens unique par conception. La seule façon de tester un mot de passe possible est de le comparer au hachage, dans votre code ou ici sous « Vérifier un hachage ».\"}},{\"@type\":\"Question\",\"name\":\"Faut-il hacher ici de vrais mots de passe de production ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Hachez des valeurs de test et de développement. Un mot de passe que vous utilisez vraiment ne devrait être tapé que dans le service auquel il appartient ; c’est une bonne habitude pour n’importe quel champ de n’importe quel site, quoi que cette page en fasse.\"}},{\"@type\":\"Question\",\"name\":\"bcrypt limite-t-il la longueur du mot de passe ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Oui. bcrypt ne tient compte que des 72 premiers octets environ ; ce qui dépasse n’a aucun effet sur le hachage. Cela compte si vous hachez de longues chaînes plutôt que des mots de passe habituels.\"}},{\"@type\":\"Question\",\"name\":\"Quelle différence avec un hachage SHA-256 ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"SHA-256 est un hachage rapide à usage général. Pour des mots de passe, cette rapidité est un défaut : elle rend les essais par force brute bon marché. bcrypt est lent à dessein, et salé. Prenez le Générateur d’empreintes pour les sommes de contrôle et l’intégrité, et bcrypt pour les mots de passe.\"}}]}"}</script>
+</head>
+
+## Cas d’utilisation
+
+### Remplir une base de développement ou de test
+
+Une application stocke des hachages bcrypt, pas des mots de passe ; un fichier d’initialisation a donc besoin de vrais hachages. Générez-en un pour chaque compte de test, au coût qu’utilise votre application, et collez-les dans vos données de test : la connexion marche en local sans avoir à lancer l’application pour créer un utilisateur.
+
+### Voir comment se comporte un hachage salé
+
+Hachez deux ou trois fois le même texte et comparez les lignes : tous les hachages sont différents, et pourtant « Vérifier » confirme chacun avec le texte. Un développeur débutant voit pourquoi une connexion doit utiliser bcrypt.compare et ne peut jamais comparer deux chaînes de hachage.
+
+### Choisir un facteur de coût pour votre application
+
+Le coût est un facteur de travail : chaque tour de plus double à peu près le temps de calcul d’un hachage, pour un attaquant comme pour votre connexion. Générer des hachages à plusieurs coûts fait sentir l’attente qui s’allonge. L’outil affiche une mention de vitesse et de sécurité, pas un temps en millisecondes : mesurez le choix final sur votre serveur.
+
+### Migrer une liste de comptes
+
+Le mode par lot prend une chaîne par ligne et rend un hachage pour chacune : des identifiants provisoires pour une migration ou un atelier se préparent en une seule passe. Le tableau des résultats garde tout le lot, quel que soit le nombre de lignes collées.
+
+## Comment ça marche
+
+1. <strong>Réglez le coût</strong> : Déplacez le curseur des tours de sel entre 4 et 16. Il commence à 10, et une mention indique la vitesse et la sécurité de la valeur choisie.
+2. <strong>Saisissez ce qu’il faut hacher</strong> : Tapez ou collez une seule chaîne sous « Un seul hachage », ou plusieurs, une par ligne, sous « Hachage par lot ».
+3. <strong>Générez</strong> : Appuyez sur « Générer le hachage » ou « Générer le lot ». bcryptjs tourne dans votre navigateur et rend une chaîne bcrypt complète, qui contient la version de l’algorithme, le coût et le sel aléatoire à côté du condensat.
+4. <strong>Copiez le résultat</strong> : Copiez un hachage directement dans un fichier d’initialisation, des données de test ou une base. Les résultats sont listés ligne par ligne à côté de leur texte, et « Exporter en CSV » les enregistre tous, texte en clair compris.
+5. <strong>Vérifiez une ligne</strong> : Appuyez sur « Vérifier » à côté d’un résultat pour lancer bcrypt.compare sur ce hachage et son propre texte. Pour un hachage venu d’ailleurs, prenez « Vérifier un hachage ».
+
+## Exemples
+
+<p><strong>Saisie :</strong> <bdi lang="en" dir="ltr" translate="no">{"Text: \"correct horse battery staple\" · Cost: 10"}</bdi></p>
+
+<p><strong>Résultat :</strong> <bdi lang="en" dir="ltr" translate="no">{"$2b$10$… — a 60-character bcrypt string beginning with the version and cost."}</bdi></p>
+
+---
+
+<p><strong>Saisie :</strong> <bdi lang="en" dir="ltr" translate="no">{"The same password hashed twice at the same cost"}</bdi></p>
+
+<p><strong>Résultat :</strong> <bdi lang="en" dir="ltr" translate="no">{"Two completely different hashes — and both verify against that password."}</bdi></p>
+
+---
+
+<p><strong>Saisie :</strong> <bdi lang="en" dir="ltr" translate="no">{"Batch: three lines, one password each · Cost: 10"}</bdi></p>
+
+<p><strong>Résultat :</strong> <bdi lang="en" dir="ltr" translate="no">{"Three rows, each with its text, its own hash, and the number of rounds."}</bdi></p>
+
+## Questions fréquentes
+
+<details>
+<summary><strong>Mon mot de passe est-il envoyé quelque part ?</strong></summary>
+
+Non. bcryptjs est livré avec la page et tourne dans votre navigateur. Le texte n’est pas envoyé ; vous pouvez le constater en ouvrant l’onglet réseau du navigateur pendant que vous générez un hachage.
+
+</details>
+
+<details>
+<summary><strong>Pourquoi le même mot de passe donne-t-il chaque fois un autre hachage ?</strong></summary>
+
+bcrypt tire un nouveau sel aléatoire pour chaque hachage et le range dans la chaîne produite. Deux hachages d’un même mot de passe diffèrent, et les deux se vérifient. Un système aux hachages identiques laisserait un attaquant repérer les mots de passe répétés dans une base qui a fuité.
+
+</details>
+
+<details>
+<summary><strong>Quel facteur de coût choisir ?</strong></summary>
+
+Assez élevé pour que le hachage soit lent pour un attaquant, assez bas pour que la connexion reste rapide. La page suggère 10 à 12 en production. Testez la valeur sur votre serveur, car la bonne dépend de sa vitesse.
+
+</details>
+
+<details>
+<summary><strong>Puis-je retrouver le mot de passe d’origine à partir d’un hachage ?</strong></summary>
+
+Non. bcrypt est à sens unique par conception. La seule façon de tester un mot de passe possible est de le comparer au hachage, dans votre code ou ici sous « Vérifier un hachage ».
+
+</details>
+
+<details>
+<summary><strong>Faut-il hacher ici de vrais mots de passe de production ?</strong></summary>
+
+Hachez des valeurs de test et de développement. Un mot de passe que vous utilisez vraiment ne devrait être tapé que dans le service auquel il appartient ; c’est une bonne habitude pour n’importe quel champ de n’importe quel site, quoi que cette page en fasse.
+
+</details>
+
+<details>
+<summary><strong>bcrypt limite-t-il la longueur du mot de passe ?</strong></summary>
+
+Oui. bcrypt ne tient compte que des 72 premiers octets environ ; ce qui dépasse n’a aucun effet sur le hachage. Cela compte si vous hachez de longues chaînes plutôt que des mots de passe habituels.
+
+</details>
+
+<details>
+<summary><strong>Quelle différence avec un hachage SHA-256 ?</strong></summary>
+
+SHA-256 est un hachage rapide à usage général. Pour des mots de passe, cette rapidité est un défaut : elle rend les essais par force brute bon marché. bcrypt est lent à dessein, et salé. Prenez le Générateur d’empreintes pour les sommes de contrôle et l’intégrité, et bcrypt pour les mots de passe.
+
+</details>
+
+## Astuces
+
+- Le coût est rangé dans le hachage : vous pouvez l’augmenter pour les nouveaux mots de passe sans casser les anciens. Hachez de nouveau celui de chaque utilisateur au nouveau coût à sa prochaine connexion réussie.
+- Prenez « Hachage par lot » pour préparer d’un coup toute une série de comptes de test, puis enregistrez-la avec « Exporter en CSV » avant d’en faire d’autres : les nouveaux hachages chassent les lignes au-delà des 20 dernières.
+- Quand un hachage de votre base refuse de se vérifier, cherchez un espace copié avec lui ; un retour à la ligne final suffit à le casser.
+- Réglez le curseur sur le coût de votre application avant de générer ; il repart de 10 chaque fois que vous ouvrez la page.
+
+## Essayer maintenant
+
+Ouvrez Générateur bcrypt sur <strong>[https://ztools.zaions.com/fr/bcrypt](https://ztools.zaions.com/fr/bcrypt)</strong> pour utiliser l’outil.
+
+[Ouvrir l’outil ↗](https://ztools.zaions.com/fr/bcrypt)
+
+---
+
+<small>Dernière mise à jour : 2026-12-27 · Auteur : L’équipe ZTools · [Modifier cette page sur GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/fr/docusaurus-plugin-content-docs/current/tools/developer/bcrypt-generator.mdx)</small>

@@ -1,0 +1,133 @@
+---
+id: jwt-decoder
+title: "Décodeur JWT : examinez en-tête, contenu et signature"
+description: "Collez un JSON Web Token pour lire son en-tête et ses revendications. Affiche l’expiration en heure locale et l’audience, et vérifie les signatures HS256, HS384 et HS512."
+sidebar_label: "Décodeur JWT"
+keywords:
+  - "jwt decoder"
+  - "jwt parser"
+  - "jwt inspector"
+  - "json web token decoder"
+  - "oidc decoder"
+  - "oauth jwt decoder"
+  - "jwt online"
+  - "jwt claims viewer"
+last_update:
+  date: 2026-12-26
+  author: "L’équipe ZTools"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# Décodeur JWT
+
+Un JSON Web Token (JWT) est un jeton compact, compatible URL, qui contient un objet JSON signé par l’émetteur. C’est le format dominant pour OAuth 2.0, OpenID Connect et la plupart des authentifications d’API modernes. Le Décodeur JWT de ZTools coupe le jeton à ses deux points, décode l’en-tête et le contenu en Base64URL, et affiche les revendications JSON avec une lecture claire des champs standard (`exp`, `iat` et `nbf` en dates locales, plus l’émetteur, le sujet, l’audience et l’identifiant du jeton). Il peut aussi vérifier la signature des jetons HS256, HS384 et HS512 si vous saisissez le secret partagé. Les jetons signés avec une paire de clés (RS, PS, ES) sont décodés, mais leur vérification demande la clé publique de l’émetteur, que cet outil n’accepte pas.
+
+<ToolCTA href="https://ztools.zaions.com/jwt-decoder" toolName="Décodeur JWT" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"Cet outil vérifie-t-il la signature ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Pour HS256, HS384 et HS512, oui : saisissez le secret partagé dans Paramètres avancés, et la vérification se fait dans votre navigateur. Pour les jetons RS, PS et ES, non, car il faudrait la clé publique de l’émetteur. Utilisez un secret de test quand vous le pouvez, et laissez la bibliothèque de votre serveur faire la vérification qui décide de l’accès.\"}},{\"@type\":\"Question\",\"name\":\"Quelqu’un peut-il modifier un JWT après que je l’ai décodé ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Oui, n’importe qui peut modifier l’en-tête et le contenu ; c’est pour cela que les JWT sont SIGNÉS. Modifier le JSON sans signer de nouveau rend la signature non valide, et le destinataire doit le refuser. Le décodeur montre ce que contient le jeton, pas s’il est digne de confiance.\"}},{\"@type\":\"Question\",\"name\":\"Que signifie « exp » ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"La date d’expiration (en secondes Unix depuis 1970). Un jeton dont l’exp est passé doit être refusé. Notre décodeur la convertit en heure locale et signale les jetons expirés. iat (émis le) et nbf (pas avant) sont convertis aussi. OIDC a également auth_time, que vous trouverez sous forme de simple nombre dans le contenu.\"}},{\"@type\":\"Question\",\"name\":\"Le JWT est-il envoyé quelque part quand je le colle ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Non. Le jeton et le secret que vous saisissez sont lus dans votre navigateur, jamais envoyés ni enregistrés. Ouvrez outils de développement → Réseau pendant que vous collez pour vérifier. Un jeton actif donne souvent accès à une API ; faites donc attention à l’endroit où vous en collez un, et préférez un jeton expiré ou de test.\"}},{\"@type\":\"Question\",\"name\":\"Quelle est la différence entre un JWS et un JWE ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Le JWS (JSON Web Signature) est ce que la plupart des gens appellent « JWT » : trois segments, contenu visible. Le JWE (JSON Web Encryption) a cinq segments et son contenu est chiffré. Notre décodeur traite les JWS ; un JWE demande la clé privée du destinataire pour être déchiffré.\"}},{\"@type\":\"Question\",\"name\":\"Puis-je l’utiliser pour des jetons opaques (qui ne sont pas des JWT) ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Non. Les jetons opaques (parfois appelés « jetons de référence ») n’ont pas de structure interne : ce sont des chaînes aléatoires que le fournisseur d’identité retrouve côté serveur par introspection. Si votre jeton n’a aucun point, il est presque sûrement opaque.\"}}]}"}</script>
+</head>
+
+## Cas d’utilisation
+
+### Déboguer des réponses « 401 unauthorized »
+
+Copiez le JWT de votre en-tête Authorization (Postman, outils de développement, Charles Proxy), collez-le ici et voyez s’il a expiré, et quels émetteur et audience il indique. Un badge Expiré ou Pas encore valide répond tout de suite à la question la plus fréquente ; comparez ensuite l’audience et l’émetteur à ce qu’attend votre API. Vous pouvez laisser le mot Bearer devant.
+
+### Examiner des jetons d’identité OIDC
+
+Les jetons d’identité OIDC portent des revendications sur l’utilisateur : `sub`, `email`, `email_verified`, `name`, `picture` et celles que votre fournisseur d’identité ajoute. Décodez-en un pour voir exactement ce que reçoit votre application. Utile quand une correspondance de revendications est mal configurée côté fournisseur et qu’un champ manque dans votre application.
+
+### Contrôler la taille des jetons face aux limites d’en-tête
+
+Beaucoup de serveurs limitent les en-têtes de requête à environ 8 Ko et refusent au-delà. Si seuls certains utilisateurs échouent, décodez l’un de leurs jetons et cherchez la revendication qui a gonflé, souvent une longue liste de groupes ou de rôles. L’outil n’affiche pas le nombre d’octets, mais la revendication trop grosse se repère facilement dans le contenu.
+
+### Vérifier le contenu des jetons lors d’un audit de sécurité
+
+Lors d’un audit de sécurité, il faut s’assurer que les jetons ne laissent pas fuiter de données personnelles sensibles dans leurs revendications (mots de passe, numéro de sécurité sociale complet, etc.). Décodez un jeton représentatif et comparez les noms des revendications à la politique de classification des données de l’application.
+
+## Comment ça marche
+
+1. <strong>Collez le JWT</strong> : Un JWT se compose de trois segments encodés en Base64URL et séparés par des points : `header.payload.signature`. La plupart font 200 à 800 caractères ; quelques milliers pour un jeton OIDC.
+2. <strong>L’outil le coupe aux points</strong> : Il attend trois segments, dont un en-tête et un contenu non vides. Un mauvais nombre de segments, un segment vide ou un caractère qui n’est pas du Base64URL reçoit son propre message, et cinq segments sont reconnus comme un JWE chiffré.
+3. <strong>Il décode l’en-tête et le contenu en Base64URL</strong> : L’enchaînement standard Base64URL → octets → chaîne UTF-8 → JSON.parse. Une erreur à n’importe quelle étape est signalée.
+4. <strong>Il affiche les revendications et le JSON complet</strong> : La carte Revendications (claims) liste les dates en heure locale, avec le temps écoulé ou restant, ainsi que l’émetteur, le sujet, l’audience et l’identifiant du jeton. Un badge indique Expiré, Pas encore valide, Actif ou Sans expiration. En dessous, l’en-tête et le contenu apparaissent en JSON indenté, avec des boutons de copie.
+5. <strong>Vérifiez une signature HMAC si besoin</strong> : Pour HS256, HS384 et HS512, ouvrez Paramètres avancés et saisissez le secret partagé. L’outil recalcule la signature dans votre navigateur et dit si elle correspond.
+
+## Exemples
+
+<p><strong>Saisie :</strong> <bdi lang="en" dir="ltr" translate="no">{"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjMiLCJleHAiOjE3MDAwMDAwMDB9.signature"}</bdi></p>
+
+<strong>Résultat :</strong>
+
+<pre className="typedSample" lang="en" dir="ltr" translate="no">{"Header: { \"alg\": \"HS256\", \"typ\": \"JWT\" }\nPayload: { \"sub\": \"123\", \"exp\": 1700000000 }\nExpires (exp): 14 November 2023, badge: Expired"}</pre>
+
+---
+
+<p><strong>Saisie :</strong> <bdi lang="en" dir="ltr" translate="no">{"A token with `\"alg\": \"none\"` and an empty signature"}</bdi></p>
+
+<strong>Résultat :</strong>
+
+<pre className="typedSample" lang="en" dir="ltr" translate="no">{"Header: { \"alg\": \"none\" }\nUnsigned (alg: none): there is nothing to verify, treat it as untrusted."}</pre>
+
+## Questions fréquentes
+
+<details>
+<summary><strong>Cet outil vérifie-t-il la signature ?</strong></summary>
+
+Pour HS256, HS384 et HS512, oui : saisissez le secret partagé dans Paramètres avancés, et la vérification se fait dans votre navigateur. Pour les jetons RS, PS et ES, non, car il faudrait la clé publique de l’émetteur. Utilisez un secret de test quand vous le pouvez, et laissez la bibliothèque de votre serveur faire la vérification qui décide de l’accès.
+
+</details>
+
+<details>
+<summary><strong>Quelqu’un peut-il modifier un JWT après que je l’ai décodé ?</strong></summary>
+
+Oui, n’importe qui peut modifier l’en-tête et le contenu ; c’est pour cela que les JWT sont SIGNÉS. Modifier le JSON sans signer de nouveau rend la signature non valide, et le destinataire doit le refuser. Le décodeur montre ce que contient le jeton, pas s’il est digne de confiance.
+
+</details>
+
+<details>
+<summary><strong>Que signifie « exp » ?</strong></summary>
+
+La date d’expiration (en secondes Unix depuis 1970). Un jeton dont l’`exp` est passé doit être refusé. Notre décodeur la convertit en heure locale et signale les jetons expirés. `iat` (émis le) et `nbf` (pas avant) sont convertis aussi. OIDC a également `auth_time`, que vous trouverez sous forme de simple nombre dans le contenu.
+
+</details>
+
+<details>
+<summary><strong>Le JWT est-il envoyé quelque part quand je le colle ?</strong></summary>
+
+Non. Le jeton et le secret que vous saisissez sont lus dans votre navigateur, jamais envoyés ni enregistrés. Ouvrez outils de développement → Réseau pendant que vous collez pour vérifier. Un jeton actif donne souvent accès à une API ; faites donc attention à l’endroit où vous en collez un, et préférez un jeton expiré ou de test.
+
+</details>
+
+<details>
+<summary><strong>Quelle est la différence entre un JWS et un JWE ?</strong></summary>
+
+Le JWS (JSON Web Signature) est ce que la plupart des gens appellent « JWT » : trois segments, contenu visible. Le JWE (JSON Web Encryption) a cinq segments et son contenu est chiffré. Notre décodeur traite les JWS ; un JWE demande la clé privée du destinataire pour être déchiffré.
+
+</details>
+
+<details>
+<summary><strong>Puis-je l’utiliser pour des jetons opaques (qui ne sont pas des JWT) ?</strong></summary>
+
+Non. Les jetons opaques (parfois appelés « jetons de référence ») n’ont pas de structure interne : ce sont des chaînes aléatoires que le fournisseur d’identité retrouve côté serveur par introspection. Si votre jeton n’a aucun point, il est presque sûrement opaque.
+
+</details>
+
+## Astuces
+
+- Décodez au moins une fois chaque JWT que vous recevez pendant une intégration ; les revendications réellement envoyées diffèrent souvent de la documentation.
+- Surveillez `alg: "none"` en production. C’est le signe d’un serveur mal configuré.
+- En OIDC, `sub` est l’identifiant stable de l’utilisateur. `email` peut changer ; n’utilisez jamais l’e-mail comme clé principale d’un utilisateur.
+- Comparez `iat` et `exp` pour connaître la durée de vie du jeton. Un jeton d’accès dure en général de quelques minutes à une heure ; si le vôtre est valable plusieurs jours, regardez les réglages du serveur émetteur.
+
+## Essayer maintenant
+
+Ouvrez Décodeur JWT sur <strong>[https://ztools.zaions.com/fr/jwt-decoder](https://ztools.zaions.com/fr/jwt-decoder)</strong> pour utiliser l’outil.
+
+[Ouvrir l’outil ↗](https://ztools.zaions.com/fr/jwt-decoder)
+
+---
+
+<small>Dernière mise à jour : 2026-12-26 · Auteur : L’équipe ZTools · [Modifier cette page sur GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/fr/docusaurus-plugin-content-docs/current/tools/encoding/jwt-decoder.mdx)</small>

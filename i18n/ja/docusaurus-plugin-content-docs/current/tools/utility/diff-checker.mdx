@@ -1,0 +1,135 @@
+---
+id: diff-checker
+title: "差分の確認 — テキスト、コード、JSON を左右に並べて比較"
+description: "2 つのテキストやコードを左右に並べて比べます。追加と削除の行、変わった単語をはっきり示します。ブラウザー内で動作します。"
+sidebar_label: "差分の確認"
+keywords:
+  - "diff checker"
+  - "text diff"
+  - "compare text online"
+  - "diff tool"
+  - "side by side diff"
+  - "code diff online"
+  - "json diff"
+  - "free diff checker"
+last_update:
+  date: 2026-12-26
+  author: "ZTools チーム"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# 差分の確認
+
+差分の確認とは、2 つのテキストを比べ、違う行をすべて色で示すことです。追加は緑、削除は赤です。変更された行は両方で表示され、変わった単語に印が付きます。ZTools の差分の確認は、2 つのテキストに共通する行の並びのうち、いちばん長いものを探します。`git diff` と同じ考え方です。すべてブラウザー内で動作し、テキストはアップロードされません。git がない場面でのコードレビュー、契約書の新旧対照、JSON や YAML の設定の比較など、2 つのテキストを並べて比べたいときに使ってください。
+
+<ToolCTA href="https://ztools.zaions.com/text-diff" toolName="差分の確認" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"テキストはアップロードされますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"いいえ。比較はすべて、ブラウザー内の JavaScript で行います。入力しながら DevTools → Network を開くと、テキストが送信されていないことを確かめられます。\"}},{\"@type\":\"Question\",\"name\":\"どれくらい大きなファイルまで比べられますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"決まった上限はありません。違う行が何千もあると、行ごとの簡単な照合に切り替わり、対応付けがおおよそであることを知らせます。ページには最初の 2,000 行が表示され、「コピー」と「ダウンロード」では差分の全体が得られます。とても大きなファイルには git diff を使ってください。\"}},{\"@type\":\"Question\",\"name\":\"変更された行の中で、単語だけに印が付くのはなぜですか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"変更された行の中では、さらに単語単位で比較し、変わった部分だけを強調します。長い段落で 1 語だけ違うときに役立ちます。「比較オプション」でオフにできます。\"}},{\"@type\":\"Question\",\"name\":\"空白の違いを無視できますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"はい。「空白を無視」をオンにすると、字下げや行末のスペースだけが違う行を同じとみなします。「大文字と小文字を区別しない」をオンにすると、その違いも無視します。\"}},{\"@type\":\"Question\",\"name\":\"git と同じアルゴリズムですか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"少し違います。どちらも 2 つのテキストに共通する最長の行の並びを探しますが、git は標準で Myers のアルゴリズムを使い、このツールは古典的な比較表を使うので、選ばれる行が違うことがあります。git の出力を正確に再現するには、git diff を直接使ってください。\"}},{\"@type\":\"Question\",\"name\":\"バイナリファイルを比べられますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"いいえ。このツールはテキスト専用です。バイナリには xxd | diff か、vbindiff のような専用ツールを使ってください。\"}}]}"}</script>
+</head>
+
+## 使いどころ
+
+### git の外にあるコードの変更を確認する
+
+同僚が Slack で「変更前」と「変更後」のコードを送ってきた。両方を貼り付ければ、git リポジトリを用意しなくても、違いがひと目でわかり、レビューのコメントが書けます。CMS、ノーコードツール、バージョン管理のない設定画面にコードがあるときに特に便利です。
+
+### 契約書、規約、法的な文書の 2 つの版を比べる
+
+弁護士、契約の担当者、コンプライアンス部門では、文書の 2 つの版を「赤字」で比べる必要がよくあります。A 版と B 版を貼り付けると、変わった単語すべてに印が付きます。差分をダウンロードすれば、交渉の記録として残せます。
+
+### JSON や YAML の設定ファイル 2 つを比べる
+
+環境が 2 つあれば、設定ファイルも 2 つあります。並べて貼り付ければ、足りないキーや変わった値がすぐに見つかり、「自分の環境では動く」というデバッグの堂々巡りを避けられます。先に JSON フォーマッターで形をそろえておくと、構造のずれを素早く見つけられます。
+
+### コピーと貼り付けが完全だったか確かめる
+
+長いテキストをアプリからアプリへ貼り付けたとき（エディターの間で SQL クエリを移すなど）、両方をここに貼り付けると、2 つのテキストが同じならそう表示されます。厳密に確かめるには、無視のオプションを両方ともオフにしておいてください。
+
+## 仕組み
+
+1. <strong>左側に元のテキストを貼り付ける</strong>：テキストそのものを貼り付けます。ファイルのアップロードはありません。空行、行末のスペース、タブも比較の対象です。
+2. <strong>右側に新しいテキストを貼り付ける</strong>：「入れ替え」は左右を交換し、「サンプルを読み込む」は短い例を表示します。
+3. <strong>入力しながら結果を読む</strong>：押すボタンはありません。行ごとに、追加（緑）、削除（赤）、変更なしのどれかが示され、それぞれの数が上に表示されます。
+4. <strong>表示を切り替える</strong>：変更を順に 1 つの一覧で見せる「1 列」と、「左右に並べる」を切り替えられます。どちらでも、行の中の変わった単語に印が付きます。
+5. <strong>空白の扱いを決める</strong>：「空白を無視」や「大文字と小文字を区別しない」をオンにすると、見た目だけの違いが消え、中身の変更に集中できます。
+
+## 例
+
+<strong>入力：</strong>
+
+<pre className="typedSample" lang="en" dir="ltr" translate="no">{"Left: \"Hello world\"\nRight: \"Hello there\""}</pre>
+
+<strong>出力：</strong>
+
+<pre className="typedSample" lang="en" dir="ltr" translate="no">{"- Hello world\n+ Hello there"}</pre>
+
+---
+
+<strong>入力：</strong>
+
+<pre className="typedSample" lang="en" dir="ltr" translate="no">{"Left: { \"version\": 1, \"features\": [\"a\", \"b\"] }\nRight: { \"version\": 2, \"features\": [\"a\", \"b\", \"c\"] }"}</pre>
+
+<p><strong>出力：</strong> <bdi lang="en" dir="ltr" translate="no">{"One line removed and one added, with 1, 2 and the new , \"c\" marked"}</bdi></p>
+
+## よくある質問
+
+<details>
+<summary><strong>テキストはアップロードされますか？</strong></summary>
+
+いいえ。比較はすべて、ブラウザー内の JavaScript で行います。入力しながら DevTools → Network を開くと、テキストが送信されていないことを確かめられます。
+
+</details>
+
+<details>
+<summary><strong>どれくらい大きなファイルまで比べられますか？</strong></summary>
+
+決まった上限はありません。違う行が何千もあると、行ごとの簡単な照合に切り替わり、対応付けがおおよそであることを知らせます。ページには最初の 2,000 行が表示され、「コピー」と「ダウンロード」では差分の全体が得られます。とても大きなファイルには `git diff` を使ってください。
+
+</details>
+
+<details>
+<summary><strong>変更された行の中で、単語だけに印が付くのはなぜですか？</strong></summary>
+
+変更された行の中では、さらに単語単位で比較し、変わった部分だけを強調します。長い段落で 1 語だけ違うときに役立ちます。「比較オプション」でオフにできます。
+
+</details>
+
+<details>
+<summary><strong>空白の違いを無視できますか？</strong></summary>
+
+はい。「空白を無視」をオンにすると、字下げや行末のスペースだけが違う行を同じとみなします。「大文字と小文字を区別しない」をオンにすると、その違いも無視します。
+
+</details>
+
+<details>
+<summary><strong>git と同じアルゴリズムですか？</strong></summary>
+
+少し違います。どちらも 2 つのテキストに共通する最長の行の並びを探しますが、git は標準で Myers のアルゴリズムを使い、このツールは古典的な比較表を使うので、選ばれる行が違うことがあります。git の出力を正確に再現するには、`git diff` を直接使ってください。
+
+</details>
+
+<details>
+<summary><strong>バイナリファイルを比べられますか？</strong></summary>
+
+いいえ。このツールはテキスト専用です。バイナリには `xxd | diff` か、`vbindiff` のような専用ツールを使ってください。
+
+</details>
+
+## ヒント
+
+- JSON や YAML は、比べる前に整形しておくと、構造の変更が別々の行に出ます。
+- リンターで整形し直したコードを比べるときは、「空白を無視」を使いましょう。
+- 文章を比べるなら、「左右に並べる」より「1 列」のほうが読みやすくなります。
+- 「ダウンロード」では、開発者が読んだり適用したりできる unified diff（`.diff`）が保存されます。それ以外の人には、「左右に並べる」のスクリーンショットのほうがわかりやすいでしょう。
+
+## 今すぐ試す
+
+<strong>[https://ztools.zaions.com/ja/text-diff](https://ztools.zaions.com/ja/text-diff)</strong>で差分の確認を開いて使います。
+
+[ツールを開く ↗](https://ztools.zaions.com/ja/text-diff)
+
+---
+
+<small>最終更新：2026-12-26 · 執筆：ZTools チーム · [このページを GitHub で編集](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/ja/docusaurus-plugin-content-docs/current/tools/utility/diff-checker.mdx)</small>

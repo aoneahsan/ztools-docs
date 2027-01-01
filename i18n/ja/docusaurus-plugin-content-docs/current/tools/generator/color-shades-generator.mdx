@@ -1,0 +1,134 @@
+---
+id: color-shades-generator
+title: "色の濃淡生成 — 明るい色と暗い色の段階を無料で"
+description: "どんな色からも、明るい色と暗い色を片側 3〜15 色ずつ、白と黒まで均等な段階で生成。CSS 変数、SCSS、JSON で書き出せます。"
+sidebar_label: "色の濃淡生成"
+keywords:
+  - "color shades generator"
+  - "color tints shades"
+  - "lighter and darker colors"
+  - "lab color scale"
+  - "tonal scale generator"
+  - "lighten darken color"
+last_update:
+  date: 2026-12-26
+  author: "ZTools チーム"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# 色の濃淡生成
+
+色の濃淡生成は、基準の色から、ティント（白を混ぜた明るい色）とシェード（黒を混ぜた暗い色）を作るツールです。ZTools の色の濃淡生成は、片側に 3〜15 段階を作り、基準の色をそのまま段階の中央に置きます。HSL より段階が均等に見える Lab 色空間で混ぜるので、ほとんど白やほとんど黒の色見本がいくつも続くことはありません。色見本をクリックすると HEX コードがコピーされ、段階の全体は CSS 変数、SCSS、JSON で書き出せます。
+
+<ToolCTA href="https://ztools.zaions.com/color-shades-generator" toolName="色の濃淡生成" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"どの色空間を使っていますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"CIELAB、略して Lab です。同じ幅の段階が、ほぼ同じに見えるように設計されています。HSL では段階が飛んで見えます（HSL 50% の黄色は、HSL 50% の青よりずっと明るく見えます）。OKLCH はもっと新しい選択肢で、Tailwind 4 の標準パレットに使われていますが、このツールにはありません。\"}},{\"@type\":\"Question\",\"name\":\"濃淡は、何段階必要ですか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Tailwind の標準は 11 段階（50、100〜900、950）で、ここでは片側 5 色で同じ数になります。簡単なボタンやホバーの状態なら、片側 3 色で十分です。\"}},{\"@type\":\"Question\",\"name\":\"入力した色は、段階の中にそのまま残りますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"はい。入力した色は、変わらずに段階の中央に入り、書き出しでは基準の色として印が付きます。明るい段階と暗い段階は、この色から混ぜて作られます。\"}},{\"@type\":\"Question\",\"name\":\"読みやすさの必要な文字に使えますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"はい。ただし、必ず WCAG のコントラストを確かめてください。とても明るい色ととても暗い色の組み合わせなら、ふつうは余裕で AA を満たします。明るい色の上に基準の色を置くと、満たさないことがあります。このツールはコントラスト比を表示しません。\"}},{\"@type\":\"Question\",\"name\":\"「明るく」「暗く」は、ティント、シェードと同じですか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"ほぼ同じです。「ティント」は白を、「シェード」は黒を、「トーン」はグレーを混ぜること（彩度が下がる）です。ここでは、「明るく」がティント、「暗く」がシェードを指します。トーンは作られません。\"}},{\"@type\":\"Question\",\"name\":\"白や黒で、同じ色見本が並ぶのはなぜですか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"白はそれ以上明るくできないので、明るい段階はすべて白になります。暗い段階では、使えるグレーができます。黒ではその逆になります。\"}}]}"}</script>
+</head>
+
+## 使いどころ
+
+### デザインシステムの濃淡の段階
+
+「片側の色数」を 5 にすると、Tailwind の段階と同じ 11 色になり、ブランドの色が中央に来ます。両端は真っ白と真っ黒です。50、100、200 といった名前には、自分で変えてください。
+
+### ホバーや押したときの色
+
+「片側の色数」を 10 にしましょう。「10% 暗く」と付いた色見本はホバーに、「20% 暗く」は押したときの状態に合います。
+
+### 控えめな背景の色
+
+カード、パネル、行の背景には、少しだけ違う色が必要です。「90% 明るく」のように、明るい端に近い色見本を使いましょう。ほとんど白でも、「ブランドらしさ」の残る、わずかに色の付いた色です。
+
+### グラフやデータの可視化
+
+低いから高いへのように順番のあるデータでは、1 つの色の濃淡が自然に読み取れます。関係のない分類には、違う色相を使いましょう。近い濃淡は見分けにくくなります。
+
+## 仕組み
+
+1. <strong>基準の色を入力する</strong>：HEX、`rgb()`、`hsl()`、または teal のような CSS の色名です。カラーピッカーや「ランダム」も使えます。
+2. <strong>片側の色数を決める</strong>：3〜15 で、初めは 8 です。その数だけ、明るい色と暗い色ができます。
+3. <strong>色見本を比べる</strong>：明るい色と暗い色が別々に、それぞれ割合付きで表示されます。「全体の段階」には、いちばん明るい色からいちばん暗い色まで並びます。
+4. <strong>色をコピーする</strong>：色見本をクリックすると HEX コードがコピーされます。段階の全体には「すべてコピー」を使ってください。
+5. <strong>書き出す</strong>：CSS 変数、SCSS、JSON です。名前はいちばん明るい `shade-1` から順に付き、基準の色には印が付きます。コピーするか、ファイルでダウンロードしてください。
+
+## 例
+
+<p><strong>入力：</strong> <bdi lang="en" dir="ltr" translate="no">{"Base #6366f1, 5 shades per side"}</bdi></p>
+
+<p><strong>出力：</strong> <bdi lang="en" dir="ltr" translate="no">{"11 colors from white to black, including #E5DFFD (80% lighter), #ACA0F8 (40% lighter), #6366F1 (base), #3F3D89 (40% darker) and #1B192F (80% darker)."}</bdi></p>
+
+---
+
+<p><strong>入力：</strong> <bdi lang="en" dir="ltr" translate="no">{"Hover and pressed states: base #6366f1, 10 shades per side"}</bdi></p>
+
+<p><strong>出力：</strong> <bdi lang="en" dir="ltr" translate="no">{"#5A5CD6 (10% darker) for hover and #5151BC (20% darker) for pressed."}</bdi></p>
+
+---
+
+<p><strong>入力：</strong> <bdi lang="en" dir="ltr" translate="no">{"Chart series from a single base: #6366f1, 3 shades per side"}</bdi></p>
+
+<p><strong>出力：</strong> <bdi lang="en" dir="ltr" translate="no">{"Five usable colors between white and black: #D3CAFC, #A196F7, #6366F1, #45449A and #27254B."}</bdi></p>
+
+## よくある質問
+
+<details>
+<summary><strong>どの色空間を使っていますか？</strong></summary>
+
+CIELAB、略して Lab です。同じ幅の段階が、ほぼ同じに見えるように設計されています。HSL では段階が飛んで見えます（HSL 50% の黄色は、HSL 50% の青よりずっと明るく見えます）。OKLCH はもっと新しい選択肢で、Tailwind 4 の標準パレットに使われていますが、このツールにはありません。
+
+</details>
+
+<details>
+<summary><strong>濃淡は、何段階必要ですか？</strong></summary>
+
+Tailwind の標準は 11 段階（50、100〜900、950）で、ここでは片側 5 色で同じ数になります。簡単なボタンやホバーの状態なら、片側 3 色で十分です。
+
+</details>
+
+<details>
+<summary><strong>入力した色は、段階の中にそのまま残りますか？</strong></summary>
+
+はい。入力した色は、変わらずに段階の中央に入り、書き出しでは基準の色として印が付きます。明るい段階と暗い段階は、この色から混ぜて作られます。
+
+</details>
+
+<details>
+<summary><strong>読みやすさの必要な文字に使えますか？</strong></summary>
+
+はい。ただし、必ず WCAG のコントラストを確かめてください。とても明るい色ととても暗い色の組み合わせなら、ふつうは余裕で AA を満たします。明るい色の上に基準の色を置くと、満たさないことがあります。このツールはコントラスト比を表示しません。
+
+</details>
+
+<details>
+<summary><strong>「明るく」「暗く」は、ティント、シェードと同じですか？</strong></summary>
+
+ほぼ同じです。「ティント」は白を、「シェード」は黒を、「トーン」はグレーを混ぜること（彩度が下がる）です。ここでは、「明るく」がティント、「暗く」がシェードを指します。トーンは作られません。
+
+</details>
+
+<details>
+<summary><strong>白や黒で、同じ色見本が並ぶのはなぜですか？</strong></summary>
+
+白はそれ以上明るくできないので、明るい段階はすべて白になります。暗い段階では、使えるグレーができます。黒ではその逆になります。
+
+</details>
+
+## ヒント
+
+- 両側の最後の段階は、必ず真っ白と真っ黒です。色味のある色だけが欲しいなら、この 2 つを外しましょう。
+- 片側 5 色なら、Tailwind の段階と同じ 11 色になります。特に理由がなければ、この数を使いましょう。
+- 青によっては、明るい段階で紫に寄ります。そうなったら、使う前に、明るい色見本をブランドの色と見比べてください。
+- 実際に公開する文字と背景の組は、必ず WCAG のコントラストを確かめましょう。
+- CSS 変数で書き出し、Tailwind のテーマから参照しましょう。どこでも同じ 1 つの色の定義を使えます。
+
+## 今すぐ試す
+
+<strong>[https://ztools.zaions.com/ja/color-shades-generator](https://ztools.zaions.com/ja/color-shades-generator)</strong>で色の濃淡生成を開いて使います。
+
+[ツールを開く ↗](https://ztools.zaions.com/ja/color-shades-generator)
+
+---
+
+<small>最終更新：2026-12-26 · 執筆：ZTools チーム · [このページを GitHub で編集](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/ja/docusaurus-plugin-content-docs/current/tools/generator/color-shades-generator.mdx)</small>

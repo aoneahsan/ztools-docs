@@ -1,0 +1,130 @@
+---
+id: data-cleaner
+title: "数据清理：给各行去除空白、统一格式和去重"
+description: "逐行清理杂乱的列表：去除首尾空白，移除重复项和空行，更改大小写，去除符号。查看移除了多少重复行和空行。"
+sidebar_label: "数据清理"
+keywords:
+  - "data cleaner"
+  - "clean csv data"
+  - "data normalization"
+  - "fix data quality"
+  - "remove duplicates"
+  - "data scrubbing"
+  - "free data cleaning tool"
+last_update:
+  date: 2026-12-27
+  author: "ZTools 团队"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# 数据清理
+
+数据清理工具对杂乱的列表（例如姓名、邮箱、产品代码，或从电子表格复制的一列）应用几条常见规则，方便导入、排序或统计。ZTools 数据清理把每一行当作一项。它一开始就会去除首尾空格，去掉空行，移除重复项，还能合并重复的空格，更改大小写，去除符号。结果边输入边显示在你的文本旁边，并给出移除的重复行数和空行数。它在你的浏览器中运行。
+
+<ToolCTA href="https://ztools.zaions.com/tools/data-cleaner" toolName="数据清理" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"大小写转换做什么？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"让每一行使用统一的大小写：小写（适合邮箱）、大写（适合代码）或首字母大写（适合人名）。“首字母大写”会保留 O'Neil、Smith-Jones 和 McDonald 等姓名中的第二个大写字母，但“MacArthur”会变成“Macarthur”；请检查这类姓名。\"}},{\"@type\":\"Question\",\"name\":\"会修复“cafÃ©”之类的乱码吗？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"不会。这是把 UTF-8 文本按 Latin-1 或 Windows-1252 打开造成的，这个工具会原样保留。请回到源文件，以 UTF-8 打开或导入。\"}},{\"@type\":\"Question\",\"name\":\"能用于有多列的 CSV 吗？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"它把每一行当作一行文本。移除完全相同的重复行和空行没有问题，但只会去除整行首尾的空格，“移除特殊字符”则会删掉逗号。请改为一次清理一列。\"}},{\"@type\":\"Question\",\"name\":\"两行在什么情况下算重复？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"其他规则运行之后完全相同时。保留第一行，位置不变。打开“不区分大小写去重”，“Apple”和“apple”就视为相同，而两者的写法都不会改动。\"}},{\"@type\":\"Question\",\"name\":\"会修改我的源文件吗？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"不会。你粘贴的是文本，清理后的版本是旁边另外的一份。使用前请检查一遍，去除符号之后尤其要检查。\"}}]}"}</script>
+</head>
+
+## 适用场景
+
+### 导入前清理一列数据
+
+从电子表格复制客户姓名或 SKU，粘贴到这里，得到没有多余空格、空行和重复项的列表。粘贴回去，或保存为文本文件。
+
+### 邮箱列表去重和统一格式
+
+“Alice@Example.com”和“alice@example.com ”是同一个地址，在 CRM 中却是两行。把大小写设为“小写”；去除首尾空白和去重本来就打开着，最后只剩一行。
+
+### 修正从 PDF 或网页复制的文本
+
+复制来的文本常在奇怪的地方有连续的空格、制表符和空行。打开“合并行内空白”，每处连续空白变为一个空格，空行也会去掉。
+
+### 统计前整理用户填写的答案
+
+有人填“Red”“ red”和“RED!”。“小写”加上“移除特殊字符”会把它们变成同一个词，重复项合并，剩下的就是不同的答案。
+
+## 工作原理
+
+1. <strong>粘贴数据</strong>：每行一项：一个列表，或电子表格中的一列。“示例”和三个示例按钮会载入内容供你试用。
+2. <strong>设置主要开关</strong>：“移除重复行”“去除首尾空白”和“移除空行”默认打开。不需要的可以关闭。
+3. <strong>需要时添加更多规则</strong>：设置中有大小写转换（大写、小写、首字母大写）、“合并行内空白”“不区分大小写去重”“移除特殊字符”和“仅 ASCII”。
+4. <strong>核对数量并复制</strong>：统计显示原始行数、清理后行数、已移除重复行和已移除空行。复制结果或下载 cleaned-data.txt；你的原始文本仍留在左侧。
+
+## 示例
+
+<strong>输入：</strong>
+
+<pre className="typedSample" lang="en" dir="ltr" translate="no">{"Alice@Example.com\nalice@example.com "}</pre>
+
+<p><strong>输出：</strong> <bdi lang="en" dir="ltr" translate="no">{"alice@example.com (lowercase, trim and duplicate removal: 1 line left out of 2)"}</bdi></p>
+
+---
+
+<p><strong>输入：</strong> <bdi lang="en" dir="ltr" translate="no">{"café #1!"}</bdi></p>
+
+<p><strong>输出：</strong> <bdi lang="en" dir="ltr" translate="no">{"café 1 with \"Remove special characters\" on. With \"ASCII only\" as well: caf 1"}</bdi></p>
+
+---
+
+<strong>输入：</strong>
+
+<pre className="typedSample" lang="en" dir="ltr" translate="no">{"Red   Shirt      XL"}</pre>
+
+<p><strong>输出：</strong> <bdi lang="en" dir="ltr" translate="no">{"Red Shirt XL (with \"Collapse inner whitespace\" on)"}</bdi></p>
+
+## 常见问题
+
+<details>
+<summary><strong>大小写转换做什么？</strong></summary>
+
+让每一行使用统一的大小写：小写（适合邮箱）、大写（适合代码）或首字母大写（适合人名）。“首字母大写”会保留 O'Neil、Smith-Jones 和 McDonald 等姓名中的第二个大写字母，但“MacArthur”会变成“Macarthur”；请检查这类姓名。
+
+</details>
+
+<details>
+<summary><strong>会修复“cafÃ©”之类的乱码吗？</strong></summary>
+
+不会。这是把 UTF-8 文本按 Latin-1 或 Windows-1252 打开造成的，这个工具会原样保留。请回到源文件，以 UTF-8 打开或导入。
+
+</details>
+
+<details>
+<summary><strong>能用于有多列的 CSV 吗？</strong></summary>
+
+它把每一行当作一行文本。移除完全相同的重复行和空行没有问题，但只会去除整行首尾的空格，“移除特殊字符”则会删掉逗号。请改为一次清理一列。
+
+</details>
+
+<details>
+<summary><strong>两行在什么情况下算重复？</strong></summary>
+
+其他规则运行之后完全相同时。保留第一行，位置不变。打开“不区分大小写去重”，“Apple”和“apple”就视为相同，而两者的写法都不会改动。
+
+</details>
+
+<details>
+<summary><strong>会修改我的源文件吗？</strong></summary>
+
+不会。你粘贴的是文本，清理后的版本是旁边另外的一份。使用前请检查一遍，去除符号之后尤其要检查。
+
+</details>
+
+## 技巧
+
+- 不要对邮箱、网址或小数使用“移除特殊字符”：@、句点和斜杠也会去掉。
+- 对邮箱列表，先在这里转为小写、去除首尾空白并去重，再用“邮箱验证”检查地址。
+- 处理人名时请保持“仅 ASCII”关闭：它会删除带重音的字母和所有非拉丁文字，而不是替换它们。
+- 请在后续分析之前而不是之后运行清理：输入干净，错误才不会越积越多。
+
+## 立即试用
+
+前往 <strong>[https://ztools.zaions.com/zh-Hans/tools/data-cleaner](https://ztools.zaions.com/zh-Hans/tools/data-cleaner)</strong> 打开并使用“数据清理”。
+
+[打开工具 ↗](https://ztools.zaions.com/zh-Hans/tools/data-cleaner)
+
+---
+
+<small>最近更新：2026-12-27 · 作者：ZTools 团队 · [在 GitHub 上编辑此页](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/zh-Hans/docusaurus-plugin-content-docs/current/tools/data/data-cleaner.mdx)</small>

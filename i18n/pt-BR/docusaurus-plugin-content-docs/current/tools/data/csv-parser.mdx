@@ -1,0 +1,133 @@
+---
+id: csv-parser
+title: "Leitor de CSV — leia CSV como tabela, JSON ou arrays, grátis"
+description: "Transforme um CSV colado em tabela, objetos JSON ou arrays. Delimitador livre, cabeçalho, campos com aspas, lista de erros. Distingue vírgula, tabulação, ; e |."
+sidebar_label: "Leitor de CSV"
+keywords:
+  - "csv parser"
+  - "csv viewer"
+  - "parse csv online"
+  - "csv to table"
+  - "csv reader"
+  - "csv inspector"
+  - "free csv tool"
+last_update:
+  date: 2026-12-26
+  author: "Equipe do ZTools"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# Leitor de CSV
+
+Um leitor de CSV lê valores separados por vírgula e os transforma em linhas e colunas, lidando com a bagunça do CSV do mundo real: outros delimitadores, campos entre aspas com vírgulas, aspas com escape e linhas com colunas de menos ou de mais. O Leitor de CSV do ZTools trabalha com o texto que você cola, no seu navegador. Ele detecta o delimitador (vírgula, tabulação, ponto e vírgula, barra vertical), usa a primeira linha como cabeçalho, conta as linhas cuja largura não bate e mostra o resultado como tabela, objetos JSON ou arrays simples, pronto para copiar ou baixar como JSON.
+
+<ToolCTA href="https://ztools.zaions.com/csv-parser" toolName="Leitor de CSV" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"Por que meus campos são divididos errado?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Na maioria das vezes, o campo contém o delimitador, mas não está entre aspas, ou contém uma nova linha. O CSV da RFC-4180 exige que campos com delimitador, nova linha ou aspas fiquem entre aspas duplas; veja se o arquivo de origem segue essa regra.\"}},{\"@type\":\"Question\",\"name\":\"Como o leitor trata aspas dentro de campos entre aspas?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Pela RFC 4180, aspas duplas literais dentro de um campo entre aspas são escritas como duas aspas duplas (\\\"\\\" → \\\"). O leitor trata disso; se a origem usa escape com barra invertida (\\\\\\\"), não é padrão e a leitura pode sair errada.\"}},{\"@type\":\"Question\",\"name\":\"Ele aguenta arquivos com milhões de linhas?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Não há limite de linhas, mas tudo fica na memória do navegador, então um arquivo muito grande fica lento. A página desenha só as primeiras 300 linhas para continuar rápida. Para arquivos com milhões de linhas, use um parser em streaming ou uma ferramenta de importação do banco de dados.\"}},{\"@type\":\"Question\",\"name\":\"E se o meu CSV usa um delimitador fora do padrão?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Substitua a detecção automática: escolha vírgula, tabulação, ponto e vírgula, barra vertical ou “Personalizado” e digite o delimitador. O leitor trata bem delimitadores de um caractere; os de vários caracteres precisam de um preparo antes.\"}},{\"@type\":\"Question\",\"name\":\"Ele aceita BOM (byte-order mark)?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Sim. Um BOM UTF-8 no início do texto é removido. Sem isso, um caractere invisível ficaria dentro do nome da primeira coluna.\"}}]}"}</script>
+</head>
+
+## Casos de uso
+
+### Ver um CSV rapidamente sem abrir o Excel
+
+Cole uma exportação e veja as colunas, a contagem de linhas e as primeiras 300 linhas em uma tabela. Não há planilha para abrir, e nada é reformatado na entrada: cada valor fica exatamente como texto.
+
+### Validar um CSV antes de importá-lo em um banco de dados
+
+Confirme a contagem de linhas, a de colunas e os nomes do cabeçalho e olhe o selo “irregulares”. Ele pega o “o fornecedor mandou um CSV com uma coluna faltando em algumas linhas” antes que a importação falhe no meio.
+
+### Examinar CSV com delimitadores incomuns
+
+Exportações europeias costumam usar ponto e vírgula, já que a vírgula é o separador decimal. Outros arquivos se chamam CSV e usam tabulações. O leitor reconhece os dois, e, para qualquer outro, você mesmo digita o caractere.
+
+### Conferir por amostra um CSV gerado pelo seu código
+
+Você escreveu uma função que gera CSV. Cole uma amostra da saída e veja se é lida sem problemas. Aspas sem escape ou um campo que falta aparecem aqui antes de chegar aos usuários.
+
+## Como funciona
+
+1. <strong>Cole seu CSV</strong> — O delimitador é detectado a partir do texto. Escolha vírgula, tabulação, ponto e vírgula, barra vertical ou um caractere seu se a detecção errar.
+2. <strong>Diga se há cabeçalho</strong> — Por padrão, a primeira linha é tratada como cabeçalho. Desative isso se o seu CSV não tem um, e as colunas se chamam Coluna 1, Coluna 2 e assim por diante.
+3. <strong>O leitor trata aspas e escapes</strong> — Campos entre aspas podem conter delimitadores, novas linhas e aspas com escape ("" dentro de um campo entre aspas), como descreve a RFC 4180. O caractere de aspas também pode ser aspas simples ou crase.
+4. <strong>Escolha Tabela, JSON ou Arrays</strong> — Tabela mostra linhas e colunas, JSON dá um objeto por linha e Arrays dá um array por linha. A página mostra as primeiras 300 linhas; Copiar JSON e Baixar incluem todas.
+5. <strong>Confira os selos</strong> — Eles mostram o número de linhas e colunas, o delimitador encontrado, quantas linhas têm a largura errada (“irregulares”) e quantos problemas o leitor encontrou, como aspas sem fechar.
+
+## Exemplos
+
+<strong>Entrada:</strong>
+
+<pre className="typedSample" lang="en" dir="ltr" translate="no">{"name,age\nAlice,30\nBob,25"}</pre>
+
+<p><strong>Saída:</strong> <bdi lang="en" dir="ltr" translate="no">{"2 rows, 2 columns, comma. As JSON: [{\"name\":\"Alice\",\"age\":\"30\"},{\"name\":\"Bob\",\"age\":\"25\"}]"}</bdi></p>
+
+---
+
+<strong>Entrada:</strong>
+
+<pre className="typedSample" lang="en" dir="ltr" translate="no">{"name;city\n\"Smith, John\";\"Paris\""}</pre>
+
+<p><strong>Saída:</strong> <bdi lang="en" dir="ltr" translate="no">{"Semicolon-delimited, quoted fields containing commas handled correctly. Parsed as: name=Smith, John | city=Paris."}</bdi></p>
+
+---
+
+<strong>Entrada:</strong>
+
+<pre className="typedSample" lang="en" dir="ltr" translate="no">{"a,b,c\n1,2\n3,4,5"}</pre>
+
+<p><strong>Saída:</strong> <bdi lang="en" dir="ltr" translate="no">{"2 rows, 3 columns, 1 ragged: the row \"1,2\" has two values where the header has three."}</bdi></p>
+
+## Perguntas frequentes
+
+<details>
+<summary><strong>Por que meus campos são divididos errado?</strong></summary>
+
+Na maioria das vezes, o campo contém o delimitador, mas não está entre aspas, ou contém uma nova linha. O CSV da RFC-4180 exige que campos com delimitador, nova linha ou aspas fiquem entre aspas duplas; veja se o arquivo de origem segue essa regra.
+
+</details>
+
+<details>
+<summary><strong>Como o leitor trata aspas dentro de campos entre aspas?</strong></summary>
+
+Pela RFC 4180, aspas duplas literais dentro de um campo entre aspas são escritas como duas aspas duplas ("" → "). O leitor trata disso; se a origem usa escape com barra invertida (\\"), não é padrão e a leitura pode sair errada.
+
+</details>
+
+<details>
+<summary><strong>Ele aguenta arquivos com milhões de linhas?</strong></summary>
+
+Não há limite de linhas, mas tudo fica na memória do navegador, então um arquivo muito grande fica lento. A página desenha só as primeiras 300 linhas para continuar rápida. Para arquivos com milhões de linhas, use um parser em streaming ou uma ferramenta de importação do banco de dados.
+
+</details>
+
+<details>
+<summary><strong>E se o meu CSV usa um delimitador fora do padrão?</strong></summary>
+
+Substitua a detecção automática: escolha vírgula, tabulação, ponto e vírgula, barra vertical ou “Personalizado” e digite o delimitador. O leitor trata bem delimitadores de um caractere; os de vários caracteres precisam de um preparo antes.
+
+</details>
+
+<details>
+<summary><strong>Ele aceita BOM (byte-order mark)?</strong></summary>
+
+Sim. Um BOM UTF-8 no início do texto é removido. Sem isso, um caractere invisível ficaria dentro do nome da primeira coluna.
+
+</details>
+
+## Dicas
+
+- Ponha sempre entre aspas os campos que possam conter o delimitador, uma nova linha ou aspas duplas — geradores que pulam isso produzem saídas que quebram os parsers.
+- Em dados europeus, espere ponto e vírgula, não vírgula; o delimitador detectado aparece em um selo, então basta uma olhada para confirmar.
+- Ao gerar CSV, use UTF-8 sem BOM, a menos que quem vai consumi-lo o exija (alguns usuários de Excel exigem).
+- Se a tabela lida parece errada, tente colar só as 5 primeiras linhas — o problema costuma ficar visível na amostra pequena.
+
+## Testar agora
+
+Abra Leitor de CSV em <strong>[https://ztools.zaions.com/pt-BR/csv-parser](https://ztools.zaions.com/pt-BR/csv-parser)</strong> para usar a ferramenta.
+
+[Abrir a ferramenta ↗](https://ztools.zaions.com/pt-BR/csv-parser)
+
+---
+
+<small>Última atualização: 2026-12-26 · Autoria: Equipe do ZTools · [Editar esta página no GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/pt-BR/docusaurus-plugin-content-docs/current/tools/data/csv-parser.mdx)</small>

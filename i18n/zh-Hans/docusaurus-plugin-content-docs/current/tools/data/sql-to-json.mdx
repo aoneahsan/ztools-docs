@@ -1,0 +1,132 @@
+---
+id: sql-to-json
+title: "SQL 转 JSON：把查询结果变成 JSON"
+description: "把 SQL 查询的结果转换为 JSON。粘贴 MySQL、Postgres 或 SQLite 客户端输出的表格，得到对象、列或行，可直接复制。"
+sidebar_label: "SQL 转 JSON"
+keywords:
+  - "sql to json"
+  - "sql query result to json"
+  - "mysql to json"
+  - "postgres to json"
+  - "sql result to json"
+  - "free sql json converter"
+last_update:
+  date: 2026-12-27
+  author: "ZTools 团队"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# SQL 转 JSON
+
+SQL 转 JSON 工具把查询返回的行转换为以列名为键的 JSON，让你不写脚本就能创建测试 fixture、分享结果，或交给基于 JSON 的工具。ZTools SQL 转 JSON 读取的是结果表格，不是 SQL 语句：MySQL 和 Postgres 命令行输出的带框表格、以制表符分隔的输出、用空格对齐的列，或简单的逗号分隔行。它去掉边框线，检测分隔符，并能把数字、true、false 和 NULL 转换为真正的 JSON 值。
+
+<ToolCTA href="https://ztools.zaions.com/sql-to-json" toolName="SQL 转 JSON" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"适用于哪些数据库客户端？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"任何能把结果复制为文本的客户端。它能读取 mysql 和 psql 命令行的带框表格、mysql -B 的制表符输出、用空格对齐的列，以及从桌面客户端复制的网格，后者通常以制表符分隔。\"}},{\"@type\":\"Question\",\"name\":\"NULL 怎样处理？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"打开“推断类型”时，NULL 这个词变为 JSON null。关闭时，仍是文本 \\\"NULL\\\"。空单元格仍是 \\\"\\\"，除非你同时打开“空单元格变为 null”。\"}},{\"@type\":\"Question\",\"name\":\"DATE 和 TIMESTAMP 列怎么办？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"日期以源格式保留为字符串。建议使用 ISO 8601 格式（\\\"2026-05-05\\\"），便于后续工具处理。工具不会重新格式化日期。\"}},{\"@type\":\"Question\",\"name\":\"能读取 INSERT 或 CREATE TABLE 语句吗？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"不能。它读取查询的输出，不读取 SQL 代码；粘贴语句时，它会这样提示。请在表上运行 SELECT，再粘贴输出的行。\"}},{\"@type\":\"Question\",\"name\":\"它会运行我的查询吗？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"不会。没有数据库连接。你在自己的客户端中运行查询，把结果粘贴到这里，在浏览器中转换。\"}}]}"}</script>
+</head>
+
+## 适用场景
+
+### 用已有的 SQL 数据创建 JSON 测试 fixture
+
+在测试数据库上运行 SELECT，把输出的行粘贴到这里，把 JSON 保存为 fixture 文件。你的 JS 或 TS 测试就能使用这些数据，不用启动数据库。
+
+### 把样本数据迁移到 NoSQL 存储
+
+从关系数据库查询几行，转换为 JSON 数组，再作为文档导入 MongoDB 或 Firestore。做原型足够了，不用搭建数据管道。
+
+### 以结构化数据分享查询结果
+
+从 SQL 客户端复制结果行，粘贴到这里，得到 JSON 数组。附在 Slack 消息里或粘贴到笔记本中都很方便。
+
+### 用 SQL 数据生成模拟 API 响应
+
+做前端原型时，取几行 SQL 数据，转换为 JSON，保存为 `mock.json`。没有真正的后端，前端也能获取数据。
+
+## 工作原理
+
+1. <strong>运行查询并复制结果</strong>：复制 SQL 客户端输出的表格，包括标题行。最后一行如“(2 rows)”可以留着，会自动跳过。
+2. <strong>粘贴表格</strong>：+----+ 和 ---+--- 之类的边框线会跳过。分隔符（竖线、制表符、对齐的空格或逗号）会自动检测；如果猜错了，请在设置中自己指定。
+3. <strong>读取列和行</strong>：第一行给出列名。关闭“第一行是列标题”，列名就是 column_1、column_2，依此类推。宽度不同的行计为“行列数不齐”。
+4. <strong>决定类型</strong>：一开始每个值都是字符串。打开“推断类型”，数字、true、false 和 NULL 就变成真正的 JSON 值。007 这样的 ID、1.50 这样的金额和日期仍是字符串。
+5. <strong>选择形状并复制 JSON</strong>：“对象”每行给出一个对象，“列”每列给出一个数组，“行”给出列名和值的数组。复制，或下载 data.json，用 2 个空格缩进。
+
+## 示例
+
+<strong>输入：</strong>
+
+<pre className="typedSample" lang="en" dir="ltr" translate="no">{"id\tname\n007\tBob"}</pre>
+
+<p><strong>输出：</strong> <bdi lang="en" dir="ltr" translate="no">{"[{\"id\":\"007\",\"name\":\"Bob\"}]"}</bdi></p>
+
+---
+
+<strong>输入：</strong>
+
+<pre className="typedSample" lang="en" dir="ltr" translate="no">{"| id | name | age |\n| 1 | Alice | 30 |"}</pre>
+
+<p><strong>输出：</strong> <bdi lang="en" dir="ltr" translate="no">{"[{\"id\":1,\"name\":\"Alice\",\"age\":30}]"}</bdi></p>
+
+---
+
+<strong>输入：</strong>
+
+<pre className="typedSample" lang="en" dir="ltr" translate="no">{"1\tAlice\tNULL"}</pre>
+
+<p><strong>输出：</strong> <bdi lang="en" dir="ltr" translate="no">{"[{\"column_1\":1,\"column_2\":\"Alice\",\"column_3\":null}]"}</bdi></p>
+
+## 常见问题
+
+<details>
+<summary><strong>适用于哪些数据库客户端？</strong></summary>
+
+任何能把结果复制为文本的客户端。它能读取 mysql 和 psql 命令行的带框表格、mysql -B 的制表符输出、用空格对齐的列，以及从桌面客户端复制的网格，后者通常以制表符分隔。
+
+</details>
+
+<details>
+<summary><strong>NULL 怎样处理？</strong></summary>
+
+打开“推断类型”时，NULL 这个词变为 JSON null。关闭时，仍是文本 "NULL"。空单元格仍是 ""，除非你同时打开“空单元格变为 null”。
+
+</details>
+
+<details>
+<summary><strong>DATE 和 TIMESTAMP 列怎么办？</strong></summary>
+
+日期以源格式保留为字符串。建议使用 ISO 8601 格式（"2026-05-05"），便于后续工具处理。工具不会重新格式化日期。
+
+</details>
+
+<details>
+<summary><strong>能读取 INSERT 或 CREATE TABLE 语句吗？</strong></summary>
+
+不能。它读取查询的输出，不读取 SQL 代码；粘贴语句时，它会这样提示。请在表上运行 SELECT，再粘贴输出的行。
+
+</details>
+
+<details>
+<summary><strong>它会运行我的查询吗？</strong></summary>
+
+不会。没有数据库连接。你在自己的客户端中运行查询，把结果粘贴到这里，在浏览器中转换。
+
+</details>
+
+## 技巧
+
+- JSON 要用在代码里时，打开“推断类型”；每个值都要与输出完全一致时，保持关闭。
+- 处理 NULL 时，优先用 JSON null 而不是字符串 "NULL"，含义明确，也更容易查询。
+- 把标题下的行数与 SQL 客户端报告的数量核对，并留意有没有“行列数不齐”标记。
+- 如果值中含有逗号或引号，请从 SQL 客户端导出规范的 CSV，再用 CSV 解析器，它能识别带引号的字段。
+
+## 立即试用
+
+前往 <strong>[https://ztools.zaions.com/zh-Hans/sql-to-json](https://ztools.zaions.com/zh-Hans/sql-to-json)</strong> 打开并使用“SQL 转 JSON”。
+
+[打开工具 ↗](https://ztools.zaions.com/zh-Hans/sql-to-json)
+
+---
+
+<small>最近更新：2026-12-27 · 作者：ZTools 团队 · [在 GitHub 上编辑此页](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/zh-Hans/docusaurus-plugin-content-docs/current/tools/data/sql-to-json.mdx)</small>

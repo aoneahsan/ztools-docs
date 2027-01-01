@@ -1,0 +1,128 @@
+---
+id: robots-txt-validator
+title: "robots.txt 検証ツール — 構文の確認と URL のテスト"
+description: "robots.txt の構文を検証し、特定の URL が各 user-agent に許可されているかをテストして、大事故（Disallow: /）を見つけます。無料、ブラウザー内で動作。公開前にテストを。"
+sidebar_label: "Robots.txt 検証ツール"
+keywords:
+  - "robots.txt validator"
+  - "robots txt checker"
+  - "robots.txt tester"
+  - "crawl rules tester"
+  - "ai bot access tester"
+  - "gptbot robots"
+  - "free robots.txt tool"
+last_update:
+  date: 2026-12-27
+  author: "ZTools チーム"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# Robots.txt 検証ツール
+
+robots.txt 検証ツールは、robots.txt を解析して構文エラーを報告し、さらに URL をルールに照らして、user-agent（Googlebot、Bingbot、GPTBot、ClaudeBot、PerplexityBot）がクロールできるかを確かめるツールです。ZTools の Robots.txt 検証ツールは、ディレクティブのつづり間違い（正しいものを提案します）、コロンの抜け、User-agent より前に置かれたルール、先頭にスラッシュのないパス、相対の Sitemap アドレスを指摘し、ステージング用の `Disallow: /` が残ってすべてのボットを止めているときに警告します。URL のテストでは、構文が正しくても起こる害、たとえば CSS や JS のブロックや、引用してほしい AI ボットを締め出すルールがわかります。
+
+<ToolCTA href="https://ztools.zaions.com/robots-txt-validator" toolName="Robots.txt 検証ツール" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"robots.txt と meta robots の違いは何ですか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"robots.txt はクロールを止めます（ボットは URL を取得しません）。meta robots の noindex はインデックス登録を止めます（ボットは取得しますが、インデックスに加えません）。まったくクロールされたくないパスには robots.txt、クロールされてもインデックスに入れたくないページには meta の noindex を使ってください。両方を組み合わせてはいけません。ページを取得できないボットは、noindex を見ることがないからです。\"}},{\"@type\":\"Question\",\"name\":\"GPTBot や ClaudeBot などの AI ボットは止めるべきですか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"一長一短です。学習用と検索用のボットは、別になっていることがよくあります。GPTBot を止めると OpenAI の学習に使われなくなりますが、ChatGPT の検索に出るかどうかは OAI-SearchBot で決まります。各社のクローラーのページを読み、ボットごとに決めてから、それぞれの名前をここでテストしてください。\"}},{\"@type\":\"Question\",\"name\":\"robots.txt で機密のデータを守れますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"いいえ。robots.txt は丁寧なお願いであって、セキュリティのしくみではありません。悪意のある人も含め、誰でも robots.txt を読み、隠そうとした URL を知ることができます。公開してはならないものには、ログインを付けてください。\"}},{\"@type\":\"Question\",\"name\":\"user-agent ごとのルールが食い違うとき、Google はどうしますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"いちばん具体的な user-agent のブロックが優先されます。User-agent: Googlebot にルールがあれば、Googlebot は User-agent: * を完全に無視します。ボットごとにテストしてください。ルールが引き継がれるという思い込みは、robots.txt でいちばん多い不具合です。\"}},{\"@type\":\"Question\",\"name\":\"Sitemap: の行が無視されるのはなぜですか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"よくある原因は、アドレスが相対（絶対でなければなりません）、指しているファイルを読み込めない、robots.txt 自体に届かない、のどれかです。このツールが見つけるのは最初のものです。残りの 2 つは、両方のアドレスをブラウザーで開いて確かめてください。\"}},{\"@type\":\"Question\",\"name\":\"Sitemap: の行は複数書けますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"はい。1 行に 1 つずつ書きます。サイトマップを分けている場合（ブログ、商品、ドキュメントなど）に便利です。\"}}]}"}</script>
+</head>
+
+## 使いどころ
+
+### robots.txt を本番に出す前に確認する
+
+robots.txt の変更をデプロイする前に、新しい内容を貼り付け、いちばん大切な URL を Googlebot でテストします。「ステージング用の Disallow を消し忘れた」という失敗を、Google より先に見つけられます。
+
+### AI クローラーが自分の内容を読めるか確かめる
+
+GPTBot、PerplexityBot、ClaudeBot、または入力したほかの名前で、自分の URL をテストします。たとえば OpenAI は、ChatGPT の検索に OAI-SearchBot、学習に GPTBot を使うので、一方を止めてももう一方は止まりません。
+
+### URL がクロールされない原因を調べる
+
+Search Console にブロックされていると出たり、検索結果から説明文が消えたりしたら、robots.txt を貼り付け、その URL をテストしてください。範囲の広すぎる Disallow が原因であることがよくあります（`Disallow: /pdf/` は `/pdf/important-doc` も止めます）。
+
+### 競合のクローラーへの方針を調べる
+
+競合の robots.txt から、隠しているパス（管理画面、サイト内検索）、止めている AI ボット、許可しているボットがわかります。コンテンツの方針を考える参考になります。
+
+## 仕組み
+
+1. <strong>robots.txt を貼り付ける</strong>：自分のドメインの `/robots.txt` を開き、テキストを入力欄にコピーします。ツールが取得することはありません。「サンプルを読み込む」では、打ち間違いを含むファイルが表示されます。
+2. <strong>構文はすぐに検証される</strong>：各行について、コロン、知られたディレクティブ、妥当なパス、数値の Crawl-delay、絶対の Sitemap アドレスを確認します。問題は、エラー、警告、情報に分け、行番号付きで並びます。
+3. <strong>URL をルールに照らしてテストする</strong>：URL かパスを入力し、user-agent を選びます。いちばん長く一致するルールを適用し、同じ長さなら Allow を優先して、「ブロック」か「許可」かと、決め手になったルールを表示します。
+4. <strong>AI ボットに切り替える</strong>：クイックボタンで、*、Googlebot、Bingbot、GPTBot、ClaudeBot、PerplexityBot を入力できます。ほかのボットは、OAI-SearchBot や Google-Extended のように名前を入力してください。
+5. <strong>解析したグループを見直し、レポートを保存する</strong>：user-agent のグループごとに、Allow と Disallow のパスが、クローラーが読むとおりに表示されます。レポートはコピーするか、テキストファイルとしてダウンロードできます。
+
+## 例
+
+<p><strong>入力：</strong> <bdi lang="en" dir="ltr" translate="no">{"User-agent: *\\nDisallow: /admin\\nSitemap: https://example.com/sitemap.xml"}</bdi></p>
+
+<p><strong>出力：</strong> <bdi lang="en" dir="ltr" translate="no">{"Valid, no issues found. Test /admin as GPTBot: BLOCKED (Disallow: /admin). Test /blog as GPTBot: ALLOWED."}</bdi></p>
+
+---
+
+<p><strong>入力：</strong> <bdi lang="en" dir="ltr" translate="no">{"User-agent: *\\nDisallow: /"}</bdi></p>
+
+<p><strong>出力：</strong> <bdi lang="en" dir="ltr" translate="no">{"Two warnings: every bot is blocked from the whole site, and no Sitemap directive found. In the URL test, every path you try is BLOCKED by `Disallow: /`."}</bdi></p>
+
+## よくある質問
+
+<details>
+<summary><strong>robots.txt と meta robots の違いは何ですか？</strong></summary>
+
+robots.txt はクロールを止めます（ボットは URL を取得しません）。meta robots の `noindex` はインデックス登録を止めます（ボットは取得しますが、インデックスに加えません）。まったくクロールされたくないパスには robots.txt、クロールされてもインデックスに入れたくないページには meta の noindex を使ってください。両方を組み合わせてはいけません。ページを取得できないボットは、noindex を見ることがないからです。
+
+</details>
+
+<details>
+<summary><strong>GPTBot や ClaudeBot などの AI ボットは止めるべきですか？</strong></summary>
+
+一長一短です。学習用と検索用のボットは、別になっていることがよくあります。GPTBot を止めると OpenAI の学習に使われなくなりますが、ChatGPT の検索に出るかどうかは OAI-SearchBot で決まります。各社のクローラーのページを読み、ボットごとに決めてから、それぞれの名前をここでテストしてください。
+
+</details>
+
+<details>
+<summary><strong>robots.txt で機密のデータを守れますか？</strong></summary>
+
+いいえ。robots.txt は丁寧なお願いであって、セキュリティのしくみではありません。悪意のある人も含め、誰でも robots.txt を読み、隠そうとした URL を知ることができます。公開してはならないものには、ログインを付けてください。
+
+</details>
+
+<details>
+<summary><strong>user-agent ごとのルールが食い違うとき、Google はどうしますか？</strong></summary>
+
+いちばん具体的な user-agent のブロックが優先されます。`User-agent: Googlebot` にルールがあれば、Googlebot は `User-agent: *` を完全に無視します。ボットごとにテストしてください。ルールが引き継がれるという思い込みは、robots.txt でいちばん多い不具合です。
+
+</details>
+
+<details>
+<summary><strong>Sitemap: の行が無視されるのはなぜですか？</strong></summary>
+
+よくある原因は、アドレスが相対（絶対でなければなりません）、指しているファイルを読み込めない、robots.txt 自体に届かない、のどれかです。このツールが見つけるのは最初のものです。残りの 2 つは、両方のアドレスをブラウザーで開いて確かめてください。
+
+</details>
+
+<details>
+<summary><strong>Sitemap: の行は複数書けますか？</strong></summary>
+
+はい。1 行に 1 つずつ書きます。サイトマップを分けている場合（ブログ、商品、ドキュメントなど）に便利です。
+
+</details>
+
+## ヒント
+
+- 重要なページを、AI ボットごとにテストしましょう。「すべてのボットを止める」古いルールのせいで、うっかり GPTBot を止めていることがあります。
+- robots.txt には、必ず絶対 URL の Sitemap: の行を入れましょう。
+- CSS や JS のファイルは決して止めないでください。Google がページを正しく描画し、順位を付けるために必要です。
+- robots.txt をデプロイするたびに、もう一度検証しましょう。大きな事故は、誰もテストし直さないときに起こります。
+
+## 今すぐ試す
+
+<strong>[https://ztools.zaions.com/ja/robots-txt-validator](https://ztools.zaions.com/ja/robots-txt-validator)</strong>でRobots.txt 検証ツールを開いて使います。
+
+[ツールを開く ↗](https://ztools.zaions.com/ja/robots-txt-validator)
+
+---
+
+<small>最終更新：2026-12-27 · 執筆：ZTools チーム · [このページを GitHub で編集](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/ja/docusaurus-plugin-content-docs/current/tools/seo/robots-txt-validator.mdx)</small>

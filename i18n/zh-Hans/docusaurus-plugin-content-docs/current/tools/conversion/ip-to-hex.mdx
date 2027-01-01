@@ -1,0 +1,116 @@
+---
+id: ip-to-hex
+title: "IP 转十六进制转换器：IPv4 与十六进制互转，免费"
+description: "把 192.168.1.1 这样的 IPv4 地址转换为 8 位十六进制值 0xC0A80101，或把十六进制还原为点分形式。十六进制带不带 0x 前缀都行。"
+sidebar_label: "IP 转十六进制"
+keywords:
+  - "ip to hex converter"
+  - "ipv4 hex notation"
+  - "hex to ip address"
+  - "packed ip address"
+  - "ip address byte form"
+last_update:
+  date: 2026-12-26
+  author: "ZTools 团队"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# IP 转十六进制
+
+把 IP 地址转换为十六进制，地址不变，只是换一种写法。底层网络编程、抓包分析，以及把 IPv4 地址存成 4 个原始字节的嵌入式系统，都用得上。点分形式的 192.168.1.1 写出来就是 0xC0A80101。ZTools IP 转十六进制转换器处理 IPv4，两个方向都可以：点分地址变成一个带 0x 前缀的十六进制值，8 位十六进制数字变回点分地址。
+
+<ToolCTA href="https://ztools.zaions.com/ip-to-hex" toolName="IP 转十六进制" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"为什么用十六进制，而不用十进制？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"十六进制与二进制位对应得很整齐（每位十六进制数字对应 4 个 bit），做位掩码计算、写防火墙规则、处理底层数据包都更方便。平时管理网络，还是点分形式更好读。\"}},{\"@type\":\"Question\",\"name\":\"能转换 IPv6 吗？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"不能，只支持 IPv4。IPv6 地址本来就是用十六进制写的：把省略的零补全，再去掉冒号，就得到它的 32 位数字。\"}},{\"@type\":\"Question\",\"name\":\"支持 CIDR 吗？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"不支持。去掉 /24，只转换地址；子网掩码（例如 255.255.255.0）请当作另一个地址再转换一次。\"}},{\"@type\":\"Question\",\"name\":\"隐私方面呢？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"全部在浏览器中完成。\"}}]}"}</script>
+</head>
+
+## 适用场景
+
+### 读懂抓包内容
+
+tcpdump -x 以十六进制字节打印数据包。切换到“十六进制转 IP”，粘贴源地址或目标地址的 8 位数字，就能读到点分形式的地址。
+
+### 嵌入式系统和固件
+
+固件常把静态 IP 存成四个字节或一个 32 位常量。转换地址后，把 0xC0A80101 粘贴到源代码中，并核对平台要求的字节序。
+
+### 存入数据库
+
+MySQL 的 VARBINARY(4) 或 INT UNSIGNED 列可以直接接受十六进制字面量，所以 0xC0A80101 能原样写进查询。
+
+### 核对子网计算
+
+把地址与子网掩码做 AND 运算，用十六进制比用点分十进制好懂：255.255.255.0 就是 0xFFFFFF00，所以最后两位就是主机部分。
+
+## 工作原理
+
+1. <strong>选择方向</strong>：“IP 转十六进制”或“十六进制转 IP”。“示例”按钮会按所选方向填入一个样例。
+2. <strong>输入内容</strong>：IPv4 地址由四个 0 到 255 的数字组成，不能有前导零；或者输入 8 位十六进制数字，0x 前缀和空格可有可无。
+3. <strong>转换</strong>：每个八位组变成 2 位十六进制数字，连成一个带 0x 前缀的大写值。反过来，每两位数字变成一个八位组。
+4. <strong>复制或切换</strong>：复制结果，或点击“切换”，把结果反向转换回去，核对一遍。
+
+## 示例
+
+<p><strong>输入：</strong> <bdi lang="en" dir="ltr" translate="no">{"192.168.1.1"}</bdi></p>
+
+<p><strong>输出：</strong> <bdi lang="en" dir="ltr" translate="no">{"0xC0A80101 (C0 = 192, A8 = 168, 01 = 1, 01 = 1)."}</bdi></p>
+
+---
+
+<p><strong>输入：</strong> <bdi lang="en" dir="ltr" translate="no">{"10.0.0.1"}</bdi></p>
+
+<p><strong>输出：</strong> <bdi lang="en" dir="ltr" translate="no">{"0x0A000001. Easy to spot the leading 10 (= 0x0A)."}</bdi></p>
+
+---
+
+<p><strong>输入：</strong> <bdi lang="en" dir="ltr" translate="no">{"Hex to IP: 7F 00 00 01"}</bdi></p>
+
+<p><strong>输出：</strong> <bdi lang="en" dir="ltr" translate="no">{"127.0.0.1, the localhost address."}</bdi></p>
+
+## 常见问题
+
+<details>
+<summary><strong>为什么用十六进制，而不用十进制？</strong></summary>
+
+十六进制与二进制位对应得很整齐（每位十六进制数字对应 4 个 bit），做位掩码计算、写防火墙规则、处理底层数据包都更方便。平时管理网络，还是点分形式更好读。
+
+</details>
+
+<details>
+<summary><strong>能转换 IPv6 吗？</strong></summary>
+
+不能，只支持 IPv4。IPv6 地址本来就是用十六进制写的：把省略的零补全，再去掉冒号，就得到它的 32 位数字。
+
+</details>
+
+<details>
+<summary><strong>支持 CIDR 吗？</strong></summary>
+
+不支持。去掉 /24，只转换地址；子网掩码（例如 255.255.255.0）请当作另一个地址再转换一次。
+
+</details>
+
+<details>
+<summary><strong>隐私方面呢？</strong></summary>
+
+全部在浏览器中完成。
+
+</details>
+
+## 技巧
+
+- 排查防火墙规则时，把地址和子网掩码都转换为十六进制，位运算的结果一眼就能看懂。
+- 结果总是以 0x 开头。如果你的数据库或工具只要那 8 位数字，删掉这两个字符即可。
+- 给人看的地方请用点分形式，十六进制留给代码和抓包。
+
+## 立即试用
+
+前往 <strong>[https://ztools.zaions.com/zh-Hans/ip-to-hex](https://ztools.zaions.com/zh-Hans/ip-to-hex)</strong> 打开并使用“IP 转十六进制”。
+
+[打开工具 ↗](https://ztools.zaions.com/zh-Hans/ip-to-hex)
+
+---
+
+<small>最近更新：2026-12-26 · 作者：ZTools 团队 · [在 GitHub 上编辑此页](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/zh-Hans/docusaurus-plugin-content-docs/current/tools/conversion/ip-to-hex.mdx)</small>

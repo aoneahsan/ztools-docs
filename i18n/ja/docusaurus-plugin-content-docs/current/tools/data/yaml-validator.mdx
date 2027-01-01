@@ -1,0 +1,132 @@
+---
+id: yaml-validator
+title: "YAML 検証ツール — 字下げと構文エラーの確認（無料）"
+description: "YAML の構文エラー、字下げの問題、重複したキーを確認します。壊れている行と列を示し、有効な YAML は JSON でプレビュー。無料。"
+sidebar_label: "YAML 検証ツール"
+keywords:
+  - "yaml validator"
+  - "yaml lint"
+  - "check yaml syntax"
+  - "yaml syntax checker"
+  - "kubernetes yaml validator"
+  - "free yaml tool"
+  - "yaml indentation checker"
+last_update:
+  date: 2026-12-27
+  author: "ZTools チーム"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# YAML 検証ツール
+
+YAML 検証ツールは、YAML 文書を読み取り、構文エラー（間違った字下げ、字下げに使われたタブ、マップのキーの重複、形式の正しくないフロー形式の並び、閉じていない引用符）を行番号とともに示します。Kubernetes、CI の設定、OpenAPI の仕様、Ansible のプレイブックなど、YAML で動くツールが失敗する前に直せます。ZTools の「YAML 検証ツール」は、js-yaml ライブラリを使ってすべてブラウザー内で動き、値を YAML 1.1 の規則で読み、--- で区切った複数の文書も受け付けます。有効な入力は JSON か整形し直した YAML で表示するので、意図したとおりの意味になっているかを確かめられます。
+
+<ToolCTA href="https://ztools.zaions.com/yaml-validator" toolName="YAML 検証ツール" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"YAML は、なぜ字下げにこれほどうるさいのですか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"波括弧を使う JSON と違い、YAML は字下げで入れ子を表します。そのため、字下げが違うと構造がそのまま変わります。間違った字下げには、エラーになってここに表示されるものと、別の意味の有効な YAML になるものがあります。後者を見つけるには、JSON のプレビューを見てください。\"}},{\"@type\":\"Question\",\"name\":\"タブとスペースの、どちらを使うべきですか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"スペースです。YAML では字下げにタブを使えず、この検証ツールもエラーとして表示します。Kubernetes や CI の設定では、1 段につきスペース 2 つが普通です。\"}},{\"@type\":\"Question\",\"name\":\"「mapping values are not allowed here」とは、どういう意味ですか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"title: Notes: part 1 のように、値の中に 2 つ目の :  が現れたとき、多くの YAML パーサーが出すメッセージです。値を引用符で囲んでください。この検証ツールは、同じ間違いを「Bad indentation of a mapping entry」と表示します。url: http://example.com のように、コロンの後にスペースがなければ問題ありません。\"}},{\"@type\":\"Question\",\"name\":\"重複したキーは、どう扱われますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"YAML の仕様ではキーは一意でなければなりませんが、何も言わずに最後の値を残すパーサーもあります。重複はほぼいつも間違いなので、この検証ツールはエラーとして扱い、その行を示します。\"}},{\"@type\":\"Question\",\"name\":\"スキーマ（Kubernetes の API など）に照らして検証しますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"いいえ。このツールが確かめるのは YAML の構文だけです。Kubernetes、OpenAPI、JSON Schema に照らした検証には、対応するスキーマの定義を読み込む専用のツールを使ってください。\"}}]}"}</script>
+</head>
+
+## 使いどころ
+
+### kubectl apply の前に Kubernetes のマニフェストを検証する
+
+字下げの壊れたマニフェストは、kubectl に拒否されます。先にここで確かめれば、クラスターに触れる前に、直すべき行がわかります。確かめるのは YAML そのものだけで、フィールド名は確認しません。
+
+### CI / GitHub Actions の YAML
+
+GitHub Actions のワークフローは YAML です。字下げを 1 つ間違えただけで、ワークフロー全体が動かなくなることがあります。コミットの前に検証し、失敗する実行を 1 回減らしましょう。
+
+### OpenAPI / Swagger の仕様を書く
+
+OpenAPI の仕様は、入れ子の深い大きな YAML です。壊れた字下げや繰り返されたキーが見つかり、JSON のプレビューで、それぞれのまとまりが正しい親の下に入ったかがわかります。
+
+### Docker Compose と Ansible のプレイブック
+
+docker-compose.yml やプレイブックは、YAML としては有効でも、設定が間違った場所に入れ子になっていることがあります。JSON のプレビューを見てください。それぞれの設定がどのサービスやタスクのものかが、波括弧ではっきりわかります。
+
+## 仕組み
+
+1. <strong>YAML を貼り付ける</strong>：入力に合わせて確認します。--- で区切ってあれば、複数の文書を一度に貼り付けて構いません。
+2. <strong>パーサーが文書を読み取る</strong>：字下げの段階、リストとマッピング、アンカーとエイリアス、引用符をたどります。最初のエラーで止まるので、それを直すと次が現れます。
+3. <strong>エラーを読む</strong>：理由、行、列と、その前後のテキストの一部が表示されます。よくあるのは「Bad indentation of a mapping entry」（マッピングの項目の字下げの間違い）、「Duplicated mapping key」（キーの重複）、「Tab characters must not be used in indentation」（字下げにタブは使えない）です。
+4. <strong>JSON か、整った YAML で見る</strong>：有効になったら、「JSON のプレビュー」と「整形した YAML」を切り替え、字下げを選び、必要ならキーを A から Z の順に並べ替えて、コピーまたはダウンロードします。「整形した YAML」ではコメントがなくなり、アンカーは中身がすべて書き出されます。
+
+## 例
+
+<strong>入力：</strong>
+
+<pre className="typedSample" lang="en" dir="ltr" translate="no">{"name: x\n age: 5"}</pre>
+
+<p><strong>出力：</strong> <bdi lang="en" dir="ltr" translate="no">{"Bad indentation of a mapping entry. Line 2, column 5."}</bdi></p>
+
+---
+
+<strong>入力：</strong>
+
+<pre className="typedSample" lang="en" dir="ltr" translate="no">{"items:\n  - a\n - b"}</pre>
+
+<p><strong>出力：</strong> <bdi lang="en" dir="ltr" translate="no">{"Bad indentation of a mapping entry. Line 3, column 2: the second item does not line up with the first."}</bdi></p>
+
+---
+
+<strong>入力：</strong>
+
+<pre className="typedSample" lang="en" dir="ltr" translate="no">{"a: 1\na: 2"}</pre>
+
+<p><strong>出力：</strong> <bdi lang="en" dir="ltr" translate="no">{"Duplicated mapping key. Line 2, column 1."}</bdi></p>
+
+## よくある質問
+
+<details>
+<summary><strong>YAML は、なぜ字下げにこれほどうるさいのですか？</strong></summary>
+
+波括弧を使う JSON と違い、YAML は字下げで入れ子を表します。そのため、字下げが違うと構造がそのまま変わります。間違った字下げには、エラーになってここに表示されるものと、別の意味の有効な YAML になるものがあります。後者を見つけるには、JSON のプレビューを見てください。
+
+</details>
+
+<details>
+<summary><strong>タブとスペースの、どちらを使うべきですか？</strong></summary>
+
+スペースです。YAML では字下げにタブを使えず、この検証ツールもエラーとして表示します。Kubernetes や CI の設定では、1 段につきスペース 2 つが普通です。
+
+</details>
+
+<details>
+<summary><strong>「mapping values are not allowed here」とは、どういう意味ですか？</strong></summary>
+
+`title: Notes: part 1` のように、値の中に 2 つ目の `: ` が現れたとき、多くの YAML パーサーが出すメッセージです。値を引用符で囲んでください。この検証ツールは、同じ間違いを「Bad indentation of a mapping entry」と表示します。`url: http://example.com` のように、コロンの後にスペースがなければ問題ありません。
+
+</details>
+
+<details>
+<summary><strong>重複したキーは、どう扱われますか？</strong></summary>
+
+YAML の仕様ではキーは一意でなければなりませんが、何も言わずに最後の値を残すパーサーもあります。重複はほぼいつも間違いなので、この検証ツールはエラーとして扱い、その行を示します。
+
+</details>
+
+<details>
+<summary><strong>スキーマ（Kubernetes の API など）に照らして検証しますか？</strong></summary>
+
+いいえ。このツールが確かめるのは YAML の構文だけです。Kubernetes、OpenAPI、JSON Schema に照らした検証には、対応するスキーマの定義を読み込む専用のツールを使ってください。
+
+</details>
+
+## ヒント
+
+- エディターで空白とタブを表示する設定にしましょう。そうしないと、YAML のエラーの多くは目に見えません。
+- コロンの後にスペースがある値、スペースの後に # がある値、特殊な文字（- ? : @ % など）で始まる値は、引用符で囲みましょう。
+- 複数行の文字列には、引用符のエスケープに苦労するより、|（リテラル）か &gt;（折りたたみ）の記号を使いましょう。
+- 数は JSON のプレビューで確かめましょう。YAML 1.1 の規則では、010 は 8 に、1:30 は 90 になります。文字列のつもりなら引用符で囲んでください。yes、no、on、off はここでは単語のままですが、古いパーサーには true や false と読むものもあるので、これらも引用符で囲みましょう。
+
+## 今すぐ試す
+
+<strong>[https://ztools.zaions.com/ja/yaml-validator](https://ztools.zaions.com/ja/yaml-validator)</strong>でYAML 検証ツールを開いて使います。
+
+[ツールを開く ↗](https://ztools.zaions.com/ja/yaml-validator)
+
+---
+
+<small>最終更新：2026-12-27 · 執筆：ZTools チーム · [このページを GitHub で編集](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/ja/docusaurus-plugin-content-docs/current/tools/data/yaml-validator.mdx)</small>

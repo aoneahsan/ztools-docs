@@ -1,0 +1,126 @@
+---
+id: xlsx-to-csv
+title: "XLSX 转 CSV 转换器：按工作表把 Excel 转为 CSV"
+description: "在浏览器中把 Excel .xlsx 文件转换为 CSV，无需上传。选择工作表、分隔符和换行符，先看预览再保存。"
+sidebar_label: "XLSX 转 CSV"
+keywords:
+  - "xlsx to csv"
+  - "excel to csv"
+  - "convert xlsx to csv online"
+  - "multi sheet xlsx converter"
+  - "excel csv export"
+  - "free xlsx converter"
+last_update:
+  date: 2026-12-27
+  author: "ZTools 团队"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# XLSX 转 CSV
+
+XLSX 转 CSV 转换器读取 Microsoft Excel 的 .xlsx 文件，把其中一个工作表导出为 CSV（逗号分隔值）文件。带格式、公式和多个工作表的电子表格，就变成了轻便的纯文本，数据库、脚本语言和 BI 工具都能读取。ZTools XLSX 转 CSV 完全在你的浏览器中运行，不会上传。每次选择一个工作表，保存前先看到 CSV，分隔符和换行符由你决定。公式导出为结果，日期写成 2026-05-05，文件使用 UTF-8 编码，还可以加上 BOM，让 Excel 正确读取带重音的字母。
+
+<ToolCTA href="https://ztools.zaions.com/tools/xlsx-to-csv" toolName="XLSX 转 CSV" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"我的数据会上传到服务器吗？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"不会，转换使用 ExcelJS 库，完全在你的浏览器中运行，文件绝不会离开你的设备。处理敏感的财务数据、人事数据和公司内部表格时，这一点很重要。\"}},{\"@type\":\"Question\",\"name\":\"日期怎样处理？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Excel 把日期存为序列号（自 1900-01-01 起的天数）。转换器会识别设为日期格式的单元格，写成 2026-05-05；有时间时写成 2026-05-05 14:30:00。你在 Excel 中选择的日期格式不会保留。\"}},{\"@type\":\"Question\",\"name\":\"含多个工作表的工作簿怎么办？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"一次转换一个工作表。在“工作表”列表中选择，复制或下载 CSV，再选下一个。文件只读取一次，所以切换很快。\"}},{\"@type\":\"Question\",\"name\":\"能处理合并单元格、格式、图表和图片吗？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"合并单元格：值写入合并区域的第一个单元格，其余留空，与 Excel 自己导出的 CSV 一样。格式（颜色、粗体、货币符号）会丢失，因为 CSV 是纯文本。图表和图片会去掉，因为 CSV 中没有这些东西。\"}},{\"@type\":\"Question\",\"name\":\"能保留 UTF-8 特殊字符吗？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"能，默认编码是 UTF-8，支持所有 Unicode 字符。如果要用 Excel 打开 CSV，请在“高级设置”中打开“添加 UTF-8 BOM”，Excel 才能正确识别编码。\"}}]}"}</script>
+</head>
+
+## 适用场景
+
+### 把 Excel 数据导入数据库
+
+Postgres、MySQL、BigQuery 导入 CSV 很轻松，导入 XLSX 却很麻烦。先转换，再运行一行 COPY/LOAD 语句。
+
+### 与不用 Excel 的人共享数据
+
+用 Numbers 的 Mac 用户、用 LibreOffice 的 Linux 用户、用 Pandas 的脚本，读 CSV 都很顺，读 XLSX 则会遇到麻烦。
+
+### 适合版本控制的存储方式
+
+XLSX 是压缩包，在 Git 中很难看出差异。CSV 是文本，差异一目了然。提交数据文件之前先转换。
+
+### 给脚本和数据管道提供数据
+
+Python、Node、R、Bash 用一行代码就能解析 CSV，XLSX 则需要更重的库。CSV 是通用的交换格式。
+
+## 工作原理
+
+1. <strong>拖放或选择 .xlsx 文件</strong>：一个 .xlsx 文件，最大 50 MB，始终留在你的浏览器中。较旧的 .xls 或 .ods 文件请先另存为 .xlsx。
+2. <strong>选择工作表</strong>：含有多个工作表的工作簿会先打开第一个，用列表可以切换。每个工作表各是一份 CSV。
+3. <strong>设置 CSV 选项</strong>：分隔符（逗号、制表符、分号、竖线）、换行符（LF / CRLF）和可选的 UTF-8 BOM。还可以跳过空行、跳过隐藏的行和列，以及为每个字段加引号。
+4. <strong>导出公式的结果</strong>：含公式的单元格导出计算后的值，不是公式文本。用的是 Excel 保存在文件里的值，不会重新计算。
+5. <strong>复制或下载</strong>：你会得到一个 CSV。如果工作簿有多个工作表，文件名会加上工作表名称。原来的 XLSX 绝不会改动。
+
+## 示例
+
+<p><strong>输入：</strong> <bdi lang="en" dir="ltr" translate="no">{"Single-sheet XLSX with a header and 1,000 rows"}</bdi></p>
+
+<p><strong>输出：</strong> <bdi lang="en" dir="ltr" translate="no">{"CSV with 1,001 lines, one for each row, ready for database import."}</bdi></p>
+
+---
+
+<p><strong>输入：</strong> <bdi lang="en" dir="ltr" translate="no">{"Workbook with 5 sheets"}</bdi></p>
+
+<p><strong>输出：</strong> <bdi lang="en" dir="ltr" translate="no">{"Pick a sheet and download it, five times for all five: report-Sales.csv, report-Costs.csv and so on."}</bdi></p>
+
+---
+
+<p><strong>输入：</strong> <bdi lang="en" dir="ltr" translate="no">{"Sheet with formulas (=A1+B1)"}</bdi></p>
+
+<p><strong>输出：</strong> <bdi lang="en" dir="ltr" translate="no">{"CSV exports the computed result (e.g., 30), not the formula text."}</bdi></p>
+
+## 常见问题
+
+<details>
+<summary><strong>我的数据会上传到服务器吗？</strong></summary>
+
+不会，转换使用 ExcelJS 库，完全在你的浏览器中运行，文件绝不会离开你的设备。处理敏感的财务数据、人事数据和公司内部表格时，这一点很重要。
+
+</details>
+
+<details>
+<summary><strong>日期怎样处理？</strong></summary>
+
+Excel 把日期存为序列号（自 1900-01-01 起的天数）。转换器会识别设为日期格式的单元格，写成 2026-05-05；有时间时写成 2026-05-05 14:30:00。你在 Excel 中选择的日期格式不会保留。
+
+</details>
+
+<details>
+<summary><strong>含多个工作表的工作簿怎么办？</strong></summary>
+
+一次转换一个工作表。在“工作表”列表中选择，复制或下载 CSV，再选下一个。文件只读取一次，所以切换很快。
+
+</details>
+
+<details>
+<summary><strong>能处理合并单元格、格式、图表和图片吗？</strong></summary>
+
+合并单元格：值写入合并区域的第一个单元格，其余留空，与 Excel 自己导出的 CSV 一样。格式（颜色、粗体、货币符号）会丢失，因为 CSV 是纯文本。图表和图片会去掉，因为 CSV 中没有这些东西。
+
+</details>
+
+<details>
+<summary><strong>能保留 UTF-8 特殊字符吗？</strong></summary>
+
+能，默认编码是 UTF-8，支持所有 Unicode 字符。如果要用 Excel 打开 CSV，请在“高级设置”中打开“添加 UTF-8 BOM”，Excel 才能正确识别编码。
+
+</details>
+
+## 技巧
+
+- 给用 Excel 打开 CSV 的人，请加上 UTF-8 BOM；没有它，中文和带重音的字母会显示成乱码。
+- 数据本身含有逗号（地址、描述）时，用分号或制表符作分隔符，可以避免大量引号。
+- 下载前先看预览。它显示前 60 行，足以发现选错的工作表或分隔符。
+- 如果工作簿超过 50 MB，请在副本中删掉不需要的工作表，再转换副本。
+
+## 立即试用
+
+前往 <strong>[https://ztools.zaions.com/zh-Hans/tools/xlsx-to-csv](https://ztools.zaions.com/zh-Hans/tools/xlsx-to-csv)</strong> 打开并使用“XLSX 转 CSV”。
+
+[打开工具 ↗](https://ztools.zaions.com/zh-Hans/tools/xlsx-to-csv)
+
+---
+
+<small>最近更新：2026-12-27 · 作者：ZTools 团队 · [在 GitHub 上编辑此页](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/zh-Hans/docusaurus-plugin-content-docs/current/tools/conversion/xlsx-to-csv.mdx)</small>

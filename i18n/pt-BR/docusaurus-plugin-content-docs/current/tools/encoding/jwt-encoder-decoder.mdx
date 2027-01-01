@@ -1,0 +1,124 @@
+---
+id: jwt-encoder-decoder
+title: "Codificador/decodificador de JWT — assine e verifique, grátis"
+description: "Decodifique qualquer JWT e assine ou verifique tokens com HS256, HS384 e HS512. Mude uma claim, assine de novo e teste como a sua API responde."
+sidebar_label: "Codificador/decodificador de JWT"
+keywords:
+  - "jwt encoder decoder"
+  - "jwt online debugger"
+  - "json web token tool"
+  - "sign jwt online"
+  - "verify jwt signature"
+last_update:
+  date: 2026-12-26
+  author: "Equipe do ZTools"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# Codificador/decodificador de JWT
+
+Um JWT (JSON Web Token) é um token compacto e assinado, usado em autenticação e autorização. Ele tem três partes separadas por pontos, header.payload.signature, cada uma codificada em base64url. O header declara o algoritmo de assinatura; o payload leva as claims (ID do usuário, expiração, dados próprios); a assinatura prova que o token não foi adulterado. O Codificador/decodificador de JWT do ZTools decodifica qualquer JWT de três partes para você ver as claims, cria um JWT novo com as suas e assina ou verifica com HS256, HS384 ou HS512 (HMAC com segredo compartilhado). Tokens RS256, ES256 e outros de chave pública podem ser decodificados, mas não verificados aqui. Tudo roda no navegador.
+
+<ToolCTA href="https://ztools.zaions.com/jwt-encoder-decoder" toolName="Codificador/decodificador de JWT" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"É seguro assinar no navegador?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"A assinatura roda em JavaScript no seu dispositivo, e os segredos nunca saem do navegador. A ferramenta é para testes. Tokens de produção devem ser assinados em um backend: nunca confie em assinatura no cliente em produção.\"}},{\"@type\":\"Question\",\"name\":\"HS256, RS256 ou ES256?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"HS256 é simétrico (um segredo compartilhado): simples, mas quem pode verificar também pode assinar. RS256 e ES256 são assimétricos (a chave privada assina, a pública verifica), o que serve bem para vários serviços ou parceiros. O ES256 tem chaves e assinaturas menores. Esta ferramenta só assina e verifica a família HS.\"}},{\"@type\":\"Question\",\"name\":\"Dá para ler o payload sem verificar?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Sim: base64 é codificação, não criptografia. Quem tem o JWT consegue ler o payload. Não ponha segredos nele.\"}},{\"@type\":\"Question\",\"name\":\"Como o “exp” é tratado?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"A claim “exp” é um timestamp Unix. A ferramenta a escreve como data e marca o token como Expirado quando ela passa; “nbf” também é conferida. A maioria das bibliotecas de JWT recusa tokens expirados ao verificar.\"}},{\"@type\":\"Question\",\"name\":\"E a privacidade?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Tudo no navegador.\"}}]}"}</script>
+</head>
+
+## Casos de uso
+
+### Inspecionar um JWT ao depurar
+
+A API devolveu um JWT; decodifique para ver as claims que ele leva. Confirme se o usuário, o escopo e a expiração são os esperados.
+
+### Criar um token de teste próprio
+
+O ambiente local precisa de um JWT assinado com um segredo conhecido. O codificador gera um token assinado enquanto você digita.
+
+### Verificar a assinatura de um token
+
+A sua API recusa um token? Digite o segredo compartilhado e veja se a assinatura bate. Funciona com tokens HS256, HS384 e HS512.
+
+### Aprender a estrutura do JWT
+
+Decodifique na prática e veja como header, payload e assinatura se relacionam.
+
+## Como funciona
+
+1. <strong>Decodificar e verificar</strong> — Cole um JWT. A ferramenta separa pelos pontos, decodifica o header e o payload em base64, mostra os dois como JSON e explica as claims padrão.
+2. <strong>Codificar e assinar</strong> — Escolha o algoritmo, digite o segredo e edite o payload. O header é escrito para você, ou edite-o em Configurações avançadas.
+3. <strong>Confira uma assinatura</strong> — Na tela de decodificar, digite o segredo de assinatura. A ferramenta calcula o HMAC de novo e diz se ele bate. Há uma opção para segredos em Base64.
+4. <strong>Leia o resultado</strong> — Decodificado: JSON formatado, com as datas por extenso. Codificado: a string header.payload.signature para copiar ou baixar.
+
+## Exemplos
+
+<p><strong>Entrada:</strong> <bdi lang="en" dir="ltr" translate="no">{"JWT eyJhbGc...XYZ.abc...123"}</bdi></p>
+
+<p><strong>Saída:</strong> <bdi lang="en" dir="ltr" translate="no">{"Decoded header: {alg:\"HS256\",typ:\"JWT\"}. Payload: {sub:\"user1\",iat:1700000000,exp:1700003600}."}</bdi></p>
+
+---
+
+<p><strong>Entrada:</strong> <bdi lang="en" dir="ltr" translate="no">{"Encode: payload {\"sub\":\"alice\",\"exp\":9999999999}, alg HS256, secret \"test\""}</bdi></p>
+
+<p><strong>Saída:</strong> <bdi lang="en" dir="ltr" translate="no">{"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJhbGljZSIsImV4cCI6OTk5OTk5OTk5OX0.iX-hJHJDTUYheIi7pMHHsu0TfN0RELjEfHxIYjrymQY"}</bdi></p>
+
+---
+
+<p><strong>Entrada:</strong> <bdi lang="en" dir="ltr" translate="no">{"Verify with wrong secret"}</bdi></p>
+
+<p><strong>Saída:</strong> <bdi lang="en" dir="ltr" translate="no">{"\"Signature does not match — wrong secret, or the token was altered.\""}</bdi></p>
+
+## Perguntas frequentes
+
+<details>
+<summary><strong>É seguro assinar no navegador?</strong></summary>
+
+A assinatura roda em JavaScript no seu dispositivo, e os segredos nunca saem do navegador. A ferramenta é para testes. Tokens de produção devem ser assinados em um backend: nunca confie em assinatura no cliente em produção.
+
+</details>
+
+<details>
+<summary><strong>HS256, RS256 ou ES256?</strong></summary>
+
+HS256 é simétrico (um segredo compartilhado): simples, mas quem pode verificar também pode assinar. RS256 e ES256 são assimétricos (a chave privada assina, a pública verifica), o que serve bem para vários serviços ou parceiros. O ES256 tem chaves e assinaturas menores. Esta ferramenta só assina e verifica a família HS.
+
+</details>
+
+<details>
+<summary><strong>Dá para ler o payload sem verificar?</strong></summary>
+
+Sim: base64 é codificação, não criptografia. Quem tem o JWT consegue ler o payload. Não ponha segredos nele.
+
+</details>
+
+<details>
+<summary><strong>Como o “exp” é tratado?</strong></summary>
+
+A claim “exp” é um timestamp Unix. A ferramenta a escreve como data e marca o token como Expirado quando ela passa; “nbf” também é conferida. A maioria das bibliotecas de JWT recusa tokens expirados ao verificar.
+
+</details>
+
+<details>
+<summary><strong>E a privacidade?</strong></summary>
+
+Tudo no navegador.
+
+</details>
+
+## Dicas
+
+- Nunca ponha segredos (senhas, tokens, dados pessoais) no payload de um JWT: qualquer um que tenha o JWT consegue ler.
+- Em produção, use RS256 ou ES256 com rotação de chaves quando outros precisam verificar os seus tokens. O HS256 serve para um serviço que assina e confere os próprios tokens.
+- Valide sempre as claims “exp”, “iat” e “nbf” no servidor. Não confie só na estrutura do JWT.
+- Para depurar, clique em “Carregar exemplo” e digite o segredo your-256-bit-secret: a assinatura aparece como verificada, então você vê antes um resultado certo.
+
+## Testar agora
+
+Abra Codificador/decodificador de JWT em <strong>[https://ztools.zaions.com/pt-BR/jwt-encoder-decoder](https://ztools.zaions.com/pt-BR/jwt-encoder-decoder)</strong> para usar a ferramenta.
+
+[Abrir a ferramenta ↗](https://ztools.zaions.com/pt-BR/jwt-encoder-decoder)
+
+---
+
+<small>Última atualização: 2026-12-26 · Autoria: Equipe do ZTools · [Editar esta página no GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/pt-BR/docusaurus-plugin-content-docs/current/tools/encoding/jwt-encoder-decoder.mdx)</small>

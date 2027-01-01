@@ -1,0 +1,134 @@
+---
+id: vigenere-cipher
+title: "ヴィジュネル暗号 — キーワードを使う多表式暗号（無料）"
+description: "キーワードを使うヴィジュネル暗号、または自動鍵方式で暗号にしたり、元に戻したり。入力するそばから結果が出て、大文字小文字と記号は保たれます。"
+sidebar_label: "ヴィジュネル暗号"
+keywords:
+  - "vigenere cipher"
+  - "vigenère cipher"
+  - "polyalphabetic cipher"
+  - "keyword cipher"
+  - "autokey cipher"
+  - "free vigenere tool"
+last_update:
+  date: 2026-12-26
+  author: "ZTools チーム"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# ヴィジュネル暗号
+
+ヴィジュネル暗号は、くり返すキーワードに従って、1 文字ごとに違う数だけずらす多表式の換字式暗号です（1553 年にジョヴァン・バッティスタ・ベラーソが初めて記し、のちにブレーズ・ド・ヴィジュネルのものとされました）。決まった数だけずらすシーザー暗号より解きにくいものの、キーワードの長さがわかれば、カシスキー法やフリードマン法で解けます。ZTools のヴィジュネル暗号は、好きなキーワードでエンコードとデコードができ、メッセージ自体で鍵を延ばす自動鍵方式もあります。暗号の授業では、たいていシーザー暗号のすぐあとに教えます。
+
+<ToolCTA href="https://ztools.zaions.com/vigenere-cipher" toolName="ヴィジュネル暗号" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"ヴィジュネル暗号はシーザー暗号とどう違いますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"シーザー暗号は、すべての文字に同じ数を使います。ヴィジュネル暗号は、キーワードに従っていくつもの数を順に使います。6 文字のキーワードなら、6 つのシーザー暗号を順番に使うのと同じです。\"}},{\"@type\":\"Question\",\"name\":\"ヴィジュネル暗号が解けないと思われていたのはなぜですか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"同じ文字でも、位置によって違う文字になるので、単純な頻度分析が通用しないからです。くり返し現れるパターンからキーワードの長さがわかることを、カシスキーが 1863 年に示し、その神話は終わりました。\"}},{\"@type\":\"Question\",\"name\":\"カシスキー法はどういうしくみですか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"暗号文の中で、くり返し現れる 3、4 文字のまとまりを探します。2 つの間の距離は、キーワードの長さの倍数であることが多いので、ほとんどの距離を割り切れる数が有力な候補です。このツールでは、自動では行いません。\"}},{\"@type\":\"Question\",\"name\":\"キーワードの長さがわかったら、鍵はどうやって見つけますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"暗号文を N 列に分けます（キーワードの 1 文字につき 1 列）。それぞれの列は、1 つのシーザー暗号でずらされています。列ごとに頻度分析をするとずらした数がわかり、合わせるとキーワードになります。\"}},{\"@type\":\"Question\",\"name\":\"ヴィジュネル暗号は今も安全ですか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"いいえ。今のコンピューターなら、ミリ秒で解けます。謎解きと学習だけに使ってください。\"}},{\"@type\":\"Question\",\"name\":\"「ランニングキー」のヴィジュネル暗号とは何ですか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"短いキーワードをくり返す代わりに、本の 1 章を丸ごと鍵として使うものです。解くのはずっと難しくなりますが、高度な統計的攻撃には、やはり弱いままです。\"}}]}"}</script>
+</head>
+
+## 使いどころ
+
+### 暗号の授業
+
+シーザー暗号を教えたあとに、多表式の換字を見せましょう。19 世紀半ばの暗号解読者たちは、ヴィジュネル暗号は解けないと信じていました。1863 年に、カシスキーがそうではないと示すまでは。
+
+### 謎解きと CTF
+
+多くのキャプチャー・ザ・フラッグの問題で、ヴィジュネル暗号が使われます。謎はキーワードです。見当が付いたら、「デコード」に切り替えて入力し、意味の通る文になるかを見ましょう。
+
+### 歴史の再現
+
+戦時中の通信では、ヴィジュネル暗号の変種が使われました。ドキュメンタリーのために、当時の暗号を再現しましょう。
+
+### 共有の鍵を使う気軽な目隠し
+
+2 人で前もってキーワードを決めておけば、2 人の間のメッセージは、通りすがりの人には読めません。
+
+## 仕組み
+
+1. <strong>モードを選ぶ</strong>：「エンコード」か「デコード」です。「入れ替え」を押すと、モードが反対になり、結果が入力に移ります。
+2. <strong>キーワードを入力する</strong>：文字の並びなら何でもかまいません（LEMON、KEY など）。テキストの長さに合わせてくり返されます。キーワードの大文字小文字、数字、記号は無視されます。
+3. <strong>結果を読む</strong>：元の文字が、対応するキーワードの文字の位置の分だけずれます（A=0、B=1、……、Z=25）。
+4. <strong>規則を調整する</strong>：「詳細設定」に、自動鍵方式、すべて大文字での出力、文字だけにする設定、スペースや記号でも鍵の文字を使うスイッチがあります。
+5. <strong>コピーまたはダウンロードする</strong>：結果をテキストでコピーするか、.txt ファイルで保存します。バッジに、変わった文字の数が表示されます。
+
+## 例
+
+<p><strong>入力：</strong> <bdi lang="en" dir="ltr" translate="no">{"ATTACKATDAWN, key LEMON"}</bdi></p>
+
+<p><strong>出力：</strong> <bdi lang="en" dir="ltr" translate="no">{"LXFOPVEFRNHR (L+A=L, E+T=X, M+T=F, ...)"}</bdi></p>
+
+---
+
+<p><strong>入力：</strong> <bdi lang="en" dir="ltr" translate="no">{"LXFOPVEFRNHR, key LEMON (decrypt)"}</bdi></p>
+
+<p><strong>出力：</strong> <bdi lang="en" dir="ltr" translate="no">{"ATTACKATDAWN"}</bdi></p>
+
+---
+
+<p><strong>入力：</strong> <bdi lang="en" dir="ltr" translate="no">{"ATTACKATDAWN, key QUEENLY, autokey on"}</bdi></p>
+
+<p><strong>出力：</strong> <bdi lang="en" dir="ltr" translate="no">{"QNXEPVYTWTWP"}</bdi></p>
+
+## よくある質問
+
+<details>
+<summary><strong>ヴィジュネル暗号はシーザー暗号とどう違いますか？</strong></summary>
+
+シーザー暗号は、すべての文字に同じ数を使います。ヴィジュネル暗号は、キーワードに従っていくつもの数を順に使います。6 文字のキーワードなら、6 つのシーザー暗号を順番に使うのと同じです。
+
+</details>
+
+<details>
+<summary><strong>ヴィジュネル暗号が解けないと思われていたのはなぜですか？</strong></summary>
+
+同じ文字でも、位置によって違う文字になるので、単純な頻度分析が通用しないからです。くり返し現れるパターンからキーワードの長さがわかることを、カシスキーが 1863 年に示し、その神話は終わりました。
+
+</details>
+
+<details>
+<summary><strong>カシスキー法はどういうしくみですか？</strong></summary>
+
+暗号文の中で、くり返し現れる 3、4 文字のまとまりを探します。2 つの間の距離は、キーワードの長さの倍数であることが多いので、ほとんどの距離を割り切れる数が有力な候補です。このツールでは、自動では行いません。
+
+</details>
+
+<details>
+<summary><strong>キーワードの長さがわかったら、鍵はどうやって見つけますか？</strong></summary>
+
+暗号文を N 列に分けます（キーワードの 1 文字につき 1 列）。それぞれの列は、1 つのシーザー暗号でずらされています。列ごとに頻度分析をするとずらした数がわかり、合わせるとキーワードになります。
+
+</details>
+
+<details>
+<summary><strong>ヴィジュネル暗号は今も安全ですか？</strong></summary>
+
+いいえ。今のコンピューターなら、ミリ秒で解けます。謎解きと学習だけに使ってください。
+
+</details>
+
+<details>
+<summary><strong>「ランニングキー」のヴィジュネル暗号とは何ですか？</strong></summary>
+
+短いキーワードをくり返す代わりに、本の 1 章を丸ごと鍵として使うものです。解くのはずっと難しくなりますが、高度な統計的攻撃には、やはり弱いままです。
+
+</details>
+
+## ヒント
+
+- 謎解きでは鍵を短く、もっと手ごたえのある問題では長くしましょう。
+- 辞書にある単純な単語を鍵にするのは避けましょう。解く人が最初に試すものです。
+- 学習には、長いテキストを短い鍵でエンコードし、くり返される文字のまとまりを手で探してみましょう。解読がどう始まるかがわかります。
+- 昔ながらの、すべて大文字の出力にするには、「大文字小文字を保つ」をオフにしましょう。手で分析しやすくなります。
+- 本当の安全には、AES-GCM か ChaCha20 を使いましょう。ヴィジュネル暗号は、謎解きのためだけのものです。
+
+## 今すぐ試す
+
+<strong>[https://ztools.zaions.com/ja/vigenere-cipher](https://ztools.zaions.com/ja/vigenere-cipher)</strong>でヴィジュネル暗号を開いて使います。
+
+[ツールを開く ↗](https://ztools.zaions.com/ja/vigenere-cipher)
+
+---
+
+<small>最終更新：2026-12-26 · 執筆：ZTools チーム · [このページを GitHub で編集](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/ja/docusaurus-plugin-content-docs/current/tools/encoding/vigenere-cipher.mdx)</small>

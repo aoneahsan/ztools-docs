@@ -1,0 +1,126 @@
+---
+id: analyze-json
+title: "Analisador de JSON — validade, estrutura e tipos de valores"
+description: "Confira o JSON e veja a estrutura: tamanho, profundidade, chaves e contagens de objetos, arrays, textos, números, booleanos e nulls. Acha chaves duplicadas."
+sidebar_label: "Analisar JSON"
+keywords:
+  - "analyze json"
+  - "json structure analyzer"
+  - "json profiler"
+  - "json statistics"
+  - "json type analyzer"
+  - "free json analyzer"
+last_update:
+  date: 2026-12-26
+  author: "Equipe do ZTools"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# Analisar JSON
+
+Um analisador de JSON diz se um documento é válido e do que é feito, antes de você escrever código que dependa dele. O Analisador de JSON do ZTools confere o JSON enquanto você digita, com o parser do próprio navegador. Na entrada válida, mostra o tamanho, o total de chaves e de nós, a profundidade máxima e quantos objetos, arrays, textos, números, booleanos e nulls existem, e avisa sobre chaves que aparecem duas vezes no mesmo objeto. Na inválida, mostra o erro, onde está e dicas para corrigi-lo. Ele roda no seu navegador.
+
+<ToolCTA href="https://ztools.zaions.com/analyze-json" toolName="Analisar JSON" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"Por que olhar os números antes de escrever código?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Eles mostram as surpresas cedo. Muitos nulls significam que seu código precisa lidar com valores ausentes, uma profundidade grande significa laços aninhados ou recursão, e uma chave duplicada significa que dados estão se perdendo em algum ponto anterior.\"}},{\"@type\":\"Question\",\"name\":\"Como a profundidade é contada?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Cada objeto ou array dentro de outro soma um nível. {\\\"a\\\":1} tem profundidade 1, {\\\"a\\\":{\\\"b\\\":[1]}} tem profundidade 3, e um número ou texto sozinho tem profundidade 0.\"}},{\"@type\":\"Question\",\"name\":\"Ele gera um JSON Schema ou tipos TypeScript?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Não. O ZTools tem ferramentas separadas para isso: JSON para TypeScript e o Gerador de JSON Schema. Confira aqui antes se a amostra é válida e não tem chaves duplicadas.\"}},{\"@type\":\"Question\",\"name\":\"Ele lista o tipo de cada chave?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Não. Ele conta os tipos no documento inteiro, não por chave. Para ver os valores de uma chave, rode um caminho como $..price no Localizador de JSON Path.\"}},{\"@type\":\"Question\",\"name\":\"Funciona com JSON enorme?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Não há limite fixo, mas o texto inteiro é lido de novo a cada mudança, então um arquivo de muitos megabytes fica lento. Para dados enormes, cole uma parte representativa, cortada de modo que ainda seja JSON válido.\"}}]}"}</script>
+</head>
+
+## Casos de uso
+
+### Avaliar uma resposta de API que você não conhece
+
+Você está integrando a API de um novo fornecedor. Cole uma resposta e veja a profundidade, quantas chaves tem e quantos valores são null antes de escrever o parser.
+
+### Achar chaves duplicadas
+
+Uma chave escrita duas vezes em um objeto não é erro de sintaxe, e o JavaScript fica só com o último valor, sem avisar. O analisador lista cada repetição com a linha e a coluna.
+
+### Corrigir um JSON que não é lido
+
+Uma vírgula final, aspas simples, um comentário, um colchete que falta: você recebe a mensagem, a linha e a coluna, a própria linha com um marcador embaixo do ponto e sugestões de correção.
+
+### Planejar capacidade e estimar tamanho
+
+Precisa saber quanto armazenamento um milhão desses documentos vai usar? Cole um típico, leia o tamanho em bytes e multiplique.
+
+## Como funciona
+
+1. <strong>Cole seu documento JSON</strong> — Qualquer valor JSON válido serve: um objeto, um array ou um valor único. “Exemplo” carrega um pequeno documento de configuração.
+2. <strong>Leia o veredito</strong> — Um selo diz JSON válido ou JSON inválido enquanto você digita. Não há botão para apertar.
+3. <strong>Se for inválido, vá até o erro</strong> — A mensagem do parser, a linha, a coluna e a posição, e um marcador embaixo do caractere exato. Abaixo disso, sugestões, como remover uma vírgula final.
+4. <strong>Se for válido, leia as estatísticas</strong> — Visão geral: tamanho, total de chaves, total de nós, profundidade máxima. Divisão por tipo: objetos, arrays, textos, números, booleanos, nulls. As chaves duplicadas são listadas acima.
+5. <strong>Copie ou baixe</strong> — Copie o JSON formatado ou minificado, ou baixe como validated.json. Nas configurações, você escolhe 2 espaços, 4 espaços ou tabulação e pode desativar a verificação de duplicatas ou as estatísticas.
+
+## Exemplos
+
+<p><strong>Entrada:</strong> <bdi lang="en" dir="ltr" translate="no">{"{\"id\":7,\"tags\":[\"a\",\"b\"],\"ok\":true,\"x\":null}"}</bdi></p>
+
+<p><strong>Saída:</strong> <bdi lang="en" dir="ltr" translate="no">{"Valid. 44 bytes, 4 keys, 7 nodes, depth 2. 1 object, 1 array, 2 strings, 1 number, 1 boolean, 1 null."}</bdi></p>
+
+---
+
+<p><strong>Entrada:</strong> <bdi lang="en" dir="ltr" translate="no">{"{\"id\":7,\"id\":8}"}</bdi></p>
+
+<p><strong>Saída:</strong> <bdi lang="en" dir="ltr" translate="no">{"Valid, with a warning: \"id\" is repeated at line 1, column 9. Only the value 8 would be kept."}</bdi></p>
+
+---
+
+<p><strong>Entrada:</strong> <bdi lang="en" dir="ltr" translate="no">{"{\"a\":1,}"}</bdi></p>
+
+<p><strong>Saída:</strong> <bdi lang="en" dir="ltr" translate="no">{"Invalid, line 1, column 8. Suggestion: remove the trailing comma before the closing }."}</bdi></p>
+
+## Perguntas frequentes
+
+<details>
+<summary><strong>Por que olhar os números antes de escrever código?</strong></summary>
+
+Eles mostram as surpresas cedo. Muitos nulls significam que seu código precisa lidar com valores ausentes, uma profundidade grande significa laços aninhados ou recursão, e uma chave duplicada significa que dados estão se perdendo em algum ponto anterior.
+
+</details>
+
+<details>
+<summary><strong>Como a profundidade é contada?</strong></summary>
+
+Cada objeto ou array dentro de outro soma um nível. \{"a":1\} tem profundidade 1, \{"a":\{"b":[1]\}\} tem profundidade 3, e um número ou texto sozinho tem profundidade 0.
+
+</details>
+
+<details>
+<summary><strong>Ele gera um JSON Schema ou tipos TypeScript?</strong></summary>
+
+Não. O ZTools tem ferramentas separadas para isso: JSON para TypeScript e o Gerador de JSON Schema. Confira aqui antes se a amostra é válida e não tem chaves duplicadas.
+
+</details>
+
+<details>
+<summary><strong>Ele lista o tipo de cada chave?</strong></summary>
+
+Não. Ele conta os tipos no documento inteiro, não por chave. Para ver os valores de uma chave, rode um caminho como $..price no Localizador de JSON Path.
+
+</details>
+
+<details>
+<summary><strong>Funciona com JSON enorme?</strong></summary>
+
+Não há limite fixo, mas o texto inteiro é lido de novo a cada mudança, então um arquivo de muitos megabytes fica lento. Para dados enormes, cole uma parte representativa, cortada de modo que ainda seja JSON válido.
+
+</details>
+
+## Dicas
+
+- Se o ponto marcado parece correto, olhe alguns caracteres antes; o parser muitas vezes só nota uma vírgula ou aspas que faltam no caractere seguinte.
+- Trate uma chave duplicada como um bug do que produziu o arquivo, mesmo que o JSON conte como válido.
+- Copiar reescreve os dados lidos, então, de duas chaves duplicadas, só a última vai na cópia.
+- Compare as contagens de chaves e de nós de duas exportações: números diferentes significam dados diferentes, por mais parecidas que pareçam.
+
+## Testar agora
+
+Abra Analisar JSON em <strong>[https://ztools.zaions.com/pt-BR/analyze-json](https://ztools.zaions.com/pt-BR/analyze-json)</strong> para usar a ferramenta.
+
+[Abrir a ferramenta ↗](https://ztools.zaions.com/pt-BR/analyze-json)
+
+---
+
+<small>Última atualização: 2026-12-26 · Autoria: Equipe do ZTools · [Editar esta página no GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/pt-BR/docusaurus-plugin-content-docs/current/tools/data/analyze-json.mdx)</small>

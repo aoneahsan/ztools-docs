@@ -1,0 +1,135 @@
+---
+id: credit-card-generator
+title: "テスト用クレジットカード番号の生成 — Luhn に合う、本物ではない番号"
+description: "Luhn チェックに合格する、Visa、Mastercard、Amex、Discover、JCB、Diners Club、UnionPay のダミー番号を、CVV と有効期限付きで生成。テスト専用で、支払いには使えません。"
+sidebar_label: "テスト用クレジットカード番号の生成"
+keywords:
+  - "credit card generator"
+  - "luhn valid card number"
+  - "test credit card"
+  - "fake card number"
+  - "visa test number"
+  - "mastercard test number"
+  - "qa card numbers"
+last_update:
+  date: 2026-12-26
+  author: "ZTools チーム"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# テスト用クレジットカード番号の生成
+
+ここで作るのは、テスト用のダミーのカード番号です。どれも Luhn チェックに合格し、本物の発行会社の番号で始まりますが、裏に銀行口座はなく、何も買えません。このツールは、Luhn のチェックサムと、主なカードブランド（Visa、Mastercard、Amex、Discover、JCB、Diners Club、UnionPay）の先頭番号のルールに合う番号を、ソフトウェアのテスト、不正検知ルールの開発、フォームの検証のためだけに作ります。ZTools のテスト用クレジットカード番号の生成は、正しい先頭番号、桁数、Luhn のチェックディジットに、もっともらしい CVV と未来の有効期限を付けて出力します。QA エンジニアは、本物の決済事業者に接続せずに、決済フォームを最初から最後まで試せます。これらの番号は本物の口座とは一切つながっておらず、決済が行われることは決してなく、テストのためだけに存在します。
+
+<ToolCTA href="https://ztools.zaions.com/credit-card-generator" toolName="テスト用クレジットカード番号の生成" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"これらの番号は本物ですか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"いいえ。Luhn のチェックサムに合格し、発行会社の先頭番号にも合うのでテストに使えますが、口座、名義人、残高のどれにもつながっていません。\"}},{\"@type\":\"Question\",\"name\":\"本物の決済事業者で使えますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"いいえ。決済事業者は、登録された「テスト用カード番号」（例：Stripe の 4242 4242 4242 4242。このページにもあります）を用意しています。ここで生成した架空の番号は、実際のテスト環境では拒否されます。\"}},{\"@type\":\"Question\",\"name\":\"番号を生成するのは合法ですか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"はい。Luhn に合う番号そのものは違法ではありません。それを使って詐欺を試みるのは違法です。自分が管理する環境での開発とテストだけに使ってください。\"}},{\"@type\":\"Question\",\"name\":\"Amex の CVV が 4 桁なのはなぜですか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"American Express は、表面に印刷された 4 桁の CID を使います。ほかのブランドは、裏面にある 3 桁の CVV2/CVC2 を使います。\"}},{\"@type\":\"Question\",\"name\":\"自社の不正検知システムは、これらの番号を止めますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"止めることがあります。多くの不正検知システムは、テスト用として知られた先頭番号に印を付けます。検証ではそれでかまいません。目的は、止めるべきものを止めているか確かめることです。\"}},{\"@type\":\"Question\",\"name\":\"本番のシステムに紛れ込ませないためには？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"テスト用のレコードにはすべて印を付け（たとえば名義人を TEST CARD にする）、開発環境やステージング環境が本番の決済 API につながらないようにしてください。\"}}]}"}</script>
+</head>
+
+## 使いどころ
+
+### 決済フォームの検証
+
+手作業のテストで、すべてのカードブランドの、Luhn に合う番号を使って購入フォームを試せます。検証処理がそれぞれをどう読み取ったかは、バックエンドのログでわかります。
+
+### 不正検知ルールの開発
+
+不正対策チームが BIN の先頭番号でルールを書くとき。発行会社ごとに最大 100 件をまとめて生成し、架空でももっともらしい入力で判定を試しましょう。
+
+### フロントエンドの解説
+
+決済フォームの検証を見せる講座の動画では、Luhn に合う架空の番号を使いましょう。本物のカードを見せずに、検証を通せます。
+
+### Stripe のテストモード
+
+テスト用の決済環境が受け付けるのは、その会社が公開している番号だけです。4242 4242 4242 4242 など、よく使う 8 つの番号が「一括生成とテスト用の番号」に、コピーボタン付きで並んでいます。
+
+## 仕組み
+
+1. <strong>カードブランドを選ぶ</strong>：Visa（4、16 桁）、Mastercard（51〜55 と 2 シリーズ、16 桁）、Amex（34/37、15 桁）、Discover（6011、644〜649、65、16 桁）、Diners Club（14 桁）、JCB（16 桁）、UnionPay（62、16 桁）です。
+2. <strong>件数を決める</strong>：最初からカードが 1 枚表示されます。もっと必要なら、「一括生成とテスト用の番号」を開いて 100 件まで選びます。
+3. <strong>情報をコピーする</strong>：有効期限は 1〜5 年先のランダムな年月、CVV は 3 桁（Amex は 4 桁）です。カード名義人は自分で入力できます。
+4. <strong>Luhn のチェックディジットを計算する</strong>：標準の mod 10 の計算です。番号全体が合格するように、最後の 1 桁が決まります。
+5. <strong>書き出す</strong>：まとめて作ったものは、CSV（ブランド、番号、CVV、有効期限の月と年、名義人）か JSON でダウンロードできます。
+
+## 例
+
+<p><strong>入力：</strong> <bdi lang="en" dir="ltr" translate="no">{"Visa, 1 number"}</bdi></p>
+
+<p><strong>出力：</strong> <bdi lang="en" dir="ltr" translate="no">{"4539 1488 0343 6467 (Luhn-valid; not a real account)"}</bdi></p>
+
+---
+
+<p><strong>入力：</strong> <bdi lang="en" dir="ltr" translate="no">{"Amex, 1 number"}</bdi></p>
+
+<p><strong>出力：</strong> <bdi lang="en" dir="ltr" translate="no">{"3782 822463 10005 (15-digit Amex format)"}</bdi></p>
+
+---
+
+<p><strong>入力：</strong> <bdi lang="en" dir="ltr" translate="no">{"Bulk 5 Mastercard, CSV"}</bdi></p>
+
+<p><strong>出力：</strong> <bdi lang="en" dir="ltr" translate="no">{"Brand,Card Number,CVV,Expiry Month,Expiry Year,Cardholder — then 5 rows"}</bdi></p>
+
+## よくある質問
+
+<details>
+<summary><strong>これらの番号は本物ですか？</strong></summary>
+
+いいえ。Luhn のチェックサムに合格し、発行会社の先頭番号にも合うのでテストに使えますが、口座、名義人、残高のどれにもつながっていません。
+
+</details>
+
+<details>
+<summary><strong>本物の決済事業者で使えますか？</strong></summary>
+
+いいえ。決済事業者は、登録された「テスト用カード番号」（例：Stripe の 4242 4242 4242 4242。このページにもあります）を用意しています。ここで生成した架空の番号は、実際のテスト環境では拒否されます。
+
+</details>
+
+<details>
+<summary><strong>番号を生成するのは合法ですか？</strong></summary>
+
+はい。Luhn に合う番号そのものは違法ではありません。それを使って詐欺を試みるのは違法です。自分が管理する環境での開発とテストだけに使ってください。
+
+</details>
+
+<details>
+<summary><strong>Amex の CVV が 4 桁なのはなぜですか？</strong></summary>
+
+American Express は、表面に印刷された 4 桁の CID を使います。ほかのブランドは、裏面にある 3 桁の CVV2/CVC2 を使います。
+
+</details>
+
+<details>
+<summary><strong>自社の不正検知システムは、これらの番号を止めますか？</strong></summary>
+
+止めることがあります。多くの不正検知システムは、テスト用として知られた先頭番号に印を付けます。検証ではそれでかまいません。目的は、止めるべきものを止めているか確かめることです。
+
+</details>
+
+<details>
+<summary><strong>本番のシステムに紛れ込ませないためには？</strong></summary>
+
+テスト用のレコードにはすべて印を付け（たとえば名義人を TEST CARD にする）、開発環境やステージング環境が本番の決済 API につながらないようにしてください。
+
+</details>
+
+## ヒント
+
+- 本番以外の環境だけで使いましょう。どのみち、本物の決済事業者は架空の番号を拒否します。
+- Stripe や Adyen の連携テストには、各社が文書で示しているテスト用カード番号を使いましょう。拒否や 3DS チャレンジなど、決まった流れを再現できます。
+- テストデータの番号はときどき入れ替えましょう。Luhn に合う番号を何年も 1 つだけ使い続けると、不具合の再発に気づけません。
+- データベースでは、架空の番号に印を付けましょう（例：`is_test` フラグ）。本番のレポートに紛れ込むことがなくなります。
+- 流出したカード情報を探すスキャナーは、Luhn に合う番号ならどれにも反応します。テストデータのファイルやサポートの問い合わせにたくさん入っていると、警告が出ることがあります。テスト用データだと明記しておきましょう。
+
+## 今すぐ試す
+
+<strong>[https://ztools.zaions.com/ja/credit-card-generator](https://ztools.zaions.com/ja/credit-card-generator)</strong>でテスト用クレジットカード番号の生成を開いて使います。
+
+[ツールを開く ↗](https://ztools.zaions.com/ja/credit-card-generator)
+
+---
+
+<small>最終更新：2026-12-26 · 執筆：ZTools チーム · [このページを GitHub で編集](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/ja/docusaurus-plugin-content-docs/current/tools/generator/credit-card-generator.mdx)</small>

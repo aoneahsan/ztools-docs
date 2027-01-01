@@ -1,0 +1,129 @@
+---
+id: url-encoder
+title: "URL 编码与解码：在线对查询字符串做百分号编码"
+description: "编码 URL 中的特殊字符，解码百分号编码的查询字符串。可处理空格、Unicode 和保留字符，单个值或整个列表都行。无需注册。"
+sidebar_label: "URL 编码/解码"
+keywords:
+  - "url encoder"
+  - "url decoder"
+  - "percent encoding"
+  - "urlencode online"
+  - "urldecode online"
+  - "query string encoder"
+  - "percent encode unicode"
+  - "encodeuricomponent online"
+last_update:
+  date: 2026-12-26
+  author: "ZTools 团队"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# URL 编码/解码
+
+URL 编码（百分号编码）是把 URL 中有特殊含义的字符，如空格、`&`、`=`、`?`、`#` 和非 ASCII 字符，替换为 `%XX` 序列的过程，其中 XX 是字节的十六进制值。ZTools URL 编码工具使用浏览器自带的 `encodeURIComponent` 编码，用 `decodeURIComponent` 解码。它可以处理完整的 URL、单个查询值和片段，并提供“单个值”和“整个 URL”两种选择，这样你只想编码查询字符串时，就不会误把 URL 中的 `://` 也编码了。
+
+<ToolCTA href="https://ztools.zaions.com/url-encoder" toolName="URL 编码/解码" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"什么时候用 encodeURIComponent，什么时候用 encodeURI？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"单个查询参数值用 encodeURIComponent（它会编码 &、= 和 ?，否则它们会被当成分隔符）。整个 URL 且想保留结构时用 encodeURI。在这里，它们分别叫“单个值”和“整个 URL”。\"}},{\"@type\":\"Question\",\"name\":\"为什么有些字符没有编码？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"RFC 3986 规定了永远不需要编码的“非保留”字符（A-Z a-z 0-9 - _ . ~）。浏览器的函数不会动它们，也不会动 ! * ' ( )，而 RFC 3986 把这五个列为保留字符。严格的服务器可能要求手动转义它们：%21 %2A %27 %28 %29。\"}},{\"@type\":\"Question\",\"name\":\"什么是重复编码？怎样避免？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"对已经编码过的字符串再次编码，就会重复编码：%20 变成 %2520。请先解码，确认后有需要再重新编码。我们的工具不会自动检测重复编码，这是有意为之，因为有时 %25 本来就是合法的值。\"}},{\"@type\":\"Question\",\"name\":\"为什么空格有时是 %20，有时是 +？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"在标准 URL 编码（RFC 3986）中，空格是 %20。在 application/x-www-form-urlencoded（HTML 表单提交）中，空格是 +。两者在各自的场景中都有效。编码时用“空格编码为”切换，解码时用“把 + 视为空格”切换。\"}},{\"@type\":\"Question\",\"name\":\"工具支持 Unicode 吗？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"支持。非 ASCII 字符先按 UTF-8 编码为字节，再对每个字节做百分号编码。é（U+00E9）→ UTF-8 字节 C3 A9 → %C3%A9。这是如今唯一正确的做法，基于 Latin-1 的旧式编码已经过时。\"}},{\"@type\":\"Question\",\"name\":\"能编码 URL 片段（# 之后的部分）吗？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"能。片段的编码规则与查询字符串相同。以“单个值”编码片段，再拼起来：https://example.com/page#section%20one。\"}}]}"}</script>
+</head>
+
+## 适用场景
+
+### 用程序拼出安全的查询字符串
+
+当你构造 `?q=hello world&filter=size&gt;10` 这样的 URL 时，空格和 `&gt;` 需要编码。把每个值粘贴到编码器，得到 `hello%20world` 和 `size%3E10`，再安全地拼成 URL。用户输入含有特殊字符时，忘记这一步是 API 莫名报错的常见原因。
+
+### 解码含有编码 URL 的日志
+
+服务器日志和分析平台常以完全编码的形式保存请求 URL。把 `?q=caf%C3%A9` 这样的日志行粘贴到解码器，就能得到原来的 `?q=café`。想了解用户到底搜了什么时很有用。
+
+### 在旧系统中处理 Unicode
+
+旧系统和许多 API 要求 URL 只含 ASCII，每个非 ASCII 字符都要写成百分号编码的 UTF-8 字节：`→` 变成 `%E2%86%92`。我们的编码器会自动处理，粘贴任何 Unicode 字符，都能得到正确的百分号编码。
+
+### 构造 OAuth 和 SSO 重定向 URL
+
+OAuth 的 `state` 参数、`redirect_uri` 和 `scope` 的值必须准确编码，漏掉一处百分号编码，整个流程就会中断，只给出一个含糊的“invalid_request”错误。分别粘贴每个值，编码，再拼成最终的授权 URL。
+
+## 工作原理
+
+1. <strong>选择“编码”或“解码”</strong>：“编码”把保留字符替换为 %XX，“解码”则还原。“交换”会反转方向，并把输出移到输入框。
+2. <strong>说明你要编码的是“单个值”还是“整个 URL”</strong>：这个选项在“高级设置”中。“单个值”连 `:`、`/`、`?`、`#`、`&` 和 `=` 也会转义，适合查询值或路径段，是默认选项。“整个 URL”不动这些字符，让地址保持原有结构。
+3. <strong>粘贴文本</strong>：结果边输入边更新。“编码”使用 `encodeURIComponent` 或 `encodeURI`；“解码”始终使用 `decodeURIComponent`，如果 `%` 后面没有两个十六进制数字，会告诉你。“批量模式”把每一行当作一个独立的值。
+4. <strong>复制输出</strong>：编码后的输出可以安全粘贴到 URL 的任何位置。解码后的输出如果要放回 URL，其中的某些字符可能需要重新编码。
+5. <strong>按需把空格写成 +</strong>：application/x-www-form-urlencoded 用 `+` 而不是 `%20` 表示空格。编码单个表单值时，把“空格编码为”设为 +；解码时，打开“把 + 视为空格”。
+
+## 示例
+
+<p><strong>输入：</strong> <bdi lang="en" dir="ltr" translate="no">{"hello world & friends"}</bdi></p>
+
+<p><strong>输出：</strong> <bdi lang="en" dir="ltr" translate="no">{"hello%20world%20%26%20friends"}</bdi></p>
+
+---
+
+<p><strong>输入：</strong> <bdi lang="en" dir="ltr" translate="no">{"https://example.com/search?q=café & friends"}</bdi></p>
+
+<p><strong>输出：</strong> <bdi lang="en" dir="ltr" translate="no">{"https://example.com/search?q=caf%C3%A9%20&%20friends"}</bdi></p>
+
+## 常见问题
+
+<details>
+<summary><strong>什么时候用 encodeURIComponent，什么时候用 encodeURI？</strong></summary>
+
+单个查询参数值用 encodeURIComponent（它会编码 `&`、`=` 和 `?`，否则它们会被当成分隔符）。整个 URL 且想保留结构时用 encodeURI。在这里，它们分别叫“单个值”和“整个 URL”。
+
+</details>
+
+<details>
+<summary><strong>为什么有些字符没有编码？</strong></summary>
+
+RFC 3986 规定了永远不需要编码的“非保留”字符（`A-Z a-z 0-9 - _ . ~`）。浏览器的函数不会动它们，也不会动 `! * ' ( )`，而 RFC 3986 把这五个列为保留字符。严格的服务器可能要求手动转义它们：%21 %2A %27 %28 %29。
+
+</details>
+
+<details>
+<summary><strong>什么是重复编码？怎样避免？</strong></summary>
+
+对已经编码过的字符串再次编码，就会重复编码：`%20` 变成 `%2520`。请先解码，确认后有需要再重新编码。我们的工具不会自动检测重复编码，这是有意为之，因为有时 %25 本来就是合法的值。
+
+</details>
+
+<details>
+<summary><strong>为什么空格有时是 %20，有时是 +？</strong></summary>
+
+在标准 URL 编码（RFC 3986）中，空格是 %20。在 application/x-www-form-urlencoded（HTML 表单提交）中，空格是 `+`。两者在各自的场景中都有效。编码时用“空格编码为”切换，解码时用“把 + 视为空格”切换。
+
+</details>
+
+<details>
+<summary><strong>工具支持 Unicode 吗？</strong></summary>
+
+支持。非 ASCII 字符先按 UTF-8 编码为字节，再对每个字节做百分号编码。`é`（U+00E9）→ UTF-8 字节 C3 A9 → `%C3%A9`。这是如今唯一正确的做法，基于 Latin-1 的旧式编码已经过时。
+
+</details>
+
+<details>
+<summary><strong>能编码 URL 片段（# 之后的部分）吗？</strong></summary>
+
+能。片段的编码规则与查询字符串相同。以“单个值”编码片段，再拼起来：`https://example.com/page#section%20one`。
+
+</details>
+
+## 技巧
+
+- 查询字符串的值始终用“单个值”，完整地址用“整个 URL”。
+- 排查奇怪的 API 错误时，先解码 URL，看看服务器实际收到了什么。
+- 把空格写成 + 只适用于 HTML 表单数据和查询字符串。在路径中，+ 就是加号，请用 %20。
+- 把用户输入放进 URL 之前先编码，这样多出来的 `&` 或 `#` 就不会添加参数，也不会把地址截断。
+
+## 立即试用
+
+前往 <strong>[https://ztools.zaions.com/zh-Hans/url-encoder](https://ztools.zaions.com/zh-Hans/url-encoder)</strong> 打开并使用“URL 编码/解码”。
+
+[打开工具 ↗](https://ztools.zaions.com/zh-Hans/url-encoder)
+
+---
+
+<small>最近更新：2026-12-26 · 作者：ZTools 团队 · [在 GitHub 上编辑此页](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/zh-Hans/docusaurus-plugin-content-docs/current/tools/conversion/url-encoder.mdx)</small>

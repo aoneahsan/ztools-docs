@@ -1,0 +1,135 @@
+---
+id: open-graph-meta-generator
+title: "Open Graph 生成 — SNS での共有用の OG タグ"
+description: "SNS での共有用に、Open Graph と Twitter カードのメタタグ（タイトル、説明、og:image、代替テキストなど）を生成。カードをプレビューしてからコピーできます。"
+sidebar_label: "Open Graph 生成"
+keywords:
+  - "open graph generator"
+  - "og meta tag generator"
+  - "twitter card generator"
+  - "social meta tags"
+  - "og:image"
+  - "social sharing tags"
+last_update:
+  date: 2026-12-26
+  author: "ZTools チーム"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# Open Graph 生成
+
+Open Graph（OG）のメタタグは、URL が共有されたときのリンクのプレビュー（タイトル、説明、メイン画像、サイト名、種類）を、SNS にどう表示させるかを伝えます。これがないと SNS の側で推測するしかなく、画像が出なかったり、違う文章が出たりします。ZTools の「Open Graph 生成」は、標準の `og:title`、`og:description`、`og:image`、`og:image:alt`、`og:url`、`og:type`、`og:site_name` のタグと、X/Twitter 用の `twitter:card`、`twitter:title`、`twitter:description`、`twitter:image` を出力します。ライブプレビューでは、カードのおおよその見た目がわかります。細かな見た目は、SNS ごとに少しずつ違います。
+
+<ToolCTA href="https://ztools.zaions.com/open-graph-meta-generator" toolName="Open Graph 生成" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"2026 年でも、OG タグは必要ですか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"はい。Facebook、LinkedIn、Slack、Discord、iMessage、WhatsApp、Pinterest は、どれもリンクのプレビューのカードに OG タグを読みます。X は自分の twitter: タグを読みますが、なければ OG を使います。\"}},{\"@type\":\"Question\",\"name\":\"画像が表示されないのはなぜですか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"よくある原因は次のとおりです。画像の URL が相対パスになっている（https:// の絶対 URL が必要）。画像が 5MB を超えている（表示しない SNS があります）。画像の形式が jpg、png、webp ではない。Cloudflare などの CDN が、ボットに違う内容を返している。OG の古いキャッシュが残っている場合は、Facebook のシェアデバッガーや LinkedIn の Post Inspector で読み直させてください。\"}},{\"@type\":\"Question\",\"name\":\"OG 画像は、どの大きさがよいですか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"どこでもうまくいくのは 1200×630 px（1.91:1）です。600×315 px より小さいと、Facebook では大きな画像の代わりに、文字の横の小さなサムネイルになります。X でも 1200×630 は大きなカードになり、端が少しだけ切れます。正方形の 1200×1200 も、ほとんどの SNS で使えます。\"}},{\"@type\":\"Question\",\"name\":\"og: と twitter: のタグは、両方必要ですか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Twitter は、twitter: のタグがなければ og: のタグを使います。ただし、X だけ違うプレビュー（summary_large_image のカードなど）にしたいときは、twitter: のタグをはっきり書く必要があります。\"}},{\"@type\":\"Question\",\"name\":\"LinkedIn に古い情報が出るのはなぜですか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"LinkedIn は、OG の情報を約 7 日間キャッシュするからです。変更のあとは、Post Inspector（linkedin.com/post-inspector）で読み直させてください。\"}},{\"@type\":\"Question\",\"name\":\"OG と構造化データ（JSON-LD）は、どう違いますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"OG タグは SNS のプレビューのカード用、JSON-LD は検索エンジンのリッチリザルト用です。どちらも必要で、互いの代わりにはなりません。\"}}]}"}</script>
+</head>
+
+## 使いどころ
+
+### 宣伝用のランディングページ
+
+キャンペーンの URL には、公開の前に必ず OG 画像を付けましょう。流れの速いタイムラインでは、カードの大部分を占める画像が最初に目に入ります。
+
+### ブログ記事
+
+記事ごとに、タイトル、アイキャッチ画像、要約の OG タグを付けます。チームのメンバーが Slack や Discord で記事を共有したときに、充実したプレビューが出ます。
+
+### 商品ページ
+
+商品名、短い説明、写真を OG タグにし、種類を product にします。お客様が WhatsApp や Facebook でページを共有すると、アドレスだけでなく商品が表示されます。
+
+### ドキュメントへのリンク
+
+OG タグのあるドキュメントサイトなら、開発者が API の説明を共有したときに、Slack や Discord で充実したプレビューが出ます。クリックしなくても、同僚に話題が伝わります。
+
+## 仕組み
+
+1. <strong>タイトルと説明を入力する</strong>：タイトルは 60 文字まで、説明は 160 文字までです。超えるとカウンターが知らせます。ほとんどのカードには、両方が表示されます。
+2. <strong>ページの URL を入力する</strong>：絶対 URL（https://...）です。`og:url` と `twitter:url` に入り、プレビューのカードにはそのドメインが表示されます。
+3. <strong>OG 画像の URL を入力する</strong>：メイン画像の絶対 URL です。1200×630 px なら、Facebook、LinkedIn、X できれいに表示されます。プレビューに読み込まれるので、アドレスが間違っていればすぐにわかります。
+4. <strong>OG の種類を選ぶ</strong>：「詳細設定」で、website、article、product、profile、video.other から選びます。設定されるのは `og:type` だけで、価格や著者などのタグは加わりません。
+5. <strong>Twitter カードの種類を選ぶ</strong>：summary（小さい正方形の画像）か、summary_large_image（横いっぱいの大きな画像）です。
+6. <strong>&lt;head&gt; 用のコードをコピーする</strong>：全体か、タグを 1 つずつコピーして、ページの &lt;head&gt; に貼り付けます。og-meta-tags.html でダウンロードすることもできます。
+
+## 例
+
+<p><strong>入力：</strong> <bdi lang="en" dir="ltr" translate="no">{"Blog post: \"How AI Search Changes SEO\", URL, 1200×630 image, site name and Twitter handle"}</bdi></p>
+
+<p><strong>出力：</strong> <bdi lang="en" dir="ltr" translate="no">{"12 meta tags: six Open Graph and six Twitter. Add image alt text and you get 14."}</bdi></p>
+
+---
+
+<p><strong>入力：</strong> <bdi lang="en" dir="ltr" translate="no">{"Product: \"Wireless Headphones $199\" + product image, type product"}</bdi></p>
+
+<p><strong>出力：</strong> <bdi lang="en" dir="ltr" translate="no">{"`og:type` is product and the title carries the price. Separate price and currency tags are not generated."}</bdi></p>
+
+---
+
+<p><strong>入力：</strong> <bdi lang="en" dir="ltr" translate="no">{"Default site (homepage)"}</bdi></p>
+
+<p><strong>出力：</strong> <bdi lang="en" dir="ltr" translate="no">{"OG type=website + site_name; minimum tags for a valid rich preview."}</bdi></p>
+
+## よくある質問
+
+<details>
+<summary><strong>2026 年でも、OG タグは必要ですか？</strong></summary>
+
+はい。Facebook、LinkedIn、Slack、Discord、iMessage、WhatsApp、Pinterest は、どれもリンクのプレビューのカードに OG タグを読みます。X は自分の twitter: タグを読みますが、なければ OG を使います。
+
+</details>
+
+<details>
+<summary><strong>画像が表示されないのはなぜですか？</strong></summary>
+
+よくある原因は次のとおりです。画像の URL が相対パスになっている（https:// の絶対 URL が必要）。画像が 5MB を超えている（表示しない SNS があります）。画像の形式が jpg、png、webp ではない。Cloudflare などの CDN が、ボットに違う内容を返している。OG の古いキャッシュが残っている場合は、Facebook のシェアデバッガーや LinkedIn の Post Inspector で読み直させてください。
+
+</details>
+
+<details>
+<summary><strong>OG 画像は、どの大きさがよいですか？</strong></summary>
+
+どこでもうまくいくのは 1200×630 px（1.91:1）です。600×315 px より小さいと、Facebook では大きな画像の代わりに、文字の横の小さなサムネイルになります。X でも 1200×630 は大きなカードになり、端が少しだけ切れます。正方形の 1200×1200 も、ほとんどの SNS で使えます。
+
+</details>
+
+<details>
+<summary><strong>og: と twitter: のタグは、両方必要ですか？</strong></summary>
+
+Twitter は、twitter: のタグがなければ og: のタグを使います。ただし、X だけ違うプレビュー（summary_large_image のカードなど）にしたいときは、twitter: のタグをはっきり書く必要があります。
+
+</details>
+
+<details>
+<summary><strong>LinkedIn に古い情報が出るのはなぜですか？</strong></summary>
+
+LinkedIn は、OG の情報を約 7 日間キャッシュするからです。変更のあとは、Post Inspector（linkedin.com/post-inspector）で読み直させてください。
+
+</details>
+
+<details>
+<summary><strong>OG と構造化データ（JSON-LD）は、どう違いますか？</strong></summary>
+
+OG タグは SNS のプレビューのカード用、JSON-LD は検索エンジンのリッチリザルト用です。どちらも必要で、互いの代わりにはなりません。
+
+</details>
+
+## ヒント
+
+- og:image には、必ず https の絶対 URL を使いましょう。相対パスでは表示されません。
+- 公開の前に Facebook のシェアデバッガーで試し、変更したら必ず読み直させましょう。
+- プレビューがきれいに出るように、タイトルは 60 文字以下、説明は 110〜160 文字にしましょう。
+- 「詳細設定」で画像の代替テキストを加えましょう。スクリーンリーダーを使う人のための `og:image:alt` と `twitter:image:alt` が書き出されます。
+- 動的なページでは、OG 画像をビルド時か、画像 CDN の URL パラメータ（Vercel の @vercel/og など）で生成しましょう。
+
+## 今すぐ試す
+
+<strong>[https://ztools.zaions.com/ja/open-graph-meta-generator](https://ztools.zaions.com/ja/open-graph-meta-generator)</strong>でOpen Graph 生成を開いて使います。
+
+[ツールを開く ↗](https://ztools.zaions.com/ja/open-graph-meta-generator)
+
+---
+
+<small>最終更新：2026-12-26 · 執筆：ZTools チーム · [このページを GitHub で編集](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/ja/docusaurus-plugin-content-docs/current/tools/generator/open-graph-meta-generator.mdx)</small>

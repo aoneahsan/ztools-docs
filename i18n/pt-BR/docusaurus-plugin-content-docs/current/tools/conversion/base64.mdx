@@ -1,0 +1,130 @@
+---
+id: base64
+title: "Codificador/decodificador Base64 — texto, arquivos e imagens"
+description: "Codifique texto ou qualquer arquivo em Base64 e decodifique de volta. Aceita UTF-8, arquivos binários, data URLs e saída segura para URL. No seu navegador, sem envio."
+sidebar_label: "Codificador/decodificador Base64"
+keywords:
+  - "base64 encoder"
+  - "base64 decoder"
+  - "base64 to text"
+  - "text to base64"
+  - "base64 image"
+  - "data url generator"
+  - "base64 file"
+  - "base64url"
+  - "mime base64"
+last_update:
+  date: 2026-12-26
+  author: "Equipe do ZTools"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# Codificador/decodificador Base64
+
+Base64 é uma codificação que representa dados binários quaisquer usando só 64 caracteres ASCII imprimíveis (A–Z, a–z, 0–9, +, /). É a forma padrão de embutir imagens em HTML/CSS como URLs `data:`, transmitir conteúdo binário em JSON ou e-mail (MIME) e passar o conteúdo de arquivos por APIs que só aceitam texto. A ferramenta de Base64 do ZTools codifica texto UTF-8 e os bytes brutos de qualquer arquivo, e decodifica Base64 de volta para texto ou para um arquivo que você pode baixar. Ela trabalha diretamente com os bytes no seu navegador, então acentos, emojis e arquivos binários voltam exatamente como entraram.
+
+<ToolCTA href="https://ztools.zaions.com/base64" toolName="Codificador/decodificador Base64" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"Por que a versão codificada é maior que a original?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"O Base64 representa 3 bytes de entrada (24 bits) como 4 caracteres de saída (32 bits = 4 × 8). É um aumento fixo de 33%, mais até 2 caracteres = de preenchimento para alinhar. Não há como diminuir sem comprimir a entrada antes.\"}},{\"@type\":\"Question\",\"name\":\"Qual é a diferença entre Base64 e Base64URL?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"O Base64 padrão usa os caracteres +, / e =. Eles têm significado especial em URLs (separador de caminho, preenchimento), então o Base64URL os troca por - e _ e tira o preenchimento =. Use Base64URL sempre que a string codificada for parar em uma URL ou em um cabeçalho HTTP (JWTs, fluxos de OAuth).\"}},{\"@type\":\"Question\",\"name\":\"Base64 é criptografia?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Não. Base64 é codificação, não criptografia. A transformação é totalmente reversível sem chave. Qualquer coisa codificada em Base64 volta ao texto original com facilidade. Para ter confidencialidade, criptografe os dados antes, com AES ou PGP por exemplo, e codifique o resultado em Base64 se ele precisar viajar como texto.\"}},{\"@type\":\"Question\",\"name\":\"Posso codificar um arquivo de 100 MB?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"A página não define limite de tamanho, mas o arquivo inteiro e seu texto Base64 ficam na memória, então um arquivo desse porte pode travar a aba. Para arquivos acima de ~50 MB, use uma ferramenta de linha de comando (base64 \\u003c input > output.b64 no Linux/Mac, certutil -encode no Windows).\"}},{\"@type\":\"Question\",\"name\":\"Por que meu texto UTF-8 fica embaralhado quando decodifico o Base64 de outra pessoa?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Alguns geradores de Base64 codificam os bytes UTF-8 brutos, outros tratam a entrada primeiro como Latin-1. Nossa ferramenta sempre lê os bytes como UTF-8 e mostra � onde não são. Se a origem usou Latin-1, clique em Baixar arquivo para obter os bytes intactos e abra-os em um editor que deixe escolher a codificação.\"}},{\"@type\":\"Question\",\"name\":\"O que é uma data URL?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Uma URL no formato data:[mime];base64,[data] que embute o arquivo ali mesmo em vez de apontar para ele. Os navegadores exibem data URLs nativamente em \\u003cimg>, no background-image do CSS etc. Quando você codifica um arquivo aqui, Copiar data URI entrega tudo em um só passo.\"}}]}"}</script>
+</head>
+
+## Casos de uso
+
+### Embutir imagens pequenas no CSS como data URLs
+
+Clique em Codificar um arquivo, escolha um ícone pequeno (menos de ~4 KB), clique em Copiar data URI e cole no seu CSS como `background-image: url("data:image/png;base64,...")`. Isso elimina uma requisição HTTP por ícone — faz diferença em páginas de destino com muitos arquivos minúsculos. Acima de ~4 KB, o aumento de tamanho da codificação (33%) pesa mais do que a economia de requisições.
+
+### Gerar cabeçalhos Authorization: Basic para testes HTTP
+
+O HTTP Basic Auth exige `Authorization: Basic &lt;base64(user:password)&gt;`. Cole `myuser:mypass` no codificador, copie o resultado e coloque `Basic ` na frente. Use isso para testes rápidos de API com curl ou Postman; nunca use HTTP Basic Auth sobre HTTP simples em produção (é trivial de decodificar).
+
+### Decodificar payloads de JWT
+
+JWTs são três seções codificadas em Base64URL separadas por pontos. Para examinar um JWT, cole a seção do meio no decodificador e você recebe as claims em JSON. (Nosso Decodificador de JWT faz isso em um só passo, mas a ferramenta de Base64 serve para uma olhada avulsa.)
+
+### Guardar dados binários em JSON ou YAML
+
+Quando uma API exige dados binários (um PDF, uma chave privada, uma imagem) mas só aceita JSON, codifique os bytes em Base64 e envie a string codificada. Quem recebe decodifica de volta para o arquivo original. É comum em Secrets do Kubernetes, payloads do AWS Lambda e anexos de webhook.
+
+## Como funciona
+
+1. <strong>Escolha o modo</strong> — Codificar (texto → Base64) ou Decodificar (Base64 → texto/arquivo). Trocar inverte a direção e passa a saída para a entrada.
+2. <strong>Cole texto ou escolha um arquivo</strong> — O texto é transformado primeiro em bytes UTF-8, então emojis, chinês e letras acentuadas estão seguros. Ao codificar, o botão Codificar um arquivo lê os bytes brutos de qualquer arquivo.
+3. <strong>Leia o resultado enquanto digita</strong> — Não há botão para apertar: a saída muda a cada edição. A decodificação ignora espaços, quebras de linha e `=` faltando, e diz qual é o primeiro caractere que não é Base64.
+4. <strong>Copie o resultado</strong> — Copie ou baixe o texto codificado. Ao decodificar, o texto aparece no painel de saída e Baixar arquivo salva os bytes exatos como decoded.bin. O Base64 não leva nome nem tipo de arquivo, então renomeie o arquivo com a extensão que você espera.
+5. <strong>Mude o formato da saída, se quiser</strong> — Em Configurações avançadas, Alfabeto seguro para URL troca `+` e `/` por `-` e `_`, e Adicionar preenchimento “=” pode ser desativado; use as duas mudanças para o Base64URL no estilo JWT. Quebra de linha divide a saída a cada 64 (PEM) ou 76 (MIME) caracteres.
+
+## Exemplos
+
+<p><strong>Entrada:</strong> <bdi lang="en" dir="ltr" translate="no">{"Hello, world!"}</bdi></p>
+
+<p><strong>Saída:</strong> <bdi lang="en" dir="ltr" translate="no">{"SGVsbG8sIHdvcmxkIQ=="}</bdi></p>
+
+---
+
+<p><strong>Entrada:</strong> <bdi lang="en" dir="ltr" translate="no">{"A 4KB PNG icon (binary)"}</bdi></p>
+
+<p><strong>Saída:</strong> <bdi lang="en" dir="ltr" translate="no">{"iVBORw0KGgoAAAANSUhEUgAA... (about 5.3 KB of Base64)"}</bdi></p>
+
+## Perguntas frequentes
+
+<details>
+<summary><strong>Por que a versão codificada é maior que a original?</strong></summary>
+
+O Base64 representa 3 bytes de entrada (24 bits) como 4 caracteres de saída (32 bits = 4 × 8). É um aumento fixo de 33%, mais até 2 caracteres `=` de preenchimento para alinhar. Não há como diminuir sem comprimir a entrada antes.
+
+</details>
+
+<details>
+<summary><strong>Qual é a diferença entre Base64 e Base64URL?</strong></summary>
+
+O Base64 padrão usa os caracteres `+`, `/` e `=`. Eles têm significado especial em URLs (separador de caminho, preenchimento), então o Base64URL os troca por `-` e `_` e tira o preenchimento `=`. Use Base64URL sempre que a string codificada for parar em uma URL ou em um cabeçalho HTTP (JWTs, fluxos de OAuth).
+
+</details>
+
+<details>
+<summary><strong>Base64 é criptografia?</strong></summary>
+
+Não. Base64 é codificação, não criptografia. A transformação é totalmente reversível sem chave. Qualquer coisa codificada em Base64 volta ao texto original com facilidade. Para ter confidencialidade, criptografe os dados antes, com AES ou PGP por exemplo, e codifique o resultado em Base64 se ele precisar viajar como texto.
+
+</details>
+
+<details>
+<summary><strong>Posso codificar um arquivo de 100 MB?</strong></summary>
+
+A página não define limite de tamanho, mas o arquivo inteiro e seu texto Base64 ficam na memória, então um arquivo desse porte pode travar a aba. Para arquivos acima de ~50 MB, use uma ferramenta de linha de comando (`base64 &lt; input &gt; output.b64` no Linux/Mac, `certutil -encode` no Windows).
+
+</details>
+
+<details>
+<summary><strong>Por que meu texto UTF-8 fica embaralhado quando decodifico o Base64 de outra pessoa?</strong></summary>
+
+Alguns geradores de Base64 codificam os bytes UTF-8 brutos, outros tratam a entrada primeiro como Latin-1. Nossa ferramenta sempre lê os bytes como UTF-8 e mostra � onde não são. Se a origem usou Latin-1, clique em Baixar arquivo para obter os bytes intactos e abra-os em um editor que deixe escolher a codificação.
+
+</details>
+
+<details>
+<summary><strong>O que é uma data URL?</strong></summary>
+
+Uma URL no formato `data:[mime];base64,[data]` que embute o arquivo ali mesmo em vez de apontar para ele. Os navegadores exibem data URLs nativamente em `&lt;img&gt;`, no `background-image` do CSS etc. Quando você codifica um arquivo aqui, Copiar data URI entrega tudo em um só passo.
+
+</details>
+
+## Dicas
+
+- Ative Alfabeto seguro para URL para qualquer valor codificado que vá parar em uma URL ou query string.
+- Não codifique imagens grandes em Base64 para produção — `&lt;img src&gt;` com uma requisição separada costuma ser mais rápido (cache do navegador + download paralelo).
+- Confira arquivos decodificados pelos bytes mágicos — um PNG de verdade começa com `89 50 4E 47`.
+- Se você precisa examinar JWTs, use nosso Decodificador de JWT — ele separa as três partes e lê as claims em JSON para você.
+
+## Testar agora
+
+Abra Codificador/decodificador Base64 em <strong>[https://ztools.zaions.com/pt-BR/base64](https://ztools.zaions.com/pt-BR/base64)</strong> para usar a ferramenta.
+
+[Abrir a ferramenta ↗](https://ztools.zaions.com/pt-BR/base64)
+
+---
+
+<small>Última atualização: 2026-12-26 · Autoria: Equipe do ZTools · [Editar esta página no GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/pt-BR/docusaurus-plugin-content-docs/current/tools/conversion/base64.mdx)</small>

@@ -1,0 +1,133 @@
+---
+id: ip-address-converter
+title: "IP アドレス変換 — IPv4、IPv6、10 進数、16 進数、2 進数"
+description: "IPv4 を整数、16 進数、2 進数、8 進数に、IPv6 を短縮形、完全形、128 ビット整数に変換。どれか 1 つを貼り付けて、必要な形をコピーできます。"
+sidebar_label: "IP アドレス変換"
+keywords:
+  - "ip address converter"
+  - "ipv4 to integer"
+  - "ipv6 expander"
+  - "ip to hex"
+  - "ip to binary"
+  - "ipv4 ipv6 converter"
+last_update:
+  date: 2026-12-26
+  author: "ZTools チーム"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# IP アドレス変換
+
+IP アドレス変換は、IP アドレスを別の表記に直すツールです。IPv4 には、ドット区切りの 10 進数（192.168.1.1）、32 ビットの 10 進整数（3232235777）、16 進数（0xc0a80101）、2 進数（11000000.10101000.00000001.00000001）があります。IPv6 には、短縮形（2001:db8::1）、完全形（2001:0db8:0000:0000:0000:0000:0000:0001）、128 ビット整数、16 進数があります。IP をデータベースに小さく保存するとき（15 文字の文字列に対し、整数なら 4 バイト）、IP を整数で記録するサーバーログを読むとき、ネットワーク機器を設定するとき、IP の表し方を学ぶときに使います。ZTools の IP アドレス変換は、入力されたものが IPv4、IPv6、ただの数値、0x 付きの 16 進数のどれかを自動で見分け、すべての形式をコピーボタン付きで並べます。逆引き DNS の名前と、プライベートやループバックといったアドレスの種類も表示します。
+
+<ToolCTA href="https://ztools.zaions.com/ip-address-converter" toolName="IP アドレス変換" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"IP を整数で保存するのはなぜですか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"小さくなり（約 15 文字の文字列に対して 4 バイト）、範囲で検索でき、インデックスの検索も速くなるからです。MySQL には、変換用の INET_ATON() と INET_NTOA() があります。\"}},{\"@type\":\"Question\",\"name\":\"IPv4 と IPv6 のどちらを使うべきですか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"新しく構築するなら、両方に対応しましょう（デュアルスタック）。IPv4 はほとんどの地域で枯渇していて、これからは IPv6 です。今の OS やルーターの多くは、どちらも意識せずに使えます。\"}},{\"@type\":\"Question\",\"name\":\"`::1` が有効な IPv6 なのはなぜですか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\":: は、続いている 0 のグループをまとめて表します。つまり ::1 = 0:0:0:0:0:0:0:1 で、IPv6 のループバックです（IPv4 の 127.0.0.1 にあたります）。\"}},{\"@type\":\"Question\",\"name\":\"IPv4 を IPv6 に埋め込むしくみは？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"::ffff:192.168.1.1 は「IPv4 射影 IPv6」で、IPv6 の空間に IPv4 アドレスを埋め込んだものです。デュアルスタックの API で使われます。このツールは、どの IPv4 アドレスにも射影した形を表示し、射影されたアドレスからは元の IPv4 アドレスを取り出します。\"}},{\"@type\":\"Question\",\"name\":\"128 ビット整数とは何ですか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"IPv6 アドレスを 1 つの数として読んだもので、最大は 2^128 − 1、約 3.4 × 10^38 です。普通の JavaScript の数値では正確に保てないので、このツールは BigInt を使い、すべての桁を正しく表示します。\"}},{\"@type\":\"Question\",\"name\":\"0.0.0.0 は有効ですか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"はい。「すべてのアドレス」を表します（ふつうは、ソケットをすべてのインターフェイスにバインドするときに使います）。実際に接続できるアドレスではありません。\"}}]}"}</script>
+</head>
+
+## 使いどころ
+
+### データベースでの保存方法を決める
+
+IP を 32 ビットの整数で保存すると、容量が減り、範囲での検索もできます（`WHERE ip BETWEEN x AND y`）。範囲の最初と最後のアドレスをここで変換し、2 つの数値をクエリに貼り付けましょう。
+
+### IP が整数で書かれたログを読む
+
+IP を 32 ビットの数値で記録するシステムもあります。3232235777 を貼り付けると、192.168.1.1 だとわかります。
+
+### 逆引き DNS のレコード
+
+PTR レコードには、アドレスを逆順に書きます。192.168.1.1 なら 1.1.168.192.in-addr.arpa です。IPv6 では 32 桁を逆に並べることになり、手で打ちたい人はいないでしょう。一覧の最後のほうの行からコピーしてください。
+
+### IPv6 の展開と短縮
+
+短縮形は `::1`、完全形は `0000:0000:...:0001` です。ACL の設定ではどちらかの形が求められることがあり、このツールなら両方向に変換できます。
+
+## 仕組み
+
+1. <strong>IP を入力する</strong>：ドット区切りの IPv4、短縮形か完全形の IPv6、10 進数の整数、0x で始まる 16 進数を入力できます。どれなのかを指定する必要はありません。
+2. <strong>バッジを確かめる</strong>：「IPv4 を検出しました」か「IPv6 を検出しました」と表示されます。それ以外では、255 を超えるオクテットなど、どこが間違っているかを示すエラーが出ます。
+3. <strong>形式を選んでコピーする</strong>：IPv4 は 10 進数、2 進数、16 進数、8 進数、32 ビット整数、PTR。IPv6 は短縮形、完全形、URL 用の角括弧付き、128 ビット整数、16 進数、PTR です。すべてコピーすることも、テキストファイルをダウンロードすることもできます。
+4. <strong>アドレスの種類を見る</strong>：一覧の上に、プライベート、ループバック、リンクローカル（fe80::/10）、ユニークローカル（fc00::/7）、マルチキャスト、パブリックなどの種類が表示されます。IPv4 にはクラス（A〜E）も付きます。
+
+## 例
+
+<p><strong>入力：</strong> <bdi lang="en" dir="ltr" translate="no">{"192.168.1.1"}</bdi></p>
+
+<p><strong>出力：</strong> <bdi lang="en" dir="ltr" translate="no">{"Integer: 3232235777. Hex: 0xc0a80101. Binary: 11000000.10101000.00000001.00000001."}</bdi></p>
+
+---
+
+<p><strong>入力：</strong> <bdi lang="en" dir="ltr" translate="no">{"2001:db8::1"}</bdi></p>
+
+<p><strong>出力：</strong> <bdi lang="en" dir="ltr" translate="no">{"Expanded: 2001:0db8:0000:0000:0000:0000:0000:0001. Hex: 0x20010db8000000000000000000000001."}</bdi></p>
+
+---
+
+<p><strong>入力：</strong> <bdi lang="en" dir="ltr" translate="no">{"167772161"}</bdi></p>
+
+<p><strong>出力：</strong> <bdi lang="en" dir="ltr" translate="no">{"IPv4 10.0.0.1. Type: Private — RFC 1918 (10.0.0.0/8) · Class A."}</bdi></p>
+
+## よくある質問
+
+<details>
+<summary><strong>IP を整数で保存するのはなぜですか？</strong></summary>
+
+小さくなり（約 15 文字の文字列に対して 4 バイト）、範囲で検索でき、インデックスの検索も速くなるからです。MySQL には、変換用の `INET_ATON()` と `INET_NTOA()` があります。
+
+</details>
+
+<details>
+<summary><strong>IPv4 と IPv6 のどちらを使うべきですか？</strong></summary>
+
+新しく構築するなら、両方に対応しましょう（デュアルスタック）。IPv4 はほとんどの地域で枯渇していて、これからは IPv6 です。今の OS やルーターの多くは、どちらも意識せずに使えます。
+
+</details>
+
+<details>
+<summary><strong>`::1` が有効な IPv6 なのはなぜですか？</strong></summary>
+
+`::` は、続いている 0 のグループをまとめて表します。つまり `::1` = `0:0:0:0:0:0:0:1` で、IPv6 のループバックです（IPv4 の `127.0.0.1` にあたります）。
+
+</details>
+
+<details>
+<summary><strong>IPv4 を IPv6 に埋め込むしくみは？</strong></summary>
+
+`::ffff:192.168.1.1` は「IPv4 射影 IPv6」で、IPv6 の空間に IPv4 アドレスを埋め込んだものです。デュアルスタックの API で使われます。このツールは、どの IPv4 アドレスにも射影した形を表示し、射影されたアドレスからは元の IPv4 アドレスを取り出します。
+
+</details>
+
+<details>
+<summary><strong>128 ビット整数とは何ですか？</strong></summary>
+
+IPv6 アドレスを 1 つの数として読んだもので、最大は 2^128 − 1、約 3.4 × 10^38 です。普通の JavaScript の数値では正確に保てないので、このツールは BigInt を使い、すべての桁を正しく表示します。
+
+</details>
+
+<details>
+<summary><strong>0.0.0.0 は有効ですか？</strong></summary>
+
+はい。「すべてのアドレス」を表します（ふつうは、ソケットをすべてのインターフェイスにバインドするときに使います）。実際に接続できるアドレスではありません。
+
+</details>
+
+## ヒント
+
+- データベースでは、IPv4 を INT、IPv6 を BINARY(16) で保存し、組み込みの変換関数を使いましょう。
+- ログでは、整数の IP をドット区切りに直すのは表示するときにして、保存するときには変えないようにしましょう。
+- IPv6 の省略のルール：グループの先頭の 0 は省略でき、`::` は続いている 0 だけのグループを 1 か所だけ置き換えます。
+- ネットワークのプログラムでは、IPv4 と IPv6 の両方の経路を必ずテストしましょう。デュアルスタックでは欠かせません。
+- 覚えておきたい予約済みの範囲：10/8、172.16/12、192.168/16（IPv4 のプライベート）、fc00::/7（IPv6 のユニークローカル）、fe80::/10（リンクローカル）。
+
+## 今すぐ試す
+
+<strong>[https://ztools.zaions.com/ja/ip-address-converter](https://ztools.zaions.com/ja/ip-address-converter)</strong>でIP アドレス変換を開いて使います。
+
+[ツールを開く ↗](https://ztools.zaions.com/ja/ip-address-converter)
+
+---
+
+<small>最終更新：2026-12-26 · 執筆：ZTools チーム · [このページを GitHub で編集](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/ja/docusaurus-plugin-content-docs/current/tools/conversion/ip-address-converter.mdx)</small>

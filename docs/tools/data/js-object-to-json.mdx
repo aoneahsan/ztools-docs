@@ -1,7 +1,7 @@
 ---
 id: js-object-to-json
 title: "JavaScript Object to JSON — Quote Keys and Strings"
-description: "Convert a JavaScript object literal to valid JSON. Quotes unquoted keys, replaces single quotes, removes trailing commas. Free. Works on nested objects too."
+description: "Convert a JavaScript object to valid JSON: quotes keys, fixes single quotes, removes comments and trailing commas. Nested objects work, and so does the reverse."
 sidebar_label: "JS Object to JSON"
 keywords:
   - "javascript object to json"
@@ -11,15 +11,15 @@ keywords:
   - "js literal to json"
   - "free js json tool"
 last_update:
-  date: 2026-05-05
-  author: The ZTools team
+  date: 2026-12-27
+  author: "The ZTools team"
 ---
 
 import ToolCTA from '@site/src/components/ToolCTA';
 
 # JS Object to JSON
 
-A JavaScript object to JSON converter takes a JavaScript object literal — the kind you'd type into a `.js` file with unquoted keys, single quotes, or trailing commas — and outputs strict JSON that parsers will accept by adding double quotes around keys, replacing single quotes with double quotes, removing trailing commas, and rejecting JS-only constructs like comments, undefined, functions, or NaN. The ZTools JS Object to JSON Converter handles arbitrarily nested objects, preserves number precision, supports template-literal-style multi-line strings (when valid as JSON strings), reports any JS-specific values that can't convert, and produces both compact and pretty-printed output.
+A JavaScript object to JSON converter takes a JavaScript object literal, the kind you'd type into a `.js` file with unquoted keys, single quotes, comments or trailing commas, and outputs strict JSON that parsers will accept. The ZTools JS Object to JSON Converter reads the text with a small tokeniser and never runs it as code. It handles nested objects and arrays, backtick strings, hexadecimal numbers and 1_000 separators, replaces undefined, NaN and Infinity with null and tells you so, and reports anything it cannot convert with its line and column. It also turns JSON back into a JavaScript object.
 
 <ToolCTA href="https://ztools.zaions.com/js-object-to-json" toolName="JS Object to JSON" kind="browser" />
 
@@ -27,7 +27,7 @@ A JavaScript object to JSON converter takes a JavaScript object literal — the 
 
 ### Pasting a JS object literal into a JSON config file
 
-You copied a `const config = \{ ... \}` from a JavaScript file. Convert it to valid JSON for a `.json` config — no manual quoting required.
+You copied `const config = \{ ... \}` from a JavaScript file. Paste the part from \{ to \} and get valid JSON for a `.json` config, with no manual quoting.
 
 ### Sharing JS data with non-JS tools
 
@@ -35,87 +35,87 @@ Developer says "here's the data" and pastes a JS object. Convert to JSON to feed
 
 ### Building JSON test fixtures from JS examples
 
-Your test code uses inline objects for setup. To save them as separate `.json` fixtures, convert and dump to file.
+Your test code uses inline objects for setup. To keep them as separate `.json` fixtures, convert each one and download it.
 
 ### Cleaning up "JSON" you pasted that isn't actually JSON
 
-A teammate sends you a config they wrote, calling it JSON. It has trailing commas and unquoted keys (i.e., JS). Convert and validate.
+A teammate sends you a config they wrote, calling it JSON. It has trailing commas and unquoted keys, so it is really JavaScript. Paste it here and take away valid JSON.
 
 ## How it works
 
-1. **Paste the JS object literal** — Wrap in `\{ ... \}` or `[ ... ]`. Trailing commas, unquoted keys, single quotes, comments — all common JS-isms accepted.
-2. **Parser tokenizes the JS** — A small JS parser interprets the literal. Reports specific JS constructs that can't convert: undefined values, functions, NaN, Infinity, BigInt literals.
-3. **Conversion to strict JSON** — Keys quoted, single quotes → double quotes, trailing commas removed, comments stripped. Output validated against JSON.parse() before display.
-4. **Read both compact and pretty** — Two outputs: minified single-line JSON for storage, pretty-printed (2-space indent) for human reading.
+1. <strong>Paste the JS object literal</strong> — Paste from the opening \{ or [ to its closing bracket, without `const x =` in front or a semicolon after it. Trailing commas, unquoted keys, single quotes and comments are all accepted.
+2. <strong>The text is read, not run</strong> — A small tokeniser goes through the literal. Functions, variables, `new Date()` and $\{...\} inside backticks are expressions rather than data, so they stop the conversion with a message that names the line and column.
+3. <strong>Conversion to strict JSON</strong> — Keys and strings get double quotes, trailing commas and comments go. undefined, NaN and Infinity become null with a note under the result; switch that option off to get an error instead.
+4. <strong>Choose the layout and copy</strong> — Indent with 2 spaces (default), 4 spaces or a tab, or pick "Minify" for a single line. You can also sort the keys A to Z. Then copy the JSON or download converted.json.
 
 ## Examples
 
-**Input:** \{name: 'Alice', age: 30,\}
+<strong>Input:</strong> \{name: 'Alice', age: 30,\}
 
-**Output:** \{"name":"Alice","age":30\}
-
----
-
-**Input:** \{users:[\{id:1, role:'admin'\},\{id:2, role:'user'\}]\}
-
-**Output:** \{"users":[\{"id":1,"role":"admin"\},\{"id":2,"role":"user"\}]\}
+<strong>Output:</strong> \{"name":"Alice","age":30\} (with "Minify" chosen as the indentation)
 
 ---
 
-**Input:** \{date: new Date(), fn: () =&gt; \{\}\}
+<strong>Input:</strong> \{users:[\{id:1, role:'admin'\},\{id:2, role:'user'\}]\}
 
-**Output:** ERROR: cannot convert "new Date()" or function values — they have no JSON representation. Convert dates to ISO strings, replace functions with serializable data.
+<strong>Output:</strong> \{"users":[\{"id":1,"role":"admin"\},\{"id":2,"role":"user"\}]\}
+
+---
+
+<strong>Input:</strong> \{date: new Date(), fn: () =&gt; \{\}\}
+
+<strong>Output:</strong> Error at line 1, column 8: unexpected token "new". Only plain data can be converted; expressions, functions and variables can't.
 
 ## Frequently asked questions
 
 <details>
-<summary>**Why isn't my JavaScript object valid JSON?**</summary>
+<summary><strong>Why isn't my JavaScript object valid JSON?</strong></summary>
 
-Common reasons: 1) keys aren't quoted (`name:` instead of `"name":`). 2) Single quotes around strings (`'Alice'` instead of `"Alice"`). 3) Trailing commas (`\{a:1,\}`). 4) Comments. 5) JS-only values (undefined, NaN, functions). The converter handles 1-4 automatically; 5 needs manual replacement.
-
-</details>
-
-<details>
-<summary>**How does it handle dates?**</summary>
-
-JavaScript Date objects can't be serialized as JSON directly — they need to become ISO strings. The converter rejects `new Date(...)` and prompts you to replace with a literal string ISO date like "2026-05-05T00:00:00Z".
+Common reasons: 1) keys aren't quoted (`name:` instead of `"name":`). 2) Single quotes around strings (`'Alice'` instead of `"Alice"`). 3) Trailing commas (`\{a:1,\}`). 4) Comments. 5) JS-only values (undefined, NaN, functions). The converter handles 1-4, and turns undefined and NaN into null; functions have to be removed by hand.
 
 </details>
 
 <details>
-<summary>**What if my object has methods or functions?**</summary>
+<summary><strong>How does it handle dates?</strong></summary>
 
-JSON has no function representation. The converter rejects function values; you need to remove them or replace with a placeholder string before converting.
+`new Date(...)` is code, so the converter stops there and shows where it is. Replace it with an ISO date string like "2026-05-05T00:00:00Z", which JSON can hold.
 
 </details>
 
 <details>
-<summary>**Does it handle nested objects?**</summary>
+<summary><strong>What if my object has methods or functions?</strong></summary>
+
+JSON has no way to hold a function. The converter stops with an error at the method; remove it, or put a placeholder string there, and the result appears.
+
+</details>
+
+<details>
+<summary><strong>Does it handle nested objects?</strong></summary>
 
 Yes — any depth. Each level is converted recursively, so nested JS object literals all become valid JSON.
 
 </details>
 
 <details>
-<summary>**How does it handle BigInt?**</summary>
+<summary><strong>How does it handle BigInt?</strong></summary>
 
-BigInt literals (123n) are not valid JSON — JSON only has Number. The converter flags BigInts; convert them to strings before serialization, or accept precision loss.
+A BigInt literal such as 123n becomes the plain number 123. Above 9007199254740991, where a JSON number would lose digits, it becomes a string in quotes with every digit kept.
 
 </details>
 
 ## Tips
 
 - For dates, use ISO strings like "2026-05-05T12:34:56Z" — universally parseable, JSON-friendly.
-- For BigInts (very large IDs), convert to strings before JSON serialization to preserve precision.
+- Very large IDs keep every digit in the JSON, but a program that reads it with JSON.parse can round them. Put such IDs in quotes before converting.
 - When pasting JS code, include the wrapping braces — paste `\{...\}`, not `name: 'Alice'` alone.
-- Always validate the output JSON in a separate parser to confirm round-trip safety.
+- Need the reverse? Pick "JSON → JS Object" to get unquoted keys and single or double quotes, whichever your code style uses.
 
 ## Try it now
 
-Open JS Object to JSON at **[https://ztools.zaions.com/js-object-to-json](https://ztools.zaions.com/js-object-to-json)** to use the tool.
+Open JS Object to JSON at <strong>[https://ztools.zaions.com/js-object-to-json](https://ztools.zaions.com/js-object-to-json)</strong> to use the tool.
 
 [Open the tool ↗](https://ztools.zaions.com/js-object-to-json)
 
 ---
 
-*Last updated: 2026-05-05 · Author: The ZTools team · [Edit this page on GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/docs/tools/data/js-object-to-json.mdx)*
+<small>Last updated: 2026-12-27 · Author: The ZTools team · [Edit this page on GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/docs/tools/data/js-object-to-json.mdx)</small>

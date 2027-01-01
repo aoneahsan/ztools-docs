@@ -1,0 +1,134 @@
+---
+id: base64-image
+title: "Base64→画像 — データ URL を PNG や JPG にデコード"
+description: "Base64 の文字列や data: URL を貼り付けて、画像をプレビューし、ダウンロード。PNG、JPG、GIF、WebP、SVG、BMP、ICO を見分けます。画像を Base64 に変えることもできます。"
+sidebar_label: "Base64→画像"
+keywords:
+  - "base64 to image"
+  - "decode base64 image"
+  - "data url to image"
+  - "base64 png decoder"
+  - "base64 jpg decoder"
+  - "free base64 decoder"
+last_update:
+  date: 2026-12-27
+  author: "ZTools チーム"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# Base64→画像
+
+Base64→画像は、Base64 でエンコードされた文字列を読み取り、見られる画像ファイル（PNG、JPG、GIF、WebP、SVG、BMP、ICO）に戻すツールです。文字列は、data: URL、HTML の属性、JSON の項目、メールのソース、開発者コンソールからコピーしたものが多いでしょう。何が埋め込まれていたのかを確かめ、手元に保存して編集やテストに使えます。ZTools の Base64→画像は、Base64 だけの文字列にも完全な data: URL にも対応し、接頭辞かデータの先頭のバイトから画像の種類を読み取り、正しい Base64 かどうかを確かめます。ダウンロードする前に、デコードした画像を種類、サイズ、縦横サイズとともに表示します。もう 1 つのモードは逆向きで、画像を Base64 に変えます。
+
+<ToolCTA href="https://ztools.zaions.com/base64-image" toolName="Base64→画像" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"Base64 とは何ですか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"バイナリデータを、印字できる 64 の文字だけを使って ASCII テキストで表す方法です。テキストしか通せない JSON、HTML、CSS、メールなどに画像を埋め込むために使われます。\"}},{\"@type\":\"Question\",\"name\":\"デコードしたファイルが壊れているのはなぜですか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"たいていは、コピーと貼り付けで文字列の一部が欠けています。改行、スペース、足りない = は自動で直りますが、失われた文字は戻せません。文字列全体をコピーし直して、もう一度試してください。\"}},{\"@type\":\"Question\",\"name\":\"data: の接頭辞は必要ですか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"接頭辞は画像の種類を示すもので、ツールはそれに従います。ない場合は先頭のバイトから種類を読み取り、よくある形式ならこれで十分です。コメントやスペースで始まる SVG は見分けられないことがあるので、「デコードのオプション」で SVG を選んでください。\"}},{\"@type\":\"Question\",\"name\":\"データはサーバーにアップロードされますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"いいえ。デコードはブラウザー内の JavaScript だけで行われます。文字列がタブの外に出ることはありません。\"}},{\"@type\":\"Question\",\"name\":\"どれくらい長い入力まで使えますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"デコードに決まった上限はなく、数メガバイトの文字列でも使えます。800 万文字を超えると、「プレビューを表示」を押すまでプレビューは出ません。逆向きでは、画像は 15 MB までです。\"}},{\"@type\":\"Question\",\"name\":\"ここで画像を Base64 にすることもできますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"はい。上で「画像 → Base64」に切り替えて、画像を追加してください。データ URL、Base64 だけの文字列、CSS の背景の行、HTML の img タグをコピーできます。\"}}]}"}</script>
+</head>
+
+## 使いどころ
+
+### HTML や CSS に埋め込まれた画像を調べる
+
+HTTP リクエストを減らすために、ヒーロー画像を data: URL で埋め込むサイトがあります。文字列をコピーしてここでデコードし、元の PNG を保存して編集や差し替えに使いましょう。
+
+### メールのソースから添付ファイルを取り出す
+
+メールのソースでは、添付ファイルが Base64 のかたまりになっています。メールソフトで開けないときは、それを貼り付ければ元の画像を取り戻せます。
+
+### API の応答をデバッグする
+
+生成したグラフや QR コードを Base64 で返す API があります。次の処理に組み込む前に、手元でデコードして画像が正しいか確かめましょう。
+
+### PDF から署名や印影を取り出す
+
+PDF のツールには、埋め込まれた画像を Base64 で書き出すものがあります。文字列をデコードし、目的の画像かどうかを確かめて保存します。
+
+## 仕組み
+
+1. <strong>Base64 の文字列を貼り付ける</strong>：Base64 だけの文字列でも、完全な data: URL（data:image/png;base64,...）でもかまいません。スペースと改行は自動で取り除かれます。
+2. <strong>形式を自動で見分ける</strong>：種類は、data: の接頭辞か、画像の先頭のバイトから読み取ります。PNG、JPG、GIF、WebP、SVG、BMP、ICO、TIFF に対応しています。「デコードのオプション」で自分で指定することもできます。
+3. <strong>検証する</strong>：末尾に足りない = は自動で補います。ほかの文字が混ざっていたり、正しい Base64 でなかったりするときは、壊れたファイルを渡さずに、そのことを伝えます。
+4. <strong>プレビューを表示する</strong>：プレビューには、画像と、その種類、おおよそのサイズ、縦横サイズが表示されます。文字列がとても長いときは、「プレビューを表示」を押してください。
+5. <strong>デコードしたファイルをダウンロードする</strong>：「画像をダウンロード」を押します。ファイル名は image に種類に合う拡張子が付いて、image.png のようになります。
+
+## 例
+
+<p><strong>入力：</strong> <bdi lang="en" dir="ltr" translate="no">{"iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAAC0lEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg=="}</bdi></p>
+
+<p><strong>出力：</strong> <bdi lang="en" dir="ltr" translate="no">{"image/png, 96 chars, 70 B, 1 × 1 px, saved as image.png"}</bdi></p>
+
+---
+
+<p><strong>入力：</strong> <bdi lang="en" dir="ltr" translate="no">{"Raw Base64 of a JPG without prefix"}</bdi></p>
+
+<p><strong>出力：</strong> <bdi lang="en" dir="ltr" translate="no">{"image.jpg, with the format read from the first bytes"}</bdi></p>
+
+---
+
+<p><strong>入力：</strong> <bdi lang="en" dir="ltr" translate="no">{"A string with a stray character, such as # in the middle"}</bdi></p>
+
+<p><strong>出力：</strong> <bdi lang="en" dir="ltr" translate="no">{"That is not valid Base64. Check for stray characters or an incomplete string."}</bdi></p>
+
+## よくある質問
+
+<details>
+<summary><strong>Base64 とは何ですか？</strong></summary>
+
+バイナリデータを、印字できる 64 の文字だけを使って ASCII テキストで表す方法です。テキストしか通せない JSON、HTML、CSS、メールなどに画像を埋め込むために使われます。
+
+</details>
+
+<details>
+<summary><strong>デコードしたファイルが壊れているのはなぜですか？</strong></summary>
+
+たいていは、コピーと貼り付けで文字列の一部が欠けています。改行、スペース、足りない = は自動で直りますが、失われた文字は戻せません。文字列全体をコピーし直して、もう一度試してください。
+
+</details>
+
+<details>
+<summary><strong>data: の接頭辞は必要ですか？</strong></summary>
+
+接頭辞は画像の種類を示すもので、ツールはそれに従います。ない場合は先頭のバイトから種類を読み取り、よくある形式ならこれで十分です。コメントやスペースで始まる SVG は見分けられないことがあるので、「デコードのオプション」で SVG を選んでください。
+
+</details>
+
+<details>
+<summary><strong>データはサーバーにアップロードされますか？</strong></summary>
+
+いいえ。デコードはブラウザー内の JavaScript だけで行われます。文字列がタブの外に出ることはありません。
+
+</details>
+
+<details>
+<summary><strong>どれくらい長い入力まで使えますか？</strong></summary>
+
+デコードに決まった上限はなく、数メガバイトの文字列でも使えます。800 万文字を超えると、「プレビューを表示」を押すまでプレビューは出ません。逆向きでは、画像は 15 MB までです。
+
+</details>
+
+<details>
+<summary><strong>ここで画像を Base64 にすることもできますか？</strong></summary>
+
+はい。上で「画像 → Base64」に切り替えて、画像を追加してください。データ URL、Base64 だけの文字列、CSS の背景の行、HTML の img タグをコピーできます。
+
+</details>
+
+## ヒント
+
+- JSON から貼り付けるとき、前後の引用符はそのままでかまいませんが、スラッシュの前のバックスラッシュは取り除きましょう。
+- 折り返された Base64（76 文字ごと）も問題なくデコードできます。改行は先に取り除かれます。
+- CSS の data: URL がとても大きいときは、本物のファイルに分けることを検討しましょう。大きな data: URL は、キャッシュの効きと解析の速さを損ないます。
+- SVG の Base64 は、デコードしたらテキストエディターで開いてみましょう。SVG は XML なので、そのまま読めます。
+- 1 バイトの違いも許されないときは、ダウンロードしたファイルのチェックサムを、別のツールで元のファイルと比べましょう。ここに表示されるサイズは簡単な目安です。
+
+## 今すぐ試す
+
+<strong>[https://ztools.zaions.com/ja/base64-image](https://ztools.zaions.com/ja/base64-image)</strong>でBase64→画像を開いて使います。
+
+[ツールを開く ↗](https://ztools.zaions.com/ja/base64-image)
+
+---
+
+<small>最終更新：2026-12-27 · 執筆：ZTools チーム · [このページを GitHub で編集](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/ja/docusaurus-plugin-content-docs/current/tools/image/base64-image.mdx)</small>

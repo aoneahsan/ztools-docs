@@ -1,7 +1,7 @@
 ---
 id: csv-column-mapper
 title: "CSV Column Mapper — Rename, Reorder & Drop Columns (Free)"
-description: "Map CSV columns to a new schema. Rename, reorder, drop, and add columns for an import or ETL job. Set a default for columns your new system expects."
+description: "Map CSV columns to a new layout. Rename headers, reorder by drag and drop, and leave out the columns you do not need before an import. Runs in your browser."
 sidebar_label: "CSV Column Mapper"
 keywords:
   - "csv column mapper"
@@ -11,15 +11,15 @@ keywords:
   - "csv schema mapper"
   - "free csv mapping tool"
 last_update:
-  date: 2026-05-05
-  author: The ZTools team
+  date: 2026-12-26
+  author: "The ZTools team"
 ---
 
 import ToolCTA from '@site/src/components/ToolCTA';
 
 # CSV Column Mapper
 
-A CSV column mapper lets you transform the column structure of a CSV — renaming columns, reordering them, dropping unused ones, and adding new constant-value columns — so you can prepare an export for a destination system that expects a specific schema without writing custom ETL code. The ZTools CSV Column Mapper offers a drag-and-drop UI for ordering, an inline rename for headers, dropdown filters for keeping/dropping columns, optional default values for added columns, and a live preview that shows how the mapped CSV will look.
+A CSV column mapper lets you change the columns of a CSV, by renaming them, putting them in another order and dropping the ones you do not need, so an export fits a system that expects a specific layout, without a script. The ZTools CSV Column Mapper lists every column of the CSV you paste. Drag a column by its handle or use the Up and Down buttons to move it, type a new header name, or switch it off to leave it out. The remapped CSV appears below as you work, ready to copy or download.
 
 <ToolCTA href="https://ztools.zaions.com/tools/csv-column-mapper" toolName="CSV Column Mapper" kind="browser" />
 
@@ -33,90 +33,96 @@ Vendor sends columns [VendorID, ProductName, MSRP]. You import [sku, title, pric
 
 Internal CSV has 30 columns; you only want to share 8 with a partner. Drop columns, rename remaining for clarity, send.
 
-### Adding required columns with default values
+### Matching the headers of a database table
 
-Destination expects a "source" column on every row. Add it with default value "vendor_x" — every row gets it without touching the rest of the data.
+The import tool matches by header name and your table uses first_name, not "First Name". Rename the headers here, with every value left exactly as it was.
 
 ### Reordering for tools that depend on column position
 
-Some imports map by column position, not name. Drag columns into the right order before exporting — saves a "wrong column got mapped" debugging session.
+Some imports go by column position, not name. Put the columns in the right order before exporting, and no value ends up in the wrong field.
 
 ## How it works
 
-1. **Paste or upload the CSV** — Headers detected automatically. The mapper shows each column with its current name and a sample value.
-2. **Pick the destination schema** — Toggle each column: keep, drop, or rename. Drag rows to reorder columns.
-3. **Add new columns with defaults** — Click "Add column", give it a name and a default value. Optionally compute from existing columns (concat, default-if-empty).
-4. **Live preview the mapped CSV** — See the transformed first 10 rows in the preview pane. Catches mapping mistakes before exporting the full dataset.
-5. **Export the mapped CSV** — Download or copy. Original CSV is preserved in case you want to re-map differently.
+1. <strong>Paste the CSV</strong> — The first row is read as the headers, and the delimiter is detected. Each column then gets its own line, with its original name.
+2. <strong>Keep, drop and rename</strong> — The switch on each line includes or excludes that column. Type in the name field to rename it. "Include all" and "Exclude all" help when you want only a few out of many.
+3. <strong>Put the columns in order</strong> — Drag the handle on a desktop, or use the Up and Down buttons, which also work on a phone and with the keyboard. "Reset" brings back the original columns.
+4. <strong>Live preview the mapped CSV</strong> — The remapped CSV updates with every change. A "Heads up" note warns about duplicate or blank header names and rows with a different number of columns.
+5. <strong>Export the mapped CSV</strong> — Copy it or download mapped-columns.csv. It uses the delimiter of the input. Your original text stays in the box above.
 
 ## Examples
 
-**Input:** Source: vendor_id,product,msrp
+<strong>Input:</strong>
 
-**Output:** Mapped: sku,title,price (3 columns renamed, no changes to data).
+<pre className="typedSample">{"vendor_id,product,msrp\nA1,Pen,2.50"}</pre>
 
----
+<strong>Output:</strong>
 
-**Input:** Source: 30 columns, want 8
-
-**Output:** Drop 22 columns; output has only the 8 chosen, in the order you specified.
+<pre className="typedSample">{"sku,title,price\nA1,Pen,2.50"}</pre>
 
 ---
 
-**Input:** Add a constant "source"="acme" column
+<strong>Input:</strong> Source: 30 columns, want 8
 
-**Output:** Every output row gets source=acme. New column added at the position you chose.
+<strong>Output:</strong> "Exclude all", then switch on the 8 you need. The output has only those, in the order you put them.
+
+---
+
+<strong>Input:</strong> Columns a,b,c with b switched off and c moved to the top
+
+<strong>Output:</strong>
+
+<pre className="typedSample">{"From\na,b,c\n1,2,3\nyou get\nc,a\n3,1"}</pre>
 
 ## Frequently asked questions
 
 <details>
-<summary>**Will the mapper modify my source CSV?**</summary>
+<summary><strong>Will the mapper modify my source CSV?</strong></summary>
 
-No — the original is preserved. The mapper produces a new mapped CSV; you can re-map with different settings without losing the source.
-
-</details>
-
-<details>
-<summary>**Can it merge columns or compute new values?**</summary>
-
-Limited support: concat (combine two columns into one), default-if-empty (fill blanks with a literal). For complex transformations, use a spreadsheet or scripting tool.
+No. The text you pasted stays as it is, and the mapped CSV is a separate result. Change the mapping as often as you like.
 
 </details>
 
 <details>
-<summary>**What if my source CSV has duplicate column names?**</summary>
+<summary><strong>Can it merge columns or compute new values?</strong></summary>
 
-Duplicates are flagged. The mapper auto-suffixes them (col, col_2) so each is uniquely addressable. Rename to your destination scheme before exporting.
+No. It renames, reorders and leaves out columns; it does not add columns, join them or fill in blanks. Use a spreadsheet for that, before or after mapping.
 
 </details>
 
 <details>
-<summary>**Does it preserve the data type of values?**</summary>
+<summary><strong>What if my source CSV has duplicate column names?</strong></summary>
+
+Each column has its own line, so you can rename, move or drop either one. If two included columns still share a name, a warning lists it; rename one before you export.
+
+</details>
+
+<details>
+<summary><strong>Does it preserve the data type of values?</strong></summary>
 
 CSV is plain text; there are no native types. Values pass through unchanged. If your destination expects numeric values, ensure your source values look numeric (no thousands separators, decimal-separator consistent).
 
 </details>
 
 <details>
-<summary>**Can I save a mapping for re-use?**</summary>
+<summary><strong>Can I save a mapping for re-use?</strong></summary>
 
-Save as a JSON template (export from the mapper, import next time). Useful when you receive vendor CSVs with consistent shapes monthly.
+Not as a file. While the page is open, the mapping stays if you replace the text in the box with another CSV that has exactly the same header row. Closing the page or clearing the box resets it.
 
 </details>
 
 ## Tips
 
-- Always preview before exporting — column-mapping mistakes silently produce wrong output.
-- Save a JSON mapping template for recurring imports; replays the same transformation in seconds.
+- Look over the first lines of the output before exporting; a wrong column order gives no error, only wrong data.
+- Several files with the same headers? Set the mapping once, then select all the text in the box and paste the next file over it.
 - For one-time complex transforms, a spreadsheet may be faster than fighting with column-mapping rules.
-- Drop unused columns to reduce file size and reviewer cognitive load — smaller CSVs are easier to review.
+- Drop unused columns to make the file smaller and easier to review.
 
 ## Try it now
 
-Open CSV Column Mapper at **[https://ztools.zaions.com/tools/csv-column-mapper](https://ztools.zaions.com/tools/csv-column-mapper)** to use the tool.
+Open CSV Column Mapper at <strong>[https://ztools.zaions.com/tools/csv-column-mapper](https://ztools.zaions.com/tools/csv-column-mapper)</strong> to use the tool.
 
 [Open the tool ↗](https://ztools.zaions.com/tools/csv-column-mapper)
 
 ---
 
-*Last updated: 2026-05-05 · Author: The ZTools team · [Edit this page on GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/docs/tools/data/csv-column-mapper.mdx)*
+<small>Last updated: 2026-12-26 · Author: The ZTools team · [Edit this page on GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/docs/tools/data/csv-column-mapper.mdx)</small>

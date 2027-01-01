@@ -1,0 +1,123 @@
+---
+id: css-specificity
+title: "CSS 詳細度の計算 — ブラウザーで使える無料ツール"
+description: "CSS セレクターの詳細度（a, b, c）を計算し、どのルールが勝つかを比べます。2 つ以上をカンマで区切って入力すると、スタイルが効かない理由がわかります。"
+sidebar_label: "CSS 詳細度の計算"
+keywords:
+  - "css specificity calculator"
+  - "compare css selectors specificity"
+  - "css cascade tool"
+  - "css selector weight"
+  - "css specificity tuple"
+last_update:
+  date: 2026-12-26
+  author: "ZTools チーム"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# CSS 詳細度の計算
+
+CSS の詳細度は、同じ要素に複数のセレクターが当てはまるとき、どのルールが勝つかを決めるものです。詳細度は 3 つの数の組（a, b, c）で、a は ID セレクター、b はクラス、属性、疑似クラスのセレクター、c は要素と疑似要素のセレクターの数です。左から順に比べ、同じなら、後に書いたルールが勝ちます。よく（1, 0, 0, 0）と書かれるインラインスタイルはどのセレクターにも勝ち、!important は通常の宣言に勝ちます。ZTools の「CSS 詳細度の計算」は、セレクターを解析して数の組を表示します。いくつかをカンマで区切って入力すると、最も詳細度の高いものに印が付きます。
+
+<ToolCTA href="https://ztools.zaions.com/css-specificity-calculator" toolName="CSS 詳細度の計算" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"!important はどう関わりますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"!important は、宣言をカスケードの上の段階に引き上げます。その段階の中では、やはり詳細度で決まります。このツールが計算するのはセレクターだけなので、!important とインラインスタイルは自分で考えに入れてください。\"}},{\"@type\":\"Question\",\"name\":\":is() と :where() はどう数えますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\":is()、:not()、:has() は、引数の中で最も高い詳細度になります。:where() は、いつも（0, 0, 0）です。そのために作られたものだからです。\"}},{\"@type\":\"Question\",\"name\":\"疑似要素と疑似クラスはどう違いますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"疑似クラス（:hover、:focus）は、クラス（b）として数えます。疑似要素（::before、::after）は、要素（c）として数えます。\"}},{\"@type\":\"Question\",\"name\":\"プライバシーは守られますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"すべてブラウザー内で動作します。\"}}]}"}</script>
+</head>
+
+## 使いどころ
+
+### 効かない CSS ルールを調べる
+
+「color: red のルールが効かない」。自分のセレクターと、ブラウザーのスタイルのパネルにあるセレクターを、カンマで区切って貼り付けましょう。相手に「最も詳細度が高い」と付いたら、それが理由です。
+
+### 詳細度の高すぎるセレクターを直す
+
+#main .nav .item.active a は（1, 3, 1）です。.nav__link--active に直すと（0, 1, 0）になり、あとで上書きしやすくなります。
+
+### CSS のカスケードを教える
+
+「詳細度の争い」を、具体的な数で見せましょう。言葉だけの説明より、数の組を見せるほうがよく伝わります。
+
+### 要らない !important を避ける
+
+!important を付ける前に、自分のセレクターと、それに勝っているセレクターを比べましょう。クラスを 1 つ足せば足りることがよくあります。
+
+## 仕組み
+
+1. <strong>セレクターを入力する</strong>：有効な CSS セレクターなら何でもかまいません：.foo、#bar、div、.a .b &gt; .c、[data-x]、:hover、::before。
+2. <strong>解析される</strong>：css-tree のパーサーがセレクターを読み、ID（a）、クラス、属性、疑似クラス（b）、要素と疑似要素（c）を数えます。
+3. <strong>数の組を見る</strong>：（a, b, c）の形で表示され、左から順に比べます。セレクターが 1 つなら、どの部分がどの数に入るかが色でわかります。
+4. <strong>いくつものセレクターを比べる</strong>：カンマで区切ります。1 つずつ別の行に並び、勝ったものに「最も詳細度が高い」と付きます。同点なら、そう表示されます。そのときは、CSS で後に書いたルールが勝ちます。
+
+## 例
+
+<p><strong>入力：</strong> <bdi lang="en" dir="ltr" translate="no">{".button"}</bdi></p>
+
+<p><strong>出力：</strong> <bdi lang="en" dir="ltr" translate="no">{"Specificity: (0, 1, 0)."}</bdi></p>
+
+---
+
+<p><strong>入力：</strong> <bdi lang="en" dir="ltr" translate="no">{"#main .nav .item.active a"}</bdi></p>
+
+<p><strong>出力：</strong> <bdi lang="en" dir="ltr" translate="no">{"(1, 3, 1) — 1 ID, 3 classes, 1 element."}</bdi></p>
+
+---
+
+<p><strong>入力：</strong> <bdi lang="en" dir="ltr" translate="no">{"a.link, .button"}</bdi></p>
+
+<p><strong>出力：</strong> <bdi lang="en" dir="ltr" translate="no">{"a.link is (0, 1, 1). .button is (0, 1, 0). The first two numbers tie, so the extra element makes a.link the most specific."}</bdi></p>
+
+---
+
+<p><strong>入力：</strong> <bdi lang="en" dir="ltr" translate="no">{":is(#main, .sidebar) .btn"}</bdi></p>
+
+<p><strong>出力：</strong> <bdi lang="en" dir="ltr" translate="no">{"(1, 1, 0). :is() counts as its strongest argument, here the ID, even when the element matched through .sidebar."}</bdi></p>
+
+## よくある質問
+
+<details>
+<summary><strong>!important はどう関わりますか？</strong></summary>
+
+!important は、宣言をカスケードの上の段階に引き上げます。その段階の中では、やはり詳細度で決まります。このツールが計算するのはセレクターだけなので、!important とインラインスタイルは自分で考えに入れてください。
+
+</details>
+
+<details>
+<summary><strong>:is() と :where() はどう数えますか？</strong></summary>
+
+:is()、:not()、:has() は、引数の中で最も高い詳細度になります。:where() は、いつも（0, 0, 0）です。そのために作られたものだからです。
+
+</details>
+
+<details>
+<summary><strong>疑似要素と疑似クラスはどう違いますか？</strong></summary>
+
+疑似クラス（:hover、:focus）は、クラス（b）として数えます。疑似要素（::before、::after）は、要素（c）として数えます。
+
+</details>
+
+<details>
+<summary><strong>プライバシーは守られますか？</strong></summary>
+
+すべてブラウザー内で動作します。
+
+</details>
+
+## ヒント
+
+- （0, 1, 0）、つまりクラスセレクターだけを目指しましょう。ID は、本当に 1 つしかない要素だけに使います。
+- 自分のルールが負けたら、クラスを 1 つ足すか、相手のセレクターを簡単にしましょう。!important は最後の手段です。
+- ユーティリティを使う CSS（Tailwind）では、ほとんどのユーティリティが（0, 1, 0）で、hover: のようなバリアントを付けると 1 つ増えます。同じ詳細度なら、スタイルシートの順番で決まります。
+- 「詳細度なし」で包みたいときは、:where() が頼りになります。
+
+## 今すぐ試す
+
+<strong>[https://ztools.zaions.com/ja/css-specificity-calculator](https://ztools.zaions.com/ja/css-specificity-calculator)</strong>でCSS 詳細度の計算を開いて使います。
+
+[ツールを開く ↗](https://ztools.zaions.com/ja/css-specificity-calculator)
+
+---
+
+<small>最終更新：2026-12-26 · 執筆：ZTools チーム · [このページを GitHub で編集](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/ja/docusaurus-plugin-content-docs/current/tools/data/css-specificity.mdx)</small>

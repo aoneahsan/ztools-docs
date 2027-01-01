@@ -11,15 +11,15 @@ keywords:
   - "free ip parser"
   - "log ip extractor"
 last_update:
-  date: 2026-05-05
-  author: The ZTools team
+  date: 2026-12-27
+  author: "The ZTools team"
 ---
 
 import ToolCTA from '@site/src/components/ToolCTA';
 
 # IP Address Extractor
 
-An IP address extractor scans text — server logs, firewall reports, packet dumps, support tickets — and pulls out every valid IPv4 (e.g. 192.168.1.1) and IPv6 address (e.g. 2001:db8::1), validating each against the address format and deduplicating the result. The ZTools IP Address Extractor runs entirely in the browser, supports both protocol versions, drops obvious non-IPs (invalid octets, malformed IPv6), and exports a clean list for use in firewalls, allow / deny lists, geo-IP lookup, or incident response.
+An IP address extractor scans text — server logs, firewall reports, packet dumps, support tickets — and pulls out valid IPv4 (e.g. 192.168.1.1) and IPv6 addresses (e.g. 2001:db8:0:0:0:0:0:1), validating each against the address format and deduplicating the result. The ZTools IP Address Extractor runs entirely in the browser, supports both protocol versions, drops addresses with impossible octets, labels each one as public, private, loopback and so on, and exports a clean list for use in firewalls, allow / deny lists, geo-IP lookup, or incident response.
 
 <ToolCTA href="https://ztools.zaions.com/ip-address-extractor" toolName="IP Address Extractor" kind="browser" />
 
@@ -27,7 +27,7 @@ An IP address extractor scans text — server logs, firewall reports, packet dum
 
 ### Log analysis
 
-Paste a 10MB nginx access log; extractor pulls every client IP. Feed list into geo-IP lookup or rate-limiting rules.
+Load an nginx access log of up to 15 MB; extractor pulls every IPv4 address in it. Feed the list into geo-IP lookup or rate-limiting rules.
 
 ### Incident response
 
@@ -39,73 +39,73 @@ List of trusted IPs scattered across a config doc. Extract once, format as iptab
 
 ### Traffic-source audit
 
-Application logs with embedded IPs. Extract + group by /24 subnet to identify large source clusters or potential abuse.
+Application logs with embedded IPs. Extract, then sort numerically, so addresses from the same subnet sit next to each other and large source clusters stand out.
 
 ## How it works
 
-1. **Paste source text** — Logs, configs, JSON dumps. No size limit other than browser memory.
-2. **Match IPv4 pattern** — Four octets 0-255 separated by dots. Strict octet validation drops "999.999.999.999" and similar garbage.
-3. **Match IPv6 pattern** — 8 hex groups separated by colons; supports compressed (::) and embedded IPv4 (::ffff:1.2.3.4) forms.
-4. **Deduplicate + sort** — Exact dedup; optional: numeric sort (groups identical /24 subnets together).
-5. **Export** — Plain list or CSV with version column (v4/v6) and frequency count.
+1. <strong>Paste source text</strong> — Logs, configs, JSON dumps, pasted or loaded from a text file of up to 15 MB.
+2. <strong>Match IPv4 pattern</strong> — Four octets 0-255 separated by dots. Strict octet validation drops "999.999.999.999" and similar garbage.
+3. <strong>Match IPv6 pattern</strong> — Addresses written in full, 8 hex groups separated by colons, and shortened ones such as 2001:db8::1 and ::1 are both read whole.
+4. <strong>Deduplicate + sort</strong> — Exact dedup; an optional numeric sort puts 10.0.0.2 before 10.0.0.10. You can also show only IPv4, only IPv6, only public or only non-public addresses.
+5. <strong>Export</strong> — Plain list, JSON, or CSV with version, scope (public, private and so on) and IPv4 class.
 
 ## Examples
 
-**Input:** nginx log: "192.168.1.1 - - [date] GET /…"
+<strong>Input:</strong> nginx log: "192.168.1.1 - - [date] GET /…"
 
-**Output:** 192.168.1.1
-
----
-
-**Input:** Mixed: "Client 10.0.0.1, server 2001:db8::1, fail 999.1.1.1"
-
-**Output:** 10.0.0.1, 2001:db8::1 (the 999. address rejected by octet validation)
+<strong>Output:</strong> 192.168.1.1
 
 ---
 
-**Input:** Frequency analysis on 10k log lines
+<strong>Input:</strong> Mixed: "Client 10.0.0.1, server 2001:db8:0:0:0:0:0:1, fail 999.1.1.1"
 
-**Output:** Top 10 IPs sorted by request count.
+<strong>Output:</strong> 10.0.0.1, 2001:db8:0:0:0:0:0:1 (the 999. address rejected by octet validation)
+
+---
+
+<strong>Input:</strong> 10k log lines from a web server
+
+<strong>Output:</strong> Each address once, with badges counting IPv4, IPv6, public and non-public.
 
 ## Frequently asked questions
 
 <details>
-<summary>**Does it handle IPv6 compressed notation?**</summary>
+<summary><strong>Does it handle IPv6 compressed notation?</strong></summary>
 
-Yes — "::1", "fe80::", "2001:db8:0:0:0:0:0:1" all parse correctly. Output is normalised to standard form unless raw mode requested.
-
-</details>
-
-<details>
-<summary>**What about CIDR blocks (10.0.0.0/24)?**</summary>
-
-Optional CIDR mode extracts both the IP and prefix length. Default extracts only the IP portion.
+Yes. fe80::1ff:fe23:4567:890a and ::1 are read whole and listed as they are written. The same address written once in full and once shortened counts as two entries, so check for that before you count.
 
 </details>
 
 <details>
-<summary>**Why are some "valid-looking" IPs dropped?**</summary>
+<summary><strong>What about CIDR blocks (10.0.0.0/24)?</strong></summary>
 
-Octet validation: each must be 0-255. "256.1.1.1" is rejected. Heuristics also drop version strings (1.2.3.4 inside "version 1.2.3.4 build 5") if explicit context is detected.
+Only the address is extracted: 10.0.0.0/24 gives 10.0.0.0, without the prefix length.
 
 </details>
 
 <details>
-<summary>**Can I extract MAC addresses?**</summary>
+<summary><strong>Why are some "valid-looking" IPs dropped?</strong></summary>
+
+Octet validation: each must be 0-255. "256.1.1.1" is rejected. The reverse also happens: a four-part version number such as 1.2.3.4 looks like an address and is listed.
+
+</details>
+
+<details>
+<summary><strong>Can I extract MAC addresses?</strong></summary>
 
 No — different format. Use a regex or a dedicated MAC-extractor tool. (MAC = 00:1A:2B:3C:4D:5E hex pattern.)
 
 </details>
 
 <details>
-<summary>**Is the input uploaded?**</summary>
+<summary><strong>Is the input uploaded?</strong></summary>
 
 No — client-side only. Logs may contain sensitive info; tool processes locally.
 
 </details>
 
 <details>
-<summary>**Should I trust the extracted list?**</summary>
+<summary><strong>Should I trust the extracted list?</strong></summary>
 
 Always validate before acting (block, allow, charge). Logs can contain spoofed IPs; geo-IP lookups beat raw extraction for accuracy.
 
@@ -113,18 +113,18 @@ Always validate before acting (block, allow, charge). Logs can contain spoofed I
 
 ## Tips
 
-- Sort by /24 prefix to spot subnet-level patterns (a single source spreading across many client IPs).
+- Sort numerically to spot subnet-level patterns (many addresses from one range).
 - For abuse / fraud analysis, combine with geo-IP and threat-intel lookups — raw IPs alone are limited.
-- Strip private (RFC1918) ranges if extracting from external-traffic logs to focus on real internet sources.
-- Use frequency counts to spot top talkers; then drill into their full requests, not just IP.
+- Set the scope filter to "Public" when you work on external-traffic logs, to focus on real internet sources.
+- To find the busiest addresses, turn off "Remove duplicates", download the CSV and count the repeats in a spreadsheet.
 - Be careful before adding IPs to deny lists — false positives lock out legitimate users behind shared NAT or proxies.
 
 ## Try it now
 
-Open IP Address Extractor at **[https://ztools.zaions.com/ip-address-extractor](https://ztools.zaions.com/ip-address-extractor)** to use the tool.
+Open IP Address Extractor at <strong>[https://ztools.zaions.com/ip-address-extractor](https://ztools.zaions.com/ip-address-extractor)</strong> to use the tool.
 
 [Open the tool ↗](https://ztools.zaions.com/ip-address-extractor)
 
 ---
 
-*Last updated: 2026-05-05 · Author: The ZTools team · [Edit this page on GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/docs/tools/extractor/ip-address-extractor.mdx)*
+<small>Last updated: 2026-12-27 · Author: The ZTools team · [Edit this page on GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/docs/tools/extractor/ip-address-extractor.mdx)</small>

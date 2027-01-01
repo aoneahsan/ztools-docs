@@ -1,0 +1,128 @@
+---
+id: json-schema-generator
+title: "Générateur de JSON Schema : un schéma tiré de vos données"
+description: "Générez un JSON Schema à partir de n’importe quel échantillon JSON. Déduit types, champs obligatoires et formats comme email et date. Draft 7, 2020-12 et Draft 4."
+sidebar_label: "Générateur de JSON Schema"
+keywords:
+  - "json schema generator"
+  - "infer json schema"
+  - "json to schema"
+  - "json schema draft 2020-12"
+  - "json schema from sample"
+  - "free json schema tool"
+  - "json to json schema"
+last_update:
+  date: 2026-12-27
+  author: "L’équipe ZTools"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# Générateur de JSON Schema
+
+Un générateur de JSON Schema analyse un échantillon JSON et écrit le document JSON Schema correspondant : une description formelle de la forme des données, utile pour valider à l’exécution, documenter une API ou générer du code. Celui de ZTools déduit les types, les champs obligatoires ou facultatifs (une clé absente de certains objets d’un tableau est facultative) et les formats (`date-time`, `date`, `email`, `uuid`, `uri` et adresses IP, d’après le texte lui-même). Le résultat peut être marqué Draft 7 (par défaut), Draft 2020-12 (la plus récente) ou Draft 4 (ancienne).
+
+<ToolCTA href="https://ztools.zaions.com/tools/json-schema-generator" toolName="Générateur de JSON Schema" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"Comment l’outil décide-t-il quels champs sont obligatoires ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Une clé est obligatoire quand tous les objets d’un même tableau la contiennent. Pour un objet seul, cela veut dire toutes ses clés ; collez donc un tableau d’enregistrements si certains champs sont facultatifs. Une clé dont la valeur est null compte quand même comme présente.\"}},{\"@type\":\"Question\",\"name\":\"Quelle est la différence entre les versions de JSON Schema ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Draft 4 est ancienne (2013) ; Draft 7 (2018) marche dans la plupart des validateurs, dont Ajv ; Draft 2020-12 est la version actuelle, celle d’OpenAPI 3.1. Les schémas créés ici utilisent des mots-clés de base qui ont le même sens dans les trois ; choisissez donc la version qu’attend votre validateur.\"}},{\"@type\":\"Question\",\"name\":\"Puis-je valider des données avec le schéma généré ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Oui : donnez-le à Ajv (Node.js / navigateur), à jsonschema en Python, à xeipuuv/gojsonschema en Go, ou à tout autre validateur JSON Schema. Dans Ajv, ajoutez le paquet ajv-formats pour que format soit vérifié.\"}},{\"@type\":\"Question\",\"name\":\"Gère-t-il les objets et tableaux imbriqués ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Oui, à tous les niveaux. Un objet imbriqué donne un bloc properties imbriqué ; un tableau donne une seule définition items, fusion de tous ses éléments. Un tableau vide donne items: {}, qui accepte tout.\"}},{\"@type\":\"Question\",\"name\":\"Et si une valeur a plusieurs types ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Les types sont listés ensemble. [1, \\\"a\\\", true] donne \\\"type\\\": [\\\"string\\\", \\\"integer\\\", \\\"boolean\\\"], et un champ parfois null donne [\\\"integer\\\", \\\"null\\\"]. L’outil n’écrit pas anyOf, oneOf ni enum.\"}},{\"@type\":\"Question\",\"name\":\"Le schéma repère-t-il tous les problèmes à l’exécution ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Il repère les erreurs de forme et de type, mais pas les contraintes de sens (par ex. « ce nombre doit être positif », « cette chaîne doit faire ≤ 50 caractères »). Ajoutez-les à la main après la génération.\"}}]}"}</script>
+</head>
+
+## Cas d’utilisation
+
+### Générer un schéma pour valider des réponses d’API à l’exécution
+
+Collez une réponse type, obtenez un JSON Schema et branchez-le sur un validateur comme Ajv. Quand l’API change de forme, vous avez une erreur de validation claire au lieu d’un bug étrange trois écrans plus loin.
+
+### Écrire une spécification OpenAPI pour une API existante
+
+OpenAPI 3.1 utilise JSON Schema 2020-12 pour la forme des requêtes et des réponses. Générez un schéma à partir de données types, retirez la ligne `$schema` et placez-le sous `components`. OpenAPI 3.0 a son propre dialecte ; une liste de types comme `["string", "null"]` doit y devenir `nullable: true`.
+
+### Documenter un format de fichier JSON complexe
+
+Un JSON Schema bien nommé est la documentation la plus précise d’un format de fichier JSON. Générez-le à partir d’un exemple réel, affinez les descriptions et publiez-le comme spécification : lisible par des humains comme par des outils.
+
+### Générer du code : des clients typés dans tous les langages
+
+JSON Schema est le format d’entrée de `quicktype` (TypeScript, Go, Java, C#, Python, Rust, ...). Générez le schéma ici et lancez quicktype pour obtenir des clients typés dans chaque langage de votre équipe.
+
+## Comment ça marche
+
+1. <strong>Collez un échantillon JSON</strong> : Une seule valeur JSON. Pour lui donner plusieurs enregistrements, placez-les dans un tableau : c’est ainsi qu’il apprend quels champs sont facultatifs. Les erreurs indiquent la ligne et la colonne.
+2. <strong>Choisissez la version (draft)</strong> : Draft 7 (par défaut), 2020-12 (la plus récente) ou Draft 4 (ancienne). Cela change la ligne `$schema` ; les mots-clés restent les mêmes, sauf que Draft 4 n’a pas `examples` et n’en reçoit pas.
+3. <strong>Réglez les options</strong> : Dans Paramètres avancés : lister les champs obligatoires et détecter les formats de chaîne (actifs tous les deux), fermer les objets avec `additionalProperties: false`, ajouter les valeurs de l’échantillon dans `examples`, ou écrire le schéma sur une seule ligne.
+4. <strong>Lisez le schéma pendant la saisie</strong> : L’outil parcourt le JSON et donne un type à chaque valeur. Les nombres entiers deviennent `integer`, les autres `number`. Les éléments d’un tableau sont fondus en un seul schéma `items`.
+5. <strong>Relisez et affinez</strong> : Copiez le schéma ou téléchargez-le sous `schema.json`, puis ajoutez `title` et `description` à la main si des gens doivent le lire.
+
+## Exemples
+
+<p><strong>Saisie :</strong> <bdi lang="en" dir="ltr" translate="no">{"{ \"id\": 1, \"name\": \"Ahsan\", \"email\": \"a@b.com\" }"}</bdi></p>
+
+<p><strong>Résultat :</strong> <bdi lang="en" dir="ltr" translate="no">{"{\"$schema\":\"http://json-schema.org/draft-07/schema#\",\"type\":\"object\",\"properties\":{\"id\":{\"type\":\"integer\"},\"name\":{\"type\":\"string\"},\"email\":{\"type\":\"string\",\"format\":\"email\"}},\"required\":[\"id\",\"name\",\"email\"]}"}</bdi></p>
+
+---
+
+<p><strong>Saisie :</strong> <bdi lang="en" dir="ltr" translate="no">{"[{\"x\":1,\"y\":2}, {\"x\":3}]"}</bdi></p>
+
+<p><strong>Résultat :</strong> <bdi lang="en" dir="ltr" translate="no">{"{\"$schema\":\"http://json-schema.org/draft-07/schema#\",\"type\":\"array\",\"items\":{\"type\":\"object\",\"properties\":{\"x\":{\"type\":\"integer\"},\"y\":{\"type\":\"integer\"}},\"required\":[\"x\"]}}"}</bdi></p>
+
+## Questions fréquentes
+
+<details>
+<summary><strong>Comment l’outil décide-t-il quels champs sont obligatoires ?</strong></summary>
+
+Une clé est obligatoire quand tous les objets d’un même tableau la contiennent. Pour un objet seul, cela veut dire toutes ses clés ; collez donc un tableau d’enregistrements si certains champs sont facultatifs. Une clé dont la valeur est `null` compte quand même comme présente.
+
+</details>
+
+<details>
+<summary><strong>Quelle est la différence entre les versions de JSON Schema ?</strong></summary>
+
+Draft 4 est ancienne (2013) ; Draft 7 (2018) marche dans la plupart des validateurs, dont Ajv ; Draft 2020-12 est la version actuelle, celle d’OpenAPI 3.1. Les schémas créés ici utilisent des mots-clés de base qui ont le même sens dans les trois ; choisissez donc la version qu’attend votre validateur.
+
+</details>
+
+<details>
+<summary><strong>Puis-je valider des données avec le schéma généré ?</strong></summary>
+
+Oui : donnez-le à Ajv (Node.js / navigateur), à `jsonschema` en Python, à `xeipuuv/gojsonschema` en Go, ou à tout autre validateur JSON Schema. Dans Ajv, ajoutez le paquet `ajv-formats` pour que `format` soit vérifié.
+
+</details>
+
+<details>
+<summary><strong>Gère-t-il les objets et tableaux imbriqués ?</strong></summary>
+
+Oui, à tous les niveaux. Un objet imbriqué donne un bloc `properties` imbriqué ; un tableau donne une seule définition `items`, fusion de tous ses éléments. Un tableau vide donne `items: \{\}`, qui accepte tout.
+
+</details>
+
+<details>
+<summary><strong>Et si une valeur a plusieurs types ?</strong></summary>
+
+Les types sont listés ensemble. `[1, "a", true]` donne `"type": ["string", "integer", "boolean"]`, et un champ parfois null donne `["integer", "null"]`. L’outil n’écrit pas `anyOf`, `oneOf` ni `enum`.
+
+</details>
+
+<details>
+<summary><strong>Le schéma repère-t-il tous les problèmes à l’exécution ?</strong></summary>
+
+Il repère les erreurs de forme et de type, mais pas les contraintes de sens (par ex. « ce nombre doit être positif », « cette chaîne doit faire ≤ 50 caractères »). Ajoutez-les à la main après la génération.
+
+</details>
+
+## Astuces
+
+- Mettez plusieurs vrais enregistrements dans un tableau, pour que l’outil distingue les champs obligatoires des facultatifs.
+- Après la génération, ajoutez `title` et `description` à chaque champ ; le schéma devient une documentation vivante.
+- Associez-le à Ajv pour valider à l’exécution dans un projet JavaScript/TypeScript.
+- Pour le contrat le plus solide, écrivez à la main les contraintes de sens (minimum, maximum, pattern, enum). Un échantillon ne peut pas les montrer.
+
+## Essayer maintenant
+
+Ouvrez Générateur de JSON Schema sur <strong>[https://ztools.zaions.com/fr/tools/json-schema-generator](https://ztools.zaions.com/fr/tools/json-schema-generator)</strong> pour utiliser l’outil.
+
+[Ouvrir l’outil ↗](https://ztools.zaions.com/fr/tools/json-schema-generator)
+
+---
+
+<small>Dernière mise à jour : 2026-12-27 · Auteur : L’équipe ZTools · [Modifier cette page sur GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/fr/docusaurus-plugin-content-docs/current/tools/data/json-schema-generator.mdx)</small>

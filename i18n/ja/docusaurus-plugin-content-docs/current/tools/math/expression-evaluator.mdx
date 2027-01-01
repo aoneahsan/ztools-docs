@@ -1,0 +1,143 @@
+---
+id: expression-evaluator
+title: "式の計算 — ブラウザー内で完結、無料"
+description: "括弧、関数、自分で決めた変数を使った数式を計算。1 行に 1 つずつ式を書くと、行ごとに答えが出ます。計算はブラウザー内で行います。"
+sidebar_label: "式の計算"
+keywords:
+  - "math expression evaluator"
+  - "formula calculator online"
+  - "math expression calculator"
+  - "parse math expression"
+  - "expression parser tool"
+last_update:
+  date: 2026-12-26
+  author: "ZTools チーム"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# 式の計算
+
+式の計算は、2 + 3 * (4 - 1)、sin(pi/4)、x = 2 と決めたあとの x^2 + 3x + 5 のような式を、まとめて計算するツールです。ZTools の「式の計算」は、小さなノートのように使えます。1 行に 1 つ式を書くと、行ごとに答えが出ます。ある行で決めた変数や関数は、それより下の行で使えます。括弧、計算の優先順位、三角関数、対数、階乗、行列、複素数、単位に対応しています。入力をコードとして実行せずに解析する mathjs ライブラリを使い、ブラウザー内で動作します。
+
+<ToolCTA href="https://ztools.zaions.com/expression-evaluator" toolName="式の計算" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"eval() と比べて、どう安全なのですか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"eval() は、渡された JavaScript を何でも実行します。このツールが入力を渡すのは mathjs のパーサーです。わかるのは、数値、演算子、関数、自分で決めた名前といった数学の要素だけです。\"}},{\"@type\":\"Question\",\"name\":\"どの関数に対応していますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"sin、cos、tan とその逆関数と双曲線関数、sqrt、cbrt、abs、exp、log、log10、floor、ceil、round、factorial（または !）、combinations、permutations、gcd、lcm、mean、median、std、min、max、mod などです。ここでは log(x) が自然対数なので、常用対数には log10(x) か log(x, 10) を使ってください。\"}},{\"@type\":\"Question\",\"name\":\"記号のままの計算に対応していますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"少しだけできます。「詳細設定」の「記号のままの計算」をオンにすると、2*x + 3*x が 5 * x になります。derivative(\\\"x^2\\\", \\\"x\\\") は 2 * x になります。方程式や積分を解くには、Wolfram Alpha か SymPy を使ってください。\"}},{\"@type\":\"Question\",\"name\":\"変数は保存されますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"いいえ。変数は入力した行の中にあるので、行を変えたり消したりすると一緒に変わります。残したいときは、ページを閉じる前にテキストをコピーしてください。\"}},{\"@type\":\"Question\",\"name\":\"計算の精度はどのくらいですか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"JavaScript の倍精度浮動小数点数なので、有効数字は約 15 桁です。\"}},{\"@type\":\"Question\",\"name\":\"プライバシーは守られますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"計算はすべてブラウザー内で行います。入力した内容は、アップロードも保存もされません。\"}}]}"}</script>
+</head>
+
+## 使いどころ
+
+### 括弧のある式をすばやく計算する
+
+(1 + 0.05)^10 * 1000 と入力すると、1,000 が年 5% で 10 年後にいくらになるかがわかります。答えは 1628.89。普通の電卓のように、順番を考えて 1 つずつ計算する必要はありません。
+
+### 公式に値を入れる
+
+1 行目に x = 5、次の行に x^2 + 3x + 5 と書きます。答えは 45。1 行目を x = 10 に変えると 135 になります。公式を書き直す必要はありません。
+
+### 物理の公式を確かめる
+
+運動エネルギーは ½mv² です。m = 2、v = 3、そして 0.5 * m * v^2 と書くと、答えは 9 です。
+
+### 単位付きで計算する
+
+2 inch to cm や 90 km/h to m/s と入力すると、答えが新しい単位で返ってきます。計算の途中でも単位は引き継がれ、9.81 m/s^2 * 3 s は速度になります。
+
+## 仕組み
+
+1. <strong>式を入力する</strong>：1 行に 1 つずつ、+、-、*、/ と、累乗の ^ を使って書きます。× ではなく * を使ってください。# か // で始まる行は、メモとみなします。
+2. <strong>変数を決める</strong>：x = 5 や f(x) = x^2 + 1 を、1 つの行に書きます。それより下のすべての行で使えます。
+3. <strong>角度の単位に気をつける</strong>：三角関数はラジアンで計算します。度で計算するには、sin(45 deg) のように、括弧の中に deg を加えます。
+4. <strong>答えを読む</strong>：入力に合わせて更新され、有効桁数は 14 桁です。「詳細設定」で 4〜16 桁に変えられます。1 つずつ、またはまとめてコピーするか、テキストファイルでダウンロードします。
+
+## 例
+
+<p><strong>入力：</strong> <bdi lang="en" dir="ltr" translate="no">{"2 + 3 * 4"}</bdi></p>
+
+<p><strong>出力：</strong> <bdi lang="en" dir="ltr" translate="no">{"14 (multiplication comes before addition)."}</bdi></p>
+
+---
+
+<p><strong>入力：</strong> <bdi lang="en" dir="ltr" translate="no">{"(2 + 3) * 4"}</bdi></p>
+
+<p><strong>出力：</strong> <bdi lang="en" dir="ltr" translate="no">{"20 (parentheses go first)."}</bdi></p>
+
+---
+
+<p><strong>入力：</strong> <bdi lang="en" dir="ltr" translate="no">{"sin(pi/4)"}</bdi></p>
+
+<p><strong>出力：</strong> <bdi lang="en" dir="ltr" translate="no">{"0.70710678118655, which is √2/2. In degrees: sin(45 deg) gives the same."}</bdi></p>
+
+---
+
+<p><strong>入力：</strong> <bdi lang="en" dir="ltr" translate="no">{"x = 2, then x^2 + 3x + 5 on the next line"}</bdi></p>
+
+<p><strong>出力：</strong> <bdi lang="en" dir="ltr" translate="no">{"15 (4 + 6 + 5)."}</bdi></p>
+
+---
+
+<p><strong>入力：</strong> <bdi lang="en" dir="ltr" translate="no">{"5! * combinations(4, 2)"}</bdi></p>
+
+<p><strong>出力：</strong> <bdi lang="en" dir="ltr" translate="no">{"720 (120 × 6)."}</bdi></p>
+
+## よくある質問
+
+<details>
+<summary><strong>eval() と比べて、どう安全なのですか？</strong></summary>
+
+eval() は、渡された JavaScript を何でも実行します。このツールが入力を渡すのは mathjs のパーサーです。わかるのは、数値、演算子、関数、自分で決めた名前といった数学の要素だけです。
+
+</details>
+
+<details>
+<summary><strong>どの関数に対応していますか？</strong></summary>
+
+sin、cos、tan とその逆関数と双曲線関数、sqrt、cbrt、abs、exp、log、log10、floor、ceil、round、factorial（または !）、combinations、permutations、gcd、lcm、mean、median、std、min、max、mod などです。ここでは log(x) が自然対数なので、常用対数には log10(x) か log(x, 10) を使ってください。
+
+</details>
+
+<details>
+<summary><strong>記号のままの計算に対応していますか？</strong></summary>
+
+少しだけできます。「詳細設定」の「記号のままの計算」をオンにすると、2*x + 3*x が 5 * x になります。derivative("x^2", "x") は 2 * x になります。方程式や積分を解くには、Wolfram Alpha か SymPy を使ってください。
+
+</details>
+
+<details>
+<summary><strong>変数は保存されますか？</strong></summary>
+
+いいえ。変数は入力した行の中にあるので、行を変えたり消したりすると一緒に変わります。残したいときは、ページを閉じる前にテキストをコピーしてください。
+
+</details>
+
+<details>
+<summary><strong>計算の精度はどのくらいですか？</strong></summary>
+
+JavaScript の倍精度浮動小数点数なので、有効数字は約 15 桁です。
+
+</details>
+
+<details>
+<summary><strong>プライバシーは守られますか？</strong></summary>
+
+計算はすべてブラウザー内で行います。入力した内容は、アップロードも保存もされません。
+
+</details>
+
+## ヒント
+
+- なくてもよい場所にも、括弧を付けましょう。長い式を確かめやすくなります。
+- 三角関数では、数だけを書くとラジアンとみなします。学校や工学で使う角度には、cos(60 deg) のように毎回 deg を付けましょう。
+- 定数は最初の行に書き（g = 9.81、c = 299792458）、下の行で何度でも使いましょう。
+- 記号のままの結果（3.14159... ではなく正確な π など）が必要なら、Wolfram Alpha を使いましょう。このツールでは、π は 3.14159… と表示されます。
+
+## 今すぐ試す
+
+<strong>[https://ztools.zaions.com/ja/expression-evaluator](https://ztools.zaions.com/ja/expression-evaluator)</strong>で式の計算を開いて使います。
+
+[ツールを開く ↗](https://ztools.zaions.com/ja/expression-evaluator)
+
+---
+
+<small>最終更新：2026-12-26 · 執筆：ZTools チーム · [このページを GitHub で編集](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/ja/docusaurus-plugin-content-docs/current/tools/math/expression-evaluator.mdx)</small>

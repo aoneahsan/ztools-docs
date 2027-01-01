@@ -1,0 +1,136 @@
+---
+id: hmac-generator
+title: "HMAC 生成 — SHA-256、SHA-512、SHA-1 などにオンライン対応"
+description: "メッセージとシークレットから、鍵付きの HMAC 署名を生成。SHA-256、SHA-512 とほか 7 種類のハッシュに対応し、16 進数、Base64、Base64 URL で出力。ブラウザー内で動作します。"
+sidebar_label: "HMAC 生成"
+keywords:
+  - "hmac generator"
+  - "hmac sha256 online"
+  - "hmac sha512"
+  - "generate hmac signature"
+  - "webhook signature verify"
+  - "hmac base64"
+  - "api request signing"
+  - "hmac sha1"
+last_update:
+  date: 2026-12-27
+  author: "ZTools チーム"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# HMAC 生成
+
+HMAC 生成は、ハッシュを使ったメッセージ認証コード（HMAC）を作るツールです。メッセージ *と* 共有シークレットの両方から計算する署名で、メッセージが変更されていないことと、そのシークレットを持つ相手から来たことの両方を証明します。ZTools の HMAC 生成はブラウザー内で動作し（Web Crypto と noble-hashes ライブラリ）、HMAC-SHA256、SHA512、SHA384、SHA1、SHA224、SHA3-256、SHA3-512、MD5、RIPEMD160 の 9 つのアルゴリズムに対応します。出力は 16 進数、Base64、Base64 URL から選べるので、使っている API が求める表し方に合わせられます。メッセージもシークレットも、ブラウザーの外に出ることはありません。
+
+<ToolCTA href="https://ztools.zaions.com/hmac-generator" toolName="HMAC 生成" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"HMAC とふつうのハッシュは、何が違いますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"ふつうのハッシュはメッセージだけで決まるので、誰でも計算できます。HMAC はシークレットにも左右されるので、それを持つ人だけが作成と検証をできます。完全性の確認だけでなく、認証にも役立つのはそのためです。\"}},{\"@type\":\"Question\",\"name\":\"シークレットとメッセージは、サーバーに送られますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"いいえ。ハッシュのコードはページに組み込まれていて、計算はすべてブラウザー内で行われます。署名の生成に通信は必要ありません。\"}},{\"@type\":\"Question\",\"name\":\"計算した署名が、Webhook のヘッダーの署名と一致しないのはなぜですか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"たいていは、メッセージのバイト列が違っています。受け取ったままのリクエスト本文に署名してください。JSON を解析して書き出し直すと、空白やキーの順序が変わり、署名も変わります。出力形式と、提供元がヘッダーの値の前に付ける文字も確かめてください。\"}},{\"@type\":\"Question\",\"name\":\"HMAC-MD5 や HMAC-SHA1 は安全に使えますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"MD5 と SHA-1 は衝突への耐性が破られています。それを使った HMAC は単独のハッシュより持ちこたえていますが、新しいものに選ぶ理由はありません。ここに含まれているのは、既存のシステムがまだ使っていて、相互にやり取りしなければならないことがあるからです。新しく作るものには、SHA-256 以上を使ってください。\"}},{\"@type\":\"Question\",\"name\":\"Base64 ではなく Base64 URL を使うのは、どんなときですか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"署名を URL や JWT に入れるときです。Base64 URL は「+」と「/」の代わりに「-」と「_」を使い、末尾の埋め草を省くので、クエリ文字列やパスにエスケープせずに入れても値が壊れません。\"}},{\"@type\":\"Question\",\"name\":\"シークレットの長さに決まりはありますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"いいえ。HMAC はどんな長さの鍵でも受け付け、内部で短い鍵は埋め、長すぎる鍵はハッシュ化します。実際に使うなら、ハッシュの出力と同じかそれ以上の長さを目安にするとよいでしょう。\"}},{\"@type\":\"Question\",\"name\":\"署名は、ふつうの文字列比較で比べてもよいですか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"本番のコードではいけません。かかる時間の差から正しい値の手がかりが漏れないように、比較時間が一定になる方法を使ってください。このページで目で見て比べるのは問題ありませんが、リクエストの処理の中で == を使って比べるのは問題です。\"}}]}"}</script>
+</head>
+
+## 使いどころ
+
+### 受け取った Webhook の署名を検証する
+
+ほとんどの Webhook の提供元は、送るデータごとに共有シークレットで署名し、その結果をヘッダーに入れて送ります。自分の処理が通知を拒否するときは、リクエスト本文をそのままの形で、署名用のシークレットと一緒にここに貼り付け、期待される署名を自分で計算してヘッダーと比べてください。一致すれば、検証のコードに不具合があります。一致しなければ、シークレットと、取り込んだデータを確かめてください。
+
+### 開発中に API リクエストに署名する
+
+署名付きのリクエストで認証する API では、メソッド、パス、タイムスタンプ、本文を決まった形に並べた文字列の HMAC が必要です。この署名を手作業で作れば、署名のコードを書く前に、curl や Postman で動くリクエストを組み立てられます。「署名が間違っている」のか「リクエストが間違っている」のかを切り分けられます。
+
+### ほかの実装と 1 バイトも違わず一致させる
+
+2 つの HMAC の実装の結果が合わないとき、違いはたいていアルゴリズムではなく、表し方にあります。メッセージとシークレットを固定したまま 16 進数、Base64、Base64 URL を切り替えれば、コードで試行錯誤しなくても、数秒で違いを突き止められます。
+
+### シークレットを更新した後に署名を確かめる
+
+署名用のシークレットを入れ替えたら、サンプルのデータから、受け取る側が新しいシークレットで期待する署名ができるかを確かめましょう。本番で通知が届かなくなって食い違いに気づく前に、確認できます。
+
+## 仕組み
+
+1. <strong>アルゴリズムを選ぶ</strong>：HMAC-SHA256、SHA512、SHA384、SHA1、SHA224、SHA3-256、SHA3-512、MD5、RIPEMD160 から選びます。最近の API では SHA-256 がよく使われます。それぞれ違う値になるので、相手側と同じものを選んでください。
+2. <strong>シークレットを入力する</strong>：共有シークレットを貼り付けます。そのままのテキストとして読まれるので、16 進数や Base64 のシークレットが先に復号されることはありません。ブラウザー内で HMAC を計算するためだけに使われ、送信されることはありません。
+3. <strong>メッセージを入力する</strong>：署名の対象になるバイト列を、そのまま貼り付けます。Webhook なら、JSON として解析したり書き出し直したりする前の、受け取ったままのリクエスト本文です。
+4. <strong>出力形式を選ぶ</strong>：相手のシステムが使う形式に合わせて、16 進数、Base64、Base64 URL から選びます。同じ署名でも、形式によってまったく違って見えます。
+5. <strong>コピーして比べる</strong>：両方の欄にテキストが入るとすぐに署名が表示され、入力に合わせて更新されます。コピーして、受け取った値と 1 文字ずつ比べてください。
+
+## 例
+
+<p><strong>入力：</strong> <bdi lang="en" dir="ltr" translate="no">{"Algorithm: HMAC-SHA256 · Key: \"key\" · Message: \"The quick brown fox jumps over the lazy dog\""}</bdi></p>
+
+<p><strong>出力：</strong> <bdi lang="en" dir="ltr" translate="no">{"f7bc83f430538424b13298e6aa6fb143ef4d59a14946175997479dbc2d1a3cd8"}</bdi></p>
+
+---
+
+<p><strong>入力：</strong> <bdi lang="en" dir="ltr" translate="no">{"The same key and message, output switched from hex to Base64"}</bdi></p>
+
+<p><strong>出力：</strong> <bdi lang="en" dir="ltr" translate="no">{"97yD9DBThCSxMpjmqm+xQ+9NWaFJRhdZl0edvC0aPNg="}</bdi></p>
+
+## よくある質問
+
+<details>
+<summary><strong>HMAC とふつうのハッシュは、何が違いますか？</strong></summary>
+
+ふつうのハッシュはメッセージだけで決まるので、誰でも計算できます。HMAC はシークレットにも左右されるので、それを持つ人だけが作成と検証をできます。完全性の確認だけでなく、認証にも役立つのはそのためです。
+
+</details>
+
+<details>
+<summary><strong>シークレットとメッセージは、サーバーに送られますか？</strong></summary>
+
+いいえ。ハッシュのコードはページに組み込まれていて、計算はすべてブラウザー内で行われます。署名の生成に通信は必要ありません。
+
+</details>
+
+<details>
+<summary><strong>計算した署名が、Webhook のヘッダーの署名と一致しないのはなぜですか？</strong></summary>
+
+たいていは、メッセージのバイト列が違っています。受け取ったままのリクエスト本文に署名してください。JSON を解析して書き出し直すと、空白やキーの順序が変わり、署名も変わります。出力形式と、提供元がヘッダーの値の前に付ける文字も確かめてください。
+
+</details>
+
+<details>
+<summary><strong>HMAC-MD5 や HMAC-SHA1 は安全に使えますか？</strong></summary>
+
+MD5 と SHA-1 は衝突への耐性が破られています。それを使った HMAC は単独のハッシュより持ちこたえていますが、新しいものに選ぶ理由はありません。ここに含まれているのは、既存のシステムがまだ使っていて、相互にやり取りしなければならないことがあるからです。新しく作るものには、SHA-256 以上を使ってください。
+
+</details>
+
+<details>
+<summary><strong>Base64 ではなく Base64 URL を使うのは、どんなときですか？</strong></summary>
+
+署名を URL や JWT に入れるときです。Base64 URL は「+」と「/」の代わりに「-」と「_」を使い、末尾の埋め草を省くので、クエリ文字列やパスにエスケープせずに入れても値が壊れません。
+
+</details>
+
+<details>
+<summary><strong>シークレットの長さに決まりはありますか？</strong></summary>
+
+いいえ。HMAC はどんな長さの鍵でも受け付け、内部で短い鍵は埋め、長すぎる鍵はハッシュ化します。実際に使うなら、ハッシュの出力と同じかそれ以上の長さを目安にするとよいでしょう。
+
+</details>
+
+<details>
+<summary><strong>署名は、ふつうの文字列比較で比べてもよいですか？</strong></summary>
+
+本番のコードではいけません。かかる時間の差から正しい値の手がかりが漏れないように、比較時間が一定になる方法を使ってください。このページで目で見て比べるのは問題ありませんが、リクエストの処理の中で == を使って比べるのは問題です。
+
+</details>
+
+## ヒント
+
+- 自分のシークレットとメッセージを調べる前に、上の公開された HMAC-SHA256 の例で、ツールと自分の実装が一致するかを確かめましょう。
+- Webhook を調べるときは、必ず受け取ったままの本文に署名しましょう。ミドルウェアが解析する前に取り込んでください。
+- 署名が正しいのに検証に失敗するときは、提供元がヘッダーの値の前にアルゴリズム名を付けていないかを確かめましょう。
+- アルゴリズムが違うと決めつける前に、出力形式を切り替えてみましょう。16 進数と Base64 の違いは見落としやすいものです。
+
+## 今すぐ試す
+
+<strong>[https://ztools.zaions.com/ja/hmac-generator](https://ztools.zaions.com/ja/hmac-generator)</strong>でHMAC 生成を開いて使います。
+
+[ツールを開く ↗](https://ztools.zaions.com/ja/hmac-generator)
+
+---
+
+<small>最終更新：2026-12-27 · 執筆：ZTools チーム · [このページを GitHub で編集](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/ja/docusaurus-plugin-content-docs/current/tools/developer/hmac-generator.mdx)</small>

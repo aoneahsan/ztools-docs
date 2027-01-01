@@ -1,0 +1,116 @@
+---
+id: reverse-hex
+title: "Inverser les chiffres hex : ordre des octets, boutisme"
+description: "Inversez une chaîne hex : ordre des octets, des quartets, ou chaîne entière. Passez d’un coup de petit-boutiste à grand-boutiste, et inversement."
+sidebar_label: "Inverser les chiffres hex"
+keywords:
+  - "reverse hex string"
+  - "endianness swap online"
+  - "byte order reverse"
+  - "little endian big endian converter"
+  - "hex byte swap"
+last_update:
+  date: 2026-12-27
+  author: "L’équipe ZTools"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# Inverser les chiffres hex
+
+Inverser de l’hex peut vouloir dire trois choses : renverser toute la chaîne (« ABCD » → « DCBA »), échanger l’ordre des octets (« 12 34 56 78 » → « 78 56 34 12 », conversion de boutisme), ou échanger les deux quartets de chaque octet (« AB » → « BA »). Chacune a ses usages. L’outil Inverser les chiffres hex de ZTools propose les trois modes. Le plus courant est l’inversion des octets, pour passer d’une représentation petit-boutiste (Intel) à grand-boutiste (protocoles réseau).
+
+<ToolCTA href="https://ztools.zaions.com/reverse-hex" toolName="Inverser les chiffres hex" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"Quel mode pour le boutisme ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"« Inverser l’ordre des octets ». L’ordre des octets change ; les bits de chacun restent les mêmes. C’est la conversion habituelle petit-boutiste ↔ grand-boutiste.\"}},{\"@type\":\"Question\",\"name\":\"Quand renverser toute la chaîne ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Rarement : c’est, mathématiquement, une autre opération. Elle sert surtout à des casse-tête et par curiosité.\"}},{\"@type\":\"Question\",\"name\":\"Quelle longueur peut avoir la chaîne ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Aucune limite n’est fixée. Dans les modes octets et quartets, le tableau avant/après montre les 500 premiers ; la copie et le téléchargement donnent tout le résultat.\"}},{\"@type\":\"Question\",\"name\":\"Et la confidentialité ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Tout se fait dans le navigateur.\"}}]}"}</script>
+</head>
+
+## Cas d’utilisation
+
+### Passer de petit-boutiste à grand-boutiste
+
+Les protocoles réseau sont grand-boutistes ; x86 et ARM sont petit-boutistes. Une valeur de 32 bits, 0x12345678, est stockée 78 56 34 12 en mémoire mais transmise 12 34 56 78. L’outil échange dans les deux sens.
+
+### Faire correspondre une somme de contrôle ou un hash
+
+Certains outils affichent les octets d’un CRC ou d’un hash dans l’ordre inverse. Inversez pour retrouver la forme habituelle.
+
+### Débusquer un bug de boutisme
+
+Une structure C n’est pas sérialisée comme prévu ? Inversez les octets pour confirmer une erreur de boutisme.
+
+### Créer des vecteurs de test inversés
+
+Vérifiez que votre code gère les deux boutismes en lui donnant les deux formes. Inverser deux fois ramène l’original.
+
+## Comment ça marche
+
+1. <strong>Collez de l’hex</strong> : Avec ou sans espaces. Les caractères qui ne sont pas des chiffres hex sont ignorés et comptés. Un 0x en tête est retiré.
+2. <strong>Choisissez le mode d’inversion</strong> : « Inverser l’ordre des octets », « Inverser les quartets » (les deux chiffres de chaque octet) ou « Inverser tous les caractères ». Chaque carte montre un petit exemple.
+3. <strong>Réglez le format</strong> : Sous « Paramètres avancés », gardez les lettres telles que saisies ou mettez-les toutes en majuscules ou en minuscules, et choisissez « Espacé » pour séparer les octets.
+4. <strong>Copiez ou téléchargez</strong> : Le résultat n’a pas d’espaces, sauf avec « Espacé », quelle que soit l’entrée. Pour les deux modes qui travaillent sur les octets, un tableau montre chaque octet avant et après.
+
+## Exemples
+
+<p><strong>Saisie :</strong> <bdi lang="en" dir="ltr" translate="no">{"\"12 34 56 78\", Reverse byte order, Spaced"}</bdi></p>
+
+<p><strong>Résultat :</strong> <bdi lang="en" dir="ltr" translate="no">{"\"78 56 34 12\" — little-endian → big-endian (or vice versa)."}</bdi></p>
+
+---
+
+<p><strong>Saisie :</strong> <bdi lang="en" dir="ltr" translate="no">{"Same input, Reverse all characters, Spaced"}</bdi></p>
+
+<p><strong>Résultat :</strong> <bdi lang="en" dir="ltr" translate="no">{"\"87 65 43 21\" — full string reversal, also swaps nibbles within each byte."}</bdi></p>
+
+---
+
+<p><strong>Saisie :</strong> <bdi lang="en" dir="ltr" translate="no">{"\"AB CD\", Reverse nibbles, Spaced"}</bdi></p>
+
+<p><strong>Résultat :</strong> <bdi lang="en" dir="ltr" translate="no">{"\"BA DC\" — within each byte the high and low nibbles flip."}</bdi></p>
+
+## Questions fréquentes
+
+<details>
+<summary><strong>Quel mode pour le boutisme ?</strong></summary>
+
+« Inverser l’ordre des octets ». L’ordre des octets change ; les bits de chacun restent les mêmes. C’est la conversion habituelle petit-boutiste ↔ grand-boutiste.
+
+</details>
+
+<details>
+<summary><strong>Quand renverser toute la chaîne ?</strong></summary>
+
+Rarement : c’est, mathématiquement, une autre opération. Elle sert surtout à des casse-tête et par curiosité.
+
+</details>
+
+<details>
+<summary><strong>Quelle longueur peut avoir la chaîne ?</strong></summary>
+
+Aucune limite n’est fixée. Dans les modes octets et quartets, le tableau avant/après montre les 500 premiers ; la copie et le téléchargement donnent tout le résultat.
+
+</details>
+
+<details>
+<summary><strong>Et la confidentialité ?</strong></summary>
+
+Tout se fait dans le navigateur.
+
+</details>
+
+## Astuces
+
+- Convertissez une valeur à la fois. Toute l’entrée est traitée comme un seul nombre : deux valeurs de 32 bits collées ensemble changent donc aussi de place.
+- En C, htonl et ntohl font cet échange pour des valeurs de 32 bits sur une machine petit-boutiste comme x86.
+- Ne confondez pas avec l’inversion de l’ordre des bits. Ces modes déplacent des chiffres hex et des octets ; ils ne renversent jamais les bits d’un chiffre.
+
+## Essayer maintenant
+
+Ouvrez Inverser les chiffres hex sur <strong>[https://ztools.zaions.com/fr/reverse-hex](https://ztools.zaions.com/fr/reverse-hex)</strong> pour utiliser l’outil.
+
+[Ouvrir l’outil ↗](https://ztools.zaions.com/fr/reverse-hex)
+
+---
+
+<small>Dernière mise à jour : 2026-12-27 · Auteur : L’équipe ZTools · [Modifier cette page sur GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/fr/docusaurus-plugin-content-docs/current/tools/data/reverse-hex.mdx)</small>

@@ -1,0 +1,128 @@
+---
+id: react-native-shadow-generator
+title: "Generador de sombras para React Native: iOS y Android"
+description: "Diseña una sombra de React Native con controles, mira iOS y Android lado a lado y copia el código: props de iOS, elevation de Android o boxShadow para RN 0.76+."
+sidebar_label: "Generador de sombras para React Native"
+keywords:
+  - "react native shadow generator"
+  - "rn shadow ios android"
+  - "react native elevation"
+  - "cross platform shadow rn"
+  - "box shadow react native"
+last_update:
+  date: 2026-12-26
+  author: "El equipo de ZTools"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# Generador de sombras para React Native
+
+En React Native, las sombras no se comportan igual en las dos plataformas. iOS usa shadowColor, shadowOffset, shadowOpacity y shadowRadius. Android usa elevation; allí el desplazamiento, la opacidad y el radio no hacen nada, y shadowColor solo tiñe la sombra, en Android 9 o posterior. El Generador de sombras para React Native de ZTools ajusta los dos lados en una sola página: controles para la sombra de iOS, uno para la elevación en Android, una vista previa de cada uno y el código para copiar. También puede escribir la línea boxShadow, más nueva, para React Native 0.76 o posterior.
+
+<ToolCTA href="https://ztools.zaions.com/react-native-shadow-generator" toolName="Generador de sombras para React Native" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"¿La sombra de Android puede tener color?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"En Android 9 (API 28) o posterior, sí: shadowColor tiñe la sombra de elevation. Las versiones anteriores siempre la dibujan negra. La intensidad la decide Android.\"}},{\"@type\":\"Question\",\"name\":\"¿Por qué no aparece mi sombra en iOS?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Revisa dos cosas: shadowOpacity debe ser mayor que 0 y la vista necesita un backgroundColor sólido. Sin él, iOS dibuja la sombra alrededor del contenido. Un overflow: 'hidden' en la misma vista también la corta.\"}},{\"@type\":\"Question\",\"name\":\"¿Uso boxShadow o shadow*?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Si tu aplicación usa la versión 0.76 o posterior con la New Architecture, boxShadow es más sencillo: una línea para las dos plataformas. En versiones anteriores usa las props de sombra con elevation. No pongas las dos cosas en una misma vista, o podrías ver dos sombras.\"}},{\"@type\":\"Question\",\"name\":\"¿Cómo igualo con exactitud las sombras de Figma?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"No se puede al píxel. Esta vista previa se dibuja con CSS en tu navegador, así que haz la comprobación final en un teléfono.\"}},{\"@type\":\"Question\",\"name\":\"¿Y la privacidad?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"El código se genera en tu navegador y no se sube nada.\"}}]}"}</script>
+</head>
+
+## Casos de uso
+
+### Poner una sombra de tarjeta a un componente
+
+Empieza con el ajuste Tarjeta: una sombra suave en iOS con elevación 4 en Android. Retócalo hasta que las dos vistas previas se vean bien y copia un solo objeto de estilo.
+
+### Igualar un diseño de Figma
+
+Copia de Figma el color, la opacidad y los desplazamientos X e Y, y ajusta el desenfoque con el control Radio. No hay control de expansión (spread), porque las props de iOS no lo tienen.
+
+### Agregar iOS a un estilo que solo tenía Android
+
+El código antiguo tiene elevation: 4 y nada más, así que la tarjeta se ve plana en los iPhone. Pon aquí la misma elevación, da forma a la sombra de iOS al lado y copia las dos.
+
+### Probar boxShadow (RN 0.76+)
+
+Con la New Architecture, React Native acepta en las dos plataformas un boxShadow al estilo de CSS. Diseña la sombra una vez y cambia el resultado a boxShadow para obtener esa única línea.
+
+## Cómo funciona
+
+1. <strong>Empieza con un ajuste</strong>: Suave, Tarjeta, Medio, Fuerte y Flotante. Cada uno define la sombra de iOS y la elevación que le corresponde.
+2. <strong>Mueve los controles</strong>: Color, opacidad, radio (de 0 a 50) y desplazamientos X e Y (de −30 a 30) para iOS; elevación de 0 a 24 para Android. Cada control indica su plataforma.
+3. <strong>Compara las vistas previas</strong>: Mira iOS, Android o ambos. La Configuración avanzada cambia el color de la caja, sus esquinas y el fondo (claro, oscuro o cuadrícula). La de Android es una aproximación.
+4. <strong>Copia el código</strong>: Elige el StyleSheet completo, solo iOS, solo Android o boxShadow, y cópialo o descarga un archivo .js.
+
+## Ejemplos
+
+<p><strong>Entrada:</strong> <bdi lang="en" dir="ltr" translate="no">{"The Card preset: offset (0, 2), radius 8, opacity 0.18, elevation 4, black"}</bdi></p>
+
+<strong>Resultado:</strong>
+
+<pre className="typedSample" lang="en" dir="ltr" translate="no">{"shadowColor: '#000000',\nshadowOffset: { width: 0, height: 2 },\nshadowOpacity: 0.18,\nshadowRadius: 8,\nelevation: 4,"}</pre>
+
+---
+
+<p><strong>Entrada:</strong> <bdi lang="en" dir="ltr" translate="no">{"The same as boxShadow"}</bdi></p>
+
+<p><strong>Resultado:</strong> <bdi lang="en" dir="ltr" translate="no">{"boxShadow: '0px 2px 8px rgba(0, 0, 0, 0.18)', // React Native 0.76+ with the New Architecture"}</bdi></p>
+
+---
+
+<p><strong>Entrada:</strong> <bdi lang="en" dir="ltr" translate="no">{"The Floating preset, for a button above the page"}</bdi></p>
+
+<strong>Resultado:</strong>
+
+<pre className="typedSample" lang="en" dir="ltr" translate="no">{"shadowColor: '#000000',\nshadowOffset: { width: 0, height: 12 },\nshadowOpacity: 0.28,\nshadowRadius: 28,\nelevation: 24,"}</pre>
+
+## Preguntas frecuentes
+
+<details>
+<summary><strong>¿La sombra de Android puede tener color?</strong></summary>
+
+En Android 9 (API 28) o posterior, sí: shadowColor tiñe la sombra de elevation. Las versiones anteriores siempre la dibujan negra. La intensidad la decide Android.
+
+</details>
+
+<details>
+<summary><strong>¿Por qué no aparece mi sombra en iOS?</strong></summary>
+
+Revisa dos cosas: shadowOpacity debe ser mayor que 0 y la vista necesita un backgroundColor sólido. Sin él, iOS dibuja la sombra alrededor del contenido. Un overflow: 'hidden' en la misma vista también la corta.
+
+</details>
+
+<details>
+<summary><strong>¿Uso boxShadow o shadow*?</strong></summary>
+
+Si tu aplicación usa la versión 0.76 o posterior con la New Architecture, boxShadow es más sencillo: una línea para las dos plataformas. En versiones anteriores usa las props de sombra con elevation. No pongas las dos cosas en una misma vista, o podrías ver dos sombras.
+
+</details>
+
+<details>
+<summary><strong>¿Cómo igualo con exactitud las sombras de Figma?</strong></summary>
+
+No se puede al píxel. Esta vista previa se dibuja con CSS en tu navegador, así que haz la comprobación final en un teléfono.
+
+</details>
+
+<details>
+<summary><strong>¿Y la privacidad?</strong></summary>
+
+El código se genera en tu navegador y no se sube nada.
+
+</details>
+
+## Consejos
+
+- Pon un backgroundColor a toda vista que tenga sombra. Las dos plataformas lo necesitan para dibujarla alrededor de la caja.
+- Usa dos o tres elevaciones en toda la aplicación, por ejemplo 2 para tarjetas, 8 para menús y 16 para diálogos. Así el orden significa algo.
+- Prueba en las dos plataformas. El mismo estilo puede verse suave en una y pesado en la otra.
+- En una pantalla oscura, las sombras negras casi desaparecen. Pon el fondo de la vista previa en Oscuro para verlo antes que tus usuarios.
+
+## Probar ahora
+
+Abre Generador de sombras para React Native en <strong>[https://ztools.zaions.com/es/react-native-shadow-generator](https://ztools.zaions.com/es/react-native-shadow-generator)</strong> para usar la herramienta.
+
+[Abrir la herramienta ↗](https://ztools.zaions.com/es/react-native-shadow-generator)
+
+---
+
+<small>Última actualización: 2026-12-26 · Autor: El equipo de ZTools · [Editar esta página en GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/es/docusaurus-plugin-content-docs/current/tools/generator/react-native-shadow-generator.mdx)</small>

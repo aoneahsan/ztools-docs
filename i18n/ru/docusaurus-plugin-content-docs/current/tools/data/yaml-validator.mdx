@@ -1,0 +1,132 @@
+---
+id: yaml-validator
+title: "Проверка YAML: отступы и ошибки синтаксиса"
+description: "Проверьте YAML на ошибки синтаксиса, отступы и повторы ключей. Показывает строку и столбец ошибки, а верный YAML — в виде JSON. Бесплатно."
+sidebar_label: "Проверка YAML"
+keywords:
+  - "yaml validator"
+  - "yaml lint"
+  - "check yaml syntax"
+  - "yaml syntax checker"
+  - "kubernetes yaml validator"
+  - "free yaml tool"
+  - "yaml indentation checker"
+last_update:
+  date: 2026-12-27
+  author: "Команда ZTools"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# Проверка YAML
+
+Инструмент разбирает документ YAML и сообщает об ошибках синтаксиса с номером строки (неверный отступ, табуляция вместо пробелов, повтор ключа, неверная последовательность в строчной записи, незакрытая кавычка), чтобы исправить их раньше, чем на них споткнутся Kubernetes, конфигурация CI, спецификация OpenAPI или плейбук Ansible. «Проверка YAML» от ZTools целиком работает в вашем браузере на библиотеке js-yaml, читает значения по правилам YAML 1.1, принимает несколько документов через --- и показывает верный YAML как JSON или заново отформатированным, чтобы вы убедились, что он значит то, что вы хотели.
+
+<ToolCTA href="https://ztools.zaions.com/yaml-validator" toolName="Проверка YAML" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"Почему YAML так придирчив к отступам?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"В JSON вложенность задают скобки, а в YAML — отступы, поэтому другой отступ сразу меняет структуру. Одни неверные отступы — ошибки, и они здесь показаны; другие — верный YAML с другим смыслом, и их помогает заметить предпросмотр JSON.\"}},{\"@type\":\"Question\",\"name\":\"Табуляция или пробелы?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Пробелы. Табуляция в отступах YAML запрещена, и проверка считает её ошибкой. В Kubernetes и конфигурациях CI обычно ставят два пробела на уровень.\"}},{\"@type\":\"Question\",\"name\":\"Что значит \\\"mapping values are not allowed here\\\"?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Так многие парсеры YAML говорят, когда внутри значения встречается второе : , например title: Notes: part 1. Возьмите значение в кавычки. Эта проверка для той же ошибки пишет \\\"Bad indentation of a mapping entry\\\". Двоеточие без пробела после него, как в url: http://example.com, допустимо.\"}},{\"@type\":\"Question\",\"name\":\"Что с повторами ключей?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"По спецификации YAML ключи должны быть уникальны, но некоторые парсеры молча берут последнее значение. Эта проверка считает повтор ошибкой и показывает его строку: почти всегда это и есть ошибка.\"}},{\"@type\":\"Question\",\"name\":\"Проверяет ли он по схеме (например, API Kubernetes)?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Нет, только синтаксис YAML. Для проверки по схемам Kubernetes, OpenAPI или JSON Schema нужен отдельный инструмент, который загружает нужную схему.\"}}]}"}</script>
+</head>
+
+## Когда пригодится
+
+### Проверить манифест Kubernetes перед kubectl apply
+
+Манифест со сломанным отступом kubectl не примет. Проверьте его здесь и узнайте, какую строку исправить, ещё до обращения к кластеру. Имена полей не проверяются, только сам YAML.
+
+### YAML для CI и GitHub Actions
+
+Рабочие процессы GitHub Actions пишутся на YAML, и из-за одного неверного отступа может не запуститься всё. Проверьте до коммита и избавьте себя от неудачного запуска.
+
+### Писать спецификации OpenAPI / Swagger
+
+Спецификация OpenAPI — это большой вложенный YAML. Проверка находит сломанный отступ и повтор ключа, а предпросмотр JSON показывает, под тот ли раздел попал каждый блок.
+
+### Docker Compose и плейбуки Ansible
+
+docker-compose.yml или плейбук может быть верным YAML, а параметр всё равно вложен не туда. Посмотрите предпросмотр JSON: по скобкам видно, какому сервису или задаче он принадлежит.
+
+## Как это работает
+
+1. <strong>Вставьте свой YAML</strong> — Проверка идёт при вводе. Можно вставить несколько документов сразу, если они разделены ---.
+2. <strong>Парсер читает документ</strong> — Он следит за уровнями отступов, списками и отображениями, якорями и ссылками на них, кавычками. Останавливается на первой ошибке: исправьте её, и появится следующая.
+3. <strong>Прочитайте ошибку</strong> — Видны причина, строка, столбец и кусок текста вокруг. Частые сообщения (на английском): "Bad indentation of a mapping entry" (неверный отступ), "Duplicated mapping key" (повтор ключа) и "Tab characters must not be used in indentation" (табуляция в отступе).
+4. <strong>Посмотрите его как JSON или чистый YAML</strong> — Когда всё верно, переключайтесь между «Предпросмотр JSON» и «Отформатированный YAML», выберите отступ, при желании отсортируйте ключи от A до Z, скопируйте или скачайте. В отформатированном YAML нет комментариев, а якоря раскрыты полностью.
+
+## Примеры
+
+<strong>Исходные данные:</strong>
+
+<pre className="typedSample" lang="en" dir="ltr" translate="no">{"name: x\n age: 5"}</pre>
+
+<p><strong>Результат:</strong> <bdi lang="en" dir="ltr" translate="no">{"Bad indentation of a mapping entry. Line 2, column 5."}</bdi></p>
+
+---
+
+<strong>Исходные данные:</strong>
+
+<pre className="typedSample" lang="en" dir="ltr" translate="no">{"items:\n  - a\n - b"}</pre>
+
+<p><strong>Результат:</strong> <bdi lang="en" dir="ltr" translate="no">{"Bad indentation of a mapping entry. Line 3, column 2: the second item does not line up with the first."}</bdi></p>
+
+---
+
+<strong>Исходные данные:</strong>
+
+<pre className="typedSample" lang="en" dir="ltr" translate="no">{"a: 1\na: 2"}</pre>
+
+<p><strong>Результат:</strong> <bdi lang="en" dir="ltr" translate="no">{"Duplicated mapping key. Line 2, column 1."}</bdi></p>
+
+## Частые вопросы
+
+<details>
+<summary><strong>Почему YAML так придирчив к отступам?</strong></summary>
+
+В JSON вложенность задают скобки, а в YAML — отступы, поэтому другой отступ сразу меняет структуру. Одни неверные отступы — ошибки, и они здесь показаны; другие — верный YAML с другим смыслом, и их помогает заметить предпросмотр JSON.
+
+</details>
+
+<details>
+<summary><strong>Табуляция или пробелы?</strong></summary>
+
+Пробелы. Табуляция в отступах YAML запрещена, и проверка считает её ошибкой. В Kubernetes и конфигурациях CI обычно ставят два пробела на уровень.
+
+</details>
+
+<details>
+<summary><strong>Что значит "mapping values are not allowed here"?</strong></summary>
+
+Так многие парсеры YAML говорят, когда внутри значения встречается второе `: `, например `title: Notes: part 1`. Возьмите значение в кавычки. Эта проверка для той же ошибки пишет "Bad indentation of a mapping entry". Двоеточие без пробела после него, как в `url: http://example.com`, допустимо.
+
+</details>
+
+<details>
+<summary><strong>Что с повторами ключей?</strong></summary>
+
+По спецификации YAML ключи должны быть уникальны, но некоторые парсеры молча берут последнее значение. Эта проверка считает повтор ошибкой и показывает его строку: почти всегда это и есть ошибка.
+
+</details>
+
+<details>
+<summary><strong>Проверяет ли он по схеме (например, API Kubernetes)?</strong></summary>
+
+Нет, только синтаксис YAML. Для проверки по схемам Kubernetes, OpenAPI или JSON Schema нужен отдельный инструмент, который загружает нужную схему.
+
+</details>
+
+## Советы
+
+- Включите в редакторе показ пробелов и табуляций: многие ошибки YAML без этого не видны.
+- Берите в кавычки значение, где есть двоеточие с пробелом или пробел с # или которое начинается со спецсимвола (- ? : @ % и других).
+- Для многострочного текста пишите | (как есть) или &gt; (со склейкой строк), а не мучайтесь с экранированием кавычек.
+- Проверьте числа в предпросмотре JSON: по правилам YAML 1.1 010 превращается в 8, а 1:30 в 90. Если нужен текст, возьмите их в кавычки. Слова yes, no, on и off здесь остаются словами, но некоторые старые парсеры читают их как true или false, поэтому кавычки нужны и им.
+
+## Попробовать сейчас
+
+Откройте «Проверка YAML» по адресу <strong>[https://ztools.zaions.com/ru/yaml-validator](https://ztools.zaions.com/ru/yaml-validator)</strong>, чтобы начать работу.
+
+[Открыть инструмент ↗](https://ztools.zaions.com/ru/yaml-validator)
+
+---
+
+<small>Последнее обновление: 2026-12-27 · Автор: Команда ZTools · [Редактировать эту страницу на GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/ru/docusaurus-plugin-content-docs/current/tools/data/yaml-validator.mdx)</small>

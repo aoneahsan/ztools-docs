@@ -1,0 +1,130 @@
+---
+id: base64
+title: "Base64 エンコーダー/デコーダー — テキスト、ファイル、画像（ブラウザー内）"
+description: "テキストや任意のファイルを Base64 にエンコードし、元に戻せます。UTF-8、バイナリファイル、データ URL、URL セーフの出力に対応。ブラウザー内で動作し、アップロードはありません。"
+sidebar_label: "Base64 エンコーダー/デコーダー"
+keywords:
+  - "base64 encoder"
+  - "base64 decoder"
+  - "base64 to text"
+  - "text to base64"
+  - "base64 image"
+  - "data url generator"
+  - "base64 file"
+  - "base64url"
+  - "mime base64"
+last_update:
+  date: 2026-12-26
+  author: "ZTools チーム"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# Base64 エンコーダー/デコーダー
+
+Base64 は、任意のバイナリデータを、印字可能な 64 種類の ASCII 文字（A–Z、a–z、0–9、+、/）だけで表すエンコード方式です。HTML/CSS に画像を `data:` URL として埋め込む、JSON やメール（MIME）でバイナリのデータを送る、テキストしか受け付けない API にファイルの中身を渡す、といった場面の標準的な方法です。ZTools の Base64 ツールは、UTF-8 テキストと任意のファイルの生のバイトをエンコードし、Base64 をテキストやダウンロードできるファイルに戻します。ブラウザー内でバイトを直接扱うので、アクセント付きの文字、絵文字、バイナリファイルも、入れたときとまったく同じ形で戻ります。
+
+<ToolCTA href="https://ztools.zaions.com/base64" toolName="Base64 エンコーダー/デコーダー" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"エンコードすると元より長くなるのはなぜですか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Base64 は、入力の 3 バイト（24 ビット）を 4 文字（32 ビット = 4 × 8）で表します。そのため、サイズは必ず 33% 増え、桁をそろえる = が最大 2 文字加わります。先に入力を圧縮する以外に、小さくする方法はありません。\"}},{\"@type\":\"Question\",\"name\":\"Base64 と Base64URL の違いは何ですか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"標準の Base64 は +、/、= を使います。これらは URL で特別な意味（パスの区切り、パディング）を持つため、Base64URL では - と _ に置き換え、= のパディングを省きます。エンコードした文字列が URL や HTTP ヘッダーに入る場合（JWT、OAuth のフロー）は、Base64URL を使ってください。\"}},{\"@type\":\"Question\",\"name\":\"Base64 は暗号化ですか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"いいえ。Base64 は暗号化ではなくエンコードです。鍵がなくても完全に元に戻せるので、誰でも簡単に平文にできます。秘密にしたいデータは、まず AES や PGP などで暗号化し、テキストとして送る必要があれば、その結果を Base64 にエンコードしてください。\"}},{\"@type\":\"Question\",\"name\":\"100 MB のファイルをエンコードできますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"ページにサイズの上限はありませんが、ファイル全体とその Base64 テキストをメモリに置くため、それほど大きいとタブが固まることがあります。約 50 MB を超えるファイルには、コマンドラインのツールを使ってください（Linux/Mac では base64 \\u003c input > output.b64、Windows では certutil -encode）。\"}},{\"@type\":\"Question\",\"name\":\"ほかの人の Base64 をデコードすると、UTF-8 のテキストが文字化けするのはなぜですか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Base64 の生成ツールには、UTF-8 のバイトをそのままエンコードするものと、入力を先に Latin-1 として扱うものがあります。ZTools のツールはいつもバイトを UTF-8 として読み、そうでない部分には � を表示します。元が Latin-1 なら、「ファイルをダウンロード」で手つかずのバイトを取り出し、文字コードを選べるエディターで開いてください。\"}},{\"@type\":\"Question\",\"name\":\"データ URL とは何ですか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"data:[mime];base64,[data] という形で、ファイルを参照するのではなく、直接埋め込む URL です。ブラウザーは \\u003cimg> や CSS の background-image などで、データ URL をそのまま表示できます。ここでファイルをエンコードすれば、「データ URI をコピー」で全体を一度に取得できます。\"}}]}"}</script>
+</head>
+
+## 使いどころ
+
+### 小さな画像をデータ URL として CSS に埋め込む
+
+「ファイルをエンコード」を押して小さなアイコン（約 4 KB 未満）を選び、「データ URI をコピー」を押して、CSS に `background-image: url("data:image/png;base64,...")` として貼り付けます。アイコン 1 つにつき HTTP リクエストが 1 回減るので、小さな素材が多いランディングページで効果があります。約 4 KB を超えると、エンコードでサイズが 33% 増える不利のほうが、減らしたリクエストの利点より大きくなります。
+
+### HTTP のテスト用に Authorization: Basic ヘッダーを作る
+
+HTTP の Basic 認証には `Authorization: Basic &lt;base64(user:password)&gt;` が必要です。`myuser:mypass` をエンコーダーに貼り付け、結果をコピーして、先頭に `Basic ` を付けます。curl や Postman での手早い API テストに使ってください。簡単にデコードできてしまうので、本番環境で暗号化していない HTTP に Basic 認証を使ってはいけません。
+
+### JWT のペイロードをデコードする
+
+JWT は、Base64URL でエンコードした 3 つの部分をドットで区切ったものです。中身を見るには、真ん中の部分をデコーダーに貼り付けると、JSON のクレームが得られます。（専用の「JWT デコード」なら 1 回で済みますが、ちょっと確かめるだけなら Base64 ツールでもできます。）
+
+### JSON や YAML にバイナリデータを保存する
+
+バイナリデータ（PDF、秘密鍵、画像）が必要なのに JSON しか受け付けない API では、バイトを Base64 にエンコードし、その文字列を送ります。受け取った側はデコードして元のファイルに戻します。Kubernetes の Secret、AWS Lambda のペイロード、Webhook の添付でよく使われます。
+
+## 仕組み
+
+1. <strong>モードを選ぶ</strong>：「エンコード」（テキスト → Base64）か「デコード」（Base64 → テキスト/ファイル）を選びます。「入れ替え」は方向を逆にし、出力を入力に移します。
+2. <strong>テキストを貼り付けるか、ファイルを選ぶ</strong>：テキストはまず UTF-8 のバイトに変わるので、絵文字、漢字、アクセント付きの文字も安全です。エンコードでは、「ファイルをエンコード」ボタンで任意のファイルの生のバイトを読み込むこともできます。
+3. <strong>入力しながら結果を読む</strong>：押すボタンはありません。編集するたびに出力が変わります。デコードでは、スペース、改行、`=` の不足は無視し、Base64 ではない最初の文字を示します。
+4. <strong>結果をコピーする</strong>：エンコードしたテキストは、コピーするかダウンロードできます。デコードでは、出力欄にテキストが表示され、「ファイルをダウンロード」を押すとバイトがそのまま decoded.bin として保存されます。Base64 にはファイル名も種類も含まれないので、本来の拡張子に変えてください。
+5. <strong>必要なら出力の形式を変える</strong>：「詳細設定」の「URL セーフの文字」は、`+` と `/` を `-` と `_` に置き換えます。「「=」を付ける」はオフにできます。JWT 形式の Base64URL にするには、両方を変えてください。「折り返し」は、出力を 64 文字（PEM）または 76 文字（MIME）ごとに改行します。
+
+## 例
+
+<p><strong>入力：</strong> <bdi lang="en" dir="ltr" translate="no">{"Hello, world!"}</bdi></p>
+
+<p><strong>出力：</strong> <bdi lang="en" dir="ltr" translate="no">{"SGVsbG8sIHdvcmxkIQ=="}</bdi></p>
+
+---
+
+<p><strong>入力：</strong> <bdi lang="en" dir="ltr" translate="no">{"A 4KB PNG icon (binary)"}</bdi></p>
+
+<p><strong>出力：</strong> <bdi lang="en" dir="ltr" translate="no">{"iVBORw0KGgoAAAANSUhEUgAA... (about 5.3 KB of Base64)"}</bdi></p>
+
+## よくある質問
+
+<details>
+<summary><strong>エンコードすると元より長くなるのはなぜですか？</strong></summary>
+
+Base64 は、入力の 3 バイト（24 ビット）を 4 文字（32 ビット = 4 × 8）で表します。そのため、サイズは必ず 33% 増え、桁をそろえる `=` が最大 2 文字加わります。先に入力を圧縮する以外に、小さくする方法はありません。
+
+</details>
+
+<details>
+<summary><strong>Base64 と Base64URL の違いは何ですか？</strong></summary>
+
+標準の Base64 は `+`、`/`、`=` を使います。これらは URL で特別な意味（パスの区切り、パディング）を持つため、Base64URL では `-` と `_` に置き換え、`=` のパディングを省きます。エンコードした文字列が URL や HTTP ヘッダーに入る場合（JWT、OAuth のフロー）は、Base64URL を使ってください。
+
+</details>
+
+<details>
+<summary><strong>Base64 は暗号化ですか？</strong></summary>
+
+いいえ。Base64 は暗号化ではなくエンコードです。鍵がなくても完全に元に戻せるので、誰でも簡単に平文にできます。秘密にしたいデータは、まず AES や PGP などで暗号化し、テキストとして送る必要があれば、その結果を Base64 にエンコードしてください。
+
+</details>
+
+<details>
+<summary><strong>100 MB のファイルをエンコードできますか？</strong></summary>
+
+ページにサイズの上限はありませんが、ファイル全体とその Base64 テキストをメモリに置くため、それほど大きいとタブが固まることがあります。約 50 MB を超えるファイルには、コマンドラインのツールを使ってください（Linux/Mac では `base64 &lt; input &gt; output.b64`、Windows では `certutil -encode`）。
+
+</details>
+
+<details>
+<summary><strong>ほかの人の Base64 をデコードすると、UTF-8 のテキストが文字化けするのはなぜですか？</strong></summary>
+
+Base64 の生成ツールには、UTF-8 のバイトをそのままエンコードするものと、入力を先に Latin-1 として扱うものがあります。ZTools のツールはいつもバイトを UTF-8 として読み、そうでない部分には � を表示します。元が Latin-1 なら、「ファイルをダウンロード」で手つかずのバイトを取り出し、文字コードを選べるエディターで開いてください。
+
+</details>
+
+<details>
+<summary><strong>データ URL とは何ですか？</strong></summary>
+
+`data:[mime];base64,[data]` という形で、ファイルを参照するのではなく、直接埋め込む URL です。ブラウザーは `&lt;img&gt;` や CSS の `background-image` などで、データ URL をそのまま表示できます。ここでファイルをエンコードすれば、「データ URI をコピー」で全体を一度に取得できます。
+
+</details>
+
+## ヒント
+
+- エンコードした値が URL やクエリ文字列に入るときは、「URL セーフの文字」をオンにしてください。
+- 本番では、大きな画像を Base64 にエンコードしないでください。ブラウザーのキャッシュと並列ダウンロードが効くので、ふつうは `&lt;img src&gt;` で別に読み込むほうが速くなります。
+- デコードしたファイルは、マジックバイトで確かめましょう。本物の PNG は `89 50 4E 47` で始まります。
+- JWT の中身を見るなら、「JWT デコード」を使ってください。3 つの部分に分け、JSON のクレームも解析します。
+
+## 今すぐ試す
+
+<strong>[https://ztools.zaions.com/ja/base64](https://ztools.zaions.com/ja/base64)</strong>でBase64 エンコーダー/デコーダーを開いて使います。
+
+[ツールを開く ↗](https://ztools.zaions.com/ja/base64)
+
+---
+
+<small>最終更新：2026-12-26 · 執筆：ZTools チーム · [このページを GitHub で編集](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/ja/docusaurus-plugin-content-docs/current/tools/conversion/base64.mdx)</small>

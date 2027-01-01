@@ -1,7 +1,7 @@
 ---
 id: fake-iban-generator
 title: "Fake IBAN Generator — Test Data, Format-Valid, Free"
-description: "Generate format-valid IBANs for testing. Country-specific, MOD-97 checksum-correct. NEVER real accounts. Browser-only. Use them to test payment forms safely."
+description: "Generate up to 100 test IBANs at a time, for one of 35 countries or a mix. Length, format and MOD-97 check digits are right; the accounts are made up."
 sidebar_label: "Fake IBAN Generator"
 keywords:
   - "fake iban generator"
@@ -10,15 +10,15 @@ keywords:
   - "mod 97 iban generator"
   - "sample iban generator"
 last_update:
-  date: 2026-05-06
-  author: The ZTools team
+  date: 2026-12-26
+  author: "The ZTools team"
 ---
 
 import ToolCTA from '@site/src/components/ToolCTA';
 
 # Fake IBAN Generator
 
-An IBAN (International Bank Account Number) follows a strict format: country code (2 letters) + check digits (2) + bank-specific identifier (up to 30 chars), with a MOD-97 checksum. The ZTools Fake IBAN Generator produces format-valid IBANs that pass syntax + checksum validation but reference no real bank account. Used for testing form validation, payment-flow QA, schema fuzz testing, and anywhere a real IBAN would be inappropriate (test fixtures in public repos). The generator covers 70+ countries with their specific length and structure rules.
+An IBAN (International Bank Account Number) follows a strict format: country code (2 letters) + check digits (2) + a national account number (up to 30 characters), with a MOD-97 checksum. The ZTools Fake IBAN Generator makes up IBANs that pass format and checksum validation without looking up any bank or account. Use them to test form validation and payment flows, and anywhere a real IBAN would be out of place, such as test fixtures in a public repo. It covers 35 European countries, each with its own length and structure.
 
 <ToolCTA href="https://ztools.zaions.com/fake-iban-generator" toolName="Fake IBAN Generator" kind="browser" />
 
@@ -30,7 +30,7 @@ A payment form validates IBAN format. Need 50 valid samples across countries to 
 
 ### Database test fixtures
 
-Seed an integration test with realistic-looking IBAN data that's safe to commit to a public repo.
+Seed an integration test with IBANs that look right and don't come from a customer record.
 
 ### API contract testing
 
@@ -38,64 +38,64 @@ Mock responses for a payment API need IBAN-shaped strings. Generated values pass
 
 ### UI / accessibility QA
 
-Test how long IBANs render in your form fields — Maltese IBANs are 31 chars, Norwegian only 15.
+Test how long IBANs fit in your form fields: Maltese IBANs are 31 characters, Norwegian only 15.
 
 ## How it works
 
-1. **Pick country** — Each ISO country code has a specific IBAN length and structure.
-2. **Optional bank code** — Some countries allow specifying the bank prefix; the generator fills the rest randomly.
-3. **Compute checksum** — MOD-97 algorithm: rearrange string, convert letters to digits, compute mod 97, set check digits so the total ≡ 1 mod 97.
-4. **Output** — A format-valid IBAN. Validates against any standard IBAN library — but bank rejects when used for actual transfers (account doesn't exist).
+1. <strong>Pick country</strong> — Choose one of the 35 countries, or Mixed countries for a random country on every line.
+2. <strong>Choose how many</strong> — 1, 5, 10, 25, 50 or 100 at a time. The advanced settings switch between grouped (spaces every 4 characters) and compact (no spaces).
+3. <strong>Generate</strong> — The account part is filled with random characters in the country's pattern, and the two check digits are worked out with MOD-97. Countries with a second, national check, such as France, Spain and Belgium, get that right too.
+4. <strong>Copy or download</strong> — Copy one IBAN, use Copy all, or download the list as fake-ibans.txt, one per line. A transfer to one of them should fail, because no such account was opened.
 
 ## Examples
 
-**Input:** Country: GB (UK)
+<strong>Input:</strong> Country: GB (UK)
 
-**Output:** GB29NWBK60161331926819 — 22-char IBAN, format-valid, no real account.
-
----
-
-**Input:** Country: DE (Germany)
-
-**Output:** DE89370400440532013000 — 22-char IBAN with German structure.
+<strong>Output:</strong> GB17 JYRY 1966 0500 5055 20: 22 characters, with 4 letters for the bank. Yours will differ each time.
 
 ---
 
-**Input:** Country: NO (Norway)
+<strong>Input:</strong> Country: DE (Germany)
 
-**Output:** NO9386011117947 — 15-char IBAN (shortest standard).
+<strong>Output:</strong> DE22 3648 4850 1082 9815 61: 22 characters, all digits after the country code.
 
 ---
 
-**Input:** Country: MT (Malta)
+<strong>Input:</strong> Country: NO (Norway)
 
-**Output:** MT84MALT011000012345MTLCAST001S — 31-char IBAN (longest standard).
+<strong>Output:</strong> NO33 2981 5396 853: 15 characters, the shortest IBAN there is.
+
+---
+
+<strong>Input:</strong> Country: MT (Malta)
+
+<strong>Output:</strong> MT69 RWOT 8680 3QWF KFML O5WA I16U M8R: 31 characters, the longest of the 35 countries.
 
 ## Frequently asked questions
 
 <details>
-<summary>**Are these IBANs safe to use?**</summary>
+<summary><strong>Are these IBANs safe to use?</strong></summary>
 
-They're format-valid but reference no real account. Using them to attempt a transfer fails at the bank — no money moves. Safe for testing; never use for real transactions.
-
-</details>
-
-<details>
-<summary>**Will they pass my validator?**</summary>
-
-Yes — any IBAN library that checks format + MOD-97 checksum accepts these. Banks doing real-time bank-existence verification reject them, which is the point.
+For testing, yes. They are random and are not checked against real accounts, so keep them in test systems and never send money to one.
 
 </details>
 
 <details>
-<summary>**Can the same fake IBAN match a real account?**</summary>
+<summary><strong>Will they pass my validator?</strong></summary>
 
-Statistically yes for very small countries; no for most. The generator picks bank-code + account-number portions randomly. To be safe, only use these in test environments.
+Yes, if it checks the format and the MOD-97 checksum: each IBAN is checked with the ibantools library before it is shown. A service that also looks up the bank will usually reject it, because the bank code is random.
 
 </details>
 
 <details>
-<summary>**Privacy?**</summary>
+<summary><strong>Can the same fake IBAN match a real account?</strong></summary>
+
+It is very unlikely, but nobody can rule it out: the bank code and account number are random, and the tool has no list of real ones. That is why they belong in test systems only.
+
+</details>
+
+<details>
+<summary><strong>Privacy?</strong></summary>
 
 All in browser.
 
@@ -104,16 +104,16 @@ All in browser.
 ## Tips
 
 - Always label test data clearly as "TEST_ONLY" — a fake IBAN that escapes into production logs can confuse debugging.
-- For load testing, generate 1000+ unique fake IBANs — checksum-valid but with high cardinality.
-- For UI testing of edge cases, generate IBANs from short (NO, BE) and long (MT, RO) countries to test field width.
-- Never use fake IBANs in real banking flows — even though they're harmless, the audit log noise isn't worth it.
+- For a larger set, generate 100 at a time and join the downloads. With Mixed countries you get many lengths in one file.
+- For UI testing of edge cases, take IBANs from short (Norway, Belgium) and long (Malta, Cyprus) countries to test field width.
+- If your form rejects spaces, switch the display format to Compact before you copy.
 
 ## Try it now
 
-Open Fake IBAN Generator at **[https://ztools.zaions.com/fake-iban-generator](https://ztools.zaions.com/fake-iban-generator)** to use the tool.
+Open Fake IBAN Generator at <strong>[https://ztools.zaions.com/fake-iban-generator](https://ztools.zaions.com/fake-iban-generator)</strong> to use the tool.
 
 [Open the tool ↗](https://ztools.zaions.com/fake-iban-generator)
 
 ---
 
-*Last updated: 2026-05-06 · Author: The ZTools team · [Edit this page on GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/docs/tools/generator/fake-iban-generator.mdx)*
+<small>Last updated: 2026-12-26 · Author: The ZTools team · [Edit this page on GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/docs/tools/generator/fake-iban-generator.mdx)</small>

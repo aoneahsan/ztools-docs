@@ -1,0 +1,132 @@
+---
+id: json-to-single-line-string
+title: "JSON を 1 行の文字列に変換 — 文字列化、エスケープ、無料"
+description: "複数行の JSON を、コード、環境変数、設定に入れられる 1 つのエスケープ済みの文字列に。引用符は二重、一重、バッククォートから選べます。元の JSON にも戻せます。"
+sidebar_label: "JSON を 1 行の文字列に変換"
+keywords:
+  - "json to single line"
+  - "json stringify online"
+  - "minify json one line"
+  - "json escape string"
+  - "json to env var"
+last_update:
+  date: 2026-12-26
+  author: "ZTools チーム"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# JSON を 1 行の文字列に変換
+
+JSON を 1 行の文字列に変換すると、改行が取り除かれ、引用符がエスケープされます。JavaScript の文字列リテラルにも、設定の値にも、別の JSON の項目にも、そのまま入る形です。ZTools の「JSON を 1 行の文字列に変換」は、JSON を検査して圧縮し、選んだ引用符（二重、一重、バッククォート）で囲み、その引用符に必要な文字だけをエスケープします。逆もできます。エスケープされた文字列を貼り付けると、読みやすい JSON に戻ります。
+
+<ToolCTA href="https://ztools.zaions.com/json-to-single-line-string" toolName="JSON を 1 行の文字列に変換" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"JSON 圧縮とはどう違いますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"圧縮ツールは、空白を取り除くだけです。このツールは、さらにエスケープして引用符で囲むので、ほかのコードや別の JSON の中に入れられます。1 行の JSON だけで足りるなら、「JSON 圧縮」を使ってください。\"}},{\"@type\":\"Question\",\"name\":\"キーの順序は保たれますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"はい。ただし例外が 1 つあります。\\\"10\\\" や \\\"2\\\" のような整数のキーは、JavaScript のオブジェクトの仕様で、先頭に小さい順で並びます。\"}},{\"@type\":\"Question\",\"name\":\"Unicode の文字はどうなりますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"初めの設定では、そのまま残ります。受け取る側でアクセント付き文字や絵文字が壊れるなら、「非 ASCII 文字をエスケープ」をオンにしてください。é は \\\\u00e9 になります。\"}},{\"@type\":\"Question\",\"name\":\"10 MB の JSON を扱えますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"上限は決めていません。処理するのはお使いのデバイスなので、数 MB になると入力欄の動きが遅くなることがあります。\"}},{\"@type\":\"Question\",\"name\":\"出力は有効な JSON ですか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"二重引用符なら、はい。1 つの JSON 文字列です。1 回解析すると JSON のテキストに、もう 1 回解析するとデータになります。一重引用符とバッククォートの出力は JavaScript で、JSON ではありません。\"}},{\"@type\":\"Question\",\"name\":\"コメントは取り除かれますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"厳密な JSON にコメントはないので、コメントのある入力は解析できません。必要なら、先に JSON5 に対応したツールを通してください。\"}}]}"}</script>
+</head>
+
+## 使いどころ
+
+### .env ファイルに JSON を入れる
+
+Twelve-Factor App の考え方では、設定を環境変数に置きます。複数行の JSON の設定は 1 行にまとめる必要があり、シェルのために引用符をエスケープすることもよくあります。
+
+### curl コマンドを組み立てる
+
+一重引用符を選び、結果を curl -d の後ろに貼り付けましょう。コマンドが 1 行に収まり、コピーも共有も楽になります。データにアポストロフィかバックスラッシュが含まれるなら、JSON をファイルに保存して -d @file.json を使ってください。
+
+### YAML の値に JSON をそのまま入れる
+
+複数行のブロックより、引用符で囲んだ 1 行のほうが簡単です：config: '\{...\}'。YAML の一重引用符の中では \\' が通じないので、JSON にアポストロフィがあれば 2 つ重ねて書きます。
+
+### SQL の TEXT 型の列に貼り付ける
+
+TEXT や VARCHAR の列に JSON を保存するなら、1 行のほうが、1 レコードを 1 行で表示する SQL クライアントで見やすくなります。
+
+## 仕組み
+
+1. <strong>整形された JSON を貼り付ける</strong>：JSON.parse で検査してから、文字列の外にあるスペースと改行を取り除きます。
+2. <strong>向きを選ぶ</strong>：「JSON → 文字列」はエスケープした文字列を作ります。「文字列 → JSON」は、その文字列を読みやすい JSON に戻します。
+3. <strong>引用符の種類を選ぶ</strong>：二重引用符は、JSON とほとんどの言語で使えます。一重引用符は、中の二重引用符をエスケープしなくてよいので短くなります。バッククォートは JavaScript のテンプレート用です。「出力を引用符で囲む」をオフにすると、中身だけになります。
+4. <strong>結果をコピーする</strong>：クリック 1 回でコピーできます。出力は完成した文字列なので、環境変数、curl、コードにそのまま貼り付けられます。
+
+## 例
+
+<strong>入力：</strong>
+
+<pre className="typedSample" lang="en" dir="ltr" translate="no">{"{\n  \"name\": \"Alice\",\n  \"tags\": [\"a\", \"b\"]\n}"}</pre>
+
+<p><strong>出力：</strong> <bdi lang="en" dir="ltr" translate="no">{"With single quotes: '{\"name\":\"Alice\",\"tags\":[\"a\",\"b\"]}'"}</bdi></p>
+
+---
+
+<p><strong>入力：</strong> <bdi lang="en" dir="ltr" translate="no">{"Same input, double quotes"}</bdi></p>
+
+<p><strong>出力：</strong> <bdi lang="en" dir="ltr" translate="no">{"\"{\\\"name\\\":\\\"Alice\\\",\\\"tags\\\":[\\\"a\\\",\\\"b\\\"]}\" — fits inside a JS string literal or a JSON string field."}</bdi></p>
+
+---
+
+<p><strong>入力：</strong> <bdi lang="en" dir="ltr" translate="no">{"For curl: --data \"{...}\""}</bdi></p>
+
+<p><strong>出力：</strong> <bdi lang="en" dir="ltr" translate="no">{"curl -X POST -d '{\"name\":\"Alice\",\"tags\":[\"a\",\"b\"]}' https://api.example.com — single quotes survive the shell unescaped."}</bdi></p>
+
+## よくある質問
+
+<details>
+<summary><strong>JSON 圧縮とはどう違いますか？</strong></summary>
+
+圧縮ツールは、空白を取り除くだけです。このツールは、さらにエスケープして引用符で囲むので、ほかのコードや別の JSON の中に入れられます。1 行の JSON だけで足りるなら、「JSON 圧縮」を使ってください。
+
+</details>
+
+<details>
+<summary><strong>キーの順序は保たれますか？</strong></summary>
+
+はい。ただし例外が 1 つあります。"10" や "2" のような整数のキーは、JavaScript のオブジェクトの仕様で、先頭に小さい順で並びます。
+
+</details>
+
+<details>
+<summary><strong>Unicode の文字はどうなりますか？</strong></summary>
+
+初めの設定では、そのまま残ります。受け取る側でアクセント付き文字や絵文字が壊れるなら、「非 ASCII 文字をエスケープ」をオンにしてください。é は \\u00e9 になります。
+
+</details>
+
+<details>
+<summary><strong>10 MB の JSON を扱えますか？</strong></summary>
+
+上限は決めていません。処理するのはお使いのデバイスなので、数 MB になると入力欄の動きが遅くなることがあります。
+
+</details>
+
+<details>
+<summary><strong>出力は有効な JSON ですか？</strong></summary>
+
+二重引用符なら、はい。1 つの JSON 文字列です。1 回解析すると JSON のテキストに、もう 1 回解析するとデータになります。一重引用符とバッククォートの出力は JavaScript で、JSON ではありません。
+
+</details>
+
+<details>
+<summary><strong>コメントは取り除かれますか？</strong></summary>
+
+厳密な JSON にコメントはないので、コメントのある入力は解析できません。必要なら、先に JSON5 に対応したツールを通してください。
+
+</details>
+
+## ヒント
+
+- 環境変数にとても大きい JSON を入れるなら、base64 でエンコードしましょう。読めなくなりますが、エスケープの問題は起きません。
+- シェルのコマンドに入れるときは、二重引用符（"）より一重引用符（'）を使いましょう。一重引用符の中は、シェルが何も解釈しません。
+- Postman では、JSON をそのまま raw の本文に貼り付けましょう。1 行にする必要があるのは、環境変数、コマンドラインの引数、文字列リテラルだけです。
+
+## 今すぐ試す
+
+<strong>[https://ztools.zaions.com/ja/json-to-single-line-string](https://ztools.zaions.com/ja/json-to-single-line-string)</strong>でJSON を 1 行の文字列に変換を開いて使います。
+
+[ツールを開く ↗](https://ztools.zaions.com/ja/json-to-single-line-string)
+
+---
+
+<small>最終更新：2026-12-26 · 執筆：ZTools チーム · [このページを GitHub で編集](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/ja/docusaurus-plugin-content-docs/current/tools/data/json-to-single-line-string.mdx)</small>

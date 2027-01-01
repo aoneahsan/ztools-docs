@@ -1,0 +1,136 @@
+---
+id: image-metadata-viewer
+title: "图片元数据查看与清除：EXIF、GPS、IPTC"
+description: "读取 JPG、PNG、WebP 或 HEIC 中的 EXIF、GPS、IPTC 和 XMP 数据，再下载去除这些元数据的干净副本。在你的浏览器中完成，不上传。"
+sidebar_label: "图片元数据查看与清除"
+keywords:
+  - "image metadata viewer"
+  - "exif viewer"
+  - "remove exif data"
+  - "strip gps from photo"
+  - "exif remover online"
+  - "iptc xmp viewer"
+  - "photo metadata"
+  - "clear image metadata"
+last_update:
+  date: 2026-12-27
+  author: "ZTools 团队"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# 图片元数据查看与清除
+
+图片元数据查看工具读取照片中隐藏的 EXIF、IPTC、XMP 和 GPS 数据：相机品牌和型号、镜头、曝光、ISO、确切的拍摄日期、方向、编辑软件，常常还有精确的 GPS 坐标，并分组清楚地显示出来。这个工具还能清除元数据：把图片重新绘制到画布上再编码，下载的副本就不带任何内嵌标签。一切都借助 exifr 库和 Canvas API 完全在你的浏览器中运行，照片绝不会上传到服务器，所以敏感图片也可以放心使用。分享之前，可以用它看看照片会透露你的哪些信息；发布图片时，可以用它去掉位置和相机数据。
+
+<ToolCTA href="https://ztools.zaions.com/image-metadata-viewer" toolName="图片元数据查看与清除" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"我的照片会上传到哪里吗？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"不会。图片借助 Canvas API 和 exifr 库，完全在你的浏览器中读取和解析。不会向服务器发送任何内容，因此私人或敏感的照片也可以放心使用。\"}},{\"@type\":\"Question\",\"name\":\"清除元数据会改变画面吗？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"它会重新编码像素。PNG 不会带来压缩损失，但浏览器会先以 8 位 sRGB 绘制图片，所以广色域或 16 位的图片会被转换。选择 JPEG 或 WebP 会重新压缩，质量较高时基本看不出来，但并非逐位相同。下载之前，工具会说明这一点。\"}},{\"@type\":\"Question\",\"name\":\"能显示哪些元数据？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"EXIF（相机、镜头、曝光、ISO、方向、日期）、GPS 坐标和海拔、IPTC（说明、署名）、XMP（编辑记录），以及 ICC 颜色配置文件的名称，分组清楚显示，其余放在“其他元数据”中。它不读取厂商注释、用户评论或内嵌缩略图。\"}},{\"@type\":\"Question\",\"name\":\"为什么我的图片没有元数据？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"许多应用（社交网络、聊天软件、设计工具）在导出或上传时会清除元数据，截图也不含相机数据。工具读取 JPG、PNG、WebP、HEIC 和 TIFF 中的标签；遇到打不开的格式，例如 GIF，会说明无法读取该文件。\"}},{\"@type\":\"Question\",\"name\":\"能读取 iPhone 的 HEIC 照片吗？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"能。exifr 可以读取 HEIC/HEIF 以及 JPEG、PNG、WebP 和 TIFF 中的 EXIF/GPS。生成干净副本需要浏览器能显示这张照片：Safari 能打开 HEIC，其他浏览器大多不能，在那里按钮会保持不可用。这种情况请先把照片存为 JPG。\"}},{\"@type\":\"Question\",\"name\":\"会清除原始文件中的元数据吗？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"不会，原图不受影响。“下载干净副本”会创建一个没有元数据的新文件，原图和其中的数据仍由你保留。\"}}]}"}</script>
+</head>
+
+## 适用场景
+
+### 发布之前，看看照片透露了什么
+
+把度假照片上传到论坛或二手交易页面之前，先在这里打开，看看里面有没有能定位到你家或酒店的 GPS 坐标。相机有位置权限时，手机会给照片加上地理标记；这里显示确切的纬度和经度，并附地图链接，你可以决定要不要先清除。
+
+### 从发布的图片中去除位置和相机数据
+
+博主或店主发布产品图和生活照时，可以下载去除全部 EXIF/GPS/IPTC 的干净副本，竞争对手和抓取程序就读不到相机序列号、编辑记录或拍摄地点，也不用安装桌面软件。
+
+### 核实照片的拍摄日期和设备
+
+需要确认照片究竟何时、用什么拍摄时（保险理赔、交易纠纷、归档），“日期”和“相机”两组会显示拍摄时间、品牌和型号以及镜头。元数据可以修改，所以请把它当作线索，而不是证据。
+
+### 检查图片导出流程
+
+开发者或设计师可以逐个打开导出的 JPG 和 PNG，确认构建步骤确实按预期清除了元数据（或保留了颜色配置文件），及时发现配置有误、把相机序列号或 GPS 悄悄带上线的导出。
+
+## 工作原理
+
+1. <strong>选择图片</strong>：拖入或选择 JPG、PNG、WebP、HEIC 或 TIFF，最大 30 MB。文件以对象 URL 在本地读取，绝不会离开你的设备。
+2. <strong>在浏览器中解析元数据</strong>：exifr 库（按需加载）解析 EXIF、IPTC、XMP、ICC 和 GPS 数据块，返回原始标签，不联系任何服务器。
+3. <strong>阅读分组报告</strong>：标签分为“相机”“曝光”“位置”“日期”和“图片”几组，读到的其他标签放在“其他元数据”中。不列出厂商注释和内嵌缩略图。GPS 坐标附有 OpenStreetMap 链接。
+4. <strong>下载干净副本（可选）</strong>：点击“下载干净副本”，图片会重新编码并去除全部元数据。格式默认与载入的图片相同，JPEG 和 WebP 的质量为 92%；可在“高级设置”中更改，其中 PNG 是无损的选择。
+5. <strong>复制报告</strong>：复制排好格式的纯文本报告，或原始 JSON（在“高级设置”中），粘贴到工单、商品页或归档记录中。
+
+## 示例
+
+<p><strong>输入：</strong> <bdi lang="en" dir="ltr" translate="no">{"A phone photo taken with location services on"}</bdi></p>
+
+<p><strong>输出：</strong> <bdi lang="en" dir="ltr" translate="no">{"Make: Apple · Model: iPhone 15 Pro · Shutter: 1/120 s · Aperture: ƒ/1.8 · ISO: ISO 400 · Coordinates: 48.858300, 2.294500 (map link) · Taken: 5/2/2026, 2:31:00 PM."}</bdi></p>
+
+---
+
+<p><strong>输入：</strong> <bdi lang="en" dir="ltr" translate="no">{"A PNG exported from a design tool"}</bdi></p>
+
+<p><strong>输出：</strong> <bdi lang="en" dir="ltr" translate="no">{"Image: Dimensions 1200 × 800 px. Other metadata: BitDepth, ColorType, Compression, Filter and Interlace. No Camera, Location or Dates section."}</bdi></p>
+
+---
+
+<p><strong>输入：</strong> <bdi lang="en" dir="ltr" translate="no">{"photo.jpg, format set to PNG → Download clean copy"}</bdi></p>
+
+<p><strong>输出：</strong> <bdi lang="en" dir="ltr" translate="no">{"clean-photo.png: the same picture with zero EXIF/IPTC/XMP/GPS tags."}</bdi></p>
+
+## 常见问题
+
+<details>
+<summary><strong>我的照片会上传到哪里吗？</strong></summary>
+
+不会。图片借助 Canvas API 和 exifr 库，完全在你的浏览器中读取和解析。不会向服务器发送任何内容，因此私人或敏感的照片也可以放心使用。
+
+</details>
+
+<details>
+<summary><strong>清除元数据会改变画面吗？</strong></summary>
+
+它会重新编码像素。PNG 不会带来压缩损失，但浏览器会先以 8 位 sRGB 绘制图片，所以广色域或 16 位的图片会被转换。选择 JPEG 或 WebP 会重新压缩，质量较高时基本看不出来，但并非逐位相同。下载之前，工具会说明这一点。
+
+</details>
+
+<details>
+<summary><strong>能显示哪些元数据？</strong></summary>
+
+EXIF（相机、镜头、曝光、ISO、方向、日期）、GPS 坐标和海拔、IPTC（说明、署名）、XMP（编辑记录），以及 ICC 颜色配置文件的名称，分组清楚显示，其余放在“其他元数据”中。它不读取厂商注释、用户评论或内嵌缩略图。
+
+</details>
+
+<details>
+<summary><strong>为什么我的图片没有元数据？</strong></summary>
+
+许多应用（社交网络、聊天软件、设计工具）在导出或上传时会清除元数据，截图也不含相机数据。工具读取 JPG、PNG、WebP、HEIC 和 TIFF 中的标签；遇到打不开的格式，例如 GIF，会说明无法读取该文件。
+
+</details>
+
+<details>
+<summary><strong>能读取 iPhone 的 HEIC 照片吗？</strong></summary>
+
+能。exifr 可以读取 HEIC/HEIF 以及 JPEG、PNG、WebP 和 TIFF 中的 EXIF/GPS。生成干净副本需要浏览器能显示这张照片：Safari 能打开 HEIC，其他浏览器大多不能，在那里按钮会保持不可用。这种情况请先把照片存为 JPG。
+
+</details>
+
+<details>
+<summary><strong>会清除原始文件中的元数据吗？</strong></summary>
+
+不会，原图不受影响。“下载干净副本”会创建一个没有元数据的新文件，原图和其中的数据仍由你保留。
+
+</details>
+
+## 技巧
+
+- 公开发布照片之前，一定要看看“位置”这一组。只要相机有位置权限，手机就会加上地理标记。
+- 不想再压缩一次，干净副本就选 PNG；只有文件大小很重要时，才用 JPEG/WebP。
+- 需要把确切的标签值粘贴到错误报告或归档中时，“高级设置”里的原始 JSON 视图很方便。
+- 导出的文件清除元数据后无法恢复。以后可能需要 EXIF，请保留原图。
+- 给照片截图也能去掉相机和 GPS 数据，但这个工具能保留完整的分辨率。
+
+## 立即试用
+
+前往 <strong>[https://ztools.zaions.com/zh-Hans/image-metadata-viewer](https://ztools.zaions.com/zh-Hans/image-metadata-viewer)</strong> 打开并使用“图片元数据查看与清除”。
+
+[打开工具 ↗](https://ztools.zaions.com/zh-Hans/image-metadata-viewer)
+
+---
+
+<small>最近更新：2026-12-27 · 作者：ZTools 团队 · [在 GitHub 上编辑此页](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/zh-Hans/docusaurus-plugin-content-docs/current/tools/image/image-metadata-viewer.mdx)</small>

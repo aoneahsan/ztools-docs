@@ -1,0 +1,139 @@
+---
+id: join-strings
+title: "Unir textos — junte linhas com o separador que quiser, grátis"
+description: "Junte linhas de texto em uma só com qualquer separador (vírgula, barra vertical, o seu). Aspas, prefixo e sufixo opcionais. Uma coluna vira lista para SQL ou CSV."
+sidebar_label: "Unir textos"
+keywords:
+  - "join strings"
+  - "concatenate lines"
+  - "lines to csv"
+  - "sql in clause builder"
+  - "string joiner"
+  - "merge lines"
+last_update:
+  date: 2026-12-27
+  author: "Equipe do ZTools"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# Unir textos
+
+Unir textos é juntar uma lista de linhas em um só texto, com o separador que você escolhe entre os elementos. É o inverso de Dividir texto. No dia a dia serve para listas de valores em cláusulas `IN (...)` do SQL, configurações separadas por vírgula, linhas simples de CSV, o miolo de um array JSON e listas com marcadores. A ferramenta Unir textos do ZTools aceita qualquer separador (um caractere, vários, sequências de escape como `\\n` e `\\t`). Ela também envolve cada item em aspas, crases ou colchetes, põe prefixo e sufixo em cada um, apara as pontas e pula linhas vazias.
+
+<ToolCTA href="https://ztools.zaions.com/join-strings" toolName="Unir textos" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"Qual é a vantagem sobre digitar à mão?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Com 5 itens, à mão está bom. Com 50, 500 ou 5.000, o erro é quase certo. A ferramenta nunca esquece uma vírgula e pula por você as linhas em branco e os espaços perdidos.\"}},{\"@type\":\"Question\",\"name\":\"O separador pode ser tabulação ou quebra de linha?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Sim. Use \\\\t para tabulação e \\\\n para quebra de linha. A ferramenta converte isso nos caracteres de controle reais antes de unir.\"}},{\"@type\":\"Question\",\"name\":\"E os elementos que contêm o separador?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Envolva cada item em aspas duplas, para uma vírgula dentro dele não o dividir. As aspas que já estão no item são duplicadas para você, como o CSV espera.\"}},{\"@type\":\"Question\",\"name\":\"Ela trata bem as quebras de linha no fim?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Sim. As linhas vazias são descartadas por padrão (desative “Remover linhas em branco” para mantê-las). Isso evita o erro comum de um elemento vazio a mais no resultado.\"}},{\"@type\":\"Question\",\"name\":\"Por que não é seguro executar o SQL que sai daqui?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Concatenar textos NÃO protege contra injeção de SQL. A ferramenta ajuda a montar cláusulas IN fixas; para dados vindos de usuários, use consultas parametrizadas.\"}},{\"@type\":\"Question\",\"name\":\"Posso escapar as aspas internas?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Isso já é feito. Quando os itens vão entre aspas, uma aspa dentro do item é duplicada: O'Brien vira 'O''Brien', que SQL e CSV leem direito.\"}}]}"}</script>
+</head>
+
+## Casos de uso
+
+### Montar cláusulas IN do SQL
+
+Cole uma lista de IDs de usuário, ative “Envolver cada item” com aspas simples e receba `'id1', 'id2', 'id3'` para pôr entre os parênteses de `IN (...)`.
+
+### Remontar um CSV
+
+Junte valores de volta em uma linha CSV com vírgula como separador. Envolva cada item em aspas duplas quando os valores têm vírgulas.
+
+### Configurações separadas por vírgula
+
+Variáveis de ambiente como `ALLOWED_HOSTS=a.com,b.com,c.com`. Cole os nomes de host em linhas, una com vírgula e cole no .env.
+
+### Itens de um array JSON
+
+Obtenha `"item1", "item2", "item3"` de uma lista de nomes com aspas duplas e vírgula e depois digite os colchetes em volta.
+
+### Lista com marcadores em Markdown
+
+Ponha “- ” no prefixo e Quebra de linha no separador, e cada linha vira um marcador. Use o sufixo do mesmo jeito para terminar cada linha com ponto e vírgula.
+
+## Como funciona
+
+1. <strong>Cole as linhas</strong> — Um elemento por linha. Já há uma lista de frutas de exemplo.
+2. <strong>Escolha o separador</strong> — Botões rápidos para vírgula, vírgula + espaço, ponto e vírgula, barra vertical, espaço, quebra de linha e tabulação. Ou digite qualquer texto, inclusive escapes como `\\n`, `\\t` e `\\u2022`.
+3. <strong>Envolva os itens (opcional)</strong> — Em Configurações avançadas, envolva cada item em aspas duplas, aspas simples, crases, colchetes, parênteses ou chaves.
+4. <strong>Ponha prefixo e sufixo (opcional)</strong> — Eles entram em cada item, não no resultado inteiro: prefixo “(” e sufixo “)” dão `(alice), (bob), (carol)`, com vírgula e espaço entre eles.
+5. <strong>Limpe antes</strong> — “Aparar cada linha” e “Remover linhas em branco” já vêm ativados. “Separador no final” põe mais um depois do último item.
+6. <strong>Copie o resultado</strong> — O resultado muda enquanto você digita. Copie ou baixe joined-strings.txt.
+
+## Exemplos
+
+<p><strong>Entrada:</strong> <bdi lang="en" dir="ltr" translate="no">{"Lines: alice, bob, carol. Separator: comma + space, wrap in single quotes"}</bdi></p>
+
+<p><strong>Saída:</strong> <bdi lang="en" dir="ltr" translate="no">{"'alice', 'bob', 'carol' — ready to go inside SQL `IN (...)`."}</bdi></p>
+
+---
+
+<p><strong>Entrada:</strong> <bdi lang="en" dir="ltr" translate="no">{"Lines: 192.168.0.1, 192.168.0.2. Sep: \",\", no quote"}</bdi></p>
+
+<p><strong>Saída:</strong> <bdi lang="en" dir="ltr" translate="no">{"192.168.0.1,192.168.0.2 — ready for env var."}</bdi></p>
+
+---
+
+<p><strong>Entrada:</strong> <bdi lang="en" dir="ltr" translate="no">{"Lines: red, green, blue. Prefix \"- \", separator: Newline"}</bdi></p>
+
+<p><strong>Saída:</strong> <bdi lang="en" dir="ltr" translate="no">{"\"- red\", \"- green\" and \"- blue\" on three lines — a Markdown list."}</bdi></p>
+
+## Perguntas frequentes
+
+<details>
+<summary><strong>Qual é a vantagem sobre digitar à mão?</strong></summary>
+
+Com 5 itens, à mão está bom. Com 50, 500 ou 5.000, o erro é quase certo. A ferramenta nunca esquece uma vírgula e pula por você as linhas em branco e os espaços perdidos.
+
+</details>
+
+<details>
+<summary><strong>O separador pode ser tabulação ou quebra de linha?</strong></summary>
+
+Sim. Use `\\t` para tabulação e `\\n` para quebra de linha. A ferramenta converte isso nos caracteres de controle reais antes de unir.
+
+</details>
+
+<details>
+<summary><strong>E os elementos que contêm o separador?</strong></summary>
+
+Envolva cada item em aspas duplas, para uma vírgula dentro dele não o dividir. As aspas que já estão no item são duplicadas para você, como o CSV espera.
+
+</details>
+
+<details>
+<summary><strong>Ela trata bem as quebras de linha no fim?</strong></summary>
+
+Sim. As linhas vazias são descartadas por padrão (desative “Remover linhas em branco” para mantê-las). Isso evita o erro comum de um elemento vazio a mais no resultado.
+
+</details>
+
+<details>
+<summary><strong>Por que não é seguro executar o SQL que sai daqui?</strong></summary>
+
+Concatenar textos NÃO protege contra injeção de SQL. A ferramenta ajuda a montar cláusulas IN fixas; para dados vindos de usuários, use consultas parametrizadas.
+
+</details>
+
+<details>
+<summary><strong>Posso escapar as aspas internas?</strong></summary>
+
+Isso já é feito. Quando os itens vão entre aspas, uma aspa dentro do item é duplicada: `O'Brien` vira `'O''Brien'`, que SQL e CSV leem direito.
+
+</details>
+
+## Dicas
+
+- Para cláusulas IN, aspas simples + vírgula e depois os parênteses, que você acrescenta; confira as regras de aspas do seu banco.
+- Para CSV, use aspas duplas, como na RFC 4180; uma aspa dentro do valor é duplicada para você.
+- Para arrays JSON, prefira JSON.stringify no array real. Para algo rápido, envolver em aspas duplas funciona, desde que nenhum item tenha aspas ou barra invertida.
+- Para uma frase como “vermelho, verde e azul”, una com vírgula e espaço e depois troque a última vírgula por “e” à mão.
+- Combine com Dividir texto (a ferramenta inversa) para ir e voltar.
+
+## Testar agora
+
+Abra Unir textos em <strong>[https://ztools.zaions.com/pt-BR/join-strings](https://ztools.zaions.com/pt-BR/join-strings)</strong> para usar a ferramenta.
+
+[Abrir a ferramenta ↗](https://ztools.zaions.com/pt-BR/join-strings)
+
+---
+
+<small>Última atualização: 2026-12-27 · Autoria: Equipe do ZTools · [Editar esta página no GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/pt-BR/docusaurus-plugin-content-docs/current/tools/text/join-strings.mdx)</small>

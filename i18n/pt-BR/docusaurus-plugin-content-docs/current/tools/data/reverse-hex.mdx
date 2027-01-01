@@ -1,0 +1,116 @@
+---
+id: reverse-hex
+title: "Inverter dígitos hex — ordem dos bytes e endianness, grátis"
+description: "Inverta strings hex: ordem dos bytes, dos nibbles ou a string inteira. Troque valores entre little-endian e big-endian com uma só colagem."
+sidebar_label: "Inverter dígitos hex"
+keywords:
+  - "reverse hex string"
+  - "endianness swap online"
+  - "byte order reverse"
+  - "little endian big endian converter"
+  - "hex byte swap"
+last_update:
+  date: 2026-12-27
+  author: "Equipe do ZTools"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# Inverter dígitos hex
+
+Inverter hex pode querer dizer três coisas: inverter a string inteira (“ABCD” → “DCBA”), trocar a ordem dos bytes (“12 34 56 78” → “78 56 34 12”, a conversão de endianness) ou trocar os nibbles dentro de cada byte (“AB” → “BA”). Cada uma tem o seu uso. A ferramenta Inverter dígitos hex do ZTools oferece os três modos. O uso mais comum é a troca da ordem dos bytes, para passar entre as representações little-endian (Intel) e big-endian (protocolos de rede).
+
+<ToolCTA href="https://ztools.zaions.com/reverse-hex" toolName="Inverter dígitos hex" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"Que modo usar para endianness?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Inverter a ordem dos bytes. A ordem dos bytes muda; os bits dentro de cada um continuam iguais. É a conversão típica little-endian ↔ big-endian.\"}},{\"@type\":\"Question\",\"name\":\"Quando eu inverteria a string inteira?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Raramente: a inversão total é, na matemática, outra operação. Serve mais para quebra-cabeças e curiosidade.\"}},{\"@type\":\"Question\",\"name\":\"Que tamanho de string hex ela aceita?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Não há limite definido. Nos modos de ordem dos bytes e de nibbles, a tabela dos bytes antes e depois mostra os primeiros 500; Copiar e Baixar dão o resultado inteiro.\"}},{\"@type\":\"Question\",\"name\":\"E a privacidade?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Tudo no navegador.\"}}]}"}</script>
+</head>
+
+## Casos de uso
+
+### Converter entre little-endian e big-endian
+
+Os protocolos de rede usam big-endian; x86 e ARM usam little-endian. Um valor de 32 bits 0x12345678 fica na memória como 78 56 34 12, mas é transmitido como 12 34 56 78. A ferramenta troca nos dois sentidos.
+
+### Fazer um checksum ou hash coincidir
+
+Algumas ferramentas mostram os bytes de um CRC ou hash na ordem inversa. Inverta para chegar à representação padrão.
+
+### Resolver erros de endianness
+
+Uma struct em C foi serializada de um jeito inesperado? Inverta os bytes para confirmar que o problema é a endianness.
+
+### Gerar vetores de teste com a entrada invertida
+
+Teste se o seu código trata bem as duas ordens dando a ele as duas formas. Inverter duas vezes traz o original de volta.
+
+## Como funciona
+
+1. <strong>Cole o hex</strong> — Com ou sem espaços. Os caracteres que não são dígitos hex são ignorados, com a contagem. Um 0x na frente é tirado.
+2. <strong>Escolha o modo de inversão</strong> — Inverter a ordem dos bytes, Inverter nibbles (os dois dígitos dentro de cada byte) ou Inverter todos os caracteres. Cada cartão mostra um pequeno exemplo.
+3. <strong>Defina o formato</strong> — Em Configurações avançadas, deixe as letras como digitadas ou passe todas para maiúsculas ou minúsculas, e escolha Com espaços para separar os bytes.
+4. <strong>Copie ou baixe</strong> — O resultado não tem espaços, a menos que você escolha Com espaços, seja qual for a entrada. Nos dois modos que trabalham com bytes, uma tabela mostra cada byte antes e depois.
+
+## Exemplos
+
+<p><strong>Entrada:</strong> <bdi lang="en" dir="ltr" translate="no">{"\"12 34 56 78\", Reverse byte order, Spaced"}</bdi></p>
+
+<p><strong>Saída:</strong> <bdi lang="en" dir="ltr" translate="no">{"\"78 56 34 12\" — little-endian → big-endian (or vice versa)."}</bdi></p>
+
+---
+
+<p><strong>Entrada:</strong> <bdi lang="en" dir="ltr" translate="no">{"Same input, Reverse all characters, Spaced"}</bdi></p>
+
+<p><strong>Saída:</strong> <bdi lang="en" dir="ltr" translate="no">{"\"87 65 43 21\" — full string reversal, also swaps nibbles within each byte."}</bdi></p>
+
+---
+
+<p><strong>Entrada:</strong> <bdi lang="en" dir="ltr" translate="no">{"\"AB CD\", Reverse nibbles, Spaced"}</bdi></p>
+
+<p><strong>Saída:</strong> <bdi lang="en" dir="ltr" translate="no">{"\"BA DC\" — within each byte the high and low nibbles flip."}</bdi></p>
+
+## Perguntas frequentes
+
+<details>
+<summary><strong>Que modo usar para endianness?</strong></summary>
+
+Inverter a ordem dos bytes. A ordem dos bytes muda; os bits dentro de cada um continuam iguais. É a conversão típica little-endian ↔ big-endian.
+
+</details>
+
+<details>
+<summary><strong>Quando eu inverteria a string inteira?</strong></summary>
+
+Raramente: a inversão total é, na matemática, outra operação. Serve mais para quebra-cabeças e curiosidade.
+
+</details>
+
+<details>
+<summary><strong>Que tamanho de string hex ela aceita?</strong></summary>
+
+Não há limite definido. Nos modos de ordem dos bytes e de nibbles, a tabela dos bytes antes e depois mostra os primeiros 500; Copiar e Baixar dão o resultado inteiro.
+
+</details>
+
+<details>
+<summary><strong>E a privacidade?</strong></summary>
+
+Tudo no navegador.
+
+</details>
+
+## Dicas
+
+- Converta um valor por vez. A entrada inteira é tratada como um só número, então dois valores de 32 bits colados juntos também trocam de lugar.
+- Em C, htonl e ntohl fazem essa troca em valores de 32 bits em uma máquina little-endian, como as x86.
+- Não confunda isso com inverter a ordem dos bits. Estes modos mudam de lugar dígitos hex e bytes; nunca espelham os bits dentro de um dígito.
+
+## Testar agora
+
+Abra Inverter dígitos hex em <strong>[https://ztools.zaions.com/pt-BR/reverse-hex](https://ztools.zaions.com/pt-BR/reverse-hex)</strong> para usar a ferramenta.
+
+[Abrir a ferramenta ↗](https://ztools.zaions.com/pt-BR/reverse-hex)
+
+---
+
+<small>Última atualização: 2026-12-27 · Autoria: Equipe do ZTools · [Editar esta página no GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/pt-BR/docusaurus-plugin-content-docs/current/tools/data/reverse-hex.mdx)</small>

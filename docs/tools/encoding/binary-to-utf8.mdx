@@ -1,7 +1,7 @@
 ---
 id: binary-to-utf8
 title: "Binary to UTF-8 Converter — Free, Browser-Only"
-description: "Convert binary (0s and 1s) to UTF-8 text. Decode binary-encoded strings. Takes bits with spaces, commas or nothing between them, and checks whole bytes."
+description: "Convert binary (0s and 1s) to UTF-8 text. Takes bits with spaces, commas or nothing between them, checks for whole bytes, and decodes accents and emoji."
 sidebar_label: "Binary to UTF-8 Converter"
 keywords:
   - "binary to utf-8 converter"
@@ -10,15 +10,15 @@ keywords:
   - "decode binary characters"
   - "binary string converter"
 last_update:
-  date: 2026-05-06
-  author: The ZTools team
+  date: 2026-12-26
+  author: "The ZTools team"
 ---
 
 import ToolCTA from '@site/src/components/ToolCTA';
 
 # Binary to UTF-8 Converter
 
-Converting binary to UTF-8 takes a sequence of bits ("01001000 01101001"), groups them into bytes, and decodes those bytes as UTF-8 text ("Hi"). Useful for low-level encoding work, decoding binary-encoded messages, learning how computers store text, and CTF / cryptography puzzles. The ZTools Binary to UTF-8 Converter accepts space-separated, comma-separated, or no-separator binary strings, validates byte alignment (multiples of 8 bits), and decodes via UTF-8 rules.
+Converting binary to UTF-8 takes a sequence of bits ("01001000 01101001"), groups them into bytes, and decodes those bytes as UTF-8 text ("Hi"). Useful for low-level encoding work, decoding binary-encoded messages, learning how computers store text, and CTF / cryptography puzzles. The ZTools Binary to UTF-8 Converter accepts binary with spaces, commas, 0b prefixes, or no separator, checks byte alignment (multiples of 8 bits), and decodes via UTF-8 rules.
 
 <ToolCTA href="https://ztools.zaions.com/binary-to-utf8" toolName="Binary to UTF-8 Converter" kind="browser" />
 
@@ -30,7 +30,7 @@ Puzzle / CTF: "01001000 01101001" → "Hi".
 
 ### Verify text encoding
 
-Manually convert text → binary → text and confirm round-trip.
+Turn text into binary with the UTF-8 to Binary tool, paste it here, and confirm you get the same text back.
 
 ### Teach binary representation
 
@@ -38,47 +38,47 @@ Show students how each character becomes 8 bits (ASCII) or up to 32 bits (UTF-8 
 
 ## How it works
 
-1. **Paste binary** — Spaces / commas / no separator. Tool strips non-binary chars.
-2. **Validate alignment** — Length must be multiple of 8. Otherwise warning.
-3. **Group into bytes** — Each 8 bits → one byte.
-4. **Decode as UTF-8** — TextDecoder.decode interprets bytes as UTF-8.
+1. <strong>Paste binary</strong> — Spaces, line breaks, commas and 0b prefixes are ignored. Any other character gives an error that names it.
+2. <strong>Validate alignment</strong> — Length must be a multiple of 8. Otherwise you get an error with the number of bits.
+3. <strong>Group into bytes</strong> — Each 8 bits → one byte.
+4. <strong>Decode as UTF-8</strong> — The bytes are read as UTF-8. In Lenient mode a bad byte becomes the � sign; in Strict mode it stops with an error.
 
 ## Examples
 
-**Input:** "01001000 01101001"
+<strong>Input:</strong> "01001000 01101001"
 
-**Output:** "Hi" (H = 0x48 = 01001000, i = 0x69 = 01101001).
-
----
-
-**Input:** "11000011 10101001"
-
-**Output:** "é" — UTF-8 multi-byte sequence.
+<strong>Output:</strong> "Hi" (H = 0x48 = 01001000, i = 0x69 = 01101001).
 
 ---
 
-**Input:** Misaligned (15 bits)
+<strong>Input:</strong> "11000011 10101001"
 
-**Output:** Warning: not a multiple of 8.
+<strong>Output:</strong> "é" — UTF-8 multi-byte sequence.
+
+---
+
+<strong>Input:</strong> Misaligned (15 bits)
+
+<strong>Output:</strong> Error: 15 bits is not a whole number of bytes. No text is shown until you fix it.
 
 ## Frequently asked questions
 
 <details>
-<summary>**Why might it fail?**</summary>
+<summary><strong>Why might it fail?</strong></summary>
 
-Misalignment (not multiple of 8 bits) or invalid UTF-8 byte sequence. Tool flags both.
+A character other than 0 or 1, a length that is not a multiple of 8 bits, or bytes that are not valid UTF-8. The first two always give an error; the third does in Strict mode, while Lenient mode puts � in place of the bad bytes and says so.
 
 </details>
 
 <details>
-<summary>**Pure ASCII vs UTF-8?**</summary>
+<summary><strong>Pure ASCII vs UTF-8?</strong></summary>
 
 ASCII is 1 byte per character. UTF-8 is variable (1-4 bytes); ASCII range (0-127) is 1 byte and identical to ASCII.
 
 </details>
 
 <details>
-<summary>**Privacy?**</summary>
+<summary><strong>Privacy?</strong></summary>
 
 All client-side.
 
@@ -87,15 +87,15 @@ All client-side.
 ## Tips
 
 - For ASCII-only text, every char is exactly 8 bits. Length / 8 = char count.
-- For multi-byte (emoji, non-Latin), bit count grows — emoji is 32 bits each.
-- Round-trip via Text-to-Binary tool to verify your binary is correct.
+- For multi-byte (emoji, non-Latin), bit count grows — most emoji take at least 32 bits, and some take several times that.
+- Round-trip via the UTF-8 to Binary tool to verify your binary is correct.
 
 ## Try it now
 
-Open Binary to UTF-8 Converter at **[https://ztools.zaions.com/binary-to-utf8](https://ztools.zaions.com/binary-to-utf8)** to use the tool.
+Open Binary to UTF-8 Converter at <strong>[https://ztools.zaions.com/binary-to-utf8](https://ztools.zaions.com/binary-to-utf8)</strong> to use the tool.
 
 [Open the tool ↗](https://ztools.zaions.com/binary-to-utf8)
 
 ---
 
-*Last updated: 2026-05-06 · Author: The ZTools team · [Edit this page on GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/docs/tools/encoding/binary-to-utf8.mdx)*
+<small>Last updated: 2026-12-26 · Author: The ZTools team · [Edit this page on GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/docs/tools/encoding/binary-to-utf8.mdx)</small>

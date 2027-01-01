@@ -1,0 +1,133 @@
+---
+id: punycode
+title: "Punycode कन्वर्टर — Unicode IDN ↔ ASCII (xn--) डोमेन नाम"
+description: "अंतरराष्ट्रीय डोमेन नाम (IDN) को punycode (xn--) में और वापस बदलें, डोमेन हो या पूरा URL। हर लेबल अलग देखें और मिलते-जुलते अक्षर पकड़ें।"
+sidebar_label: "Punycode कन्वर्टर"
+keywords:
+  - "punycode converter"
+  - "idn converter"
+  - "xn-- domain"
+  - "unicode domain"
+  - "free punycode tool"
+last_update:
+  date: 2026-12-27
+  author: "ZTools टीम"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# Punycode कन्वर्टर
+
+Punycode (RFC 3492) Unicode डोमेन नामों को ASCII में लिखने का तरीक़ा है। इसी से ब्राउज़र और DNS `bücher.de` जैसे नाम सँभालते हैं: भेजते समय वह `xn--bcher-kva.de` बन जाता है। अंतरराष्ट्रीय वेब ट्रैफ़िक, IDN डोमेन का रजिस्ट्रेशन, ईमेल के DNS की गड़बड़ी और मिलते-जुलते अक्षरों वाली ठगी, सबमें यह अदला-बदली काम आती है। ऐसी ठगी में हमलावर `аррle.com` जैसा नाम लेता है (सिरिलिक а और р, रोमन l और e) और मानकर चलता है कि किसी की नज़र नहीं पड़ेगी। ZTools का Punycode कन्वर्टर डोमेन, पूरा URL या एक लेबल लेता है, दिखाता है कि हर लेबल कैसे बदला, और आपके ब्राउज़र में चलता है; नाम किसी सर्वर को नहीं भेजा जाता।
+
+<ToolCTA href="https://ztools.zaions.com/punycode" toolName="Punycode कन्वर्टर" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"ब्राउज़र Unicode दिखाता है और सर्वर punycode देखते हैं, ऐसा क्यों?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"DNS में सिर्फ़ ASCII चलता है। पता-पट्टी में दिखने वाला IDN खोजने से पहले ब्राउज़र उसे punycode में बदल देता है। सामने bücher.de दिखता है; DNS को xn--bcher-kva.de मिलता है।\"}},{\"@type\":\"Question\",\"name\":\"क्या सारे ब्राउज़र Unicode एक जैसा दिखाते हैं?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"नहीं — जिन डोमेन में लिपियाँ संदिग्ध ढंग से मिली हों, उन्हें ब्राउज़र जानबूझकर punycode में दिखाते हैं, ताकि ठगी न चले। Chrome, Firefox और Safari, तीनों के ऐसे नियम हैं।\"}},{\"@type\":\"Question\",\"name\":\"कैसे पता चले कि डोमेन मिलते-जुलते अक्षरों की ठगी है?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"यहाँ एनकोड करें। सिर्फ़ सादे ASCII अक्षरों वाला नाम नहीं बदलता; मिलता-जुलता अक्षर हो, तो xn-- जुड़ जाता है। फिर punycode को असली पते से मिलाएँ। फ़ैसला टूल नहीं करता, और किसी दूसरी भाषा के सच्चे डोमेन का भी xn-- रूप होता है।\"}},{\"@type\":\"Question\",\"name\":\"क्या इमोजी वाले डोमेन चलते हैं?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"गिने-चुने TLD (.ws, .to) इमोजी लेते हैं। ज़्यादातर नहीं। Punycode उन्हें लिख देता है, पर रजिस्ट्री की इजाज़त भी चाहिए।\"}},{\"@type\":\"Question\",\"name\":\"मेरा नाम बदल क्यों नहीं रहा?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"डिकोड करते समय xn-- के बाद का हिस्सा सही punycode नहीं है, आम तौर पर कोई अक्षर छूटा या ज़्यादा है। एनकोड करते समय देखें कि इनपुट का प्रकार ठीक है: पूरे वेब पते के लिए \\\"पूरा URL\\\" चाहिए।\"}},{\"@type\":\"Question\",\"name\":\"क्या सबडोमेन अलग-अलग बदलते हैं?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"हाँ — हर लेबल अलग बदलता है। Unicode और ASCII लेबल साथ रह सकते हैं (ASCII डोमेन पर Unicode सबडोमेन)।\"}}]}"}</script>
+</head>
+
+## कहाँ काम आता है
+
+### अंतरराष्ट्रीय डोमेन लेना
+
+जर्मनी का एक पुस्तक विक्रेता `bücher.de` लेता है। कुछ रजिस्ट्रार और DNS के फ़ॉर्म सिर्फ़ punycode रूप लेते हैं। एक बार बदलें और भर दें।
+
+### ईमेल के DNS की गड़बड़ी पकड़ना
+
+`测试.中国` पर भेजा ईमेल लौट आता है। उसे punycode (`xn--0zwm56d.xn--fiqs8s`) में बदलें और DNS के आम टूल से MX रिकॉर्ड देखें।
+
+### ठगी / मिलते-जुलते अक्षर पकड़ना
+
+ईमेल का लिंक देखने में ठीक है, पर कुछ खटकता है। एनकोड चालू रखकर और "पूरा URL" चुनकर उसे पेस्ट करें। जाने-पहचाने ब्रांड का पता xn-- से शुरू होने वाली चीज़ बन जाए, तो कम से कम एक अक्षर वह नहीं है जो आपको लग रहा है।
+
+### लॉग और रिपोर्ट
+
+लॉग में कभी-कभी punycode दिखता है; लोगों को Unicode चाहिए। रिपोर्ट और डैशबोर्ड के लिए बदल लें।
+
+## यह कैसे काम करता है
+
+1. <strong>दिशा चुनें और पेस्ट करें</strong> — "एनकोड करें" Unicode (`bücher.de`) को punycode बनाता है; "डिकोड करें" `xn--bcher-kva.de` को वापस। अदला-बदली करने पर दिशा पलटती है और नतीजा दोबारा काम में आता है।
+2. <strong>बदलें</strong> — नतीजा लिखते-लिखते आता है। हर लेबल अपने-आप में बदलता है, और "com" जैसे सादे ASCII लेबल वैसे ही रहते हैं।
+3. <strong>लेबल का ब्योरा पढ़ें</strong> — सूची में नाम का हर हिस्सा अपने बदले हुए रूप के साथ आता है और उस पर "बदला" या "वैसा ही" लिखा होता है, इसलिए दिख जाता है कि अनोखे अक्षर किस हिस्से में हैं।
+4. <strong>इनपुट का प्रकार चुनें</strong> — उन्नत सेटिंग में डोमेन, पूरा URL (सिर्फ़ होस्ट बदलता है; पाथ और क्वेरी वही रहते हैं) और "एक लेबल (कच्चा)" हैं; आख़िरी वाले में xn-- प्रीफ़िक्स नहीं लगता।
+5. <strong>कॉपी करें</strong> — नतीजा कॉपी करें या टेक्स्ट फ़ाइल में डाउनलोड करें।
+
+## उदाहरण
+
+<p><strong>इनपुट:</strong> <bdi lang="en" dir="ltr" translate="no">{"bücher.de"}</bdi></p>
+
+<p><strong>आउटपुट:</strong> <bdi lang="en" dir="ltr" translate="no">{"xn--bcher-kva.de"}</bdi></p>
+
+---
+
+<p><strong>इनपुट:</strong> <bdi lang="en" dir="ltr" translate="no">{"xn--0zwm56d.xn--fiqs8s"}</bdi></p>
+
+<p><strong>आउटपुट:</strong> <bdi lang="en" dir="ltr" translate="no">{"测试.中国"}</bdi></p>
+
+---
+
+<p><strong>इनपुट:</strong> <bdi lang="en" dir="ltr" translate="no">{"аррle.com (Cyrillic а, р, р)"}</bdi></p>
+
+<p><strong>आउटपुट:</strong> <bdi lang="en" dir="ltr" translate="no">{"xn--le-6kc8da.com (the real apple.com would stay apple.com)"}</bdi></p>
+
+## अक्सर पूछे जाने वाले सवाल
+
+<details>
+<summary><strong>ब्राउज़र Unicode दिखाता है और सर्वर punycode देखते हैं, ऐसा क्यों?</strong></summary>
+
+DNS में सिर्फ़ ASCII चलता है। पता-पट्टी में दिखने वाला IDN खोजने से पहले ब्राउज़र उसे punycode में बदल देता है। सामने `bücher.de` दिखता है; DNS को `xn--bcher-kva.de` मिलता है।
+
+</details>
+
+<details>
+<summary><strong>क्या सारे ब्राउज़र Unicode एक जैसा दिखाते हैं?</strong></summary>
+
+नहीं — जिन डोमेन में लिपियाँ संदिग्ध ढंग से मिली हों, उन्हें ब्राउज़र जानबूझकर punycode में दिखाते हैं, ताकि ठगी न चले। Chrome, Firefox और Safari, तीनों के ऐसे नियम हैं।
+
+</details>
+
+<details>
+<summary><strong>कैसे पता चले कि डोमेन मिलते-जुलते अक्षरों की ठगी है?</strong></summary>
+
+यहाँ एनकोड करें। सिर्फ़ सादे ASCII अक्षरों वाला नाम नहीं बदलता; मिलता-जुलता अक्षर हो, तो xn-- जुड़ जाता है। फिर punycode को असली पते से मिलाएँ। फ़ैसला टूल नहीं करता, और किसी दूसरी भाषा के सच्चे डोमेन का भी xn-- रूप होता है।
+
+</details>
+
+<details>
+<summary><strong>क्या इमोजी वाले डोमेन चलते हैं?</strong></summary>
+
+गिने-चुने TLD (.ws, .to) इमोजी लेते हैं। ज़्यादातर नहीं। Punycode उन्हें लिख देता है, पर रजिस्ट्री की इजाज़त भी चाहिए।
+
+</details>
+
+<details>
+<summary><strong>मेरा नाम बदल क्यों नहीं रहा?</strong></summary>
+
+डिकोड करते समय xn-- के बाद का हिस्सा सही punycode नहीं है, आम तौर पर कोई अक्षर छूटा या ज़्यादा है। एनकोड करते समय देखें कि इनपुट का प्रकार ठीक है: पूरे वेब पते के लिए "पूरा URL" चाहिए।
+
+</details>
+
+<details>
+<summary><strong>क्या सबडोमेन अलग-अलग बदलते हैं?</strong></summary>
+
+हाँ — हर लेबल अलग बदलता है। Unicode और ASCII लेबल साथ रह सकते हैं (ASCII डोमेन पर Unicode सबडोमेन)।
+
+</details>
+
+## सुझाव
+
+- सुरक्षा जाँचते समय संदिग्ध पते पर क्लिक करने से पहले उसे एनकोड करें। जहाँ सादे अक्षरों की उम्मीद थी वहाँ xn-- निकले, तो रुक जाएँ।
+- बड़े अक्षरों से फ़र्क़ नहीं पड़ता: `BÜCHER.de` और `bücher.de`, दोनों से `xn--bcher-kva.de` ही मिलता है, जैसे ब्राउज़र में।
+- लॉग में आम तौर पर xn-- वाला रूप रहता है। नाम रिपोर्ट में डालने से पहले डिकोड कर लें।
+- DNS में punycode रूप रखा होता है, इसलिए MX, SPF और DKIM रिकॉर्ड xn-- वाले नाम से खोजें।
+- यह पेज नहीं जाँचता कि नाम लिया जा सकता है या काफ़ी छोटा है; DNS में हर लेबल 63 अक्षरों तक का होता है।
+
+## अभी आज़माएँ
+
+टूल इस्तेमाल करने के लिए "Punycode कन्वर्टर" को <strong>[https://ztools.zaions.com/hi/punycode](https://ztools.zaions.com/hi/punycode)</strong> पर खोलें।
+
+[टूल खोलें ↗](https://ztools.zaions.com/hi/punycode)
+
+---
+
+<small>पिछला अपडेट: 2026-12-27 · लेखक: ZTools टीम · [इस पेज को GitHub पर बदलें](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/hi/docusaurus-plugin-content-docs/current/tools/encoding/punycode.mdx)</small>

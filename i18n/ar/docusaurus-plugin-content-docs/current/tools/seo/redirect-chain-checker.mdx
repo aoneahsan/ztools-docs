@@ -1,0 +1,103 @@
+---
+id: redirect-chain-checker
+title: "فاحص سلسلة إعادة التوجيه: اكتشف التوجيه داخل HTML مجانًا"
+description: "افحص HTML الصفحة بحثًا عن سلاسل إعادة التوجيه وحلقاتها: وسوم meta refresh، وتوجيه JavaScript، ووسما canonical وog:url المتعارضان. ولكل منها إصلاح."
+sidebar_label: "فاحص سلسلة إعادة التوجيه"
+keywords:
+  - "redirect chain checker"
+  - "meta refresh checker"
+  - "detect redirect loop"
+  - "javascript redirect finder"
+  - "canonical og url mismatch"
+last_update:
+  date: 2026-12-27
+  author: "فريق ZTools"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# فاحص سلسلة إعادة التوجيه
+
+تنشأ سلسلة إعادة التوجيه حين يوجّه رابط إلى رابط آخر يوجّه بدوره إلى ثالث، وهكذا. وكل قفزة تزيد التأخير واحتمال الدخول في حلقة، والأفضل توجيه 301 واحد مباشر. وبعض عمليات التوجيه مكتوبة في الصفحة نفسها، وهي التي يكتشفها فاحص سلسلة إعادة التوجيه من ZTools: وسوم meta refresh، وتوجيه JavaScript، والوسوم التي ترسل إشارات متضاربة، مثل canonical يختلف عن og:url. الصق HTML أو اجلب رابطًا. ولا يعرض الفاحص ردود 301 و302 التي يرسلها الخادم، فتلك تراها في تبويب Network في متصفحك أو بالأمر curl.
+
+<ToolCTA href="https://ztools.zaions.com/redirect-chain-checker" toolName="فاحص سلسلة إعادة التوجيه" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"هل يعرض توجيه 301 و302؟\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"لا. فهذه في رد الخادم لا في HTML. شغّل ‎curl -IL https://example.com، أو افتح تبويب Network في أدوات المطور في متصفحك وشغّل \\\"Preserve log\\\".\"}},{\"@type\":\"Question\",\"name\":\"أي توجيه JavaScript يتعرف عليه؟\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"‏window.location أو location وحدها، مع ‎.href أو ‎.replace()‎ أو ‎.assign()‎، وdocument.location مع ‎.href أو من دونها، حين يكون العنوان مكتوبًا بين علامتي اقتباس. وتُحسب الصيغ نفسها بعد ‎top.‎ أو ‎self.‎ أو ‎parent.‎ كذلك. أما العنوان المركّب من متغيرات فلا يُكتشف.\"}},{\"@type\":\"Question\",\"name\":\"ماذا عن الخصوصية؟\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"يبقى HTML الملصق في متصفحك. وعندما تجلب رابطًا ينزّل خادمنا الصفحة، فيسجّل الموقع المستهدف طلبًا منا.\"}}]}"}</script>
+</head>
+
+## حالات الاستخدام
+
+### مراجعة التوجيه بعد نقل الموقع
+
+بعد نقل النطاق قد تحتفظ القوالب القديمة بوسم meta refresh أو سطر window.location يشير إلى العنوان القديم. الصق الصفحة وانظر كل الأهداف.
+
+### العثور على حلقات إعادة التوجيه
+
+أدخل رابط الصفحة نفسها في الإعدادات. فأي meta refresh أو سكربت يعود إلى الصفحة ذاتها يُشار إليه بأنه حلقة إعادة توجيه.
+
+### العثور على عمليات توجيه متراكمة
+
+الصفحة التي فيها وسما meta refresh، أو وسم meta refresh مع توجيه بسكربت، تُعلَّم بخطر سلسلة إعادة توجيه.
+
+### كشف الروابط التي تعود إلى HTTP
+
+التوجيه من صفحتك إلى عنوان ‎http://‎ يُخرج الزائر من HTTPS. ويعدّه الفاحص خطأ.
+
+## طريقة العمل
+
+1. <strong>الصق HTML أو اجلب رابطًا</strong> — لا يحتاج HTML الملصق إلى حساب. أما جلب الرابط فيمر بخادمنا ويحتاج إلى تسجيل الدخول عبر Google، وله حصة شهرية.
+2. <strong>أضف رابط الصفحة نفسها</strong> — اختياري، مع HTML الملصق. يحوّل الأهداف النسبية إلى عناوين كاملة ويتيح كشف الحلقات.
+3. <strong>اقرأ النتائج</strong> — تبيّن كل نتيجة نوعها وهدفها، وهل هي خطأ أو تحذير، وما الذي ينبغي عمله.
+4. <strong>انسخ التقرير أو نزّله</strong> — قائمة نصية بكل النتائج، جاهزة لإرفاقها بتذكرة.
+
+## أمثلة
+
+<p><strong>الإدخال:</strong> <bdi lang="en" dir="ltr" translate="no">{"<meta http-equiv=\"refresh\" content=\"0;url=https://example.com/new\">"}</bdi></p>
+
+<p><strong>الناتج:</strong> <bdi lang="en" dir="ltr" translate="no">{"Error: Meta Refresh (0s) to https://example.com/new, with the advice to use a server-side 301 or 302 instead."}</bdi></p>
+
+---
+
+<p><strong>الإدخال:</strong> <bdi lang="en" dir="ltr" translate="no">{"Page URL https://example.com/old, with a 0-second refresh to /old"}</bdi></p>
+
+<p><strong>الناتج:</strong> <bdi lang="en" dir="ltr" translate="no">{"Two errors: Meta Refresh (0s) and Redirect Loop, both to https://example.com/old."}</bdi></p>
+
+## الأسئلة الشائعة
+
+<details>
+<summary><strong>هل يعرض توجيه 301 و302؟</strong></summary>
+
+لا. فهذه في رد الخادم لا في HTML. شغّل ‎curl -IL https://example.com، أو افتح تبويب Network في أدوات المطور في متصفحك وشغّل "Preserve log".
+
+</details>
+
+<details>
+<summary><strong>أي توجيه JavaScript يتعرف عليه؟</strong></summary>
+
+‏window.location أو location وحدها، مع ‎.href أو ‎.replace()‎ أو ‎.assign()‎، وdocument.location مع ‎.href أو من دونها، حين يكون العنوان مكتوبًا بين علامتي اقتباس. وتُحسب الصيغ نفسها بعد ‎top.‎ أو ‎self.‎ أو ‎parent.‎ كذلك. أما العنوان المركّب من متغيرات فلا يُكتشف.
+
+</details>
+
+<details>
+<summary><strong>ماذا عن الخصوصية؟</strong></summary>
+
+يبقى HTML الملصق في متصفحك. وعندما تجلب رابطًا ينزّل خادمنا الصفحة، فيسجّل الموقع المستهدف طلبًا منا.
+
+</details>
+
+## نصائح
+
+- استهدف من 0 إلى 1 قفزة. القفزتان مقبولتان، وثلاث فأكثر تضر بـ SEO وبتجربة المستخدم.
+- عند الانتقال إلى HTTPS وجّه ‎http://x.com مباشرة إلى عنوان ‎https://‎ النهائي. فالتوجيه المزدوج (http → https → www) شائع ويمكن تجنبه.
+- عند نقل النطاق حدّث كل رابط داخلي إلى العنوان الجديد، ولا تعتمد على إعادة التوجيه.
+
+## جرّبها الآن
+
+افتح «فاحص سلسلة إعادة التوجيه» على <strong>[https://ztools.zaions.com/ar/redirect-chain-checker](https://ztools.zaions.com/ar/redirect-chain-checker)</strong> لاستخدام الأداة.
+
+[فتح الأداة ↗](https://ztools.zaions.com/ar/redirect-chain-checker)
+
+---
+
+<small>آخر تحديث: 2026-12-27 · الكاتب: فريق ZTools · [تعديل هذه الصفحة على GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/ar/docusaurus-plugin-content-docs/current/tools/seo/redirect-chain-checker.mdx)</small>

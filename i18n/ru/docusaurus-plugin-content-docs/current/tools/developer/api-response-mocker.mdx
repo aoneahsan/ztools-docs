@@ -1,0 +1,109 @@
+---
+id: api-response-mocker
+title: "Имитация ответов API: тестовый JSON в браузере"
+description: "Соберите ненастоящий ответ API в JSON: назовите поля, выберите из 39 типов данных и получите от 1 до 100 записей с вымышленными именами, ценами и датами."
+sidebar_label: "Имитация ответов API"
+keywords:
+  - "api response mocker"
+  - "mock json response"
+  - "fake json data generator"
+  - "fake api response"
+  - "sample api data"
+last_update:
+  date: 2026-12-26
+  author: "Команда ZTools"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# Имитация ответов API
+
+Ненастоящий ответ API — это вымышленный JSON той же формы, какую вернёт настоящий метод. С ним клиентский код можно писать и проверять, пока бэкенда ещё нет. «Имитация ответов API» от ZTools собирает такой JSON из списка полей: дайте каждому имя и тип данных, например полное имя, email, цену или дату в прошлом, и записи появятся по мере правки. Вернуть можно массив или один объект, с обёрткой success и meta или без неё. Создаётся только тело ответа: коды состояния, заголовки и задержки задаёт сервер-имитация, в который вы его загрузите.
+
+<ToolCTA href="https://ztools.zaions.com/api-response-mocker" toolName="Имитация ответов API" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"Можно ли отдавать это на рабочем сайте?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Нет. Имитация нужна для разработки и тестов, а рабочая система должна обращаться к настоящим API.\"}},{\"@type\":\"Question\",\"name\":\"Может ли он вернуть 404 или медленный ответ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Нет, он пишет тело JSON и на запросы не отвечает. Отдают его инструменты вроде MSW и json-server, а в MSW можно задать код состояния и задержку.\"}},{\"@type\":\"Question\",\"name\":\"Куда попадают мои данные?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Никуда, всё работает в браузере.\"}}]}"}</script>
+</head>
+
+## Когда пригодится
+
+### Заполнить список или таблицу
+
+Создайте 100 пользователей и посмотрите, как ваша таблица справляется с прокруткой, сортировкой и длинными именами.
+
+### Работать по контракту API
+
+Бэкенд ещё не готов. Возьмите имена полей из контракта, сохраните JSON, соберите на нём интерфейс, а настоящий метод подключите потом.
+
+### Наполнить сервер-имитацию
+
+Вставьте JSON в обработчик MSW или в файл json-server. Код состояния и задержку задайте там.
+
+### Повторить ответ с разбивкой на страницы
+
+Включите обёртку с метаданными и получите success, data и блок meta с полями total, page, limit и timestamp.
+
+## Как это работает
+
+1. <strong>Перечислите поля</strong> — Начните с набора «Пользователь», «Товар» или «Запись блога» либо добавьте свои. У каждого поля есть имя, тип данных и переключатель «Массив?», до 50 значений.
+2. <strong>Выберите число записей</strong> — От 1 до 100. «Создать заново» даёт новые значения для тех же полей.
+3. <strong>Задайте форму</strong> — Массив или один объект, с обёрткой метаданных или без неё, с отступами или в одну строку.
+4. <strong>Скопируйте или скачайте</strong> — Скопируйте JSON или сохраните его как mock-api-response.json.
+
+## Примеры
+
+<p><strong>Исходные данные:</strong> <bdi lang="en" dir="ltr" translate="no">{"The starting fields: id, name and email, 5 records"}</bdi></p>
+
+<p><strong>Результат:</strong> <bdi lang="en" dir="ltr" translate="no">{"A JSON array of 5 objects, each with a UUID, a full name and an email address."}</bdi></p>
+
+---
+
+<p><strong>Исходные данные:</strong> <bdi lang="en" dir="ltr" translate="no">{"The Blog Post preset"}</bdi></p>
+
+<p><strong>Результат:</strong> <bdi lang="en" dir="ltr" translate="no">{"Posts with id, title, content, author, publishedAt, and tags as an array of 3 words."}</bdi></p>
+
+---
+
+<p><strong>Исходные данные:</strong> <bdi lang="en" dir="ltr" translate="no">{"\"Wrap records in an array\" off, metadata envelope on"}</bdi></p>
+
+<p><strong>Результат:</strong> <bdi lang="en" dir="ltr" translate="no">{"{\"success\": true, \"data\": {…}, \"timestamp\": \"…\"} with one record in data."}</bdi></p>
+
+## Частые вопросы
+
+<details>
+<summary><strong>Можно ли отдавать это на рабочем сайте?</strong></summary>
+
+Нет. Имитация нужна для разработки и тестов, а рабочая система должна обращаться к настоящим API.
+
+</details>
+
+<details>
+<summary><strong>Может ли он вернуть 404 или медленный ответ?</strong></summary>
+
+Нет, он пишет тело JSON и на запросы не отвечает. Отдают его инструменты вроде MSW и json-server, а в MSW можно задать код состояния и задержку.
+
+</details>
+
+<details>
+<summary><strong>Куда попадают мои данные?</strong></summary>
+
+Никуда, всё работает в браузере.
+
+</details>
+
+## Советы
+
+- В новом проекте договоритесь об именах полей до того, как напишут бэкенд: получится понятный контракт API.
+- В настоящих данных бывают пробелы. Поправьте несколько записей вручную: пустой список, null, очень длинное имя. Сам генератор всегда заполняет все поля.
+- MSW перехватывает запросы сервис-воркером в браузере, поэтому работает и с fetch, и с XHR, без всякого бэкенда.
+
+## Попробовать сейчас
+
+Откройте «Имитация ответов API» по адресу <strong>[https://ztools.zaions.com/ru/api-response-mocker](https://ztools.zaions.com/ru/api-response-mocker)</strong>, чтобы начать работу.
+
+[Открыть инструмент ↗](https://ztools.zaions.com/ru/api-response-mocker)
+
+---
+
+<small>Последнее обновление: 2026-12-26 · Автор: Команда ZTools · [Редактировать эту страницу на GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/ru/docusaurus-plugin-content-docs/current/tools/developer/api-response-mocker.mdx)</small>

@@ -1,0 +1,131 @@
+---
+id: uuid-generator
+title: "Générateur d’UUID : v4, v7 et Nil (RFC 9562)"
+description: "Générez des UUID v4 aléatoires ou v7 ordonnés dans le temps, un seul ou jusqu’à 1 000 à la fois, avec l’aléa sûr de votre navigateur. Copiez la liste ou enregistrez-la en texte."
+sidebar_label: "Générateur d’UUID"
+keywords:
+  - "uuid generator"
+  - "guid generator"
+  - "uuid v4"
+  - "uuid v7"
+  - "uuid online"
+  - "random uuid"
+  - "bulk uuid generator"
+  - "rfc 9562 uuid"
+last_update:
+  date: 2026-12-26
+  author: "L’équipe ZTools"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# Générateur d’UUID
+
+Un UUID (Universally Unique Identifier) est une valeur de 128 bits conçue pour être unique au monde sans coordination : n’importe qui peut en générer un, n’importe où, et le risque de collision est pratiquement nul. Le Générateur d’UUID de ZTools produit des UUID conformes à la RFC 9562 en version 4 (aléatoire, la plus courante) et en version 7 (elle commence par un horodatage et se trie donc par date de création), ainsi que l’UUID Nil, fait uniquement de zéros, jusqu’à 1 000 à la fois pour remplir une base de données. Les bits aléatoires viennent de l’API Web Crypto du navigateur, la même source que le générateur de mots de passe ; les UUID ne sont donc pas seulement uniques, mais imprévisibles.
+
+<ToolCTA href="https://ztools.zaions.com/uuid-generator" toolName="Générateur d’UUID" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"Quelle version d’UUID utiliser ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Dans la plupart des cas, v7 si vos outils la prennent en charge (meilleure localité d’index, tri naturel), sinon v4. Cet outil crée ces deux versions et Nil. Ailleurs, évitez v1 (elle peut révéler l’adresse MAC de la machine) et v3/v5 (fondées sur un nom, utiles seulement pour des UUID déterministes à partir d’un espace de noms).\"}},{\"@type\":\"Question\",\"name\":\"Deux UUID peuvent-ils être identiques ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"En théorie oui, en pratique non. La probabilité d’une collision parmi 1 milliard d’UUID v4 est d’environ 1 sur 10^19.\"}},{\"@type\":\"Question\",\"name\":\"Un UUID est-il un secret ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Cela dépend du contexte. Un UUID v4 contient 122 bits d’aléa, assez imprévisibles pour servir de jeton de session SI le reste de votre modèle de sécurité le prévoit. Mais v1, v3, v5 et v7 sont en partie prévisibles ; ne les traitez pas comme des secrets.\"}},{\"@type\":\"Question\",\"name\":\"Pourquoi v7 convient-elle mieux que v4 aux clés de base de données ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"v7 commence par un horodatage ; les lignes s’insèrent donc à peu près dans l’ordre chronologique. Cela suit la disposition des pages du B-tree et réduit fortement la fragmentation des index dans PostgreSQL/MySQL. v4 insère à des positions aléatoires et provoque sans cesse des divisions de pages.\"}},{\"@type\":\"Question\",\"name\":\"Comment générer des UUID en masse ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Tapez une quantité jusqu’à 1 000 dans le champ du nombre, puis pressez le bouton Générer. Vous obtenez un UUID par ligne, à copier ou à enregistrer en fichier .txt. Au-delà de 1 000, recommencez ou utilisez un outil en ligne de commande.\"}},{\"@type\":\"Question\",\"name\":\"Les UUID sont-ils créés sur mon appareil ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Oui. Ils viennent de l’API Web Crypto de votre navigateur, et aucun n’est envoyé à un serveur.\"}}]}"}</script>
+</head>
+
+## Cas d’utilisation
+
+### Générer des clés primaires pour de nouvelles lignes
+
+Prenez UUID v7 si votre base le prend en charge : grâce au préfixe horodaté, les lignes s’insèrent à peu près dans l’ordre, ce qui préserve la localité du B-tree et réduit le gonflement des index. Pour une base plus ancienne, v4 convient ; acceptez simplement un ordre d’insertion aléatoire.
+
+### Clés d’idempotence pour les requêtes HTTP
+
+Stripe et beaucoup d’autres API de paiement acceptent un en-tête `Idempotency-Key` pour qu’une requête relancée ne débite pas deux fois. Générez un UUID v4 côté client, joignez-le à la requête et réutilisez-le à chaque nouvelle tentative. Stripe garde une clé au moins 24 heures.
+
+### Identifiants de corrélation pour le traçage distribué
+
+Créez un UUID à la passerelle d’API et transmettez-le par l’en-tête `X-Request-Id` à chaque microservice. En cas de problème, cherchez cet identifiant dans tous les journaux pour reconstituer le parcours complet de la requête. Se marie très bien avec des journaux structurés.
+
+### Identifiants d’utilisateurs anonymes pour les statistiques
+
+Générez un UUID v4 une seule fois, gardez-le dans localStorage et utilisez-le comme identifiant d’utilisateur dans vos statistiques produit. Il ne contient ni nom ni e-mail, seulement un identifiant aléatoire stable pour mesurer la rétention. Les lois sur la vie privée peuvent quand même le considérer comme une donnée personnelle ; mentionnez-le donc dans votre politique de confidentialité.
+
+## Comment ça marche
+
+1. <strong>Choisissez la version</strong> : v4 (aléatoire, la plus courante, par défaut). v7 (préfixe horodaté, triable). Nil (l’UUID tout à zéro, utilisé comme valeur sentinelle).
+2. <strong>Réglez la quantité</strong> : De 1 (par défaut) à 1 000. Tapez un nombre, utilisez − et +, ou touchez 1, 5, 10, 25 ou 100. Chacun est généré indépendamment, et une collision à cette échelle est pratiquement impossible (il faudrait ~2^61 UUID v4 pour avoir 50 % de chances d’en voir une).
+3. <strong>Choisissez le format</strong> : Avec traits d’union (`xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx`), c’est le format standard. Paramètres avancés permet de retirer les traits d’union, de passer en majuscules, d’entourer chacun d’accolades (`\{...\}`) ou d’ajouter le préfixe `urn:uuid:`.
+4. <strong>Cliquez sur Générer</strong> : Pour v4, l’outil appelle `crypto.randomUUID()` (présent dans tous les navigateurs actuels) ou se rabat sur `crypto.getRandomValues()` en réglant lui-même les bits de version et de variante. Pour v7, horodatage + octets aléatoires selon la disposition de la RFC 9562.
+5. <strong>Copiez ou téléchargez</strong> : Chaque UUID a son bouton Copier. Pour un lot, Tout copier les place dans le presse-papiers, un par ligne, et le téléchargement enregistre la même liste en fichier `.txt`.
+
+## Exemples
+
+<p><strong>Saisie :</strong> <bdi lang="en" dir="ltr" translate="no">{"Version: v4, quantity: 1"}</bdi></p>
+
+<p><strong>Résultat :</strong> <bdi lang="en" dir="ltr" translate="no">{"a8f5f167-7a8c-4b9e-8f1a-3e7d2c9b4f8a"}</bdi></p>
+
+---
+
+<p><strong>Saisie :</strong> <bdi lang="en" dir="ltr" translate="no">{"Version: v7, quantity: 3"}</bdi></p>
+
+<strong>Résultat :</strong>
+
+<pre className="typedSample" lang="en" dir="ltr" translate="no">{"018d4a3a-5f00-7b6f-9c4d-...\n018d4a3a-5f00-7c2d-8a3e-...\n018d4a3a-5f00-7e1a-bf67-..."}</pre>
+
+## Questions fréquentes
+
+<details>
+<summary><strong>Quelle version d’UUID utiliser ?</strong></summary>
+
+Dans la plupart des cas, v7 si vos outils la prennent en charge (meilleure localité d’index, tri naturel), sinon v4. Cet outil crée ces deux versions et Nil. Ailleurs, évitez v1 (elle peut révéler l’adresse MAC de la machine) et v3/v5 (fondées sur un nom, utiles seulement pour des UUID déterministes à partir d’un espace de noms).
+
+</details>
+
+<details>
+<summary><strong>Deux UUID peuvent-ils être identiques ?</strong></summary>
+
+En théorie oui, en pratique non. La probabilité d’une collision parmi 1 milliard d’UUID v4 est d’environ 1 sur 10^19.
+
+</details>
+
+<details>
+<summary><strong>Un UUID est-il un secret ?</strong></summary>
+
+Cela dépend du contexte. Un UUID v4 contient 122 bits d’aléa, assez imprévisibles pour servir de jeton de session SI le reste de votre modèle de sécurité le prévoit. Mais v1, v3, v5 et v7 sont en partie prévisibles ; ne les traitez pas comme des secrets.
+
+</details>
+
+<details>
+<summary><strong>Pourquoi v7 convient-elle mieux que v4 aux clés de base de données ?</strong></summary>
+
+v7 commence par un horodatage ; les lignes s’insèrent donc à peu près dans l’ordre chronologique. Cela suit la disposition des pages du B-tree et réduit fortement la fragmentation des index dans PostgreSQL/MySQL. v4 insère à des positions aléatoires et provoque sans cesse des divisions de pages.
+
+</details>
+
+<details>
+<summary><strong>Comment générer des UUID en masse ?</strong></summary>
+
+Tapez une quantité jusqu’à 1 000 dans le champ du nombre, puis pressez le bouton Générer. Vous obtenez un UUID par ligne, à copier ou à enregistrer en fichier `.txt`. Au-delà de 1 000, recommencez ou utilisez un outil en ligne de commande.
+
+</details>
+
+<details>
+<summary><strong>Les UUID sont-ils créés sur mon appareil ?</strong></summary>
+
+Oui. Ils viennent de l’API Web Crypto de votre navigateur, et aucun n’est envoyé à un serveur.
+
+</details>
+
+## Astuces
+
+- Prenez v7 par défaut, sauf raison précise de choisir v4. Elle ménage les index de la base. Seul bémol : un identifiant v7 révèle sa date de création.
+- Pour un jeton de session, préférez un jeton cryptographique aléatoire plus long (32 octets ou plus) à un UUID ; un UUID n’a que 122 bits d’entropie à cause des bits fixes de version et de variante.
+- Pour des données de test, générez les UUID une fois et versionnez-les avec les fixtures. Des UUID tirés à chaque exécution rendent les tests non reproductibles.
+- Gardez un seul format d’UUID dans tout le code (toujours en minuscules, toujours avec traits d’union). Les formats mélangés cassent les comparaisons sensibles à la casse.
+
+## Essayer maintenant
+
+Ouvrez Générateur d’UUID sur <strong>[https://ztools.zaions.com/fr/uuid-generator](https://ztools.zaions.com/fr/uuid-generator)</strong> pour utiliser l’outil.
+
+[Ouvrir l’outil ↗](https://ztools.zaions.com/fr/uuid-generator)
+
+---
+
+<small>Dernière mise à jour : 2026-12-26 · Auteur : L’équipe ZTools · [Modifier cette page sur GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/fr/docusaurus-plugin-content-docs/current/tools/generator/uuid-generator.mdx)</small>

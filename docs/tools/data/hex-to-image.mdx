@@ -1,95 +1,95 @@
 ---
 id: hex-to-image
-title: "Hex to Image Converter — Decode Hex to PNG / JPG, Free"
-description: "Convert hex-encoded image data back to a viewable PNG, JPG or GIF, for forensics and debugging. The format is read from the bytes, so you need not name it."
+title: "Hex to Image Converter — Draw Hex Bytes as Pixels, Free"
+description: "Turn a string of hex bytes into a picture, one pixel per byte or colour. Choose the width and colour mode, then save it as PNG, JPG or WebP."
 sidebar_label: "Convert Hex to Image"
 keywords:
   - "hex to image online"
-  - "decode hex image"
+  - "hex to pixels"
   - "hex to png converter"
-  - "binary image viewer"
+  - "binary data visualizer"
   - "hex dump to image"
 last_update:
-  date: 2026-05-06
-  author: The ZTools team
+  date: 2026-12-27
+  author: "The ZTools team"
 ---
 
 import ToolCTA from '@site/src/components/ToolCTA';
 
 # Convert Hex to Image
 
-Image bytes can be encoded as hex strings — every two hex chars become one byte. The result is platform-independent text that round-trips back to the original binary. The ZTools Hex to Image converter takes a hex string (with or without 0x prefix, with or without spaces / line breaks), decodes the bytes, detects the image format from the magic bytes (PNG: 89 50 4E 47, JPG: FF D8 FF, GIF: 47 49 46 38), and renders the image. Useful for forensics, debugging email payloads, decoding base64-via-hex pipelines, and copying images out of hex dumps.
+Any run of bytes can be drawn as pixels, and that often shows structure that hex digits hide. The ZTools Hex to Image converter takes a hex string and paints it left to right, top to bottom, at the width you choose. Each byte is one grey pixel, or every three bytes are red, green and blue, or every four add transparency. It does not decode image files: paste the bytes of a PNG or JPG and you see those bytes as dots, not the photo. Useful for looking at raw pixel data, memory dumps, file headers, and hand-made pixel patterns.
 
 <ToolCTA href="https://ztools.zaions.com/hex-to-image" toolName="Convert Hex to Image" kind="browser" />
 
 ## Use cases
 
-### Decode an image embedded in a log
+### See the pattern in a hex dump
 
-A debug log shows a hex blob; you suspect it's an image. Paste, see what it is.
+Text, padding, tables and compressed data look different as pixels. Paste a dump in Grayscale and look for bands, gaps and noise.
 
-### Forensics — extract images from a dump
+### View raw pixel data
 
-A memory dump has a PNG at offset X. Cut the hex starting from 89 50 4E 47, end at IEND chunk; decode to view.
+A device or shader hands you a buffer with no file header. Paste it, set the width it was made with, pick RGB or RGBA, and see the picture.
 
-### Verify a hex-encoded image API response
+### Find the row length of unknown data
 
-Some APIs encode images as hex strings. Decode to confirm the bytes match expectations.
+Move the Width slider. When the rows line up into straight columns, you have found the record or row length in bytes.
 
-### Round-trip an image through copy-paste-able text
+### Draw a small pattern by hand
 
-Need to send an image through a system that only supports text? Hex-encode → paste → decode at the destination.
+Type FF for white and 00 for black, set the width, and download a tiny pattern at one pixel per byte.
 
 ## How it works
 
-1. **Paste hex string** — Tool strips whitespace + 0x prefixes. Each pair of hex chars becomes one byte.
-2. **Detect format** — Magic bytes identify PNG / JPG / GIF / BMP / WebP. Unknown formats display as "data" with size info.
-3. **Render** — Decoded bytes turned into a Blob → object URL → &lt;img src&gt;. Image displays in the browser.
-4. **Download** — Save as the detected format. Filename auto-generated.
+1. <strong>Paste hex string</strong> — Spaces, commas, line breaks and 0x prefixes are ignored. Each pair of hex digits becomes one byte.
+2. <strong>Set width and colour mode</strong> — Width goes from 1 to 512 pixels, and the height follows from the data. Colour mode is Grayscale (1 byte per pixel), RGB (3) or RGBA (4).
+3. <strong>Look at the preview</strong> — The picture updates as you type, with the number of bytes, pixels and the size below. Preview zoom, under Advanced settings, enlarges it on screen only.
+4. <strong>Download</strong> — Save it as PNG, JPG or WebP at one pixel per byte group. JPG and WebP have a quality slider.
 
 ## Examples
 
-**Input:** 89 50 4E 47 ... (PNG header) ... AE 42 60 82
+<strong>Input:</strong> FF0000 00FF00 0000FF, RGB, width 3
 
-**Output:** Decoded as PNG, displayed in viewer. Save as .png.
-
----
-
-**Input:** FF D8 FF E0 ... (JPG header)
-
-**Output:** Decoded as JPG.
+<strong>Output:</strong> A 3 × 1 image: one red, one green and one blue pixel.
 
 ---
 
-**Input:** Random hex with no recognised header
+<strong>Input:</strong> 00 55 AA FF, Grayscale, width 2
 
-**Output:** Tool reports "unknown format" with byte count. Image won't render.
+<strong>Output:</strong> A 2 × 2 image: black and dark grey above, light grey and white below.
+
+---
+
+<strong>Input:</strong> Load sample
+
+<strong>Output:</strong> 3,072 bytes in RGB at width 32: a 32 × 32 colour gradient with 1,024 pixels.
 
 ## Frequently asked questions
 
 <details>
-<summary>**What if my hex has commas or extra chars?**</summary>
+<summary><strong>What if my hex has commas or extra chars?</strong></summary>
 
-Tool strips non-hex chars before decoding. Most common dump formats (Wireshark, hexdump, xxd) round-trip cleanly.
-
-</details>
-
-<details>
-<summary>**Maximum size?**</summary>
-
-A few MB hex (which decodes to 1-2 MB image) works fine. Larger ones strain the browser tab.
+Everything except 0–9 and A–F is dropped before decoding. But offsets and the text column of a hexdump or xxd listing hold digits too, so copy only the byte columns.
 
 </details>
 
 <details>
-<summary>**Doesn't recognise my format?**</summary>
+<summary><strong>Maximum size?</strong></summary>
 
-Toggle "raw mode" to download as .bin and open in a hex editor. The first 16 bytes usually identify the format manually.
+The tool draws up to 4,194,304 pixels, the size of a 2048 × 2048 image. Anything beyond that is left out, and a note says so.
 
 </details>
 
 <details>
-<summary>**Privacy?**</summary>
+<summary><strong>Can it open a PNG or JPG given as hex?</strong></summary>
+
+No. It draws the bytes themselves, so a compressed file looks like noise. To get such a file back, use a tool that writes hex to a binary file, for example xxd -r -p in a terminal.
+
+</details>
+
+<details>
+<summary><strong>Privacy?</strong></summary>
 
 Everything in browser.
 
@@ -97,16 +97,16 @@ Everything in browser.
 
 ## Tips
 
-- For partial hex dumps, ensure the magic-byte header is present. Without it, format detection fails.
-- For images embedded in larger data, find the IEND chunk (50 4E 47 ... 49 45 4E 44) for the PNG end marker, or FF D9 for JPG end.
-- For round-trip testing, also use the Image to Hex tool — verify the same bytes round-trip.
+- If the picture is slanted, the width is off by a little. Change it one pixel at a time until the edges stand straight.
+- If RGB colours look shifted, the data may start with a header. Delete a few bytes from the start and look again.
+- Save as PNG when the exact values matter. JPG changes colours slightly and has no transparency.
 
 ## Try it now
 
-Open Convert Hex to Image at **[https://ztools.zaions.com/hex-to-image](https://ztools.zaions.com/hex-to-image)** to use the tool.
+Open Convert Hex to Image at <strong>[https://ztools.zaions.com/hex-to-image](https://ztools.zaions.com/hex-to-image)</strong> to use the tool.
 
 [Open the tool ↗](https://ztools.zaions.com/hex-to-image)
 
 ---
 
-*Last updated: 2026-05-06 · Author: The ZTools team · [Edit this page on GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/docs/tools/data/hex-to-image.mdx)*
+<small>Last updated: 2026-12-27 · Author: The ZTools team · [Edit this page on GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/docs/tools/data/hex-to-image.mdx)</small>

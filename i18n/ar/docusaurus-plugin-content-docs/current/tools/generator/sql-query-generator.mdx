@@ -1,0 +1,137 @@
+---
+id: sql-query-generator
+title: "منشئ استعلامات SQL: ‏SELECT وINSERT وUPDATE وDELETE"
+description: "املأ نموذجًا واحصل على جملة SELECT أو INSERT أو UPDATE أو DELETE. حدود الصفوف والاقتباس لـ MySQL وPostgreSQL وSQLite وSQL Server. في متصفحك."
+sidebar_label: "منشئ استعلامات SQL"
+keywords:
+  - "sql query generator"
+  - "sql builder online"
+  - "mysql postgres query generator"
+  - "select insert update generator"
+  - "sql template tool"
+last_update:
+  date: 2026-12-27
+  author: "فريق ZTools"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# منشئ استعلامات SQL
+
+يحوّل منشئ استعلامات SQL بضع خانات في نموذج إلى جملة جاهزة للتشغيل. ويكتب هذا المنشئ SELECT وINSERT وUPDATE وDELETE لجدول واحد: تعطيه اسم الجدول والأعمدة والقيم والشروط، فيُعاد بناء SQL أثناء الكتابة. ويعرف خمس لهجات (MySQL وPostgreSQL وSQLite وSQL Server وSQL القياسية)، ويغيّر بينها أمرين: طريقة تحديد عدد الصفوف وطريقة اقتباس الأسماء. وتوضع القيم النصية بين علامات الاقتباس عنك، مع تهريب الفواصل العليا. ولعمليات JOIN والاستعلامات الفرعية ابدأ بالنتيجة وأكملها بيدك.
+
+<ToolCTA href="https://ztools.zaions.com/tools/sql-query-generator" toolName="منشئ استعلامات SQL" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"هل ينفذ الاستعلام؟\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"لا، ينشئه فقط. ولتشغيله الصقه في برنامج قاعدة بياناتك (DBeaver أو psql أو MySQL Workbench).\"}},{\"@type\":\"Question\",\"name\":\"هل أقتبس أسماء الجداول والأعمدة؟\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"فعّل الخيار إذا كان الاسم كلمة محجوزة مثل order أو user، أو فيه مسافة. وفي PostgreSQL يصبح الاسم المقتبس حساسًا لحالة الأحرف أيضًا، فـ ‎\\\"Users\\\"‎ وusers جدولان مختلفان. الخيار متوقف في البداية، ولا يمس أعمدة SELECT أبدًا.\"}},{\"@type\":\"Question\",\"name\":\"هل يتعامل مع JOIN؟\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"ليس من النموذج، فهو يعمل على جدول واحد. انسخ SELECT وأضف JOIN بيدك.\"}},{\"@type\":\"Question\",\"name\":\"ماذا عن الخصوصية؟\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"نعم. يُبنى الاستعلام في متصفحك، ولا تُرفع أسماء الجداول ولا القيم.\"}},{\"@type\":\"Question\",\"name\":\"هل النتيجة آمنة من حقن SQL؟\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"ليست للاستخدام داخل تطبيق. تُهرَّب علامات الاقتباس في القيم، لكن WHERE وORDER BY تدخلان كما كتبتهما. وفي الكود استخدم الجمل المُعدّة مسبقًا (prepared statements) بمواضع للقيم، ودع برنامج التشغيل يمررها.\"}},{\"@type\":\"Question\",\"name\":\"هل يكتب upsert أو إجراءً مخزنًا؟\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"لا. يكتب SELECT وINSERT وUPDATE وDELETE. ولعمل upsert أنشئ INSERT هنا ثم أضف بنفسك ON CONFLICT ‏(PostgreSQL وSQLite) أو ON DUPLICATE KEY UPDATE ‏(MySQL).\"}}]}"}</script>
+</head>
+
+## حالات الاستخدام
+
+### كتابة INSERT دون عدّ الفواصل
+
+اكتب الأعمدة في سطر والقيم في التالي. تقتبس الأداة النص، وتترك الأعداد كما هي، وتنبهك إذا اختلف طول القائمتين.
+
+### نقل استعلام إلى قاعدة بيانات أخرى
+
+كُتب لـ PostgreSQL وتحتاجه على SQL Server؟ غيّر اللهجة: تصبح LIMIT 10 هكذا: ‎SELECT TOP (10)‎، وتنتقل الأسماء المقتبسة من ‎"users"‎ إلى ‎[users]‎.
+
+### مراجعة UPDATE قبل تشغيله
+
+اترك WHERE فارغة في UPDATE أو DELETE فيخبرك تنبيه بأن كل الصفوف ستتأثر. قراءته هنا أهون من اكتشافه بعد التنفيذ.
+
+### تعليم SQL
+
+بدّل اللهجة والطالب يشاهد، فيتغير الاستعلام نفسه في مكانه. وعلى بعد نقرة أربعة أمثلة، واحد لكل نوع استعلام.
+
+## طريقة العمل
+
+1. <strong>اختر نوع الاستعلام</strong> — ‏SELECT أو INSERT أو UPDATE أو DELETE. لا يعرض النموذج إلا الخانات التي يحتاجها النوع. وتملؤه أزرار الأمثلة عنك.
+2. <strong>أدخل الجدول والأعمدة والقيم</strong> — افصل الأعمدة والقيم بفواصل. يوضع النص بين علامات اقتباس، وتبقى الأعداد وNULL وTRUE وFALSE واستدعاءات مثل ‎NOW()‎ كما هي.
+3. <strong>أضف الشروط</strong> — اكتب WHERE كما ينبغي أن تظهر، مثل ‎age &gt; 18 AND status = 'active'‎. ولـ SELECT تجد ORDER BY وLIMIT في «إعدادات متقدمة». وتدخل هذه إلى الاستعلام كما كتبتها تمامًا.
+4. <strong>اختر اللهجة</strong> — ‏MySQL أو PostgreSQL أو SQLite أو SQL Server أو SQL القياسية، في «إعدادات متقدمة»، بجانب مفتاحي «اقتباس المعرّفات» و«فاصلة منقوطة في النهاية». ثم انسخ SQL أو نزّله ملف ‎.sql.
+
+## أمثلة
+
+<p><strong>الإدخال:</strong> <bdi lang="en" dir="ltr" translate="no">{"Table users, WHERE age > 18, ORDER BY name, LIMIT 10, quoted names (MySQL)"}</bdi></p>
+
+<p><strong>الناتج:</strong> <bdi lang="en" dir="ltr" translate="no">{"SELECT * FROM `users` WHERE age > 18 ORDER BY name LIMIT 10;"}</bdi></p>
+
+---
+
+<p><strong>الإدخال:</strong> <bdi lang="en" dir="ltr" translate="no">{"The same query (SQL Server)"}</bdi></p>
+
+<p><strong>الناتج:</strong> <bdi lang="en" dir="ltr" translate="no">{"SELECT TOP (10) * FROM [users] WHERE age > 18 ORDER BY name;"}</bdi></p>
+
+---
+
+<p><strong>الإدخال:</strong> <bdi lang="en" dir="ltr" translate="no">{"INSERT into users, columns name, email, values O'Brien, a@example.com, quoted names (PostgreSQL)"}</bdi></p>
+
+<p><strong>الناتج:</strong> <bdi lang="en" dir="ltr" translate="no">{"INSERT INTO \"users\" (\"name\", \"email\") VALUES ('O''Brien', 'a@example.com');"}</bdi></p>
+
+---
+
+<p><strong>الإدخال:</strong> <bdi lang="en" dir="ltr" translate="no">{"UPDATE orders, columns status, updated_at, values shipped, NOW(), WHERE id = 123"}</bdi></p>
+
+<p><strong>الناتج:</strong> <bdi lang="en" dir="ltr" translate="no">{"UPDATE orders SET status = 'shipped', updated_at = NOW() WHERE id = 123;"}</bdi></p>
+
+## الأسئلة الشائعة
+
+<details>
+<summary><strong>هل ينفذ الاستعلام؟</strong></summary>
+
+لا، ينشئه فقط. ولتشغيله الصقه في برنامج قاعدة بياناتك (DBeaver أو psql أو MySQL Workbench).
+
+</details>
+
+<details>
+<summary><strong>هل أقتبس أسماء الجداول والأعمدة؟</strong></summary>
+
+فعّل الخيار إذا كان الاسم كلمة محجوزة مثل order أو user، أو فيه مسافة. وفي PostgreSQL يصبح الاسم المقتبس حساسًا لحالة الأحرف أيضًا، فـ ‎"Users"‎ وusers جدولان مختلفان. الخيار متوقف في البداية، ولا يمس أعمدة SELECT أبدًا.
+
+</details>
+
+<details>
+<summary><strong>هل يتعامل مع JOIN؟</strong></summary>
+
+ليس من النموذج، فهو يعمل على جدول واحد. انسخ SELECT وأضف JOIN بيدك.
+
+</details>
+
+<details>
+<summary><strong>ماذا عن الخصوصية؟</strong></summary>
+
+نعم. يُبنى الاستعلام في متصفحك، ولا تُرفع أسماء الجداول ولا القيم.
+
+</details>
+
+<details>
+<summary><strong>هل النتيجة آمنة من حقن SQL؟</strong></summary>
+
+ليست للاستخدام داخل تطبيق. تُهرَّب علامات الاقتباس في القيم، لكن WHERE وORDER BY تدخلان كما كتبتهما. وفي الكود استخدم الجمل المُعدّة مسبقًا (prepared statements) بمواضع للقيم، ودع برنامج التشغيل يمررها.
+
+</details>
+
+<details>
+<summary><strong>هل يكتب upsert أو إجراءً مخزنًا؟</strong></summary>
+
+لا. يكتب SELECT وINSERT وUPDATE وDELETE. ولعمل upsert أنشئ INSERT هنا ثم أضف بنفسك ON CONFLICT ‏(PostgreSQL وSQLite) أو ON DUPLICATE KEY UPDATE ‏(MySQL).
+
+</details>
+
+## نصائح
+
+- ضع القيمة التي تحتوي على فاصلة بين علامتي اقتباس مفردتين: ‎'Doe, Jane'‎ تبقى قيمة واحدة. وبدونهما تُقرأ قيمتين ويظهر تنبيه العدد.
+- تغيّر قاعدة البيانات؟ غيّر اللهجة هنا كما تغيّر الاتصال. فـ LIMIT خطأ في SQL Server.
+- قبل UPDATE أو DELETE شغّل SELECT بشرط WHERE نفسه، فترى الصفوف التي ستتغير.
+- القيمة الفارغة تصبح NULL. ولسلسلة فارغة اكتب علامتي اقتباس مفردتين.
+
+## جرّبها الآن
+
+افتح «منشئ استعلامات SQL» على <strong>[https://ztools.zaions.com/ar/tools/sql-query-generator](https://ztools.zaions.com/ar/tools/sql-query-generator)</strong> لاستخدام الأداة.
+
+[فتح الأداة ↗](https://ztools.zaions.com/ar/tools/sql-query-generator)
+
+---
+
+<small>آخر تحديث: 2026-12-27 · الكاتب: فريق ZTools · [تعديل هذه الصفحة على GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/ar/docusaurus-plugin-content-docs/current/tools/generator/sql-query-generator.mdx)</small>

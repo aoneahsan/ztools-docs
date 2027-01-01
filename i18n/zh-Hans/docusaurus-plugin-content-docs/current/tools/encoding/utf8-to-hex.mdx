@@ -1,0 +1,135 @@
+---
+id: utf8-to-hex
+title: "UTF-8 转十六进制转换器：在字节层面查看编码（免费）"
+description: "把 UTF-8 文本转换为十六进制字节。分隔符可选，能处理表情符号和亚洲文字，字节之间可用空格、逗号或 0x。"
+sidebar_label: "UTF-8 转十六进制转换器"
+keywords:
+  - "utf-8 to hex"
+  - "text to hex"
+  - "utf8 hex converter"
+  - "unicode to hex"
+  - "byte-level encoding viewer"
+  - "free hex encoder"
+  - "unicode debug"
+last_update:
+  date: 2026-12-26
+  author: "ZTools 团队"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# UTF-8 转十六进制转换器
+
+UTF-8 转十六进制转换器把文本写成它在 UTF-8 中的一串十六进制字节值。逐字节查看非 ASCII 字符、排查编码不一致，或把原始字节放进接受十六进制写法的地方（Wireshark 过滤规则、用十六进制编辑的二进制文件、底层网络数据包），都用得上。ZTools UTF-8 转十六进制转换器支持完整的 Unicode（BMP 和辅助平面，包括表情符号和 CJK 扩展），提供多种分隔符（空格、逗号、冒号、换行或无）和可选的 0x 前缀，还能在同一页把十六进制解码回文本。
+
+<ToolCTA href="https://ztools.zaions.com/utf8-to-hex" toolName="UTF-8 转十六进制转换器" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"为什么“Hello”是 5 个字节，“héllo”却是 6 个？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"ASCII 字符每个占 1 个字节。“é”（U+00E9）在 UTF-8 中需要 2 个字节（c3 a9），所以“héllo”是 6 个字节。\"}},{\"@type\":\"Question\",\"name\":\"表情符号有多大？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"单个表情符号，例如 🚀（U+1F680），占 4 个字节。有些较早的，例如 ☕，占 3 个；由几部分组成的，例如旗帜和家庭，占 8 个或更多。\"}},{\"@type\":\"Question\",\"name\":\"能直接转换为 UTF-16 十六进制吗？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"不能，字节始终是 UTF-8。需要 UTF-16，请用其他转换器。\"}},{\"@type\":\"Question\",\"name\":\"如果我的文本带 BOM 呢？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"开头的 BOM（UTF-8 为 EF BB BF）会出现在十六进制输出中。没有去掉它的开关，不需要的话，请自己删掉前三个字节。\"}},{\"@type\":\"Question\",\"name\":\"十六进制用大写还是小写？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"默认小写，除非在“高级设置”中打开“大写十六进制”。两者表示的字节相同。\"}},{\"@type\":\"Question\",\"name\":\"能处理无效的 UTF-8 吗？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"你输入的文本始终会变成有效的 UTF-8。本页的解码是严格的，遇到损坏的字节会报错；“十六进制转 UTF-8 转换器”有宽松模式，会改为标出它们。\"}}]}"}</script>
+</head>
+
+## 适用场景
+
+### 排查编码问题
+
+弯撇号显示成了“â€™”。转换一个真正的 ’，会得到 e2 80 99。如果存储的字节相同，说明数据没问题，是读取它的程序用错了编码。
+
+### Wireshark/网络分析
+
+过滤规则需要字节级的模式（例如 `tcp contains 48:65:6c:6c:6f`）。选择冒号分隔，“Hello”就会以这种形式输出。
+
+### 在代码中嵌入字节
+
+测试数据需要把一个已知字符串写成字节。打开 0x 前缀并选择逗号分隔，得到 `0x48, 0x65, 0x6c, 0x6c, 0x6f`，可以直接放进数组。
+
+### 教学演示
+
+演示“€”是 3 个 UTF-8 字节（E2 82 AC）。看到具体的字节，抽象的概念就清楚了。
+
+## 工作原理
+
+1. <strong>粘贴文本</strong>：任何 Unicode：拉丁文、CJK、表情符号等。
+2. <strong>编码为 UTF-8</strong>：每个码点按 UTF-8 规则编码为 1–4 个字节。
+3. <strong>设置十六进制格式</strong>：每个字节 → 两位十六进制。在“高级设置”中选择分隔符：空格（`48 65 6c`）、逗号（`48, 65, 6c`）、冒号（`48:65:6c`）、换行或无。可以加上 0x、改为大写，或每 2、4、8 或 16 个字节另起一行。
+4. <strong>复制或下载</strong>：复制十六进制，或保存为 .txt 文件。标记显示字符数和字节数。
+5. <strong>解码回来</strong>：点击“交换”：十六进制移到输入框，再变回文本，这样就能确认没有丢失内容。
+
+## 示例
+
+<p><strong>输入：</strong> <bdi lang="en" dir="ltr" translate="no">{"Hello (UTF-8 → hex, space-separated)"}</bdi></p>
+
+<p><strong>输出：</strong> <bdi lang="en" dir="ltr" translate="no">{"48 65 6c 6c 6f"}</bdi></p>
+
+---
+
+<p><strong>输入：</strong> <bdi lang="en" dir="ltr" translate="no">{"€ (UTF-8)"}</bdi></p>
+
+<p><strong>输出：</strong> <bdi lang="en" dir="ltr" translate="no">{"e2 82 ac"}</bdi></p>
+
+---
+
+<p><strong>输入：</strong> <bdi lang="en" dir="ltr" translate="no">{"🚀 (UTF-8, 4 bytes)"}</bdi></p>
+
+<p><strong>输出：</strong> <bdi lang="en" dir="ltr" translate="no">{"f0 9f 9a 80"}</bdi></p>
+
+## 常见问题
+
+<details>
+<summary><strong>为什么“Hello”是 5 个字节，“héllo”却是 6 个？</strong></summary>
+
+ASCII 字符每个占 1 个字节。“é”（U+00E9）在 UTF-8 中需要 2 个字节（c3 a9），所以“héllo”是 6 个字节。
+
+</details>
+
+<details>
+<summary><strong>表情符号有多大？</strong></summary>
+
+单个表情符号，例如 🚀（U+1F680），占 4 个字节。有些较早的，例如 ☕，占 3 个；由几部分组成的，例如旗帜和家庭，占 8 个或更多。
+
+</details>
+
+<details>
+<summary><strong>能直接转换为 UTF-16 十六进制吗？</strong></summary>
+
+不能，字节始终是 UTF-8。需要 UTF-16，请用其他转换器。
+
+</details>
+
+<details>
+<summary><strong>如果我的文本带 BOM 呢？</strong></summary>
+
+开头的 BOM（UTF-8 为 EF BB BF）会出现在十六进制输出中。没有去掉它的开关，不需要的话，请自己删掉前三个字节。
+
+</details>
+
+<details>
+<summary><strong>十六进制用大写还是小写？</strong></summary>
+
+默认小写，除非在“高级设置”中打开“大写十六进制”。两者表示的字节相同。
+
+</details>
+
+<details>
+<summary><strong>能处理无效的 UTF-8 吗？</strong></summary>
+
+你输入的文本始终会变成有效的 UTF-8。本页的解码是严格的，遇到损坏的字节会报错；“十六进制转 UTF-8 转换器”有宽松模式，会改为标出它们。
+
+</details>
+
+## 技巧
+
+- 用于 Wireshark 过滤器时，选择冒号分隔：`48:65:6c:6c:6f`。
+- 要放进代码字面量，请打开 0x 前缀。想要 `\\x48` 的写法，在编辑器中把 0x 替换为 \\x。
+- 把字节用在重要的地方之前，点击“交换”，再读一遍文本。
+- 排查乱码时，也导出系统*以为*自己拥有的字节，两者一比，就知道哪一步解码错了。
+- 两个字母看起来一样，字节却不同，就是不同的字符：拉丁字母 a 是 61，西里尔字母 а 是 d0 b0。
+
+## 立即试用
+
+前往 <strong>[https://ztools.zaions.com/zh-Hans/utf8-to-hex](https://ztools.zaions.com/zh-Hans/utf8-to-hex)</strong> 打开并使用“UTF-8 转十六进制转换器”。
+
+[打开工具 ↗](https://ztools.zaions.com/zh-Hans/utf8-to-hex)
+
+---
+
+<small>最近更新：2026-12-26 · 作者：ZTools 团队 · [在 GitHub 上编辑此页](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/zh-Hans/docusaurus-plugin-content-docs/current/tools/encoding/utf8-to-hex.mdx)</small>

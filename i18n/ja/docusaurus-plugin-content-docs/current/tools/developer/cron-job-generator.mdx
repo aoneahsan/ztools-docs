@@ -1,0 +1,117 @@
+---
+id: cron-job-generator
+title: "cron ジョブ生成 — 無料、オンライン、検証付き"
+description: "cron 式を画面で選んで生成。分、時、日を一覧から選ぶか、プリセットから始めて、スケジュールの説明と次の実行日時を確かめられます。"
+sidebar_label: "cron ジョブ生成"
+keywords:
+  - "cron job generator"
+  - "cron expression builder"
+  - "crontab generator online"
+  - "cron schedule tool"
+  - "cron validator"
+last_update:
+  date: 2026-12-27
+  author: "ZTools チーム"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# cron ジョブ生成
+
+cron 式は、繰り返しのタスクを予約する 5 つのフィールドの文字列（"0 0 * * *"）です。分、時、日、月、曜日の順に並びます。間違えやすく、"0 0 * * *" を "* 0 * * *" に変えるだけで、午前 0 時に 1 回だけ動くはずのジョブが、午前 0 時から 1 時までの間に 60 回動きます。ZTools の「cron ジョブ生成」では、画面で選びながら式を組み立てます。12 個のプリセットから始めるか、フィールドを 1 つずつ一覧から選ぶと、5 フィールドの式、言葉での説明、次の実行日時が表示されます。すでにある式を貼り付けて、意味を調べることもできます。同じ 5 フィールドを使う crontab、GitHub Actions、GitLab CI で使えます。
+
+<ToolCTA href="https://ztools.zaions.com/cron-job-generator" toolName="cron ジョブ生成" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"日と曜日を両方指定するとどうなりますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"ほとんどの cron では、どちらか一方が合えばジョブが動きます。0 0 13 * 5 なら、毎月 13 日と、毎週金曜日です。片方が */2 のように * で始まる場合は、両方が合わなければ動きません。それ以外で両方を条件にしたいときは、片方を cron で指定し、もう片方をスクリプトの中で調べてください。\"}},{\"@type\":\"Question\",\"name\":\"6 フィールドと 5 フィールドの違いは？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"先頭に「秒」のフィールドを足すシステム（Quartz、Spring）や、末尾に年を足す AWS EventBridge があります。このツールが作り、検証するのは、標準の 5 フィールドだけです。\"}},{\"@type\":\"Question\",\"name\":\"タイムゾーンはどうなりますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"cron はシステムのタイムゾーンを使い、GitHub Actions は指定がなければ UTC を使います。ここに出る実行日時はブラウザーのタイムゾーンなので、サーバーが別の地域にある場合は時差を見込んでください。\"}},{\"@type\":\"Question\",\"name\":\"プライバシーは守られますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"すべてブラウザー内で動作します。\"}}]}"}</script>
+</head>
+
+## 使いどころ
+
+### 毎日のバックアップを予約する
+
+「毎日午前 2 時」は 0 2 * * * です。式と、言葉での説明が表示されます。
+
+### 毎週のレポートを予約する
+
+「毎週月曜日の午前 9 時」は 0 9 * * 1 です。
+
+### 平日に 1 時間ごとのタスクを動かす
+
+「平日の毎時」は 0 * * * 1-5 です。
+
+### 複雑なスケジュールを組む
+
+「平日の午前 9 時から午後 4 時 45 分まで、15 分ごと」は */15 9-16 * * 1-5 です。9-17 にすると、最後の実行は午後 5 時 45 分になります。
+
+## 仕組み
+
+1. <strong>プリセットから始める</strong>：毎分、1 時間ごと、毎日、平日、毎月、四半期ごとなどがあります。使わずに、初めから自分で組み立ててもかまいません。
+2. <strong>5 つのフィールドを設定する</strong>：分、時、日、月、曜日に、一覧が 1 つずつあります。一覧にないものは、設定で式を直接入力します。
+3. <strong>エラーを直す</strong>：範囲外の値や足りないフィールドは、メッセージで名前を挙げて知らせます。日と曜日の両方を指定すると、どちらか一方が合えば動くのか、両方が合ったときだけ動くのかが説明に出ます。
+4. <strong>確かめてコピーする</strong>：説明と、次の 5 回（最大 25 回）の実行日時を、自分のタイムゾーンで確かめます。式をコピーするか、crontab.txt をダウンロードします。
+
+## 例
+
+<p><strong>入力：</strong> <bdi lang="en" dir="ltr" translate="no">{"\"Every day at 2 AM\""}</bdi></p>
+
+<p><strong>出力：</strong> <bdi lang="en" dir="ltr" translate="no">{"0 2 * * * — \"At 02:00\". Next runs: 2 AM on each of the coming days."}</bdi></p>
+
+---
+
+<p><strong>入力：</strong> <bdi lang="en" dir="ltr" translate="no">{"\"Every Monday at 9 AM\""}</bdi></p>
+
+<p><strong>出力：</strong> <bdi lang="en" dir="ltr" translate="no">{"0 9 * * 1 — \"At 09:00 on Monday\". Next runs: the next 5 Mondays at 9 AM."}</bdi></p>
+
+---
+
+<p><strong>入力：</strong> <bdi lang="en" dir="ltr" translate="no">{"\"Every 15 min on weekdays, 9 AM to 4:45 PM\""}</bdi></p>
+
+<p><strong>出力：</strong> <bdi lang="en" dir="ltr" translate="no">{"*/15 9-16 * * 1-5."}</bdi></p>
+
+## よくある質問
+
+<details>
+<summary><strong>日と曜日を両方指定するとどうなりますか？</strong></summary>
+
+ほとんどの cron では、どちらか一方が合えばジョブが動きます。0 0 13 * 5 なら、毎月 13 日と、毎週金曜日です。片方が */2 のように * で始まる場合は、両方が合わなければ動きません。それ以外で両方を条件にしたいときは、片方を cron で指定し、もう片方をスクリプトの中で調べてください。
+
+</details>
+
+<details>
+<summary><strong>6 フィールドと 5 フィールドの違いは？</strong></summary>
+
+先頭に「秒」のフィールドを足すシステム（Quartz、Spring）や、末尾に年を足す AWS EventBridge があります。このツールが作り、検証するのは、標準の 5 フィールドだけです。
+
+</details>
+
+<details>
+<summary><strong>タイムゾーンはどうなりますか？</strong></summary>
+
+cron はシステムのタイムゾーンを使い、GitHub Actions は指定がなければ UTC を使います。ここに出る実行日時はブラウザーのタイムゾーンなので、サーバーが別の地域にある場合は時差を見込んでください。
+
+</details>
+
+<details>
+<summary><strong>プライバシーは守られますか？</strong></summary>
+
+すべてブラウザー内で動作します。
+
+</details>
+
+## ヒント
+
+- 新しい cron 式は、必ず次の実行日時で確かめましょう。思ったとおりのスケジュールかどうかがわかります。
+- Fedora や RHEL など、cronie を使う Linux では、crontab に CRON_TZ=UTC の行を入れると、それより下のジョブのタイムゾーンが決まります。ほかの環境では、cron のマニュアルを確かめましょう。
+- とても頻繁なジョブ（毎分など）では、cron が合っているかを考えましょう。メッセージキューやイベント駆動の仕組みのほうが、うまくいくことがよくあります。
+- 「最終日」を選ぶと、日のフィールドに L が入ります。標準的な Linux の cron は L を受け付けないので、使っているスケジューラーの文書に L が載っている場合だけ使いましょう。
+
+## 今すぐ試す
+
+<strong>[https://ztools.zaions.com/ja/cron-job-generator](https://ztools.zaions.com/ja/cron-job-generator)</strong>でcron ジョブ生成を開いて使います。
+
+[ツールを開く ↗](https://ztools.zaions.com/ja/cron-job-generator)
+
+---
+
+<small>最終更新：2026-12-27 · 執筆：ZTools チーム · [このページを GitHub で編集](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/ja/docusaurus-plugin-content-docs/current/tools/developer/cron-job-generator.mdx)</small>

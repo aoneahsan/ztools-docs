@@ -1,0 +1,130 @@
+---
+id: image-base64
+title: "画像→Base64 — CSS、HTML、JSON に画像を埋め込む"
+description: "画像を CSS、HTML、JSON、Markdown 用の base64 データ URI に変換します。base64 を貼り付けて、画像を表示、ダウンロードすることもできます。15 MB まで、ブラウザー内で処理。"
+sidebar_label: "画像→Base64"
+keywords:
+  - "image to base64"
+  - "base64 image encoder"
+  - "data uri converter"
+  - "image base64 decoder"
+  - "inline image css"
+  - "png to base64"
+  - "jpg to base64"
+  - "svg to base64"
+  - "free base64 image tool"
+last_update:
+  date: 2026-12-26
+  author: "ZTools チーム"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# 画像→Base64
+
+この変換は、バイナリの画像（JPG、PNG、WebP、GIF、SVG）を、`data:image/png;base64,iVBORw0KG...` という形の base64 データ URI に変えます。ZTools の画像→Base64 ツールは、15 MB までの画像を、コピーできるデータ URI にエンコードします。CSS の `background: url(data:...)`、HTML の `&lt;img src="data:..."&gt;`、JSON のペイロード、Markdown の文書など、別のファイルなしで画像が必要な場所ならどこでも使えます。逆方向にも使え、データ URI を貼り付けると、画像を表示してダウンロードできます。
+
+<ToolCTA href="https://ztools.zaions.com/image-base64" toolName="画像→Base64" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"画像を base64 で埋め込むのと、ファイルにリンクするのは、どう使い分けますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"埋め込むのは、約 5 KB 未満の画像か、最初の描画に必要な画像だけにしてください。約 5 KB を超えると、通信量と解析の負担が、減らした HTTP リクエストの利点を上回ります。複数の通信をまとめられる HTTP/2 では特にそうです。\"}},{\"@type\":\"Question\",\"name\":\"base64 にエンコードすると、画像はどれくらい大きくなりますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"約 33% 大きくなり（バイナリ 3 バイトごとに base64 が 4 文字）、さらに data:image/png;base64, という接頭辞が付きます。サーバーがページを gzip で圧縮していれば、増えた分のほとんどは元に戻ります。\"}},{\"@type\":\"Question\",\"name\":\"埋め込むと、ブラウザーのキャッシュに影響しますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"はい。埋め込んだ画像は、文書と別にキャッシュできません。複数のページで使う画像には、長くキャッシュされるヘッダーを付けた本物のファイルを使ってください。\"}},{\"@type\":\"Question\",\"name\":\"base64 の文字列を、ダウンロードできる画像に戻せますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"はい。完全なデータ URI（data:image/...;base64, の接頭辞付き）か、base64 の部分だけを貼り付けると、画像を表示してダウンロードできます。base64 だけでは種類がわからない場合は、「デコードのオプション」で選んでください。\"}},{\"@type\":\"Question\",\"name\":\"base64 のエンコードは暗号化と同じですか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"いいえ。base64 は暗号化ではなくエンコードで、誰でも簡単に元のバイトに戻せます。機密性のある画像を「隠す」ために base64 を使ってはいけません。\"}},{\"@type\":\"Question\",\"name\":\"画像はアップロードされますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"いいえ。エンコードもデコードもブラウザーが行うので、画像も base64 のテキストもデバイスに残ります。\"}}]}"}</script>
+</head>
+
+## 使いどころ
+
+### 小さなアイコンやロゴを CSS に埋め込む
+
+1〜2 KB のアイコンを base64 の背景 URL として埋め込むと、HTTP リクエストが 1 回減ります。最初の描画に必要なアイコン（ヒーローのロゴ、ハンバーガーボタン）なら、遅い回線で待つものが 1 つ減ります。「出力の形式」で「CSS の背景 url()」を選ぶと、CSS ルール全体が得られます。
+
+### JSON API のペイロードで画像を送る
+
+古いものや、マルチパートに対応していないものを中心に、画像データを JSON の文字列に入れるよう求める API があります。ここで画像を base64 に変換し、JSON に貼り付けて送ってください。受け取ったサーバーがデコードしてバイトに戻します。
+
+### 1 ファイルで完結する HTML レポートに画像を埋め込む
+
+HTML ファイル 1 つに保存したレポートは、画像が中に入っているので、どこにコピーしてもグラフとロゴが残ります。ただし、メールでは当てにしないでください。Gmail と Outlook は base64 の画像を表示しないので、サーバーに置いた画像へのリンクを使います。
+
+### 外部のファイルなしで表示できる Markdown の文書に画像を入れる
+
+単独で配る文書や、インターネットのない場所で読む文書では、base64 の画像を使えばすべてが 1 つのファイルに収まり、リンク切れも起きません。ただしファイルは大きくなり、GitHub をはじめ、データ URI の画像を表示しないサイトもあります。
+
+## 仕組み
+
+1. <strong>画像をドラッグ＆ドロップするか、選択する</strong>：15 MB までの JPG、PNG、WebP、GIF、SVG、BMP に対応します。大きなファイルでは文字列が長くなりすぎて、たいていの用途には向きません。
+2. <strong>ブラウザーがファイルをバイナリとして読む</strong>：ブラウザーの `FileReader` が画像をメモリに読み込みます。サーバーに送信されることはありません。
+3. <strong>バイトを base64 にエンコードする</strong>：同じ `FileReader` が、image/png などの画像の種類を先頭に付けた形で、エンコードした文字列を返します。
+4. <strong>完全なデータ URI として出力する</strong>：形式は `data:image/png;base64,iVBORw0KG...` です。「出力のオプション」で、そのまま使える CSS ルール、HTML の `&lt;img&gt;` タグ、接頭辞のない base64 だけの形、76 文字ごとに改行した形を選べます。
+5. <strong>1 クリックでコピーする</strong>：ファイルとしてダウンロードすることもできます。元に戻すには「Base64 → 画像」を選んで貼り付けると、画像が表示され、ダウンロードできます。
+
+## 例
+
+<p><strong>入力：</strong> <bdi lang="en" dir="ltr" translate="no">{"64×64 PNG logo (3.2 KB)"}</bdi></p>
+
+<p><strong>出力：</strong> <bdi lang="en" dir="ltr" translate="no">{"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAAC..."}</bdi></p>
+
+---
+
+<p><strong>入力：</strong> <bdi lang="en" dir="ltr" translate="no">{"data:image/svg+xml;base64,PHN2Zy..."}</bdi></p>
+
+<p><strong>出力：</strong> <bdi lang="en" dir="ltr" translate="no">{"<previewable, downloadable SVG image>"}</bdi></p>
+
+## よくある質問
+
+<details>
+<summary><strong>画像を base64 で埋め込むのと、ファイルにリンクするのは、どう使い分けますか？</strong></summary>
+
+埋め込むのは、約 5 KB 未満の画像か、最初の描画に必要な画像だけにしてください。約 5 KB を超えると、通信量と解析の負担が、減らした HTTP リクエストの利点を上回ります。複数の通信をまとめられる HTTP/2 では特にそうです。
+
+</details>
+
+<details>
+<summary><strong>base64 にエンコードすると、画像はどれくらい大きくなりますか？</strong></summary>
+
+約 33% 大きくなり（バイナリ 3 バイトごとに base64 が 4 文字）、さらに `data:image/png;base64,` という接頭辞が付きます。サーバーがページを gzip で圧縮していれば、増えた分のほとんどは元に戻ります。
+
+</details>
+
+<details>
+<summary><strong>埋め込むと、ブラウザーのキャッシュに影響しますか？</strong></summary>
+
+はい。埋め込んだ画像は、文書と別にキャッシュできません。複数のページで使う画像には、長くキャッシュされるヘッダーを付けた本物のファイルを使ってください。
+
+</details>
+
+<details>
+<summary><strong>base64 の文字列を、ダウンロードできる画像に戻せますか？</strong></summary>
+
+はい。完全なデータ URI（`data:image/...;base64,` の接頭辞付き）か、base64 の部分だけを貼り付けると、画像を表示してダウンロードできます。base64 だけでは種類がわからない場合は、「デコードのオプション」で選んでください。
+
+</details>
+
+<details>
+<summary><strong>base64 のエンコードは暗号化と同じですか？</strong></summary>
+
+いいえ。base64 は暗号化ではなくエンコードで、誰でも簡単に元のバイトに戻せます。機密性のある画像を「隠す」ために base64 を使ってはいけません。
+
+</details>
+
+<details>
+<summary><strong>画像はアップロードされますか？</strong></summary>
+
+いいえ。エンコードもデコードもブラウザーが行うので、画像も base64 のテキストもデバイスに残ります。
+
+</details>
+
+## ヒント
+
+- base64 での埋め込みは、5 KB 未満の画像だけにしましょう。それより大きければ、キャッシュの効くファイルへのリンクのほうが有利です。
+- SVG 画像は、base64 にエンコードせず、SVG のマークアップをそのまま埋め込みましょう。小さく、CSS で見た目も変えられます。
+- アイコン一式には、代わりに SVG スプライトのファイルを使いましょう。一度だけキャッシュされ、色も変えやすくなります。
+- エンコードする前に、画像圧縮で元のファイルを小さくしておきましょう。
+
+## 今すぐ試す
+
+<strong>[https://ztools.zaions.com/ja/image-base64](https://ztools.zaions.com/ja/image-base64)</strong>で画像→Base64を開いて使います。
+
+[ツールを開く ↗](https://ztools.zaions.com/ja/image-base64)
+
+---
+
+<small>最終更新：2026-12-26 · 執筆：ZTools チーム · [このページを GitHub で編集](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/ja/docusaurus-plugin-content-docs/current/tools/image/image-base64.mdx)</small>

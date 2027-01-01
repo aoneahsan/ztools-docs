@@ -1,0 +1,134 @@
+---
+id: dns-lookup-tool
+title: "DNS 查询工具：查询 A、AAAA、MX、TXT、NS、CNAME 记录"
+description: "查询任意域名的 DNS 记录：A、AAAA、MX、TXT、NS、CNAME、SOA。查看每条记录的 TTL，并比较 Google 和 Cloudflare 的结果。"
+sidebar_label: "DNS 查询工具"
+keywords:
+  - "dns lookup"
+  - "dns checker"
+  - "dns record lookup"
+  - "mx record lookup"
+  - "txt record lookup"
+  - "spf check"
+  - "dkim check"
+  - "dns propagation check"
+  - "free dns tool"
+last_update:
+  date: 2026-12-26
+  author: "ZTools 团队"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# DNS 查询工具
+
+DNS 查询工具向全球域名系统查询某个域名的记录：A（IPv4 地址）、AAAA（IPv6 地址）、MX（邮件交换）、TXT（SPF/DKIM 等任意文本记录）、NS（域名服务器）、CNAME（规范名称别名）和 SOA（起始授权）。ZTools DNS 查询工具会询问公共的 DNS-over-HTTPS 解析器（Google 或 Cloudflare），并显示每条记录及其 TTL，方便你跟踪 DNS 更改、核实 SPF/DKIM 邮件认证、检查域名服务器委派，或确认域名是否指向你以为的地方。
+
+<ToolCTA href="https://ztools.zaions.com/tools/dns-lookup-tool" toolName="DNS 查询工具" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"为什么我的 DNS 更改没有立即生效？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"DNS 记录在每一层都会缓存：浏览器、操作系统、网络服务商的递归解析器，以及 Google 等公共解析器。旧记录的 TTL 决定缓存最多保留多久。计划更改前先降低 TTL（例如 300 秒），生效会更快。\"}},{\"@type\":\"Question\",\"name\":\"A 记录和 AAAA 记录有什么区别？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"A 把主机名映射到 IPv4 地址（32 位，例如 93.184.216.34）。AAAA 映射到 IPv6（128 位）。现代网站应当两者都发布，让两种网络都能访问。\"}},{\"@type\":\"Question\",\"name\":\"为什么 MX 记录前面有一个数字？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"这个数字是优先级。发件方先尝试数字最小的，失败再换下一个。数字相同的服务器会分担邮件。\"}},{\"@type\":\"Question\",\"name\":\"TTL 是什么意思？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Time To Live，以秒为单位，表示 DNS 解析器在重新查询前最多能缓存记录多久。常见值：300（5 分钟，更新快）、3600（1 小时）、86400（24 小时）。\"}},{\"@type\":\"Question\",\"name\":\"能查询任何域名的记录吗，包括子域名？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"能，任何公共域名都行。内部或私有的 DNS 记录（例如公司网络中的 10.0.0.1 主机）无法从公共互联网查询。\"}},{\"@type\":\"Question\",\"name\":\"为什么用它，而不用 `dig` 或 `nslookup`？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"快，不用终端，不用记参数，答案以表格显示，还能复制。需要写脚本或精细控制查询时，dig 更好，两者互为补充。\"}}]}"}</script>
+</head>
+
+## 适用场景
+
+### 诊断“网站打不开”
+
+部署出错、用户反映“网站挂了”时，问题常常出在 DNS。查询域名的 A 和 AAAA 记录，如果指向错误的 IP，那就是 DNS 配置有误，而不是应用出了 bug。
+
+### 核实 SPF、DKIM 和 DMARC，保证邮件送达
+
+查询发件域名的 TXT 记录，查看 SPF 策略（"v=spf1 ..."）。查询 `_dmarc.example.com` 查看 DMARC 策略。查询 `selector._domainkey.example.com` 查看 DKIM 密钥。这些配置有误，邮件就会进垃圾箱。
+
+### 更换注册商后检查域名服务器委派
+
+在注册商或 DNS 服务商之间迁移时，必须在注册商处更改 NS 记录，再由注册商传给上级区域。停用旧服务商之前，用这个工具确认线上的 NS 记录与新服务商一致。
+
+### 更改记录后确认 DNS 是否生效
+
+更新 A 记录后，每隔几分钟查询一次，看新值何时到达。TTL 显示解析器还能把保存的答案保留多少秒。可以在 Google 和 Cloudflare 之间切换，再核对一个解析器。
+
+## 工作原理
+
+1. <strong>输入域名</strong>：顶层域名（`example.com`）或完整的子域名（`mail.example.com`）。可以粘贴完整网址，工具只保留主机名。其他文字的域名也能用。
+2. <strong>选择记录类型</strong>：A（IPv4）、AAAA（IPv6）、MX（邮件）、TXT（文本）、NS（域名服务器）、CNAME（别名）、SOA（区域权威）。或选择“所有常用记录”，一次查询全部七种。
+3. <strong>点击“查询记录”</strong>：你的浏览器会把域名直接发送到 Google 的解析器 https://dns.google/resolve，如果在“解析器”中选了 Cloudflare，则发送到 Cloudflare。该公司会看到域名和你的 IP 地址。最近的查询保存在你的浏览器中，直到你清除。
+4. <strong>查看结果</strong>：每条记录都显示值和 TTL（保存的副本还有多少秒过期）。MX 记录带有优先级数字，TXT 记录显示完整文本。标记会告诉你答案是否经过 DNSSEC 检查。可以复制列表或下载。
+5. <strong>与预期配置比较</strong>：如果线上记录与你设置的不同，就找到该检查的地方了。
+
+## 示例
+
+<p><strong>输入：</strong> <bdi lang="en" dir="ltr" translate="no">{"dns.google, type A"}</bdi></p>
+
+<strong>输出：</strong>
+
+<pre className="typedSample" lang="en" dir="ltr" translate="no">{"8.8.8.8\n8.8.4.4"}</pre>
+
+---
+
+<p><strong>输入：</strong> <bdi lang="en" dir="ltr" translate="no">{"gmail.com, type MX"}</bdi></p>
+
+<strong>输出：</strong>
+
+<pre className="typedSample" lang="en" dir="ltr" translate="no">{"5 gmail-smtp-in.l.google.com.\n10 alt1.gmail-smtp-in.l.google.com.\n20 alt2.gmail-smtp-in.l.google.com.\n30 alt3.gmail-smtp-in.l.google.com.\n40 alt4.gmail-smtp-in.l.google.com."}</pre>
+
+## 常见问题
+
+<details>
+<summary><strong>为什么我的 DNS 更改没有立即生效？</strong></summary>
+
+DNS 记录在每一层都会缓存：浏览器、操作系统、网络服务商的递归解析器，以及 Google 等公共解析器。旧记录的 TTL 决定缓存最多保留多久。计划更改前先降低 TTL（例如 300 秒），生效会更快。
+
+</details>
+
+<details>
+<summary><strong>A 记录和 AAAA 记录有什么区别？</strong></summary>
+
+A 把主机名映射到 IPv4 地址（32 位，例如 93.184.216.34）。AAAA 映射到 IPv6（128 位）。现代网站应当两者都发布，让两种网络都能访问。
+
+</details>
+
+<details>
+<summary><strong>为什么 MX 记录前面有一个数字？</strong></summary>
+
+这个数字是优先级。发件方先尝试数字最小的，失败再换下一个。数字相同的服务器会分担邮件。
+
+</details>
+
+<details>
+<summary><strong>TTL 是什么意思？</strong></summary>
+
+Time To Live，以秒为单位，表示 DNS 解析器在重新查询前最多能缓存记录多久。常见值：300（5 分钟，更新快）、3600（1 小时）、86400（24 小时）。
+
+</details>
+
+<details>
+<summary><strong>能查询任何域名的记录吗，包括子域名？</strong></summary>
+
+能，任何公共域名都行。内部或私有的 DNS 记录（例如公司网络中的 10.0.0.1 主机）无法从公共互联网查询。
+
+</details>
+
+<details>
+<summary><strong>为什么用它，而不用 `dig` 或 `nslookup`？</strong></summary>
+
+快，不用终端，不用记参数，答案以表格显示，还能复制。需要写脚本或精细控制查询时，`dig` 更好，两者互为补充。
+
+</details>
+
+## 技巧
+
+- 计划更改记录时，至少提前一个 TTL 周期降低它的 TTL。
+- 始终同时设置 A 和 AAAA 记录，保证 IPv6 也能访问。
+- 为了邮件顺利送达，请配置 SPF、DKIM 和 DMARC，并用这个工具逐一核实。
+- 为了冗余，请把域名服务器放在至少两家服务商处（或至少在不同的网络上）。
+
+## 立即试用
+
+前往 <strong>[https://ztools.zaions.com/zh-Hans/tools/dns-lookup-tool](https://ztools.zaions.com/zh-Hans/tools/dns-lookup-tool)</strong> 打开并使用“DNS 查询工具”。
+
+[打开工具 ↗](https://ztools.zaions.com/zh-Hans/tools/dns-lookup-tool)
+
+---
+
+<small>最近更新：2026-12-26 · 作者：ZTools 团队 · [在 GitHub 上编辑此页](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/zh-Hans/docusaurus-plugin-content-docs/current/tools/utility/dns-lookup-tool.mdx)</small>

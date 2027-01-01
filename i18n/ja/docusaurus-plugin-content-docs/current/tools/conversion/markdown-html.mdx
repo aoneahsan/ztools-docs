@@ -1,0 +1,136 @@
+---
+id: markdown-html
+title: "Markdown→HTML 変換 — GFM、表、ライブプレビュー"
+description: "Markdown をきれいな HTML に、または HTML を Markdown に変換します。GitHub 形式の表、タスクリスト、コードブロック、リンクに対応し、ブラウザー内でその場でプレビューできます。"
+sidebar_label: "Markdown→HTML"
+keywords:
+  - "markdown to html"
+  - "md to html converter"
+  - "markdown converter"
+  - "markdown parser"
+  - "gfm to html"
+  - "github markdown converter"
+  - "markdown preview online"
+last_update:
+  date: 2026-12-26
+  author: "ZTools チーム"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# Markdown→HTML
+
+Markdown は、プレーンテキストのままでも読みやすく、HTML にも簡単に変換できるように設計された、軽量な書式の言語です。ZTools の Markdown→HTML 変換は、表、フェンス付きコードブロック、タスクリスト、自動リンク、取り消し線を含む GitHub Flavored Markdown（GFM）を読み取り、意味の通ったきれいな HTML を書き出します。逆に HTML から Markdown への変換もできます。出力からは危険なタグ（`&lt;script&gt;`、`&lt;iframe&gt;` など）が取り除かれるので、ユーザーが投稿した Markdown も安全に貼り付けられます。結果は入力に合わせて更新されます。CMS や静的サイトジェネレーターに HTML をコピーするなら「コード」、表示を確かめるなら「プレビュー」に切り替えます。
+
+<ToolCTA href="https://ztools.zaions.com/markdown-html" toolName="Markdown→HTML" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"どの方言の Markdown に対応していますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"GitHub Flavored Markdown（GFM）です。通常の Markdown の構文に、表、言語の指定ができるフェンス付きコードブロック、タスクリスト（- [x]）、取り消し線（~~）、自動リンクが加わります。GitHub の README ファイルと 1 つだけ違う標準設定があり、改行 1 つが \\u003cbr> になります。これは GFM と同じくオプションでオフにできます。\"}},{\"@type\":\"Question\",\"name\":\"Markdown はどこかに送信されますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"いいえ。解析、変換、安全のための処理は、すべてブラウザー内で行います。DevTools → Network を開くと、入力した内容が送信されていないことを確かめられます。公開前の原稿や社内文書では大切な点です。\"}},{\"@type\":\"Question\",\"name\":\"あるはずのタグが HTML の出力にないのはなぜですか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"危険な可能性のあるタグ（\\u003cscript>、\\u003ciframe>、\\u003cembed>、\\u003cobject>）とインラインのイベントハンドラーが取り除かれるためです。YouTube の動画を埋め込むなど、どうしても \\u003ciframe> が必要なら、自分で書いたテキストに限って「HTML の出力を安全に処理」をオフにするか、後から CMS でタグを加えてください。\"}},{\"@type\":\"Question\",\"name\":\"脚注に対応していますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"いいえ。脚注の構文（[^1]）は注に変換されず、崩れて出力されます。注は末尾にふつうのリストとして書くか、変換後に CMS で加えてください。\"}},{\"@type\":\"Question\",\"name\":\"コードブロックに色を付けられますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"色は付きませんが、そのための準備はします。言語を指定したフェンス付きコードブロック（ javascript）は \\u003cpre>\\u003ccode class=\\\"language-javascript\\\"> になります。実際に色を付けるには、貼り付け先のページで Prism.js や Highlight.js と組み合わせてください（変換で付くのは目印のクラスだけです）。\"}},{\"@type\":\"Question\",\"name\":\"LaTeX や数式を表示できますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"いいえ。$..$ や $$..$$ で囲んだ簡単な数式は、入力したまま HTML に残るので、自分のページで MathJax や KaTeX を使えば描けます。*、_、バックスラッシュを含む数式は、Markdown が書式として読むことがあるので、変換後に確認してください。\"}}]}"}</script>
+</head>
+
+## 使いどころ
+
+### CMS に貼り付けるブログ記事を Markdown で書く
+
+記事を Markdown で書き（リッチテキストエディターより速く、Git でバージョン管理もできます）、一度だけ HTML に変換して、WordPress、Ghost などの CMS の HTML 表示に貼り付けます。どの記事も、同じ素直なマークアップから始められます。
+
+### Markdown の原稿からメール用の HTML を作る
+
+ニュースレターの内容を、Git リポジトリで Markdown ファイルとして管理します。号ごとに HTML に変換し、メール配信サービスの HTML を直接入力するモードに渡します。レビューは読みやすい Markdown の原稿で行い、HTML は編集するものではなく生成物として扱います。
+
+### コミット前に README を確認する
+
+書きかけの README.md を貼り付けて、入れ子のリスト、コードブロック、表、タスクリストをプッシュ前に確認します。GitHub は README ファイルの 1 つだけの改行を無視するので、先に「改行を &lt;br&gt; に変換」をオフにしてください。色と GitHub 独自のスタイルは、ここでは表示されません。
+
+### ビルドのスクリプトを書く前に、1 ページで試す
+
+まずここで 1 ページ試し、それから自分のビルドスクリプトで、このツールも使っているオープンソースのライブラリ `marked` を動かし、HTML をドキュメントのテンプレートに入れます。Docusaurus、MkDocs などのドキュメント生成ツールも、それぞれのパーサーで同じことをしています。
+
+## 仕組み
+
+1. <strong>入力欄に Markdown を貼り付ける</strong>：結果は入力に合わせて更新されます。「入れ替え」を押すと向きが逆になり、HTML から Markdown に変換します。
+2. <strong>パーサーが Markdown を部品に分ける</strong>：GFM をオンにした `marked` ライブラリが、テキストを見出し、段落、リスト、コードブロックなどに分けます。
+3. <strong>それぞれの部品が HTML になる</strong>：部品は、意味の合う HTML に置き換わります。`#` → `&lt;h1&gt;`、リスト項目 → `&lt;ul&gt;`/`&lt;ol&gt;` の中の `&lt;li&gt;`、フェンス付きコード → `&lt;pre&gt;&lt;code class="language-X"&gt;` などです。
+4. <strong>HTML を安全に処理する</strong>：`&lt;script&gt;`、`&lt;iframe&gt;`、`&lt;object&gt;` と、インラインのイベントハンドラー（`onclick=` など）は、DOMPurify で取り除かれます。コピーするコードではオフにできますが、プレビューではいつも処理されます。
+5. <strong>「コード」と「プレビュー」を切り替える</strong>：「コード」には HTML のテキストが表示され、コピーするか、converted.html としてダウンロードするボタンがあります。「プレビュー」には、表示されたページの姿が出ます。
+
+## 例
+
+<strong>入力：</strong>
+
+<pre className="typedSample" lang="en" dir="ltr" translate="no">{"# Title\n\nA paragraph with **bold** and `code`.\n\n- item 1\n- item 2"}</pre>
+
+<strong>出力：</strong>
+
+<pre className="typedSample" lang="en" dir="ltr" translate="no">{"<h1>Title</h1>\n<p>A paragraph with <strong>bold</strong> and <code>code</code>.</p>\n<ul>\n<li>item 1</li>\n<li>item 2</li>\n</ul>"}</pre>
+
+---
+
+<strong>入力：</strong>
+
+<pre className="typedSample" lang="en" dir="ltr" translate="no">{"| col1 | col2 |\n|---|---|\n| a | b |"}</pre>
+
+<strong>出力：</strong>
+
+<pre className="typedSample" lang="en" dir="ltr" translate="no">{"<table>\n<thead>\n<tr>\n<th>col1</th>\n<th>col2</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>a</td>\n<td>b</td>\n</tr>\n</tbody></table>"}</pre>
+
+## よくある質問
+
+<details>
+<summary><strong>どの方言の Markdown に対応していますか？</strong></summary>
+
+GitHub Flavored Markdown（GFM）です。通常の Markdown の構文に、表、言語の指定ができるフェンス付きコードブロック、タスクリスト（`- [x]`）、取り消し線（`~~`）、自動リンクが加わります。GitHub の README ファイルと 1 つだけ違う標準設定があり、改行 1 つが `&lt;br&gt;` になります。これは GFM と同じくオプションでオフにできます。
+
+</details>
+
+<details>
+<summary><strong>Markdown はどこかに送信されますか？</strong></summary>
+
+いいえ。解析、変換、安全のための処理は、すべてブラウザー内で行います。DevTools → Network を開くと、入力した内容が送信されていないことを確かめられます。公開前の原稿や社内文書では大切な点です。
+
+</details>
+
+<details>
+<summary><strong>あるはずのタグが HTML の出力にないのはなぜですか？</strong></summary>
+
+危険な可能性のあるタグ（`&lt;script&gt;`、`&lt;iframe&gt;`、`&lt;embed&gt;`、`&lt;object&gt;`）とインラインのイベントハンドラーが取り除かれるためです。YouTube の動画を埋め込むなど、どうしても `&lt;iframe&gt;` が必要なら、自分で書いたテキストに限って「HTML の出力を安全に処理」をオフにするか、後から CMS でタグを加えてください。
+
+</details>
+
+<details>
+<summary><strong>脚注に対応していますか？</strong></summary>
+
+いいえ。脚注の構文（`[^1]`）は注に変換されず、崩れて出力されます。注は末尾にふつうのリストとして書くか、変換後に CMS で加えてください。
+
+</details>
+
+<details>
+<summary><strong>コードブロックに色を付けられますか？</strong></summary>
+
+色は付きませんが、そのための準備はします。言語を指定したフェンス付きコードブロック（` ```javascript`）は `&lt;pre&gt;&lt;code class="language-javascript"&gt;` になります。実際に色を付けるには、貼り付け先のページで Prism.js や Highlight.js と組み合わせてください（変換で付くのは目印のクラスだけです）。
+
+</details>
+
+<details>
+<summary><strong>LaTeX や数式を表示できますか？</strong></summary>
+
+いいえ。`$..$` や `$$..$$` で囲んだ簡単な数式は、入力したまま HTML に残るので、自分のページで MathJax や KaTeX を使えば描けます。`*`、`_`、バックスラッシュを含む数式は、Markdown が書式として読むことがあるので、変換後に確認してください。
+
+</details>
+
+## ヒント
+
+- コードブロックは字下げではなく、言語を指定したフェンス（` ``` `）で書きましょう。読みやすく、色分けにも対応できます。
+- 画像には、`&lt;img&gt;` タグを直接書くより `\![alt\]\(url)` の構文を使いましょう。管理しやすく、代替テキストがアクセシビリティにも役立ちます。
+- フロントマター（ファイルの先頭の YAML、`--- ... ---`）は認識されず、線と見出しになってしまいます。変換の前に取り除いてください。
+- 複雑な表は Markdown の表として書き、この変換にかけましょう。後から直すなら、HTML を直接書いた表より Markdown の表のほうがずっと楽です。
+
+## 今すぐ試す
+
+<strong>[https://ztools.zaions.com/ja/markdown-html](https://ztools.zaions.com/ja/markdown-html)</strong>でMarkdown→HTMLを開いて使います。
+
+[ツールを開く ↗](https://ztools.zaions.com/ja/markdown-html)
+
+---
+
+<small>最終更新：2026-12-26 · 執筆：ZTools チーム · [このページを GitHub で編集](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/ja/docusaurus-plugin-content-docs/current/tools/conversion/markdown-html.mdx)</small>

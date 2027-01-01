@@ -1,0 +1,128 @@
+---
+id: base32-encoder
+title: "Base32 编码与解码：在线使用 RFC 4648 和 Base32hex"
+description: "把文本编码为 Base32（RFC 4648），也能解码还原。不区分大小写，没有容易看错的 0、1、8、9。用于身份验证器密钥。也支持 Base32hex。"
+sidebar_label: "Base32 编码/解码"
+keywords:
+  - "base32 encoder"
+  - "base32 decoder"
+  - "rfc 4648 base32"
+  - "base32 decode online"
+  - "base32hex"
+  - "base32 to text"
+  - "free base32 tool"
+last_update:
+  date: 2026-12-26
+  author: "ZTools 团队"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# Base32 编码/解码
+
+Base32 是一种二进制转文本的编码，使用 32 个字符（A-Z 和 2-7），每 5 个字节用 8 个输出字符表示。ZTools Base32 编码与解码工具遵循 RFC 4648，支持标准 Base32（A-Z、2-7）和 Base32hex（0-9、A-V）两种变体。Base32 用于 TOTP 身份验证应用（设置密钥就是 Base32 字符串）、Tor onion 地址，以及其他需要人阅读或输入的标识符，因为大小写无所谓，而且从不使用数字 0 和 1，不会与 O 和 I 混淆。
+
+<ToolCTA href="https://ztools.zaions.com/base32-encoder" toolName="Base32 编码/解码" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"Base32 与 Base64 有什么不同？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Base64 使用 64 个字符（A-Z、a-z、0-9、+、/），每 3 个字节编码为 4 个字符。Base32 使用 32 个字符（A-Z、2-7），每 5 个字节编码为 8 个字符。Base32 的输出长约 20%，但不区分大小写，也没有 + 或 /。\"}},{\"@type\":\"Question\",\"name\":\"为什么 Base32 跳过 0、1、8、9？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"字母表只需要 32 个字符：26 个字母加 6 个数字。RFC 4648 去掉 0 和 1，因为它们看起来像 O 和 I 或 l。保留 2 到 7 之后，就不需要 8 和 9 了；8 也很像 B。\"}},{\"@type\":\"Question\",\"name\":\"填充（`=`）是必需的吗？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"RFC 4648 要求填充，除非使用 Base32 的格式另有规定；许多解码器两种都接受。工具默认输出填充，但也接受没有填充的输入。\"}},{\"@type\":\"Question\",\"name\":\"什么是 Base32hex？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"使用 0-9 + A-V（而不是 A-Z + 2-7）的变体。它与二进制保持相同的顺序，所以排序后的 Base32hex 字符串与解码后的字节顺序一致，适合用作可排序的标识符。\"}},{\"@type\":\"Question\",\"name\":\"为什么 TOTP 密钥使用 Base32？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"无法扫描二维码时，人们要在手机键盘上输入密钥。用 Base32，大小写无所谓，也没有会与字母混淆的 0 或 1。\"}},{\"@type\":\"Question\",\"name\":\"我的文本会上传吗？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"不会。工具完全在你的浏览器中运行，绝不会上传输入内容。\"}}]}"}</script>
+</head>
+
+## 适用场景
+
+### 检查身份验证应用的设置密钥
+
+手动添加账号时，网站会显示一个 Base32 密钥。以“解码”模式粘贴到这里：如果有错误的字符，例如 0 或 1，消息会指出来。解码出的文本看起来会像乱码，因为这些密钥是随机字节。请像对待密码一样对待这个密钥。
+
+### 制作可以念出来的代码
+
+Base32 字符串念读和输入时都不用管大小写，适合兑换码和参考编号。想用小写字母，请打开“小写输出”。
+
+### 把数据放进 DNS 名称或文件名
+
+DNS 名称不区分大小写，许多文件系统也是如此，所以 Base64 在这些地方会出错，而 Base32 不会。请先关闭 `=` 填充，因为主机名中不允许 `=`。
+
+### 比较 Base32 和 Base32hex
+
+RFC 4648 的两套字母表看着像，却不能混用。用两种方式编码同一段文本，就能看出区别。如果某个字符串无法解码，换另一套字母表试试。不包含 Crockford's Base32 和 z-base-32。
+
+## 工作原理
+
+1. <strong>选择“编码”或“解码”，然后粘贴</strong>：编码时可输入任意文本，按 UTF-8 读取。解码时输入 Base32 字符串，大小写、空格、换行和缺少的填充都没关系。
+2. <strong>选择变体</strong>：标准 Base32（RFC 4648，A-Z + 2-7），或 Base32hex（RFC 4648，0-9 + A-V）。选项在“高级设置”中。
+3. <strong>边输入边看结果</strong>：编码：每 5 个字节变成 8 个 Base32 字符（不足一块时用 `=` 填充）。解码：8 个字符变成 5 个字节（忽略填充）。
+4. <strong>设置输出格式</strong>：对编码后的文本，你可以关闭填充，使用小写，或每 64、76 或 80 个字符换行。
+5. <strong>复制或下载</strong>：复制输出，或保存为文本文件。“交换”会把输出送回去反向处理。
+
+## 示例
+
+<p><strong>输入：</strong> <bdi lang="en" dir="ltr" translate="no">{"Encode: \"Hello\""}</bdi></p>
+
+<p><strong>输出：</strong> <bdi lang="en" dir="ltr" translate="no">{"JBSWY3DP"}</bdi></p>
+
+---
+
+<p><strong>输入：</strong> <bdi lang="en" dir="ltr" translate="no">{"Decode: jbsw y3dp"}</bdi></p>
+
+<p><strong>输出：</strong> <bdi lang="en" dir="ltr" translate="no">{"Hello"}</bdi></p>
+
+## 常见问题
+
+<details>
+<summary><strong>Base32 与 Base64 有什么不同？</strong></summary>
+
+Base64 使用 64 个字符（A-Z、a-z、0-9、`+`、`/`），每 3 个字节编码为 4 个字符。Base32 使用 32 个字符（A-Z、2-7），每 5 个字节编码为 8 个字符。Base32 的输出长约 20%，但不区分大小写，也没有 `+` 或 `/`。
+
+</details>
+
+<details>
+<summary><strong>为什么 Base32 跳过 0、1、8、9？</strong></summary>
+
+字母表只需要 32 个字符：26 个字母加 6 个数字。RFC 4648 去掉 0 和 1，因为它们看起来像 O 和 I 或 l。保留 2 到 7 之后，就不需要 8 和 9 了；8 也很像 B。
+
+</details>
+
+<details>
+<summary><strong>填充（`=`）是必需的吗？</strong></summary>
+
+RFC 4648 要求填充，除非使用 Base32 的格式另有规定；许多解码器两种都接受。工具默认输出填充，但也接受没有填充的输入。
+
+</details>
+
+<details>
+<summary><strong>什么是 Base32hex？</strong></summary>
+
+使用 0-9 + A-V（而不是 A-Z + 2-7）的变体。它与二进制保持相同的顺序，所以排序后的 Base32hex 字符串与解码后的字节顺序一致，适合用作可排序的标识符。
+
+</details>
+
+<details>
+<summary><strong>为什么 TOTP 密钥使用 Base32？</strong></summary>
+
+无法扫描二维码时，人们要在手机键盘上输入密钥。用 Base32，大小写无所谓，也没有会与字母混淆的 0 或 1。
+
+</details>
+
+<details>
+<summary><strong>我的文本会上传吗？</strong></summary>
+
+不会。工具完全在你的浏览器中运行，绝不会上传输入内容。
+
+</details>
+
+## 技巧
+
+- TOTP 始终使用标准 Base32，身份验证应用的设置密钥要求的就是它。
+- 需要可排序的标识符时，请优先用 Base32hex（排序与解码后的字节一致）。
+- 如果解码在 0、1、8 或 9 处失败，这个字符串可能是 Base32hex，也可能是有人把 O、I 或 B 看错了。
+- 许多解码器不强制要求填充，但除非你知道对方不要，否则请保留。
+
+## 立即试用
+
+前往 <strong>[https://ztools.zaions.com/zh-Hans/base32-encoder](https://ztools.zaions.com/zh-Hans/base32-encoder)</strong> 打开并使用“Base32 编码/解码”。
+
+[打开工具 ↗](https://ztools.zaions.com/zh-Hans/base32-encoder)
+
+---
+
+<small>最近更新：2026-12-26 · 作者：ZTools 团队 · [在 GitHub 上编辑此页](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/zh-Hans/docusaurus-plugin-content-docs/current/tools/encoding/base32-encoder.mdx)</small>

@@ -1,0 +1,133 @@
+---
+id: json-to-csv
+title: "Convertisseur JSON en CSV : des objets aplatis dans un tableur"
+description: "Convertissez des tableaux JSON en CSV : en-têtes détectés, guillemets corrects, objets imbriqués aplatis. Collez votre JSON et ouvrez le fichier dans Excel ou Sheets."
+sidebar_label: "JSON en CSV"
+keywords:
+  - "json to csv"
+  - "convert json to csv"
+  - "json to spreadsheet"
+  - "json to excel"
+  - "flatten json to csv"
+  - "json csv converter online"
+  - "free json csv tool"
+  - "json array to csv"
+last_update:
+  date: 2026-12-26
+  author: "L’équipe ZTools"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# JSON en CSV
+
+Un convertisseur de JSON en CSV prend un tableau JSON d’objets et produit un fichier CSV avec une ligne par objet ; la ligne d’en-tête réunit toutes les clés rencontrées. L’outil de ZTools suit la RFC 4180 pour les guillemets (un champ contenant une virgule, un guillemet ou un saut de ligne est placé entre guillemets doubles ; les guillemets internes sont doublés), aplatit les objets imbriqués avec des clés à points et laisse une cellule vide quand une clé manque. Le fichier s’ouvre dans Excel, Google Sheets, Apple Numbers et LibreOffice Calc, et se charge dans une base avec `COPY FROM` ou `LOAD DATA`.
+
+<ToolCTA href="https://ztools.zaions.com/tools/json-to-csv" toolName="JSON en CSV" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"Et si les objets du tableau n’ont pas les mêmes clés ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"La ligne d’en-tête réunit toutes les clés de tous les objets. Une clé absente d’une ligne donne une cellule vide. Aucune colonne n’est perdue.\"}},{\"@type\":\"Question\",\"name\":\"Les tableaux imbriqués sont-ils pris en charge ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Un tableau imbriqué est écrit en JSON dans la cellule CSV ; des tags apparaissent donc sous la forme [\\\"a\\\",\\\"b\\\"]. S’il vous faut une ligne par élément, réorganisez le JSON avant de convertir.\"}},{\"@type\":\"Question\",\"name\":\"L’outil met-il tous les champs entre guillemets, ou seulement quand il le faut ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Seulement quand il le faut (le minimum de la RFC 4180) : quand un champ contient le délimiteur, des guillemets ou des sauts de ligne. Le CSV reste ainsi le plus léger possible, tout en respectant la norme.\"}},{\"@type\":\"Question\",\"name\":\"Puis-je remplacer le délimiteur par un point-virgule ou une tabulation ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Oui, le sélecteur propose la virgule, le point-virgule, la tabulation et la barre verticale. Utile quand l’Excel de votre région attend le point-virgule (la plus grande partie de l’Europe continentale, France comprise).\"}},{\"@type\":\"Question\",\"name\":\"Comment les valeurs null et undefined sont-elles traitées ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Un null, ou une clé absente d’un objet, donne une cellule vide. JSON lui-même ne connaît pas undefined.\"}},{\"@type\":\"Question\",\"name\":\"Le résultat est-il stable si je reconvertis le même JSON ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Oui : les colonnes suivent l’ordre de première apparition des clés, toujours le même pour une entrée donnée. Une nouvelle conversion donne un résultat identique à l’octet près.\"}}]}"}</script>
+</head>
+
+## Cas d’utilisation
+
+### Exporter une réponse d’API en tableur pour des collègues
+
+Chefs de produit, équipes marketing et finance vivent dans leurs tableurs. Convertissez votre `/users.json`, votre `/orders.json` ou un export de statistiques en CSV, déposez-le dans Sheets, et ils pourront croiser, filtrer et tracer des graphiques sans jamais toucher au JSON.
+
+### Importer en masse du JSON dans une base relationnelle
+
+La commande Postgres `\\copy table FROM 'file.csv' CSV HEADER` charge un fichier entier d’un coup. Convertissez d’abord votre export JSON en CSV, puis chargez-le ; c’est bien plus rapide qu’une instruction INSERT par ligne.
+
+### Préparer l’export CSV de votre propre application
+
+Quand un utilisateur clique sur « Télécharger en CSV » dans votre application, le front-end peut récupérer le JSON de l’API et le convertir côté client. Collez d’abord ici une vraie réponse pour voir quelles colonnes vos utilisateurs obtiendraient, et quels champs imbriqués méritent un meilleur nom.
+
+### Partager des données structurées avec des collègues non techniques
+
+Envoyez un fichier JSON à un collègue, et il vous demandera « comment j’ouvre ça ? ». Envoyez les mêmes données en CSV : il double-clique et il lit. Hors des équipes techniques, le CSV est le format d’échange universel pour les tableaux.
+
+## Comment ça marche
+
+1. <strong>Collez un tableau JSON dans la zone d’entrée</strong> : Utilisez un tableau d’objets : `[\{...\}, \{...\}]`. Un objet seul devient une ligne. Un simple nombre ou texte donne une erreur qui dit ce qui était attendu.
+2. <strong>Réglez l’aplatissement</strong> : Les objets imbriqués deviennent des colonnes à points (`address.city`). Désactivez « Aplatir les objets imbriqués » pour garder chacun en JSON dans une seule colonne.
+3. <strong>Le CSV apparaît pendant la saisie</strong> : L’outil parcourt chaque objet, réunit toutes les clés pour la ligne d’en-tête et écrit une ligne CSV par objet, avec les guillemets de la RFC 4180.
+4. <strong>Vérifiez le résultat</strong> : Vérifiez que la ligne d’en-tête contient toutes les colonnes attendues. Au-delà de 200 000 caractères, la zone ne montre que le début ; Copier et Télécharger vous donnent toujours la totalité.
+5. <strong>Téléchargez ou copiez</strong> : Enregistrez sous `converted.csv` et ouvrez-le dans votre tableur. Si Excel affiche mal les lettres accentuées, activez « BOM UTF-8 » et téléchargez de nouveau.
+
+## Exemples
+
+<p><strong>Saisie :</strong> <bdi lang="en" dir="ltr" translate="no">{"[{\"name\":\"Ahsan\",\"city\":\"Lahore\"},{\"name\":\"Fatima\",\"city\":\"Karachi\"}]"}</bdi></p>
+
+<strong>Résultat :</strong>
+
+<pre className="typedSample" lang="en" dir="ltr" translate="no">{"name,city\nAhsan,Lahore\nFatima,Karachi"}</pre>
+
+---
+
+<p><strong>Saisie :</strong> <bdi lang="en" dir="ltr" translate="no">{"[{\"id\":1,\"meta\":{\"tag\":\"a\",\"score\":3}}]"}</bdi></p>
+
+<strong>Résultat :</strong>
+
+<pre className="typedSample" lang="en" dir="ltr" translate="no">{"id,meta.tag,meta.score\n1,a,3"}</pre>
+
+## Questions fréquentes
+
+<details>
+<summary><strong>Et si les objets du tableau n’ont pas les mêmes clés ?</strong></summary>
+
+La ligne d’en-tête réunit toutes les clés de tous les objets. Une clé absente d’une ligne donne une cellule vide. Aucune colonne n’est perdue.
+
+</details>
+
+<details>
+<summary><strong>Les tableaux imbriqués sont-ils pris en charge ?</strong></summary>
+
+Un tableau imbriqué est écrit en JSON dans la cellule CSV ; des tags apparaissent donc sous la forme ["a","b"]. S’il vous faut une ligne par élément, réorganisez le JSON avant de convertir.
+
+</details>
+
+<details>
+<summary><strong>L’outil met-il tous les champs entre guillemets, ou seulement quand il le faut ?</strong></summary>
+
+Seulement quand il le faut (le minimum de la RFC 4180) : quand un champ contient le délimiteur, des guillemets ou des sauts de ligne. Le CSV reste ainsi le plus léger possible, tout en respectant la norme.
+
+</details>
+
+<details>
+<summary><strong>Puis-je remplacer le délimiteur par un point-virgule ou une tabulation ?</strong></summary>
+
+Oui, le sélecteur propose la virgule, le point-virgule, la tabulation et la barre verticale. Utile quand l’Excel de votre région attend le point-virgule (la plus grande partie de l’Europe continentale, France comprise).
+
+</details>
+
+<details>
+<summary><strong>Comment les valeurs null et undefined sont-elles traitées ?</strong></summary>
+
+Un null, ou une clé absente d’un objet, donne une cellule vide. JSON lui-même ne connaît pas undefined.
+
+</details>
+
+<details>
+<summary><strong>Le résultat est-il stable si je reconvertis le même JSON ?</strong></summary>
+
+Oui : les colonnes suivent l’ordre de première apparition des clés, toujours le même pour une entrée donnée. Une nouvelle conversion donne un résultat identique à l’octet près.
+
+</details>
+
+## Astuces
+
+- Regardez toujours les 3 premières lignes pour confirmer que l’en-tête correspond à ce que vous attendez.
+- Pour un très grand tableau, collez d’abord quelques centaines de lignes pour vérifier les colonnes, car la page reconvertit à chaque changement.
+- Si Excel met tout dans la colonne A, choisissez le point-virgule comme délimiteur et téléchargez de nouveau. Excel suit le séparateur de liste de votre région.
+- Dans Google Sheets, collez le CSV en A1, puis choisissez Données → Scinder le texte en colonnes.
+
+## Essayer maintenant
+
+Ouvrez JSON en CSV sur <strong>[https://ztools.zaions.com/fr/tools/json-to-csv](https://ztools.zaions.com/fr/tools/json-to-csv)</strong> pour utiliser l’outil.
+
+[Ouvrir l’outil ↗](https://ztools.zaions.com/fr/tools/json-to-csv)
+
+---
+
+<small>Dernière mise à jour : 2026-12-26 · Auteur : L’équipe ZTools · [Modifier cette page sur GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/fr/docusaurus-plugin-content-docs/current/tools/conversion/json-to-csv.mdx)</small>

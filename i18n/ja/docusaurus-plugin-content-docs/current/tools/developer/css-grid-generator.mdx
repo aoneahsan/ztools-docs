@@ -1,0 +1,139 @@
+---
+id: css-grid-generator
+title: "CSS Grid 生成 — グリッドのレイアウトを目で見て作る"
+description: "CSS Grid の列、行、間隔を決め、レイアウトをすぐに確かめて CSS をコピー。fr、px、minmax()、repeat()、配置、自動の流れに対応しています。"
+sidebar_label: "CSS Grid 生成"
+keywords:
+  - "css grid generator"
+  - "grid layout builder"
+  - "css grid tool"
+  - "free grid generator"
+  - "visual css grid"
+last_update:
+  date: 2026-12-26
+  author: "ZTools チーム"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# CSS Grid 生成
+
+グリッドのレイアウトを、設定しながら目で確かめられるツールです。grid-template-columns がどう働くのかを、推測しなくて済みます。ZTools の CSS Grid 生成では、列と行の数をクリックし、間隔のスライダーを動かし、必要なら自分でトラックの大きさを入力します。プレビューはすぐに変わり、グリッドのコンテナー用の CSS をコピーかダウンロードできます。必要なら、サンプルの HTML も付きます。ブラウザー内で動作します。
+
+<ToolCTA href="https://ztools.zaions.com/css-grid-generator" toolName="CSS Grid 生成" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"Grid と Flexbox のどちらを使うべきですか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Grid は行と列の 2 方向を同時に、Flexbox は 1 方向を扱います。ページのレイアウトやカードのグリッドには Grid、ナビゲーションバーやボタンの列には Flexbox が向いています。\"}},{\"@type\":\"Question\",\"name\":\"fr と % は、どう違いますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"fr は、固定のトラックと間隔を引いた残りの空間を分け合います。% はコンテナー全体に対する割合なので、間隔と合わせるとページの幅を超えることがあります。\"}},{\"@type\":\"Question\",\"name\":\"ここでグリッドの領域に名前を付けられますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"いいえ。書き出すのは、行、列、間隔、配置です。コピーしたルールに自分で grid-template-areas を加えるか、grid-column で要素を置いてください。たとえば、全幅のヘッダーなら grid-column: 1 / -1 です。\"}},{\"@type\":\"Question\",\"name\":\"auto-fit と auto-fill は、どう違いますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"auto-fit では、空のトラックが 0 につぶれ、要素が広がります。auto-fill では、空のトラックが残り、要素は広がりません。画面の幅に合わせて並ぶカードには、ふつう auto-fit が向いています。\"}},{\"@type\":\"Question\",\"name\":\"CSS はアップロードされますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"いいえ。CSS はブラウザーの中で作られ、サーバーには何も保存されません。ページを再読み込みすると、設定は消えます。\"}},{\"@type\":\"Question\",\"name\":\"古いブラウザーでも動きますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"今のブラウザーなら、どれでも動きます。CSS Grid には、Chrome、Firefox、Safari が 2017 年 3 月に、Edge が 2017 年 10 月に対応しました。Internet Explorer 11 が対応しているのは、古い版だけです。\"}}]}"}</script>
+</head>
+
+## 使いどころ
+
+### ページ全体のレイアウト
+
+幅の決まったサイドバーと広い本文に。列のテンプレートに 200px 1fr、行のテンプレートに 60px 1fr 40px と入力します。
+
+### カードのグリッド
+
+行を埋めて自動で折り返すカードに。列のテンプレートに repeat(auto-fit, minmax(250px, 1fr)) を使えます。
+
+### フォームのレイアウト
+
+左にラベル、右に入力欄を置くときに。列を auto 1fr にし、間隔を小さくすると、きれいにそろいます。
+
+### ダッシュボードのレイアウト
+
+同じ幅の列に、タイルを並べたページに。3〜4 列から始め、内容の多い列は 2fr 1fr 1fr のように広くしましょう。
+
+## 仕組み
+
+1. <strong>列と行を決める</strong>：それぞれ 1〜6 をクリックします。どのトラックも 1fr、つまり空間の均等な割り当てになります。
+2. <strong>大きさを自分で入力する（任意）</strong>：「詳細設定」に、200px 1fr auto のようにトラックを並べて入力します。fr、px、%、auto、minmax()、repeat() を使え、6 つより多くてもかまいません。
+3. <strong>間隔を決める</strong>：1 本のスライダーで 0〜60 ピクセルです。スイッチをオンにすると、行と列の間隔を別々に決められます。
+4. <strong>配置と流れを決める（任意）</strong>：justify-items、align-items、justify-content、align-content、grid-auto-flow を、一覧から選びます。
+5. <strong>CSS をコピーする</strong>：.grid-container のルールが 1 つできます。「出力に HTML を含める」をオンにすると、対応する div 要素も付きます。ファイルでダウンロードすることもできます。
+
+## 例
+
+<p><strong>入力：</strong> <bdi lang="en" dir="ltr" translate="no">{"3 columns, 3 rows, gap 16"}</bdi></p>
+
+<strong>出力：</strong>
+
+<pre className="typedSample" lang="en" dir="ltr" translate="no">{".grid-container {\n  display: grid;\n  grid-template-columns: 1fr 1fr 1fr;\n  grid-template-rows: 1fr 1fr 1fr;\n  gap: 16px;\n}"}</pre>
+
+---
+
+<p><strong>入力：</strong> <bdi lang="en" dir="ltr" translate="no">{"Columns 200px 1fr, rows 60px 1fr 40px, gap 0"}</bdi></p>
+
+<strong>出力：</strong>
+
+<pre className="typedSample" lang="en" dir="ltr" translate="no">{".grid-container {\n  display: grid;\n  grid-template-columns: 200px 1fr;\n  grid-template-rows: 60px 1fr 40px;\n}"}</pre>
+
+---
+
+<p><strong>入力：</strong> <bdi lang="en" dir="ltr" translate="no">{"Columns repeat(auto-fit, minmax(250px, 1fr)), rows auto, row gap 24, column gap 16"}</bdi></p>
+
+<strong>出力：</strong>
+
+<pre className="typedSample" lang="en" dir="ltr" translate="no">{".grid-container {\n  display: grid;\n  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));\n  grid-template-rows: auto;\n  gap: 24px 16px;\n}"}</pre>
+
+## よくある質問
+
+<details>
+<summary><strong>Grid と Flexbox のどちらを使うべきですか？</strong></summary>
+
+Grid は行と列の 2 方向を同時に、Flexbox は 1 方向を扱います。ページのレイアウトやカードのグリッドには Grid、ナビゲーションバーやボタンの列には Flexbox が向いています。
+
+</details>
+
+<details>
+<summary><strong>fr と % は、どう違いますか？</strong></summary>
+
+fr は、固定のトラックと間隔を引いた残りの空間を分け合います。% はコンテナー全体に対する割合なので、間隔と合わせるとページの幅を超えることがあります。
+
+</details>
+
+<details>
+<summary><strong>ここでグリッドの領域に名前を付けられますか？</strong></summary>
+
+いいえ。書き出すのは、行、列、間隔、配置です。コピーしたルールに自分で grid-template-areas を加えるか、grid-column で要素を置いてください。たとえば、全幅のヘッダーなら grid-column: 1 / -1 です。
+
+</details>
+
+<details>
+<summary><strong>auto-fit と auto-fill は、どう違いますか？</strong></summary>
+
+auto-fit では、空のトラックが 0 につぶれ、要素が広がります。auto-fill では、空のトラックが残り、要素は広がりません。画面の幅に合わせて並ぶカードには、ふつう auto-fit が向いています。
+
+</details>
+
+<details>
+<summary><strong>CSS はアップロードされますか？</strong></summary>
+
+いいえ。CSS はブラウザーの中で作られ、サーバーには何も保存されません。ページを再読み込みすると、設定は消えます。
+
+</details>
+
+<details>
+<summary><strong>古いブラウザーでも動きますか？</strong></summary>
+
+今のブラウザーなら、どれでも動きます。CSS Grid には、Chrome、Firefox、Safari が 2017 年 3 月に、Edge が 2017 年 10 月に対応しました。Internet Explorer 11 が対応しているのは、古い版だけです。
+
+</details>
+
+## ヒント
+
+- まず数のボタンを使い、そのあとテンプレートを変えましょう。3 列のボタンを押すと、編集できる 1fr 1fr 1fr が入ります。
+- 広がってほしい部分には fr を、大きさの決まったサイドバーやヘッダーには px を使いましょう。
+- Chrome と Firefox では、実際のページの上にグリッドの線を表示できます。開発者ツールで grid のバッジを探しましょう。
+- ページには Grid、マスの中には Flexbox を使いましょう。2 つは相性の良い組み合わせです。
+- スマートフォン用には、メディアクエリで grid-template-columns だけを、たとえば 1fr に変えましょう。HTML はそのままで済みます。
+
+## 今すぐ試す
+
+<strong>[https://ztools.zaions.com/ja/css-grid-generator](https://ztools.zaions.com/ja/css-grid-generator)</strong>でCSS Grid 生成を開いて使います。
+
+[ツールを開く ↗](https://ztools.zaions.com/ja/css-grid-generator)
+
+---
+
+<small>最終更新：2026-12-26 · 執筆：ZTools チーム · [このページを GitHub で編集](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/ja/docusaurus-plugin-content-docs/current/tools/developer/css-grid-generator.mdx)</small>

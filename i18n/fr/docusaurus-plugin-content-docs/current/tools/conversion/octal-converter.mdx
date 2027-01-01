@@ -1,0 +1,133 @@
+---
+id: octal-converter
+title: "Convertisseur octal : du texte vers l’octal et l’inverse"
+description: "Convertissez du texte en octal (base 8) et l’octal en texte, octet par octet en UTF-8 : accents et emojis survivent. Séparateur : espace, virgule, saut de ligne ou aucun."
+sidebar_label: "Convertisseur octal"
+keywords:
+  - "octal converter"
+  - "text to octal"
+  - "octal to text"
+  - "octal decoder"
+  - "octal encoder"
+  - "octal to utf-8"
+last_update:
+  date: 2026-12-26
+  author: "L’équipe ZTools"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# Convertisseur octal
+
+Un convertisseur octal passe du texte à l’octal, le système de base 8 qui n’emploie que les chiffres 0 à 7, et inversement. L’octal date des débuts de l’informatique (PDP-11). Il survit dans les droits de fichiers Unix et dans les échappements à barre oblique inverse que les shells et les langages de programmation utilisent pour les octets. Le Convertisseur octal de ZTools travaille sur du texte : chaque octet UTF-8 devient une valeur octale à trois chiffres, de 000 à 377, et ces mêmes valeurs redonnent le texte d’origine. « Hi » devient 110 151. Pour convertir un simple nombre entre octal, décimal, binaire et hex, prenez le Convertisseur de bases numériques. Utile aux administrateurs système, aux développeurs de l’embarqué et aux étudiants en informatique.
+
+<ToolCTA href="https://ztools.zaions.com/octal-converter" toolName="Convertisseur octal" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"Pourquoi utilise-t-on encore l’octal ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Surtout pour les droits de fichiers Unix, parce que chaque chiffre correspond exactement à 3 bits de permission (rwx). Ailleurs, l’hex a presque entièrement remplacé l’octal.\"}},{\"@type\":\"Question\",\"name\":\"Pourquoi ne pas noter les droits directement en binaire ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"111101101 (9 chiffres binaires) se lit mal ; 755 (3 chiffres octaux) va plus vite. Trois chiffres octaux sont le bon compromis pour 9 bits de permission.\"}},{\"@type\":\"Question\",\"name\":\"Que veut dire chaque chiffre d’une permission Unix ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Chaque chiffre octal est la somme de 4 (lecture) + 2 (écriture) + 1 (exécution). 7 = tout (4+2+1). 6 = lecture + écriture. 5 = lecture + exécution. 4 = lecture seule.\"}},{\"@type\":\"Question\",\"name\":\"Quel est le piège de l’octal en C ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"En C, un 0 en tête signifie octal : int x = 0755; vaut 493 en décimal, pas 755. On l’écrit facilement sans le vouloir. Python 3 et JavaScript en mode strict ont abandonné cette convention au profit du préfixe 0o755.\"}},{\"@type\":\"Question\",\"name\":\"Pourquoi 755 donne-t-il une erreur ici ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Parce que chaque valeur est lue comme un octet, et qu’un octet s’arrête à 377 en octal (255 en décimal). 755 est un mode de fichier ou un nombre, pas un octet. Pour les nombres, prenez le Convertisseur de bases numériques.\"}},{\"@type\":\"Question\",\"name\":\"Dois-je choisir un encodage ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Non. Le texte est toujours lu et écrit en UTF-8. Les octets qui ne sont pas de l’UTF-8 valide ressortent en �, signe que l’octal vient en général d’un encodage plus ancien comme Latin-1.\"}}]}"}</script>
+</head>
+
+## Cas d’utilisation
+
+### Lire des échappements octaux
+
+Git et certains shells écrivent en octal les noms de fichiers non anglais : `caf\\303\\251.txt`. Passez sur « Octal → Texte », entrez 303 251 : c’est le é.
+
+### Des octets pour un shell ou une chaîne C
+
+`printf` et les chaînes C notent un octet par une barre oblique inverse suivie de trois chiffres octaux au plus. Convertissez le texte ici, puis placez une barre oblique inverse devant chaque valeur : 110 151 devient `\\110\\151`, qui affiche Hi.
+
+### Cours d’informatique
+
+Un exercice sur l’encodage des caractères : encodez un mot à la main avec une table ASCII, puis comparez vos valeurs octales à celles de l’outil.
+
+### Voir ce que contient vraiment une chaîne
+
+Deux chaînes se ressemblent mais ne sont pas égales. En octal, l’écart se voit : une espace normale vaut 040, une espace insécable 302 240.
+
+## Comment ça marche
+
+1. <strong>Choisissez un sens</strong> : « Texte → Octal » ou « Octal → Texte ». « Inverser » change le sens et place le résultat dans l’entrée.
+2. <strong>Tapez ou collez</strong> : Les valeurs octales peuvent être séparées par des espaces, des virgules, des points-virgules, des deux-points ou des sauts de ligne. Sans séparateur, chaque valeur doit avoir exactement 3 chiffres.
+3. <strong>Lisez le résultat</strong> : Il se met à jour pendant la frappe. Un chiffre 8 ou 9, ou une valeur au-dessus de 377, déclenche un message qui nomme la valeur fautive.
+4. <strong>Choisissez le séparateur</strong> : Pour l’octal en sortie : espace, aucun, virgule ou saut de ligne, sous « Paramètres avancés ». Ensuite, copiez ou téléchargez un fichier .txt.
+
+## Exemples
+
+<p><strong>Saisie :</strong> <bdi lang="en" dir="ltr" translate="no">{"Hello (text → octal)"}</bdi></p>
+
+<p><strong>Résultat :</strong> <bdi lang="en" dir="ltr" translate="no">{"110 145 154 154 157"}</bdi></p>
+
+---
+
+<p><strong>Saisie :</strong> <bdi lang="en" dir="ltr" translate="no">{"é (text → octal)"}</bdi></p>
+
+<p><strong>Résultat :</strong> <bdi lang="en" dir="ltr" translate="no">{"303 251. (Two values, because é takes two bytes in UTF-8.)"}</bdi></p>
+
+---
+
+<p><strong>Saisie :</strong> <bdi lang="en" dir="ltr" translate="no">{"360 237 221 213 (octal → text)"}</bdi></p>
+
+<p><strong>Résultat :</strong> <bdi lang="en" dir="ltr" translate="no">{"👋. (Four bytes, one emoji.)"}</bdi></p>
+
+## Questions fréquentes
+
+<details>
+<summary><strong>Pourquoi utilise-t-on encore l’octal ?</strong></summary>
+
+Surtout pour les droits de fichiers Unix, parce que chaque chiffre correspond exactement à 3 bits de permission (rwx). Ailleurs, l’hex a presque entièrement remplacé l’octal.
+
+</details>
+
+<details>
+<summary><strong>Pourquoi ne pas noter les droits directement en binaire ?</strong></summary>
+
+111101101 (9 chiffres binaires) se lit mal ; 755 (3 chiffres octaux) va plus vite. Trois chiffres octaux sont le bon compromis pour 9 bits de permission.
+
+</details>
+
+<details>
+<summary><strong>Que veut dire chaque chiffre d’une permission Unix ?</strong></summary>
+
+Chaque chiffre octal est la somme de 4 (lecture) + 2 (écriture) + 1 (exécution). 7 = tout (4+2+1). 6 = lecture + écriture. 5 = lecture + exécution. 4 = lecture seule.
+
+</details>
+
+<details>
+<summary><strong>Quel est le piège de l’octal en C ?</strong></summary>
+
+En C, un 0 en tête signifie octal : `int x = 0755;` vaut 493 en décimal, pas 755. On l’écrit facilement sans le vouloir. Python 3 et JavaScript en mode strict ont abandonné cette convention au profit du préfixe 0o755.
+
+</details>
+
+<details>
+<summary><strong>Pourquoi 755 donne-t-il une erreur ici ?</strong></summary>
+
+Parce que chaque valeur est lue comme un octet, et qu’un octet s’arrête à 377 en octal (255 en décimal). 755 est un mode de fichier ou un nombre, pas un octet. Pour les nombres, prenez le Convertisseur de bases numériques.
+
+</details>
+
+<details>
+<summary><strong>Dois-je choisir un encodage ?</strong></summary>
+
+Non. Le texte est toujours lu et écrit en UTF-8. Les octets qui ne sont pas de l’UTF-8 valide ressortent en �, signe que l’octal vient en général d’un encodage plus ancien comme Latin-1.
+
+</details>
+
+## Astuces
+
+- À retenir : 7=rwx, 6=rw-, 5=r-x, 4=r--, 0=---. Cela couvre 95 % des usages de chmod.
+- Modes courants : 644 (rw-r--r--) pour les documents, 755 (rwxr-xr-x) pour les scripts et les dossiers, 600 (rw-------) pour les clés SSH.
+- Dans le code, préférez 0o755 à 0755 : mieux vaut clair que court.
+- Dans les projets récents, l’hex (base 16) est plus courant que l’octal : il épouse mieux les octets de 8 bits.
+- Pour préparer des droits, dessinez la grille de 9 bits : propriétaire rwx | groupe rwx | autres rwx, puis faites les sommes 4/2/1.
+
+## Essayer maintenant
+
+Ouvrez Convertisseur octal sur <strong>[https://ztools.zaions.com/fr/octal-converter](https://ztools.zaions.com/fr/octal-converter)</strong> pour utiliser l’outil.
+
+[Ouvrir l’outil ↗](https://ztools.zaions.com/fr/octal-converter)
+
+---
+
+<small>Dernière mise à jour : 2026-12-26 · Auteur : L’équipe ZTools · [Modifier cette page sur GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/fr/docusaurus-plugin-content-docs/current/tools/conversion/octal-converter.mdx)</small>

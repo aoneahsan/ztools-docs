@@ -1,0 +1,103 @@
+---
+id: redirect-chain-checker
+title: "Verificador de cadeia de redirecionamentos — ache-os no HTML, grátis"
+description: "Procure no HTML cadeias e loops de redirecionamento: tags meta refresh, JavaScript, e canonical e og:url que divergem. Cada um vem com a correção."
+sidebar_label: "Verificador de cadeia de redirecionamentos"
+keywords:
+  - "redirect chain checker"
+  - "meta refresh checker"
+  - "detect redirect loop"
+  - "javascript redirect finder"
+  - "canonical og url mismatch"
+last_update:
+  date: 2026-12-27
+  author: "Equipe do ZTools"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# Verificador de cadeia de redirecionamentos
+
+Uma cadeia de redirecionamentos acontece quando uma URL leva a outra, que leva a mais uma, e assim por diante. Cada salto soma latência e mais uma chance de loop; o ideal é um único 301 direto. Alguns redirecionamentos estão escritos na própria página, e são esses que o Verificador de cadeia de redirecionamentos do ZTools encontra: tags meta refresh, redirecionamentos em JavaScript e tags que mandam sinais contraditórios, como uma canonical diferente de og:url. Cole o HTML ou busque uma URL. Ele não mostra as respostas 301 e 302 enviadas por um servidor; para essas, use a aba Rede do navegador ou o curl.
+
+<ToolCTA href="https://ztools.zaions.com/redirect-chain-checker" toolName="Verificador de cadeia de redirecionamentos" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"Ele mostra redirecionamentos 301 e 302?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Não. Eles estão na resposta do servidor, não no HTML. Rode curl -IL https://example.com ou abra a aba Rede nas ferramentas de desenvolvedor do navegador e ative “Preservar registro”.\"}},{\"@type\":\"Question\",\"name\":\"Que redirecionamentos em JavaScript ele reconhece?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"window.location ou só location, com .href, .replace() ou .assign(), e document.location com ou sem .href, quando o endereço está escrito entre aspas. As mesmas formas depois de top., self. ou parent. também contam. Um endereço montado com variáveis não é encontrado.\"}},{\"@type\":\"Question\",\"name\":\"E a privacidade?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"O HTML colado fica no seu navegador. Quando você busca uma URL, é o nosso servidor que baixa a página, então o site de destino registra uma requisição nossa.\"}}]}"}</script>
+</head>
+
+## Casos de uso
+
+### Auditar os redirecionamentos de uma migração
+
+Depois de uma mudança de domínio, modelos antigos podem manter um meta refresh ou uma linha com window.location para o endereço velho. Cole a página e veja todos os destinos.
+
+### Encontrar loops de redirecionamento
+
+Digite a URL da própria página nas configurações. Um meta refresh ou script que aponta de volta para a mesma página é sinalizado como loop de redirecionamento.
+
+### Encontrar redirecionamentos empilhados
+
+Uma página com duas tags meta refresh, ou com um meta refresh e um script de redirecionamento juntos, é marcada como risco de cadeia.
+
+### Pegar links que voltam para HTTP
+
+Um redirecionamento da sua página para um endereço http:// tira o visitante do HTTPS. O verificador o marca como erro.
+
+## Como funciona
+
+1. <strong>Cole o HTML ou busque uma URL</strong> — Para HTML colado, não é preciso conta. A busca de uma URL passa pelo nosso servidor e exige login com o Google, com uma cota mensal.
+2. <strong>Informe a URL da própria página</strong> — Opcional, para HTML colado. Ela transforma destinos relativos em endereços completos e torna possível detectar loops.
+3. <strong>Leia os achados</strong> — Cada achado mostra o tipo, o destino, se é um erro ou um aviso e o que fazer a respeito.
+4. <strong>Copie ou baixe o relatório</strong> — Uma lista em texto simples com todos os achados, pronta para um chamado.
+
+## Exemplos
+
+<p><strong>Entrada:</strong> <bdi lang="en" dir="ltr" translate="no">{"<meta http-equiv=\"refresh\" content=\"0;url=https://example.com/new\">"}</bdi></p>
+
+<p><strong>Saída:</strong> <bdi lang="en" dir="ltr" translate="no">{"Error: Meta Refresh (0s) to https://example.com/new, with the advice to use a server-side 301 or 302 instead."}</bdi></p>
+
+---
+
+<p><strong>Entrada:</strong> <bdi lang="en" dir="ltr" translate="no">{"Page URL https://example.com/old, with a 0-second refresh to /old"}</bdi></p>
+
+<p><strong>Saída:</strong> <bdi lang="en" dir="ltr" translate="no">{"Two errors: Meta Refresh (0s) and Redirect Loop, both to https://example.com/old."}</bdi></p>
+
+## Perguntas frequentes
+
+<details>
+<summary><strong>Ele mostra redirecionamentos 301 e 302?</strong></summary>
+
+Não. Eles estão na resposta do servidor, não no HTML. Rode curl -IL https://example.com ou abra a aba Rede nas ferramentas de desenvolvedor do navegador e ative “Preservar registro”.
+
+</details>
+
+<details>
+<summary><strong>Que redirecionamentos em JavaScript ele reconhece?</strong></summary>
+
+window.location ou só location, com .href, .replace() ou .assign(), e document.location com ou sem .href, quando o endereço está escrito entre aspas. As mesmas formas depois de top., self. ou parent. também contam. Um endereço montado com variáveis não é encontrado.
+
+</details>
+
+<details>
+<summary><strong>E a privacidade?</strong></summary>
+
+O HTML colado fica no seu navegador. Quando você busca uma URL, é o nosso servidor que baixa a página, então o site de destino registra uma requisição nossa.
+
+</details>
+
+## Dicas
+
+- Mire em 0 ou 1 salto de redirecionamento. Dois são aceitáveis; 3 ou mais prejudicam o SEO e a experiência.
+- Em uma migração para HTTPS, mande http://x.com direto para o endereço https:// final. Redirecionamentos duplos (http → https → www) são comuns, mas evitáveis.
+- Em migrações de domínio, atualize todos os links internos para a nova URL, sem depender de redirecionamentos.
+
+## Testar agora
+
+Abra Verificador de cadeia de redirecionamentos em <strong>[https://ztools.zaions.com/pt-BR/redirect-chain-checker](https://ztools.zaions.com/pt-BR/redirect-chain-checker)</strong> para usar a ferramenta.
+
+[Abrir a ferramenta ↗](https://ztools.zaions.com/pt-BR/redirect-chain-checker)
+
+---
+
+<small>Última atualização: 2026-12-27 · Autoria: Equipe do ZTools · [Editar esta página no GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/pt-BR/docusaurus-plugin-content-docs/current/tools/seo/redirect-chain-checker.mdx)</small>

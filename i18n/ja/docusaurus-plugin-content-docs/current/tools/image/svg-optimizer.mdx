@@ -1,0 +1,129 @@
+---
+id: svg-optimizer
+title: "SVG 最適化 — SVG ファイルを圧縮し、きれいに小さくする"
+description: "SVG ファイルを最適化します。メタデータ、コメント、エディターのデータ、非表示の要素を取り除き、数値を丸めます。何バイト減ったかも表示。コードを貼り付けるか、ファイルをドロップしてください。"
+sidebar_label: "SVG 最適化"
+keywords:
+  - "svg optimizer"
+  - "svg minifier"
+  - "svg cleanup"
+  - "optimize svg"
+  - "svg compressor"
+  - "shrink svg"
+  - "svg cleaner"
+  - "free svg tool"
+last_update:
+  date: 2026-12-27
+  author: "ZTools チーム"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# SVG 最適化
+
+SVG 最適化は、SVG ファイルを解析し、ブラウザーに要らない部分を省いて書き直します。取り除くのは、エディターのメタデータ（Inkscape、Illustrator、Sketch は多く残します）、コメント、非表示の要素、空のグループ、初期値のままの属性、余分な小数、タグの間の空白です。ZTools の SVG 最適化には、11 種類の処理それぞれのスイッチと、小数の桁数のスライダーがあります。どれだけ減るかはファイル次第です。エディターのデータだらけの書き出しは大きく縮み、きれいなアイコンはほとんど変わりません。
+
+<ToolCTA href="https://ztools.zaions.com/svg-optimizer" toolName="SVG 最適化" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"最適化すると、SVG の見た目は変わりますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"ふつうは変わりませんが、確かめてください。丸めによって、とても小さな部分がずれることがあります。viewBox が小さく、小数 2 桁では粗すぎる絵で特に起こりやすくなります。親のグループや \\u003cstyle> が別の値を設定していれば初期値も残し、詰めて書かれたパスも数値を 1 つずつ読みます。2 つのプレビューを見比べ、動いたところがあれば、桁数を上げるか、処理を 1 つオフにしてください。\"}},{\"@type\":\"Question\",\"name\":\"実際には何が取り除かれますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"コメント、\\u003cmetadata>、Inkscape、Illustrator、Sketch のデータ、XML 宣言と DOCTYPE、初期値の属性、非表示の要素、空のグループ、タグの間の空白です。\\u003ctitle> と \\u003cdesc> は、その処理をオンにしない限り残ります。\"}},{\"@type\":\"Question\",\"name\":\"アクセシビリティのために `\\u003ctitle>` を残すべきですか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"SVG に意味があるなら、残してください。標準では残ります。取り除くのは、隣に文字のある飾りのアイコンだけにしましょう。\"}},{\"@type\":\"Question\",\"name\":\"`viewBox` はなぜ大切なのですか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"viewBox は SVG の座標系と縦横比を決めるもので、取り除くと拡大と縮小が正しくできなくなります。このツールが viewBox を取り除くことはなく、中の長い小数を短くするだけです。\"}},{\"@type\":\"Question\",\"name\":\"ラスター画像を埋め込んだ SVG も最適化できますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"はい。埋め込まれた \\u003cimage> はそのまま残ります。ラスター画像そのものを圧縮するには、埋め込む前に画像圧縮を使ってください。\"}},{\"@type\":\"Question\",\"name\":\"SVG はアップロードされますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"いいえ。ファイルはブラウザー内で読み取られ、書き直されます。\"}}]}"}</script>
+</head>
+
+## 使いどころ
+
+### Figma や Illustrator から書き出したアイコンをきれいにする
+
+長い小数、コメント、初期値を繰り返すだけの属性が入ったアイコンを渡されたら、1 つ貼り付けて前後のサイズを確かめ、結果をコピーしてください。アイコンは 1 つずつ扱います。
+
+### React や HTML に直接埋め込む SVG を準備する
+
+`&lt;img src&gt;` ではなく SVG を直接埋め込むと、CSS で色やホバーの効果を付けられます。余計なものは取り除きますが、class、id、`viewBox` は残すので、スタイルが参照先を見失うことはありません。
+
+### SVG を多用したヒーローのイラストを小さくする
+
+何千もの点がある絵では、1 点ごとに小数が 4 桁以上付いていることがよくあります。桁数を 1 か 2 に下げれば、そのすべてが短くなります。丸めの影響はとても小さな形に真っ先に出るので、2 つのプレビューを見比べてください。
+
+### 書き出した SVG が正しい形式か確かめる
+
+ファイルは、まず XML として読まれます。閉じていないタグ、余分な `&`、`&lt;svg&gt;` ではないルートがあると、結果の代わりにメッセージが表示されます。
+
+## 仕組み
+
+1. <strong>SVG のマークアップを貼り付けるか、`.svg` ファイルをドロップする</strong>：一度に 1 ファイル、5 MB までです。「サンプルを読み込む」で試すこともできます。
+2. <strong>最適化した SVG を読む</strong>：入力や読み込みに合わせて結果が表示されます。いつもの処理は最初からオンで、押すボタンはありません。
+3. <strong>処理のオンとオフを切り替える</strong>：「詳細設定」には、コメント、メタデータ、エディターのデータ、空のグループ、非表示の要素などの 11 個のスイッチと、小数 0〜5 桁の「数値の桁数」スライダーがあります。最初は 2 桁です。図形やパスを結合したり変換したりはしません。
+4. <strong>どれだけ減ったかを確かめる</strong>：元のサイズ、新しいサイズ、減ったバイト数と割合、取り除いたノードと属性の数が表示されます。
+5. <strong>見比べてから、コピーまたはダウンロードする</strong>：2 つのプレビューが左右に並ぶので、両方を見てください。その後、マークアップをコピーするか、`optimized.svg` をダウンロードします。
+
+## 例
+
+<p><strong>入力：</strong> <bdi lang="en" dir="ltr" translate="no">{"<svg xmlns=\"http://www.w3.org/2000/svg\" version=\"1.1\" viewBox=\"0 0 24 24\"><!-- icon --><g></g><path d=\"M3.14159 2.71828h5\" fill-opacity=\"1\"/></svg>"}</bdi></p>
+
+<p><strong>出力：</strong> <bdi lang="en" dir="ltr" translate="no">{"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\"><path d=\"M3.14 2.72h5\"/></svg>"}</bdi></p>
+
+---
+
+<p><strong>入力：</strong> <bdi lang="en" dir="ltr" translate="no">{"Inside an SVG: <g display=\"none\"><path d=\"M0 0h9\"/></g>"}</bdi></p>
+
+<p><strong>出力：</strong> <bdi lang="en" dir="ltr" translate="no">{"(removed)"}</bdi></p>
+
+## よくある質問
+
+<details>
+<summary><strong>最適化すると、SVG の見た目は変わりますか？</strong></summary>
+
+ふつうは変わりませんが、確かめてください。丸めによって、とても小さな部分がずれることがあります。`viewBox` が小さく、小数 2 桁では粗すぎる絵で特に起こりやすくなります。親のグループや `&lt;style&gt;` が別の値を設定していれば初期値も残し、詰めて書かれたパスも数値を 1 つずつ読みます。2 つのプレビューを見比べ、動いたところがあれば、桁数を上げるか、処理を 1 つオフにしてください。
+
+</details>
+
+<details>
+<summary><strong>実際には何が取り除かれますか？</strong></summary>
+
+コメント、`&lt;metadata&gt;`、Inkscape、Illustrator、Sketch のデータ、XML 宣言と DOCTYPE、初期値の属性、非表示の要素、空のグループ、タグの間の空白です。`&lt;title&gt;` と `&lt;desc&gt;` は、その処理をオンにしない限り残ります。
+
+</details>
+
+<details>
+<summary><strong>アクセシビリティのために `&lt;title&gt;` を残すべきですか？</strong></summary>
+
+SVG に意味があるなら、残してください。標準では残ります。取り除くのは、隣に文字のある飾りのアイコンだけにしましょう。
+
+</details>
+
+<details>
+<summary><strong>`viewBox` はなぜ大切なのですか？</strong></summary>
+
+`viewBox` は SVG の座標系と縦横比を決めるもので、取り除くと拡大と縮小が正しくできなくなります。このツールが `viewBox` を取り除くことはなく、中の長い小数を短くするだけです。
+
+</details>
+
+<details>
+<summary><strong>ラスター画像を埋め込んだ SVG も最適化できますか？</strong></summary>
+
+はい。埋め込まれた `&lt;image&gt;` はそのまま残ります。ラスター画像そのものを圧縮するには、埋め込む前に画像圧縮を使ってください。
+
+</details>
+
+<details>
+<summary><strong>SVG はアップロードされますか？</strong></summary>
+
+いいえ。ファイルはブラウザー内で読み取られ、書き直されます。
+
+</details>
+
+## ヒント
+
+- すでに SVGO にかけたファイルなら、減らせる余地はほとんどありません。SVGO はパスの数値をもっと詰めて書くので、数バイト長くなることさえあります。小さいほうを残してください。
+- 公開する前に、最適化した SVG を必ずプレビューしましょう。細い線と小さな曲線から見てください。
+- HTML に直接埋め込む SVG では、すべてのバイトが HTML と一緒に送られるので、最適化の効果がさらに大きくなります。
+- 意味のある SVG ではアクセシビリティのために `&lt;title&gt;` を残し、ただの飾りのアイコンでは取り除きましょう。
+
+## 今すぐ試す
+
+<strong>[https://ztools.zaions.com/ja/svg-optimizer](https://ztools.zaions.com/ja/svg-optimizer)</strong>でSVG 最適化を開いて使います。
+
+[ツールを開く ↗](https://ztools.zaions.com/ja/svg-optimizer)
+
+---
+
+<small>最終更新：2026-12-27 · 執筆：ZTools チーム · [このページを GitHub で編集](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/ja/docusaurus-plugin-content-docs/current/tools/image/svg-optimizer.mdx)</small>

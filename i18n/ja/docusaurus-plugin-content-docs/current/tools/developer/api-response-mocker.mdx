@@ -1,0 +1,109 @@
+---
+id: api-response-mocker
+title: "API レスポンスモック — ブラウザー内で完結、無料"
+description: "API のモックレスポンスを JSON で作成。フィールドに名前を付け、39 種類のデータ型から選ぶと、架空の名前、価格、日付の入ったレコードが 1〜100 件でき、コピーもダウンロードもできます。"
+sidebar_label: "API レスポンスモック"
+keywords:
+  - "api response mocker"
+  - "mock json response"
+  - "fake json data generator"
+  - "fake api response"
+  - "sample api data"
+last_update:
+  date: 2026-12-26
+  author: "ZTools チーム"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# API レスポンスモック
+
+API のモックレスポンスとは、本物のエンドポイントが返すのと同じ形をした、架空の JSON です。バックエンドができる前に、クライアント側のコードを作って試せます。ZTools の「API レスポンスモック」は、フィールドの一覧から JSON を組み立てます。それぞれに名前と、氏名、メール、価格、過去の日付といったデータ型を決めると、編集に合わせてレコードが表示されます。返す形は、配列か単一のオブジェクト。success と meta で包むかどうかも選べます。作るのはレスポンスの本文だけで、ステータスコード、ヘッダー、遅延は、読み込み先のモックサーバーで設定します。
+
+<ToolCTA href="https://ztools.zaions.com/api-response-mocker" toolName="API レスポンスモック" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"本番環境でモックを使えますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"いいえ。モックは開発とテストのためのものです。本番では、本物の API を使ってください。\"}},{\"@type\":\"Question\",\"name\":\"404 や遅い応答を返せますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"いいえ。作るのは JSON の本文で、リクエストには応答しません。MSW や json-server などのツールを使えば配信でき、MSW ならステータスコードと遅延も設定できます。\"}},{\"@type\":\"Question\",\"name\":\"プライバシーは守られますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"すべてブラウザー内で動作します。\"}}]}"}</script>
+</head>
+
+## 使いどころ
+
+### 一覧や表を埋める
+
+100 人分のユーザーを生成して、表のスクロール、並べ替え、長い名前の扱いを確かめましょう。
+
+### API の仕様に合わせて作り始める
+
+バックエンドがまだできていないとき。仕様からフィールド名を写し、JSON を保存して、それをもとに UI を作りましょう。本物のエンドポイントには、後で差し替えます。
+
+### モックサーバーに読み込ませる
+
+JSON を MSW のハンドラーか json-server のファイルに貼り付けます。ステータスコードと遅延は、そちらで設定してください。
+
+### ページ分けされたレスポンスをまねる
+
+「メタデータ付きの構造を含める」をオンにすると、success、data、そして total、page、limit、timestamp の入った meta が付きます。
+
+## 仕組み
+
+1. <strong>フィールドを並べる</strong>：「ユーザー」「製品」「ブログ記事」から始めるか、自分で追加します。フィールドごとに名前とデータ型を決め、「配列？」をオンにすると最大 50 個の値を入れられます。
+2. <strong>レコードの数を決める</strong>：1〜100 件です。「再生成」を押すと、同じフィールドのまま値だけが新しくなります。
+3. <strong>形を決める</strong>：配列か単一のオブジェクトか、メタデータ付きの構造にするか、字下げするか 1 行にするかを選びます。
+4. <strong>コピーするかダウンロードする</strong>：JSON をコピーするか、mock-api-response.json として保存します。
+
+## 例
+
+<p><strong>入力：</strong> <bdi lang="en" dir="ltr" translate="no">{"The starting fields: id, name and email, 5 records"}</bdi></p>
+
+<p><strong>出力：</strong> <bdi lang="en" dir="ltr" translate="no">{"A JSON array of 5 objects, each with a UUID, a full name and an email address."}</bdi></p>
+
+---
+
+<p><strong>入力：</strong> <bdi lang="en" dir="ltr" translate="no">{"The Blog Post preset"}</bdi></p>
+
+<p><strong>出力：</strong> <bdi lang="en" dir="ltr" translate="no">{"Posts with id, title, content, author, publishedAt, and tags as an array of 3 words."}</bdi></p>
+
+---
+
+<p><strong>入力：</strong> <bdi lang="en" dir="ltr" translate="no">{"\"Wrap records in an array\" off, metadata envelope on"}</bdi></p>
+
+<p><strong>出力：</strong> <bdi lang="en" dir="ltr" translate="no">{"{\"success\": true, \"data\": {…}, \"timestamp\": \"…\"} with one record in data."}</bdi></p>
+
+## よくある質問
+
+<details>
+<summary><strong>本番環境でモックを使えますか？</strong></summary>
+
+いいえ。モックは開発とテストのためのものです。本番では、本物の API を使ってください。
+
+</details>
+
+<details>
+<summary><strong>404 や遅い応答を返せますか？</strong></summary>
+
+いいえ。作るのは JSON の本文で、リクエストには応答しません。MSW や json-server などのツールを使えば配信でき、MSW ならステータスコードと遅延も設定できます。
+
+</details>
+
+<details>
+<summary><strong>プライバシーは守られますか？</strong></summary>
+
+すべてブラウザー内で動作します。
+
+</details>
+
+## ヒント
+
+- 新しいプロジェクトでは、バックエンドを書く前にフィールド名を決めておきましょう。API の仕様がはっきりします。
+- 本物のデータには抜けがあります。このツールはすべてのフィールドを必ず埋めるので、いくつかのレコードを手で直し、空のリスト、null、とても長い名前を入れておきましょう。
+- MSW はブラウザーの Service Worker でリクエストを受け止めるので、バックエンドがなくても、fetch と XHR の両方で使えます。
+
+## 今すぐ試す
+
+<strong>[https://ztools.zaions.com/ja/api-response-mocker](https://ztools.zaions.com/ja/api-response-mocker)</strong>でAPI レスポンスモックを開いて使います。
+
+[ツールを開く ↗](https://ztools.zaions.com/ja/api-response-mocker)
+
+---
+
+<small>最終更新：2026-12-26 · 執筆：ZTools チーム · [このページを GitHub で編集](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/ja/docusaurus-plugin-content-docs/current/tools/developer/api-response-mocker.mdx)</small>

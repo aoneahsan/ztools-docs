@@ -1,123 +1,123 @@
 ---
 id: json-path-finder
-title: "JSON Path Finder — The JSONPath Expression for Any Value"
-description: "Click any value in a JSON document to get its JSONPath expression. Supports both JSONPath and JSON Pointer syntax. Paste the path straight into jq or your code."
+title: "JSON Path Finder — Run JSONPath Queries on Your JSON"
+description: "Type a JSONPath expression and see every matching value in your JSON. Supports wildcards, slices and recursive search, and lists the exact path of each match."
 sidebar_label: "JSON Path Finder"
 keywords:
   - "json path finder"
-  - "jsonpath generator"
-  - "json pointer"
+  - "jsonpath tester"
+  - "jsonpath expression"
   - "jsonpath query"
   - "json path online"
   - "free json path tool"
-  - "rfc 6901"
+  - "jsonpath wildcard"
 last_update:
-  date: 2026-05-05
-  author: The ZTools team
+  date: 2026-12-26
+  author: "The ZTools team"
 ---
 
 import ToolCTA from '@site/src/components/ToolCTA';
 
 # JSON Path Finder
 
-A JSON path finder makes it trivial to extract the path expression for any value in a complex JSON document — click the value in the rendered tree, copy the resulting JSONPath ($.users[0].name) or JSON Pointer (/users/0/name) — instead of mentally counting array indices and tracing nested keys. The ZTools JSON Path Finder renders any JSON as an interactive tree, generates path expressions in both common syntaxes (JSONPath for jq/jsonpath libraries, JSON Pointer for RFC 6901 use cases like JSON Patch), supports search to find values matching a string, and tests path expressions live against the current document.
+A JSON path finder pulls values out of a JSON document with a path expression such as $.users[0].name, instead of leaving you to scroll, count array indices and trace nested keys. In the ZTools JSON Path Finder you paste JSON on one side, type a JSONPath above it, and the matching values appear as you type. It understands property names, bracket notation, indices from either end, slices, wildcards, unions and recursive descent. Turn on "Show matched paths" and every value comes with the exact path that leads to it.
 
 <ToolCTA href="https://ztools.zaions.com/json-path-finder" toolName="JSON Path Finder" kind="browser" />
 
 ## Use cases
 
-### Building a JSONPath query for a parsing tool
+### Trying out a JSONPath query before you put it in code
 
-Need the path to extract "user.profile.email" from a deeply nested API response. Click the value; the path is on your clipboard. Saves five minutes of mental traversal.
+Need user.profile.email from a deeply nested API response? Type the path against a real response and see at once whether it returns the value, before you paste it into your script.
 
-### Finding the path of every occurrence of a value
+### Finding every place a key appears
 
-Search for "ERROR" across a 10k-line JSON log. The finder shows every path where that value appears — useful for debugging and audit trails.
+Type $..error on a long JSON log. You get every value stored under that key at any depth, and with "Show matched paths" on, where each one sits.
 
-### Constructing JSON Patch operations
+### Pulling one field out of a list
 
-JSON Patch (RFC 6902) needs JSON Pointer paths. The finder generates RFC 6901 pointer syntax with one click — exactly what JSON Patch tools require.
+$.customers[*].name turns an array of objects into a plain JSON array of names. Copy it or download it as a JSON file for the next step.
 
 ### Documentation for nested API responses
 
-Document an API response by listing the path to each meaningful value. Authors paste the JSON, click around, copy paths into the docs.
+Document an API response by listing the path to each meaningful value. Query a branch, use "Copy paths", and paste the list into the docs.
 
 ## How it works
 
-1. **Paste your JSON** — Any size, any depth. Validates first; malformed JSON gets an error before tree rendering.
-2. **Tree-view renders the structure** — Each node shows key + value. Arrays show indices [0], [1]. Objects show keys. Click triangles to expand/collapse subtrees.
-3. **Click any value to get its path** — Path renders in both JSONPath ($.users[0].name) and JSON Pointer (/users/0/name) syntaxes. Toggle between them; copy whichever you need.
-4. **Optional: search for values** — Type a search term; the finder lists every path whose value matches. Useful for "where does this string appear?" investigations.
-5. **Test path expressions live** — Type or paste a JSONPath; the finder evaluates it against the current document and highlights every match.
+1. <strong>Paste your JSON</strong> — The JSON is checked first, and malformed JSON gets an error message instead of results. "Load sample" fills in a small book store document and a path.
+2. <strong>Type a path</strong> — Start with $ for the whole document, then add names and indices: $.store.books[0].title. The $ is optional, and an empty path returns everything.
+3. <strong>Or start from a quick example</strong> — Eleven example paths sit under the query box, from a single value to a slice, a last item and a recursive search. Click one to run it, then change it to fit your data.
+4. <strong>Read the matches</strong> — One match is shown as the value itself, several as a JSON array, with the number of matches above. If nothing matches, the page says so.
+5. <strong>Show the paths, then copy</strong> — "Show matched paths" lists each match with its exact path. Choose 2 spaces, 4 spaces or minified, then copy the result, copy only the paths, or download the JSON.
 
 ## Examples
 
-**Input:** \{"users":[\{"name":"Alice"\}]\}
+<strong>Input:</strong> $.users[0].name on \{"users":[\{"name":"Alice"\},\{"name":"Bob"\}]\}
 
-**Output:** Click "Alice" → JSONPath: $.users[0].name | JSON Pointer: /users/0/name
-
----
-
-**Input:** Click [3] on a 100-element array
-
-**Output:** $.items[3] | /items/3
+<strong>Output:</strong> "Alice"
 
 ---
 
-**Input:** Search "ERROR" in a log JSON
+<strong>Input:</strong> $..name on the same document, with "Show matched paths" on
 
-**Output:** Lists 24 paths matching $.logs[*].entries[*].level where the value equals "ERROR".
+<strong>Output:</strong> [\{"path":"$.users[0].name","value":"Alice"\},\{"path":"$.users[1].name","value":"Bob"\}]
+
+---
+
+<strong>Input:</strong> $.scores[-2:] on \{"scores":[7,9,4,8]\}
+
+<strong>Output:</strong> [4,8], the last two items of the array.
 
 ## Frequently asked questions
 
 <details>
-<summary>**What's the difference between JSONPath and JSON Pointer?**</summary>
+<summary><strong>What's the difference between JSONPath and JSON Pointer?</strong></summary>
 
-JSONPath ($.foo.bar[0]) is a query language with wildcards, filters, and recursion — used by jq and similar tools. JSON Pointer (/foo/bar/0) is RFC 6901, a simpler addressing scheme used by JSON Patch. Pick whichever your downstream tool expects.
-
-</details>
-
-<details>
-<summary>**Can JSONPath express things JSON Pointer can't?**</summary>
-
-Yes — JSONPath supports wildcards ($.users[*].name), filters ($.items[?(@.price &gt; 10)]), and recursive descent ($..name). JSON Pointer is exact-path only.
+JSONPath ($.foo.bar[0]) is a query language with wildcards, slices and recursion, so one expression can match many values. JSON Pointer (/foo/bar/0) is RFC 6901, a simpler way to name exactly one place, used by JSON Patch. This tool reads and writes JSONPath only.
 
 </details>
 
 <details>
-<summary>**How does it handle keys with dots or special characters?**</summary>
+<summary><strong>Can JSONPath express things JSON Pointer can't?</strong></summary>
 
-JSONPath bracket notation handles them: $["my.key"]. JSON Pointer escapes them: /my.key (dot in key) — RFC 6901 only escapes / (~1) and ~ (~0). The finder generates the correct escaping automatically.
+Yes. JSONPath has wildcards ($.users[*].name), recursive descent ($..name) and filters ($.items[?(@.price &gt; 10)]). This tool runs the first two but not filters. JSON Pointer is exact-path only.
 
 </details>
 
 <details>
-<summary>**Does it support nested arrays?**</summary>
+<summary><strong>How does it handle keys with dots or special characters?</strong></summary>
+
+Use bracket notation with quotes: $['my.key']. Dots, spaces and other characters inside the quotes are taken as part of the name. Paths listed by the tool are written that way whenever a key needs it.
+
+</details>
+
+<details>
+<summary><strong>Does it support nested arrays?</strong></summary>
 
 Yes — the path includes every index. $.matrix[0][2] for the element at row 0, column 2 of a 2D array.
 
 </details>
 
 <details>
-<summary>**Will it generate paths for nonexistent or null values?**</summary>
+<summary><strong>What happens with missing or null values?</strong></summary>
 
-It only shows paths for values that exist in the document. To express "the path I would use if this were here", build the path manually following the JSONPath/JSON Pointer rules.
+A key that exists with the value null is a match and shows null. A key that is not in the document gives no match, and the page suggests a recursive path such as $..key in case it sits at another level.
 
 </details>
 
 ## Tips
 
-- For jq queries, you usually want JSONPath syntax ($.foo.bar[0]).
-- For JSON Patch operations, you need JSON Pointer syntax (/foo/bar/0).
-- When exploring an unfamiliar API response, expand the tree fully and click around — fastest way to learn the shape.
-- For document-driven tests (like contract tests), grab paths to assertion targets via this tool rather than typing them manually.
+- jq has its own path syntax: $.users[0].name in JSONPath is .users[0].name in jq. Drop the $ before you paste a simple path there.
+- To click through a document and copy the path of any row, use the JSON Tree Viewer.
+- When exploring an unfamiliar API response, start with $.* to see the top-level values, then go one level deeper at a time.
+- For tests that check API responses, try the path to each value here rather than guessing it in the test file.
 
 ## Try it now
 
-Open JSON Path Finder at **[https://ztools.zaions.com/json-path-finder](https://ztools.zaions.com/json-path-finder)** to use the tool.
+Open JSON Path Finder at <strong>[https://ztools.zaions.com/json-path-finder](https://ztools.zaions.com/json-path-finder)</strong> to use the tool.
 
 [Open the tool ↗](https://ztools.zaions.com/json-path-finder)
 
 ---
 
-*Last updated: 2026-05-05 · Author: The ZTools team · [Edit this page on GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/docs/tools/data/json-path-finder.mdx)*
+<small>Last updated: 2026-12-26 · Author: The ZTools team · [Edit this page on GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/docs/tools/data/json-path-finder.mdx)</small>

@@ -10,15 +10,15 @@ keywords:
   - "object literal to json"
   - "js to json converter"
 last_update:
-  date: 2026-05-06
-  author: The ZTools team
+  date: 2026-12-26
+  author: "The ZTools team"
 ---
 
 import ToolCTA from '@site/src/components/ToolCTA';
 
 # JavaScript to JSON Converter
 
-A JS-to-JSON converter transforms JavaScript object literal syntax into strict JSON — quote keys with double quotes, replace single quotes with double quotes, remove trailing commas, strip comments, escape special characters. JS object literals are MORE lenient than JSON; JSON has strict rules. Pasted JS often comes from console output, code snippets, or hand-written config that won't parse as JSON. The ZTools JS to JSON Converter handles unquoted keys, single quotes, trailing commas, comments (// and /* */), undefined → null conversion, and emits standards-conformant JSON.
+A JS-to-JSON converter transforms JavaScript object literal syntax into strict JSON — quote keys with double quotes, replace single quotes with double quotes, remove trailing commas, strip comments, escape special characters. JS object literals are MORE lenient than JSON; JSON has strict rules. Pasted JS often comes from console output, code snippets, or hand-written config that won't parse as JSON. The ZTools JS to JSON Converter handles unquoted keys, single quotes, trailing commas, comments (// and /* */), undefined, NaN and Infinity (they become null), and hexadecimal, binary and underscore-separated numbers. Functions, dates and other things JSON can't hold stop the conversion, with the line and column of the problem.
 
 <ToolCTA href="https://ztools.zaions.com/js-to-json" toolName="JavaScript to JSON Converter" kind="browser" />
 
@@ -26,7 +26,7 @@ A JS-to-JSON converter transforms JavaScript object literal syntax into strict J
 
 ### Console output → API payload
 
-Copied a JS object from `console.log()`. Need to send via curl as JSON. Converter cleans up the syntax.
+Copied an object from the console and need to send it via curl as JSON. Paste it here and copy the strict version.
 
 ### Hand-written config to JSON
 
@@ -34,79 +34,79 @@ Wrote `\{name: "x", value: 42, // important\}` casually; need strict JSON for a 
 
 ### Migration from JS config to JSON
 
-Modernising a codebase: `config.js` exporting an object → `config.json`. Converter does the heavy lifting.
+`config.js` exporting an object → `config.json`. Paste only the part from `\{` to `\}`; `export default` and the final semicolon have to stay behind.
 
 ### Test fixtures
 
-JS tests use object literals; CI/external fixtures may want JSON. Quick conversion.
+JS tests use object literals; other languages and external tools want JSON. Convert the fixture and download it as converted.json.
 
 ## How it works
 
-1. **Paste JS object literal** — Anything that's a valid JS object expression. Wrapped in `\{...\}` or pasted from a `const x = \{...\}`.
-2. **Convert** — Tool parses with a permissive JS parser, then re-serialises as strict JSON.
-3. **Format options** — Pretty-print (2/4-space indent) or minified.
-4. **Validate** — Output verified as parseable by JSON.parse(); errors flagged.
-5. **Copy / download** — .json file or clipboard.
+1. <strong>Paste JS object literal</strong> — An object `\{...\}` or array `[...]`. Leave out `const x =` in front and the semicolon at the end.
+2. <strong>Convert</strong> — It parses as you type and writes the result as strict JSON.
+3. <strong>Format options</strong> — Under Advanced settings: 2 spaces, 4 spaces or tab, minified, and keys sorted alphabetically at every level.
+4. <strong>Read the notes</strong> — An error names the line and column. A note under the output lists what was changed to null.
+5. <strong>Copy / download</strong> — Clipboard, or a file named converted.json.
 
 ## Examples
 
-**Input:** `\{name: 'Alice', age: 30, // age in years\\n active: true,\}`
+<strong>Input:</strong> `\{name: 'Alice', age: 30, // age in years\\n active: true,\}`
 
-**Output:** `\{"name":"Alice","age":30,"active":true\}` — keys quoted, comments removed, trailing comma stripped.
-
----
-
-**Input:** `\{ undefined: undefined, fn: () =&gt; \{\} \}`
-
-**Output:** WARNING: undefined and functions stripped (JSON has no representation). Output: `\{\}`.
+<strong>Output:</strong> `\{"name":"Alice","age":30,"active":true\}` — keys quoted, comments removed, trailing comma stripped (shown minified).
 
 ---
 
-**Input:** Complex nested object
+<strong>Input:</strong> `\{ undefined: undefined, fn: () =&gt; \{\} \}`
 
-**Output:** Pretty-printed JSON with 2-space indent.
+<strong>Output:</strong> Error at line 1, column 29: a function has no JSON form. Take `fn` out and you get `\{"undefined": null\}`.
+
+---
+
+<strong>Input:</strong> `\{ color: 0xff, big: 1_000, rate: NaN \}`
+
+<strong>Output:</strong> `\{ "color": 255, "big": 1000, "rate": null \}`, with a note that NaN became null.
 
 ## Frequently asked questions
 
 <details>
-<summary>**What gets stripped?**</summary>
+<summary><strong>What happens to values JSON can't hold?</strong></summary>
 
-`undefined` (no JSON equivalent — becomes null or omitted), functions (no JSON equivalent), Symbols, and circular references. Tool warns when stripping.
+`undefined`, `NaN`, `Infinity` and empty array slots become null, and a note says so. Functions, `new` expressions, variables and template strings with `$\{...\}` stop the conversion with an error, so nothing disappears silently.
 
 </details>
 
 <details>
-<summary>**Are comments preserved?**</summary>
+<summary><strong>Are comments preserved?</strong></summary>
 
 No — JSON has no comment spec. Tool strips both // and /* */ comments. For "JSON with comments", use JSONC (used by VS Code config) — different format.
 
 </details>
 
 <details>
-<summary>**Trailing commas?**</summary>
+<summary><strong>Trailing commas?</strong></summary>
 
-Removed. JSON spec disallows. JS allows. Tool handles silently.
-
-</details>
-
-<details>
-<summary>**BigInt / Date / regex?**</summary>
-
-JSON doesn't support these natively. BigInt → string representation. Date → ISO string (recommended). Regex → /pattern/flags as string. Tool warns on conversion.
+Removed. The JSON spec doesn't allow them; JS does.
 
 </details>
 
 <details>
-<summary>**Can I round-trip JSON → JS → JSON?**</summary>
+<summary><strong>BigInt / Date / regex?</strong></summary>
 
-Yes — both directions are loss-less for plain objects. With BigInt/Date/etc., expect lossy conversion.
+Not accepted. `10n`, `new Date()` and `/regex/` each give an error with their position. Write them the way you want to store them, for example the date as an ISO 8601 string and the BigInt in quotes.
 
 </details>
 
 <details>
-<summary>**JSON5 support?**</summary>
+<summary><strong>Can I round-trip JSON → JS → JSON?</strong></summary>
 
-JSON5 (relaxed JSON) supports comments, trailing commas, single quotes. Use a dedicated JSON5 parser; this tool emits strict JSON.
+Yes, for plain objects. The JSON to JS converter adds `const data =` and a semicolon, so leave those out when you paste its result back here.
+
+</details>
+
+<details>
+<summary><strong>JSON5 support?</strong></summary>
+
+Most JSON5 works, because it uses the same relaxed rules: comments, trailing commas, single quotes, unquoted keys, hex numbers. The output is always strict JSON.
 
 </details>
 
@@ -115,15 +115,15 @@ JSON5 (relaxed JSON) supports comments, trailing commas, single quotes. Use a de
 - Strict JSON: double quotes only, no comments, no trailing commas, no functions, no undefined.
 - For configs that need comments, use JSONC (JSON with comments) or YAML, not JSON.
 - Always pretty-print for human-edited JSON; minify for over-the-wire / size.
-- Validate output by attempting `JSON.parse()` — if it throws, the converter missed something.
+- Turn on Sort keys before you compare two objects in a diff, so only real differences show.
 - For dates, use ISO 8601 strings — universally parseable across languages.
 
 ## Try it now
 
-Open JavaScript to JSON Converter at **[https://ztools.zaions.com/js-to-json](https://ztools.zaions.com/js-to-json)** to use the tool.
+Open JavaScript to JSON Converter at <strong>[https://ztools.zaions.com/js-to-json](https://ztools.zaions.com/js-to-json)</strong> to use the tool.
 
 [Open the tool ↗](https://ztools.zaions.com/js-to-json)
 
 ---
 
-*Last updated: 2026-05-06 · Author: The ZTools team · [Edit this page on GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/docs/tools/conversion/js-to-json.mdx)*
+<small>Last updated: 2026-12-26 · Author: The ZTools team · [Edit this page on GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/docs/tools/conversion/js-to-json.mdx)</small>

@@ -1,0 +1,132 @@
+---
+id: json-to-typescript
+title: "‏JSON سے TypeScript — ایک کلک میں انٹرفیس بنائیں"
+description: "کسی بھی JSON آبجیکٹ سے TypeScript انٹرفیس بنائیں۔ اندرونی قسمیں، اختیاری خانے، ایرے اور union پہچانتا ہے۔ API کا جواب پیسٹ کریں۔"
+sidebar_label: "JSON سے TypeScript"
+keywords:
+  - "json to typescript"
+  - "typescript interface generator"
+  - "json to ts"
+  - "generate typescript from json"
+  - "ts type generator"
+  - "json types"
+  - "free typescript generator"
+last_update:
+  date: 2026-12-26
+  author: "‏ZTools کی ٹیم"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# JSON سے TypeScript
+
+‏JSON سے TypeScript کنورٹر JSON کا نمونہ (عموماً API کا جواب) پڑھ کر اس سے ملتی TypeScript ‏`interface` لکھتا ہے، اور سادہ قدروں، ایرے، اندرونی آبجیکٹ اور ملتی جلتی مثالوں سے union کی قسمیں خود نکالتا ہے۔ ZTools کا یہ ٹول گہری تہوں والی ساخت، اختیاری خانے (جب ایرے کے کچھ آبجیکٹ میں کلید ہو اور کچھ میں نہیں) اور union (جب قدر کبھی اسٹرنگ ہو اور کبھی عدد) سنبھالتا ہے۔ نتیجہ سیدھا `.ts` فائل میں جا سکتا ہے۔
+
+<ToolCTA href="https://ztools.zaions.com/json-to-typescript" toolName="JSON سے TypeScript" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"ٹول null قدروں کا کیا کرتا ہے؟\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"جو خانہ کبھی کبھی null ہو اس سے T | null بنتا ہے۔ جو ہمیشہ null ہو اس سے صرف null، اس لیے ایسا نمونہ لیں جس میں اس کی کوئی قدر ہو۔\"}},{\"@type\":\"Question\",\"name\":\"ایرے میں union قسموں کا کیا؟\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"ایک ہی ایرے کے آبجیکٹ مل کر ایک قسم بنتے ہیں۔ [{type: \\\"a\\\", x: 1}, {type: \\\"b\\\", y: 2}] سے type: string ملتا ہے جس میں x اور y اختیاری ہیں، discriminated union نہیں؛ وہ چاہیے تو ہاتھ سے لکھیں۔ ملی جلی سادہ قدروں کا union بنتا ہے، یوں [1, \\\"a\\\"] سے (number | string)[] ملتا ہے۔\"}},{\"@type\":\"Question\",\"name\":\"کیا JSON Schema سے سیدھی قسمیں بنا سکتا ہوں؟\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"یہ ٹول نمونے کے ڈیٹا سے قسمیں نکالتا ہے۔ JSON Schema ہو تو npm پیکیج json-schema-to-typescript استعمال کریں۔\"}},{\"@type\":\"Question\",\"name\":\"کیا تاریخیں خود پہچانی جاتی ہیں؟\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"‏JSON میں تاریخ کی اپنی قسم نہیں — وہ اسٹرنگ کی صورت آتی ہیں۔ ٹول string لکھتا ہے۔ JSON.parse بھی اسٹرنگ ہی دیتا ہے، اس لیے Date صرف تب لکھیں جب آپ کا کوڈ پہلے قدر کو بدلتا ہو۔\"}},{\"@type\":\"Question\",\"name\":\"نتیجے میں `interface` آتا ہے یا `type`؟\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"شروع سے interface (آبجیکٹ کی شکل کے لیے بہتر، اور declaration merging چلتا ہے)۔ type پسند ہو تو ”نتیجے کا انداز“ میں ”ٹائپ کا متبادل نام“ چنیں۔ سب سے اوپر ایرے ہو تو ہمیشہ type بنتا ہے۔\"}},{\"@type\":\"Question\",\"name\":\"کیا بنی ہوئی قسمیں چلتے وقت کی ہر غلطی پکڑ لیں گی؟\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"یہ ایک نمونے سے نکلتی ہیں، اس لیے جو صورتیں نمونے میں نہیں (الگ شکل، اچانک null) وہ نہیں پکڑی جائیں گی۔ پروڈکشن کوڈ میں سرحد پر ہمیشہ zod یا io-ts سے جانچیں۔\"}}]}"}</script>
+</head>
+
+## استعمال کے مواقع
+
+### کسی اور کے API کے ساتھ type کی حفاظت لانا
+
+آپ ایسا REST API بلا رہے ہیں جس کا TypeScript SDK نہیں۔ جواب کا نمونہ پیسٹ کریں، انٹرفیس بنائیں، اور compiler اور ایڈیٹر دونوں کو خانوں کا پتا ہوگا — `response: any` ختم۔
+
+### ‏JSON کے آزمائشی ڈیٹا سے قسمیں بنانا
+
+آپ کا آزمائشی ڈیٹا JSON فائلوں میں ہے۔ انہیں TypeScript انٹرفیس میں بدلیں، پھر ٹیسٹ اور پروڈکشن کوڈ دونوں میں وہی قسمیں import کریں۔
+
+### ‏JavaScript کا کوڈ TypeScript میں لانا
+
+آہستہ آہستہ منتقلی کے دوران ڈیٹا کے نمونوں سے TypeScript انٹرفیس بنائیں اور ان سے وہ JS کوڈ type کریں جس میں پہلے قسمیں نہیں تھیں۔
+
+### ٹیم کے نئے لوگوں کے لیے ڈیٹا کی ساخت لکھنا
+
+ڈیٹا کی شکل کی سب سے درست دستاویز TypeScript انٹرفیس ہے۔ نمونے سے بنائیں، دستاویزات یا types کے module میں رکھیں، اور نئے ڈویلپر پوری ساخت ایک نظر میں دیکھ لیں گے۔
+
+## یہ کیسے کام کرتا ہے
+
+1. ‏<strong>ان پٹ کے خانے میں JSON کا نمونہ پیسٹ کریں</strong> — آبجیکٹ، ایرے یا ایک اکیلی قدر بھی۔ JSON درست ہونا چاہیے؛ نہ ہو تو پارسر کا پیغام دکھتا ہے۔ ٹول ساخت کی ہر تہہ میں اتر کر تمام اندرونی قسمیں نکالتا ہے۔
+2. ‏<strong>نام طے کریں</strong> — ”مرکزی قسم کا نام“ لکھیں (شروع میں `Root`)۔ اندرونی قسموں کا نام ان کی کلید سے بنتا ہے (`address` → `Address`)، اور فہرست کی چیزوں کو واحد نام ملتا ہے (`projects` → `Project`)۔
+3. ‏<strong>”انٹرفیس“ یا ”ٹائپ کا متبادل نام“ چنیں</strong> — نتیجہ لکھتے لکھتے بدلتا ہے۔ ”مزید سیٹنگز“ سے `export` ہٹایا جا سکتا ہے یا ہر property کو optional یا readonly بنایا جا سکتا ہے۔ اندرونی قسمیں ان قسموں سے پہلے لکھی جاتی ہیں جو انہیں استعمال کرتی ہیں۔
+4. ‏<strong>نتیجہ دیکھیں</strong> — قسمیں نتیجے کے خانے میں آتی ہیں۔ جو خانے کچھ چیزوں میں نہ ہوں ان پر `?` لگتا ہے؛ ملی جلی قدریں `string | number` لکھی جاتی ہیں۔
+5. ‏<strong>کاپی یا ڈاؤن لوڈ کریں</strong> — اسے اپنے پراجیکٹ میں پیسٹ کریں یا `types.ts` کے نام سے ڈاؤن لوڈ کریں۔
+
+## مثالیں
+
+<p><strong>ان پٹ:</strong> <bdi lang="en" dir="ltr" translate="no">{"{ \"name\": \"Ahsan\", \"age\": 32, \"tags\": [\"admin\", \"user\"] }"}</bdi></p>
+
+<strong>نتیجہ:</strong>
+
+<pre className="typedSample" lang="en" dir="ltr" translate="no">{"export interface Root {\n  name: string;\n  age: number;\n  tags: string[];\n}"}</pre>
+
+---
+
+<p><strong>ان پٹ:</strong> <bdi lang="en" dir="ltr" translate="no">{"[{ \"id\": 1, \"label\": \"a\" }, { \"id\": 2, \"label\": \"b\", \"extra\": true }]"}</bdi></p>
+
+<strong>نتیجہ:</strong>
+
+<pre className="typedSample" lang="en" dir="ltr" translate="no">{"export interface RootItem {\n  id: number;\n  label: string;\n  extra?: boolean;\n}\n\nexport type Root = RootItem[];"}</pre>
+
+## اکثر پوچھے جانے والے سوالات
+
+<details>
+<summary><strong>ٹول null قدروں کا کیا کرتا ہے؟</strong></summary>
+
+جو خانہ کبھی کبھی null ہو اس سے `T | null` بنتا ہے۔ جو ہمیشہ null ہو اس سے صرف `null`، اس لیے ایسا نمونہ لیں جس میں اس کی کوئی قدر ہو۔
+
+</details>
+
+<details>
+<summary><strong>ایرے میں union قسموں کا کیا؟</strong></summary>
+
+ایک ہی ایرے کے آبجیکٹ مل کر ایک قسم بنتے ہیں۔ `[\{type: "a", x: 1\}, \{type: "b", y: 2\}]` سے `type: string` ملتا ہے جس میں `x` اور `y` اختیاری ہیں، discriminated union نہیں؛ وہ چاہیے تو ہاتھ سے لکھیں۔ ملی جلی سادہ قدروں کا union بنتا ہے، یوں `[1, "a"]` سے `(number | string)[]` ملتا ہے۔
+
+</details>
+
+<details>
+<summary><strong>کیا JSON Schema سے سیدھی قسمیں بنا سکتا ہوں؟</strong></summary>
+
+یہ ٹول نمونے کے ڈیٹا سے قسمیں نکالتا ہے۔ JSON Schema ہو تو npm پیکیج `json-schema-to-typescript` استعمال کریں۔
+
+</details>
+
+<details>
+<summary><strong>کیا تاریخیں خود پہچانی جاتی ہیں؟</strong></summary>
+
+‏JSON میں تاریخ کی اپنی قسم نہیں — وہ اسٹرنگ کی صورت آتی ہیں۔ ٹول `string` لکھتا ہے۔ `JSON.parse` بھی اسٹرنگ ہی دیتا ہے، اس لیے `Date` صرف تب لکھیں جب آپ کا کوڈ پہلے قدر کو بدلتا ہو۔
+
+</details>
+
+<details>
+<summary><strong>نتیجے میں `interface` آتا ہے یا `type`؟</strong></summary>
+
+شروع سے `interface` (آبجیکٹ کی شکل کے لیے بہتر، اور declaration merging چلتا ہے)۔ `type` پسند ہو تو ”نتیجے کا انداز“ میں ”ٹائپ کا متبادل نام“ چنیں۔ سب سے اوپر ایرے ہو تو ہمیشہ `type` بنتا ہے۔
+
+</details>
+
+<details>
+<summary><strong>کیا بنی ہوئی قسمیں چلتے وقت کی ہر غلطی پکڑ لیں گی؟</strong></summary>
+
+یہ ایک نمونے سے نکلتی ہیں، اس لیے جو صورتیں نمونے میں نہیں (الگ شکل، اچانک null) وہ نہیں پکڑی جائیں گی۔ پروڈکشن کوڈ میں سرحد پر ہمیشہ `zod` یا `io-ts` سے جانچیں۔
+
+</details>
+
+## مشورے
+
+- ایسا نمونہ دیں جو اصل ڈیٹا کی نمائندگی کرے — چند الگ الگ ریکارڈ والی ایرے سب سے اچھی، کیونکہ جو خانے کچھ میں نہ ہوں وہ اختیاری نکلتے ہیں۔
+- بنانے کے بعد جہاں JSON کی `string` دراصل کوئی خاص قدر ہو وہاں `string` کی جگہ branded type یا literal union لگائیں۔
+- چلتے وقت کی جانچ کے لیے بنی ہوئی قسموں کے ساتھ `zod` کا schema رکھیں — صرف قسمیں چلتے پروگرام کو بگڑے ہوئے ان پٹ سے نہیں بچاتیں۔
+- ‏API بدلے تو دوبارہ بنائیں؛ نئے نتیجے کا پرانے سے فرق دیکھیں، توڑنے والی تبدیلیاں نظر آ جائیں گی۔
+
+## ابھی آزمائیں
+
+ٹول استعمال کرنے کے لیے <strong>[https://ztools.zaions.com/ur/json-to-typescript](https://ztools.zaions.com/ur/json-to-typescript)</strong> پر JSON سے TypeScript کھولیں۔
+
+[ٹول کھولیں ↗](https://ztools.zaions.com/ur/json-to-typescript)
+
+---
+
+<small>آخری اپ ڈیٹ: 2026-12-26 · تحریر: ‏ZTools کی ٹیم · [اس صفحے میں GitHub پر ترمیم کریں](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/ur/docusaurus-plugin-content-docs/current/tools/developer/json-to-typescript.mdx)</small>

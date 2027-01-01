@@ -1,7 +1,7 @@
 ---
 id: xlsx-to-csv
-title: "XLSX to CSV Converter — Excel to CSV, Every Sheet"
-description: "Convert Excel .xlsx files to CSV instantly. Multi-sheet handling, delimiter choice, encoding control. No upload — runs in browser. Free. One CSV for each sheet."
+title: "XLSX to CSV Converter — Excel to CSV, Sheet by Sheet"
+description: "Convert Excel .xlsx files to CSV in your browser, with no upload. Pick a sheet, choose the delimiter and line endings, and check the preview first."
 sidebar_label: "XLSX to CSV"
 keywords:
   - "xlsx to csv"
@@ -11,15 +11,15 @@ keywords:
   - "excel csv export"
   - "free xlsx converter"
 last_update:
-  date: 2026-05-05
-  author: The ZTools team
+  date: 2026-12-27
+  author: "The ZTools team"
 ---
 
 import ToolCTA from '@site/src/components/ToolCTA';
 
 # XLSX to CSV
 
-An XLSX to CSV converter reads Microsoft Excel .xlsx files and exports each worksheet as a CSV (comma-separated values) file — converting the structured spreadsheet (with formatting, formulas, and multiple sheets) into the lightweight, universally-readable plain-text format consumed by databases, scripting languages, and BI tools. The ZTools XLSX to CSV Converter runs entirely in your browser (no upload, no server roundtrip, your data stays private), handles multi-sheet workbooks (one CSV per sheet or merged), preserves formula results (not the formula text), supports custom delimiters and encoding (UTF-8 default, optional BOM for Excel re-opening), and handles dates and numbers correctly.
+An XLSX to CSV converter reads Microsoft Excel .xlsx files and exports a worksheet as a CSV (comma-separated values) file — converting the structured spreadsheet (with formatting, formulas, and multiple sheets) into the lightweight, universally-readable plain-text format consumed by databases, scripting languages, and BI tools. The ZTools XLSX to CSV Converter runs entirely in your browser with no upload. You pick one sheet at a time, see the CSV before you save it, and choose the delimiter and line endings. Formulas come out as their results, dates as 2026-05-05, and the file is UTF-8, with an optional BOM so Excel reads accents correctly.
 
 <ToolCTA href="https://ztools.zaions.com/tools/xlsx-to-csv" toolName="XLSX to CSV" kind="browser" />
 
@@ -35,7 +35,7 @@ Mac users with Numbers, Linux users with LibreOffice, scripts using Pandas — a
 
 ### Version-control friendly storage
 
-XLSX is binary and diffs poorly in Git. CSV is text and diffs cleanly. Convert before committing data files.
+XLSX is a zipped package and diffs poorly in Git. CSV is text and diffs cleanly. Convert before committing data files.
 
 ### Feeding data into scripts and pipelines
 
@@ -43,64 +43,64 @@ Python, Node, R, Bash — all parse CSV with one line. XLSX needs heavier librar
 
 ## How it works
 
-1. **Drop or select an .xlsx file** — File stays in your browser — no upload to any server. Multi-sheet workbooks supported.
-2. **Pick which sheet(s) to convert** — Convert only the active sheet, all sheets to one merged CSV (with sheet name as a column), or all sheets as separate CSV files in a zip.
-3. **Configure CSV options** — Delimiter (comma, tab, semicolon, pipe), quote character, encoding (UTF-8 with or without BOM), line endings (LF / CRLF).
-4. **Formula results are exported** — Cells with formulas export their computed value, not the formula text. Same as how Excel itself exports CSV.
-5. **Download** — Single CSV file or a zip if multiple sheets. The original XLSX is never modified.
+1. <strong>Drop or select an .xlsx file</strong> — One .xlsx file, up to 50 MB. It stays in your browser. Save older .xls or .ods files as .xlsx first.
+2. <strong>Pick the sheet</strong> — A workbook with several sheets opens on the first one, and a list lets you switch. Each sheet is its own CSV.
+3. <strong>Configure CSV options</strong> — Delimiter (comma, tab, semicolon, pipe), line endings (LF / CRLF) and an optional UTF-8 BOM. You can also skip blank rows, skip hidden rows and columns, and quote every field.
+4. <strong>Formula results are exported</strong> — Cells with formulas export their computed value, not the formula text. The value is the one Excel saved in the file; nothing is recalculated.
+5. <strong>Copy or download</strong> — You get one CSV. If the workbook has several sheets, the sheet name is added to the file name. The original XLSX is never modified.
 
 ## Examples
 
-**Input:** Single-sheet XLSX with 1,000 rows
+<strong>Input:</strong> Single-sheet XLSX with a header and 1,000 rows
 
-**Output:** CSV with 1,000 rows + 1 header row. Identical data, ready for database import.
-
----
-
-**Input:** Workbook with 5 sheets
-
-**Output:** Choice: 1 merged CSV (5,000 rows with a "sheet" column), or 5 CSV files in a zip.
+<strong>Output:</strong> CSV with 1,001 lines, one for each row, ready for database import.
 
 ---
 
-**Input:** Sheet with formulas (=A1+B1)
+<strong>Input:</strong> Workbook with 5 sheets
 
-**Output:** CSV exports the computed result (e.g., 30), not the formula text.
+<strong>Output:</strong> Pick a sheet and download it, five times for all five: report-Sales.csv, report-Costs.csv and so on.
+
+---
+
+<strong>Input:</strong> Sheet with formulas (=A1+B1)
+
+<strong>Output:</strong> CSV exports the computed result (e.g., 30), not the formula text.
 
 ## Frequently asked questions
 
 <details>
-<summary>**Will my data be uploaded to a server?**</summary>
+<summary><strong>Will my data be uploaded to a server?</strong></summary>
 
-No — the conversion runs entirely in your browser using a JavaScript XLSX library. Your file never leaves your device. Important for sensitive financials, HR data, and proprietary spreadsheets.
-
-</details>
-
-<details>
-<summary>**How are dates handled?**</summary>
-
-Excel stores dates as serial numbers (days since 1900-01-01). The converter recognizes date-formatted cells and exports them as ISO 8601 strings (2026-05-05). Custom date formats are preserved when possible.
+No — the conversion runs entirely in your browser using the ExcelJS library. Your file never leaves your device. Important for sensitive financials, HR data, and proprietary spreadsheets.
 
 </details>
 
 <details>
-<summary>**What about multi-sheet workbooks?**</summary>
+<summary><strong>How are dates handled?</strong></summary>
 
-Three options: (1) just the active sheet, (2) all sheets merged into one CSV with a "sheet name" column, (3) all sheets as separate CSV files in a zip download.
-
-</details>
-
-<details>
-<summary>**Does it handle merged cells, formatting, charts, and images?**</summary>
-
-Merged cells: the value goes into the top-left, others are blank. Formatting (colors, bold) is lost — CSV is plain text. Charts and images are dropped — they don't exist in CSV.
+Excel stores dates as serial numbers (days since 1900-01-01). The converter recognizes date-formatted cells and writes them as 2026-05-05, or 2026-05-05 14:30:00 when there is a time. The date format you chose in Excel is not kept.
 
 </details>
 
 <details>
-<summary>**Can it preserve UTF-8 special characters?**</summary>
+<summary><strong>What about multi-sheet workbooks?</strong></summary>
 
-Yes — the default encoding is UTF-8, which handles all Unicode characters. For Excel re-import, enable UTF-8 BOM so Excel correctly recognizes the encoding when opening the CSV.
+You convert one sheet at a time. Choose it in the Sheet list, copy or download the CSV, then choose the next. The file is read once, so switching is quick.
+
+</details>
+
+<details>
+<summary><strong>Does it handle merged cells, formatting, charts, and images?</strong></summary>
+
+Merged cells: the value goes into the first cell of the merged area and the others stay empty, as in Excel's own CSV. Formatting (colors, bold, currency signs) is lost — CSV is plain text. Charts and images are dropped — they don't exist in CSV.
+
+</details>
+
+<details>
+<summary><strong>Can it preserve UTF-8 special characters?</strong></summary>
+
+Yes — the default encoding is UTF-8, which handles all Unicode characters. To open the CSV in Excel, turn on "Add UTF-8 BOM" in Advanced settings so Excel correctly recognizes the encoding when opening the CSV.
 
 </details>
 
@@ -108,15 +108,15 @@ Yes — the default encoding is UTF-8, which handles all Unicode characters. For
 
 - For Excel users opening CSVs, include the UTF-8 BOM — without it, accented characters display as gibberish.
 - For data with embedded commas (addresses, descriptions), use semicolon or tab as delimiter — avoids heavy quoting.
-- Always preview the first 10 rows before downloading large files — catches mapping issues early.
-- For very large XLSX files (&gt;100k rows), convert in chunks if your browser slows down.
+- Read the preview before you download. It shows the first 60 lines, enough to catch a wrong sheet or delimiter.
+- If a very large workbook is over 50 MB, delete the sheets you don't need in a copy and convert that.
 
 ## Try it now
 
-Open XLSX to CSV at **[https://ztools.zaions.com/tools/xlsx-to-csv](https://ztools.zaions.com/tools/xlsx-to-csv)** to use the tool.
+Open XLSX to CSV at <strong>[https://ztools.zaions.com/tools/xlsx-to-csv](https://ztools.zaions.com/tools/xlsx-to-csv)</strong> to use the tool.
 
 [Open the tool ↗](https://ztools.zaions.com/tools/xlsx-to-csv)
 
 ---
 
-*Last updated: 2026-05-05 · Author: The ZTools team · [Edit this page on GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/docs/tools/conversion/xlsx-to-csv.mdx)*
+<small>Last updated: 2026-12-27 · Author: The ZTools team · [Edit this page on GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/docs/tools/conversion/xlsx-to-csv.mdx)</small>

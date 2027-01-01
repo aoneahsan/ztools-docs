@@ -1,0 +1,127 @@
+---
+id: json-path-finder
+title: "JSON パス検索 — 自分の JSON で JSONPath のクエリを試す"
+description: "JSONPath の式を入力すると、JSON の中の一致する値がすべて表示されます。ワイルドカード、スライス、再帰的な検索に対応し、それぞれの正確なパスも並べます。"
+sidebar_label: "JSON パス検索"
+keywords:
+  - "json path finder"
+  - "jsonpath tester"
+  - "jsonpath expression"
+  - "jsonpath query"
+  - "json path online"
+  - "free json path tool"
+  - "jsonpath wildcard"
+last_update:
+  date: 2026-12-26
+  author: "ZTools チーム"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# JSON パス検索
+
+JSON パス検索は、$.users[0].name のようなパスの式で、JSON 文書から値を取り出します。スクロールし、配列の番号を数え、入れ子のキーをたどる必要はありません。ZTools の「JSON パス検索」では、片側に JSON を貼り付け、その上に JSONPath を入力すると、一致する値が入力に合わせて表示されます。プロパティ名、角括弧の書き方、前からと後ろからの番号、スライス、ワイルドカード、複数の指定、再帰的な検索に対応します。「一致したパスを表示」をオンにすると、どの値にも、そこにたどり着く正確なパスが付きます。
+
+<ToolCTA href="https://ztools.zaions.com/json-path-finder" toolName="JSON パス検索" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"JSONPath と JSON Pointer は、どう違いますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"JSONPath（$.foo.bar[0]）は、ワイルドカード、スライス、再帰のある問い合わせ言語で、1 つの式が多くの値に一致することがあります。JSON Pointer（/foo/bar/0）は RFC 6901 で定められた、ちょうど 1 か所を指すための簡単な書き方で、JSON Patch で使われます。このツールが読み書きするのは JSONPath だけです。\"}},{\"@type\":\"Question\",\"name\":\"JSON Pointer では表せないことを、JSONPath で表せますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"はい。JSONPath には、ワイルドカード（$.users[*].name）、再帰的な検索（$..name）、フィルター（$.items[?(@.price > 10)]）があります。このツールは最初の 2 つを実行しますが、フィルターには対応していません。JSON Pointer は正確なパスだけです。\"}},{\"@type\":\"Question\",\"name\":\"ドットや特殊な文字を含むキーは、どう扱いますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"角括弧と引用符を使ってください：$['my.key']。引用符の中のドット、スペースなどの文字は、名前の一部として扱われます。ツールが並べるパスも、キーに必要な場合はこの書き方になります。\"}},{\"@type\":\"Question\",\"name\":\"入れ子の配列に対応していますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"はい、パスにはすべての番号が入ります。2 次元配列の行 0、列 2 の要素は $.matrix[0][2] です。\"}},{\"@type\":\"Question\",\"name\":\"値がない場合や null の場合は、どうなりますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"キーがあって値が null なら一致とみなし、null を表示します。文書にないキーなら一致せず、別の階層にある場合に備えて $..key のような再帰的なパスを提案します。\"}}]}"}</script>
+</head>
+
+## 使いどころ
+
+### コードに入れる前に JSONPath のクエリを試す
+
+入れ子の深い API レスポンスから user.profile.email を取り出したいなら、実際のレスポンスに対してパスを入力しましょう。スクリプトに貼り付ける前に、値が返るかどうかがすぐにわかります。
+
+### あるキーが現れる場所をすべて見つける
+
+長い JSON のログで $..error と入力すると、どの深さにあっても、そのキーの値がすべて得られます。「一致したパスを表示」をオンにすれば、それぞれの場所もわかります。
+
+### 一覧から 1 つのフィールドを取り出す
+
+$.customers[*].name は、オブジェクトの配列を、名前だけの単純な JSON 配列に変えます。コピーするか、JSON ファイルとしてダウンロードして、次の作業に使ってください。
+
+### 入れ子の API レスポンスを文書にする
+
+意味のある値のパスを並べて、API レスポンスを文書にしましょう。ある枝を検索し、「パスをコピー」を使って、一覧をドキュメントに貼り付けます。
+
+## 仕組み
+
+1. <strong>JSON を貼り付ける</strong>：まず JSON を確かめ、形式が正しくなければ、結果の代わりにエラーメッセージを表示します。「サンプルを読み込む」で、小さな書店の文書とパスが入ります。
+2. <strong>パスを入力する</strong>：文書全体を表す $ から始め、名前と番号を加えます：$.store.books[0].title。$ は省略でき、パスが空ならすべてが返ります。
+3. <strong>または、例から始める</strong>：検索欄の下に、1 つの値、スライス、最後の項目、再帰的な検索まで、11 のパスの例が並びます。クリックして実行し、自分のデータに合わせて書き換えてください。
+4. <strong>一致したものを読む</strong>：1 つなら値そのもの、複数なら JSON 配列で表示され、上に一致した数が出ます。何も一致しなければ、そのように表示されます。
+5. <strong>パスを表示してコピーする</strong>：「一致したパスを表示」は、それぞれの一致を正確なパスと一緒に並べます。スペース 2 個、4 個、圧縮から選び、結果をコピーするか、パスだけをコピーするか、JSON をダウンロードしてください。
+
+## 例
+
+<p><strong>入力：</strong> <bdi lang="en" dir="ltr" translate="no">{"$.users[0].name on {\"users\":[{\"name\":\"Alice\"},{\"name\":\"Bob\"}]}"}</bdi></p>
+
+<p><strong>出力：</strong> <bdi lang="en" dir="ltr" translate="no">{"\"Alice\""}</bdi></p>
+
+---
+
+<p><strong>入力：</strong> <bdi lang="en" dir="ltr" translate="no">{"$..name on the same document, with \"Show matched paths\" on"}</bdi></p>
+
+<p><strong>出力：</strong> <bdi lang="en" dir="ltr" translate="no">{"[{\"path\":\"$.users[0].name\",\"value\":\"Alice\"},{\"path\":\"$.users[1].name\",\"value\":\"Bob\"}]"}</bdi></p>
+
+---
+
+<p><strong>入力：</strong> <bdi lang="en" dir="ltr" translate="no">{"$.scores[-2:] on {\"scores\":[7,9,4,8]}"}</bdi></p>
+
+<p><strong>出力：</strong> <bdi lang="en" dir="ltr" translate="no">{"[4,8], the last two items of the array."}</bdi></p>
+
+## よくある質問
+
+<details>
+<summary><strong>JSONPath と JSON Pointer は、どう違いますか？</strong></summary>
+
+JSONPath（$.foo.bar[0]）は、ワイルドカード、スライス、再帰のある問い合わせ言語で、1 つの式が多くの値に一致することがあります。JSON Pointer（/foo/bar/0）は RFC 6901 で定められた、ちょうど 1 か所を指すための簡単な書き方で、JSON Patch で使われます。このツールが読み書きするのは JSONPath だけです。
+
+</details>
+
+<details>
+<summary><strong>JSON Pointer では表せないことを、JSONPath で表せますか？</strong></summary>
+
+はい。JSONPath には、ワイルドカード（$.users[*].name）、再帰的な検索（$..name）、フィルター（$.items[?(@.price &gt; 10)]）があります。このツールは最初の 2 つを実行しますが、フィルターには対応していません。JSON Pointer は正確なパスだけです。
+
+</details>
+
+<details>
+<summary><strong>ドットや特殊な文字を含むキーは、どう扱いますか？</strong></summary>
+
+角括弧と引用符を使ってください：$['my.key']。引用符の中のドット、スペースなどの文字は、名前の一部として扱われます。ツールが並べるパスも、キーに必要な場合はこの書き方になります。
+
+</details>
+
+<details>
+<summary><strong>入れ子の配列に対応していますか？</strong></summary>
+
+はい、パスにはすべての番号が入ります。2 次元配列の行 0、列 2 の要素は $.matrix[0][2] です。
+
+</details>
+
+<details>
+<summary><strong>値がない場合や null の場合は、どうなりますか？</strong></summary>
+
+キーがあって値が null なら一致とみなし、null を表示します。文書にないキーなら一致せず、別の階層にある場合に備えて $..key のような再帰的なパスを提案します。
+
+</details>
+
+## ヒント
+
+- jq には独自のパスの書き方があります。JSONPath の $.users[0].name は、jq では .users[0].name です。簡単なパスを貼り付ける前に、$ を取ってください。
+- 文書をクリックしながらたどり、好きな行のパスをコピーするには、「JSON ツリービューアー」を使いましょう。
+- なじみのない API レスポンスを調べるときは、$.* から始めて最上位の値を見てから、1 段ずつ深く進みましょう。
+- API レスポンスを確かめるテストでは、テストファイルで推測せず、それぞれの値のパスをここで試しましょう。
+
+## 今すぐ試す
+
+<strong>[https://ztools.zaions.com/ja/json-path-finder](https://ztools.zaions.com/ja/json-path-finder)</strong>でJSON パス検索を開いて使います。
+
+[ツールを開く ↗](https://ztools.zaions.com/ja/json-path-finder)
+
+---
+
+<small>最終更新：2026-12-26 · 執筆：ZTools チーム · [このページを GitHub で編集](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/ja/docusaurus-plugin-content-docs/current/tools/data/json-path-finder.mdx)</small>

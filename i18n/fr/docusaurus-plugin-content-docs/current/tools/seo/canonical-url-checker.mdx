@@ -1,0 +1,127 @@
+---
+id: canonical-url-checker
+title: "Vérificateur d’URL canonique : absente, double ou fausse"
+description: "Vérifiez la balise canonique d’une page : absente, en double, relative, HTTP, dans le body, avec requête ou fragment, ou différente de og:url et de la page."
+sidebar_label: "Vérificateur d’URL canonique"
+keywords:
+  - "canonical url checker"
+  - "canonical tag checker"
+  - "rel canonical validator"
+  - "canonical tag test"
+  - "canonical seo"
+  - "free canonical tool"
+last_update:
+  date: 2026-12-26
+  author: "L’équipe ZTools"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# Vérificateur d’URL canonique
+
+Un vérificateur d’URL canonique lit le `&lt;link rel="canonical"&gt;` d’une page et vous dit s’il est bien réglé. Le Vérificateur d’URL canonique de ZTools travaille sur du HTML que vous collez ou sur une URL publique qu’il récupère une fois que vous êtes connecté. Il cherche une canonique absente ou répétée, une adresse vide ou relative, du HTTP au lieu de HTTPS, une balise placée dans le body, des chaînes de requête et des fragments, et il compare la canonique à `og:url` et à l’adresse de la page elle-même. Il ne lit que le HTML : il n’ouvre pas la cible de la canonique et ne regarde pas les en-têtes HTTP.
+
+<ToolCTA href="https://ztools.zaions.com/canonical-url-checker" toolName="Vérificateur d’URL canonique" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"Chaque page doit-elle avoir une canonique autoréférente ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"C’est une bonne pratique : même une page unique gagne à en avoir une, car elle évite que des doublons à paramètres (?utm_source=...) soient traités comme des pages à part.\"}},{\"@type\":\"Question\",\"name\":\"Qu’est-ce qu’une « chaîne de canoniques » et pourquoi l’éviter ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"C’est quand la page A désigne B, et que B désigne C. Les moteurs reçoivent des consignes contradictoires, et Google peut choisir sa propre canonique. Cet outil lit une page à la fois ; pour suivre une chaîne, vérifiez A, puis l’adresse qu’elle nomme.\"}},{\"@type\":\"Question\",\"name\":\"La canonique peut-elle désigner un autre domaine ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Oui : les canoniques entre domaines sont valides et servent à la syndication de contenu (la source d’origine se désigne elle-même ; le site qui reprend désigne l’original). Si vous ne faites pas de syndication, c’est sans doute un défaut. Le vérificateur montre les deux adresses quand la canonique diffère de la page, mais ne juge pas le domaine.\"}},{\"@type\":\"Question\",\"name\":\"Pourquoi Google ignorerait-il ma canonique ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Raisons courantes : elle désigne une redirection ou une 404, une chaîne de canoniques (A→B→C), des signaux contradictoires (la canonique dit X, mais le sitemap et les liens internes mènent à Y), ou un écart de qualité (la page désignée est bien plus faible que la source).\"}},{\"@type\":\"Question\",\"name\":\"URL absolue ou relative pour la canonique ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Toujours absolue. Google accepte les deux selon la spécification, mais recommande l’absolue, car un chemin relatif devient faux dès que la page est aussi servie depuis un domaine de préproduction ou en HTTP.\"}},{\"@type\":\"Question\",\"name\":\"Comment canonical et `noindex` se combinent-ils ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Ce sont deux signaux différents. canonical dit « indexez ce contenu sous l’URL X ». noindex dit « n’indexez pas du tout ». Ne mettez pas les deux sur la même page : ils se contredisent ; choisissez.\"}}]}"}</script>
+</head>
+
+## Cas d’utilisation
+
+### Vérifier les canoniques d’un site avant un grand chantier SEO
+
+Prenez 10 à 20 pages représentatives. Vérifiez que chacune a une canonique autoréférente (ou une canonique voulue vers la page principale). Vous repérez ainsi un framework qui écrit la mauvaise canonique partout.
+
+### Comprendre pourquoi une page manque à l’index
+
+Une page a disparu de Google ? Regardez sa canonique : souvent, elle désigne une autre page que Google a indexée à la place. Le contrôle « Autoréférente » montre les deux adresses quand elles diffèrent.
+
+### Vérifier les canoniques des URL paginées, filtrées ou triées
+
+Les variantes triées et filtrées (`?sort=newest`, `?color=red`) devraient en général désigner l’URL principale, alors que Google conseille de donner à chaque page d’une liste paginée (`?page=2`) sa propre canonique. Passez-en plusieurs dans le vérificateur pour vous en assurer.
+
+### Confirmer qu’une migration HTTPS n’a pas laissé de canoniques en HTTP
+
+Après un passage en HTTPS, chaque page HTTP doit rediriger vers HTTPS ET la canonique de chaque page HTTPS doit être l’URL HTTPS (pas HTTP). Le vérificateur avertit dès qu’une canonique est encore en HTTP.
+
+## Comment ça marche
+
+1. <strong>Collez du HTML ou récupérez une URL</strong> : Collez la source de la page, ou saisissez une adresse publique. La récupération passe par notre serveur et demande une connexion gratuite.
+2. <strong>Ajoutez l’adresse de la page si vous avez collé</strong> : Dans les paramètres avancés, saisissez l’URL de la page pour que l’outil puisse résoudre une canonique relative et vérifier qu’elle désigne bien la page. Une page récupérée remplit ce champ toute seule.
+3. <strong>La balise canonique est contrôlée</strong> : Y en a-t-il exactement une, a-t-elle une adresse, est-elle absolue, en HTTPS, dans le `&lt;head&gt;`, et sans chaîne de requête ni fragment `#` ?
+4. <strong>Elle est comparée à og:url et à la page</strong> : Une différence avec `og:url` est un avertissement. Une canonique qui désigne une autre page est affichée comme une information, car cela peut être voulu. Même une barre oblique finale est signalée.
+5. <strong>Lisez les notes et copiez le rapport</strong> : Chaque contrôle a une phrase qui dit ce qui ne va pas et quoi faire. S’il n’y a pas de canonique mais une `og:url`, cette adresse vous est proposée comme point de départ.
+
+## Exemples
+
+<p><strong>Saisie :</strong> <bdi lang="en" dir="ltr" translate="no">{"Fetched page https://example.com/blog/post with a canonical and og:url of the same address"}</bdi></p>
+
+<p><strong>Résultat :</strong> <bdi lang="en" dir="ltr" translate="no">{"8 passed, 0 failed, 0 warnings: one canonical, absolute, HTTPS, in the head, matches og:url, self-referencing, no query string."}</bdi></p>
+
+---
+
+<p><strong>Saisie :</strong> <bdi lang="en" dir="ltr" translate="no">{"Fetched page https://example.com/page?utm_source=email, canonical and og:url https://example.com/page"}</bdi></p>
+
+<p><strong>Résultat :</strong> <bdi lang="en" dir="ltr" translate="no">{"7 passed, 0 failed, 0 warnings. Self-referencing shows as information: the canonical points to a different URL than this page, which is right for a tracking link."}</bdi></p>
+
+## Questions fréquentes
+
+<details>
+<summary><strong>Chaque page doit-elle avoir une canonique autoréférente ?</strong></summary>
+
+C’est une bonne pratique : même une page unique gagne à en avoir une, car elle évite que des doublons à paramètres (`?utm_source=...`) soient traités comme des pages à part.
+
+</details>
+
+<details>
+<summary><strong>Qu’est-ce qu’une « chaîne de canoniques » et pourquoi l’éviter ?</strong></summary>
+
+C’est quand la page A désigne B, et que B désigne C. Les moteurs reçoivent des consignes contradictoires, et Google peut choisir sa propre canonique. Cet outil lit une page à la fois ; pour suivre une chaîne, vérifiez A, puis l’adresse qu’elle nomme.
+
+</details>
+
+<details>
+<summary><strong>La canonique peut-elle désigner un autre domaine ?</strong></summary>
+
+Oui : les canoniques entre domaines sont valides et servent à la syndication de contenu (la source d’origine se désigne elle-même ; le site qui reprend désigne l’original). Si vous ne faites pas de syndication, c’est sans doute un défaut. Le vérificateur montre les deux adresses quand la canonique diffère de la page, mais ne juge pas le domaine.
+
+</details>
+
+<details>
+<summary><strong>Pourquoi Google ignorerait-il ma canonique ?</strong></summary>
+
+Raisons courantes : elle désigne une redirection ou une 404, une chaîne de canoniques (A→B→C), des signaux contradictoires (la canonique dit X, mais le sitemap et les liens internes mènent à Y), ou un écart de qualité (la page désignée est bien plus faible que la source).
+
+</details>
+
+<details>
+<summary><strong>URL absolue ou relative pour la canonique ?</strong></summary>
+
+Toujours absolue. Google accepte les deux selon la spécification, mais recommande l’absolue, car un chemin relatif devient faux dès que la page est aussi servie depuis un domaine de préproduction ou en HTTP.
+
+</details>
+
+<details>
+<summary><strong>Comment canonical et `noindex` se combinent-ils ?</strong></summary>
+
+Ce sont deux signaux différents. `canonical` dit « indexez ce contenu sous l’URL X ». `noindex` dit « n’indexez pas du tout ». Ne mettez pas les deux sur la même page : ils se contredisent ; choisissez.
+
+</details>
+
+## Astuces
+
+- Écrivez par défaut une canonique absolue et autoréférente sur chaque page.
+- Pour les paramètres d’URL, faites pointer toutes les variantes vers l’URL propre.
+- Après un changement de modèle dans le CMS, prenez 10 à 20 URL pour vérifier que les canoniques sortent toujours correctement.
+- Pour une migration HTTPS, faites de l’audit des canoniques une tâche à part, après la migration.
+
+## Essayer maintenant
+
+Ouvrez Vérificateur d’URL canonique sur <strong>[https://ztools.zaions.com/fr/canonical-url-checker](https://ztools.zaions.com/fr/canonical-url-checker)</strong> pour utiliser l’outil.
+
+[Ouvrir l’outil ↗](https://ztools.zaions.com/fr/canonical-url-checker)
+
+---
+
+<small>Dernière mise à jour : 2026-12-26 · Auteur : L’équipe ZTools · [Modifier cette page sur GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/fr/docusaurus-plugin-content-docs/current/tools/seo/canonical-url-checker.mdx)</small>

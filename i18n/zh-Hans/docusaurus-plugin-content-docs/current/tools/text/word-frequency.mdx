@@ -1,0 +1,127 @@
+---
+id: word-frequency
+title: "词频计数：找出使用最多的词"
+description: "分析任意文本，找出出现最多的词。可过滤停用词，显示百分比，导出 CSV。去掉常用词，就能看出文本在讲什么。"
+sidebar_label: "词频计数"
+keywords:
+  - "word frequency counter"
+  - "word frequency analyzer"
+  - "most common words"
+  - "keyword density"
+  - "word count analyzer"
+  - "text analysis"
+  - "free word frequency tool"
+last_update:
+  date: 2026-12-27
+  author: "ZTools 团队"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# 词频计数
+
+词频计数工具分析一段文本，列出每个不同的词及其出现次数，从多到少排列，适合检查关键词、分析内容、了解用词和准备翻译。ZTools 词频计数默认忽略大小写，可以去掉常见的英语停用词（the、a、and、of……），让有实际含义的词排到前面，还会计算百分比，并把结果导出为 CSV，供你在电子表格中进一步分析。
+
+<ToolCTA href="https://ztools.zaions.com/word-frequency" toolName="词频计数" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"什么是停用词，应该过滤吗？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"停用词是非常常见的功能词（the、of、and、is、to），看不出文本在讲什么。做关键词研究和检查主题时请去掉。如果关注文风，或想要占全文的百分比，就保留。\"}},{\"@type\":\"Question\",\"name\":\"“running”“ran”和“runs”怎样处理？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"默认视为不同的词。要按词元归组（全部算作“run”），需要 NLTK 或 spaCy 之类的词形还原工具，这超出了词频计数的范围。\"}},{\"@type\":\"Question\",\"name\":\"能分析 HTML 或 Markdown 吗？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"能。HTML 标签会略去，所以“div”和“href”不会计入。标签之间的内容都会计入，包括脚本和样式，所以粘贴可读的正文，列表还是更干净。# 和 * 等 Markdown 符号会跳过。\"}},{\"@type\":\"Question\",\"name\":\"关键词密度怎样计算？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"该词次数 ÷ 计入的总词数 × 100。所以在 1,500 词的文章中出现 15 次的“product”是 1%。如果去掉停用词或短词，它们也不计入总数，所有百分比都会上升。Google 没有公布理想的密度。\"}},{\"@type\":\"Question\",\"name\":\"词的顺序有影响吗？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"没有，计数与顺序无关。同样的词，不管出现在哪里，词频表都一样。\"}}]}"}</script>
+</head>
+
+## 适用场景
+
+### 检查 SEO 关键词密度
+
+粘贴文章草稿，看看哪些词出现最多。你会知道目标关键词到底有没有出现，以及是否重复得太多，读起来像在堆砌。
+
+### 语言学习者的词汇分析
+
+阅读一章之前先粘贴进来，选择“前 250”，学习你不认识的词。出现最多的词占任何文本的很大比例，所以最值得先学。
+
+### 内容审查和编辑
+
+一篇长文滥用“however”和“moreover”。词频计数会让这些口头禅现形，编辑就能让行文更有变化。
+
+### 建立翻译记忆库和术语表
+
+粘贴源文本，打开“忽略常见停用词”，选择“前 500”，下载 CSV。以这个列表为起点，在翻译开始之前商定术语表，非常合适。
+
+## 工作原理
+
+1. <strong>粘贴文本</strong>：文章、文字记录、评价、书的章节都可以。结果边输入边更新。
+2. <strong>设置词的统计方式</strong>：在“高级设置”中：“区分大小写”（关），“最小词长”（1 到 12），以及“去除词内标点”，它会把“don't”算作“dont”。词前后的逗号和句点从不计入。
+3. <strong>开关停用词过滤</strong>：“忽略常见停用词”会去掉 112 个常见英语词（the、of、and、is），让有含义的词排在前面。没有其他语言的列表。
+4. <strong>查看词频表</strong>：每行有词、次数、百分比和一个条形。可显示前 10、25、50、100、250、500 个或所有词，按次数或 A–Z 排列。页面只绘制前 500 个，CSV 包含你选择的全部。
+5. <strong>导出为 CSV</strong>：CSV 按钮会下载 word-frequency.csv，可用于 Excel、R 或 Python。列为：排名、词、次数、百分比。
+
+## 示例
+
+<p><strong>输入：</strong> <bdi lang="en" dir="ltr" translate="no">{"\"the cat sat on the mat. the cat slept.\""}</bdi></p>
+
+<p><strong>输出：</strong> <bdi lang="en" dir="ltr" translate="no">{"the (3), cat (2), mat (1), on (1), sat (1), slept (1)"}</bdi></p>
+
+---
+
+<p><strong>输入：</strong> <bdi lang="en" dir="ltr" translate="no">{"Article with stopwords filtered"}</bdi></p>
+
+<p><strong>输出：</strong> <bdi lang="en" dir="ltr" translate="no">{"product (15), feature (12), customer (10), value (8) — content words ready for SEO review."}</bdi></p>
+
+---
+
+<p><strong>输入：</strong> <bdi lang="en" dir="ltr" translate="no">{"Novel chapter (5,000 words)"}</bdi></p>
+
+<p><strong>输出：</strong> <bdi lang="en" dir="ltr" translate="no">{"Top 10 words shown. Stopwords filtered. Reveals the chapter's thematic vocabulary."}</bdi></p>
+
+## 常见问题
+
+<details>
+<summary><strong>什么是停用词，应该过滤吗？</strong></summary>
+
+停用词是非常常见的功能词（the、of、and、is、to），看不出文本在讲什么。做关键词研究和检查主题时请去掉。如果关注文风，或想要占全文的百分比，就保留。
+
+</details>
+
+<details>
+<summary><strong>“running”“ran”和“runs”怎样处理？</strong></summary>
+
+默认视为不同的词。要按词元归组（全部算作“run”），需要 NLTK 或 spaCy 之类的词形还原工具，这超出了词频计数的范围。
+
+</details>
+
+<details>
+<summary><strong>能分析 HTML 或 Markdown 吗？</strong></summary>
+
+能。HTML 标签会略去，所以“div”和“href”不会计入。标签之间的内容都会计入，包括脚本和样式，所以粘贴可读的正文，列表还是更干净。# 和 * 等 Markdown 符号会跳过。
+
+</details>
+
+<details>
+<summary><strong>关键词密度怎样计算？</strong></summary>
+
+该词次数 ÷ 计入的总词数 × 100。所以在 1,500 词的文章中出现 15 次的“product”是 1%。如果去掉停用词或短词，它们也不计入总数，所有百分比都会上升。Google 没有公布理想的密度。
+
+</details>
+
+<details>
+<summary><strong>词的顺序有影响吗？</strong></summary>
+
+没有，计数与顺序无关。同样的词，不管出现在哪里，词频表都一样。
+
+</details>
+
+## 技巧
+
+- 审查 SEO 内容时，先过滤停用词，让关键词浮现出来。再不过滤地运行一次，找出文风上的口头禅。
+- 不要为了某个密度目标而写作。用列表找出你无意中重复的词，再把那一段读出声来。
+- 分析文章时，过滤掉少于 3 个字符的词，它们大多是停用词或冠词。
+- 比较各稿的词频表，跟踪内容在修改中怎样变化。
+
+## 立即试用
+
+前往 <strong>[https://ztools.zaions.com/zh-Hans/word-frequency](https://ztools.zaions.com/zh-Hans/word-frequency)</strong> 打开并使用“词频计数”。
+
+[打开工具 ↗](https://ztools.zaions.com/zh-Hans/word-frequency)
+
+---
+
+<small>最近更新：2026-12-27 · 作者：ZTools 团队 · [在 GitHub 上编辑此页](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/zh-Hans/docusaurus-plugin-content-docs/current/tools/text/word-frequency.mdx)</small>

@@ -1,0 +1,117 @@
+---
+id: utf8-validator
+title: "Validateur UTF-8 : contrôler un encodage, gratuit"
+description: "Validez l’encodage UTF-8 d’un texte, d’un hex ou d’octets échappés. Repérez séquences non valides et BOM, et voyez l’octet exact qui casse tout, avec la raison."
+sidebar_label: "Validateur UTF-8"
+keywords:
+  - "utf-8 validator online"
+  - "check utf8 encoding"
+  - "detect mojibake"
+  - "utf8 byte validator"
+  - "utf-8 bom check"
+last_update:
+  date: 2026-12-26
+  author: "L’équipe ZTools"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# Validateur UTF-8
+
+UTF-8 est l’encodage de texte dominant du web moderne : compatible avec l’ASCII, il couvre tous les caractères Unicode, avec une largeur variable (de 1 à 4 octets par point de code). Des octets lus avec le mauvais encodage deviennent du « mojibake » (texte brouillé), et un UTF-8 non valide provoque de vraies erreurs dans les analyseurs stricts (Python, Rust, analyseurs JSON). Le Validateur UTF-8 de ZTools contrôle les séquences UTF-8 d’un texte, d’octets hex ou d’octets échappés comme \\xC3\\xA9. Il montre le premier octet non valide, dit pourquoi, et détecte une marque d’ordre des octets.
+
+<ToolCTA href="https://ztools.zaions.com/utf8-validator" toolName="Validateur UTF-8" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"Qu’est-ce qu’un mojibake ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Un texte brouillé parce que l’encodage et le décodage ne s’accordent pas. « Ã© » est ce que donnent les deux octets UTF-8 de « é » lus en Latin-1. La vue des octets vous aide à voir ce qui s’est passé.\"}},{\"@type\":\"Question\",\"name\":\"Le BOM : faut-il le garder ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"En UTF-8, il est facultatif, et la plupart des analyseurs modernes l’acceptent. Pas tous : Python le garde dans le nom de la première colonne d’un CSV, sauf si vous ouvrez le fichier en utf-8-sig. Dans le doute, retirez-le.\"}},{\"@type\":\"Question\",\"name\":\"Qu’est-ce qu’un encodage trop long ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Écrire un caractère sur plus d’octets que nécessaire, par exemple « / » (0x2F) en C0 AF. D’anciens décodeurs l’acceptaient, ce qui permettait à des attaquants de contourner des contrôles de chemin. La norme l’interdit, et le validateur le signale.\"}},{\"@type\":\"Question\",\"name\":\"Et la confidentialité ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Tout se fait dans le navigateur.\"}}]}"}</script>
+</head>
+
+## Cas d’utilisation
+
+### Déboguer un mojibake dans un texte récupéré
+
+Le texte montre « Ã© » au lieu de « é ». Collez-le et la vue des octets donne C3 83 C2 A9 : de l’UTF-8 valide, mais encodé deux fois, car é seul s’écrit C3 A9.
+
+### Contrôler les octets d’un import raté
+
+Un import s’arrête sur un mauvais caractère. Copiez les octets voisins depuis un lecteur hexadécimal, choisissez Hex, et voyez lequel enfreint la règle.
+
+### Chercher un BOM (marque d’ordre des octets)
+
+Certains outils ajoutent un BOM UTF-8 (0xEF 0xBB 0xBF). La plupart des analyseurs l’acceptent ; certains calent. Le validateur dit s’il y en a un.
+
+### Vérifier si des octets sont du texte
+
+Du binaire au hasard passe rarement pour de l’UTF-8 valide. Collez-en un morceau en hex : une erreur près du début suggère que ce n’est pas du texte UTF-8.
+
+## Comment ça marche
+
+1. <strong>Saisissez du texte ou des octets</strong> : Le texte est le choix par défaut. Pour des octets, choisissez Hex ou \\xNN sous « Lire l’entrée comme », dans « Paramètres avancés », ou cliquez sur un exemple.
+2. <strong>La validation</strong> : L’outil parcourt les octets. Règles UTF-8 : ASCII (0xxxxxxx), 2 octets (110xxxxx 10xxxxxx), 3 octets, 4 octets. Chaque octet de continuation commence par 10.
+3. <strong>Les problèmes signalés</strong> : Octets de tête non valides, octets de continuation manquants ou faux, encodages trop longs, substituts, et valeurs au-delà de U+10FFFF.
+4. <strong>Lisez le résultat</strong> : Valide : le nombre d’octets et de points de code, plus les 48 premiers caractères avec leurs octets. Non valide : la position de l’octet et la raison. « Copier le rapport » donne un résumé en texte.
+
+## Exemples
+
+<p><strong>Saisie :</strong> <bdi lang="en" dir="ltr" translate="no">{"Hex \"C3 A9\" (é in UTF-8)"}</bdi></p>
+
+<p><strong>Résultat :</strong> <bdi lang="en" dir="ltr" translate="no">{"Valid. 2 bytes, 1 code point: \"é\" (U+00E9)."}</bdi></p>
+
+---
+
+<p><strong>Saisie :</strong> <bdi lang="en" dir="ltr" translate="no">{"Hex \"E9\" (é in Latin-1)"}</bdi></p>
+
+<p><strong>Résultat :</strong> <bdi lang="en" dir="ltr" translate="no">{"Invalid UTF-8: E9 starts a 3-byte sequence, and the input ends before the other two bytes. A lone E9 often means Latin-1 / Windows-1252."}</bdi></p>
+
+---
+
+<p><strong>Saisie :</strong> <bdi lang="en" dir="ltr" translate="no">{"Hex \"EF BB BF E2 9C 93\""}</bdi></p>
+
+<p><strong>Résultat :</strong> <bdi lang="en" dir="ltr" translate="no">{"Valid UTF-8 with BOM (EF BB BF) prefix. The breakdown shows the BOM, then \"✓\"."}</bdi></p>
+
+## Questions fréquentes
+
+<details>
+<summary><strong>Qu’est-ce qu’un mojibake ?</strong></summary>
+
+Un texte brouillé parce que l’encodage et le décodage ne s’accordent pas. « Ã© » est ce que donnent les deux octets UTF-8 de « é » lus en Latin-1. La vue des octets vous aide à voir ce qui s’est passé.
+
+</details>
+
+<details>
+<summary><strong>Le BOM : faut-il le garder ?</strong></summary>
+
+En UTF-8, il est facultatif, et la plupart des analyseurs modernes l’acceptent. Pas tous : Python le garde dans le nom de la première colonne d’un CSV, sauf si vous ouvrez le fichier en utf-8-sig. Dans le doute, retirez-le.
+
+</details>
+
+<details>
+<summary><strong>Qu’est-ce qu’un encodage trop long ?</strong></summary>
+
+Écrire un caractère sur plus d’octets que nécessaire, par exemple « / » (0x2F) en C0 AF. D’anciens décodeurs l’acceptaient, ce qui permettait à des attaquants de contourner des contrôles de chemin. La norme l’interdit, et le validateur le signale.
+
+</details>
+
+<details>
+<summary><strong>Et la confidentialité ?</strong></summary>
+
+Tout se fait dans le navigateur.
+
+</details>
+
+## Astuces
+
+- Pour déboguer un mojibake, la chaîne est en général : encodage source → décodé à tort comme X → réencodé en Y. Comparer les octets à ceux du bon caractère montre l’étape fautive.
+- Retirez toujours le BOM quand vous mettez bout à bout des fichiers UTF-8 : au milieu d’un fichier, il reste comme un caractère invisible.
+- Pour les envois d’utilisateurs, validez avant de traiter. Refusez l’UTF-8 non valide dès l’entrée, pas au fond de la chaîne de traitement.
+- Pour un aller-retour sûr, prenez un décodeur UTF-8 strict (ni formes trop longues, ni substituts), comme l’exige la RFC 3629.
+
+## Essayer maintenant
+
+Ouvrez Validateur UTF-8 sur <strong>[https://ztools.zaions.com/fr/utf8-validator](https://ztools.zaions.com/fr/utf8-validator)</strong> pour utiliser l’outil.
+
+[Ouvrir l’outil ↗](https://ztools.zaions.com/fr/utf8-validator)
+
+---
+
+<small>Dernière mise à jour : 2026-12-26 · Auteur : L’équipe ZTools · [Modifier cette page sur GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/fr/docusaurus-plugin-content-docs/current/tools/encoding/utf8-validator.mdx)</small>

@@ -1,0 +1,134 @@
+---
+id: url-extractor
+title: "مستخرج الروابط: استخرج كل الروابط من نص أو HTML"
+description: "استخرج كل رابط (http وhttps وftp والنطاقات المجردة) من نص أو HTML. أزل المكرر، وصفِّ حسب البروتوكول، ثم انسخ القائمة أو احفظها CSV."
+sidebar_label: "مستخرج الروابط"
+keywords:
+  - "url extractor"
+  - "extract links from text"
+  - "link extractor"
+  - "free url extractor"
+  - "pull urls from html"
+  - "url scraper"
+last_update:
+  date: 2026-12-26
+  author: "فريق ZTools"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# مستخرج الروابط
+
+يفحص مستخرج الروابط نصًا أو HTML ويخرج كل روابط الويب وFTP فيه، في قائمة نظيفة بلا مكرر، جاهزة لفحص الروابط أو الأرشفة أو اختبار إعادة التوجيه أو دراسة المنافسين. يعمل مستخرج الروابط من ZTools كله في المتصفح: يتعرف على الروابط المجردة وعلى وسوم HTML من نوع &lt;a href="…"&gt;‎، ويزيل المكرر تمامًا دون نظر إلى حالة الأحرف، ويصدّر نصًا عاديًا أو JSON أو CSV مع نطاق كل رابط.
+
+<ToolCTA href="https://ztools.zaions.com/url-extractor" toolName="مستخرج الروابط" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"هل يجد النطاقات المجردة دون بروتوكول؟\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"نعم، إذا كان امتدادها شائعًا مثل ‎.com أو ‎.org أو ‎.io أو ‎.co.uk، ويُضاف https://‎ في أولها. وتُستبعد أسماء الملفات مثل README.md وجزء النطاق من عناوين البريد. أما الامتدادات الأقل شيوعًا فتحتاج إلى بروتوكول أو www.‎ ليُعثر عليها.\"}},{\"@type\":\"Question\",\"name\":\"كيف تُعامل معاملات التتبع؟\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"تبقى كما هي: يُدرج الرابط كما كُتب تمامًا، فالصفحة نفسها بقيمتي utm_source مختلفتين تُحسب مرتين. فعّل «الروابط ذات معاملات الاستعلام فقط» لتجد هذه الروابط بسرعة.\"}},{\"@type\":\"Question\",\"name\":\"هل يُرفع النص؟\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"لا، كل شيء داخل المتصفح.\"}},{\"@type\":\"Question\",\"name\":\"هل يمكنني الاستخراج من رابط مباشر؟\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"لا، يقرأ المستخرج النص الملصق. وللاستخراج من صفحة حية احفظ HTML الصفحة والصقه.\"}},{\"@type\":\"Question\",\"name\":\"هل يسرد روابط mailto:‎ وtel:‎؟\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"لا، روابط الويب وFTP فقط. استخدم «مستخرج عناوين البريد» للعناوين و«مستخرج أرقام الهواتف» للأرقام.\"}},{\"@type\":\"Question\",\"name\":\"كيف أرتّب حسب تكرار النطاق؟\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"في تصدير CSV عمود للنطاق، فعُدّ به أو رتّب حسبه في جدول بيانات لتجد أكثر المواقع ورودًا.\"}}]}"}</script>
+</head>
+
+## حالات الاستخدام
+
+### فحص روابط مقال طويل
+
+الصق HTML أو markdown الكامل لمقال منشور، فيسرد المستخرج كل رابط خارج منه. ثم مرّرها على «فاحص الروابط بالجملة» لتلتقط أخطاء 404 قبل القرّاء.
+
+### جمع قائمة روابط خلفية
+
+موضوع في منتدى أو صفحة تعليقات أو دليل مواقع فيه إحالات كثيرة. استخرجها لبحث SEO أو للتواصل مع الشركاء.
+
+### أرشفة مراجع البحث
+
+محادثة بريد طويلة فيها روابط متناثرة. استخرج مرة واحدة فتحصل على قائمة قراءة بدل البحث في الردود المقتبسة.
+
+### تنظيف markdown وتحويله إلى روابط عادية
+
+حوّل خليطًا من [text\]\(url) والروابط المجردة إلى قائمة واحدة موحّدة لنقلها إلى صيغة أخرى.
+
+## طريقة العمل
+
+1. <strong>الصق المصدر</strong> — نص عادي أو HTML أو markdown أو JSON أو ملف نصي حتى 15 MB. يُقرأ النص مرة واحدة، فلا يُحسب رابط مرتين.
+2. <strong>مطابقة أنماط الروابط</strong> — يطابق روابط http://‎ وhttps://‎ وftp://‎ مع المنفذ والمسار والاستعلام والجزء، والعناوين التي تبدأ بـ www.‎، والنطاقات المجردة ذات الامتداد الشائع. وتُقص علامات الترقيم والأقواس الملتصقة بالنهاية.
+3. <strong>نظّف (اختياري)</strong> — مفاتيح في «إعدادات متقدمة» ترقّي http إلى https، أو تُبقي الروابط ذات معاملات الاستعلام فقط، أو تستبعد روابط الصور، أو ترتب أبجديًا، أو تعرض بروتوكولًا واحدًا فقط.
+4. <strong>انظر إلى الأجزاء</strong> — يعرض كل رابط اسم مضيفه (sub.example.com) وبروتوكوله وهل فيه استعلام أو جزء. ويظهر عدد النطاقات المختلفة فوق القائمة.
+5. <strong>التصدير</strong> — قائمة عادية أو JSON، أو CSV فيه الرابط والنطاق والبروتوكول وهل فيه معاملات أو جزء.
+
+## أمثلة
+
+<p><strong>الإدخال:</strong> <bdi lang="en" dir="ltr" translate="no">{"\"See https://a.com and visit b.com/page or read www.c.org/article\""}</bdi></p>
+
+<p><strong>الناتج:</strong> <bdi lang="en" dir="ltr" translate="no">{"3 URLs: https://a.com, https://b.com/page, https://www.c.org/article (https:// is added where there was no scheme)."}</bdi></p>
+
+---
+
+<p><strong>الإدخال:</strong> <bdi lang="en" dir="ltr" translate="no">{"Markdown: \"[click](https://x.com) or https://y.com\""}</bdi></p>
+
+<p><strong>الناتج:</strong> <bdi lang="en" dir="ltr" translate="no">{"https://x.com, https://y.com."}</bdi></p>
+
+---
+
+<p><strong>الإدخال:</strong> <bdi lang="en" dir="ltr" translate="no">{"HTML: <a href=\"https://a.com\">a</a> + plain \"see https://a.com\""}</bdi></p>
+
+<p><strong>الناتج:</strong> <bdi lang="en" dir="ltr" translate="no">{"https://a.com (deduplicated)."}</bdi></p>
+
+## الأسئلة الشائعة
+
+<details>
+<summary><strong>هل يجد النطاقات المجردة دون بروتوكول؟</strong></summary>
+
+نعم، إذا كان امتدادها شائعًا مثل ‎.com أو ‎.org أو ‎.io أو ‎.co.uk، ويُضاف https://‎ في أولها. وتُستبعد أسماء الملفات مثل README.md وجزء النطاق من عناوين البريد. أما الامتدادات الأقل شيوعًا فتحتاج إلى بروتوكول أو www.‎ ليُعثر عليها.
+
+</details>
+
+<details>
+<summary><strong>كيف تُعامل معاملات التتبع؟</strong></summary>
+
+تبقى كما هي: يُدرج الرابط كما كُتب تمامًا، فالصفحة نفسها بقيمتي utm_source مختلفتين تُحسب مرتين. فعّل «الروابط ذات معاملات الاستعلام فقط» لتجد هذه الروابط بسرعة.
+
+</details>
+
+<details>
+<summary><strong>هل يُرفع النص؟</strong></summary>
+
+لا، كل شيء داخل المتصفح.
+
+</details>
+
+<details>
+<summary><strong>هل يمكنني الاستخراج من رابط مباشر؟</strong></summary>
+
+لا، يقرأ المستخرج النص الملصق. وللاستخراج من صفحة حية احفظ HTML الصفحة والصقه.
+
+</details>
+
+<details>
+<summary><strong>هل يسرد روابط mailto:‎ وtel:‎؟</strong></summary>
+
+لا، روابط الويب وFTP فقط. استخدم «مستخرج عناوين البريد» للعناوين و«مستخرج أرقام الهواتف» للأرقام.
+
+</details>
+
+<details>
+<summary><strong>كيف أرتّب حسب تكرار النطاق؟</strong></summary>
+
+في تصدير CSV عمود للنطاق، فعُدّ به أو رتّب حسبه في جدول بيانات لتجد أكثر المواقع ورودًا.
+
+</details>
+
+## نصائح
+
+- مرّر القائمة على فاحص روابط قبل النشر، فالرابط الميت يكلفك ثقة القارئ.
+- الروابط التي لا تختلف إلا بشرطة مائلة في آخرها أو بمعامل UTM تبقى منفصلة، فادمجها بنفسك قبل الأرشفة.
+- لدراسة المنافسين استخرج الروابط من مقالاتهم وابحث عن المواقع التي تتكرر فيها.
+- عند الاستخراج من المنتديات أزل المكرر قبل الفتح، فكثير من المواضيع يقتبس الرابط نفسه مرارًا.
+- استخدمه مع «مستخرج النطاقات» حين تحتاج إلى كل موقع مرة واحدة فقط.
+
+## جرّبها الآن
+
+افتح «مستخرج الروابط» على <strong>[https://ztools.zaions.com/ar/url-extractor](https://ztools.zaions.com/ar/url-extractor)</strong> لاستخدام الأداة.
+
+[فتح الأداة ↗](https://ztools.zaions.com/ar/url-extractor)
+
+---
+
+<small>آخر تحديث: 2026-12-26 · الكاتب: فريق ZTools · [تعديل هذه الصفحة على GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/ar/docusaurus-plugin-content-docs/current/tools/extractor/url-extractor.mdx)</small>

@@ -1,0 +1,136 @@
+---
+id: image-metadata-viewer
+title: "画像メタデータの表示と削除 — EXIF、GPS、IPTC"
+description: "JPG、PNG、WebP、HEIC に含まれる EXIF、GPS、IPTC、XMP のデータを読み取り、そのメタデータを取り除いたクリーンなコピーをダウンロードできます。ブラウザー内で動作し、アップロードはありません。"
+sidebar_label: "画像メタデータの表示と削除"
+keywords:
+  - "image metadata viewer"
+  - "exif viewer"
+  - "remove exif data"
+  - "strip gps from photo"
+  - "exif remover online"
+  - "iptc xmp viewer"
+  - "photo metadata"
+  - "clear image metadata"
+last_update:
+  date: 2026-12-27
+  author: "ZTools チーム"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# 画像メタデータの表示と削除
+
+写真には、目に見えない EXIF、IPTC、XMP、GPS のデータが埋め込まれています。カメラのメーカーと機種、レンズ、露出、ISO、撮影した正確な日時、向き、編集ソフト、そして多くの場合、正確な GPS の座標です。画像メタデータビューアーは、これを読み取り、わかりやすく分けて表示します。このツールは、メタデータを取り除くこともできます。画像をキャンバスに描き直してエンコードし直すので、ダウンロードしたコピーには埋め込みのタグが残りません。処理はすべて、exifr ライブラリと Canvas API を使ってブラウザー内で行います。写真がサーバーにアップロードされることはないので、人に見せたくない画像にも安心して使えます。共有する前に写真から何がわかるかを確かめたり、公開する画像から位置情報やカメラのデータを取り除いたりするのに使いましょう。
+
+<ToolCTA href="https://ztools.zaions.com/image-metadata-viewer" toolName="画像メタデータの表示と削除" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"写真がどこかにアップロードされますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"いいえ。画像は、Canvas API と exifr ライブラリを使って、すべてブラウザー内で読み取り、解析します。サーバーには何も送らないので、個人的な写真や人に見せたくない写真にも安心して使えます。\"}},{\"@type\":\"Question\",\"name\":\"メタデータを取り除くと、画像は変わりますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"ピクセルをエンコードし直します。PNG なら圧縮による劣化はありませんが、ブラウザーがまず 8 ビットの sRGB で画像を描くため、広色域や 16 ビットの画像は変換されます。JPEG か WebP を選ぶと圧縮し直します。高い品質なら見た目ではほぼわかりませんが、データが完全に同じにはなりません。このことは、ダウンロードの前に画面で示します。\"}},{\"@type\":\"Question\",\"name\":\"どんなメタデータを表示できますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"EXIF（カメラ、レンズ、露出、ISO、向き、日付）、GPS の座標と高度、IPTC（キャプション、クレジット）、XMP（編集の履歴）、ICC カラープロファイルの名前です。読みやすい欄に分け、残りは「その他のメタデータ」に入れます。メーカーノート、ユーザーコメント、埋め込みのサムネイルは読み取りません。\"}},{\"@type\":\"Question\",\"name\":\"画像にメタデータが表示されないのはなぜですか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"多くのアプリ（SNS、メッセージアプリ、デザインツール）は、書き出しやアップロードのときにメタデータを取り除きます。スクリーンショットにも、カメラのデータはありません。このツールは JPG、PNG、WebP、HEIC、TIFF のタグを読み取ります。GIF など開けない形式の場合は、ファイルを読み取れないと表示します。\"}},{\"@type\":\"Question\",\"name\":\"iPhone の HEIC の写真も読み取れますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"はい。exifr は、JPEG、PNG、WebP、TIFF と同じように、HEIC/HEIF からも EXIF と GPS を読み取ります。クリーンなコピーを作るには、その写真を表示できるブラウザーが必要です。Safari は HEIC を開けますが、ほかのブラウザーのほとんどは開けず、その場合はボタンが使えません。先に写真を JPG で保存してください。\"}},{\"@type\":\"Question\",\"name\":\"元のファイルからもメタデータが取り除かれますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"いいえ。元のファイルは変わりません。「クリーンなコピーをダウンロード」は、メタデータのない新しいファイルを作ります。元のファイルは、データが入ったまま手元に残ります。\"}}]}"}</script>
+</head>
+
+## 使いどころ
+
+### 投稿する前に、写真から何がわかるかを確かめる
+
+旅行の写真を掲示板やフリマの出品に載せる前に、ここで開き、自宅やホテルの場所がわかる GPS の座標が埋め込まれていないかを確かめましょう。スマートフォンは、カメラに位置情報の利用を許可していると、写真に場所を記録します。ここでは正確な緯度と経度が地図のリンク付きで表示されるので、先に取り除くかどうかを決められます。
+
+### 公開する画像から位置情報とカメラのデータを取り除く
+
+商品や暮らしの写真を公開するブロガーやショップの運営者は、EXIF、GPS、IPTC をすべて取り除いたクリーンなコピーをダウンロードできます。カメラのシリアル番号、編集の履歴、撮影場所を、競合や自動収集のプログラムに読まれずに済みます。パソコン用のソフトを入れる必要もありません。
+
+### 写真の撮影日と機種を確かめる
+
+写真が実際にいつ、何で撮られたのかを確かめたいとき（保険の請求、フリマでのトラブル、記録の保存など）は、「日付」と「カメラ」の欄で、撮影日時、メーカーと機種、レンズがわかります。メタデータは書き換えられるので、証拠ではなく手がかりとして扱ってください。
+
+### 画像の書き出し工程を点検する
+
+開発者やデザイナーは、書き出した JPG や PNG を 1 枚ずつ開き、ビルドの工程でメタデータが本当に取り除かれたか（または、カラープロファイルが残っているか）を確かめられます。設定を間違えた書き出しが、カメラのシリアル番号や GPS を気づかないうちに本番環境へ出してしまうのを防げます。
+
+## 仕組み
+
+1. <strong>画像を選ぶ</strong>：30 MB までの JPG、PNG、WebP、HEIC、TIFF をドロップするか、選びます。ファイルはオブジェクト URL としてデバイス内で読み取り、外には出ません。
+2. <strong>ブラウザー内でメタデータを解析する</strong>：exifr ライブラリ（必要になったときに読み込みます）が、EXIF、IPTC、XMP、ICC、GPS の各ブロックを解析し、サーバーに接続せずに元のタグを取り出します。
+3. <strong>分類されたレポートを読む</strong>：タグは「カメラ」「露出」「位置情報」「日付」「画像」に分かれ、そのほかに読み取れたタグは「その他のメタデータ」に入ります。メーカーノートと埋め込みのサムネイルは表示しません。GPS の座標には、OpenStreetMap のリンクが付きます。
+4. <strong>クリーンなコピーをダウンロードする（任意）</strong>：「クリーンなコピーをダウンロード」を押すと、すべてのメタデータを取り除いて画像をエンコードし直します。形式は、はじめは読み込んだ画像と同じで、JPEG と WebP の品質は 92% です。「詳細設定」で変えられ、画質を落としたくないなら、可逆圧縮の PNG を選びます。
+5. <strong>レポートをコピーする</strong>：整ったテキストのレポートか、「詳細設定」にある元の JSON をコピーして、問い合わせの票、出品ページ、保存用の記録に貼り付けられます。
+
+## 例
+
+<p><strong>入力：</strong> <bdi lang="en" dir="ltr" translate="no">{"A phone photo taken with location services on"}</bdi></p>
+
+<p><strong>出力：</strong> <bdi lang="en" dir="ltr" translate="no">{"Make: Apple · Model: iPhone 15 Pro · Shutter: 1/120 s · Aperture: ƒ/1.8 · ISO: ISO 400 · Coordinates: 48.858300, 2.294500 (map link) · Taken: 5/2/2026, 2:31:00 PM."}</bdi></p>
+
+---
+
+<p><strong>入力：</strong> <bdi lang="en" dir="ltr" translate="no">{"A PNG exported from a design tool"}</bdi></p>
+
+<p><strong>出力：</strong> <bdi lang="en" dir="ltr" translate="no">{"Image: Dimensions 1200 × 800 px. Other metadata: BitDepth, ColorType, Compression, Filter and Interlace. No Camera, Location or Dates section."}</bdi></p>
+
+---
+
+<p><strong>入力：</strong> <bdi lang="en" dir="ltr" translate="no">{"photo.jpg, format set to PNG → Download clean copy"}</bdi></p>
+
+<p><strong>出力：</strong> <bdi lang="en" dir="ltr" translate="no">{"clean-photo.png: the same picture with zero EXIF/IPTC/XMP/GPS tags."}</bdi></p>
+
+## よくある質問
+
+<details>
+<summary><strong>写真がどこかにアップロードされますか？</strong></summary>
+
+いいえ。画像は、Canvas API と exifr ライブラリを使って、すべてブラウザー内で読み取り、解析します。サーバーには何も送らないので、個人的な写真や人に見せたくない写真にも安心して使えます。
+
+</details>
+
+<details>
+<summary><strong>メタデータを取り除くと、画像は変わりますか？</strong></summary>
+
+ピクセルをエンコードし直します。PNG なら圧縮による劣化はありませんが、ブラウザーがまず 8 ビットの sRGB で画像を描くため、広色域や 16 ビットの画像は変換されます。JPEG か WebP を選ぶと圧縮し直します。高い品質なら見た目ではほぼわかりませんが、データが完全に同じにはなりません。このことは、ダウンロードの前に画面で示します。
+
+</details>
+
+<details>
+<summary><strong>どんなメタデータを表示できますか？</strong></summary>
+
+EXIF（カメラ、レンズ、露出、ISO、向き、日付）、GPS の座標と高度、IPTC（キャプション、クレジット）、XMP（編集の履歴）、ICC カラープロファイルの名前です。読みやすい欄に分け、残りは「その他のメタデータ」に入れます。メーカーノート、ユーザーコメント、埋め込みのサムネイルは読み取りません。
+
+</details>
+
+<details>
+<summary><strong>画像にメタデータが表示されないのはなぜですか？</strong></summary>
+
+多くのアプリ（SNS、メッセージアプリ、デザインツール）は、書き出しやアップロードのときにメタデータを取り除きます。スクリーンショットにも、カメラのデータはありません。このツールは JPG、PNG、WebP、HEIC、TIFF のタグを読み取ります。GIF など開けない形式の場合は、ファイルを読み取れないと表示します。
+
+</details>
+
+<details>
+<summary><strong>iPhone の HEIC の写真も読み取れますか？</strong></summary>
+
+はい。exifr は、JPEG、PNG、WebP、TIFF と同じように、HEIC/HEIF からも EXIF と GPS を読み取ります。クリーンなコピーを作るには、その写真を表示できるブラウザーが必要です。Safari は HEIC を開けますが、ほかのブラウザーのほとんどは開けず、その場合はボタンが使えません。先に写真を JPG で保存してください。
+
+</details>
+
+<details>
+<summary><strong>元のファイルからもメタデータが取り除かれますか？</strong></summary>
+
+いいえ。元のファイルは変わりません。「クリーンなコピーをダウンロード」は、メタデータのない新しいファイルを作ります。元のファイルは、データが入ったまま手元に残ります。
+
+</details>
+
+## ヒント
+
+- 写真を公開する前に、必ず「位置情報」の欄を確かめましょう。カメラに位置情報の利用を許可していると、スマートフォンは撮るたびに場所を記録します。
+- もう一度圧縮したくないときは、クリーンなコピーに PNG を使いましょう。JPEG や WebP は、ファイルの大きさが問題になるときだけにします。
+- 「詳細設定」にある元の JSON は、タグの正確な値を不具合の報告や記録に貼り付けたいときに使いましょう。
+- 書き出したファイルに、取り除いたメタデータは戻せません。後で EXIF が必要になりそうなら、元のファイルを残しておきましょう。
+- 写真のスクリーンショットを撮っても、カメラと GPS のデータは残りません。ただ、このツールなら解像度がそのまま保たれます。
+
+## 今すぐ試す
+
+<strong>[https://ztools.zaions.com/ja/image-metadata-viewer](https://ztools.zaions.com/ja/image-metadata-viewer)</strong>で画像メタデータの表示と削除を開いて使います。
+
+[ツールを開く ↗](https://ztools.zaions.com/ja/image-metadata-viewer)
+
+---
+
+<small>最終更新：2026-12-27 · 執筆：ZTools チーム · [このページを GitHub で編集](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/ja/docusaurus-plugin-content-docs/current/tools/image/image-metadata-viewer.mdx)</small>

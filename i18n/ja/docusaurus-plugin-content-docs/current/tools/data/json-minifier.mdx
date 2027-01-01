@@ -1,0 +1,132 @@
+---
+id: json-minifier
+title: "JSON 圧縮 — 空白を取り除き、ペイロードを小さくする"
+description: "空白、改行、字下げを取り除き、JSON を有効なまま最小の形に圧縮します。何バイト減ったかも表示。ブラウザー内で動作します。"
+sidebar_label: "JSON 圧縮"
+keywords:
+  - "json minifier"
+  - "minify json online"
+  - "json compressor"
+  - "json size reducer"
+  - "compact json"
+  - "json whitespace remover"
+  - "json strip whitespace"
+  - "free json minifier"
+  - "json minify tool"
+last_update:
+  date: 2026-12-27
+  author: "ZTools チーム"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# JSON 圧縮
+
+JSON の圧縮とは、データを変えずに、省いてもよい空白（スペース、タブ、改行、字下げ）を JSON からすべて取り除くことです。ZTools の JSON 圧縮は、ブラウザー標準の `JSON.parse` で入力を解析し、字下げなしの `JSON.stringify(value)` で書き直すので、出力は有効な JSON 1 行になります。圧縮前と圧縮後のサイズ、減った割合も表示します。入れ子が深く、字下げが広いほど減らせる量が増え、ネットワークで送る量も、データベースやキャッシュに保存する量も少なくなります。
+
+<ToolCTA href="https://ztools.zaions.com/json-minifier" toolName="JSON 圧縮" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"圧縮すると JSON の意味は変わりますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"いいえ。取り除くのはトークンの間の空白だけです。文字列の中のテキストも、配列の順序もそのままです。数値も書いたとおりに残ります。古いブラウザーでは 2^53 を超える整数が丸められることがあり、その場合はツールが警告します。ただし、JavaScript の JSON の読み方による変化が 2 つあります。同じキーが繰り返されていれば最後の値だけが残り、整数のキーは先頭に移ります。\"}},{\"@type\":\"Question\",\"name\":\"圧縮すると、JSON はどれくらい小さくなりますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"字下げと入れ子によるので、実際に貼り付けて、出力の上の割合を見てください。階層ごとに字下げが増えるため、入れ子の深い構造ほど効果があります。もともと詰めて書かれた JSON（1 行で、余分な空白なし）は、ほとんど変わりません。\"}},{\"@type\":\"Question\",\"name\":\"圧縮した JSON は、人には読みにくいですか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"はい。もともと人が読むためのものではありません。デバッグするときは、圧縮した JSON を JSON フォーマッターに貼り付ければ、すぐに整形できます。本番の送信には圧縮したものを使い、手元で見るときに必要に応じて整形してください。\"}},{\"@type\":\"Question\",\"name\":\"アプリの中で JSON を圧縮すべきですか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"ネットワークで送る JSON なら、はい。JavaScript では、字下げなしの JSON.stringify(value) がすでに圧縮した形です。多くの Web フレームワークにも設定があります。gzip か brotli もオンにすると、たいていさらに大きく減ります。\"}},{\"@type\":\"Question\",\"name\":\"コメント付きの JSON を圧縮できますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"厳密な JSON はコメントに対応していません。入力に // や /* */ のコメントがあると、ツールがその場所を示し、取り除くように知らせます。先に JSON5 や JSONC のツールで取り除くこともできます。\"}},{\"@type\":\"Question\",\"name\":\"JSON はサーバーに送信されますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"いいえ。解析も圧縮もブラウザーが行います。貼り付けながら DevTools → Network を開くと、JSON がどこにも送信されていないことがわかります。\"}}]}"}</script>
+</head>
+
+## 使いどころ
+
+### API レスポンスのペイロードを小さくする
+
+デバッグ用の設定が残っていたために、整形された JSON を送り続けているバックエンドがあります。送信前に圧縮すれば、ユーザー 1 人ひとりのダウンロード量が減ります。アクセスの多いエンドポイント、モバイル向けのクライアント、転送量課金の CDN で特に効果があります。設定を変える前に、実際のレスポンスを 1 つここに貼り付けて、どれだけ減るかを確かめてください。
+
+### JSON を URL やクエリ文字列に入れる
+
+構造のある状態を URL のパラメータで渡す場合（共有できる絞り込み条件、戻り先の情報、OAuth の state トークンなど）、1 バイトも無駄にできません。URL の長さには実用上の限界があるからです（古いブラウザーで約 2,000 文字、サーバーでは 8 KB が多い）。JSON を圧縮してから、結果を URL エンコードしてください。URL エンコードでは引用符と波括弧が 3 文字ずつになるので、最終的な長さも確認しましょう。
+
+### JSON をキャッシュや列指向データベースに保存する
+
+Redis の値、ClickHouse の JSON 列、BigQuery の STRING フィールドは、1 バイトごとにメモリや料金を使います。書き込む前に圧縮すれば、字下げが保存されることはありません。snappy や zstd などの圧縮を重ねると、さらに効果があります。
+
+### JSON を HTML のデータ属性や script タグに埋め込む
+
+フロントエンドのフレームワークは、初期状態の JSON を `&lt;script type="application/json"&gt;` ブロックでページに埋め込むことがよくあります（Next.js など）。先に圧縮しておくと HTML が小さくなり、遅い回線での Largest Contentful Paint（LCP）の改善に役立ちます。
+
+## 仕組み
+
+1. <strong>入力欄に JSON を貼り付ける</strong>：最初からサンプルが入っていて、「クリア」で空になります。ファイルのアップロードはないので、ファイルを開いてテキストをコピーしてください。
+2. <strong>入力に合わせて出力が表示される</strong>：`JSON.parse(input)` で検証し、字下げなしの `JSON.stringify(value)` で書き直します。トークンの間の空白がなくなります。JSON が有効でなければ、行と列、考えられる間違いのヒントが表示されます。
+3. <strong>必要ならオプションを変える</strong>：「詳細設定」では、キーを A から Z の順に並べ替える、結果をソースコード用の文字列にする、圧縮の代わりにスペース 2 つの字下げで整形する、のどれも選べます。
+4. <strong>コピーまたはダウンロード</strong>：1 クリックでコピーするか、`minified.json` としてダウンロードします。200,000 文字を超えると画面には先頭だけが表示されますが、「コピー」と「ダウンロード」では全体が得られます。
+5. <strong>必要なら、外部で gzip にかける</strong>：送信用にさらに小さくするには、圧縮した JSON を `gzip -9` か `brotli -q 11` にかけるか、Web サーバーに任せてください。
+
+## 例
+
+<strong>入力：</strong>
+
+<pre className="typedSample" lang="en" dir="ltr" translate="no">{"{\n  \"name\": \"ZTools\",\n  \"tools\": 519,\n  \"free\": true\n}"}</pre>
+
+<p><strong>出力：</strong> <bdi lang="en" dir="ltr" translate="no">{"{\"name\":\"ZTools\",\"tools\":519,\"free\":true}"}</bdi></p>
+
+---
+
+<p><strong>入力：</strong> <bdi lang="en" dir="ltr" translate="no">{"[{\"id\":1,\"label\":\"alpha\"},{\"id\":2,\"label\":\"beta\"}]"}</bdi></p>
+
+<p><strong>出力：</strong> <bdi lang="en" dir="ltr" translate="no">{"[{\"id\":1,\"label\":\"alpha\"},{\"id\":2,\"label\":\"beta\"}]"}</bdi></p>
+
+## よくある質問
+
+<details>
+<summary><strong>圧縮すると JSON の意味は変わりますか？</strong></summary>
+
+いいえ。取り除くのはトークンの間の空白だけです。文字列の中のテキストも、配列の順序もそのままです。数値も書いたとおりに残ります。古いブラウザーでは 2^53 を超える整数が丸められることがあり、その場合はツールが警告します。ただし、JavaScript の JSON の読み方による変化が 2 つあります。同じキーが繰り返されていれば最後の値だけが残り、整数のキーは先頭に移ります。
+
+</details>
+
+<details>
+<summary><strong>圧縮すると、JSON はどれくらい小さくなりますか？</strong></summary>
+
+字下げと入れ子によるので、実際に貼り付けて、出力の上の割合を見てください。階層ごとに字下げが増えるため、入れ子の深い構造ほど効果があります。もともと詰めて書かれた JSON（1 行で、余分な空白なし）は、ほとんど変わりません。
+
+</details>
+
+<details>
+<summary><strong>圧縮した JSON は、人には読みにくいですか？</strong></summary>
+
+はい。もともと人が読むためのものではありません。デバッグするときは、圧縮した JSON を JSON フォーマッターに貼り付ければ、すぐに整形できます。本番の送信には圧縮したものを使い、手元で見るときに必要に応じて整形してください。
+
+</details>
+
+<details>
+<summary><strong>アプリの中で JSON を圧縮すべきですか？</strong></summary>
+
+ネットワークで送る JSON なら、はい。JavaScript では、字下げなしの `JSON.stringify(value)` がすでに圧縮した形です。多くの Web フレームワークにも設定があります。gzip か brotli もオンにすると、たいていさらに大きく減ります。
+
+</details>
+
+<details>
+<summary><strong>コメント付きの JSON を圧縮できますか？</strong></summary>
+
+厳密な JSON はコメントに対応していません。入力に `//` や `/* */` のコメントがあると、ツールがその場所を示し、取り除くように知らせます。先に JSON5 や JSONC のツールで取り除くこともできます。
+
+</details>
+
+<details>
+<summary><strong>JSON はサーバーに送信されますか？</strong></summary>
+
+いいえ。解析も圧縮もブラウザーが行います。貼り付けながら DevTools → Network を開くと、JSON がどこにも送信されていないことがわかります。
+
+</details>
+
+## ヒント
+
+- ペイロードの実際のサイズは、圧縮してから測りましょう。整形した入力では、正しい数値になりません。
+- 圧縮と、HTTP 層の gzip や brotli を組み合わせると、効果が重なります。
+- git にコミットする設定ファイルは、差分が見やすい整形済みの形にしておき、圧縮はビルド時だけにしましょう。
+- 圧縮されたデータをデバッグするときは、JSON フォーマッターに貼り付けて読んでください。圧縮した JSON を手で編集してはいけません。
+
+## 今すぐ試す
+
+<strong>[https://ztools.zaions.com/ja/json-minifier](https://ztools.zaions.com/ja/json-minifier)</strong>でJSON 圧縮を開いて使います。
+
+[ツールを開く ↗](https://ztools.zaions.com/ja/json-minifier)
+
+---
+
+<small>最終更新：2026-12-27 · 執筆：ZTools チーム · [このページを GitHub で編集](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/ja/docusaurus-plugin-content-docs/current/tools/data/json-minifier.mdx)</small>

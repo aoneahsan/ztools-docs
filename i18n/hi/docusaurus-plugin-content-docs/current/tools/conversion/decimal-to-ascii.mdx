@@ -1,0 +1,104 @@
+---
+id: decimal-to-ascii
+title: "दशमलव से ASCII कन्वर्टर — मुफ़्त, ब्राउज़र में ही"
+description: "दशमलव कोड (65, 97, 32) को वापस ASCII टेक्स्ट में बदलें। char ऐरे डिकोड करने में काम आता है। दायरे से बाहर के कोड छोड़कर अलग गिनाए जाते हैं, तो ग़लत मान छिपते नहीं।"
+sidebar_label: "दशमलव को ASCII में बदलें"
+keywords:
+  - "decimal to ascii"
+  - "char codes to text"
+  - "int array to string"
+  - "decode ascii numbers"
+  - "decimal text converter"
+last_update:
+  date: 2026-12-26
+  author: "ZTools टीम"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# दशमलव को ASCII में बदलें
+
+दशमलव से ASCII वही काम उलटी दिशा में करता है: 65 → A, 97 → a, 32 → स्पेस। अक्षर कोड वाले ऐरे डिकोड करने और C जैसे int ऐरे से टेक्स्ट वापस पाने में यह काम आता है। ZTools का दशमलव से ASCII कन्वर्टर स्पेस, कॉमा या नई लाइन से अलग की हुई दशमलव संख्याएँ लेता है और टेक्स्ट लिखते-लिखते दिखाता है। जो दायरे के भीतर की पूरी संख्या नहीं है, वह छोड़ दी जाती है और वजह के साथ सूची में दिखती है।
+
+<ToolCTA href="https://ztools.zaions.com/decimal-to-ascii" toolName="दशमलव को ASCII में बदलें" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"कोड दायरे से बाहर हो, तो?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"0-127 शुद्ध ASCII है, और उससे बड़ी संख्याएँ 1,114,111 तक यूनिकोड कोड पॉइंट मानी जाती हैं, इसलिए 233 यानी é। उससे ऊपर की हर संख्या छोड़ दी जाती है और सूची में दिखती है।\"}},{\"@type\":\"Question\",\"name\":\"न छपने वाले कोड?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"0-31 और 127 कंट्रोल अक्षर हैं। वे टेक्स्ट में जैसे हैं वैसे ही जाते हैं, और ब्योरे में हर एक का नाम या चिह्न दिखता है, जैसे TAB, LF या ␀।\"}},{\"@type\":\"Question\",\"name\":\"निजता?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"सब ब्राउज़र में।\"}}]}"}</script>
+</head>
+
+## कहाँ काम आता है
+
+### char ऐरे डिकोड करना
+
+C का ऐरे \{72, 101, 108, 108, 111\} → "Hello"। संख्याएँ ब्रेस के बिना पेस्ट करें।
+
+### पहेली में मिली संख्याएँ पढ़ना
+
+CTF के सवालों और जियोकैशिंग की पहेलियों में शब्द दशमलव कोड में छिपाए जाते हैं। सूची पेस्ट करें और पढ़ लें। Hex कोड हों, तो "बाइट से ASCII" में संख्या का आधार हेक्स रखें।
+
+### बाइट के एक्सपोर्ट से टेक्स्ट बनाना
+
+लॉग में UTF-8 टेक्स्ट कभी-कभी बाइट मानों के रूप में छपता है। "संख्याओं को क्या मानें" में UTF-8 बाइट चुनें और 195 169 से फिर é बन जाता है।
+
+## यह कैसे काम करता है
+
+1. <strong>दशमलव कोड पेस्ट करें</strong> — कॉमा, स्पेस या नई लाइन से अलग किए हुए।
+2. <strong>चुनें कि उन्हें कैसे पढ़ा जाए</strong> — कोड पॉइंट (शुरू में यही रहता है) 0 से 1,114,111 तक की हर संख्या को एक अक्षर मानता है। UTF-8 बाइट 0 से 255 तक की संख्याएँ लेता है और उन्हें जोड़कर अक्षर बनाता है।
+3. <strong>छोड़े गए कोड देखें</strong> — जो कोड दायरे से बाहर है या पूरी संख्या नहीं है, वह टेक्स्ट में नहीं आता और वजह के साथ दिखता है। जो बाइट सही UTF-8 नहीं हैं, उन पर चेतावनी मिलती है।
+4. <strong>कॉपी या डाउनलोड करें</strong> — टेक्स्ट कॉपी करें या .txt में सहेजें। कोड पॉइंट चुना हो, तो पहले 64 कोड का ब्योरा TAB और LF जैसे कंट्रोल अक्षरों के नाम बताता है।
+
+## उदाहरण
+
+<p><strong>इनपुट:</strong> <bdi lang="en" dir="ltr" translate="no">{"72, 101, 108, 108, 111"}</bdi></p>
+
+<p><strong>आउटपुट:</strong> <bdi lang="en" dir="ltr" translate="no">{"\"Hello\"."}</bdi></p>
+
+---
+
+<p><strong>इनपुट:</strong> <bdi lang="en" dir="ltr" translate="no">{"65, 66, 67, 32, 49, 50, 51"}</bdi></p>
+
+<p><strong>आउटपुट:</strong> <bdi lang="en" dir="ltr" translate="no">{"\"ABC 123\"."}</bdi></p>
+
+---
+
+<p><strong>इनपुट:</strong> <bdi lang="en" dir="ltr" translate="no">{"9, 10"}</bdi></p>
+
+<p><strong>आउटपुट:</strong> <bdi lang="en" dir="ltr" translate="no">{"A tab and a line break; the breakdown shows them as TAB and LF."}</bdi></p>
+
+## अक्सर पूछे जाने वाले सवाल
+
+<details>
+<summary><strong>कोड दायरे से बाहर हो, तो?</strong></summary>
+
+0-127 शुद्ध ASCII है, और उससे बड़ी संख्याएँ 1,114,111 तक यूनिकोड कोड पॉइंट मानी जाती हैं, इसलिए 233 यानी é। उससे ऊपर की हर संख्या छोड़ दी जाती है और सूची में दिखती है।
+
+</details>
+
+<details>
+<summary><strong>न छपने वाले कोड?</strong></summary>
+
+0-31 और 127 कंट्रोल अक्षर हैं। वे टेक्स्ट में जैसे हैं वैसे ही जाते हैं, और ब्योरे में हर एक का नाम या चिह्न दिखता है, जैसे TAB, LF या ␀।
+
+</details>
+
+<details>
+<summary><strong>निजता?</strong></summary>
+
+सब ब्राउज़र में।
+
+</details>
+
+## सुझाव
+
+- शुद्ध ASCII टेक्स्ट के कोड 32-126 (छपने वाले) के बीच रहते हैं। इसके बाहर कुछ दिखे, तो वह ASCII से बाहर का या कंट्रोल अक्षर है।
+- आना-जाना जाँचने के लिए टेक्स्ट → दशमलव → टेक्स्ट बदलें और देखें कि दोनों एक जैसे हैं।
+
+## अभी आज़माएँ
+
+टूल इस्तेमाल करने के लिए "दशमलव को ASCII में बदलें" को <strong>[https://ztools.zaions.com/hi/decimal-to-ascii](https://ztools.zaions.com/hi/decimal-to-ascii)</strong> पर खोलें।
+
+[टूल खोलें ↗](https://ztools.zaions.com/hi/decimal-to-ascii)
+
+---
+
+<small>पिछला अपडेट: 2026-12-26 · लेखक: ZTools टीम · [इस पेज को GitHub पर बदलें](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/hi/docusaurus-plugin-content-docs/current/tools/conversion/decimal-to-ascii.mdx)</small>

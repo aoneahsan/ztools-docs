@@ -1,0 +1,132 @@
+---
+id: sql-to-json
+title: "SQL→JSON 変換 — クエリの結果を JSON にする"
+description: "SQL クエリの結果を JSON に変換します。MySQL、Postgres、SQLite のクライアントが表示した表を貼り付けると、オブジェクト、列、行の形ですぐにコピーできます。"
+sidebar_label: "SQL→JSON 変換"
+keywords:
+  - "sql to json"
+  - "sql query result to json"
+  - "mysql to json"
+  - "postgres to json"
+  - "sql result to json"
+  - "free sql json converter"
+last_update:
+  date: 2026-12-27
+  author: "ZTools チーム"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# SQL→JSON 変換
+
+SQL から JSON への変換ツールは、クエリが返した行を、列名をキーにした JSON に変えます。スクリプトを書かなくても、テストデータを作り、結果を共有し、JSON を使うツールに渡せます。ZTools の「SQL→JSON 変換」が読むのは、SQL 文ではなく結果の表です。MySQL や Postgres のコマンドラインが表示する枠付きの表、タブ区切りの出力、スペースで位置をそろえた列、単純なカンマ区切りの行を扱えます。枠の線を取り除き、区切りを検出し、数値、true、false、NULL を本物の JSON の値に変えられます。
+
+<ToolCTA href="https://ztools.zaions.com/sql-to-json" toolName="SQL→JSON 変換" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"どのデータベースクライアントで使えますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"結果をテキストとしてコピーできるクライアントなら、どれでも使えます。mysql と psql のコマンドラインの枠付きの表、mysql -B のタブ区切りの出力、スペースでそろえた列、デスクトップのクライアントからコピーした表（たいていタブ区切りになります）を読み取ります。\"}},{\"@type\":\"Question\",\"name\":\"NULL は、どう扱われますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"「型を推定」がオンなら、NULL という語は JSON の null になります。オフなら \\\"NULL\\\" という文字列のままです。空のセルは、「空のセルを null にする」もオンにしない限り \\\"\\\" のままです。\"}},{\"@type\":\"Question\",\"name\":\"DATE や TIMESTAMP の列はどうなりますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"日付は、元の形式の文字列のままです。後で使うツールのためには、ISO 8601 形式（\\\"2026-05-05\\\"）をお勧めします。この変換ツールは、日付の形式を変えません。\"}},{\"@type\":\"Question\",\"name\":\"INSERT 文や CREATE TABLE 文を読めますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"いいえ。読むのは SQL のコードではなくクエリの出力で、文を貼り付けるとそのように知らせます。表に対して SELECT を実行し、表示された行を貼り付けてください。\"}},{\"@type\":\"Question\",\"name\":\"クエリを実行しますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"いいえ。データベースには接続しません。自分のクライアントでクエリを実行し、結果をここに貼り付けると、ブラウザー内で変換されます。\"}}]}"}</script>
+</head>
+
+## 使いどころ
+
+### 既存の SQL データから JSON のテストデータを作る
+
+テスト用のデータベースで SELECT を実行し、表示された行をここに貼り付け、JSON をテストデータのファイルとして保存します。データベースを起動しなくても、JS や TS のテストでそのデータを使えます。
+
+### サンプルデータを NoSQL に移す
+
+リレーショナルデータベースから数行を取り出し、JSON 配列に変換して、MongoDB や Firestore にドキュメントとして取り込みます。試作にはこれで十分で、専用のしくみを作る必要はありません。
+
+### クエリの結果を構造化データとして共有する
+
+SQL クライアントから結果の行をコピーし、ここに貼り付けると、JSON 配列になります。Slack のメッセージに添えたり、ノートブックに貼り付けたりするのも簡単です。
+
+### SQL データから、API の仮のレスポンスを作る
+
+フロントエンドの試作では、SQL の数行を JSON に変換し、`mock.json` として保存します。本物のバックエンドがなくても、フロントエンドから取得できます。
+
+## 仕組み
+
+1. <strong>クエリを実行し、結果をコピーする</strong>：SQL クライアントが表示した表を、見出し行も含めてコピーします。「(2 rows)」のような最後の行は、残したままで構いません。読み飛ばします。
+2. <strong>表を貼り付ける</strong>：+----+ や ---+--- のような枠の線は飛ばします。区切り（パイプ、タブ、そろえたスペース、カンマ）は検出され、外れたときは設定で自分で決められます。
+3. <strong>列と行が読み取られる</strong>：最初の行が列名になります。「最初の行を列の見出しにする」をオフにすると、名前は column_1、column_2… になります。幅の違う行は「列数の不一致」として数えられます。
+4. <strong>型をどうするかを決める</strong>：初めは、すべての値が文字列です。「型を推定」をオンにすると、数値、true、false、NULL が本物の JSON の値になります。007 のような ID、1.50 のような金額、日付は文字列のままです。
+5. <strong>形を選んで JSON をコピーする</strong>：「オブジェクト」は 1 行につき 1 つのオブジェクト、「列」は 1 列につき 1 つの配列、「行」は列名と値の配列になります。コピーするか、スペース 2 個で字下げした data.json をダウンロードしてください。
+
+## 例
+
+<strong>入力：</strong>
+
+<pre className="typedSample" lang="en" dir="ltr" translate="no">{"id\tname\n007\tBob"}</pre>
+
+<p><strong>出力：</strong> <bdi lang="en" dir="ltr" translate="no">{"[{\"id\":\"007\",\"name\":\"Bob\"}]"}</bdi></p>
+
+---
+
+<strong>入力：</strong>
+
+<pre className="typedSample" lang="en" dir="ltr" translate="no">{"| id | name | age |\n| 1 | Alice | 30 |"}</pre>
+
+<p><strong>出力：</strong> <bdi lang="en" dir="ltr" translate="no">{"[{\"id\":1,\"name\":\"Alice\",\"age\":30}]"}</bdi></p>
+
+---
+
+<strong>入力：</strong>
+
+<pre className="typedSample" lang="en" dir="ltr" translate="no">{"1\tAlice\tNULL"}</pre>
+
+<p><strong>出力：</strong> <bdi lang="en" dir="ltr" translate="no">{"[{\"column_1\":1,\"column_2\":\"Alice\",\"column_3\":null}]"}</bdi></p>
+
+## よくある質問
+
+<details>
+<summary><strong>どのデータベースクライアントで使えますか？</strong></summary>
+
+結果をテキストとしてコピーできるクライアントなら、どれでも使えます。mysql と psql のコマンドラインの枠付きの表、mysql -B のタブ区切りの出力、スペースでそろえた列、デスクトップのクライアントからコピーした表（たいていタブ区切りになります）を読み取ります。
+
+</details>
+
+<details>
+<summary><strong>NULL は、どう扱われますか？</strong></summary>
+
+「型を推定」がオンなら、NULL という語は JSON の null になります。オフなら "NULL" という文字列のままです。空のセルは、「空のセルを null にする」もオンにしない限り "" のままです。
+
+</details>
+
+<details>
+<summary><strong>DATE や TIMESTAMP の列はどうなりますか？</strong></summary>
+
+日付は、元の形式の文字列のままです。後で使うツールのためには、ISO 8601 形式（"2026-05-05"）をお勧めします。この変換ツールは、日付の形式を変えません。
+
+</details>
+
+<details>
+<summary><strong>INSERT 文や CREATE TABLE 文を読めますか？</strong></summary>
+
+いいえ。読むのは SQL のコードではなくクエリの出力で、文を貼り付けるとそのように知らせます。表に対して SELECT を実行し、表示された行を貼り付けてください。
+
+</details>
+
+<details>
+<summary><strong>クエリを実行しますか？</strong></summary>
+
+いいえ。データベースには接続しません。自分のクライアントでクエリを実行し、結果をここに貼り付けると、ブラウザー内で変換されます。
+
+</details>
+
+## ヒント
+
+- JSON をコードで使うなら「型を推定」をオンに、すべての値を表示されたとおりに残すならオフのままにしましょう。
+- NULL には、文字列の "NULL" より JSON の null を使いましょう。意味がはっきりし、検索もしやすくなります。
+- 見出しの下の行数を、SQL クライアントが示した件数と照らし合わせ、「列数の不ぞろい」のバッジがないかを見ましょう。
+- 値にカンマや引用符が含まれるなら、SQL クライアントから正式な CSV を書き出し、引用符付きフィールドを理解する「CSV パーサー」を使いましょう。
+
+## 今すぐ試す
+
+<strong>[https://ztools.zaions.com/ja/sql-to-json](https://ztools.zaions.com/ja/sql-to-json)</strong>でSQL→JSON 変換を開いて使います。
+
+[ツールを開く ↗](https://ztools.zaions.com/ja/sql-to-json)
+
+---
+
+<small>最終更新：2026-12-27 · 執筆：ZTools チーム · [このページを GitHub で編集](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/ja/docusaurus-plugin-content-docs/current/tools/data/sql-to-json.mdx)</small>

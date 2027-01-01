@@ -1,0 +1,124 @@
+---
+id: jwt-encoder-decoder
+title: "Encodeur/décodeur JWT : signer et vérifier, gratuit"
+description: "Décodez un JWT, signez ou vérifiez en HS256, HS384 et HS512. Changez une revendication, signez à nouveau et voyez comment votre API répond avant la mise en ligne."
+sidebar_label: "Encodeur/décodeur JWT"
+keywords:
+  - "jwt encoder decoder"
+  - "jwt online debugger"
+  - "json web token tool"
+  - "sign jwt online"
+  - "verify jwt signature"
+last_update:
+  date: 2026-12-26
+  author: "L’équipe ZTools"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# Encodeur/décodeur JWT
+
+Un JWT (JSON Web Token) est un format de jeton compact et signé, employé pour l’authentification et l’autorisation. Il a trois parties séparées par des points, header.payload.signature, chacune encodée en base64url. L’en-tête déclare l’algorithme de signature ; le contenu porte les revendications (identifiant, expiration, données à vous) ; la signature prouve que le jeton n’a pas été modifié. L’Encodeur/décodeur JWT de ZTools décode n’importe quel JWT en trois parties pour en lire les revendications, en encode un nouveau avec les vôtres, et signe ou vérifie en HS256, HS384 ou HS512 (HMAC avec un secret partagé). Les jetons RS256, ES256 et autres à clé publique peuvent être décodés ici, mais pas vérifiés. Tout tourne dans le navigateur.
+
+<ToolCTA href="https://ztools.zaions.com/jwt-encoder-decoder" toolName="Encodeur/décodeur JWT" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"Signer dans le navigateur est-il sûr ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"La signature se calcule en JavaScript sur votre appareil, et les secrets ne quittent jamais le navigateur. C’est prévu pour des tests. Pour des jetons de production, signez côté serveur : ne vous fiez jamais, en production, à une signature faite côté client.\"}},{\"@type\":\"Question\",\"name\":\"HS256, RS256 ou ES256 ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"HS256 est symétrique (un seul secret partagé). C’est simple, mais vous ne pouvez pas partager la vérification sans partager aussi le pouvoir de signer. RS256 et ES256 sont asymétriques (la clé privée signe, la publique vérifie), ce qui convient à plusieurs services ou partenaires. ES256 a des clés et des signatures plus courtes. Cet outil ne signe et ne vérifie que la famille HS.\"}},{\"@type\":\"Question\",\"name\":\"Puis-je lire le contenu sans vérifier la signature ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Oui, base64 est un encodage, pas un chiffrement. Quiconque a le JWT peut lire son contenu. N’y mettez pas de secrets.\"}},{\"@type\":\"Question\",\"name\":\"Comment « exp » est-il traité ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"« exp » est un horodatage unix. L’outil l’écrit sous forme de date et marque le jeton « Expiré » une fois cette date passée ; « nbf » est contrôlé aussi. La plupart des bibliothèques JWT refusent un jeton expiré à la vérification.\"}},{\"@type\":\"Question\",\"name\":\"Et la confidentialité ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Tout se fait dans le navigateur.\"}}]}"}</script>
+</head>
+
+## Cas d’utilisation
+
+### Inspecter un JWT pendant un débogage
+
+L’API a renvoyé un JWT ; décodez-le pour voir ses revendications. Vous confirmez l’utilisateur, la portée et l’expiration attendus.
+
+### Créer un jeton de test sur mesure
+
+En développement local, il vous faut un JWT signé avec un secret connu. L’encodeur donne un jeton signé pendant la frappe.
+
+### Vérifier la signature d’un jeton
+
+Votre API refuse un jeton ? Saisissez le secret partagé et voyez si la signature correspond. Cela marche pour les jetons HS256, HS384 et HS512.
+
+### Apprendre la structure d’un JWT
+
+Décodez et voyez comment l’en-tête, le contenu et la signature s’articulent.
+
+## Comment ça marche
+
+1. <strong>Décodez et vérifiez</strong> : Collez un JWT. L’outil le découpe aux points, décode l’en-tête et le contenu en base64, les affiche en JSON et explique les revendications standard.
+2. <strong>Encodez et signez</strong> : Choisissez l’algorithme, saisissez le secret et modifiez le contenu. L’en-tête est écrit pour vous, ou vous pouvez le modifier dans « Paramètres avancés ».
+3. <strong>Contrôlez une signature</strong> : Dans la vue de décodage, saisissez le secret de signature. L’outil recalcule le HMAC et dit s’il correspond. Un interrupteur sert aux secrets en Base64.
+4. <strong>Lisez le résultat</strong> : Décodé : un JSON bien présenté, avec les dates en clair. Encodé : la chaîne header.payload.signature, à copier ou télécharger.
+
+## Exemples
+
+<p><strong>Saisie :</strong> <bdi lang="en" dir="ltr" translate="no">{"JWT eyJhbGc...XYZ.abc...123"}</bdi></p>
+
+<p><strong>Résultat :</strong> <bdi lang="en" dir="ltr" translate="no">{"Decoded header: {alg:\"HS256\",typ:\"JWT\"}. Payload: {sub:\"user1\",iat:1700000000,exp:1700003600}."}</bdi></p>
+
+---
+
+<p><strong>Saisie :</strong> <bdi lang="en" dir="ltr" translate="no">{"Encode: payload {\"sub\":\"alice\",\"exp\":9999999999}, alg HS256, secret \"test\""}</bdi></p>
+
+<p><strong>Résultat :</strong> <bdi lang="en" dir="ltr" translate="no">{"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJhbGljZSIsImV4cCI6OTk5OTk5OTk5OX0.iX-hJHJDTUYheIi7pMHHsu0TfN0RELjEfHxIYjrymQY"}</bdi></p>
+
+---
+
+<p><strong>Saisie :</strong> <bdi lang="en" dir="ltr" translate="no">{"Verify with wrong secret"}</bdi></p>
+
+<p><strong>Résultat :</strong> <bdi lang="en" dir="ltr" translate="no">{"\"Signature does not match — wrong secret, or the token was altered.\""}</bdi></p>
+
+## Questions fréquentes
+
+<details>
+<summary><strong>Signer dans le navigateur est-il sûr ?</strong></summary>
+
+La signature se calcule en JavaScript sur votre appareil, et les secrets ne quittent jamais le navigateur. C’est prévu pour des tests. Pour des jetons de production, signez côté serveur : ne vous fiez jamais, en production, à une signature faite côté client.
+
+</details>
+
+<details>
+<summary><strong>HS256, RS256 ou ES256 ?</strong></summary>
+
+HS256 est symétrique (un seul secret partagé). C’est simple, mais vous ne pouvez pas partager la vérification sans partager aussi le pouvoir de signer. RS256 et ES256 sont asymétriques (la clé privée signe, la publique vérifie), ce qui convient à plusieurs services ou partenaires. ES256 a des clés et des signatures plus courtes. Cet outil ne signe et ne vérifie que la famille HS.
+
+</details>
+
+<details>
+<summary><strong>Puis-je lire le contenu sans vérifier la signature ?</strong></summary>
+
+Oui, base64 est un encodage, pas un chiffrement. Quiconque a le JWT peut lire son contenu. N’y mettez pas de secrets.
+
+</details>
+
+<details>
+<summary><strong>Comment « exp » est-il traité ?</strong></summary>
+
+« exp » est un horodatage unix. L’outil l’écrit sous forme de date et marque le jeton « Expiré » une fois cette date passée ; « nbf » est contrôlé aussi. La plupart des bibliothèques JWT refusent un jeton expiré à la vérification.
+
+</details>
+
+<details>
+<summary><strong>Et la confidentialité ?</strong></summary>
+
+Tout se fait dans le navigateur.
+
+</details>
+
+## Astuces
+
+- Ne mettez jamais de secrets (mots de passe, jetons, données personnelles) dans le contenu d’un JWT : quiconque a le JWT peut les lire.
+- En production, prenez RS256 ou ES256 avec une rotation des clés quand d’autres doivent vérifier vos jetons. HS256 convient à un service qui signe et vérifie lui-même.
+- Validez toujours « exp », « iat » et « nbf » côté serveur. Ne vous fiez pas à la seule structure du JWT.
+- Pour déboguer, pressez « Charger un exemple » et saisissez le secret your-256-bit-secret : la signature s’affiche comme vérifiée, et vous voyez d’abord à quoi ressemble un résultat correct.
+
+## Essayer maintenant
+
+Ouvrez Encodeur/décodeur JWT sur <strong>[https://ztools.zaions.com/fr/jwt-encoder-decoder](https://ztools.zaions.com/fr/jwt-encoder-decoder)</strong> pour utiliser l’outil.
+
+[Ouvrir l’outil ↗](https://ztools.zaions.com/fr/jwt-encoder-decoder)
+
+---
+
+<small>Dernière mise à jour : 2026-12-26 · Auteur : L’équipe ZTools · [Modifier cette page sur GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/fr/docusaurus-plugin-content-docs/current/tools/encoding/jwt-encoder-decoder.mdx)</small>

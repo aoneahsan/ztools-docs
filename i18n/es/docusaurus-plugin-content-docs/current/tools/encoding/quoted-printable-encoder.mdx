@@ -1,0 +1,135 @@
+---
+id: quoted-printable-encoder
+title: "Codificador/decodificador Quoted-Printable: MIME para correo"
+description: "Codifica y decodifica Quoted-Printable (RFC 2045). Lee el código fuente de un correo con sus acentos y sin los saltos de línea suaves. Siempre en UTF-8."
+sidebar_label: "Codificador quoted-printable"
+keywords:
+  - "quoted printable encoder"
+  - "qp encoder"
+  - "qp decoder"
+  - "mime encoding"
+  - "rfc 2045"
+  - "email encoding"
+  - "free quoted printable tool"
+last_update:
+  date: 2026-12-26
+  author: "El equipo de ZTools"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# Codificador quoted-printable
+
+Quoted-Printable (QP) es una codificación MIME (RFC 2045) que representa datos de 8 bits usando solo ASCII imprimible, algo necesario en sistemas de correo donde algunos intermediarios todavía no manejan bien el contenido de 8 bits. Para ello escapa los bytes no imprimibles y especiales como `=NN` (donde NN es el valor hexadecimal del byte) y divide las líneas largas. El Codificador/decodificador Quoted-Printable de ZTools hace las dos cosas, sigue las reglas de los saltos de línea suaves (líneas ≤ 76 caracteres con `=` de continuación), conserva bien los caracteres UTF-8 de varios bytes y es la herramienta adecuada para examinar el código fuente de un correo o producir un cuerpo de mensaje seguro.
+
+<ToolCTA href="https://ztools.zaions.com/tools/quoted-printable-encoder" toolName="Codificador quoted-printable" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"¿En qué se diferencia QP de Base64?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Base64 es más segura para datos binarios cualesquiera, pero aumenta el tamaño un 33% y es menos legible. QP es más eficiente con texto que es casi todo ASCII y tiene algún carácter que no lo es (solo crecen los bytes especiales), y permite leer directamente casi todo el contenido.\"}},{\"@type\":\"Question\",\"name\":\"¿Qué es un “salto de línea suave”?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Una línea que termina en =\\\\r\\\\n (con CRLF) o en =\\\\n (LF). El decodificador los quita y deja una sola línea lógica larga. Se usan para cumplir la regla de los 76 caracteres por línea sin romper el contenido.\"}},{\"@type\":\"Question\",\"name\":\"¿Debo codificar “=” como “=3D”?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Sí, siempre. El codificador lo hace por ti.\"}},{\"@type\":\"Question\",\"name\":\"¿Y los espacios en blanco?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Los espacios y tabulaciones al final de una línea deben codificarse (=20 / =09), porque a veces los servidores de correo intermedios los quitan. El codificador lo hace en todas las líneas.\"}},{\"@type\":\"Question\",\"name\":\"¿Conserva el UTF-8?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Sí: las secuencias UTF-8 de varios bytes se codifican byte por byte (p. ej., é = 0xC3 0xA9 → =C3=A9).\"}},{\"@type\":\"Question\",\"name\":\"¿Por qué sale un error al decodificar un correo?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"O bien a un = le sigue algo que no son dos dígitos hexadecimales ni un salto de línea, y el mensaje indica su posición, o bien los bytes no son UTF-8. Un correo antiguo con charset ISO-8859-1 escribe é como =E9, que por sí solo no es UTF-8 válido.\"}}]}"}</script>
+</head>
+
+## Casos de uso
+
+### Leer el código fuente de un correo
+
+El programa de correo muestra “Content-Transfer-Encoding: quoted-printable” con =E2=82=AC repartido por el cuerpo. Decodifícalo para leer el mensaje Unicode original.
+
+### Crear correos desde un programa
+
+Un script propio que envía correo debe producir QP para el contenido que no es ASCII. Codifica el cuerpo antes de armar el mensaje MIME.
+
+### Investigar texto ilegible en un correo
+
+Los acentos de un correo recibido salen mal. Decodifica aquí el texto original: si se lee bien, la codificación era correcta y se declaró otro charset; si da un error de UTF-8, el correo se envió con otro charset.
+
+### Análisis forense de correos
+
+En una investigación se leen archivos `.eml` sin procesar. Decodificar el QP hace legible el contenido.
+
+## Cómo funciona
+
+1. <strong>Elige el modo</strong>: Codificar (texto sin procesar → QP) o decodificar (QP → texto sin procesar).
+2. <strong>Pega el contenido</strong>: Texto normal para codificar, o el cuerpo Quoted-Printable de un correo para decodificar. La codificación de caracteres siempre es UTF-8.
+3. <strong>Lee el resultado</strong>: Codificar: los bytes 33–60 y 62–126 pasan sin cambios, igual que los espacios dentro de una línea; los demás se convierten en `=NN`. Las líneas se dividen a los 76 caracteres con saltos suaves `=`. Decodificar: lo contrario, y une las líneas divididas.
+4. <strong>Cambia la división de líneas</strong>: La Configuración avanzada ofrece líneas de 76, 72 o 64 caracteres o ninguna división, y un interruptor que codifica todos los espacios y tabulaciones.
+5. <strong>Copia o descarga</strong>: Copia el resultado o guárdalo como archivo .txt. La flecha que invierte la dirección lo pasa de nuevo a la entrada, para que lo compruebes.
+
+## Ejemplos
+
+<p><strong>Entrada:</strong> <bdi lang="en" dir="ltr" translate="no">{"Hello, world! → encode"}</bdi></p>
+
+<p><strong>Resultado:</strong> <bdi lang="en" dir="ltr" translate="no">{"Hello, world! (no special chars; passes through)"}</bdi></p>
+
+---
+
+<p><strong>Entrada:</strong> <bdi lang="en" dir="ltr" translate="no">{"café → encode (UTF-8)"}</bdi></p>
+
+<p><strong>Resultado:</strong> <bdi lang="en" dir="ltr" translate="no">{"caf=C3=A9"}</bdi></p>
+
+---
+
+<p><strong>Entrada:</strong> <bdi lang="en" dir="ltr" translate="no">{"caf=C3=A9 → decode"}</bdi></p>
+
+<p><strong>Resultado:</strong> <bdi lang="en" dir="ltr" translate="no">{"café"}</bdi></p>
+
+## Preguntas frecuentes
+
+<details>
+<summary><strong>¿En qué se diferencia QP de Base64?</strong></summary>
+
+Base64 es más segura para datos binarios cualesquiera, pero aumenta el tamaño un 33% y es menos legible. QP es más eficiente con texto que es casi todo ASCII y tiene algún carácter que no lo es (solo crecen los bytes especiales), y permite leer directamente casi todo el contenido.
+
+</details>
+
+<details>
+<summary><strong>¿Qué es un “salto de línea suave”?</strong></summary>
+
+Una línea que termina en `=\\r\\n` (con CRLF) o en `=\\n` (LF). El decodificador los quita y deja una sola línea lógica larga. Se usan para cumplir la regla de los 76 caracteres por línea sin romper el contenido.
+
+</details>
+
+<details>
+<summary><strong>¿Debo codificar “=” como “=3D”?</strong></summary>
+
+Sí, siempre. El codificador lo hace por ti.
+
+</details>
+
+<details>
+<summary><strong>¿Y los espacios en blanco?</strong></summary>
+
+Los espacios y tabulaciones al final de una línea deben codificarse (=20 / =09), porque a veces los servidores de correo intermedios los quitan. El codificador lo hace en todas las líneas.
+
+</details>
+
+<details>
+<summary><strong>¿Conserva el UTF-8?</strong></summary>
+
+Sí: las secuencias UTF-8 de varios bytes se codifican byte por byte (p. ej., `é` = 0xC3 0xA9 → `=C3=A9`).
+
+</details>
+
+<details>
+<summary><strong>¿Por qué sale un error al decodificar un correo?</strong></summary>
+
+O bien a un = le sigue algo que no son dos dígitos hexadecimales ni un salto de línea, y el mensaje indica su posición, o bien los bytes no son UTF-8. Un correo antiguo con charset ISO-8859-1 escribe é como =E9, que por sí solo no es UTF-8 válido.
+
+</details>
+
+## Consejos
+
+- Para enviar correo desde un programa, usa la biblioteca MIME de tu lenguaje en vez de codificar QP a mano.
+- Ante un texto ilegible en un correo, decodifica primero el QP y DESPUÉS revisa el charset: el orden importa.
+- Copia el código fuente con sus saltos de línea intactos. El decodificador acepta finales de línea de Windows, Unix y Mac antiguo, y espacios después de un salto suave.
+- Decodifica después de codificar para verificar que no se perdió nada.
+- Para datos binarios cualesquiera, prefiere Base64: Quoted-Printable va bien con texto que es casi todo letras simples.
+
+## Probar ahora
+
+Abre Codificador quoted-printable en <strong>[https://ztools.zaions.com/es/tools/quoted-printable-encoder](https://ztools.zaions.com/es/tools/quoted-printable-encoder)</strong> para usar la herramienta.
+
+[Abrir la herramienta ↗](https://ztools.zaions.com/es/tools/quoted-printable-encoder)
+
+---
+
+<small>Última actualización: 2026-12-26 · Autor: El equipo de ZTools · [Editar esta página en GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/es/docusaurus-plugin-content-docs/current/tools/encoding/quoted-printable-encoder.mdx)</small>

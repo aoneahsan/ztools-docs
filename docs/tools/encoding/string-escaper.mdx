@@ -1,7 +1,7 @@
 ---
 id: string-escaper
 title: "String Escaper — Escape for JSON, JS, Python, Java, C, Shell"
-description: "Escape strings for JSON, JavaScript, Python, Java, C/C++ and shell. Reverse mode unescapes. Pick the language and copy a literal that compiles as written."
+description: "Escape strings for JSON, JavaScript, Python, Java, C/C++, HTML, CSV and shell. Unescape works too. Pick the target and copy text that is safe to paste."
 sidebar_label: "String Escaper"
 keywords:
   - "string escaper"
@@ -10,17 +10,17 @@ keywords:
   - "python escape"
   - "shell escape"
   - "java escape"
-  - "multi-language string escaper"
+  - "unescape string"
 last_update:
-  date: 2026-05-05
-  author: The ZTools team
+  date: 2026-12-26
+  author: "The ZTools team"
 ---
 
 import ToolCTA from '@site/src/components/ToolCTA';
 
 # String Escaper
 
-A string escaper converts a raw string to its escaped form for embedding in source code or data formats — adding the backslash sequences that each language requires for special characters (newlines, tabs, quotes, control codes, Unicode escapes) — and reverses the process for inspection. The ZTools String Escaper supports JSON, JavaScript, Python, Java, C/C++, Go, Ruby, PHP, and shell (POSIX sh and bash) escape rules, handles Unicode (\\uNNNN, \\xNN, \\u\{NNNN\}), and is the right tool when copy-pasting a multi-line string into source code without breaking the surrounding syntax.
+A string escaper converts a raw string to its escaped form for embedding in source code or data formats — adding the backslash sequences that each language requires for special characters (newlines, tabs, quotes, control codes, Unicode escapes) — and reverses the process for inspection. The ZTools String Escaper covers JavaScript, JSON, Java, C/C++, Python, HTML, CSV and shell. It can write accents and emoji as Unicode escapes, reads \\uNNNN, \\xNN and \\u\{NNNN\} when it unescapes, and keeps a multi-line string from breaking the code around it.
 
 <ToolCTA href="https://ztools.zaions.com/string-escaper" toolName="String Escaper" kind="browser" />
 
@@ -28,104 +28,104 @@ A string escaper converts a raw string to its escaped form for embedding in sour
 
 ### Embedding multi-line text in source code
 
-A long error message or template needs to live as a string literal. Escape once; paste the result with confidence that quotes and newlines do not break the file.
+A long error message or template needs to live as a string literal. Escape it, then paste the result between the quotes in your code; its own quotes and line breaks no longer end the string.
 
 ### Producing JSON safely
 
-Hand-crafting a JSON literal with arbitrary text. Escape ensures the JSON validates.
+Hand-crafting a JSON literal with arbitrary text. Choose JSON, escape the text, and put the result between double quotes.
 
 ### Shell quoting
 
-Passing a complex string as a CLI argument. Shell escape rules differ across POSIX sh and bash; pick the dialect.
+Passing a complex string as a CLI argument. Choose Shell and Single quote style: the whole argument is wrapped so that $, spaces and * mean nothing special.
 
 ### Cross-language porting
 
-Moving a string literal from Python to JavaScript (or vice versa). Decode in source dialect, re-encode for target dialect.
+Moving a string literal from Python to JavaScript (or vice versa). Unescape it as Python, press Swap, change the target to JavaScript, and copy.
 
 ## How it works
 
-1. **Pick the target language** — JSON, JS, Python, Java, C/C++, Go, Ruby, PHP, shell. Each has its own escape table.
-2. **Pick mode** — Escape (raw → escaped) or unescape (escaped → raw).
-3. **Paste raw text** — Multi-line, Unicode, control codes — anything.
-4. **Apply escapes** — Special characters replaced per language rules. Optionally wrap in surrounding quotes.
-5. **Copy** — Output to clipboard, ready to paste into source code.
+1. <strong>Pick the target language</strong> — JavaScript, JSON, Java, C / C++, Python, HTML, CSV or Shell. Each follows its own rules.
+2. <strong>Pick mode</strong> — Escape (raw → escaped) or unescape (escaped → raw).
+3. <strong>Paste your text</strong> — Multi-line, Unicode, control codes — anything.
+4. <strong>Set the options</strong> — Advanced settings choose single or double quotes, turn non-ASCII characters into escapes, and decide whether line breaks and tabs are escaped.
+5. <strong>Copy or download</strong> — Paste the result between the quotes in your code. Shell and CSV output brings its own quotes when they are needed.
 
 ## Examples
 
-**Input:** Hello\\n"World" (JSON)
+<strong>Input:</strong> Hello\\n"World" (JSON)
 
-**Output:** "Hello\\\\n\\"World\\""
-
----
-
-**Input:** café (Python with ascii-only)
-
-**Output:** caf\\u00e9
+<strong>Output:</strong> Hello\\\\n\\"World\\"
 
 ---
 
-**Input:** It's a test (shell single-quoted)
+<strong>Input:</strong> café (Python, Escape non-ASCII on)
 
-**Output:** 'It'\\''s a test'
+<strong>Output:</strong> caf\\xE9
+
+---
+
+<strong>Input:</strong> It's a test (shell single-quoted)
+
+<strong>Output:</strong> 'It'\\''s a test'
 
 ## Frequently asked questions
 
 <details>
-<summary>**Why do JSON and JavaScript escape rules differ slightly?**</summary>
+<summary><strong>Why do JSON and JavaScript escape rules differ slightly?</strong></summary>
 
-JSON is a strict subset — single-quoted strings invalid, only double-quoted. JS allows both quote styles and supports a few extra escapes (\\v, \\0, \\xNN). The escaper picks the right rules per target.
-
-</details>
-
-<details>
-<summary>**How does shell escape differ between sh and bash?**</summary>
-
-Bash supports `$'\\n'` (ANSI-C quoting) and `$"..."` (locale translation). POSIX sh has neither. The escaper produces the simplest portable form by default.
+JSON is stricter: only double-quoted strings are allowed. JS allows both quote styles and supports a few extra escapes (\\v, \\0, \\xNN). The escaper picks the right rules per target.
 
 </details>
 
 <details>
-<summary>**What is the safest shell escape?**</summary>
+<summary><strong>How does shell escape differ between sh and bash?</strong></summary>
+
+Bash supports `$'\\n'` (ANSI-C quoting) and `$"..."` (locale translation). POSIX sh has neither. The escaper uses neither, so the result works in both. In Double style it escapes \\, `, $ and "; an interactive bash may still act on !, so prefer Single.
+
+</details>
+
+<details>
+<summary><strong>What is the safest shell escape?</strong></summary>
 
 Single-quote everything; replace single quotes inside with `'\\''` (close-quote, escaped quote, reopen-quote). Ugly but unambiguous.
 
 </details>
 
 <details>
-<summary>**Should I use \\xNN or \\uNNNN?**</summary>
+<summary><strong>Should I use \\xNN or \\uNNNN?</strong></summary>
 
-\\xNN encodes one byte (Latin-1 range only). \\uNNNN encodes Unicode codepoints in the BMP. \\u\{NNNNNN\} (JS, Python) encodes any codepoint including emoji.
-
-</details>
-
-<details>
-<summary>**Does it handle Unicode emoji?**</summary>
-
-Yes — the escaper emits language-correct surrogate pairs (Java) or full \\u\{...\} (JS, Python 3) per dialect.
+\\xNN covers values up to FF. \\uNNNN covers the first 65,536 Unicode characters. Beyond that, emoji included, JavaScript has \\u\{1F44B\} or two \\u codes, and Python has \\U0001F44B. The escaper picks the form for the target.
 
 </details>
 
 <details>
-<summary>**Why does the escaper add surrounding quotes?**</summary>
+<summary><strong>Does it handle Unicode emoji?</strong></summary>
 
-Optional. Many users want a complete literal (`"..."` or `'...'`) rather than the bare escaped contents. Toggle off if you only want the inner escape.
+Yes. Emoji stay as they are unless you turn on the non-ASCII option. Then JavaScript, JSON and Java get two \\u codes, and C and Python one \\U code.
+
+</details>
+
+<details>
+<summary><strong>Does the escaper add the quotes around my string?</strong></summary>
+
+Not for JavaScript, JSON, Java, C, Python or HTML: you get the inner text and add the quotes yourself. Shell output is always quoted, and a CSV field is quoted only when it holds a comma, a quote or a line break.
 
 </details>
 
 ## Tips
 
 - Always pick the target language explicitly — escape rules diverge subtly and silently.
-- Round-trip via decode after encoding to verify nothing was lost.
+- Press Swap to unescape the result and check that nothing was lost.
 - For shell, prefer single-quote-with-replacement over double-quote — fewer surprises with $variable expansion.
 - For JSON, validate the result in a strict JSON parser before relying on it.
 - When porting strings between languages, always decode in the source dialect first, then re-encode for the target.
 
 ## Try it now
 
-Open String Escaper at **[https://ztools.zaions.com/string-escaper](https://ztools.zaions.com/string-escaper)** to use the tool.
+Open String Escaper at <strong>[https://ztools.zaions.com/string-escaper](https://ztools.zaions.com/string-escaper)</strong> to use the tool.
 
 [Open the tool ↗](https://ztools.zaions.com/string-escaper)
 
 ---
 
-*Last updated: 2026-05-05 · Author: The ZTools team · [Edit this page on GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/docs/tools/encoding/string-escaper.mdx)*
+<small>Last updated: 2026-12-26 · Author: The ZTools team · [Edit this page on GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/docs/tools/encoding/string-escaper.mdx)</small>

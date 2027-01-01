@@ -1,0 +1,133 @@
+---
+id: js-to-typescript
+title: "Конвертер JavaScript в TypeScript: типы расставятся сами"
+description: "Перевод JavaScript в TypeScript онлайн: типы из литералов, any или unknown у параметров, import вместо require. Перед коммитом проверьте результат."
+sidebar_label: "Конвертер JavaScript в TypeScript"
+keywords:
+  - "js to typescript"
+  - "javascript to typescript converter"
+  - "auto typescript types"
+  - "require to import converter"
+  - "js typescript migration"
+last_update:
+  date: 2026-12-27
+  author: "Команда ZTools"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# Конвертер JavaScript в TypeScript
+
+Конвертер JavaScript в TypeScript берёт обычный код и переписывает его на TypeScript, добавляя типы. Здесь он делает три вещи: ставит переменным тип по литералу, с которого они начинаются (`const PORT = 3000` получает `: number`), добавляет `any` или `unknown` параметрам функций без типа и меняет `require` и `module.exports` из CommonJS на `import` и `export` из ES. Так удобно постепенно переводить старый код, учить TypeScript на собственных примерах и быстро преобразовать один файл. «Конвертер JavaScript в TypeScript» от ZTools преобразует текст, это не компилятор TypeScript: типы возвращаемых значений, члены классов и форму объектов он не выводит. Результат обязательно нужно просмотреть.
+
+<ToolCTA href="https://ztools.zaions.com/js-to-typescript" toolName="Конвертер JavaScript в TypeScript" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"Переведёт ли он любой JS?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Он читает почти любой обычный JS, но меняет только то, что узнаёт: функции, стрелочные функции, простые переменные и модули CommonJS. Методы классов, this и форму объектов типизируете вы. Колбэк внутри вызова, например arr.map(x => x.id), остаётся как есть: его тип TypeScript выведет сам.\"}},{\"@type\":\"Question\",\"name\":\"Можно ли сразу выпускать результат?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Нет, ручная проверка обязательна. Параметры получают any или unknown, поэтому код почти не становится надёжнее, пока вы не замените их настоящими типами вроде User[].\"}},{\"@type\":\"Question\",\"name\":\"Берёт ли он типы из моего JSDoc?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Нет. Комментарии JSDoc остаются как были, но их типы в код не переносятся. В редакторах с поддержкой TypeScript для этого есть быстрое исправление «Annotate with type from JSDoc».\"}},{\"@type\":\"Question\",\"name\":\"Комментарии сохранятся?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Да. Комментарии, JSDoc и текст внутри строк остаются нетронутыми.\"}},{\"@type\":\"Question\",\"name\":\"А дженерики?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Не добавляются. Функция вроде identity(x) получает x: any, а обобщённый вариант (function identity\\u003cT>(x: T): T) напишите сами.\"}},{\"@type\":\"Question\",\"name\":\"React: JSX → TSX?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"JSX остаётся как есть, а деструктурированные props компонента получают any. Тип props опишите сами и сохраните файл как .tsx, потому что скачивается он под именем converted.ts.\"}}]}"}</script>
+</head>
+
+## Когда пригодится
+
+### Перевести старый код с JS на TS
+
+Нужно перевести 10 тысяч строк JS. Вставляйте по одному файлу, отдайте конвертеру однообразную часть (импорты, экспорты, типы параметров), а потом замените каждый `any` настоящим типом.
+
+### Учить TypeScript
+
+Вставьте знакомый JS и посмотрите, куда встают типы. На своём коде учиться легче, чем на придуманных примерах.
+
+### Показать код там, где принимают только TS
+
+Для StackOverflow или блога нужен TS, а написано на JS. Быстро переведите и доведите вручную.
+
+### CommonJS → модули ES
+
+В старом файле Node стоят `require` и `module.exports`. Конвертер перепишет их в `import` и `export default`; если нужно поменять только модули, выключите оба параметра с типами.
+
+## Как это работает
+
+1. <strong>Вставьте JS</strong> — Или загрузите один из примеров: полный, модули или функции. TypeScript появляется при вводе.
+2. <strong>Выберите запасной тип</strong> — В дополнительных настройках: `any` (по умолчанию) или более строгий `unknown`. Он ставится там, где точнее определить нельзя.
+3. <strong>Включите нужные преобразования</strong> — У «Переводить в модули ES», «Выводить типы переменных» и «Добавлять типы параметрам» свои переключатели.
+4. <strong>Просмотрите</strong> — Строка над панелями считает, сколько модулей, переменных и параметров получили типы. НИКОГДА не выпускайте такой код без ручной проверки.
+5. <strong>Скопируйте или скачайте</strong> — Скачайте как converted.ts и проверьте через `tsc`.
+
+## Примеры
+
+<p><strong>Исходные данные:</strong> <bdi lang="en" dir="ltr" translate="no">{"`function add(a, b) { return a + b; }`"}</bdi></p>
+
+<p><strong>Результат:</strong> <bdi lang="en" dir="ltr" translate="no">{"`function add(a: any, b: any) { return a + b; }` — parameters get the fallback type; the return type is left for TypeScript to infer."}</bdi></p>
+
+---
+
+<p><strong>Исходные данные:</strong> <bdi lang="en" dir="ltr" translate="no">{"`const retries = 3; const API = '/v1'; const list = [];`"}</bdi></p>
+
+<p><strong>Результат:</strong> <bdi lang="en" dir="ltr" translate="no">{"`const retries: number = 3; const API: string = '/v1'; const list: any[] = [];` — typed from the literal values."}</bdi></p>
+
+---
+
+<p><strong>Исходные данные:</strong> <bdi lang="en" dir="ltr" translate="no">{"`function wait(ms = 500, ...tags) {}`"}</bdi></p>
+
+<p><strong>Результат:</strong> <bdi lang="en" dir="ltr" translate="no">{"`function wait(ms: number = 500, ...tags: any[]) {}` — the default value sets the first type; rest parameters become arrays."}</bdi></p>
+
+## Частые вопросы
+
+<details>
+<summary><strong>Переведёт ли он любой JS?</strong></summary>
+
+Он читает почти любой обычный JS, но меняет только то, что узнаёт: функции, стрелочные функции, простые переменные и модули CommonJS. Методы классов, `this` и форму объектов типизируете вы. Колбэк внутри вызова, например `arr.map(x =&gt; x.id)`, остаётся как есть: его тип TypeScript выведет сам.
+
+</details>
+
+<details>
+<summary><strong>Можно ли сразу выпускать результат?</strong></summary>
+
+Нет, ручная проверка обязательна. Параметры получают `any` или `unknown`, поэтому код почти не становится надёжнее, пока вы не замените их настоящими типами вроде `User[]`.
+
+</details>
+
+<details>
+<summary><strong>Берёт ли он типы из моего JSDoc?</strong></summary>
+
+Нет. Комментарии JSDoc остаются как были, но их типы в код не переносятся. В редакторах с поддержкой TypeScript для этого есть быстрое исправление «Annotate with type from JSDoc».
+
+</details>
+
+<details>
+<summary><strong>Комментарии сохранятся?</strong></summary>
+
+Да. Комментарии, JSDoc и текст внутри строк остаются нетронутыми.
+
+</details>
+
+<details>
+<summary><strong>А дженерики?</strong></summary>
+
+Не добавляются. Функция вроде `identity(x)` получает `x: any`, а обобщённый вариант (`function identity&lt;T&gt;(x: T): T`) напишите сами.
+
+</details>
+
+<details>
+<summary><strong>React: JSX → TSX?</strong></summary>
+
+JSX остаётся как есть, а деструктурированные props компонента получают `any`. Тип props опишите сами и сохраните файл как .tsx, потому что скачивается он под именем converted.ts.
+
+</details>
+
+## Советы
+
+- После перевода всегда запускайте `tsc --strict`: он найдёт слабые типы, которые инструмент пропустил.
+- При просмотре заменяйте `any` точными типами: в этом и есть смысл TypeScript.
+- Переводите файл за файлом? Поставьте в tsconfig `allowJs: true`, чтобы JS и TS жили рядом.
+- Где уместно, задайте параметрам значения по умолчанию (`retries = 3`): из них конвертер выводит настоящий тип вместо `any`.
+- В проекте на React начните с общих функций и мелких компонентов без вложенных, потом поднимайтесь к страницам, где они стоят.
+
+## Попробовать сейчас
+
+Откройте «Конвертер JavaScript в TypeScript» по адресу <strong>[https://ztools.zaions.com/ru/js-to-typescript](https://ztools.zaions.com/ru/js-to-typescript)</strong>, чтобы начать работу.
+
+[Открыть инструмент ↗](https://ztools.zaions.com/ru/js-to-typescript)
+
+---
+
+<small>Последнее обновление: 2026-12-27 · Автор: Команда ZTools · [Редактировать эту страницу на GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/ru/docusaurus-plugin-content-docs/current/tools/conversion/js-to-typescript.mdx)</small>

@@ -1,0 +1,135 @@
+---
+id: binary-text
+title: "2 進数テキスト変換 — テキスト ↔ 2 進数（8 ビット ASCII / UTF-8）"
+description: "テキストを 2 進数に、2 進数をテキストに変換。UTF-8 のバイトか Unicode コードポイントを使います。バイトの区切り方を選び、0 と 1、またはテキストをコピーできます。"
+sidebar_label: "2 進数→テキスト変換"
+keywords:
+  - "binary translator"
+  - "text to binary"
+  - "binary to text"
+  - "ascii to binary"
+  - "utf-8 binary"
+  - "free binary decoder"
+  - "binary converter"
+last_update:
+  date: 2026-12-26
+  author: "ZTools チーム"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# 2 進数→テキスト変換
+
+2 進数テキスト変換は、テキストを 2 進数の表記（1 文字を、0 と 1 の 8 ビットのまとまり 1 つ以上で表したもの）に直し、元に戻すツールです。コンピューターが文字をどう保存するかの実演、文字しか使えない場所に隠すメッセージ、バイト単位での文字化けの調査に役立ちます。ZTools の 2 進数テキスト変換は UTF-8 を使うので、普通の英字は 8 ビットになり、絵文字やアクセント付きの文字も扱えます。Unicode コードポイントごとに 1 つのまとまりで書くことも、区切りを選ぶこともできます。ブラウザー内で動作し、テキストはどこにも送信されません。
+
+<ToolCTA href="https://ztools.zaions.com/binary-text" toolName="2 進数→テキスト変換" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"\\\"€\\\" が 3 バイトになるのはなぜですか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"UTF-8 は、Unicode のコードポイントを 1〜4 バイトで表します。U+007F までは 1 バイト、U+07FF までは 2 バイト、U+FFFF までは 3 バイト（€ = U+20AC はここ）、U+10FFFF までは 4 バイトです。\"}},{\"@type\":\"Question\",\"name\":\"7 ビットの ASCII と 8 ビットの違いは何ですか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"7 ビットの ASCII は 128 文字（コードポイント 0〜127）です。8 ビットの「拡張 ASCII」、Latin-1、Windows-1252 は 256 文字で、128〜255 にどの文字を割り当てるかはコードページごとに違います。\"}},{\"@type\":\"Question\",\"name\":\"2 進数をデコードすると、意味のない文字になります\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"おそらく、元が UTF-8 ではなかったか、桁が抜けています。8 ビットの倍数が必要で、バイトが有効な UTF-8 でなければエラーになります。まとまりが 16 ビットか 32 ビットなら、エンコード方式を Unicode コードポイントに切り替えてください。\"}},{\"@type\":\"Question\",\"name\":\"無効な UTF-8 はどう扱われますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"有効な UTF-8 のテキストではないというメッセージを出して止まり、途中までの結果は表示しません。抜けた桁や変わった桁がないか確かめるか、コードポイントの設定を試してください。\"}},{\"@type\":\"Question\",\"name\":\"絵文字に対応していますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"はい。多くの絵文字は UTF-8 で 4 バイトで、旗や家族のように複数の部分でできたものは、もっと多くなります。どちらの方向でも扱えます。\"}},{\"@type\":\"Question\",\"name\":\"暗号に役立ちますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"直接には役立ちません。2 進数は表し方の 1 つにすぎません。暗号の処理は生のバイトに対して行われ、2 進数の表示は、中を見たり不具合を調べたりするためのものです。\"}}]}"}</script>
+</head>
+
+## 使いどころ
+
+### コンピューターサイエンスの授業
+
+"A" がメモリーの中では 01000001 だと見せましょう。文字がビットで保存されていることを、具体的に示せます。
+
+### 謎解きや脱出ゲームのヒント
+
+2 進数で印刷された謎のヒント。ブラウザーでデコードして、隠されたメッセージを読みましょう。
+
+### 文字コードの不具合の調査
+
+曲がったアポストロフィが "â€™" になっていませんか？ 本物の ’ を変換すると 11100010 10000000 10011001 で、UTF-8 では 3 バイトです。この 3 バイトを Windows-1252 として読むソフトは、1 文字ではなく 3 文字を表示します。
+
+### 2 進数のアートを作る
+
+0 と 1 で書いた短いメッセージは、マニア好みのポスターになります。テキストを変換し、凝ったレイアウトに貼り付けましょう。
+
+## 仕組み
+
+1. <strong>方向を選ぶ</strong>：テキスト → 2 進数、または 2 進数 → テキスト。矢印のボタンを押すと、方向が入れ替わり、結果が入力に移ります。
+2. <strong>エンコード方式を選ぶ</strong>：「詳細設定」で、UTF-8 バイト（標準）か、1 文字が 16 ビットか 32 ビットのまとまり 1 つになる Unicode コードポイントを選びます。
+3. <strong>区切りを選ぶ</strong>：スペースで区切る（いちばん読みやすい）、区切りなし（短い）、1 行に 1 バイト（書き込みしやすい）、または好きな文字を選べます。スイッチで、まとまりごとに先頭に 0b を付けられます。
+4. <strong>結果を読む</strong>：入力するそばから出力が変わります。UTF-8 では文字の 1 バイトごとに 8 ビットになるので、é はまとまり 2 つ、絵文字は 4 つ以上になります。
+5. <strong>コピーまたはダウンロードする</strong>：結果をコピーするか、.txt ファイルでダウンロードします。両側に、文字数とバイト数が表示されます。
+
+## 例
+
+<p><strong>入力：</strong> <bdi lang="en" dir="ltr" translate="no">{"Hi (UTF-8, space-separated)"}</bdi></p>
+
+<p><strong>出力：</strong> <bdi lang="en" dir="ltr" translate="no">{"01001000 01101001"}</bdi></p>
+
+---
+
+<p><strong>入力：</strong> <bdi lang="en" dir="ltr" translate="no">{"€ (UTF-8)"}</bdi></p>
+
+<p><strong>出力：</strong> <bdi lang="en" dir="ltr" translate="no">{"11100010 10000010 10101100 (3-byte UTF-8 for U+20AC)"}</bdi></p>
+
+---
+
+<p><strong>入力：</strong> <bdi lang="en" dir="ltr" translate="no">{"01001000 01101001 → text"}</bdi></p>
+
+<p><strong>出力：</strong> <bdi lang="en" dir="ltr" translate="no">{"Hi"}</bdi></p>
+
+## よくある質問
+
+<details>
+<summary><strong>"€" が 3 バイトになるのはなぜですか？</strong></summary>
+
+UTF-8 は、Unicode のコードポイントを 1〜4 バイトで表します。U+007F までは 1 バイト、U+07FF までは 2 バイト、U+FFFF までは 3 バイト（€ = U+20AC はここ）、U+10FFFF までは 4 バイトです。
+
+</details>
+
+<details>
+<summary><strong>7 ビットの ASCII と 8 ビットの違いは何ですか？</strong></summary>
+
+7 ビットの ASCII は 128 文字（コードポイント 0〜127）です。8 ビットの「拡張 ASCII」、Latin-1、Windows-1252 は 256 文字で、128〜255 にどの文字を割り当てるかはコードページごとに違います。
+
+</details>
+
+<details>
+<summary><strong>2 進数をデコードすると、意味のない文字になります</strong></summary>
+
+おそらく、元が UTF-8 ではなかったか、桁が抜けています。8 ビットの倍数が必要で、バイトが有効な UTF-8 でなければエラーになります。まとまりが 16 ビットか 32 ビットなら、エンコード方式を Unicode コードポイントに切り替えてください。
+
+</details>
+
+<details>
+<summary><strong>無効な UTF-8 はどう扱われますか？</strong></summary>
+
+有効な UTF-8 のテキストではないというメッセージを出して止まり、途中までの結果は表示しません。抜けた桁や変わった桁がないか確かめるか、コードポイントの設定を試してください。
+
+</details>
+
+<details>
+<summary><strong>絵文字に対応していますか？</strong></summary>
+
+はい。多くの絵文字は UTF-8 で 4 バイトで、旗や家族のように複数の部分でできたものは、もっと多くなります。どちらの方向でも扱えます。
+
+</details>
+
+<details>
+<summary><strong>暗号に役立ちますか？</strong></summary>
+
+直接には役立ちません。2 進数は表し方の 1 つにすぎません。暗号の処理は生のバイトに対して行われ、2 進数の表示は、中を見たり不具合を調べたりするためのものです。
+
+</details>
+
+## ヒント
+
+- 人が読むなら、読みやすいようにスペースで区切りましょう。短く保存したいなら、区切りなしにします。
+- 文字化けを調べるときは、同じテキストを「UTF-8→16 進数変換」でも見ましょう。16 進数のほうが短く、バイトの表もたいてい 16 進数で書かれています。
+- 謎解きでは、1 文字が 8 ビットだと伝え、普通の英字だけを使いましょう。どのツールでデコードしても同じ答えになります。
+- 長い 2 進数は人には読みにくいものです。「UTF-8→2 進数変換」なら、1 行を 4、8、16 バイトで区切れます。
+- 絵文字やラテン文字以外には、UTF-8 のままにしましょう。コードポイントの 16 ビットの設定では、ほとんどの絵文字が受け付けられず、もっと大きい幅を選ぶように表示されます。
+
+## 今すぐ試す
+
+<strong>[https://ztools.zaions.com/ja/binary-text](https://ztools.zaions.com/ja/binary-text)</strong>で2 進数→テキスト変換を開いて使います。
+
+[ツールを開く ↗](https://ztools.zaions.com/ja/binary-text)
+
+---
+
+<small>最終更新：2026-12-26 · 執筆：ZTools チーム · [このページを GitHub で編集](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/ja/docusaurus-plugin-content-docs/current/tools/encoding/binary-text.mdx)</small>

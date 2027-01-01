@@ -1,0 +1,133 @@
+---
+id: js-to-typescript
+title: "محوّل JavaScript إلى TypeScript: أنواع تلقائية مجانًا"
+description: "حوّل JavaScript إلى TypeScript: أنواع من القيم الحرفية، وany أو unknown للمعاملات، وrequire يصبح import. راجع الناتج قبل إيداعه."
+sidebar_label: "محوّل JavaScript إلى TypeScript"
+keywords:
+  - "js to typescript"
+  - "javascript to typescript converter"
+  - "auto typescript types"
+  - "require to import converter"
+  - "js typescript migration"
+last_update:
+  date: 2026-12-27
+  author: "فريق ZTools"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# محوّل JavaScript إلى TypeScript
+
+يأخذ محوّل JavaScript إلى TypeScript كود JavaScript عاديًا ويعيد كتابته بلغة TypeScript بإضافة الأنواع. ويؤدي هذا المحوّل ثلاث مهام: يحدد نوع المتغير من القيمة الحرفية التي يبدأ بها (فتحصل `const PORT = 3000` على `: number`)، ويضيف `any` أو `unknown` إلى معاملات الدوال التي بلا نوع، ويبدّل `require` و`module.exports` من CommonJS إلى `import` و`export` من ES. يفيدك في الترحيل التدريجي لمشاريع JavaScript القديمة، وفي تعلم TypeScript برؤية ما يقابل كودك، وفي تحويل ملف واحد عند الحاجة. وهو محوّل نصوص لا مترجم TypeScript، فلا يستنتج الأنواع المُعادة ولا أعضاء الأصناف ولا بنية الكائنات. والناتج يحتاج دائمًا إلى مراجعتك.
+
+<ToolCTA href="https://ztools.zaions.com/js-to-typescript" toolName="محوّل JavaScript إلى TypeScript" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"هل يحوّل أي كود JavaScript؟\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"يقرأ معظم كود JavaScript العادي، لكنه لا يمس إلا ما يعرفه: الدوال والدوال السهمية والمتغيرات البسيطة ووحدات CommonJS. وتبقى دوال الأصناف وthis وبنية الكائنات لتكتب أنواعها أنت. أما الدالة الممررة داخل استدعاء، مثل arr.map(x => x.id)، فتُترك كما هي لأن TypeScript يستنتج نوعها.\"}},{\"@type\":\"Question\",\"name\":\"هل الناتج جاهز للإنتاج؟\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"لا، المراجعة اليدوية إلزامية. تخرج المعاملات بالنوع any أو unknown، فلا يكسب الكود أمان أنواع يُذكر حتى تضع مكانها أنواعًا حقيقية مثل User[].\"}},{\"@type\":\"Question\",\"name\":\"هل يستخدم أنواع JSDoc عندي؟\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"لا. تبقى تعليقات JSDoc كما كُتبت تمامًا، لكن أنواعها لا تُنقل إلى الكود. وتقدم محررات TypeScript إصلاحًا سريعًا اسمه Annotate with type from JSDoc يفعل ذلك.\"}},{\"@type\":\"Question\",\"name\":\"هل يحافظ على التعليقات؟\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"نعم. تبقى التعليقات وJSDoc والنص داخل السلاسل دون مساس.\"}},{\"@type\":\"Question\",\"name\":\"ماذا عن الأنواع العامة (generics)؟\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"لا تُضاف. فدالة مثل identity(x) تحصل على x: any، واكتب أنت الصيغة العامة (function identity\\u003cT>(x: T): T).\"}},{\"@type\":\"Question\",\"name\":\"هل يحوّل React JSX إلى TSX؟\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"يبقى JSX كما هو، وتحصل خصائص المكوّن المفككة على any. عرّف نوع الخصائص بنفسك واحفظ الملف بالامتداد ‎.tsx، لأن التنزيل اسمه converted.ts.\"}}]}"}</script>
+</head>
+
+## حالات الاستخدام
+
+### ترحيل JavaScript القديم إلى TypeScript
+
+مشروع JavaScript من 10 آلاف سطر يحتاج إلى ترحيل. الصق ملفًا في كل مرة، ودع المحوّل ينجز الجزء المتكرر (import وexport وأنواع المعاملات)، ثم ضع النوع الحقيقي مكان كل `any`.
+
+### تعلم TypeScript
+
+الصق كود JavaScript تعرفه وانظر أين توضع الأنواع. والتعلم من كودك أسهل من الأمثلة المصطنعة.
+
+### مشاركة مقتطفات في بيئات لا تقبل إلا TypeScript
+
+منشور في StackOverflow أو مدونة يشترط TypeScript، وأنت كتبت JavaScript. تحويل سريع ثم لمسات يدوية.
+
+### من CommonJS إلى وحدات ES
+
+يستخدم ملف Node قديم `require` و`module.exports`. يعيد المحوّل كتابتهما إلى `import` و`export default`. وإذا كنت لا تريد إلا تغيير الوحدات فأوقف خياري الأنواع.
+
+## طريقة العمل
+
+1. <strong>الصق كود JavaScript</strong> — أو حمّل إحدى العينات: مثال كامل أو الوحدات أو الدوال. ويظهر TypeScript أثناء الكتابة.
+2. <strong>اختر النوع البديل</strong> — في «إعدادات متقدمة»: `any` (الافتراضي) أو `unknown` الأكثر تشددًا، ويُستخدم حيث لا يُعرف نوع أفضل.
+3. <strong>فعّل التعديلات أو أوقفها</strong> — لكل من «التحويل إلى وحدات ES» و«استنتاج أنواع المتغيرات» و«إضافة أنواع للمعاملات» مفتاح مستقل.
+4. <strong>راجع</strong> — يعدّ سطر فوق اللوحتين الوحدات والمتغيرات والمعاملات التي أُضيف نوعها. لا تنشر الناتج أبدًا دون مراجعة يدوية.
+5. <strong>انسخ أو نزّل</strong> — نزّل الملف باسم converted.ts، ثم افحصه بـ`tsc`.
+
+## أمثلة
+
+<p><strong>الإدخال:</strong> <bdi lang="en" dir="ltr" translate="no">{"`function add(a, b) { return a + b; }`"}</bdi></p>
+
+<p><strong>الناتج:</strong> <bdi lang="en" dir="ltr" translate="no">{"`function add(a: any, b: any) { return a + b; }` — parameters get the fallback type; the return type is left for TypeScript to infer."}</bdi></p>
+
+---
+
+<p><strong>الإدخال:</strong> <bdi lang="en" dir="ltr" translate="no">{"`const retries = 3; const API = '/v1'; const list = [];`"}</bdi></p>
+
+<p><strong>الناتج:</strong> <bdi lang="en" dir="ltr" translate="no">{"`const retries: number = 3; const API: string = '/v1'; const list: any[] = [];` — typed from the literal values."}</bdi></p>
+
+---
+
+<p><strong>الإدخال:</strong> <bdi lang="en" dir="ltr" translate="no">{"`function wait(ms = 500, ...tags) {}`"}</bdi></p>
+
+<p><strong>الناتج:</strong> <bdi lang="en" dir="ltr" translate="no">{"`function wait(ms: number = 500, ...tags: any[]) {}` — the default value sets the first type; rest parameters become arrays."}</bdi></p>
+
+## الأسئلة الشائعة
+
+<details>
+<summary><strong>هل يحوّل أي كود JavaScript؟</strong></summary>
+
+يقرأ معظم كود JavaScript العادي، لكنه لا يمس إلا ما يعرفه: الدوال والدوال السهمية والمتغيرات البسيطة ووحدات CommonJS. وتبقى دوال الأصناف و`this` وبنية الكائنات لتكتب أنواعها أنت. أما الدالة الممررة داخل استدعاء، مثل `arr.map(x =&gt; x.id)`، فتُترك كما هي لأن TypeScript يستنتج نوعها.
+
+</details>
+
+<details>
+<summary><strong>هل الناتج جاهز للإنتاج؟</strong></summary>
+
+لا، المراجعة اليدوية إلزامية. تخرج المعاملات بالنوع `any` أو `unknown`، فلا يكسب الكود أمان أنواع يُذكر حتى تضع مكانها أنواعًا حقيقية مثل `User[]`.
+
+</details>
+
+<details>
+<summary><strong>هل يستخدم أنواع JSDoc عندي؟</strong></summary>
+
+لا. تبقى تعليقات JSDoc كما كُتبت تمامًا، لكن أنواعها لا تُنقل إلى الكود. وتقدم محررات TypeScript إصلاحًا سريعًا اسمه Annotate with type from JSDoc يفعل ذلك.
+
+</details>
+
+<details>
+<summary><strong>هل يحافظ على التعليقات؟</strong></summary>
+
+نعم. تبقى التعليقات وJSDoc والنص داخل السلاسل دون مساس.
+
+</details>
+
+<details>
+<summary><strong>ماذا عن الأنواع العامة (generics)؟</strong></summary>
+
+لا تُضاف. فدالة مثل `identity(x)` تحصل على `x: any`، واكتب أنت الصيغة العامة (`function identity&lt;T&gt;(x: T): T`).
+
+</details>
+
+<details>
+<summary><strong>هل يحوّل React JSX إلى TSX؟</strong></summary>
+
+يبقى JSX كما هو، وتحصل خصائص المكوّن المفككة على `any`. عرّف نوع الخصائص بنفسك واحفظ الملف بالامتداد ‎.tsx، لأن التنزيل اسمه converted.ts.
+
+</details>
+
+## نصائح
+
+- شغّل `tsc --strict` دائمًا بعد التحويل، فهو يكشف الأنواع الفضفاضة التي فاتت الأداة.
+- ضيّق `any` إلى أنواع محددة أثناء المراجعة، فمن هنا تأتي قيمة TypeScript.
+- للترحيل ملفًا بعد ملف، اضبط `allowJs: true` في tsconfig لتتعايش ملفات JavaScript وTypeScript.
+- أعطِ المعاملات قيمًا افتراضية حيث يكون لها معنى (`retries = 3`)، فالمحوّل يستخرج من القيمة نوعًا حقيقيًا بدل `any`.
+- في React ابدأ بالدوال المساعدة المشتركة والمكوّنات الصغيرة الطرفية، ثم اصعد إلى الصفحات التي تستخدمها.
+
+## جرّبها الآن
+
+افتح «محوّل JavaScript إلى TypeScript» على <strong>[https://ztools.zaions.com/ar/js-to-typescript](https://ztools.zaions.com/ar/js-to-typescript)</strong> لاستخدام الأداة.
+
+[فتح الأداة ↗](https://ztools.zaions.com/ar/js-to-typescript)
+
+---
+
+<small>آخر تحديث: 2026-12-27 · الكاتب: فريق ZTools · [تعديل هذه الصفحة على GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/ar/docusaurus-plugin-content-docs/current/tools/conversion/js-to-typescript.mdx)</small>

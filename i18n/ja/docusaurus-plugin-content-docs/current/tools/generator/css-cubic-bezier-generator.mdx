@@ -1,0 +1,134 @@
+---
+id: css-cubic-bezier-generator
+title: "CSS cubic-bezier 生成 — イージング曲線を目で見て編集"
+description: "2 つの点をドラッグして、CSS の cubic-bezier のイージング曲線を作成。ease-in-out や back など 15 のプリセットから始め、プレビューを見て CSS をコピーできます。"
+sidebar_label: "CSS cubic-bezier 生成"
+keywords:
+  - "cubic bezier generator"
+  - "css easing generator"
+  - "animation curve editor"
+  - "transition timing function"
+  - "cubic bezier tool"
+  - "css ease curve maker"
+last_update:
+  date: 2026-12-26
+  author: "ZTools チーム"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# CSS cubic-bezier 生成
+
+CSS cubic-bezier 生成は、CSS アニメーションのイージング曲線を目で見ながら作るツールです。ベジェ曲線の 2 つの制御点をドラッグすると、見本の要素がそのタイミングで動くので、`cubic-bezier(0.4, 0, 0.2, 1)` のような謎の数字に決める前に、動きの感触を確かめられます。ZTools の CSS cubic-bezier 生成には 15 のプリセットがあります。CSS のキーワード（linear、ease、ease-in、ease-out、ease-in-out）と、よく使う sine、quad、cubic、quart、back の曲線です。決めた長さとタイミングで四角が左右に往復し、値だけ、またはすぐに使える CSS をコピーするか、曲線を SVG でダウンロードできます。
+
+<ToolCTA href="https://ztools.zaions.com/css-cubic-bezier-generator" toolName="CSS cubic-bezier 生成" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"cubic-bezier と CSS のキーワードはどう使い分けますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"試作なら、キーワード（ease、ease-out）で十分です。本番の UI では、調整した cubic-bezier のほうがほぼ必ずよくなります。たいていは、最初に急に加速する（Y > X）、引き締まった気持ちのよい動きにします。\"}},{\"@type\":\"Question\",\"name\":\"行きすぎる動き（Y > 1 や Y \\u003c 0）にできますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"はい。制御点の Y は 0〜1 の外に出せるので、終点を少し越えて弾むような動きや、逆に引いてから動く動きを作れます。ここでは -0.6〜1.6 まで動かせます。X は 0〜1 の中に収める必要があります。\"}},{\"@type\":\"Question\",\"name\":\"アニメーションの長さはどれくらいがよいですか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"その場の UI（ホバー、フォーカス、クリック）なら 150〜300 ms、目立たせたい動き（モーダルを開く、ページ遷移）なら 300〜500 ms です。600 ms ほどを超えると、もたついて感じられます。\"}},{\"@type\":\"Question\",\"name\":\"キーフレームのアニメーションでも使えますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"はい。animation-timing-function、transition-timing-function、または @keyframes の中の animation-timing-function でキーフレームごとに使えます。\"}},{\"@type\":\"Question\",\"name\":\"作った曲線が ease-out とほとんど同じに見えるのはなぜですか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"「調整した」曲線の多くはわずかな違いで、200 ms では目にほとんど見えません。プレビューの長さを 1〜2 秒に延ばし、Ease Out のプリセットと切り替えて比べると、違いがわかります。\"}},{\"@type\":\"Question\",\"name\":\"曲線をリンクで共有できますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"いいえ、アドレスは変わりません。cubic-bezier() の値を送れば、相手はスライダーで 4 つの数値を設定できます。\"}}]}"}</script>
+</head>
+
+## 使いどころ
+
+### なめらかな UI のトランジション
+
+標準の `ease-in-out` は、ぼんやりした動きに感じられます。`cubic-bezier(0.2, 0, 0, 1)` のような引き締まった曲線なら、動きがぴたりと決まります。目で見て調整できるので、数秒で見つかります。
+
+### ページ遷移のタイミング
+
+2 段階のページ遷移には、出ていく曲線と入ってくる曲線が必要です。1 つ作ってコピーし、もう 1 つも同じように作りましょう。
+
+### 行きすぎて戻る動き
+
+カードが少し行きすぎてから元の位置に落ち着く動きです。「Out Back」のプリセットを選び、行きすぎが大きければ P1 の Y を下げて、コピーしましょう。
+
+### ブランドに合わせたアニメーション
+
+ブランドのガイドラインでは、イージングを 1 つに決めていることがよくあります。値を名前付きの CSS 変数にコピーし、どこでも使い回しましょう。
+
+## 仕組み
+
+1. <strong>制御点をドラッグする</strong>：曲線のパネルに点が 2 つあります。ドラッグするか、フォーカスして矢印キーで動かします（Shift で大きく動きます）。見本の四角に新しいタイミングが反映されます。
+2. <strong>プリセットを試す</strong>：等速（Linear）、Ease、Ease In、Ease Out、Ease In Out と、sine、quad、cubic、quart、back があります。使用中のものがハイライトされます。
+3. <strong>正確な数値を決める</strong>：「詳細設定」に、4 つの数値のスライダーがあります。X は 0〜1、Y は -0.6〜1.6 です。
+4. <strong>長さを決める</strong>：動きの感触は、曲線の形と長さの組み合わせで決まります。プレビューは 900 ms から始まり、「詳細設定」で 200〜3,000 ms に変えられます。
+5. <strong>CSS をコピーする</strong>：cubic-bezier() の値だけ、またはトランジション、アニメーション、2 つのタイミング関数の行が入ったブロックをコピーします。.css ファイルと曲線の SVG もダウンロードできます。
+
+## 例
+
+<p><strong>入力：</strong> <bdi lang="en" dir="ltr" translate="no">{"P1 at 0.4, 0 and P2 at 0.2, 1 (the Material Design standard curve)"}</bdi></p>
+
+<p><strong>出力：</strong> <bdi lang="en" dir="ltr" translate="no">{"cubic-bezier(0.4, 0, 0.2, 1)"}</bdi></p>
+
+---
+
+<p><strong>入力：</strong> <bdi lang="en" dir="ltr" translate="no">{"Out Back preset"}</bdi></p>
+
+<p><strong>出力：</strong> <bdi lang="en" dir="ltr" translate="no">{"cubic-bezier(0.34, 1.56, 0.64, 1)"}</bdi></p>
+
+---
+
+<p><strong>入力：</strong> <bdi lang="en" dir="ltr" translate="no">{"Out Quart preset"}</bdi></p>
+
+<p><strong>出力：</strong> <bdi lang="en" dir="ltr" translate="no">{"cubic-bezier(0.25, 1, 0.5, 1)"}</bdi></p>
+
+## よくある質問
+
+<details>
+<summary><strong>cubic-bezier と CSS のキーワードはどう使い分けますか？</strong></summary>
+
+試作なら、キーワード（ease、ease-out）で十分です。本番の UI では、調整した cubic-bezier のほうがほぼ必ずよくなります。たいていは、最初に急に加速する（Y &gt; X）、引き締まった気持ちのよい動きにします。
+
+</details>
+
+<details>
+<summary><strong>行きすぎる動き（Y &gt; 1 や Y &lt; 0）にできますか？</strong></summary>
+
+はい。制御点の Y は 0〜1 の外に出せるので、終点を少し越えて弾むような動きや、逆に引いてから動く動きを作れます。ここでは -0.6〜1.6 まで動かせます。X は 0〜1 の中に収める必要があります。
+
+</details>
+
+<details>
+<summary><strong>アニメーションの長さはどれくらいがよいですか？</strong></summary>
+
+その場の UI（ホバー、フォーカス、クリック）なら 150〜300 ms、目立たせたい動き（モーダルを開く、ページ遷移）なら 300〜500 ms です。600 ms ほどを超えると、もたついて感じられます。
+
+</details>
+
+<details>
+<summary><strong>キーフレームのアニメーションでも使えますか？</strong></summary>
+
+はい。animation-timing-function、transition-timing-function、または @keyframes の中の animation-timing-function でキーフレームごとに使えます。
+
+</details>
+
+<details>
+<summary><strong>作った曲線が ease-out とほとんど同じに見えるのはなぜですか？</strong></summary>
+
+「調整した」曲線の多くはわずかな違いで、200 ms では目にほとんど見えません。プレビューの長さを 1〜2 秒に延ばし、Ease Out のプリセットと切り替えて比べると、違いがわかります。
+
+</details>
+
+<details>
+<summary><strong>曲線をリンクで共有できますか？</strong></summary>
+
+いいえ、アドレスは変わりません。cubic-bezier() の値を送れば、相手はスライダーで 4 つの数値を設定できます。
+
+</details>
+
+## ヒント
+
+- プリセット（登場の動きにはたいてい Out Quart が合います）から始めて、少しだけ調整しましょう。一から作る価値があることは、めったにありません。
+- ほとんどの UI では、X1 ≈ 0.2〜0.4、X2 ≈ 0.0 で、今風の引き締まった ease-out になります。
+- 曲線には合った長さを組み合わせましょう。どんなによい曲線でも、800 ms では遅く感じます。
+- ブランドの標準の曲線を CSS 変数（--ease-brand）に保存し、チーム全体で同じ曲線を使いましょう。
+- スマートフォンで試しましょう。120 Hz のデスクトップできびきび動いても、60 Hz のスマートフォンではぎこちなく見えることがあります。
+
+## 今すぐ試す
+
+<strong>[https://ztools.zaions.com/ja/css-cubic-bezier-generator](https://ztools.zaions.com/ja/css-cubic-bezier-generator)</strong>でCSS cubic-bezier 生成を開いて使います。
+
+[ツールを開く ↗](https://ztools.zaions.com/ja/css-cubic-bezier-generator)
+
+---
+
+<small>最終更新：2026-12-26 · 執筆：ZTools チーム · [このページを GitHub で編集](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/ja/docusaurus-plugin-content-docs/current/tools/generator/css-cubic-bezier-generator.mdx)</small>

@@ -1,7 +1,7 @@
 ---
 id: duplicate-remover
 title: "Remove Duplicate Lines — Deduplicate Text and Lists"
-description: "Remove duplicate lines from any text or list. Case-sensitive option, keep the first or last occurrence, count duplicates. Keep the original order or sort it."
+description: "Remove duplicate lines from any text or list. Case-sensitive option, keep the first or last copy, and see how many went. Keep the original order or sort it."
 sidebar_label: "Duplicate Line Remover"
 keywords:
   - "remove duplicate lines"
@@ -12,15 +12,15 @@ keywords:
   - "list deduplicator"
   - "free dedupe tool"
 last_update:
-  date: 2026-05-05
-  author: The ZTools team
+  date: 2026-12-26
+  author: "The ZTools team"
 ---
 
 import ToolCTA from '@site/src/components/ToolCTA';
 
 # Duplicate Line Remover
 
-A duplicate line remover scans a list of lines and outputs only unique entries, preserving either the first or last occurrence and optionally treating case as significant. The ZTools Duplicate Line Remover handles lists of any size, supports case-sensitive and case-insensitive comparison, lets you preserve original line order or sort the output alphabetically, can normalize whitespace before comparing (so "Apple " and "Apple" deduplicate), and shows the count of unique vs duplicate lines so you know exactly how many entries were removed.
+A duplicate line remover scans a list of lines and outputs only unique entries, preserving either the first or last occurrence and optionally treating case as significant. The ZTools Duplicate Line Remover compares with or without case, keeps the original line order or sorts the output, trims the spaces around each line before comparing (so "Apple " and "Apple" deduplicate), and tells you how many duplicates it removed. It can also work on words, single characters or comma-separated items instead of lines.
 
 <ToolCTA href="https://ztools.zaions.com/remove-duplicates" toolName="Duplicate Line Remover" kind="browser" />
 
@@ -28,107 +28,105 @@ A duplicate line remover scans a list of lines and outputs only unique entries, 
 
 ### Cleaning a contact list or email export
 
-A CSV export contains 5,000 rows with thousands of duplicate emails. Paste, deduplicate, paste back. Saves hours of "remove duplicates" in Excel where the menu options are buried.
+A CSV export has 5,000 email addresses in one column, many of them repeated. Paste the column, turn Case sensitive off so Ann@example.com and ann@example.com count as one, and copy the clean list back.
 
 ### Finding unique words in a document
 
-Tokenize a document into one word per line, deduplicate, and you've got the vocabulary list — useful for translation prep, glossary building, or vocabulary study.
+Paste the text, set "Dedupe by" to Words, and turn Case sensitive off. You get each word once, separated by spaces — a start for translation prep, glossary building, or vocabulary study. Punctuation stays attached, so "dog" and "dog." are two entries.
 
 ### Merging two lists without duplicates
 
-Concatenate list A and list B, run the deduplicator. The output is the union of both lists with no duplicates — faster than writing a one-off script.
+Paste list A, then list B under it. The output is the union of both lists with no duplicates — faster than writing a one-off script.
 
 ### URL list cleanup before importing into a tool
 
-A scraped list of URLs often has duplicates from query-parameter variations. Deduplicate, then run a separate "normalize URLs" pass for canonical comparison.
+A scraped list of URLs often repeats the same address. Deduplicate it here. URLs that differ only in their query parameters are different lines, so strip those parameters first if you want them to match.
 
 ## How it works
 
-1. **Paste your text or list** — One item per line. Empty lines and whitespace are handled per the options below.
-2. **Choose comparison options** — Case-sensitive: "Apple" and "apple" are different. Trim whitespace: " Apple " and "Apple" are the same. Skip blank lines: empty lines never count as duplicates.
-3. **Pick which duplicate to keep** — "First occurrence" preserves original order; "last occurrence" keeps the most recent entry. Choice rarely matters except for ordered lists.
-4. **Optionally sort and copy** — Output as-is, sorted alphabetically (A→Z), or sorted reverse (Z→A). One-click copy or download.
+1. <strong>Paste your text or list</strong> — One item per line. The result updates beside it as you type.
+2. <strong>Choose comparison options</strong> — Case sensitive (on): "Apple" and "apple" are different. Trim each line (on): " Apple " and "Apple" are the same, and the spaces are removed from the output too. Remove empty lines (off): while it is off, one blank line is kept and the other blank lines count as duplicates of it.
+3. <strong>Pick which duplicate to keep</strong> — "First occurrence" keeps each line where it first appeared; "Last occurrence" keeps the final copy and its place in the list. With case ignored, this also decides which spelling survives.
+4. <strong>Optionally sort and copy</strong> — Leave the result in its original order, or sort it A → Z or Z → A. Copy it, or download it as deduplicated.txt.
 
 ## Examples
 
-**Input:** apple
-banana
-apple
-cherry
-banana
+<strong>Input:</strong>
 
-**Output:** apple
-banana
-cherry
+<pre className="typedSample">{"apple\nbanana\napple\ncherry\nbanana"}</pre>
+
+<strong>Output:</strong>
+
+<pre className="typedSample">{"apple\nbanana\ncherry"}</pre>
 
 ---
 
-**Input:** Apple
-apple
-APPLE (case-sensitive)
+<strong>Input:</strong>
 
-**Output:** Apple
-apple
-APPLE (no duplicates removed)
+<pre className="typedSample">{"Apple\napple\nAPPLE (case-sensitive)"}</pre>
+
+<strong>Output:</strong>
+
+<pre className="typedSample">{"Apple\napple\nAPPLE (no duplicates removed)"}</pre>
 
 ---
 
-**Input:** Apple
-apple
-APPLE (case-insensitive)
+<strong>Input:</strong>
 
-**Output:** Apple
+<pre className="typedSample">{"Apple\napple\nAPPLE (case-insensitive)"}</pre>
+
+<strong>Output:</strong> Apple
 
 ## Frequently asked questions
 
 <details>
-<summary>**How do I remove duplicates while keeping the original order?**</summary>
+<summary><strong>How do I remove duplicates while keeping the original order?</strong></summary>
 
-Use "preserve first occurrence" (the default). The first time a line appears, it's kept; subsequent matches are removed. Original order of unique lines is preserved.
-
-</details>
-
-<details>
-<summary>**Can I count duplicates without removing them?**</summary>
-
-Yes — switch to the "count" mode. Each unique line is shown with its frequency (e.g., "apple ×3"). Useful for finding the most common items in a list.
+Leave the settings as they open: "First occurrence" and "Original order". The first time a line appears, it's kept; later matches are removed. The order of the unique lines stays the same.
 
 </details>
 
 <details>
-<summary>**Does the tool handle very large lists?**</summary>
+<summary><strong>Can I count duplicates without removing them?</strong></summary>
 
-Yes — millions of lines work in modern browsers. Processing happens client-side using a hash set for O(n) deduplication. Very large pastes may take a second or two but won't crash.
-
-</details>
-
-<details>
-<summary>**How does it handle lines that differ only in whitespace?**</summary>
-
-By default, "Apple" and "Apple " (trailing space) are different. Toggle "trim whitespace before compare" to make them match.
+You see the totals, such as 2 duplicates removed and 3 unique lines, and your input box keeps the full list. It does not show how often each line appears; for repeated words, the Word Frequency Counter does that.
 
 </details>
 
 <details>
-<summary>**Can it find lines that appear only once?**</summary>
+<summary><strong>Does the tool handle very large lists?</strong></summary>
 
-Yes — a "find unique only" mode shows lines that appear exactly once (the opposite of finding duplicates). Useful for finding outliers in a dataset.
+Yes. It makes one pass with a hash map in your browser, so the work grows in step with the list, not with its square. Hundreds of thousands of lines are fine on a normal computer; very large pastes are held back mostly by the text boxes themselves.
+
+</details>
+
+<details>
+<summary><strong>How does it handle lines that differ only in whitespace?</strong></summary>
+
+With "Trim each line" on, which is the default, "Apple" and "Apple " (trailing space) count as the same line. Turn it off to treat them as different. Spaces inside a line always count.
+
+</details>
+
+<details>
+<summary><strong>Can it remove duplicate words instead of lines?</strong></summary>
+
+Yes. Set "Dedupe by" to Words, Characters or Comma-separated items. Words come back separated by single spaces, and comma-separated items by a comma and a space.
 
 </details>
 
 ## Tips
 
-- Always trim whitespace when deduplicating user-entered data — invisible trailing spaces cause mysterious "duplicates" that don't look identical.
+- Leave "Trim each line" on for data people typed — invisible trailing spaces make two lines that look identical count as different.
 - For URLs, normalize the scheme/host case (http://Example.com vs http://example.com) before deduplicating.
 - Sorting after deduplication makes the output easier to scan and compare across runs.
-- For complex deduplication on multiple fields (e.g., CSV rows), use a spreadsheet — this tool works on whole lines.
+- For duplicates in one CSV column rather than whole rows, use a spreadsheet — this tool compares whole lines.
 
 ## Try it now
 
-Open Duplicate Line Remover at **[https://ztools.zaions.com/remove-duplicates](https://ztools.zaions.com/remove-duplicates)** to use the tool.
+Open Duplicate Line Remover at <strong>[https://ztools.zaions.com/remove-duplicates](https://ztools.zaions.com/remove-duplicates)</strong> to use the tool.
 
 [Open the tool ↗](https://ztools.zaions.com/remove-duplicates)
 
 ---
 
-*Last updated: 2026-05-05 · Author: The ZTools team · [Edit this page on GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/docs/tools/text/duplicate-remover.mdx)*
+<small>Last updated: 2026-12-26 · Author: The ZTools team · [Edit this page on GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/docs/tools/text/duplicate-remover.mdx)</small>

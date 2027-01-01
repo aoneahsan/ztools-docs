@@ -26,13 +26,13 @@ export type LocaleRow = (typeof LOCALES)[number];
 export const DEFAULT_LOCALE: LocaleCode = 'en';
 
 /** The languages this site is published in, in the order of `LOCALES`. */
-export const OFFERED_LOCALES: readonly LocaleCode[] = ['en'];
+export const OFFERED_LOCALES: readonly LocaleCode[] = LOCALES.map(({code}) => code);
 
 /**
  * The languages ztools.zaions.com itself is published in. A page that repeats the website's words names the website's
  * page as its canonical only in these.
  */
-export const WEBSITE_LOCALES: readonly LocaleCode[] = ['en'];
+export const WEBSITE_LOCALES: readonly LocaleCode[] = LOCALES.map(({code}) => code);
 
 /** Whether a string names one of the ten languages. */
 export function isLocale(code: string | undefined): code is LocaleCode {

@@ -1,0 +1,103 @@
+---
+id: page-speed-analyzer
+title: "Analyseur de vitesse de page : ce qui ralentit une page"
+description: "Cherchez dans le HTML d’une page ce qui la ralentit : scripts bloquants, images sans dimensions, DOM trop lourd, indications absentes. Un score, une correction par problème."
+sidebar_label: "Analyseur de vitesse de page"
+keywords:
+  - "page speed analyzer"
+  - "render blocking script checker"
+  - "html performance audit"
+  - "free page speed tool"
+  - "dom size checker"
+last_update:
+  date: 2026-12-26
+  author: "L’équipe ZTools"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# Analyseur de vitesse de page
+
+La vitesse d’une page, c’est le temps qu’elle met à se charger et à devenir utilisable ; les Core Web Vitals de Google (LCP, INP, CLS) font partie de ses systèmes de classement. Beaucoup de pages lentes ont les mêmes causes dans leur balisage. L’Analyseur de vitesse de page de ZTools lit le HTML d’une page, collé ou chargé depuis une URL, et cherche ces causes : scripts qui bloquent le rendu, feuilles de style trop nombreuses, images sans largeur ni hauteur, DOM trop profond ou trop gros. Il note la page sur 100 et propose une correction pour chaque problème. Il ne charge pas la page et ne la chronomètre pas : pour les vraies mesures, utilisez Lighthouse ou PageSpeed Insights.
+
+<ToolCTA href="https://ztools.zaions.com/page-speed-analyzer" toolName="Analyseur de vitesse de page" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"Quelle différence avec Lighthouse ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Lighthouse charge la page dans un navigateur et la chronomètre. Cet outil ne lit que le HTML : il est rapide et accepte du code non publié, mais son score est un ordre de grandeur, pas un résultat Lighthouse.\"}},{\"@type\":\"Question\",\"name\":\"Mesure-t-il les Core Web Vitals ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Non. LCP, INP et CLS demandent un vrai chargement de page. L’outil montre le balisage qui les dégrade souvent, comme les scripts bloquants et les images sans dimensions.\"}},{\"@type\":\"Question\",\"name\":\"Et la confidentialité ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Le HTML collé reste dans votre navigateur. Quand vous chargez une URL, notre serveur télécharge cette page et vous transmet le HTML.\"}}]}"}</script>
+</head>
+
+## Cas d’utilisation
+
+### Vérifier une page avant sa mise en ligne
+
+Collez le HTML d’un nouveau gabarit et voyez tout de suite ses problèmes, avant qu’il soit à une adresse publique que PageSpeed Insights puisse atteindre.
+
+### Comparer votre page à celle d’un concurrent
+
+Passez les pages l’une après l’autre et téléchargez les deux rapports. Comparez côte à côte le nombre de scripts, la taille du HTML et les éléments du DOM.
+
+### Suivre les progrès
+
+Lancez l’analyse avant et après une correction. Ajouter defer aux scripts du head supprime un problème critique et rend 20 points.
+
+### Trouver la cause probable d’une mauvaise mesure
+
+LCP élevé ? Regardez les scripts et les feuilles de style qui bloquent le rendu. CLS élevé ? Regardez les images sans largeur ni hauteur. Chaque problème vient avec sa correction.
+
+## Comment ça marche
+
+1. <strong>Collez du HTML ou chargez une URL</strong> : Le HTML collé ne demande aucun compte. Le chargement d’une URL passe par notre serveur et demande une connexion Google, avec un quota mensuel.
+2. <strong>Le balisage est vérifié</strong> : Le score part de 100 et perd 20 points par type de problème critique, 8 par avertissement et 3 par info. Vous pouvez changer les budgets d’éléments du DOM, de profondeur du DOM et de taille du HTML.
+3. <strong>Lisez le rapport</strong> : À partir de 80, c’est vert ; de 50 à 79, orange ; en dessous de 50, rouge. Filtrez les problèmes par gravité, puis copiez le rapport ou enregistrez-le en .txt.
+
+## Exemples
+
+<p><strong>Saisie :</strong> <bdi lang="en" dir="ltr" translate="no">{"The built-in sample page"}</bdi></p>
+
+<p><strong>Résultat :</strong> <bdi lang="en" dir="ltr" translate="no">{"7 out of 100. Critical: 2 render-blocking scripts, 8 images without dimensions, no viewport tag."}</bdi></p>
+
+---
+
+<p><strong>Saisie :</strong> <bdi lang="en" dir="ltr" translate="no">{"One blocking script in the head and two images with only a src"}</bdi></p>
+
+<p><strong>Résultat :</strong> <bdi lang="en" dir="ltr" translate="no">{"46 out of 100 on an otherwise clean page: two critical issues, one warning and two notes."}</bdi></p>
+
+## Questions fréquentes
+
+<details>
+<summary><strong>Quelle différence avec Lighthouse ?</strong></summary>
+
+Lighthouse charge la page dans un navigateur et la chronomètre. Cet outil ne lit que le HTML : il est rapide et accepte du code non publié, mais son score est un ordre de grandeur, pas un résultat Lighthouse.
+
+</details>
+
+<details>
+<summary><strong>Mesure-t-il les Core Web Vitals ?</strong></summary>
+
+Non. LCP, INP et CLS demandent un vrai chargement de page. L’outil montre le balisage qui les dégrade souvent, comme les scripts bloquants et les images sans dimensions.
+
+</details>
+
+<details>
+<summary><strong>Et la confidentialité ?</strong></summary>
+
+Le HTML collé reste dans votre navigateur. Quand vous chargez une URL, notre serveur télécharge cette page et vous transmet le HTML.
+
+</details>
+
+## Astuces
+
+- Collez le HTML que votre serveur envoie en production, pas une version de développement, qui contient souvent des scripts en plus.
+- Les scripts et les images ne sont pas téléchargés. Une grande image de 5 Mo passe ici si sa balise est correcte : vérifiez le poids des fichiers dans l’onglet Réseau de votre navigateur.
+- Toutes les images ne doivent pas être différées. Laissez l’image principale du haut se charger tout de suite et ajoutez loading="lazy" à celles qui viennent plus bas.
+- Corrigez d’abord les problèmes critiques, puis lancez Lighthouse ou PageSpeed Insights pour avoir des mesures.
+
+## Essayer maintenant
+
+Ouvrez Analyseur de vitesse de page sur <strong>[https://ztools.zaions.com/fr/page-speed-analyzer](https://ztools.zaions.com/fr/page-speed-analyzer)</strong> pour utiliser l’outil.
+
+[Ouvrir l’outil ↗](https://ztools.zaions.com/fr/page-speed-analyzer)
+
+---
+
+<small>Dernière mise à jour : 2026-12-26 · Auteur : L’équipe ZTools · [Modifier cette page sur GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/fr/docusaurus-plugin-content-docs/current/tools/seo/page-speed-analyzer.mdx)</small>

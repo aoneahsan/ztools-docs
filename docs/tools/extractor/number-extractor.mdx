@@ -1,7 +1,7 @@
 ---
 id: number-extractor
 title: "Number Extractor — Pull Integers, Decimals and Prices"
-description: "Extract integers, decimals, percentages, currency from text. Skip dates / phones. Reads $1,234.56 and 1.234,56, and tells you which kind each number is."
+description: "Extract integers, decimals, percentages, currency and fractions from text. Reads $1,234.56 and 1.5e6, and tells you which kind each number is. Export to CSV."
 sidebar_label: "Number Extractor"
 keywords:
   - "number extractor"
@@ -11,15 +11,15 @@ keywords:
   - "free number parser"
   - "numeric extraction tool"
 last_update:
-  date: 2026-05-05
-  author: The ZTools team
+  date: 2026-12-26
+  author: "The ZTools team"
 ---
 
 import ToolCTA from '@site/src/components/ToolCTA';
 
 # Number Extractor
 
-A number extractor scans text for numeric values — integers, decimals, percentages, currency amounts, scientific notation — and outputs a clean list, skipping numeric patterns that match dates, phone numbers, or version strings to avoid noise. The ZTools Number Extractor runs entirely in the browser, supports US ($1,234.56), European (1.234,56), and ISO formats, classifies each match (integer, decimal, percent, currency), and exports as a sorted, deduplicated list with optional unit / context columns.
+A number extractor scans text for numeric values — integers, decimals, percentages, currency amounts, fractions, scientific notation — and outputs a clean list. The ZTools Number Extractor runs entirely in the browser, reads the US convention (comma for thousands, dot for decimals), classifies each match (integer, decimal, percentage, currency, fraction, scientific), and exports a list you can deduplicate, sort by value and limit to a range.
 
 <ToolCTA href="https://ztools.zaions.com/number-extractor" toolName="Number Extractor" kind="browser" />
 
@@ -35,96 +35,96 @@ Extract every numeric value (statistics, p-values, sample sizes) from a methods 
 
 ### Bulk number cleanup
 
-Customer-feedback survey with numeric ratings buried in free text. Extract to compute averages and distributions.
+Customer-feedback survey with numeric ratings buried in free text. Turn off "Remove duplicates" so repeated ratings all count, and read the average above the list.
 
 ### Product spec extraction
 
-Paste a product description; extract dimensions, weights, capacities for tabular comparison.
+Paste a product description; extract dimensions, weights, capacities for tabular comparison. Units are not saved, so keep the source text beside the list.
 
 ## How it works
 
-1. **Paste text** — Free-form text or pasted document. Numbers in any format.
-2. **Apply numeric patterns** — Integers, decimals, scientific (1e6), currency ($1,234.56), percent (45%), units (10 kg).
-3. **Classify each match** — Integer / decimal / percent / currency / scientific. Tag with unit if detected.
-4. **Heuristic filter** — Skip patterns that look like dates (5/1/24), phones (555-1234), or version strings (1.2.3) to reduce false positives.
-5. **Export** — Plain list, CSV with classification + raw match + parsed value + context columns.
+1. <strong>Paste text</strong> — Free-form text, a pasted document, or a text file of up to 15 MB.
+2. <strong>Apply numeric patterns</strong> — Integers, decimals, scientific (1e6), currency ($1,234.56), percent (45%), fractions (3/4).
+3. <strong>Classify each match</strong> — Integer, decimal, percentage, currency, fraction or scientific, with the currency code for symbols such as $, € and ₹.
+4. <strong>Filter</strong> — Switch any type on or off, set a minimum and a maximum value, leave out negative numbers, sort by value.
+5. <strong>Export</strong> — Plain list, JSON, or CSV with the original text, value, type and currency.
 
 ## Examples
 
-**Input:** "$1,234.56 invoice with 8.5% tax = $1,339.50"
+<strong>Input:</strong> "$1,234.56 invoice with 8.5% tax = $1,339.50"
 
-**Output:** 1234.56 (currency), 8.5 (percent), 1339.50 (currency).
-
----
-
-**Input:** "Sample n=42, p&lt;0.001, age 24.3 ± 3.1 years"
-
-**Output:** 42, 0.001, 24.3, 3.1.
+<strong>Output:</strong> 1234.56 (currency, USD), 8.5 (percentage), 1339.5 (currency, USD).
 
 ---
 
-**Input:** "Released v1.2.3 in 2024 with 10000 users"
+<strong>Input:</strong> "Sample n=42, p&lt;0.001, age 24.3 ± 3.1 years"
 
-**Output:** Skips "1.2.3" (version) and "2024" (year). Keeps 10000.
+<strong>Output:</strong> 42, 0.001, 24.3, 3.1.
+
+---
+
+<strong>Input:</strong> "Released v1.2.3 in 2024 with 10000 users"
+
+<strong>Output:</strong> 2024 and 10000. "v1.2.3" is skipped because a letter touches it; the year is kept, since it is a number too.
 
 ## Frequently asked questions
 
 <details>
-<summary>**How does it skip dates and phones?**</summary>
+<summary><strong>Does it skip dates and phone numbers?</strong></summary>
 
-Heuristics: 4-digit standalone integers (year-like), patterns like "555-1234", "(555) 123-4567", and explicit time formats are filtered out. Adjustable strictness if too aggressive.
-
-</details>
-
-<details>
-<summary>**What about scientific notation?**</summary>
-
-Yes — "1.5e6" and "1.5×10^6" both extract. Toggleable.
+No. They come out in pieces: 5/1/24 gives 5, 1 and 24, and 555-1234 gives 555 and 1234. Delete them from the text first, or use the minimum and maximum value and the type switches to narrow the list.
 
 </details>
 
 <details>
-<summary>**Currency: what currencies are recognised?**</summary>
+<summary><strong>What about scientific notation?</strong></summary>
 
-$, €, £, ¥, ₹, plus 3-letter codes (USD, EUR). Currency-symbol detection populates the unit column.
-
-</details>
-
-<details>
-<summary>**How are thousands separators handled?**</summary>
-
-Auto-detected by locale. US: 1,234.56 → 1234.56. EU: 1.234,56 → 1234.56. Toggle locale to change.
+"1.5e6" and "6.02E23" are read as one number. "1.5×10^6" is not: it comes out as 1.5, 10 and 6.
 
 </details>
 
 <details>
-<summary>**Is the input uploaded?**</summary>
+<summary><strong>Currency: what currencies are recognised?</strong></summary>
+
+$, €, £, ¥, ₹, ₨, ₩, ₽, Rs, A$, C$, R$, CHF, kr and zł, when they stand before the number. After the number, or as a code such as USD, the number is kept but listed without a currency.
+
+</details>
+
+<details>
+<summary><strong>How are thousands separators handled?</strong></summary>
+
+A comma is always a thousands separator and a dot is always the decimal point: 1,234.56 gives 1234.56. European numbers such as 1.234,56 are split wrongly, so swap the separators first.
+
+</details>
+
+<details>
+<summary><strong>Is the input uploaded?</strong></summary>
 
 No — client-side.
 
 </details>
 
 <details>
-<summary>**Why are some numbers missing?**</summary>
+<summary><strong>Why are some numbers missing?</strong></summary>
 
-Heuristic filters err on the side of avoiding false positives (e.g. dates). If you need every digit cluster regardless of context, switch to "permissive" mode.
+Equal numbers are listed once unless you turn off "Remove duplicates". Digits glued to letters (v2, A4) are skipped on purpose, and a type that is switched off is hidden.
 
 </details>
 
 ## Tips
 
-- Pick the right locale before extracting — wrong locale flips the meaning of comma vs period.
-- Use the context column (raw surrounding text) to verify high-stakes extractions.
-- For financial data, validate sums against expected totals — extraction misses one digit cleanly produces wrong totals.
-- Combine classification filters (only currency, only percent) for cleaner downstream analysis.
-- Run permissive mode then manually filter when context-aware mode is too aggressive.
+- Check how the source writes decimals before extracting — with 1.234,56 the comma and the dot must be swapped first.
+- Use the original column in the CSV to verify high-stakes extractions against the source.
+- For financial data, compare sums with the expected totals — one missed or doubled number gives a wrong total.
+- Leave only one type switched on (currency, percentages) for cleaner downstream analysis.
+- For averages and totals, turn off "Remove duplicates" first, or equal amounts count only once.
 
 ## Try it now
 
-Open Number Extractor at **[https://ztools.zaions.com/number-extractor](https://ztools.zaions.com/number-extractor)** to use the tool.
+Open Number Extractor at <strong>[https://ztools.zaions.com/number-extractor](https://ztools.zaions.com/number-extractor)</strong> to use the tool.
 
 [Open the tool ↗](https://ztools.zaions.com/number-extractor)
 
 ---
 
-*Last updated: 2026-05-05 · Author: The ZTools team · [Edit this page on GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/docs/tools/extractor/number-extractor.mdx)*
+<small>Last updated: 2026-12-26 · Author: The ZTools team · [Edit this page on GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/docs/tools/extractor/number-extractor.mdx)</small>

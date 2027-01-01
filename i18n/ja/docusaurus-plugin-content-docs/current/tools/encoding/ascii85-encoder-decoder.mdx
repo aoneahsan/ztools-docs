@@ -1,0 +1,128 @@
+---
+id: ascii85-encoder-decoder
+title: "ASCII85 エンコーダー/デコーダー — Base64 より短い"
+description: "テキストを ASCII85（Base85）にエンコードし、元に戻します。Base64 より約 6% 短くなります。PDF と PostScript 用の Adobe ASCII85 に加え、btoa と Z85 にも対応。"
+sidebar_label: "ASCII85 エンコーダー/デコーダー"
+keywords:
+  - "ascii85 encoder"
+  - "base85 encoder"
+  - "ascii85 decoder"
+  - "base85 decoder"
+  - "z85 encoder"
+  - "postscript ascii85"
+  - "free ascii85 tool"
+last_update:
+  date: 2026-12-26
+  author: "ZTools チーム"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# ASCII85 エンコーダー/デコーダー
+
+ASCII85（Base85 とも呼ばれます）は、印字可能な 85 種類の ASCII 文字を使い、4 バイトを 5 文字で表すエンコード方式です。Base64 ではサイズが 33% 増えるのに対し、こちらは 25% で済みます。ZTools の ASCII85 エンコーダー/デコーダーには、Adobe（PDF と PostScript で使用、`&lt;~` と `~&gt;` で囲む）、元祖の btoa、ZeroMQ の Z85 の 3 種類があります。読み書きするのはテキストで、UTF-8 のバイトとして扱います。
+
+<ToolCTA href="https://ztools.zaions.com/tools/ascii85-encoder-decoder" toolName="ASCII85 エンコーダー/デコーダー" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"ASCII85 と Base64 はどう違いますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"ASCII85 は印字可能な 85 文字（Base64 は 64 文字）を使い、4 バイトを 5 文字で表します（Base64 は 3 バイトを 4 文字）。その結果、サイズの増え方は Base64 の 33% に対して 25% で、約 6% 短くなります。ただし「特殊」な文字が多く、URL や JSON の文字列などでは余分なエスケープが必要になることがあります。\"}},{\"@type\":\"Question\",\"name\":\"Base64 ではなく ASCII85 を使うのは、どんなときですか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"ASCII85 が標準のフィルターの 1 つになっている PDF や PostScript を扱うときか、すでに ASCII85 を前提としているシステムのときです。HTTP での転送や、ほとんどの JSON API には、文字の種類が単純な Base64 を使い続けてください。\"}},{\"@type\":\"Question\",\"name\":\"Adobe、btoa、Z85 の違いは何ですか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Adobe と btoa は、! から u までの同じ文字の並びを使います。Adobe は出力を \\u003c~ と ~> で囲み、btoa は囲まない代わりに、スペース 4 つを y に短縮します。どちらも、ゼロの 4 バイトを z に短縮します。Z85 は ZeroMQ の版で、ソースコードや JSON の文字列で安全な文字を選んでいます。\"}},{\"@type\":\"Question\",\"name\":\"ASCII85 は Base85 と同じですか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"ほぼ同じです。Base85 は方式全体の名前で、ASCII85 はそのうち Adobe が使うものです。ほかの種類（RFC 1924、Z85）は、使う文字が違いますが、85 進法で表すしくみは同じです。\"}},{\"@type\":\"Question\",\"name\":\"任意のバイナリデータをエンコードできますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"いいえ。テキストを受け取って UTF-8 のバイトをエンコードし、デコードしたバイトはテキストとして表示します。画像などのバイナリファイルには、コマンドラインのツールかライブラリを使ってください。\"}},{\"@type\":\"Question\",\"name\":\"テキストはアップロードされますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"いいえ。エンコードもデコードも、すべてブラウザー内で行います。\"}}]}"}</script>
+</head>
+
+## 使いどころ
+
+### PDF ファイルの中のテキストストリームを読む
+
+PDF は、ASCII85Decode フィルターでストリームを保存でき、データは `~&gt;` で終わります。ここに貼り付けると読めます。うまくいくのは、圧縮されていないページの命令やメタデータなど、中身がプレーンテキストの場合です。さらに圧縮されている（FlateDecode）場合や画像の場合は、デコードしたバイトをテキストとして表示するため、読める出力になりません。
+
+### PostScript の文字列を読み書きする
+
+PostScript のレベル 2 以降は、`&lt;~` と `~&gt;` で囲んだ ASCII85 の文字列を受け付けます。手で書くファイルに貼り付けるために 1 行のテキストをエンコードしたり、中身を知るためにデコードしたりできます。
+
+### 自分の Base85 のコードを確かめる
+
+エンコーダーを書いているなら、同じテキストをこのページにもかけて比べましょう。3 つの種類は文字の並びと省略の方法が違うので、実装しているものを選んでください。Git のパッチと Python の `b85encode` は 4 つ目の文字の並びを使い、このページにはありません。
+
+### サイズに制限のあるテキスト専用の欄に収める
+
+印字可能な文字しか使えず、1 バイトも惜しい欄では、ASCII85 のほうが Base64 より約 6% 短くなります。ただし、HTML と JSON でエスケープの必要な `&lt;`、`&gt;`、`&`、`"`、`\\` を使うのが難点です。Z85 は引用符とバックスラッシュを使わないので、JSON の文字列の中でも安全です。
+
+## 仕組み
+
+1. <strong>入力欄にテキストを貼り付ける</strong>：エンコードするのは、絵文字を含むどんなテキストでも構いません。デコードするのは、`&lt;~` と `~&gt;` の記号が付いた、または付いていない ASCII85 の文字列です。スペースと改行は無視されます。
+2. <strong>方向と種類を選ぶ</strong>：上で「エンコード」か「デコード」を選びます。種類は「詳細設定」にあります。Adobe は `&lt;~` `~&gt;` を付け、ゼロの 4 バイトを `z` と書きます。btoa には記号がなく、スペース 4 つを `y` とも書きます。Z85 は独自の文字の並びを使い、省略はありません。
+3. <strong>入力しながら結果を読む</strong>：エンコードでは、4 バイトごとに ASCII85 の 5 文字になります。デコードでは、5 文字ごとに 4 バイトになります。Adobe と btoa では最後の塊が短くても構いません。Z85 ではちょうど 4 バイトの倍数である必要があり、そうでなければ知らせます。
+4. <strong>数を確かめる</strong>：出力の下の行に、入力のバイト数と出力の文字数が表示されます。デコードできないものがあれば、メッセージにその文字と位置が示されます。
+5. <strong>コピーまたはダウンロード</strong>：出力をコピーするか、テキストファイルとして保存します。エンコードした出力は好きな幅で折り返せます。「入れ替え」を押すと、出力を逆の処理にかけられます。
+
+## 例
+
+<p><strong>入力：</strong> <bdi lang="en" dir="ltr" translate="no">{"Encode: \"Hello\""}</bdi></p>
+
+<p><strong>出力：</strong> <bdi lang="en" dir="ltr" translate="no">{"<~87cURDZ~>"}</bdi></p>
+
+---
+
+<p><strong>入力：</strong> <bdi lang="en" dir="ltr" translate="no">{"Decode: <~87cURDZ~>"}</bdi></p>
+
+<p><strong>出力：</strong> <bdi lang="en" dir="ltr" translate="no">{"Hello"}</bdi></p>
+
+## よくある質問
+
+<details>
+<summary><strong>ASCII85 と Base64 はどう違いますか？</strong></summary>
+
+ASCII85 は印字可能な 85 文字（Base64 は 64 文字）を使い、4 バイトを 5 文字で表します（Base64 は 3 バイトを 4 文字）。その結果、サイズの増え方は Base64 の 33% に対して 25% で、約 6% 短くなります。ただし「特殊」な文字が多く、URL や JSON の文字列などでは余分なエスケープが必要になることがあります。
+
+</details>
+
+<details>
+<summary><strong>Base64 ではなく ASCII85 を使うのは、どんなときですか？</strong></summary>
+
+ASCII85 が標準のフィルターの 1 つになっている PDF や PostScript を扱うときか、すでに ASCII85 を前提としているシステムのときです。HTTP での転送や、ほとんどの JSON API には、文字の種類が単純な Base64 を使い続けてください。
+
+</details>
+
+<details>
+<summary><strong>Adobe、btoa、Z85 の違いは何ですか？</strong></summary>
+
+Adobe と btoa は、`!` から `u` までの同じ文字の並びを使います。Adobe は出力を `&lt;~` と `~&gt;` で囲み、btoa は囲まない代わりに、スペース 4 つを `y` に短縮します。どちらも、ゼロの 4 バイトを `z` に短縮します。Z85 は ZeroMQ の版で、ソースコードや JSON の文字列で安全な文字を選んでいます。
+
+</details>
+
+<details>
+<summary><strong>ASCII85 は Base85 と同じですか？</strong></summary>
+
+ほぼ同じです。Base85 は方式全体の名前で、ASCII85 はそのうち Adobe が使うものです。ほかの種類（RFC 1924、Z85）は、使う文字が違いますが、85 進法で表すしくみは同じです。
+
+</details>
+
+<details>
+<summary><strong>任意のバイナリデータをエンコードできますか？</strong></summary>
+
+いいえ。テキストを受け取って UTF-8 のバイトをエンコードし、デコードしたバイトはテキストとして表示します。画像などのバイナリファイルには、コマンドラインのツールかライブラリを使ってください。
+
+</details>
+
+<details>
+<summary><strong>テキストはアップロードされますか？</strong></summary>
+
+いいえ。エンコードもデコードも、すべてブラウザー内で行います。
+
+</details>
+
+## ヒント
+
+- PDF/PostScript の作業には Adobe を使いましょう。どちらの形式も、この文字の並びを前提としています。PDF のストリームでは、先頭の `&lt;~` を外してください。
+- URL で安全なエンコードには、Base64URL を選びましょう。ASCII85 と Z85 には、`?`、`#`、`%` など、URL で意味を持つ文字が含まれます。
+- ゼロが続くデータでは、`z` で短縮する ASCII85（Adobe）を使うと、さらにバイト数を減らせます。
+- とにかく短くしたいなら Base91 もありますが、対応しているツールはわずかです。
+
+## 今すぐ試す
+
+<strong>[https://ztools.zaions.com/ja/tools/ascii85-encoder-decoder](https://ztools.zaions.com/ja/tools/ascii85-encoder-decoder)</strong>でASCII85 エンコーダー/デコーダーを開いて使います。
+
+[ツールを開く ↗](https://ztools.zaions.com/ja/tools/ascii85-encoder-decoder)
+
+---
+
+<small>最終更新：2026-12-26 · 執筆：ZTools チーム · [このページを GitHub で編集](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/ja/docusaurus-plugin-content-docs/current/tools/encoding/ascii85-encoder-decoder.mdx)</small>

@@ -1,0 +1,135 @@
+---
+id: yaml-to-json
+title: "YAML 转 JSON：双向转换，标出出错的行"
+description: "边输入边把 YAML 转换为 JSON，或把 JSON 转换为 YAML。支持锚点、多行文本和嵌套，并显示错误所在的行和列。无需上传。"
+sidebar_label: "YAML 转 JSON"
+keywords:
+  - "yaml to json"
+  - "json to yaml"
+  - "yaml json converter"
+  - "convert yaml to json"
+  - "yaml parser online"
+  - "yaml validator"
+  - "kubernetes yaml to json"
+  - "free yaml tool"
+last_update:
+  date: 2026-12-27
+  author: "ZTools 团队"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# YAML 转 JSON
+
+YAML 转 JSON 工具读取 YAML 文档，把相同的数据写成 JSON，列表、映射、数字和字符串都保持原样。ZTools YAML ↔ JSON 工具使用 js-yaml 库，能处理锚点、别名、多行标量（保留换行的 `|` 和折叠的 `&gt;`）、显式类型标签（`!!str`、`!!int`）以及嵌套的映射和序列。常见用途是在两种格式之间转换 Kubernetes 清单、GitHub Actions 工作流、Docker Compose 文件和 Ansible playbook，以配合只接受其中一种格式的工具。
+
+<ToolCTA href="https://ztools.zaions.com/tools/yaml-to-json" toolName="YAML 转 JSON" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"支持哪个 YAML 版本？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"适合配置文件的混合规则。不带引号的 yes、no、on 和 off 保持为单词，与 YAML 1.2 相同；只有 true 和 false 会变成布尔值。数字和日期遵循 YAML 1.1，所以 010 会读成八进制数 8，1:30 会读成 90。想保留为文本，请给这类值加上引号。\"}},{\"@type\":\"Question\",\"name\":\"会保留 YAML 的锚点和别名吗？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"它们在解析时就会展开，JSON 输出包含完整展开的结构。反方向时，YAML 输出不会自动加入锚点；如果需要，请在转换后手动添加。\"}},{\"@type\":\"Question\",\"name\":\"多行字符串怎样处理？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"保留换行的块标量（|）会保留换行；折叠标量（>）会用空格把各行连起来。两者都转换为带 \\\\n 转义的标准 JSON 字符串。\"}},{\"@type\":\"Question\",\"name\":\"注释会怎样？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"YAML 注释在解析时会去掉，因为 JSON 不支持注释。如果需要保留，请把原始 YAML 和转换后的 JSON 一起存放。\"}},{\"@type\":\"Question\",\"name\":\"支持 YAML 的显式类型标签吗？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"支持，!!str、!!int、!!float、!!bool、!!null、!!seq、!!map 和 !!timestamp 都能识别。日期会输出为 ISO 文本，例如 2024-11-05T00:00:00.000Z。JSON 没有对应 !!set 和 !!binary 的形式，所以集合变成列表，二进制数据保留为 Base64 文本。\"}},{\"@type\":\"Question\",\"name\":\"能处理多文档 YAML 吗？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"能。多文档 YAML（以 --- 分隔）会转换为 JSON 数组，每个文档一个元素。\"}}]}"}</script>
+</head>
+
+## 适用场景
+
+### 把 Kubernetes 清单从 YAML 转换为 JSON
+
+大多数 Kubernetes 资源用 YAML 编写，但 Pulumi、CDK8s 或自定义控制器等工具常常需要 JSON。粘贴 YAML，转换为 JSON，再把输出交给你选用的工具，不必手动重写清单。
+
+### 检查 CI/CD 工作流文件
+
+GitHub Actions、GitLab CI 和 CircleCI 都使用 YAML。粘贴文件后，缺少的锚点或重复的键会连同行和列一起报告。转换成功时，JSON 会显示填好所有别名的完整结构，GitHub Actions 文件的 `on:` 键也会保留原名。
+
+### 把配置从 JSON 迁移到便于人工编辑的 YAML
+
+嵌套很深的 `config.json` 编辑起来很痛苦。转换为更易读的 YAML，在编辑器中修改；如果运行环境需要 JSON，部署前再转换回去。
+
+### 通过来回转换验证 YAML
+
+YAML → JSON 转换成功，就说明 YAML 能正确解析。如果失败，错误消息会给出行和列，并显示出错的位置。按 JSON → YAML → JSON 转换一圈，得到的应该是同样的 JSON。
+
+## 工作原理
+
+1. <strong>把 YAML 或 JSON 粘贴到输入框</strong>：粘贴文本本身，这里不能上传文件。“载入示例”会填入一个例子。
+2. <strong>选择方向</strong>：页面打开时是 YAML → JSON。可在顶部选择另一个方向，或点击“交换”反转方向，并把输出作为新的输入。
+3. <strong>解析和验证</strong>：js-yaml 会边输入边填好锚点和别名，并应用类型标签。错误会附上行号和列号。
+4. <strong>以目标格式重新输出</strong>：默认缩进 2 个空格，可以改为 4 个，JSON 还可以用制表符。你也可以对键排序，把 JSON 放在一行，或以紧凑的流样式书写 YAML。
+5. <strong>复制或下载</strong>：一键复制，或下载为 `converted.json` 或 `converted.yaml`。输入会留在左侧，你可以改个设置再转换一次。
+
+## 示例
+
+<strong>输入：</strong>
+
+<pre className="typedSample" lang="en" dir="ltr" translate="no">{"name: ZTools\ntools: 519\ncategories:\n  - text\n  - image\n  - data"}</pre>
+
+<strong>输出：</strong>
+
+<pre className="typedSample" lang="en" dir="ltr" translate="no">{"{\n  \"name\": \"ZTools\",\n  \"tools\": 519,\n  \"categories\": [\n    \"text\",\n    \"image\",\n    \"data\"\n  ]\n}"}</pre>
+
+---
+
+<p><strong>输入：</strong> <bdi lang="en" dir="ltr" translate="no">{"{ \"version\": 1, \"services\": { \"web\": { \"port\": 8080 } } }"}</bdi></p>
+
+<strong>输出：</strong>
+
+<pre className="typedSample" lang="en" dir="ltr" translate="no">{"version: 1\nservices:\n  web:\n    port: 8080"}</pre>
+
+## 常见问题
+
+<details>
+<summary><strong>支持哪个 YAML 版本？</strong></summary>
+
+适合配置文件的混合规则。不带引号的 yes、no、on 和 off 保持为单词，与 YAML 1.2 相同；只有 true 和 false 会变成布尔值。数字和日期遵循 YAML 1.1，所以 010 会读成八进制数 8，1:30 会读成 90。想保留为文本，请给这类值加上引号。
+
+</details>
+
+<details>
+<summary><strong>会保留 YAML 的锚点和别名吗？</strong></summary>
+
+它们在解析时就会展开，JSON 输出包含完整展开的结构。反方向时，YAML 输出不会自动加入锚点；如果需要，请在转换后手动添加。
+
+</details>
+
+<details>
+<summary><strong>多行字符串怎样处理？</strong></summary>
+
+保留换行的块标量（`|`）会保留换行；折叠标量（`&gt;`）会用空格把各行连起来。两者都转换为带 `\\n` 转义的标准 JSON 字符串。
+
+</details>
+
+<details>
+<summary><strong>注释会怎样？</strong></summary>
+
+YAML 注释在解析时会去掉，因为 JSON 不支持注释。如果需要保留，请把原始 YAML 和转换后的 JSON 一起存放。
+
+</details>
+
+<details>
+<summary><strong>支持 YAML 的显式类型标签吗？</strong></summary>
+
+支持，`!!str`、`!!int`、`!!float`、`!!bool`、`!!null`、`!!seq`、`!!map` 和 `!!timestamp` 都能识别。日期会输出为 ISO 文本，例如 2024-11-05T00:00:00.000Z。JSON 没有对应 `!!set` 和 `!!binary` 的形式，所以集合变成列表，二进制数据保留为 Base64 文本。
+
+</details>
+
+<details>
+<summary><strong>能处理多文档 YAML 吗？</strong></summary>
+
+能。多文档 YAML（以 `---` 分隔）会转换为 JSON 数组，每个文档一个元素。
+
+</details>
+
+## 技巧
+
+- 想验证 YAML 语法，试着转换一下。转换成功就很能说明语法正确。
+- 其他 YAML 1.1 解析器仍可能把“yes”和“no”变成 `true` 和 `false`，虽然这个工具会保留为单词。在供其他程序读取的文件中，请给它们加上引号。
+- 调试 GitHub Actions 时，把 workflow.yml 转换为 JSON，就能看到填好锚点的每个作业和步骤。
+- 转换回 YAML 时，为了易读请优先用块样式，流样式只用于简短的行内结构。
+
+## 立即试用
+
+前往 <strong>[https://ztools.zaions.com/zh-Hans/tools/yaml-to-json](https://ztools.zaions.com/zh-Hans/tools/yaml-to-json)</strong> 打开并使用“YAML 转 JSON”。
+
+[打开工具 ↗](https://ztools.zaions.com/zh-Hans/tools/yaml-to-json)
+
+---
+
+<small>最近更新：2026-12-27 · 作者：ZTools 团队 · [在 GitHub 上编辑此页](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/zh-Hans/docusaurus-plugin-content-docs/current/tools/data/yaml-to-json.mdx)</small>

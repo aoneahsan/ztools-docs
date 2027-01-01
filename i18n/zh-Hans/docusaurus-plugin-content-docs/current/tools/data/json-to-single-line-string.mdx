@@ -1,0 +1,132 @@
+---
+id: json-to-single-line-string
+title: "JSON 转单行字符串：序列化并转义，免费"
+description: "把多行 JSON 变成一个转义好的字符串，用于代码、环境变量或配置，可选双引号、单引号或反引号。也能把转义字符串还原为 JSON。"
+sidebar_label: "JSON 转单行字符串"
+keywords:
+  - "json to single line"
+  - "json stringify online"
+  - "minify json one line"
+  - "json escape string"
+  - "json to env var"
+last_update:
+  date: 2026-12-26
+  author: "ZTools 团队"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# JSON 转单行字符串
+
+把 JSON 转换为单行字符串，就是去掉换行并转义引号，让结果能放进 JavaScript 字符串字面量、配置值，或另一个 JSON 文档的字段。ZTools JSON 转单行字符串会先检查 JSON，把它压缩，再放进你选择的引号（双引号、单引号或反引号）中，并且只转义这种引号需要转义的字符。它也能反过来用：粘贴转义字符串，得到易读的 JSON。
+
+<ToolCTA href="https://ztools.zaions.com/json-to-single-line-string" toolName="JSON 转单行字符串" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"它和 JSON 压缩有什么不同？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"压缩只去掉空白，到此为止。这个工具还会转义并加上引号，让结果能放进其他代码或另一个 JSON 文档。如果只需要普通的单行 JSON，请使用 JSON 压缩。\"}},{\"@type\":\"Question\",\"name\":\"会保留键的顺序吗？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"会，只有一个例外：“10”和“2”这样由整数组成的键，会按升序移到最前面，因为 JavaScript 对象就是这样工作的。\"}},{\"@type\":\"Question\",\"name\":\"Unicode 字符怎么处理？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"默认保持原样。如果接收方的系统会弄乱带重音的字母或表情符号，请打开“转义非 ASCII 字符”，é 就会变成 \\\\u00e9。\"}},{\"@type\":\"Question\",\"name\":\"能处理 10 MB 的 JSON 吗？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"没有固定限制。处理由你的设备完成，所以几 MB 的内容可能会让文本框变慢。\"}},{\"@type\":\"Question\",\"name\":\"输出还是有效的 JSON 吗？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"使用双引号时是的，它是一个 JSON 字符串。解析一次得到 JSON 的文本，再解析一次得到数据。单引号和反引号版本是 JavaScript，不是 JSON。\"}},{\"@type\":\"Question\",\"name\":\"会去掉注释吗？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"严格的 JSON 没有注释，所以带注释的输入无法解析。需要时，请先用支持 JSON5 的工具预处理。\"}}]}"}</script>
+</head>
+
+## 适用场景
+
+### 把 JSON 写进 .env 文件
+
+十二要素应用把配置放在环境变量中。多行的 JSON 配置必须压成一行，引号通常还要为 shell 转义。
+
+### 编写 curl 命令
+
+选择单引号，把结果粘贴在 curl -d 后面。命令保持在一行内，更方便复制和分享。如果数据中有撇号或反斜杠，请把 JSON 存成文件，改用 -d @file.json。
+
+### 在 YAML 标量中内嵌 JSON
+
+一行带引号的内容比多行块简单：config: '\{...\}'。如果 JSON 中有撇号，请写两次，因为 YAML 在单引号内不认识 \\'。
+
+### 粘贴到 SQL 的 TEXT 列
+
+把 JSON 存进 TEXT/VARCHAR 列时，单行更适合每条记录显示一行的 SQL 客户端。
+
+## 工作原理
+
+1. <strong>粘贴美化过的 JSON</strong>：工具用 JSON.parse 检查，然后去掉字符串以外的空格和换行。
+2. <strong>选择方向</strong>：“JSON → 字符串”生成转义字符串。“字符串 → JSON”把这样的字符串还原为易读的 JSON。
+3. <strong>选择引号样式</strong>：双引号适用于 JSON 和大多数语言。单引号更短，因为里面的双引号不用转义。反引号用于 JavaScript 模板字符串。关闭“给输出加上引号”，就只得到引号里面的内容。
+4. <strong>复制结果</strong>：一键复制。输出是完整的字符串，可以直接粘贴到环境变量、curl 命令或代码中。
+
+## 示例
+
+<strong>输入：</strong>
+
+<pre className="typedSample" lang="en" dir="ltr" translate="no">{"{\n  \"name\": \"Alice\",\n  \"tags\": [\"a\", \"b\"]\n}"}</pre>
+
+<p><strong>输出：</strong> <bdi lang="en" dir="ltr" translate="no">{"With single quotes: '{\"name\":\"Alice\",\"tags\":[\"a\",\"b\"]}'"}</bdi></p>
+
+---
+
+<p><strong>输入：</strong> <bdi lang="en" dir="ltr" translate="no">{"Same input, double quotes"}</bdi></p>
+
+<p><strong>输出：</strong> <bdi lang="en" dir="ltr" translate="no">{"\"{\\\"name\\\":\\\"Alice\\\",\\\"tags\\\":[\\\"a\\\",\\\"b\\\"]}\" — fits inside a JS string literal or a JSON string field."}</bdi></p>
+
+---
+
+<p><strong>输入：</strong> <bdi lang="en" dir="ltr" translate="no">{"For curl: --data \"{...}\""}</bdi></p>
+
+<p><strong>输出：</strong> <bdi lang="en" dir="ltr" translate="no">{"curl -X POST -d '{\"name\":\"Alice\",\"tags\":[\"a\",\"b\"]}' https://api.example.com — single quotes survive the shell unescaped."}</bdi></p>
+
+## 常见问题
+
+<details>
+<summary><strong>它和 JSON 压缩有什么不同？</strong></summary>
+
+压缩只去掉空白，到此为止。这个工具还会转义并加上引号，让结果能放进其他代码或另一个 JSON 文档。如果只需要普通的单行 JSON，请使用 JSON 压缩。
+
+</details>
+
+<details>
+<summary><strong>会保留键的顺序吗？</strong></summary>
+
+会，只有一个例外：“10”和“2”这样由整数组成的键，会按升序移到最前面，因为 JavaScript 对象就是这样工作的。
+
+</details>
+
+<details>
+<summary><strong>Unicode 字符怎么处理？</strong></summary>
+
+默认保持原样。如果接收方的系统会弄乱带重音的字母或表情符号，请打开“转义非 ASCII 字符”，é 就会变成 \\u00e9。
+
+</details>
+
+<details>
+<summary><strong>能处理 10 MB 的 JSON 吗？</strong></summary>
+
+没有固定限制。处理由你的设备完成，所以几 MB 的内容可能会让文本框变慢。
+
+</details>
+
+<details>
+<summary><strong>输出还是有效的 JSON 吗？</strong></summary>
+
+使用双引号时是的，它是一个 JSON 字符串。解析一次得到 JSON 的文本，再解析一次得到数据。单引号和反引号版本是 JavaScript，不是 JSON。
+
+</details>
+
+<details>
+<summary><strong>会去掉注释吗？</strong></summary>
+
+严格的 JSON 没有注释，所以带注释的输入无法解析。需要时，请先用支持 JSON5 的工具预处理。
+
+</details>
+
+## 技巧
+
+- 用于环境变量时，特别大的 JSON 更适合用 base64 编码：看起来像乱码，但没有转义的麻烦。
+- 嵌入 shell 命令时，单引号（'）比双引号（"）好，因为 shell 不会解释单引号里的任何内容。
+- 在 Postman 中，把 JSON 原样粘贴到 raw 请求体即可。只有环境变量、命令行参数和字符串字面量才需要单行。
+
+## 立即试用
+
+前往 <strong>[https://ztools.zaions.com/zh-Hans/json-to-single-line-string](https://ztools.zaions.com/zh-Hans/json-to-single-line-string)</strong> 打开并使用“JSON 转单行字符串”。
+
+[打开工具 ↗](https://ztools.zaions.com/zh-Hans/json-to-single-line-string)
+
+---
+
+<small>最近更新：2026-12-26 · 作者：ZTools 团队 · [在 GitHub 上编辑此页](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/zh-Hans/docusaurus-plugin-content-docs/current/tools/data/json-to-single-line-string.mdx)</small>

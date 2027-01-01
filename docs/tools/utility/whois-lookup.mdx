@@ -1,7 +1,7 @@
 ---
 id: whois-lookup
-title: "WHOIS Lookup — Domain Registration, Owner, Expiry Date"
-description: "Look up WHOIS data for any domain — registrar, registration date, expiry date, name servers, registrant (when public). See when a domain name runs out."
+title: "WHOIS Lookup — Registrar, Registration and Expiry Date"
+description: "Look up a domain's registrar, registration and expiry dates, status, name servers and registrant (when public). See when a domain name runs out."
 sidebar_label: "WHOIS Lookup"
 keywords:
   - "whois lookup"
@@ -13,15 +13,15 @@ keywords:
   - "free whois tool"
   - "domain owner lookup"
 last_update:
-  date: 2026-05-05
-  author: The ZTools team
+  date: 2026-12-26
+  author: "The ZTools team"
 ---
 
 import ToolCTA from '@site/src/components/ToolCTA';
 
 # WHOIS Lookup
 
-A WHOIS lookup tool queries the public WHOIS database for registration information about a domain name: the registrar, original registration date, expiry date, last update date, name servers, and registrant contact details (when not redacted by privacy services or GDPR). The ZTools WHOIS Lookup tool returns parsed, human-readable WHOIS data for `.com`, `.net`, `.org`, country-code TLDs (`.co.uk`, `.de`, `.in`), and most new gTLDs (`.app`, `.dev`, `.io`).
+A WHOIS lookup tool asks the public registration records for information about a domain name: the registrar, original registration date, expiry date, last update date, name servers, and registrant contact details (when not redacted by privacy services or GDPR). The ZTools WHOIS Lookup tool uses RDAP, the web-based successor to WHOIS, and shows the answer in plain fields. It covers `.com`, `.net`, `.org` and newer endings such as `.app` and `.dev`. Country endings vary: some publish RDAP data and a few do not.
 
 <ToolCTA href="https://ztools.zaions.com/tools/whois-lookup" toolName="WHOIS Lookup" kind="browser" />
 
@@ -29,81 +29,81 @@ A WHOIS lookup tool queries the public WHOIS database for registration informati
 
 ### Checking when a competitor's domain was first registered
 
-The "Created Date" field reveals when a domain was first registered, often a proxy for when a project or company started. Useful competitive intel and for spotting domains rebranded from a parked state.
+The "Registered" date shows when the current registration began, often close to when a project or company started. A domain that lapsed and was bought again shows the later date.
 
-### Verifying domain ownership before buying or renewing
+### Checking a domain before you transfer or renew it
 
-Confirm the current registrar and expiry date before initiating a transfer. Domains expiring in under 60 days often hit transfer holds; the WHOIS expiry tells you whether you can move it now.
+Confirm the current registrar and expiry date before initiating a transfer. Look at the status too: "client transfer prohibited" means the lock has to come off first. A domain registered or transferred in the last 60 days usually can't be moved yet.
 
 ### Detecting parked or expiring domains for acquisition
 
-A domain that's been parked for years with no name servers (or default registrar parking NS) and is approaching expiry may be acquirable cheaply via drop-catching or backorder services.
+A domain with no name servers, or only its registrar's parking servers, may be one its owner no longer needs. If the expiry date is near, or the status says "redemption period" or "pending delete", a backorder service may get it when it is released.
 
 ### Investigating phishing or trademark abuse
 
-Look up a suspicious domain — registration &lt; 30 days, generic registrar (Namecheap, Porkbun), and privacy-protected ownership are common indicators of throwaway phishing infrastructure.
+Look up a suspicious domain — a registration only days old is a common warning sign. Hidden ownership is normal and proves nothing. The abuse email and phone of the registrar, when published, are where to report it.
 
 ## How it works
 
-1. **Enter a domain name** — Bare domain (`example.com`) or with `https://` prefix — the tool normalizes the input. Subdomains are stripped to the registrable domain.
-2. **Click Lookup** — The tool queries the appropriate WHOIS server for the TLD (e.g., whois.verisign-grs.com for `.com`) via a serverless proxy that bridges the WHOIS protocol (port 43) to HTTPS.
-3. **Read the registration data** — Registrar, creation/update/expiry dates, name servers, and contact info (where not redacted).
-4. **Note privacy redactions** — Since GDPR (2018), most registrant details are redacted by default for individual owners. Corporate registrants may still show full info.
-5. **Cross-reference with DNS lookup** — Pair with our DNS Lookup tool: WHOIS tells you who owns the registration; DNS tells you where it currently points.
+1. <strong>Enter a domain name</strong> — Bare domain (`example.com`) or a full web address; the tool keeps the host name and drops `www.`. Leave out other subdomains, because `shop.example.com` has no registration of its own.
+2. <strong>Click Look up</strong> — Your browser asks rdap.org, a public service, which passes the question to the registry in charge of that ending. Both see the domain and your IP address. Your last few lookups are kept in your browser.
+3. <strong>Read the registration data</strong> — Registrar, dates of registration, last update and expiry, status, DNSSEC and name servers. Contacts and the raw data are under "Registrant, abuse contact & raw data".
+4. <strong>Note privacy redactions</strong> — Since GDPR (2018), most owner names, emails and addresses are hidden. A company name or country may still be shown.
+5. <strong>Cross-reference with DNS lookup</strong> — Pair with our DNS Lookup tool: this one tells you where and until when the domain is registered; DNS tells you where it points now.
 
 ## Examples
 
-**Input:** google.com
+<strong>Input:</strong> google.com
 
-**Output:** Registrar: MarkMonitor Inc. Created: 1997-09-15. Expires: 2028-09-14. Status: clientDeleteProhibited, clientTransferProhibited, clientUpdateProhibited.
+<strong>Output:</strong> Registrar: MarkMonitor Inc. Registered: September 15, 1997. Expires: September 14, 2028. Status includes: client delete prohibited, client transfer prohibited, client update prohibited.
 
 ---
 
-**Input:** example.com
+<strong>Input:</strong> example.com
 
-**Output:** Registrar: Reserved by ICANN. Created: 1995-08-14. Expires: 2025-08-13.
+<strong>Output:</strong> Registrar: RESERVED-Internet Assigned Numbers Authority. Registered: August 14, 1995.
 
 ## Frequently asked questions
 
 <details>
-<summary>**Why is the registrant information hidden?**</summary>
+<summary><strong>Why is the registrant information hidden?</strong></summary>
 
-Since GDPR took effect in May 2018, registrars redact personally identifiable information for individual registrants by default. Corporate registrants may opt in to public display. Use a registrar's "anonymous email" link to contact the owner without revealing their address.
-
-</details>
-
-<details>
-<summary>**How do I know if a domain is available to register?**</summary>
-
-A WHOIS lookup that returns "No match for ..." or "Domain not found" usually means the domain is unregistered. Verify at any registrar before buying — sometimes WHOIS lags by a few hours behind real availability.
+Since GDPR took effect in May 2018, registrars hide personal details by default, and most apply it to companies as well. To reach the owner, look for a contact form or forwarding address on the registrar's site; the tool links to that site when the record gives it.
 
 </details>
 
 <details>
-<summary>**What does "clientTransferProhibited" mean?**</summary>
+<summary><strong>How do I know if a domain is available to register?</strong></summary>
 
-A registrar lock that prevents the domain from being transferred to another registrar without the owner first removing the lock. Common security default for high-value domains.
-
-</details>
-
-<details>
-<summary>**Why is the WHOIS data different for `.com` vs `.io` or country TLDs?**</summary>
-
-Each TLD has its own registry with its own WHOIS server and data format. The tool normalizes the most common fields, but exact wording and available fields vary.
+"No registration record found" often means that nobody has registered it. It can also mean that you typed a subdomain, or that the ending publishes no RDAP data. Check with a registrar before you count on it.
 
 </details>
 
 <details>
-<summary>**Can I look up historical WHOIS records?**</summary>
+<summary><strong>What does "clientTransferProhibited" mean?</strong></summary>
 
-No — this tool shows current WHOIS only. Historical WHOIS is a paid service from providers like DomainTools or WhoisXMLAPI.
+A registrar lock that prevents the domain from being transferred to another registrar without the owner first removing the lock. Many registrars switch it on for every domain. This tool writes it as "client transfer prohibited" and explains each status when you point at it.
 
 </details>
 
 <details>
-<summary>**Is my WHOIS query logged?**</summary>
+<summary><strong>Why do some domain endings show less data?</strong></summary>
 
-WHOIS servers may log queries. If you need anonymity, route through a VPN or query via Tor.
+Each ending has its own registry, which decides what it publishes. Some country registries give no RDAP data, or don't allow browsers to ask for it. In that case, use the lookup page on the registry's own site.
+
+</details>
+
+<details>
+<summary><strong>Can I look up historical WHOIS records?</strong></summary>
+
+No — this tool shows the current record only. Companies such as DomainTools and WhoisXML API sell access to older records.
+
+</details>
+
+<details>
+<summary><strong>Who sees the domain I look up?</strong></summary>
+
+rdap.org and the registry for that ending receive it, along with your IP address, and may log it. We store nothing on our servers. The recent list stays in your browser until you clear it.
 
 </details>
 
@@ -112,14 +112,14 @@ WHOIS servers may log queries. If you need anonymity, route through a VPN or que
 - Set domain auto-renew at your registrar — losing a domain to lapse-and-snipe is among the most painful infra mistakes.
 - Enable transfer-lock and 2FA at your registrar to prevent domain hijacking.
 - For brand monitoring, set calendar reminders for the expiry dates of your important competitor or partner domains.
-- Cross-check WHOIS with DNS — discrepancies (e.g., name servers in WHOIS differ from live NS records) hint at recent or in-progress changes.
+- Compare the name servers here with the NS records in our DNS Lookup. If they differ, a move is probably under way or was left unfinished.
 
 ## Try it now
 
-Open WHOIS Lookup at **[https://ztools.zaions.com/tools/whois-lookup](https://ztools.zaions.com/tools/whois-lookup)** to use the tool.
+Open WHOIS Lookup at <strong>[https://ztools.zaions.com/tools/whois-lookup](https://ztools.zaions.com/tools/whois-lookup)</strong> to use the tool.
 
 [Open the tool ↗](https://ztools.zaions.com/tools/whois-lookup)
 
 ---
 
-*Last updated: 2026-05-05 · Author: The ZTools team · [Edit this page on GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/docs/tools/utility/whois-lookup.mdx)*
+<small>Last updated: 2026-12-26 · Author: The ZTools team · [Edit this page on GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/docs/tools/utility/whois-lookup.mdx)</small>

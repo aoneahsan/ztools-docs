@@ -1,7 +1,7 @@
 ---
 id: pdf-to-excel
 title: "PDF to Excel Converter — Extract Tables to XLSX"
-description: "Extract tables from PDF into editable Excel (.xlsx) spreadsheets. Detects rows, columns, headers automatically. No watermark. Check merged cells after."
+description: "Turn PDF tables into editable Excel (.xlsx) sheets. Rows and columns are found from the text layout, with a preview and a column setting. No watermark."
 sidebar_label: "PDF to Excel Converter"
 keywords:
   - "pdf to excel"
@@ -12,15 +12,15 @@ keywords:
   - "free pdf to excel"
   - "pdf data extractor"
 last_update:
-  date: 2026-05-05
-  author: The ZTools team
+  date: 2026-12-27
+  author: "The ZTools team"
 ---
 
 import ToolCTA from '@site/src/components/ToolCTA';
 
 # PDF to Excel Converter
 
-A PDF-to-Excel converter extracts tabular data from a PDF and rebuilds it as an editable Microsoft Excel `.xlsx` workbook. The ZTools PDF to Excel tool uses `pdf.js` to extract text with positional coordinates, then runs a table-detection algorithm that clusters cells into rows and columns based on alignment patterns. Each detected table becomes a worksheet; tables spanning multiple pages are merged. Designed for financial reports, invoices, scientific datasets, and any PDF where the value is in the numbers, not the prose.
+A PDF-to-Excel converter extracts tabular data from a PDF and rebuilds it as an editable Microsoft Excel `.xlsx` workbook. The ZTools PDF to Excel tool uses `pdf.js` to extract text with positional coordinates, then lines the text up into rows and columns. Each page becomes a worksheet, or all pages go into one sheet. It places all the text on the page, not only the tables, so expect a few extra rows to delete. Designed for financial reports, invoices, price lists, and any PDF that is mostly tables.
 
 <ToolCTA href="https://ztools.zaions.com/pdf-to-excel" toolName="PDF to Excel Converter" kind="browser" />
 
@@ -28,11 +28,11 @@ A PDF-to-Excel converter extracts tabular data from a PDF and rebuilds it as an 
 
 ### Extracting financial data from quarterly reports
 
-Public company reports embed dozens of tables (income statement, balance sheet, segment breakdowns). Convert to Excel, run formulas, build trend charts — instead of retyping hundreds of numbers.
+Public company reports embed dozens of tables (income statement, balance sheet, segment breakdowns). Pick the pages with those tables, and convert them, instead of retyping hundreds of numbers.
 
 ### Processing supplier invoices into a master spreadsheet
 
-Each supplier sends invoices as PDF. Convert each to Excel, then concatenate into your accounts-payable master sheet. Saves hours per month vs manual entry.
+Each supplier sends invoices as PDF. Convert each one to Excel, then copy the line items into your accounts-payable sheet.
 
 ### Working with research datasets published as PDF
 
@@ -40,85 +40,85 @@ Academic papers often hide their data in PDF tables. Convert to XLSX, run analys
 
 ### Migrating legacy reports to a new BI tool
 
-Years of old PDF reports → tables in Excel → ingest into a BI tool for trend analysis. The converter is the bridge from PDF archives to live analytics.
+Years of old PDF reports → tables in Excel → ingest into a BI tool for trend analysis.
 
 ## How it works
 
-1. **Drag-drop your PDF** — File loads into browser memory.
-2. **Optionally select page range** — Convert only specific pages if you know where the tables are. Saves time on long reports.
-3. **Click Convert** — The tool extracts text with x/y coordinates, identifies horizontal rows and vertical columns from alignment, and assigns text to cells in the resulting grid.
-4. **Preview detected tables** — Each table is shown with its row/column count and a small preview. Reject false positives or merge fragments.
-5. **Download as XLSX** — Each table becomes a worksheet in the output workbook. Open in Excel, Google Sheets, or Numbers.
+1. <strong>Drag-drop your PDF</strong> — File loads into browser memory. The limit is 50 MB.
+2. <strong>Optionally select page range</strong> — Under Advanced settings, type the pages that hold the tables. Pages of plain text only add rows you would have to delete.
+3. <strong>Check the preview</strong> — The tool shows the first 15 rows of a page as a grid, with the number of rows and columns it found. The columns are worked out from the gaps between pieces of text.
+4. <strong>Adjust the columns</strong> — If two columns are stuck together, lower "Column split gap"; if one column is cut in two, raise it. The preview changes as you move it. You can also choose one sheet per page or one sheet for everything.
+5. <strong>Download as XLSX</strong> — Click "Convert & download". Open the workbook in Excel, Google Sheets, or LibreOffice.
 
 ## Examples
 
-**Input:** 10-page financial report with 8 tables across 6 pages
+<strong>Input:</strong> 10-page financial report with tables on 6 pages, "Pages to convert" set to those 6
 
-**Output:** XLSX with 8 worksheets, one per table; cross-page tables merged into a single sheet
+<strong>Output:</strong> XLSX with 6 worksheets, one per page and named "Page 3", "Page 4" and so on; two tables on one page share a sheet
 
 ---
 
-**Input:** 20-page invoice batch (one table per page)
+<strong>Input:</strong> 20-page invoice batch (one table per page)
 
-**Output:** XLSX with 20 worksheets, named by page number — ready for batch concatenation
+<strong>Output:</strong> XLSX with 20 worksheets named by page number, or a single sheet with a blank row between pages
 
 ## Frequently asked questions
 
 <details>
-<summary>**How accurate is table detection?**</summary>
+<summary><strong>How accurate is table detection?</strong></summary>
 
-Accuracy is highest for tables with clear column alignment and visible borders or consistent spacing. Borderless tables with merged cells or nested structures may need manual cleanup.
-
-</details>
-
-<details>
-<summary>**Will my PDF be uploaded?**</summary>
-
-No. Extraction runs entirely in your browser via `pdf.js`. No data leaves your device.
+It works best on tables with clear gaps between columns. The tool looks at where the text sits, not at drawn borders, so merged cells, wrapped text and headings above the table may need cleaning up. A page can have up to 40 columns.
 
 </details>
 
 <details>
-<summary>**Can it convert scanned (image-based) PDFs?**</summary>
+<summary><strong>Will my PDF be uploaded?</strong></summary>
 
-Not directly — this tool extracts the existing text layer. For scanned PDFs, run our PDF OCR tool first to create a text layer, then convert.
-
-</details>
-
-<details>
-<summary>**What if a table spans multiple pages?**</summary>
-
-The tool detects continuation tables (same column structure across consecutive pages) and merges them into a single worksheet. If detection fails, the tables appear as separate sheets you can merge in Excel.
+No. Extraction runs entirely in your browser via `pdf.js`, and the PDF is not sent anywhere.
 
 </details>
 
 <details>
-<summary>**Are formulas preserved?**</summary>
+<summary><strong>Can it convert scanned (image-based) PDFs?</strong></summary>
 
-PDFs don't contain formulas — only the calculated text values. The output XLSX has values only; you'll need to re-add any formulas you want.
+Not directly, because this tool reads the text layer a PDF already has. Our PDF OCR tool can pull the text out of a scan as plain text, but not as a table.
 
 </details>
 
 <details>
-<summary>**Can I export as CSV instead?**</summary>
+<summary><strong>What if a table spans multiple pages?</strong></summary>
 
-After converting to XLSX, open in Excel or Sheets and save the active worksheet as CSV. Or use our JSON to CSV / CSV converters for batch transformations.
+By default each page gets its own sheet. Choose "One sheet" to stack all the pages in one, with a blank row between them. Columns are worked out page by page, so check that they line up.
+
+</details>
+
+<details>
+<summary><strong>Are formulas preserved?</strong></summary>
+
+PDFs don't contain formulas — only the calculated text values. Plain numbers such as 1200 or 12.50 come out as numbers. Numbers with a thousands separator or a currency sign stay text, so convert those in Excel (Data → Text to Columns, or the VALUE function) before adding formulas.
+
+</details>
+
+<details>
+<summary><strong>Can I export as CSV instead?</strong></summary>
+
+After converting to XLSX, open in Excel or Sheets and save the active worksheet as CSV.
 
 </details>
 
 ## Tips
 
-- For large reports, convert one page-range at a time to verify quality before processing the whole file.
-- Tables with visible borders convert most accurately — borderless tables may need manual cleanup.
-- For scanned PDFs, OCR first; the converter only extracts text that already exists in the PDF.
+- For large reports, convert only the pages with tables; set them in "Pages to convert".
+- Fix the columns with "Column split gap" before you download; it is quicker than repairing them in Excel.
+- For scanned PDFs this tool finds nothing; it only reads text that already exists in the PDF.
 - After conversion, use Excel's "Get & Transform" (Power Query) to clean up any layout artifacts.
 
 ## Try it now
 
-Open PDF to Excel Converter at **[https://ztools.zaions.com/pdf-to-excel](https://ztools.zaions.com/pdf-to-excel)** to use the tool.
+Open PDF to Excel Converter at <strong>[https://ztools.zaions.com/pdf-to-excel](https://ztools.zaions.com/pdf-to-excel)</strong> to use the tool.
 
 [Open the tool ↗](https://ztools.zaions.com/pdf-to-excel)
 
 ---
 
-*Last updated: 2026-05-05 · Author: The ZTools team · [Edit this page on GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/docs/tools/pdf/pdf-to-excel.mdx)*
+<small>Last updated: 2026-12-27 · Author: The ZTools team · [Edit this page on GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/docs/tools/pdf/pdf-to-excel.mdx)</small>

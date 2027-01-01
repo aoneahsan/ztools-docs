@@ -1,7 +1,7 @@
 ---
 id: html-encoder
 title: "HTML Encoder & Decoder — Escape Special Characters"
-description: "Encode HTML special characters to entities (& → &amp;) or decode entities back to characters. Prevents XSS, fixes display bugs. Free, in-browser."
+description: "Encode HTML special characters to entities (& → &amp;) or decode entities back to characters. Helps stop XSS and fixes display bugs, in your browser."
 sidebar_label: "HTML Encoder/Decoder"
 keywords:
   - "html encoder"
@@ -14,15 +14,15 @@ keywords:
   - "html character encoder"
   - "free html encoder"
 last_update:
-  date: 2026-05-05
-  author: The ZTools team
+  date: 2026-12-26
+  author: "The ZTools team"
 ---
 
 import ToolCTA from '@site/src/components/ToolCTA';
 
 # HTML Encoder/Decoder
 
-An HTML encoder converts characters with special meaning in HTML — `&lt;`, `&gt;`, `&`, `"`, `'` — into their named or numeric entity equivalents (`&lt;`, `&gt;`, `&amp;`, `&quot;`, `&#39;`) so they render as literal text instead of being parsed as markup. The ZTools HTML Encoder is bidirectional: paste raw text to escape, or paste entity-laden text to decode back to characters. Encoding is the first line of defense against cross-site scripting (XSS) when injecting user-supplied data into HTML, and is required when displaying code samples, JSON snippets, or template syntax inside an article.
+An HTML encoder converts characters with special meaning in HTML — `&lt;`, `&gt;`, `&`, `"`, `'` — into their named or numeric entity equivalents (`&lt;`, `&gt;`, `&amp;`, `&quot;`, `&apos;`) so they render as literal text instead of being parsed as markup. The ZTools HTML Encoder is bidirectional: set it to Encode for raw text, or to Decode to turn entities back into characters. Encoding is the first line of defense against cross-site scripting (XSS) when injecting user-supplied data into HTML, and is required when displaying code samples, JSON snippets, or template syntax inside an article.
 
 <ToolCTA href="https://ztools.zaions.com/html-entities" toolName="HTML Encoder/Decoder" kind="browser" />
 
@@ -30,81 +30,81 @@ An HTML encoder converts characters with special meaning in HTML — `&lt;`, `&g
 
 ### Displaying code samples in a blog post or documentation page
 
-Want to show readers `&lt;script&gt;alert("xss")&lt;/script&gt;` as literal text? Encode it first to `&lt;script&gt;alert(&quot;xss&quot;)&lt;/script&gt;` and the browser will render the characters instead of executing the script. Saves the round trip through a syntax-highlighter's escape function.
+Want to show readers `&lt;script&gt;alert("xss")&lt;/script&gt;` as literal text? Encode it first to `&lt;script&gt;alert(&quot;xss&quot;)&lt;/script&gt;` and the browser will render the characters instead of executing the script.
 
-### Sanitizing user-submitted content before rendering
+### Checking how user-submitted content should look once escaped
 
-Comment forms, profile bios, and reviews often accept free text. Encode the input server-side or client-side before injecting into the DOM via `innerHTML` to neutralize XSS payloads. Even a single un-encoded `&lt;` can become a script-injection vector.
+Comment forms, profile bios, and reviews often accept free text. Your own code has to escape that text before it reaches `innerHTML`; paste a suspicious comment here to see exactly what the escaped version should be, and compare it with what your page prints. One un-encoded `&lt;` can be enough to let a script in.
 
-### Embedding HTML inside JSON or XML payloads
+### Putting an HTML snippet inside an XML or HTML attribute
 
-When sending an HTML snippet inside a JSON string or XML attribute, the entities prevent the snippet from breaking the outer parser. The receiving end can decode back to raw HTML when actually rendering.
+An HTML snippet inside an attribute, such as `srcdoc` or `data-content`, breaks at its first quote. Encode it with the five special characters and the attribute stays in one piece; the parser turns it back into HTML when it reads the value.
 
 ### Debugging "why is my HTML rendering as text" issues
 
-When a developer sees `&lt;div&gt;` instead of an actual div, paste the source into the decoder; the tool reveals whether the data was double-encoded somewhere in the pipeline (a common bug when frameworks auto-escape values that were already escaped).
+When a developer sees `&lt;div&gt;` instead of an actual div, paste the source into the decoder. It decodes one level at a time, so if entities are still there after the first pass, the data was double-encoded somewhere in the pipeline (a common bug when frameworks auto-escape values that were already escaped).
 
 ## How it works
 
-1. **Paste text into the input pane** — Raw text, HTML markup, or already-encoded text. The tool detects which mode you need based on which button you click.
-2. **Choose encode or decode** — Encode replaces `&lt;`, `&gt;`, `&`, `"`, `'` with named entities. Decode walks the string and replaces every recognized entity (named or numeric) with the literal character.
-3. **Pick encoding scope** — Minimal (only HTML-special chars) or extensive (all non-ASCII characters become numeric entities). Use minimal for general HTML; extensive for legacy systems that mishandle UTF-8.
-4. **Click Convert** — Output appears in the right pane with a character count and entity count for sanity-checking.
-5. **Copy or download** — One-click copy. Original input remains for re-encoding with different settings.
+1. <strong>Choose Encode or Decode</strong> — The switch at the top sets the direction. Swap flips it and moves the output into the input, which is a quick way to check a round trip.
+2. <strong>Paste your text on the left</strong> — Encode replaces `&lt;`, `&gt;`, `&`, `"`, `'` with entities. Decode replaces decimal and hex entities, plus about 75 common named ones such as `&copy;` and `&rarr;`. A name it does not know is left as it was.
+3. <strong>Pick encoding scope</strong> — In Advanced settings, choose only the five special characters, or all non-ASCII characters too. Use the first for general HTML; the second for old systems that mishandle UTF-8. You can also pick named, decimal, or hex entities.
+4. <strong>Read the result as you type</strong> — There is no Convert button. The right pane updates with every change and a badge counts the entities.
+5. <strong>Copy or download</strong> — Copy the output or save it as a text file. Your input stays put, so you can change the settings and compare.
 
 ## Examples
 
-**Input:** &lt;div class="alert"&gt;Hello & welcome!&lt;/div&gt;
+<strong>Input:</strong> &lt;div class="alert"&gt;Hello & welcome!&lt;/div&gt;
 
-**Output:** &lt;div class=&quot;alert&quot;&gt;Hello &amp; welcome!&lt;/div&gt;
+<strong>Output:</strong> &lt;div class=&quot;alert&quot;&gt;Hello &amp; welcome!&lt;/div&gt;
 
 ---
 
-**Input:** &copy; 2026 ZTools &mdash; Free &amp; Open
+<strong>Input:</strong> &copy; 2026 ZTools &mdash; Free &amp; Open
 
-**Output:** © 2026 ZTools — Free & Open
+<strong>Output:</strong> © 2026 ZTools — Free & Open
 
 ## Frequently asked questions
 
 <details>
-<summary>**Why do I need to encode HTML?**</summary>
+<summary><strong>Why do I need to encode HTML?</strong></summary>
 
-Without encoding, browser parsers interpret `&lt;script&gt;` and similar tags as actual elements — opening the door to cross-site scripting (XSS). Encoding turns them into harmless text.
+Without encoding, the browser reads `&lt;img onerror=…&gt;`, `&lt;script&gt;` and similar tags as real elements, which opens the door to cross-site scripting (XSS). Encoding turns them into harmless text.
 
 </details>
 
 <details>
-<summary>**What's the difference between named and numeric entities?**</summary>
+<summary><strong>What's the difference between named and numeric entities?</strong></summary>
 
 Named entities like `&amp;` are human-readable but limited to a fixed set. Numeric entities like `&#38;` or `&#x26;` work for any Unicode code point. For modern UTF-8 documents, named entities suffice for the HTML-special chars; everything else can stay as raw UTF-8.
 
 </details>
 
 <details>
-<summary>**Should I encode every character?**</summary>
+<summary><strong>Should I encode every character?</strong></summary>
 
 No — only the five HTML-special characters (`&lt;`, `&gt;`, `&`, `"`, `'`) need encoding in modern UTF-8 documents. Over-encoding bloats your HTML and can break copy-paste for non-developers.
 
 </details>
 
 <details>
-<summary>**How do I prevent double-encoding?**</summary>
+<summary><strong>How do I prevent double-encoding?</strong></summary>
 
 Encode exactly once, at the boundary where untrusted text enters HTML. If your framework auto-escapes (Jinja, Mustache, React JSX, Vue templates), do not encode again.
 
 </details>
 
 <details>
-<summary>**Is HTML encoding the same as URL encoding?**</summary>
+<summary><strong>Is HTML encoding the same as URL encoding?</strong></summary>
 
-No. URL encoding (percent-encoding) is for query strings and paths (e.g., `%20` for space). HTML encoding is for HTML body content. Use the right one for the right context — mixing them produces broken output.
+No. URL encoding (percent-encoding) is for query strings and paths (e.g., `%20` for space). HTML encoding is for HTML text and attribute values. Use the right one for the right context — mixing them produces broken output.
 
 </details>
 
 <details>
-<summary>**Can the tool handle non-ASCII characters?**</summary>
+<summary><strong>Can the tool handle non-ASCII characters?</strong></summary>
 
-Yes. In "extensive" mode, every non-ASCII character is converted to a numeric entity. In "minimal" mode, non-ASCII stays as UTF-8 (the modern recommendation).
+Yes. Choose "All non-ASCII characters" and each one becomes an entity: a name where the tool knows one (`©` → `&copy;`), a number otherwise (`é` → `&#233;`). With "Only special", non-ASCII stays as UTF-8, which is the modern recommendation.
 
 </details>
 
@@ -117,10 +117,10 @@ Yes. In "extensive" mode, every non-ASCII character is converted to a numeric en
 
 ## Try it now
 
-Open HTML Encoder/Decoder at **[https://ztools.zaions.com/html-entities](https://ztools.zaions.com/html-entities)** to use the tool.
+Open HTML Encoder/Decoder at <strong>[https://ztools.zaions.com/html-entities](https://ztools.zaions.com/html-entities)</strong> to use the tool.
 
 [Open the tool ↗](https://ztools.zaions.com/html-entities)
 
 ---
 
-*Last updated: 2026-05-05 · Author: The ZTools team · [Edit this page on GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/docs/tools/encoding/html-encoder.mdx)*
+<small>Last updated: 2026-12-26 · Author: The ZTools team · [Edit this page on GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/docs/tools/encoding/html-encoder.mdx)</small>

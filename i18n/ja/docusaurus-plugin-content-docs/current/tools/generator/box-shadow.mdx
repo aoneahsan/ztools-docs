@@ -1,0 +1,135 @@
+---
+id: box-shadow
+title: "ボックスシャドウデザイナー — やわらかい影、内側の影、光彩"
+description: "横と縦のずれ、ぼかし、広がり、色、不透明度、内側の影を決めて、CSS の box-shadow を生成。カード、円、ボタンでのライブプレビューと、プリセットがあります。"
+sidebar_label: "ボックスシャドウデザイナー"
+keywords:
+  - "box shadow generator"
+  - "css shadow generator"
+  - "css box shadow"
+  - "css glow effect"
+  - "shadow css"
+  - "css inset shadow"
+last_update:
+  date: 2026-12-26
+  author: "ZTools チーム"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# ボックスシャドウデザイナー
+
+ボックスシャドウデザイナーは、CSS の外側と内側の影を、ずれ、ぼかしの半径、広がり、色、不透明度まで細かく決めて作るツールです。ZTools のボックスシャドウデザイナーでは、影を 1 つずつデザインします。カード、円、ボタンでのライブプレビュー、6 種類のプリセット（「やわらかい」「くっきり」「浮き上がり」「枠線」「光彩」「内側の光彩」）があり、CSS はそのままコピーして貼り付けられます。マテリアルデザインのような重なった影にするには、影を 2〜3 個作り、値をカンマでつないでください。見た目だけのもので、JavaScript も画像も使いません。
+
+<ToolCTA href="https://ztools.zaions.com/box-shadow" toolName="ボックスシャドウデザイナー" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"影はいくつ重ねるべきですか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"簡単なものなら 1 つ、本物らしい奥行きには 2〜3 つです。3 つを超えても効果は少なく、描画が重くなります。このツールは 1 つずつ作るので、値をそれぞれコピーし、1 つの box-shadow の中でカンマで区切ってください。\"}},{\"@type\":\"Question\",\"name\":\"影が灰色で、生気がなく見えるのはなぜですか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"真っ黒な影は、作り物のように見えるからです。ページの背景の主な色を暗くしたものを使いましょう。たとえば、10% の黒の代わりに、10% の #0f172a（slate-900）です。影がページになじみ、自然に見えます。\"}},{\"@type\":\"Question\",\"name\":\"box-shadow と filter: drop-shadow は、どう違いますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"box-shadow は、角の丸みも含めて、要素の四角い形に沿います。速くて、ほとんどの場合に使えます。filter: drop-shadow() は、透明な PNG や SVG の輪郭のように、実際に見えている形に沿います。遅くなりますが、四角ではない内容にはより正確です。\"}},{\"@type\":\"Question\",\"name\":\"表示の速さに影響はありますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"影があると、描き直しのたびに描画の処理が起こります。スクロールする何百もの要素には付けないでください。動く影には、別の疑似要素の不透明度を変える方法がおすすめです。\"}},{\"@type\":\"Question\",\"name\":\"影が端で切れるのはなぜですか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"親に overflow: hidden が付いているからです。それを外すか、影が入るだけの余白を親に付けるか、影を親に移してください。\"}},{\"@type\":\"Question\",\"name\":\"負の広がりは役に立ちますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"はい。影が要素より狭くなり、下だけからのぞくようになります。「浮き上がり」のプリセットは、-12px の広がりでこの形にしています。\"}}]}"}</script>
+</head>
+
+## 使いどころ
+
+### カードの浮き上がり
+
+SaaS のダッシュボードでは、控えめな影でカードを背景から浮かせます。0 4px 12px rgba(0,0,0,0.08) くらいが一般的です。「やわらかい」か「浮き上がり」のプリセットから始め、不透明度を下げましょう。
+
+### ホバーで持ち上がる効果
+
+ホバーのときに影のぼかしとずれを大きくすると、カードが「持ち上がった」ように見えます。少しの `transform: translateY(-2px)` を合わせると、効果が完成します。
+
+### 入力欄の内側の影
+
+`box-shadow: inset 0 1px 2px rgba(0,0,0,0.06)` で、入力欄がページに「押し込まれた」ように見えます。控えめですが、フォームの仕上がりが良くなります。
+
+### モーダルやドロワーの重なり
+
+浮いたパネルの下に強い影を付けると、「ほかのすべての上にある」ことが伝わります。マテリアル風のモーダルでは、0 24px 38px の影を重ねます。
+
+## 仕組み
+
+1. <strong>ずれ（x、y）を決める</strong>：どちらも -100〜100 px です。y が正なら影は下に、x が正なら右に出ます。0 0 なら、まわりに均等な光彩になります。
+2. <strong>ぼかしの半径を決める</strong>：0 ならくっきり、16 以上ならやわらかくなります。y のずれの 2〜4 倍が、自然な影の目安です。
+3. <strong>広がりを決める</strong>：負の広がりは影を要素の下に引き締め、正の広がりは影を大きくします。初めは 0 です。
+4. <strong>色と不透明度を決める</strong>：不透明度 8〜20% の黒なら、自然な影になります。50% の真っ黒は、わざとらしく見えます。
+5. <strong>内側の影に切り替える</strong>：内側の影は、要素の中に描かれます。「押された」「へこんだ」見た目になります。
+6. <strong>CSS をコピーする</strong>：`box-shadow` の行だけか、自分のセレクターが付いたルール全体をコピーするか、box-shadow.css でダウンロードします。とても古いブラウザー用の、接頭辞付きの行も加えられます。
+
+## 例
+
+<p><strong>入力：</strong> <bdi lang="en" dir="ltr" translate="no">{"Card lift: offset 0 / 4px, blur 12px, spread 0, black at 8%"}</bdi></p>
+
+<p><strong>出力：</strong> <bdi lang="en" dir="ltr" translate="no">{"`box-shadow: 0px 4px 12px 0px rgba(0, 0, 0, 0.08);` — a light lift for cards."}</bdi></p>
+
+---
+
+<p><strong>入力：</strong> <bdi lang="en" dir="ltr" translate="no">{"Hover state: offset 0 / 8px, blur 24px, spread 0, black at 12%"}</bdi></p>
+
+<p><strong>出力：</strong> <bdi lang="en" dir="ltr" translate="no">{"`box-shadow: 0px 8px 24px 0px rgba(0, 0, 0, 0.12);` — deeper shadow for hover lift; pair with translateY(-2px)."}</bdi></p>
+
+---
+
+<p><strong>入力：</strong> <bdi lang="en" dir="ltr" translate="no">{"Inset input: Inset on, offset 0 / 1px, blur 2px, spread 0, black at 6%"}</bdi></p>
+
+<p><strong>出力：</strong> <bdi lang="en" dir="ltr" translate="no">{"`box-shadow: inset 0px 1px 2px 0px rgba(0, 0, 0, 0.06);` — subtle indent at the top edge of an input."}</bdi></p>
+
+## よくある質問
+
+<details>
+<summary><strong>影はいくつ重ねるべきですか？</strong></summary>
+
+簡単なものなら 1 つ、本物らしい奥行きには 2〜3 つです。3 つを超えても効果は少なく、描画が重くなります。このツールは 1 つずつ作るので、値をそれぞれコピーし、1 つの `box-shadow` の中でカンマで区切ってください。
+
+</details>
+
+<details>
+<summary><strong>影が灰色で、生気がなく見えるのはなぜですか？</strong></summary>
+
+真っ黒な影は、作り物のように見えるからです。ページの背景の主な色を暗くしたものを使いましょう。たとえば、10% の黒の代わりに、10% の #0f172a（slate-900）です。影がページになじみ、自然に見えます。
+
+</details>
+
+<details>
+<summary><strong>box-shadow と filter: drop-shadow は、どう違いますか？</strong></summary>
+
+`box-shadow` は、角の丸みも含めて、要素の四角い形に沿います。速くて、ほとんどの場合に使えます。`filter: drop-shadow()` は、透明な PNG や SVG の輪郭のように、実際に見えている形に沿います。遅くなりますが、四角ではない内容にはより正確です。
+
+</details>
+
+<details>
+<summary><strong>表示の速さに影響はありますか？</strong></summary>
+
+影があると、描き直しのたびに描画の処理が起こります。スクロールする何百もの要素には付けないでください。動く影には、別の疑似要素の不透明度を変える方法がおすすめです。
+
+</details>
+
+<details>
+<summary><strong>影が端で切れるのはなぜですか？</strong></summary>
+
+親に `overflow: hidden` が付いているからです。それを外すか、影が入るだけの余白を親に付けるか、影を親に移してください。
+
+</details>
+
+<details>
+<summary><strong>負の広がりは役に立ちますか？</strong></summary>
+
+はい。影が要素より狭くなり、下だけからのぞくようになります。「浮き上がり」のプリセットは、-12px の広がりでこの形にしています。
+
+</details>
+
+## ヒント
+
+- 影の向きは、ページの中の 1 つの光源に合わせましょう。ふつうは上からの光で、y のずれは正、x のずれは 0 です。
+- 1 つのルールで、2 つの影を組み合わせましょう。接している部分にはぼかしの短い（1〜3px）くっきりした影、まわりの光にはぼかしの長い（12〜24px）やわらかい影を、カンマで区切って使います。
+- 真っ黒ではなく、要素の背景から取った色を影に使いましょう。より自然に見えます。
+- ダークモードでは、暗い背景にさらに暗い黒を重ねるより、色の付いた影か、控えめな白い box-shadow（縁の光）を使いましょう。
+- 1 倍と 2 倍の画面密度で試しましょう。影のぼかしの見え方が変わります。
+
+## 今すぐ試す
+
+<strong>[https://ztools.zaions.com/ja/box-shadow](https://ztools.zaions.com/ja/box-shadow)</strong>でボックスシャドウデザイナーを開いて使います。
+
+[ツールを開く ↗](https://ztools.zaions.com/ja/box-shadow)
+
+---
+
+<small>最終更新：2026-12-26 · 執筆：ZTools チーム · [このページを GitHub で編集](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/ja/docusaurus-plugin-content-docs/current/tools/generator/box-shadow.mdx)</small>

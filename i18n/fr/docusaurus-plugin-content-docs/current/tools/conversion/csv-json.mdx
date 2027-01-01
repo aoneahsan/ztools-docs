@@ -1,0 +1,135 @@
+---
+id: csv-json
+title: "Convertisseur CSV ↔ JSON : de l’un à l’autre, dans les deux sens"
+description: "Convertissez du CSV en JSON ou l’inverse dans votre navigateur. Détecte le délimiteur, gère les champs entre guillemets et met les objets imbriqués en colonnes. Sans envoi."
+sidebar_label: "Convertisseur CSV en JSON"
+keywords:
+  - "csv to json"
+  - "json to csv"
+  - "csv json converter"
+  - "convert csv to json online"
+  - "json to csv online"
+  - "csv parser"
+  - "rfc 4180 csv"
+  - "free csv json tool"
+last_update:
+  date: 2026-12-26
+  author: "L’équipe ZTools"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# Convertisseur CSV en JSON
+
+Un convertisseur de CSV en JSON transforme des valeurs séparées par des virgules en un tableau JSON d’objets (un objet par ligne, avec les en-têtes pour clés) ; dans l’autre sens, il aplatit un tableau JSON en fichier CSV. L’outil CSV ↔ JSON de ZTools détecte le délimiteur (virgule, point-virgule, tabulation, barre verticale), accepte les champs entre guillemets contenant des virgules ou des sauts de ligne selon la RFC 4180, et les fichiers avec ou sans ligne d’en-tête. Tout se passe dans votre navigateur, sans rien envoyer. Il fonctionne dans les deux sens : choisissez la direction, collez vos données, et l’autre format apparaît pendant la saisie.
+
+<ToolCTA href="https://ztools.zaions.com/csv-json" toolName="Convertisseur CSV en JSON" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"L’outil gère-t-il les champs entre guillemets qui contiennent des virgules ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Oui. L’analyseur suit la RFC 4180 ; un champ comme \\\"Smith, John\\\" est donc traité comme une seule valeur contenant une vraie virgule. Les guillemets internes sont échappés selon la norme (doublés, \\\"\\\").\"}},{\"@type\":\"Question\",\"name\":\"Et si mon CSV utilise des points-virgules au lieu de virgules ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Choisissez le point-virgule comme délimiteur, ou laissez la détection automatique : l’outil compare les premières lignes et prend le délimiteur qui convient. Les valeurs séparées par des tabulations (TSV) ou des barres verticales sont acceptées aussi.\"}},{\"@type\":\"Question\",\"name\":\"L’outil supporte-t-il de gros fichiers ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Il n’y a pas de limite fixée, mais vous collez le texte et la page le convertit pendant la saisie ; un fichier de plusieurs mégaoctets paraîtra lent. Dans ce cas, utilisez une bibliothèque comme Papa Parse dans un script.\"}},{\"@type\":\"Question\",\"name\":\"Comment les objets JSON imbriqués sont-ils aplatis en CSV ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Ils deviennent des clés avec points (par ex. address.city). Un tableau va dans une seule cellule, ses éléments séparés par des virgules. Désactivez « Aplatir les objets imbriqués » pour garder à la place les valeurs imbriquées en JSON compact dans la cellule.\"}},{\"@type\":\"Question\",\"name\":\"Les types sont-ils conservés ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Un CSV ne contient que du texte ; JSON → CSV perd donc les types. Dans l’autre sens, l’outil change par défaut « 32 » en nombre et « true » en booléen. Désactivez « Détecter les nombres et les booléens » si vous avez des codes postaux, des numéros de téléphone ou de longs identifiants, sinon les zéros initiaux disparaissent.\"}},{\"@type\":\"Question\",\"name\":\"Mes données sont-elles envoyées quelque part ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Non. La conversion se fait entièrement dans votre navigateur. Ouvrez outils de développement → Réseau pendant que vous collez, et vous pourrez vérifier que vos données ne partent pas.\"}}]}"}</script>
+</head>
+
+## Cas d’utilisation
+
+### Importer les données d’un tableur dans une application JavaScript
+
+Exportez votre feuille Google Sheets ou Excel en CSV, collez-la ici, convertissez en JSON et copiez le résultat directement dans un fichier `.json` ou un jeu de données fictif en mémoire. Pour un import ponctuel, cela évite de passer par Papa Parse ou csv-parser dans votre chaîne de build.
+
+### Exporter des réponses d’API vers un tableur
+
+Beaucoup d’API renvoient des tableaux JSON d’objets (utilisateurs, commandes, entrées de journal). Choisissez JSON → CSV, collez le JSON, et l’outil produit une ligne d’en-tête plus une ligne par objet, à ouvrir directement dans Excel, Google Sheets ou Numbers.
+
+### Réparer un CSV mal formé avant de l’importer dans une base
+
+Les CSV venus d’anciens systèmes ont souvent des guillemets égarés ou des lignes avec trop ou trop peu de champs. Collez le CSV : l’outil liste les premières lignes à problème par numéro. Corrigez-les, pressez Inverser, et vous récupérez un CSV où chaque champ est cité et échappé de la même façon.
+
+### Préparer des données fixes pour des tests unitaires
+
+Gardez vos données de test en CSV (facile à modifier dans n’importe quel tableur), puis convertissez-les en JSON au lancement des tests : vos fixtures restent lisibles pour les non-développeurs (équipe QA, chefs de produit) et utilisables par l’outil de test.
+
+## Comment ça marche
+
+1. <strong>Collez votre CSV ou votre JSON dans la zone d’entrée</strong> : Collez le texte lui-même ; il n’y a pas d’import de fichier. Charger un exemple remplit la zone.
+2. <strong>Choisissez le sens de conversion</strong> : La page s’ouvre sur CSV → JSON. Choisissez l’autre sens en haut, ou pressez Inverser pour changer de sens et reprendre le résultat comme nouvelle entrée.
+3. <strong>Réglez les options si nécessaire</strong> : Fixez le délimiteur (automatique, virgule, point-virgule, tabulation, barre verticale), dites si la première ligne est un en-tête, et choisissez si les nombres et true/false deviennent de vraies valeurs ou restent du texte. Pour une sortie CSV, vous pouvez aplatir les objets imbriqués ou mettre tous les champs entre guillemets.
+4. <strong>Vérifiez le résultat</strong> : Le résultat apparaît à droite, et Aperçu montre les cinq premières lignes en tableau. Le CSV suit les règles de guillemets de la RFC 4180 ; le JSON est mis en forme, sauf si vous le désactivez.
+5. <strong>Copiez ou téléchargez</strong> : Copiez en un clic ou téléchargez sous `converted.csv` ou `converted.json`. Votre entrée reste à gauche ; vous pouvez donc changer un réglage et convertir de nouveau.
+
+## Exemples
+
+<strong>Saisie :</strong>
+
+<pre className="typedSample" lang="en" dir="ltr" translate="no">{"name,age,city\nAhsan,32,Lahore\nFatima,28,Karachi"}</pre>
+
+<strong>Résultat :</strong>
+
+<pre className="typedSample" lang="en" dir="ltr" translate="no">{"[\n  {\n    \"name\": \"Ahsan\",\n    \"age\": 32,\n    \"city\": \"Lahore\"\n  },\n  {\n    \"name\": \"Fatima\",\n    \"age\": 28,\n    \"city\": \"Karachi\"\n  }\n]"}</pre>
+
+---
+
+<p><strong>Saisie :</strong> <bdi lang="en" dir="ltr" translate="no">{"[{\"id\":1,\"label\":\"alpha,beta\"},{\"id\":2,\"label\":\"gamma\"}]"}</bdi></p>
+
+<strong>Résultat :</strong>
+
+<pre className="typedSample" lang="en" dir="ltr" translate="no">{"id,label\n1,\"alpha,beta\"\n2,gamma"}</pre>
+
+## Questions fréquentes
+
+<details>
+<summary><strong>L’outil gère-t-il les champs entre guillemets qui contiennent des virgules ?</strong></summary>
+
+Oui. L’analyseur suit la RFC 4180 ; un champ comme `"Smith, John"` est donc traité comme une seule valeur contenant une vraie virgule. Les guillemets internes sont échappés selon la norme (doublés, `""`).
+
+</details>
+
+<details>
+<summary><strong>Et si mon CSV utilise des points-virgules au lieu de virgules ?</strong></summary>
+
+Choisissez le point-virgule comme délimiteur, ou laissez la détection automatique : l’outil compare les premières lignes et prend le délimiteur qui convient. Les valeurs séparées par des tabulations (TSV) ou des barres verticales sont acceptées aussi.
+
+</details>
+
+<details>
+<summary><strong>L’outil supporte-t-il de gros fichiers ?</strong></summary>
+
+Il n’y a pas de limite fixée, mais vous collez le texte et la page le convertit pendant la saisie ; un fichier de plusieurs mégaoctets paraîtra lent. Dans ce cas, utilisez une bibliothèque comme Papa Parse dans un script.
+
+</details>
+
+<details>
+<summary><strong>Comment les objets JSON imbriqués sont-ils aplatis en CSV ?</strong></summary>
+
+Ils deviennent des clés avec points (par ex. `address.city`). Un tableau va dans une seule cellule, ses éléments séparés par des virgules. Désactivez « Aplatir les objets imbriqués » pour garder à la place les valeurs imbriquées en JSON compact dans la cellule.
+
+</details>
+
+<details>
+<summary><strong>Les types sont-ils conservés ?</strong></summary>
+
+Un CSV ne contient que du texte ; JSON → CSV perd donc les types. Dans l’autre sens, l’outil change par défaut « 32 » en nombre et « true » en booléen. Désactivez « Détecter les nombres et les booléens » si vous avez des codes postaux, des numéros de téléphone ou de longs identifiants, sinon les zéros initiaux disparaissent.
+
+</details>
+
+<details>
+<summary><strong>Mes données sont-elles envoyées quelque part ?</strong></summary>
+
+Non. La conversion se fait entièrement dans votre navigateur. Ouvrez outils de développement → Réseau pendant que vous collez, et vous pourrez vérifier que vos données ne partent pas.
+
+</details>
+
+## Astuces
+
+- Ouvrez Aperçu et regardez les cinq premières lignes pour vérifier que les en-têtes ont été bien reconnus.
+- Désactivez « Détecter les nombres et les booléens » avant de convertir des données avec des codes postaux, des numéros de téléphone ou de longs identifiants.
+- Dans un aller-retour CSV → JSON → CSV, attendez-vous à de petites différences : les noms d’en-tête sont débarrassés des espaces autour, les guillemets réécrits, les lignes vides supprimées, et « 007 » devient 7 si vous ne gardez pas les valeurs en texte.
+- Pour une chaîne ETL en production, utilisez Papa Parse (CSV) ou fast-csv (Node) ; cet outil est fait pour des conversions ponctuelles.
+
+## Essayer maintenant
+
+Ouvrez Convertisseur CSV en JSON sur <strong>[https://ztools.zaions.com/fr/csv-json](https://ztools.zaions.com/fr/csv-json)</strong> pour utiliser l’outil.
+
+[Ouvrir l’outil ↗](https://ztools.zaions.com/fr/csv-json)
+
+---
+
+<small>Dernière mise à jour : 2026-12-26 · Auteur : L’équipe ZTools · [Modifier cette page sur GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/fr/docusaurus-plugin-content-docs/current/tools/conversion/csv-json.mdx)</small>

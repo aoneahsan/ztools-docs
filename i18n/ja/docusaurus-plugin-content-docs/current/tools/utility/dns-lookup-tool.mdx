@@ -1,0 +1,134 @@
+---
+id: dns-lookup-tool
+title: "DNS ルックアップ — A、AAAA、MX、TXT、NS、CNAME を調べる"
+description: "ドメインの DNS レコード（A、AAAA、MX、TXT、NS、CNAME、SOA）を調べます。各レコードの TTL を確認し、Google と Cloudflare の答えを比べられます。"
+sidebar_label: "DNS ルックアップ"
+keywords:
+  - "dns lookup"
+  - "dns checker"
+  - "dns record lookup"
+  - "mx record lookup"
+  - "txt record lookup"
+  - "spf check"
+  - "dkim check"
+  - "dns propagation check"
+  - "free dns tool"
+last_update:
+  date: 2026-12-26
+  author: "ZTools チーム"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# DNS ルックアップ
+
+DNS ルックアップは、世界中の Domain Name System に、ドメインに結び付いたレコードを問い合わせるツールです。A（IPv4 アドレス）、AAAA（IPv6 アドレス）、MX（メールサーバー）、TXT（SPF/DKIM などの任意のテキスト）、NS（ネームサーバー）、CNAME（正式名への別名）、SOA（権威の開始）を調べられます。ZTools の DNS ルックアップは、Google か Cloudflare の公開 DNS-over-HTTPS リゾルバーに問い合わせ、各レコードを TTL とともに表示します。DNS の変更を追う、メール認証の SPF/DKIM の設定を確かめる、ネームサーバーの委任を点検する、ドメインが思ったとおりの場所を指しているかを見る、といった用途に使えます。
+
+<ToolCTA href="https://ztools.zaions.com/tools/dns-lookup-tool" toolName="DNS ルックアップ" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"DNS の変更がすぐに反映されないのはなぜですか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"DNS レコードは、ブラウザー、OS、プロバイダーの再帰リゾルバー、Google などの公開リゾルバーと、あらゆる層でキャッシュされます。キャッシュが残る最長の時間は、古いレコードの TTL で決まります。早く反映させたいなら、変更の前に TTL を短く（たとえば 300 秒に）しておいてください。\"}},{\"@type\":\"Question\",\"name\":\"A レコードと AAAA レコードの違いは何ですか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"A はホスト名を IPv4 アドレス（32 ビット、例：93.184.216.34）に、AAAA は IPv6（128 ビット）に結び付けます。今のサイトは、どちらの回線からでもつながるように両方を公開しておくべきです。\"}},{\"@type\":\"Question\",\"name\":\"MX レコードに数値が付いているのはなぜですか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"数値は優先度です。メールの送信側は、いちばん小さい数値から試し、失敗すると次に移ります。同じ数値のサーバーは、メールを分担します。\"}},{\"@type\":\"Question\",\"name\":\"TTL とは何ですか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Time To Live の略で、DNS リゾルバーが問い合わせ直すまでレコードをキャッシュしてよい最長の時間（秒）です。よく使われる値は、300（5 分、早い更新向け）、3600（1 時間）、86400（24 時間）です。\"}},{\"@type\":\"Question\",\"name\":\"サブドメインを含めて、どのドメインでも調べられますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"はい、公開されているドメインならどれでも調べられます。社内ネットワークの 10.0.0.1 のような内部の DNS レコードは、公開のインターネットからは調べられません。\"}},{\"@type\":\"Question\",\"name\":\"`dig` や `nslookup` ではなく、このツールを使う理由は？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"手早く、ターミナルもオプションの暗記も要らず、答えはコピーできる表で得られます。スクリプトや細かい問い合わせの制御には dig のほうが向いています。場面に応じて使い分けてください。\"}}]}"}</script>
+</head>
+
+## 使いどころ
+
+### 「サイトが開かない」問題の原因を調べる
+
+デプロイに失敗し、ユーザーから「サイトが落ちている」と連絡が来たとき、原因は DNS であることがよくあります。ドメインの A と AAAA レコードを調べてください。間違った IP を指していれば、アプリの不具合ではなく DNS の設定ミスです。
+
+### メールの到達率のために SPF、DKIM、DMARC を確かめる
+
+送信元ドメインの TXT レコードを調べると、SPF ポリシー（"v=spf1 ..."）が見られます。DMARC ポリシーは `_dmarc.example.com`、DKIM の鍵は `selector._domainkey.example.com` で調べます。ここの設定が間違っていると、メールが迷惑メールに入ります。
+
+### レジストラを変えた後に、ネームサーバーの委任を点検する
+
+レジストラや DNS プロバイダーを移るときは、レジストラで NS レコードを変える必要があり、それが親ゾーンに伝わります。古いほうを止める前に、公開されている NS レコードが新しいプロバイダーのものと一致するか、このツールで確かめてください。
+
+### レコードを変えた後に、DNS への反映を確かめる
+
+A レコードを変えたら、数分おきに調べて、新しい値が届いたかを見ます。TTL は、リゾルバーが保存した答えをあと何秒使えるかを示します。Google と Cloudflare を切り替えれば、もう一方でも確かめられます。
+
+## 仕組み
+
+1. <strong>ドメイン名を入力する</strong>：ドメインだけ（`example.com`）でも、サブドメインを含む完全な名前（`mail.example.com`）でも構いません。Web アドレスをそのまま貼り付けると、ホスト名だけを残します。ラテン文字以外の名前にも対応しています。
+2. <strong>レコードの種類を選ぶ</strong>：A（IPv4）、AAAA（IPv6）、MX（メール）、TXT（テキスト）、NS（ネームサーバー）、CNAME（別名）、SOA（ゾーンの権威）。「主なレコードすべて」なら 7 つをまとめて調べます。
+3. <strong>「レコードを調べる」をクリックする</strong>：ブラウザーがドメインを Google のリゾルバー（https://dns.google/resolve）に、または「リゾルバー」で選んだ場合は Cloudflare に直接送ります。その会社には、ドメインとお使いの IP アドレスが見えます。最近調べたものは、消すまでブラウザーに残ります。
+4. <strong>結果を読む</strong>：各レコードには、値と TTL（保存されたコピーの期限が切れるまでの秒数）が表示されます。MX レコードには優先度の数値、TXT レコードには全文が付きます。答えが DNSSEC で確認されたかどうかは、バッジでわかります。一覧はコピーもダウンロードもできます。
+5. <strong>本来の設定と比べる</strong>：公開されているレコードが設定したものと違えば、調べるべき場所はそこです。
+
+## 例
+
+<p><strong>入力：</strong> <bdi lang="en" dir="ltr" translate="no">{"dns.google, type A"}</bdi></p>
+
+<strong>出力：</strong>
+
+<pre className="typedSample" lang="en" dir="ltr" translate="no">{"8.8.8.8\n8.8.4.4"}</pre>
+
+---
+
+<p><strong>入力：</strong> <bdi lang="en" dir="ltr" translate="no">{"gmail.com, type MX"}</bdi></p>
+
+<strong>出力：</strong>
+
+<pre className="typedSample" lang="en" dir="ltr" translate="no">{"5 gmail-smtp-in.l.google.com.\n10 alt1.gmail-smtp-in.l.google.com.\n20 alt2.gmail-smtp-in.l.google.com.\n30 alt3.gmail-smtp-in.l.google.com.\n40 alt4.gmail-smtp-in.l.google.com."}</pre>
+
+## よくある質問
+
+<details>
+<summary><strong>DNS の変更がすぐに反映されないのはなぜですか？</strong></summary>
+
+DNS レコードは、ブラウザー、OS、プロバイダーの再帰リゾルバー、Google などの公開リゾルバーと、あらゆる層でキャッシュされます。キャッシュが残る最長の時間は、古いレコードの TTL で決まります。早く反映させたいなら、変更の前に TTL を短く（たとえば 300 秒に）しておいてください。
+
+</details>
+
+<details>
+<summary><strong>A レコードと AAAA レコードの違いは何ですか？</strong></summary>
+
+A はホスト名を IPv4 アドレス（32 ビット、例：93.184.216.34）に、AAAA は IPv6（128 ビット）に結び付けます。今のサイトは、どちらの回線からでもつながるように両方を公開しておくべきです。
+
+</details>
+
+<details>
+<summary><strong>MX レコードに数値が付いているのはなぜですか？</strong></summary>
+
+数値は優先度です。メールの送信側は、いちばん小さい数値から試し、失敗すると次に移ります。同じ数値のサーバーは、メールを分担します。
+
+</details>
+
+<details>
+<summary><strong>TTL とは何ですか？</strong></summary>
+
+Time To Live の略で、DNS リゾルバーが問い合わせ直すまでレコードをキャッシュしてよい最長の時間（秒）です。よく使われる値は、300（5 分、早い更新向け）、3600（1 時間）、86400（24 時間）です。
+
+</details>
+
+<details>
+<summary><strong>サブドメインを含めて、どのドメインでも調べられますか？</strong></summary>
+
+はい、公開されているドメインならどれでも調べられます。社内ネットワークの 10.0.0.1 のような内部の DNS レコードは、公開のインターネットからは調べられません。
+
+</details>
+
+<details>
+<summary><strong>`dig` や `nslookup` ではなく、このツールを使う理由は？</strong></summary>
+
+手早く、ターミナルもオプションの暗記も要らず、答えはコピーできる表で得られます。スクリプトや細かい問い合わせの制御には `dig` のほうが向いています。場面に応じて使い分けてください。
+
+</details>
+
+## ヒント
+
+- 変更する予定のレコードは、少なくとも TTL 1 回分の時間だけ前に、TTL を短くしておきましょう。
+- IPv6 からもつながるように、A と AAAA の両方のレコードを用意してください。
+- メールを確実に届けるには、SPF、DKIM、DMARC を設定し、3 つともこのツールで確かめましょう。
+- 障害に備えて、ネームサーバーは 2 社以上のプロバイダー（少なくとも別々のネットワーク）に置いてください。
+
+## 今すぐ試す
+
+<strong>[https://ztools.zaions.com/ja/tools/dns-lookup-tool](https://ztools.zaions.com/ja/tools/dns-lookup-tool)</strong>でDNS ルックアップを開いて使います。
+
+[ツールを開く ↗](https://ztools.zaions.com/ja/tools/dns-lookup-tool)
+
+---
+
+<small>最終更新：2026-12-26 · 執筆：ZTools チーム · [このページを GitHub で編集](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/ja/docusaurus-plugin-content-docs/current/tools/utility/dns-lookup-tool.mdx)</small>

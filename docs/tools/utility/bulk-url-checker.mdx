@@ -1,134 +1,134 @@
 ---
 id: bulk-url-checker
-title: "Bulk URL Checker — Test Many URLs for Status & Redirects"
-description: "Check a list of URLs for HTTP status, redirects, response time and the full redirect chain. Paste up to 200 addresses at once and sort the broken ones out."
+title: "Bulk URL Checker — See Which Links Respond"
+description: "Paste a list of links and see which sites answer, which don't and how long each took. Checks run from your browser, and you can export the list as CSV."
 sidebar_label: "Bulk URL Checker"
 keywords:
   - "bulk url checker"
-  - "url status checker"
-  - "broken link checker"
-  - "bulk redirect checker"
-  - "http status checker"
+  - "url reachability checker"
+  - "dead link checker"
+  - "check multiple urls"
+  - "website up checker"
   - "link audit tool"
 last_update:
-  date: 2026-05-06
-  author: The ZTools team
+  date: 2026-12-26
+  author: "The ZTools team"
 ---
 
 import ToolCTA from '@site/src/components/ToolCTA';
 
 # Bulk URL Checker
 
-A bulk URL checker hits a list of URLs in parallel and reports the HTTP status code (200, 301, 404, 500, etc.), final URL after redirects, full redirect chain, and response time. Used to audit broken links on a site, verify redirect mappings during a migration, find dead pages in a sitemap before submitting to Google, and flag slow pages. The ZTools Bulk URL Checker runs entirely in the browser (with CORS-aware fallbacks) — paste URLs, get results in seconds. Up to 200 URLs per batch; concurrency-limited to 10 parallel requests so you don't flood your own network.
+A bulk URL checker goes through a list of links and tells you which ones answer. The ZTools Bulk URL Checker sends a request to each address straight from your browser, several at a time, and marks it Reachable, Unreachable, Timed out or Invalid URL, with the time it took. It shows whether a server answers, not what it answers: browsers hide the status code of other sites, so a page that returns 404 still counts as reachable. Use it to find dead domains and servers that are down.
 
 <ToolCTA href="https://ztools.zaions.com/tools/bulk-url-checker" toolName="Bulk URL Checker" kind="browser" />
 
 ## Use cases
 
-### Site migration audit
+### After moving a site
 
-Migrating from /blog/2025/post-name to /post-name? Need every old URL to redirect (301) to a new URL. Bulk-check your full URL list pre-launch.
+Paste your domains and subdomains and make sure every host answers. To check where an old address leads, use the ZTools Redirect Chain Checker.
 
-### Broken-link audit
+### Dead domains in old articles
 
-Periodic site-wide check for 404s. Catch broken external links in blog posts, broken internal links after page deletion.
+Sites you linked to years ago may be gone. Paste the links and see which ones no longer answer at all.
 
-### Sitemap pre-submission
+### A big bookmark list
 
-Before submitting sitemap to Google, ensure all URLs return 200. Submitting a sitemap with 100 broken URLs damages crawl budget.
+Export your bookmarks, paste the addresses and remove the ones that have disappeared. Copy failed URLs gives you just those.
 
-### Affiliate / external link audit
+### Partner and affiliate links
 
-Affiliate links die over time. Quarterly bulk-check catches dead links before users encounter them.
+Run your list every few months, so you notice a partner's site that has closed before your readers do.
 
-### Performance flagging
+### Are my servers up?
 
-Response-time column flags slow pages — pair with Lighthouse / WebPageTest for deeper performance analysis.
+Check your sites and APIs in one go from your own connection. The time column shows which ones are slow to answer.
 
 ## How it works
 
-1. **Paste URLs** — One per line. Up to 200 per batch.
-2. **Set concurrency** — 5 / 10 / 20 parallel. 10 is the sane default; 20 is fast but may rate-limit your local network.
-3. **Set timeout** — 5s / 10s / 30s per URL.
-4. **Run** — Each URL fetched; status, final URL after redirects, redirect chain length, response time logged.
-5. **Filter results** — Show only 4xx / 5xx errors; export CSV.
+1. <strong>Paste URLs</strong> — One per line. Addresses without https:// get it added, and duplicates are removed.
+2. <strong>Change the settings</strong> — Under Advanced settings, choose how long to wait for each address (3 to 30 seconds, 10 by default) and how many to check at once (1 to 12, 6 by default).
+3. <strong>Start the check</strong> — Press Check. A bar shows the progress, and Stop ends it early.
+4. <strong>Read the results</strong> — Each address is marked Reachable, Unreachable, Timed out or Invalid URL, with the time in milliseconds and a reason if it failed.
+5. <strong>Filter and export</strong> — Click a result type to see only those rows. Copy the report or the failed URLs, or download everything as CSV or TXT.
 
 ## Examples
 
-**Input:** 50-URL list of blog posts
+<strong>Input:</strong> 50 links from old blog posts
 
-**Output:** Per-URL row: status, redirects, response time. 3 marked 404 — fix or remove.
-
----
-
-**Input:** Migration mapping (old → new)
-
-**Output:** Verify each old URL returns 301 to expected new URL. Highlight unexpected redirects.
+<strong>Output:</strong> 47 Reachable, 2 Unreachable, 1 Timed out. Open the three in a browser tab before you delete them.
 
 ---
 
-**Input:** External link audit
+<strong>Input:</strong> example.com, without https://
 
-**Output:** Flag 404s and 410s; warn on 5xx (transient — re-check) and slow responses.
+<strong>Output:</strong> Checked as https://example.com/.
+
+---
+
+<strong>Input:</strong> A page you deleted on a site that is still online
+
+<strong>Output:</strong> Reachable. The server answered, even though it answered "not found".
 
 ## Frequently asked questions
 
 <details>
-<summary>**Why does my bulk-check show CORS errors?**</summary>
+<summary><strong>Why can't it show 404 or 301?</strong></summary>
 
-Browser security blocks cross-origin requests without server cooperation. The tool uses CORS-aware fetch + a fallback proxy where available; some servers genuinely don't cooperate.
-
-</details>
-
-<details>
-<summary>**Can it detect soft 404s?**</summary>
-
-"Soft 404" pages return 200 with "page not found" content. The tool checks status only — soft 404 detection requires content analysis. Use Google Search Console for that.
+Browsers don't let a web page read the answers of other websites. This tool can only tell that an answer came. For status codes, use `curl -I` or a crawler such as Screaming Frog.
 
 </details>
 
 <details>
-<summary>**Will it follow redirects?**</summary>
+<summary><strong>Can it find broken pages on my site?</strong></summary>
 
-Yes — final URL after redirect chain is shown, plus the chain itself.
-
-</details>
-
-<details>
-<summary>**How is this different from Screaming Frog?**</summary>
-
-Screaming Frog is desktop, free up to 500 URLs, with crawler features (link extraction, content analysis). ZTools is browser-only, batch-only, simpler. Use Screaming Frog for crawl-then-check; ZTools for known-URL-list checks.
+Not if your server is up, because a missing page still gets an answer. Google Search Console lists the pages of your site that return 404.
 
 </details>
 
 <details>
-<summary>**Will it flag rate-limiting?**</summary>
+<summary><strong>Will it follow redirects?</strong></summary>
 
-429 status (Too Many Requests) is shown. Reduce concurrency or wait between batches.
+Yes, but it can't show them. The browser follows each redirect and reports only whether the last address answered. The ZTools Redirect Chain Checker shows the steps.
 
 </details>
 
 <details>
-<summary>**Can I check internal-network URLs?**</summary>
+<summary><strong>Is there a limit on the number of links?</strong></summary>
 
-Only if the URLs are reachable from the browser. For private intranet, run the tool on a machine inside the network.
+There is no fixed limit, but a long list takes time: every dead address waits until your timeout. A few hundred at once is comfortable.
+
+</details>
+
+<details>
+<summary><strong>Why is a working site marked Unreachable?</strong></summary>
+
+Some sites refuse requests like this, and an ad blocker or a company network can stop them too. Addresses that start with http:// are always blocked, because this page is on https. Open the link in a new tab to be sure.
+
+</details>
+
+<details>
+<summary><strong>Can I check addresses inside my company network?</strong></summary>
+
+Sometimes. The checks start from your own device, so it can reach what your browser can, as long as the address uses https and has a dot in its name. Some browsers block or ask before they allow it.
 
 </details>
 
 ## Tips
 
-- Run before any sitemap submission — broken sitemap URLs hurt crawl budget.
-- After a site migration, run with the OLD URL list to verify all redirect to new URLs.
-- Quarterly check for broken external links — dead affiliate links lose revenue.
-- Concurrency 10 is typically safe; 20+ can rate-limit your own home/office network.
-- For deep crawls (find all URLs first), use Screaming Frog; this tool checks known URLs.
+- Run the failed ones a second time. A server may just have been busy.
+- Is one slow server holding everything up? Lower the timeout to 5 seconds.
+- Check the links in important pages every few months.
+- Six at a time is a good default. On a slow connection, lower it, or good sites may time out.
+- This tool checks links you already have. To collect every link on a site first, use a crawler.
 
 ## Try it now
 
-Open Bulk URL Checker at **[https://ztools.zaions.com/tools/bulk-url-checker](https://ztools.zaions.com/tools/bulk-url-checker)** to use the tool.
+Open Bulk URL Checker at <strong>[https://ztools.zaions.com/tools/bulk-url-checker](https://ztools.zaions.com/tools/bulk-url-checker)</strong> to use the tool.
 
 [Open the tool ↗](https://ztools.zaions.com/tools/bulk-url-checker)
 
 ---
 
-*Last updated: 2026-05-06 · Author: The ZTools team · [Edit this page on GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/docs/tools/utility/bulk-url-checker.mdx)*
+<small>Last updated: 2026-12-26 · Author: The ZTools team · [Edit this page on GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/docs/tools/utility/bulk-url-checker.mdx)</small>

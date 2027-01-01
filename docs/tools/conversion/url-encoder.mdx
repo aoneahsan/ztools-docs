@@ -1,7 +1,7 @@
 ---
 id: url-encoder
 title: "URL Encoder & Decoder — Percent-encode Query Strings Online"
-description: "Encode special characters in URLs, decode percent-encoded query strings. Handles spaces, Unicode, reserved chars per RFC 3986. No sign-up. Works both ways."
+description: "Encode special characters in URLs, decode percent-encoded query strings. Handles spaces, Unicode and reserved characters, one value or a whole list. No sign-up."
 sidebar_label: "URL Encoder/Decoder"
 keywords:
   - "url encoder"
@@ -13,15 +13,15 @@ keywords:
   - "percent encode unicode"
   - "encodeuricomponent online"
 last_update:
-  date: 2026-05-05
-  author: The ZTools team
+  date: 2026-12-26
+  author: "The ZTools team"
 ---
 
 import ToolCTA from '@site/src/components/ToolCTA';
 
 # URL Encoder/Decoder
 
-URL encoding (percent-encoding) is the process of replacing characters that have special meaning in URLs — spaces, `&`, `=`, `?`, `#`, non-ASCII characters — with `%XX` sequences where XX is the byte's hex value. The ZTools URL Encoder uses the browser's native `encodeURIComponent` (RFC 3986 compliant) for encoding and `decodeURIComponent` for the reverse. It handles full URLs, individual query parameter values, and fragments, with a "component vs full URL" toggle so you don't accidentally encode the `://` in a URL when you only meant to encode the query string.
+URL encoding (percent-encoding) is the process of replacing characters that have special meaning in URLs — spaces, `&`, `=`, `?`, `#`, non-ASCII characters — with `%XX` sequences where XX is the byte's hex value. The ZTools URL Encoder uses the browser's own `encodeURIComponent` for encoding and `decodeURIComponent` for the reverse. It handles full URLs, single query values and fragments, with a choice between "Single value" and "Whole URL" so you don't accidentally encode the `://` in a URL when you only meant to encode the query string.
 
 <ToolCTA href="https://ztools.zaions.com/url-encoder" toolName="URL Encoder/Decoder" kind="browser" />
 
@@ -29,7 +29,7 @@ URL encoding (percent-encoding) is the process of replacing characters that have
 
 ### Constructing safe query strings programmatically
 
-When you build a URL like `?q=hello world&filter=size&gt;10`, the spaces and `&gt;` need encoding. Paste each value into the encoder, get back `hello%20world` and `size%3E10`, and assemble the URL safely. Forgetting this is the #1 cause of "weird API errors" when special characters appear in user input.
+When you build a URL like `?q=hello world&filter=size&gt;10`, the spaces and `&gt;` need encoding. Paste each value into the encoder, get back `hello%20world` and `size%3E10`, and assemble the URL safely. Forgetting this is a common cause of odd API errors when special characters appear in user input.
 
 ### Decoding logs that contain encoded URLs
 
@@ -37,7 +37,7 @@ Server logs and analytics platforms often store request URLs in their fully-enco
 
 ### Handling Unicode in legacy systems
 
-Older systems and many APIs require ASCII-only URLs. UTF-8-encode then percent-encode any non-ASCII character: `→` becomes `%E2%86%92`. Our encoder does this transparently — paste any Unicode character and get the correct percent-encoding.
+Older systems and many APIs require ASCII-only URLs. They want each non-ASCII character written as percent-encoded UTF-8 bytes: `→` becomes `%E2%86%92`. Our encoder does this transparently — paste any Unicode character and get the correct percent-encoding.
 
 ### Building OAuth and SSO redirect URLs
 
@@ -45,81 +45,81 @@ OAuth `state` parameters, `redirect_uri`, and `scope` values must be precisely e
 
 ## How it works
 
-1. **Choose Encode or Decode** — Encode replaces reserved characters with %XX. Decode reverses it. The tool auto-detects when input contains `%XX` sequences but you can override.
-2. **Pick scope: Component or Full URL** — Component mode encodes everything (use for query parameter values). Full URL mode preserves `://`, `/`, `?`, `#` boundaries (use for whole URLs).
-3. **Paste and click** — For Encode: `encodeURIComponent` (component) or `encodeURI` (full URL). For Decode: the matching inverse. UTF-8 is handled by the underlying browser API.
-4. **Copy the output** — Encoded output is paste-safe in any URL position. Decoded output may contain characters that need re-encoding if you put it back in a URL.
-5. **Optionally use Form-encoding (+ for spaces)** — application/x-www-form-urlencoded uses `+` for spaces instead of `%20`. Toggle this when generating values for HTML form submissions.
+1. <strong>Choose Encode or Decode</strong> — Encode replaces reserved characters with %XX. Decode reverses it. Swap flips the direction and moves the output into the input.
+2. <strong>Say what you are encoding: Single value or Whole URL</strong> — The choice is under Advanced settings. Single value escapes `:`, `/`, `?`, `#`, `&` and `=` too, for a query value or path segment, and is the default. Whole URL leaves those alone so the address keeps its structure.
+3. <strong>Paste your text</strong> — The result updates as you type. Encode uses `encodeURIComponent` or `encodeURI`; Decode always uses `decodeURIComponent`, and tells you when a `%` is not followed by two hex digits. Batch mode treats every line as its own value.
+4. <strong>Copy the output</strong> — Encoded output is paste-safe in any URL position. Decoded output may contain characters that need re-encoding if you put it back in a URL.
+5. <strong>Optionally write spaces as +</strong> — application/x-www-form-urlencoded uses `+` for spaces instead of `%20`. Set "Spaces as" to + when you encode a single form value, and turn on "Treat + as space" when you decode one.
 
 ## Examples
 
-**Input:** hello world & friends
+<strong>Input:</strong> hello world & friends
 
-**Output:** hello%20world%20%26%20friends
+<strong>Output:</strong> hello%20world%20%26%20friends
 
 ---
 
-**Input:** https://example.com/search?q=café & friends
+<strong>Input:</strong> https://example.com/search?q=café & friends
 
-**Output:** https://example.com/search?q=caf%C3%A9%20%26%20friends
+<strong>Output:</strong> https://example.com/search?q=caf%C3%A9%20&%20friends
 
 ## Frequently asked questions
 
 <details>
-<summary>**When should I use encodeURIComponent vs encodeURI?**</summary>
+<summary><strong>When should I use encodeURIComponent vs encodeURI?</strong></summary>
 
-Use encodeURIComponent for individual query parameter values (it encodes `&`, `=`, `?` which are safe inside a value but separators outside). Use encodeURI for an entire URL where you want to preserve the structure.
-
-</details>
-
-<details>
-<summary>**Why are some characters not encoded?**</summary>
-
-RFC 3986 defines "unreserved" characters (`A-Z a-z 0-9 - _ . ~`) that never need encoding. The browser API correctly leaves these alone. Everything else gets percent-encoded.
+Use encodeURIComponent for individual query parameter values (it encodes `&`, `=` and `?`, which would otherwise be read as separators). Use encodeURI for an entire URL where you want to preserve the structure. Here they are called Single value and Whole URL.
 
 </details>
 
 <details>
-<summary>**What is double-encoding and how do I avoid it?**</summary>
+<summary><strong>Why are some characters not encoded?</strong></summary>
+
+RFC 3986 defines "unreserved" characters (`A-Z a-z 0-9 - _ . ~`) that never need encoding. The browser function leaves these alone, and also `! * ' ( )`, which RFC 3986 lists as reserved. A strict server may want those five escaped by hand: %21 %2A %27 %28 %29.
+
+</details>
+
+<details>
+<summary><strong>What is double-encoding and how do I avoid it?</strong></summary>
 
 Double-encoding happens when you encode an already-encoded string: `%20` becomes `%2520`. Decode first, verify, then re-encode if needed. Our tool does NOT auto-detect double encoding — that is intentional, because sometimes %25 is a legitimate value.
 
 </details>
 
 <details>
-<summary>**Why are spaces sometimes %20 and sometimes +?**</summary>
+<summary><strong>Why are spaces sometimes %20 and sometimes +?</strong></summary>
 
-In standard URL encoding (RFC 3986), spaces are %20. In application/x-www-form-urlencoded (HTML form submission), spaces are `+`. Both are valid in their respective contexts. Our Form-encoding toggle switches between them.
+In standard URL encoding (RFC 3986), spaces are %20. In application/x-www-form-urlencoded (HTML form submission), spaces are `+`. Both are valid in their respective contexts. "Spaces as" switches between them when you encode, and "Treat + as space" does when you decode.
 
 </details>
 
 <details>
-<summary>**Does the tool support Unicode?**</summary>
+<summary><strong>Does the tool support Unicode?</strong></summary>
 
 Yes. Non-ASCII characters are first UTF-8-encoded into bytes, then each byte is percent-encoded. `é` (U+00E9) → UTF-8 bytes C3 A9 → `%C3%A9`. This is the only modern-correct behavior; older Latin-1-based encodings are obsolete.
 
 </details>
 
 <details>
-<summary>**Can I encode a URL fragment (after #)?**</summary>
+<summary><strong>Can I encode a URL fragment (after #)?</strong></summary>
 
-Yes. Fragments follow the same encoding rules as query strings. Encode the fragment value with Component mode, then assemble: `https://example.com/page#section%20one`.
+Yes. Fragments follow the same encoding rules as query strings. Encode the fragment as a Single value, then assemble: `https://example.com/page#section%20one`.
 
 </details>
 
 ## Tips
 
-- For query string values, always use Component mode. For full URLs, Full URL mode.
+- For query string values, always use Single value. For full addresses, Whole URL.
 - When debugging weird API errors, decode the URL first to see what the server actually received.
-- Form-encoding (+) is for HTML &lt;form&gt; submissions only. APIs almost always want %20.
-- Encode user input BEFORE concatenating into URLs — this is also the simplest XSS defense for URL contexts.
+- Writing spaces as + belongs to HTML form data and query strings. In a path, a + stays a plus sign, so use %20 there.
+- Encode user input before you put it into a URL, so a stray `&` or `#` cannot add a parameter or cut the address short.
 
 ## Try it now
 
-Open URL Encoder/Decoder at **[https://ztools.zaions.com/url-encoder](https://ztools.zaions.com/url-encoder)** to use the tool.
+Open URL Encoder/Decoder at <strong>[https://ztools.zaions.com/url-encoder](https://ztools.zaions.com/url-encoder)</strong> to use the tool.
 
 [Open the tool ↗](https://ztools.zaions.com/url-encoder)
 
 ---
 
-*Last updated: 2026-05-05 · Author: The ZTools team · [Edit this page on GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/docs/tools/conversion/url-encoder.mdx)*
+<small>Last updated: 2026-12-26 · Author: The ZTools team · [Edit this page on GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/docs/tools/conversion/url-encoder.mdx)</small>

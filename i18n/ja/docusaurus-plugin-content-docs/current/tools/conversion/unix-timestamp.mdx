@@ -1,0 +1,126 @@
+---
+id: unix-timestamp
+title: "Unix タイムスタンプ変換 — エポックと日時を相互に変換"
+description: "Unix エポックのタイムスタンプと日時を相互に変換。秒とミリ秒を見分け、現地時間、UTC、ISO 8601、相対表示を示します。"
+sidebar_label: "Unix タイムスタンプ変換"
+keywords:
+  - "unix timestamp converter"
+  - "epoch converter"
+  - "unix time"
+  - "epoch to date"
+  - "date to epoch"
+  - "iso 8601"
+  - "free epoch converter"
+last_update:
+  date: 2026-12-27
+  author: "ZTools チーム"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# Unix タイムスタンプ変換
+
+Unix タイムスタンプ変換は、Unix エポック（1970-01-01 00:00 UTC からの秒数を表す整数）と、人が読める日時を、秒またはミリ秒（JavaScript の慣習）で相互に変換するツールです。ZTools の Unix タイムスタンプ変換は、UTC と現地時間を両方表示し、桁数から、貼り付けた値が秒、ミリ秒、マイクロ秒、ナノ秒のどれかを判断します。1970 年より前を表す負の値も使え、ISO 8601 の形式と相対表示（「3 時間前」「2 日後」）も加えます。画面の上の時計には、現在の Unix 時刻が表示されます。
+
+<ToolCTA href="https://ztools.zaions.com/unix-timestamp" toolName="Unix タイムスタンプ変換" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"「Unix 時刻」や「エポック」とは何ですか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Unix 時刻は、うるう秒を無視して、1970-01-01 00:00:00 UTC からの秒数を数えたものです。Unix、Linux、macOS、ほとんどのサーバーで標準の時刻です。「エポック」は、その 1970 年の起点を指します。\"}},{\"@type\":\"Question\",\"name\":\"タイムスタンプに 10 桁のものと 13 桁のものがあるのはなぜですか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"10 桁は秒（Unix の慣習で、ほとんどの言語が使用）、13 桁はミリ秒（JavaScript の Date.now() の慣習）、16 桁はマイクロ秒（Python の time.time_ns() / 1000）、19 桁はナノ秒です。ツールが自動で見分けます。最後の 2 つは、ミリ秒までの日時を表示します。\"}},{\"@type\":\"Question\",\"name\":\"「2038 年問題」とは何ですか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"32 ビットの符号付き整数の上限は 2,147,483,647 秒で、2038-01-19 にあたります。Unix 時刻を 32 ビットの整数で保存している古いシステムは、そこで桁あふれを起こします。最近のシステムの多くは 64 ビットの整数を使い、約 2,920 億年は桁あふれしません。\"}},{\"@type\":\"Question\",\"name\":\"Unix 時刻にうるう秒は含まれますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"いいえ。Unix の 1 日はいつもちょうど 86,400 秒なので、うるう秒には固有の番号がありません。そのため Unix 時刻は SI の秒を完全に数えたものではなく、1972 年以降に加えられたうるう秒の分だけ遅れています。ほとんどの用途では問題になりません。\"}},{\"@type\":\"Question\",\"name\":\"別のタイムゾーンで変換するには？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Unix 時刻は、定義上いつも UTC です。このツールは、現地時間と UTC を必ず表示します。「詳細設定」では、ロサンゼルス、ロンドン、カラチ、東京など 12 のタイムゾーンから 1 つを加えられ、日付の選択欄もそのタイムゾーンになります。\"}}]}"}</script>
+</head>
+
+## 使いどころ
+
+### エポックのタイムスタンプを含む API の応答を調べる
+
+API が "createdAt: 1715000000" を返したら、「2024-05-06 12:53:20 UTC」に変換して、ログと照らし合わせられます。
+
+### データベースのログの行を読む
+
+データベースは、どの環境でも使えるように時刻を Unix エポックで保存していることがあります。障害を調べるときは、気になる行を現地時間に変換しましょう。
+
+### cron ジョブや予約イベントを設定する
+
+「来週の月曜、UTC の午前 9 時のエポックは？」「詳細設定」でタイムゾーンを UTC にして日付と時刻を選び、秒の値をコピーします。
+
+### トークンの期限を確かめる
+
+JWT や OAuth のトークンでは、有効期限が Unix エポックで書かれていることがよくあります。"exp" の値を貼り付けて、「相対表示」の行が「〜前」なら、期限は切れています。
+
+## 仕組み
+
+1. <strong>変換の向きを選ぶ</strong>：エポック → 日時、または日時 → エポックです。ページにそれぞれの欄があり、両方を同時に使えます。
+2. <strong>タイムスタンプか日時を入力する</strong>：エポックは整数で入力します。12 桁までは秒、13 桁か 14 桁はミリ秒、15〜17 桁はマイクロ秒、それより長ければナノ秒と読み取ります。判断が違っていたら、「詳細設定」で単位を指定してください。日時は、日付と時刻の選択欄を使うか、「現在」を押して入れます。
+3. <strong>UTC と現地時間の両方を読む</strong>：上下に並んで表示されます。UTC はサーバーの時刻やデータベースの保存用、現地時間は「自分の時間ではいつなのか」を知るためのものです。
+4. <strong>ほかの行を使う</strong>：ISO 8601、秒、ミリ秒、相対表示には、それぞれ「コピー」ボタンがあります。「詳細設定」では、2 つ目のタイムゾーンや、YYYY/MM/DD hh:mm A のような独自の出力形式を加えられます。
+
+## 例
+
+<p><strong>入力：</strong> <bdi lang="en" dir="ltr" translate="no">{"1714900000 (seconds)"}</bdi></p>
+
+<p><strong>出力：</strong> <bdi lang="en" dir="ltr" translate="no">{"2024-05-05 09:06:40 UTC | Sun, May 5, 2024 · 5:06:40 AM (local time in New York)"}</bdi></p>
+
+---
+
+<p><strong>入力：</strong> <bdi lang="en" dir="ltr" translate="no">{"2026-05-05, 00:00:00, timezone set to UTC"}</bdi></p>
+
+<p><strong>出力：</strong> <bdi lang="en" dir="ltr" translate="no">{"1777939200 (seconds since epoch)"}</bdi></p>
+
+---
+
+<p><strong>入力：</strong> <bdi lang="en" dir="ltr" translate="no">{"0 (epoch)"}</bdi></p>
+
+<p><strong>出力：</strong> <bdi lang="en" dir="ltr" translate="no">{"1970-01-01 00:00:00 UTC — the start of Unix time, also called \"the epoch\"."}</bdi></p>
+
+## よくある質問
+
+<details>
+<summary><strong>「Unix 時刻」や「エポック」とは何ですか？</strong></summary>
+
+Unix 時刻は、うるう秒を無視して、1970-01-01 00:00:00 UTC からの秒数を数えたものです。Unix、Linux、macOS、ほとんどのサーバーで標準の時刻です。「エポック」は、その 1970 年の起点を指します。
+
+</details>
+
+<details>
+<summary><strong>タイムスタンプに 10 桁のものと 13 桁のものがあるのはなぜですか？</strong></summary>
+
+10 桁は秒（Unix の慣習で、ほとんどの言語が使用）、13 桁はミリ秒（JavaScript の Date.now() の慣習）、16 桁はマイクロ秒（Python の time.time_ns() / 1000）、19 桁はナノ秒です。ツールが自動で見分けます。最後の 2 つは、ミリ秒までの日時を表示します。
+
+</details>
+
+<details>
+<summary><strong>「2038 年問題」とは何ですか？</strong></summary>
+
+32 ビットの符号付き整数の上限は 2,147,483,647 秒で、2038-01-19 にあたります。Unix 時刻を 32 ビットの整数で保存している古いシステムは、そこで桁あふれを起こします。最近のシステムの多くは 64 ビットの整数を使い、約 2,920 億年は桁あふれしません。
+
+</details>
+
+<details>
+<summary><strong>Unix 時刻にうるう秒は含まれますか？</strong></summary>
+
+いいえ。Unix の 1 日はいつもちょうど 86,400 秒なので、うるう秒には固有の番号がありません。そのため Unix 時刻は SI の秒を完全に数えたものではなく、1972 年以降に加えられたうるう秒の分だけ遅れています。ほとんどの用途では問題になりません。
+
+</details>
+
+<details>
+<summary><strong>別のタイムゾーンで変換するには？</strong></summary>
+
+Unix 時刻は、定義上いつも UTC です。このツールは、現地時間と UTC を必ず表示します。「詳細設定」では、ロサンゼルス、ロンドン、カラチ、東京など 12 のタイムゾーンから 1 つを加えられ、日付の選択欄もそのタイムゾーンになります。
+
+</details>
+
+## ヒント
+
+- Unix 時刻の保存とやり取りは必ず UTC で行い、現地時間に変換するのは表示するときだけにしましょう。
+- データベースには、地域ごとに書き方が変わる日付の文字列より、Unix エポック（または ISO 8601）で保存しましょう。
+- 多くの API はミリ秒（JavaScript の慣習）を返します。ライブラリーが秒を求めるなら、1000 で割りましょう。
+- 人が読む表示には、ISO 8601（"2026-05-05T12:34:56Z"）がいちばん多くの環境で解釈できる形式です。
+
+## 今すぐ試す
+
+<strong>[https://ztools.zaions.com/ja/unix-timestamp](https://ztools.zaions.com/ja/unix-timestamp)</strong>でUnix タイムスタンプ変換を開いて使います。
+
+[ツールを開く ↗](https://ztools.zaions.com/ja/unix-timestamp)
+
+---
+
+<small>最終更新：2026-12-27 · 執筆：ZTools チーム · [このページを GitHub で編集](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/ja/docusaurus-plugin-content-docs/current/tools/conversion/unix-timestamp.mdx)</small>

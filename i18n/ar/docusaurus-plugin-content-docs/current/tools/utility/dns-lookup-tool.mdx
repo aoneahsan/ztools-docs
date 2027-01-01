@@ -1,0 +1,134 @@
+---
+id: dns-lookup-tool
+title: "أداة البحث في DNS: سجلات A وAAAA وMX وTXT وNS وCNAME"
+description: "ابحث عن سجلات DNS لأي نطاق: A وAAAA وMX وTXT وNS وCNAME وSOA. اطلع على TTL لكل سجل، وقارن إجابات Google وCloudflare."
+sidebar_label: "أداة البحث في DNS"
+keywords:
+  - "dns lookup"
+  - "dns checker"
+  - "dns record lookup"
+  - "mx record lookup"
+  - "txt record lookup"
+  - "spf check"
+  - "dkim check"
+  - "dns propagation check"
+  - "free dns tool"
+last_update:
+  date: 2026-12-26
+  author: "فريق ZTools"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# أداة البحث في DNS
+
+تستعلم أداة البحث في DNS من نظام أسماء النطاقات العالمي عن السجلات المرتبطة بنطاق: A (عنوان IPv4)، وAAAA (عنوان IPv6)، وMX (خادم البريد)، وTXT (سجلات نصية مثل SPF/DKIM)، وNS (خوادم الأسماء)، وCNAME (الأسماء المستعارة)، وSOA (سلطة النطاق). تسأل أداة البحث في DNS من ZTools خادم DNS-over-HTTPS عامًا، من Google أو Cloudflare، وتعرض كل سجل مع TTL، فتتابع تغييرًا في DNS، أو تتحقق من إعداد SPF/DKIM لمصادقة البريد، أو تراجع تفويض خوادم الأسماء، أو تتأكد من أن النطاق يشير إلى حيث تظن.
+
+<ToolCTA href="https://ztools.zaions.com/tools/dns-lookup-tool" toolName="أداة البحث في DNS" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"لماذا لا يظهر تغيير DNS فورًا؟\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"تُخزَّن سجلات DNS مؤقتًا في كل طبقة: متصفحك ونظام تشغيلك وخادم مزوّد الإنترنت والخوادم العامة مثل خادم Google. ويحدد TTL في السجل القديم أقصى مدة للتخزين. اخفض TTL (إلى 300 ثانية مثلًا) قبل التغييرات المخطط لها لتنتشر أسرع.\"}},{\"@type\":\"Question\",\"name\":\"ما الفرق بين سجلات A وAAAA؟\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"يربط A اسم المضيف بعنوان IPv4 ‏(32 بت، مثل 93.184.216.34). ويربطه AAAA بعنوان IPv6 ‏(128 بت). ينبغي للمواقع الحديثة نشر الاثنين ليصل إليها الجميع.\"}},{\"@type\":\"Question\",\"name\":\"لماذا يسبق سجلات MX رقم؟\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"الرقم هو الأولوية. تجرّب خوادم الإرسال أقل رقم أولًا، ثم تنتقل إلى التالي إذا فشل. وتتقاسم الخوادم ذات الرقم الواحد البريد فيما بينها.\"}},{\"@type\":\"Question\",\"name\":\"ماذا يعني TTL؟\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"‏Time To Live، بالثواني: أقصى مدة يحق لخادم DNS أن يحتفظ فيها بالسجل قبل الاستعلام مجددًا. القيم الشائعة: 300 (5 دقائق، للتحديثات السريعة)، و3600 (ساعة)، و86400 (24 ساعة).\"}},{\"@type\":\"Question\",\"name\":\"هل يمكنني البحث عن سجلات أي نطاق، ومنه النطاقات الفرعية؟\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"نعم، أي نطاق عام. أما سجلات DNS الداخلية أو الخاصة (مثل مضيفات 10.0.0.1 في شبكة شركة) فلا يمكن الاستعلام عنها من الإنترنت العام.\"}},{\"@type\":\"Question\",\"name\":\"لماذا أستخدم هذه بدل `dig` أو `nslookup`؟\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"سريعة، بلا طرفية وبلا خيارات تتذكرها، وتأتي الإجابات في جدول تنسخه. أما للسكربتات والتحكم الدقيق في الاستعلام فـ dig أفضل، وكل منهما يكمل الآخر.\"}}]}"}</script>
+</head>
+
+## حالات الاستخدام
+
+### تشخيص مشكلة «الموقع لا يُفتح»
+
+حين يتعثر نشر ويبلّغ المستخدمون أن الموقع متوقف، يكون DNS هو السبب في كثير من الأحيان. ابحث عن سجلي A وAAAA لنطاقك: إذا أشارا إلى IP خاطئ فالمشكلة في إعداد DNS لا في التطبيق.
+
+### التحقق من SPF وDKIM وDMARC لوصول البريد
+
+ابحث عن سجلات TXT للنطاق الذي ترسل منه لترى سياسة SPF ‏("v=spf1 ..."). وابحث عن `_dmarc.example.com` لسياسة DMARC، وعن `selector._domainkey.example.com` لمفاتيح DKIM. تؤدي أخطاء الإعداد هنا إلى وصول الرسائل إلى البريد المزعج.
+
+### مراجعة تفويض خوادم الأسماء بعد تغيير المسجّل
+
+عند الانتقال بين المسجّلين أو مزوّدي DNS، يجب تغيير سجلات NS لدى المسجّل، وهو يمررها إلى النطاق الأعلى. استخدم الأداة لتتأكد من أن سجلات NS الحالية تطابق مزوّدك الجديد قبل إيقاف القديم.
+
+### التأكد من انتشار DNS بعد تغيير سجل
+
+بعد تحديث سجل A، كرر البحث كل بضع دقائق لترى متى تصل القيمة الجديدة. ويبيّن TTL كم ثانية أخرى قد يحتفظ الخادم بإجابته المحفوظة. بدّل بين Google وCloudflare لفحص خادم ثانٍ.
+
+## طريقة العمل
+
+1. <strong>أدخل اسم النطاق</strong> — نطاق مجرد (`example.com`) أو نطاق فرعي كامل (`mail.example.com`). ويمكنك لصق عنوان ويب كامل، فتحتفظ الأداة باسم المضيف فقط. وتعمل أيضًا الأسماء المكتوبة بحروف غير لاتينية.
+2. <strong>اختر نوع السجل</strong> — ‏A ‏(IPv4)، وAAAA ‏(IPv6)، وMX (بريد)، وTXT (نص)، وNS (خوادم الأسماء)، وCNAME (اسم مستعار)، وSOA (سلطة النطاق). أو «كل السجلات الشائعة» لطلب السبعة معًا.
+3. <strong>انقر «البحث عن السجلات»</strong> — يرسل متصفحك النطاق مباشرة إلى خادم Google على https://dns.google/resolve، أو إلى خادم Cloudflare إذا اخترته في «الخادم». وترى تلك الشركة النطاق وعنوان IP لديك. وتُحفظ عمليات البحث الأخيرة في متصفحك حتى تمسحها.
+4. <strong>اقرأ النتائج</strong> — يعرض كل سجل قيمته وTTL (الثواني المتبقية حتى تنتهي النسخة المحفوظة). وتتضمن سجلات MX رقم الأولوية، وتعرض سجلات TXT النص كاملًا. وتخبرك شارة هل فُحصت الإجابة بـ DNSSEC. انسخ القائمة أو نزّلها.
+5. <strong>قارن بالإعداد المتوقع</strong> — إذا اختلفت السجلات الحالية عما ضبطته، فقد وجدت الموضع الذي يجب النظر فيه.
+
+## أمثلة
+
+<p><strong>الإدخال:</strong> <bdi lang="en" dir="ltr" translate="no">{"dns.google, type A"}</bdi></p>
+
+<strong>الناتج:</strong>
+
+<pre className="typedSample" lang="en" dir="ltr" translate="no">{"8.8.8.8\n8.8.4.4"}</pre>
+
+---
+
+<p><strong>الإدخال:</strong> <bdi lang="en" dir="ltr" translate="no">{"gmail.com, type MX"}</bdi></p>
+
+<strong>الناتج:</strong>
+
+<pre className="typedSample" lang="en" dir="ltr" translate="no">{"5 gmail-smtp-in.l.google.com.\n10 alt1.gmail-smtp-in.l.google.com.\n20 alt2.gmail-smtp-in.l.google.com.\n30 alt3.gmail-smtp-in.l.google.com.\n40 alt4.gmail-smtp-in.l.google.com."}</pre>
+
+## الأسئلة الشائعة
+
+<details>
+<summary><strong>لماذا لا يظهر تغيير DNS فورًا؟</strong></summary>
+
+تُخزَّن سجلات DNS مؤقتًا في كل طبقة: متصفحك ونظام تشغيلك وخادم مزوّد الإنترنت والخوادم العامة مثل خادم Google. ويحدد TTL في السجل القديم أقصى مدة للتخزين. اخفض TTL (إلى 300 ثانية مثلًا) قبل التغييرات المخطط لها لتنتشر أسرع.
+
+</details>
+
+<details>
+<summary><strong>ما الفرق بين سجلات A وAAAA؟</strong></summary>
+
+يربط A اسم المضيف بعنوان IPv4 ‏(32 بت، مثل 93.184.216.34). ويربطه AAAA بعنوان IPv6 ‏(128 بت). ينبغي للمواقع الحديثة نشر الاثنين ليصل إليها الجميع.
+
+</details>
+
+<details>
+<summary><strong>لماذا يسبق سجلات MX رقم؟</strong></summary>
+
+الرقم هو الأولوية. تجرّب خوادم الإرسال أقل رقم أولًا، ثم تنتقل إلى التالي إذا فشل. وتتقاسم الخوادم ذات الرقم الواحد البريد فيما بينها.
+
+</details>
+
+<details>
+<summary><strong>ماذا يعني TTL؟</strong></summary>
+
+‏Time To Live، بالثواني: أقصى مدة يحق لخادم DNS أن يحتفظ فيها بالسجل قبل الاستعلام مجددًا. القيم الشائعة: 300 (5 دقائق، للتحديثات السريعة)، و3600 (ساعة)، و86400 (24 ساعة).
+
+</details>
+
+<details>
+<summary><strong>هل يمكنني البحث عن سجلات أي نطاق، ومنه النطاقات الفرعية؟</strong></summary>
+
+نعم، أي نطاق عام. أما سجلات DNS الداخلية أو الخاصة (مثل مضيفات 10.0.0.1 في شبكة شركة) فلا يمكن الاستعلام عنها من الإنترنت العام.
+
+</details>
+
+<details>
+<summary><strong>لماذا أستخدم هذه بدل `dig` أو `nslookup`؟</strong></summary>
+
+سريعة، بلا طرفية وبلا خيارات تتذكرها، وتأتي الإجابات في جدول تنسخه. أما للسكربتات والتحكم الدقيق في الاستعلام فـ `dig` أفضل، وكل منهما يكمل الآخر.
+
+</details>
+
+## نصائح
+
+- اخفض TTL للسجلات التي تنوي تغييرها قبل التغيير بمدة TTL واحدة على الأقل.
+- أضف سجلي A وAAAA معًا دائمًا ليصل الموقع عبر IPv6.
+- لوصول البريد اضبط SPF وDKIM وDMARC وتحقق من الثلاثة بهذه الأداة.
+- للاحتياط وزّع خوادم الأسماء على مزوّدين على الأقل (أو على شبكات منفصلة على الأقل).
+
+## جرّبها الآن
+
+افتح «أداة البحث في DNS» على <strong>[https://ztools.zaions.com/ar/tools/dns-lookup-tool](https://ztools.zaions.com/ar/tools/dns-lookup-tool)</strong> لاستخدام الأداة.
+
+[فتح الأداة ↗](https://ztools.zaions.com/ar/tools/dns-lookup-tool)
+
+---
+
+<small>آخر تحديث: 2026-12-26 · الكاتب: فريق ZTools · [تعديل هذه الصفحة على GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/ar/docusaurus-plugin-content-docs/current/tools/utility/dns-lookup-tool.mdx)</small>

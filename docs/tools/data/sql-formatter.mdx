@@ -1,7 +1,7 @@
 ---
 id: sql-formatter
 title: "SQL Formatter: Indent and Tidy PostgreSQL, MySQL and T-SQL"
-description: "Format messy SQL into clean, indented, readable queries. Supports PostgreSQL, MySQL, T-SQL, SQLite, BigQuery dialects. Paste a query and read it at last."
+description: "Format messy SQL into clean, indented, readable queries. For PostgreSQL, MySQL, SQL Server, SQLite and Oracle. It can also minify a query to one line."
 sidebar_label: "SQL Formatter"
 keywords:
   - "sql formatter"
@@ -14,15 +14,15 @@ keywords:
   - "sql indent"
   - "free sql tool"
 last_update:
-  date: 2026-05-05
-  author: The ZTools team
+  date: 2026-12-27
+  author: "The ZTools team"
 ---
 
 import ToolCTA from '@site/src/components/ToolCTA';
 
 # SQL Formatter
 
-An SQL formatter parses SQL queries (DDL and DML) and re-emits them with consistent indentation, keyword casing, and clause alignment. The ZTools SQL Formatter supports multiple dialects — PostgreSQL, MySQL, T-SQL (SQL Server), SQLite, BigQuery, and ANSI SQL — handling each dialect's special syntax (CTEs, window functions, lateral joins, UPSERT variants). Useful for cleaning up queries copied from logs, formatting multi-line WHERE clauses for code review, and prepping queries before pasting into stored procedures or migrations.
+An SQL formatter takes a query and writes it again with consistent indentation, keyword case and line breaks. The ZTools SQL Formatter supports multiple dialects — PostgreSQL, MySQL, T-SQL (SQL Server), SQLite, Oracle and standard SQL. The dialect decides which words count as keywords and how quotes and comments are read. Useful for cleaning up queries copied from logs, formatting multi-line WHERE clauses for code review, and prepping queries before pasting into stored procedures or migrations.
 
 <ToolCTA href="https://ztools.zaions.com/sql-formatter" toolName="SQL Formatter" kind="browser" />
 
@@ -30,7 +30,7 @@ An SQL formatter parses SQL queries (DDL and DML) and re-emits them with consist
 
 ### Cleaning up a query copied from application logs
 
-ORM-generated SQL is often a single 500-character line with no whitespace. Paste into the formatter, get an indented version where each clause and join is on its own line — instantly readable for debugging.
+ORM-generated SQL is often a single 500-character line with no whitespace. Paste into the formatter, get an indented version where each clause, column and join is on its own line.
 
 ### Preparing a query for code review or pull request
 
@@ -38,86 +38,77 @@ Long queries embedded in code (Python, Java, Go) deserve the same care as the su
 
 ### Standardizing SQL style across a team
 
-Pick one dialect and one indent setting in the formatter, run every team member's queries through it before commit. The formatter is the team's style arbiter — no more "SELECT" vs "select" debates.
+Pick one dialect and one indent setting in the formatter, and run queries through it before you commit them. That ends the "SELECT" or "select" debate.
 
 ### Formatting a generated migration file
 
-ORM migration generators (Alembic, Knex, Prisma migrate) often output unindented SQL. Format the migration before committing so the next reviewer can read it without effort.
+ORM migration generators (Alembic, Knex, Prisma migrate) can produce long lines of SQL. Formatting helps most with the queries inside: SELECT, INSERT and UPDATE. A CREATE TABLE statement stays on one line here, so break up its columns by hand.
 
 ## How it works
 
-1. **Paste SQL into the input pane** — Single statement or multiple statements separated by semicolons. Files up to ~5 MB format comfortably.
-2. **Choose the SQL dialect** — Auto-detect or pick: PostgreSQL, MySQL, T-SQL, SQLite, BigQuery, Snowflake, ANSI SQL. Dialect-specific keywords (e.g., `LIMIT` vs `TOP`) are recognized correctly.
-3. **Configure indent size and keyword case** — 2 or 4 space indent. UPPERCASE keywords (most common), lowercase, or preserve original. Comma placement (leading or trailing) configurable.
-4. **Click Format** — A SQL parser tokenizes the query, builds an AST, and re-emits with consistent style. Syntax errors are flagged with line/column.
-5. **Review and copy** — Side-by-side view shows original and formatted output. Copy with one click; original stays available for re-formatting with different settings.
+1. <strong>Paste SQL into the input pane</strong> — Single statement or multiple statements separated by semicolons. Load sample fills the box with an example.
+2. <strong>Choose the SQL dialect</strong> — Pick Standard SQL, MySQL, PostgreSQL, SQLite, MS SQL Server or Oracle. Each adds its own keywords, such as `TOP` for SQL Server or `ILIKE` for PostgreSQL.
+3. <strong>Configure indent size and keyword case</strong> — Advanced settings offer an indent of 2, 4 or 8 spaces or a tab, and keywords in UPPERCASE, lowercase or as you typed them. Commas stay at the end of the line.
+4. <strong>Choose Beautify or Minify</strong> — The result appears as you type. The tool splits the query into words, strings and symbols and lays them out again. It does not check the grammar, but it warns about unbalanced parentheses and quotes or comments that never close.
+5. <strong>Review and copy</strong> — Side-by-side view shows original and formatted output. Copy with one click or download it as `formatted.sql`; original stays available for re-formatting with different settings.
 
 ## Examples
 
-**Input:** select id,name,email from users where active=true and created_at &gt; '2024-01-01' order by created_at desc limit 10;
+<strong>Input:</strong> select id,name,email from users where active=true and created_at &gt; '2024-01-01' order by created_at desc limit 10;
 
-**Output:** SELECT id, name, email
-FROM users
-WHERE active = TRUE
-  AND created_at &gt; '2024-01-01'
-ORDER BY created_at DESC
-LIMIT 10;
+<strong>Output:</strong>
+
+<pre className="typedSample">{"SELECT\n  id,\n  name,\n  email\nFROM\n  users\nWHERE\n  active = true\n  AND created_at > '2024-01-01'\nORDER BY\n  created_at DESC\nLIMIT 10;"}</pre>
 
 ---
 
-**Input:** WITH active_users AS (SELECT id FROM users WHERE active=true) SELECT count(*) FROM orders o JOIN active_users a ON o.user_id=a.id;
+<strong>Input:</strong> WITH active_users AS (SELECT id FROM users WHERE active=true) SELECT count(*) FROM orders o JOIN active_users a ON o.user_id=a.id;
 
-**Output:** WITH active_users AS (
-  SELECT id
-  FROM users
-  WHERE active = TRUE
-)
-SELECT COUNT(*)
-FROM orders o
-JOIN active_users a
-  ON o.user_id = a.id;
+<strong>Output:</strong>
+
+<pre className="typedSample">{"WITH active_users AS (\n  SELECT\n    id\n  FROM\n    users\n  WHERE\n    active = true\n)\nSELECT\n  COUNT(*)\nFROM\n  orders o\n  JOIN active_users a ON o.user_id = a.id;"}</pre>
 
 ## Frequently asked questions
 
 <details>
-<summary>**Does the formatter change the meaning of my SQL?**</summary>
+<summary><strong>Does the formatter change the meaning of my SQL?</strong></summary>
 
-No. Formatting only affects whitespace, indentation, and keyword case. The semantic meaning of the query is preserved exactly. Identifier case (table and column names) is preserved as-is in case-sensitive dialects.
-
-</details>
-
-<details>
-<summary>**Which dialects are supported?**</summary>
-
-PostgreSQL, MySQL, T-SQL (SQL Server), SQLite, BigQuery, Snowflake, Redshift, Db2, MariaDB, and ANSI SQL. Choose the closest match if your dialect is not listed.
+Beautify changes only spaces, line breaks and the case of keywords. Quoted names and text are never touched. An unquoted column named like a keyword, such as date, changes case too, so choose "Preserve as typed" if that matters. Minify also removes comments, and that includes optimizer hints written as `/*+ ... */`.
 
 </details>
 
 <details>
-<summary>**Can it format dynamic SQL with placeholders?**</summary>
+<summary><strong>Which dialects are supported?</strong></summary>
 
-Yes — `?`, `$1`, `:name`, `@var`, and `?N` placeholders are recognized as scalar values and not reformatted.
-
-</details>
-
-<details>
-<summary>**How does it handle comments?**</summary>
-
-Both `-- single line` and `/* block */` comments are preserved at their original location.
+Standard SQL, MySQL, PostgreSQL, SQLite, SQL Server (T-SQL) and Oracle. For others, choose the closest one: MySQL for MariaDB, PostgreSQL for Redshift, Standard SQL for the rest.
 
 </details>
 
 <details>
-<summary>**Will my SQL be uploaded?**</summary>
+<summary><strong>Can it format dynamic SQL with placeholders?</strong></summary>
 
-No. Formatting runs entirely in your browser via a JavaScript SQL parser. Disconnect from the internet and the tool still works.
+Yes — `?`, `$1`, `:name`, `@var`, and `?N` placeholders are recognized and left as they are.
 
 </details>
 
 <details>
-<summary>**Why does the formatter fail on my query?**</summary>
+<summary><strong>How does it handle comments?</strong></summary>
 
-Most often: wrong dialect selected, or unsupported vendor-specific syntax. Try ANSI SQL or another close dialect. For very dialect-specific features, format only the standard portions.
+Both `-- single line` and `/* block */` comments stay between the same words when you beautify. Minify removes them.
+
+</details>
+
+<details>
+<summary><strong>Will my SQL be uploaded?</strong></summary>
+
+No. Formatting runs entirely in your browser in JavaScript, and your query is not sent anywhere.
+
+</details>
+
+<details>
+<summary><strong>Why does my formatted query look odd?</strong></summary>
+
+Look for a warning about quotes or parentheses first. Then check the dialect: `#` comments need MySQL, and `[names]` need SQL Server.
 
 </details>
 
@@ -130,10 +121,10 @@ Most often: wrong dialect selected, or unsupported vendor-specific syntax. Try A
 
 ## Try it now
 
-Open SQL Formatter at **[https://ztools.zaions.com/sql-formatter](https://ztools.zaions.com/sql-formatter)** to use the tool.
+Open SQL Formatter at <strong>[https://ztools.zaions.com/sql-formatter](https://ztools.zaions.com/sql-formatter)</strong> to use the tool.
 
 [Open the tool ↗](https://ztools.zaions.com/sql-formatter)
 
 ---
 
-*Last updated: 2026-05-05 · Author: The ZTools team · [Edit this page on GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/docs/tools/data/sql-formatter.mdx)*
+<small>Last updated: 2026-12-27 · Author: The ZTools team · [Edit this page on GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/docs/tools/data/sql-formatter.mdx)</small>

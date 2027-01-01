@@ -1,0 +1,132 @@
+---
+id: json-yaml
+title: "JSON→YAML 変換 — YAML から JSON へも"
+description: "JSON と YAML を双方向に変換。間違いのある行を示し、数値と真偽値の型を保ち、字下げの幅も選べます。"
+sidebar_label: "JSON→YAML 変換"
+keywords:
+  - "json to yaml"
+  - "yaml to json"
+  - "json yaml converter"
+  - "kubernetes yaml"
+  - "openapi converter"
+  - "config converter"
+  - "free json yaml tool"
+last_update:
+  date: 2026-12-27
+  author: "ZTools チーム"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# JSON→YAML 変換
+
+JSON→YAML 変換は、人が読める構造化データの代表的な 2 つの形式、JSON（簡潔で、波かっこで区切り、プログラムで扱いやすい）と YAML（字下げで表し、より読みやすく、設定ファイルで広く使われる）を相互に変換するツールです。ZTools の JSON→YAML 変換は、どちらの向きにも対応し、変換の前に入力を検証し、型を保ちます（数値は数値、真偽値は真偽値のまま）。JSON に書き出すときは YAML のアンカーとエイリアスを展開し、字下げ（スペース 2 個か 4 個）を選んで、キーを並べ替えることもできます。
+
+<ToolCTA href="https://ztools.zaions.com/json-yaml" toolName="JSON→YAML 変換" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"JSON と YAML はどう使い分けますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"JSON は、プログラムで扱うデータ、API のリクエストと応答、機械どうしのやり取りに向きます。仕様が単純で、解析が速く、字下げの落とし穴もありません。YAML は、人が書く設定ファイル（Kubernetes、CI、OpenAPI）に向きます。読みやすく、コメントを書けて、記号も少なくて済みます。\"}},{\"@type\":\"Question\",\"name\":\"JSON にできなくて YAML にできることはありますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"はい。コメント、アンカーとエイリアス（くり返しを避ける参照）、リテラルと折りたたみの演算子を使う複数行の文字列、タグ付きの型（例：!!int \\\"123\\\"）です。YAML → JSON では失われ、アンカーは展開され、コメントは消えます。\"}},{\"@type\":\"Question\",\"name\":\"YAML にできなくて JSON にできることは？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"YAML 1.2 は、実質的に JSON を含む上位の形式です。JSON として正しいものは、YAML としても正しく読めます。JSON → YAML では、桁の長い数値を含めてすべてのデータが残ります。ただし、古いブラウザーでは 15 桁を超える整数が丸められることがあります。逆向きでは、コメントなど YAML だけの機能が失われ、15 桁を超える整数は引用符で囲まれていない限り丸められます。\"}},{\"@type\":\"Question\",\"name\":\"日付はどう扱われますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"JSON に日付の型はなく、日付はふつう ISO の文字列です。YAML 1.1 にはタイムスタンプの型があり、このツールもそれを読みます。YAML に引用符なしで書いた 2026-05-05 は、JSON では \\\"2026-05-05T00:00:00.000Z\\\" になります。書いたとおりに残すには、日付を引用符で囲んでください。JSON から YAML では、日付の文字列は文字列のままで、引用符が付きます。\"}},{\"@type\":\"Question\",\"name\":\"キーが重複しているとどうなりますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"YAML ではエラーです。変換が止まり、\\\"Duplicated mapping key\\\" と行番号が表示されます。JSON では最後の値が残り、前の値はメッセージなしに消えます。JSON.parse がそのように動くためです。\"}}]}"}</script>
+</head>
+
+## 使いどころ
+
+### プロジェクトの間で設定の形式を切り替える
+
+GitHub Actions は YAML、古い CI ツールは JSON を使います。システムを移行するときに、今ある設定を変換できます。
+
+### API の応答を YAML で読む
+
+JSON の応答は詰まっていて、目で追いにくいものです。コードレビューや障害の振り返りでは、YAML に変換すると読みやすくなります。
+
+### Kubernetes の設定を JSON で書き、YAML でデプロイする
+
+生成するなら、ツールの充実した JSON。kubectl で扱いやすいのは YAML。JSON で書き、デプロイのときに変換しましょう。
+
+### OpenAPI / Swagger の仕様を変換する
+
+OpenAPI の仕様はどちらの形式でも書けます。書きやすさで YAML を選ぶチームもあれば、差分の見やすさで JSON を選ぶチームもあります。チームの形式に合わせて変換しましょう。
+
+## 仕組み
+
+1. <strong>向きを選ぶ</strong>：JSON → YAML か YAML → JSON を、上の 2 つのボタンで選びます。「入れ替え」を押すと、向きが逆になり、結果が入力欄に移ります。
+2. <strong>データを貼り付ける</strong>：入力するそばから検証します。形の正しくない JSON や YAML にはエラーが出て、パーサーが位置を知らせる場合は行と列も示します。
+3. <strong>出力の形式を決める</strong>：YAML の出力は、字下げ（スペース 2 個か 4 個）と、ブロック形式（1 行に 1 項目）かフロー形式（短く 1 行）を選べます。JSON の出力は、スペース 2 個、スペース 4 個、タブ、圧縮から選びます。どちらも、キーを A から Z の順に並べ替えられます。
+4. <strong>変換した結果を読む</strong>：入力と出力が左右に並びます。出力はコピーするか、converted.yaml または converted.json としてダウンロードできます。
+
+## 例
+
+<p><strong>入力：</strong> <bdi lang="en" dir="ltr" translate="no">{"JSON: {\"name\":\"Alice\",\"tags\":[\"admin\",\"user\"]}"}</bdi></p>
+
+<strong>出力：</strong>
+
+<pre className="typedSample" lang="en" dir="ltr" translate="no">{"YAML:\nname: Alice\ntags:\n  - admin\n  - user"}</pre>
+
+---
+
+<strong>入力：</strong>
+
+<pre className="typedSample" lang="en" dir="ltr" translate="no">{"YAML: a: 1\nb: 2"}</pre>
+
+<p><strong>出力：</strong> <bdi lang="en" dir="ltr" translate="no">{"JSON: {\"a\":1,\"b\":2} (with \"Minify JSON\" on)"}</bdi></p>
+
+---
+
+<strong>入力：</strong>
+
+<pre className="typedSample" lang="en" dir="ltr" translate="no">{"YAML with anchor: defaults: &d\n  retries: 3\nprod: *d"}</pre>
+
+<p><strong>出力：</strong> <bdi lang="en" dir="ltr" translate="no">{"JSON: {\"defaults\":{\"retries\":3},\"prod\":{\"retries\":3}}"}</bdi></p>
+
+## よくある質問
+
+<details>
+<summary><strong>JSON と YAML はどう使い分けますか？</strong></summary>
+
+JSON は、プログラムで扱うデータ、API のリクエストと応答、機械どうしのやり取りに向きます。仕様が単純で、解析が速く、字下げの落とし穴もありません。YAML は、人が書く設定ファイル（Kubernetes、CI、OpenAPI）に向きます。読みやすく、コメントを書けて、記号も少なくて済みます。
+
+</details>
+
+<details>
+<summary><strong>JSON にできなくて YAML にできることはありますか？</strong></summary>
+
+はい。コメント、アンカーとエイリアス（くり返しを避ける参照）、リテラルと折りたたみの演算子を使う複数行の文字列、タグ付きの型（例：!!int "123"）です。YAML → JSON では失われ、アンカーは展開され、コメントは消えます。
+
+</details>
+
+<details>
+<summary><strong>YAML にできなくて JSON にできることは？</strong></summary>
+
+YAML 1.2 は、実質的に JSON を含む上位の形式です。JSON として正しいものは、YAML としても正しく読めます。JSON → YAML では、桁の長い数値を含めてすべてのデータが残ります。ただし、古いブラウザーでは 15 桁を超える整数が丸められることがあります。逆向きでは、コメントなど YAML だけの機能が失われ、15 桁を超える整数は引用符で囲まれていない限り丸められます。
+
+</details>
+
+<details>
+<summary><strong>日付はどう扱われますか？</strong></summary>
+
+JSON に日付の型はなく、日付はふつう ISO の文字列です。YAML 1.1 にはタイムスタンプの型があり、このツールもそれを読みます。YAML に引用符なしで書いた 2026-05-05 は、JSON では "2026-05-05T00:00:00.000Z" になります。書いたとおりに残すには、日付を引用符で囲んでください。JSON から YAML では、日付の文字列は文字列のままで、引用符が付きます。
+
+</details>
+
+<details>
+<summary><strong>キーが重複しているとどうなりますか？</strong></summary>
+
+YAML ではエラーです。変換が止まり、"Duplicated mapping key" と行番号が表示されます。JSON では最後の値が残り、前の値はメッセージなしに消えます。JSON.parse がそのように動くためです。
+
+</details>
+
+## ヒント
+
+- 機械どうしのやり取りには JSON、人が編集する設定には YAML を使いましょう。
+- YAML は字下げに厳しいので、空白の小さな間違いで解析に失敗します。エラーの行番号を見て、まずその行を直しましょう。
+- YAML から JSON にするとコメントは失われます。コメントが大切なら、YAML のほうも残しておきましょう。
+- 出力をそろえるために、YAML のスタイル（ブロックかフロー）はプロジェクトごとに 1 つに決め、混ぜないようにしましょう。
+
+## 今すぐ試す
+
+<strong>[https://ztools.zaions.com/ja/json-yaml](https://ztools.zaions.com/ja/json-yaml)</strong>でJSON→YAML 変換を開いて使います。
+
+[ツールを開く ↗](https://ztools.zaions.com/ja/json-yaml)
+
+---
+
+<small>最終更新：2026-12-27 · 執筆：ZTools チーム · [このページを GitHub で編集](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/ja/docusaurus-plugin-content-docs/current/tools/conversion/json-yaml.mdx)</small>

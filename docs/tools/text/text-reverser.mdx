@@ -10,19 +10,19 @@ keywords:
   - "reverse words"
   - "palindrome checker"
   - "mirror text"
-  - "rtl text"
+  - "backwards text"
   - "unicode reverser"
   - "free text reverser"
 last_update:
-  date: 2026-05-05
-  author: The ZTools team
+  date: 2026-12-27
+  author: "The ZTools team"
 ---
 
 import ToolCTA from '@site/src/components/ToolCTA';
 
 # Text Reverser
 
-A text reverser is a tool that flips the order of characters, words, sentences, or lines in a string. The ZTools Text Reverser is Unicode-aware (handles emoji, combining accents, and right-to-left scripts correctly using `Intl.Segmenter`), supports four reversal modes, and runs entirely in your browser. Useful for puzzle-solving, palindrome checking, RTL preview testing, generating mirror-image text for design mockups, or just learning how Unicode grapheme clusters work.
+A text reverser is a tool that flips the order of characters, words, sentences, or lines in a string. The ZTools Text Reverser is Unicode-aware (it uses `Intl.Segmenter`, so emoji and combining accents stay in one piece), supports four reversal modes, and runs entirely in your browser. Useful for puzzle-solving, palindrome checking, backwards text for design mockups, or just seeing how Unicode grapheme clusters work.
 
 <ToolCTA href="https://ztools.zaions.com/text-reverser" toolName="Text Reverser" kind="browser" />
 
@@ -30,97 +30,97 @@ A text reverser is a tool that flips the order of characters, words, sentences, 
 
 ### Checking whether a phrase is a palindrome
 
-Type a candidate ("racecar", "A man a plan a canal Panama"), reverse it, compare to the original (case-insensitive, ignore spaces). The character-mode reverser produces the bit-for-bit reverse needed for the comparison.
+Type a candidate ("racecar", "A man a plan a canal Panama"), reverse it, compare to the original (case-insensitive, ignore spaces). Characters mode gives you the reversed string for the comparison.
 
 ### Generating decorative reversed text for design mockups
 
-Mirrored text for posters, t-shirts, and tattoos. Reverse "STRENGTH" to "HTGNERTS" — the visual impact for graphic design. Note: this is character reversal, not glyph mirroring; use a mirroring filter in your design tool for true visual mirroring.
+Backwards text for posters, t-shirts, and puzzles. "STRENGTH" becomes "HTGNERTS". This reverses the order of the letters and does not flip their shapes; for a true mirror image, flip the text in your design tool.
 
-### Testing right-to-left (RTL) layout in i18n work
+### Testing how your code handles emoji and accents
 
-For locales like Arabic, Hebrew, and Persian, your UI must support RTL text flow. Reverse a sample phrase to simulate how Latin-script text would appear in an RTL context, useful for layout debugging.
+Put a string with flags, family emoji, or combining accents through Characters mode and compare it with your own reverse function. If yours breaks the emoji, it is splitting code units instead of graphemes.
 
-### Word-order reversal for parody and creative writing
+### Word-order reversal for puzzles and creative writing
 
-Switch reverser mode to "Words" — "The quick brown fox" becomes "fox brown quick The". Combined with sentence-level reversal, generates Yoda-style transpositions for parody content.
+Switch the mode to Words and "The quick brown fox" becomes "fox brown quick The". Lines mode turns a list upside down, which is handy for a log or a changelog with the newest entry at the bottom.
 
 ## How it works
 
-1. **Paste text into the input pane** — Any length — paragraphs, multi-line text, Unicode strings with emoji and accents.
-2. **Choose reversal mode** — Characters (every grapheme reversed), Words (word order reversed, words intact), Sentences (sentence order reversed), Lines (line order reversed).
-3. **Click Reverse** — The tool uses `Intl.Segmenter` to split text into grapheme clusters, words, or sentences according to Unicode rules — so emoji like 👨‍👩‍👧 stay intact instead of being split into surrogate halves.
-4. **Review the output** — Output appears in the right pane. Character counts shown for both input and output (should match unless your input had trailing whitespace).
-5. **Copy or download** — One-click copy. Original input stays available for re-reversing with different settings.
+1. <strong>Paste text into the input pane</strong> — Any length — paragraphs, multi-line text, Unicode strings with emoji and accents.
+2. <strong>Choose reversal mode</strong> — Characters (abc → cba), Words (one two → two one), Sentences (last sentence first), Lines (top and bottom swap).
+3. <strong>Read the result as you type</strong> — The tool uses `Intl.Segmenter` to split text into grapheme clusters and sentences according to Unicode rules — so emoji like 👨‍👩‍👧 stay intact instead of being split into surrogate halves.
+4. <strong>Decide how lines are treated</strong> — Characters and Words work on each line separately by default. Advanced settings can treat the whole text as one piece instead, with line breaks kept in place or moving with the text.
+5. <strong>Copy or download</strong> — Copy the result or save it as `reversed-text.txt`. Your input stays, so you can try another mode.
 
 ## Examples
 
-**Input:** Hello, World! 👋
+<strong>Input:</strong> Hello, World! 👋
 
-**Output:** 👋 !dlroW ,olleH
+<strong>Output:</strong> 👋 !dlroW ,olleH
 
 ---
 
-**Input:** The quick brown fox jumps
+<strong>Input:</strong> The quick brown fox jumps
 
-**Output:** jumps fox brown quick The
+<strong>Output:</strong> jumps fox brown quick The
 
 ## Frequently asked questions
 
 <details>
-<summary>**Will reversing emoji break them?**</summary>
+<summary><strong>Will reversing emoji break them?</strong></summary>
 
 No — the tool uses `Intl.Segmenter` to identify grapheme clusters. Compound emoji like 👨‍👩‍👧‍👦 stay together; the cluster is moved as a unit.
 
 </details>
 
 <details>
-<summary>**Does the reverser handle accented characters correctly?**</summary>
+<summary><strong>Does the reverser handle accented characters correctly?</strong></summary>
 
 Yes. A character with a combining accent (e.g., `é` as `e` + combining acute) stays bound to its base character through the reversal. Without grapheme-cluster awareness, naive reversal would put the accent on the wrong character.
 
 </details>
 
 <details>
-<summary>**What about right-to-left scripts like Arabic?**</summary>
+<summary><strong>What about right-to-left scripts like Arabic?</strong></summary>
 
-RTL scripts have their own native logical order independent of visual presentation. Reversing them produces correct logical-order reversal but may look "wrong" in the visual flow because the original was already presented right-to-left.
-
-</details>
-
-<details>
-<summary>**Is the reversal lossless?**</summary>
-
-Yes for character mode (reversing twice returns the original). For sentence and line modes, intervening whitespace and punctuation are preserved positionally — a double-reverse is still lossless.
+RTL scripts have their own native logical order independent of visual presentation. Reversing changes that logical order, so in Arabic the letters also join up differently and the result is not readable text.
 
 </details>
 
 <details>
-<summary>**Can I reverse very long text?**</summary>
+<summary><strong>Is the reversal lossless?</strong></summary>
 
-Yes — handles inputs up to ~10 MB. Beyond that, browser memory becomes the bottleneck.
+In Characters, Words, and Lines mode, reversing twice gives your text back (Lines mode writes plain `\\n` line breaks). Sentences mode keeps the spaces between sentences where they were, so `One. Two.` becomes `Two. One.` and comes back the same way.
 
 </details>
 
 <details>
-<summary>**Does it work offline?**</summary>
+<summary><strong>Can I reverse very long text?</strong></summary>
 
-Yes. Once loaded, the page works without network. Open DevTools → Network and confirm zero requests during reversal.
+Yes. There is no set limit; the work happens in your browser, so a very large text depends on your device's memory.
+
+</details>
+
+<details>
+<summary><strong>Is my text sent anywhere?</strong></summary>
+
+No. The reversal runs in your browser. Open DevTools → Network while you type and you will see that your text is not in any request.
 
 </details>
 
 ## Tips
 
 - Use character mode for palindrome checking and pure visual reversal.
-- Use word mode for parody, Yoda-style transpositions, and word-order experiments.
-- For mirror-image visual reversal in design, combine character reversal with a CSS `transform: scaleX(-1)` filter.
-- When working with i18n RTL, prefer your framework's native RTL flag over manual reversal.
+- Use word mode for word puzzles, and line mode to turn a list upside down.
+- For mirror-image visual reversal in design, leave the text as it is and use CSS `transform: scaleX(-1)`.
+- When working with i18n RTL, use `dir="rtl"` instead of reversing strings.
 
 ## Try it now
 
-Open Text Reverser at **[https://ztools.zaions.com/text-reverser](https://ztools.zaions.com/text-reverser)** to use the tool.
+Open Text Reverser at <strong>[https://ztools.zaions.com/text-reverser](https://ztools.zaions.com/text-reverser)</strong> to use the tool.
 
 [Open the tool ↗](https://ztools.zaions.com/text-reverser)
 
 ---
 
-*Last updated: 2026-05-05 · Author: The ZTools team · [Edit this page on GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/docs/tools/text/text-reverser.mdx)*
+<small>Last updated: 2026-12-27 · Author: The ZTools team · [Edit this page on GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/docs/tools/text/text-reverser.mdx)</small>

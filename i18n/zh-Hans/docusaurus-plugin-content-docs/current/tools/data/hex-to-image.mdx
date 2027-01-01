@@ -1,0 +1,116 @@
+---
+id: hex-to-image
+title: "十六进制转图片：把十六进制字节画成像素，免费"
+description: "把一串十六进制字节变成图片，一个字节或一种颜色对应一个像素。选择宽度和颜色模式，再保存为 PNG、JPG 或 WebP。"
+sidebar_label: "十六进制转图片"
+keywords:
+  - "hex to image online"
+  - "hex to pixels"
+  - "hex to png converter"
+  - "binary data visualizer"
+  - "hex dump to image"
+last_update:
+  date: 2026-12-27
+  author: "ZTools 团队"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# 十六进制转图片
+
+任何一段字节都可以画成像素，十六进制数字里看不出的结构，这样往往就显现出来了。ZTools 十六进制转图片接收十六进制字符串，按你选的宽度从左到右、从上到下绘制。可以每个字节是一个灰色像素，每三个字节是红、绿、蓝，或每四个字节再加上透明度。它不会解码图片文件：粘贴 PNG 或 JPG 的字节，看到的是这些字节变成的点，而不是照片。适合查看原始像素数据、内存转储、文件头和手工制作的像素图案。
+
+<ToolCTA href="https://ztools.zaions.com/hex-to-image" toolName="十六进制转图片" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"十六进制中有逗号或多余的字符怎么办？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"解码前，除 0–9 和 A–F 以外的内容都会去掉。但 hexdump 或 xxd 输出中的偏移量和文本列也含有数字，所以请只复制字节那几列。\"}},{\"@type\":\"Question\",\"name\":\"最大可以多大？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"工具最多绘制 4,194,304 个像素，相当于一张 2048 × 2048 的图片。超出的部分不会绘制，并有提示说明。\"}},{\"@type\":\"Question\",\"name\":\"能打开以十六进制给出的 PNG 或 JPG 吗？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"不能。它绘制的是字节本身，所以压缩文件看起来像噪点。要还原这样的文件，请用能把十六进制写成二进制文件的工具，例如在终端中运行 xxd -r -p。\"}},{\"@type\":\"Question\",\"name\":\"隐私有保障吗？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"全部在浏览器中进行。\"}}]}"}</script>
+</head>
+
+## 适用场景
+
+### 看出十六进制转储中的规律
+
+文字、填充、表格和压缩数据变成像素后各不相同。用灰度模式粘贴一段转储，看看有没有条带、空白和噪点。
+
+### 查看原始像素数据
+
+设备或着色器给了你一段没有文件头的缓冲区。粘贴进来，设为制作时的宽度，选择 RGB 或 RGBA，就能看到图片。
+
+### 找出未知数据的行长
+
+移动“宽度”滑块。当各行对齐成笔直的竖列时，你就找到了记录或行的长度，以字节为单位。
+
+### 手工画一个小图案
+
+白色输入 FF，黑色输入 00，设好宽度，就能下载一个每字节一个像素的小图案。
+
+## 工作原理
+
+1. <strong>粘贴十六进制字符串</strong>：空格、逗号、换行和 0x 前缀会忽略。每两个十六进制数字成为一个字节。
+2. <strong>设置宽度和颜色模式</strong>：宽度从 1 到 512 像素，高度由数据决定。颜色模式有灰度（每像素 1 字节）、RGB（3）或 RGBA（4）。
+3. <strong>查看预览</strong>：图片边输入边更新，下方显示字节数、像素数和大小。“高级设置”中的“预览缩放”只放大屏幕上的显示。
+4. <strong>下载</strong>：保存为 PNG、JPG 或 WebP，每组字节对应一个像素。JPG 和 WebP 有质量滑块。
+
+## 示例
+
+<p><strong>输入：</strong> <bdi lang="en" dir="ltr" translate="no">{"FF0000 00FF00 0000FF, RGB, width 3"}</bdi></p>
+
+<p><strong>输出：</strong> <bdi lang="en" dir="ltr" translate="no">{"A 3 × 1 image: one red, one green and one blue pixel."}</bdi></p>
+
+---
+
+<p><strong>输入：</strong> <bdi lang="en" dir="ltr" translate="no">{"00 55 AA FF, Grayscale, width 2"}</bdi></p>
+
+<p><strong>输出：</strong> <bdi lang="en" dir="ltr" translate="no">{"A 2 × 2 image: black and dark grey above, light grey and white below."}</bdi></p>
+
+---
+
+<p><strong>输入：</strong> <bdi lang="en" dir="ltr" translate="no">{"Load sample"}</bdi></p>
+
+<p><strong>输出：</strong> <bdi lang="en" dir="ltr" translate="no">{"3,072 bytes in RGB at width 32: a 32 × 32 colour gradient with 1,024 pixels."}</bdi></p>
+
+## 常见问题
+
+<details>
+<summary><strong>十六进制中有逗号或多余的字符怎么办？</strong></summary>
+
+解码前，除 0–9 和 A–F 以外的内容都会去掉。但 hexdump 或 xxd 输出中的偏移量和文本列也含有数字，所以请只复制字节那几列。
+
+</details>
+
+<details>
+<summary><strong>最大可以多大？</strong></summary>
+
+工具最多绘制 4,194,304 个像素，相当于一张 2048 × 2048 的图片。超出的部分不会绘制，并有提示说明。
+
+</details>
+
+<details>
+<summary><strong>能打开以十六进制给出的 PNG 或 JPG 吗？</strong></summary>
+
+不能。它绘制的是字节本身，所以压缩文件看起来像噪点。要还原这样的文件，请用能把十六进制写成二进制文件的工具，例如在终端中运行 xxd -r -p。
+
+</details>
+
+<details>
+<summary><strong>隐私有保障吗？</strong></summary>
+
+全部在浏览器中进行。
+
+</details>
+
+## 技巧
+
+- 图片歪斜，说明宽度差了一点。每次调整一个像素，直到边缘竖直。
+- RGB 颜色看起来错位，可能是数据开头有文件头。从开头删掉几个字节，再看一次。
+- 需要精确的值时，请保存为 PNG。JPG 会略微改变颜色，也没有透明。
+
+## 立即试用
+
+前往 <strong>[https://ztools.zaions.com/zh-Hans/hex-to-image](https://ztools.zaions.com/zh-Hans/hex-to-image)</strong> 打开并使用“十六进制转图片”。
+
+[打开工具 ↗](https://ztools.zaions.com/zh-Hans/hex-to-image)
+
+---
+
+<small>最近更新：2026-12-27 · 作者：ZTools 团队 · [在 GitHub 上编辑此页](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/zh-Hans/docusaurus-plugin-content-docs/current/tools/data/hex-to-image.mdx)</small>

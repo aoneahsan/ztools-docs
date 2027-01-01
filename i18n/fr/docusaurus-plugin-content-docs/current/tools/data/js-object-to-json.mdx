@@ -1,0 +1,125 @@
+---
+id: js-object-to-json
+title: "Objet JS en JSON : guillemets aux clés et aux chaînes"
+description: "Convertissez un objet JavaScript en JSON valide : clés entre guillemets, commentaires et virgules finales retirés. Objets imbriqués et sens inverse aussi."
+sidebar_label: "Objet JS en JSON"
+keywords:
+  - "javascript object to json"
+  - "js to json converter"
+  - "object to json online"
+  - "fix unquoted keys"
+  - "js literal to json"
+  - "free js json tool"
+last_update:
+  date: 2026-12-27
+  author: "L’équipe ZTools"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# Objet JS en JSON
+
+Un convertisseur d’objet JavaScript en JSON prend un objet littéral JavaScript, celui que vous taperiez dans un fichier `.js` avec des clés sans guillemets, des guillemets simples, des commentaires ou des virgules finales, et produit un JSON strict que les analyseurs acceptent. L’outil Objet JS en JSON de ZTools lit le texte avec un petit analyseur lexical et ne l’exécute jamais comme du code. Il gère les objets et tableaux imbriqués, les chaînes entre accents graves, les nombres hexadécimaux et les séparateurs du type 1_000, remplace undefined, NaN et Infinity par null en vous le disant, et signale avec sa ligne et sa colonne tout ce qu’il ne peut pas convertir. Il change aussi du JSON en objet JavaScript.
+
+<ToolCTA href="https://ztools.zaions.com/js-object-to-json" toolName="Objet JS en JSON" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"Pourquoi mon objet JavaScript n’est-il pas du JSON valide ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Raisons courantes : 1) les clés n’ont pas de guillemets (name: au lieu de \\\"name\\\":). 2) Des guillemets simples autour des chaînes ('Alice' au lieu de \\\"Alice\\\"). 3) Des virgules finales ({a:1,}). 4) Des commentaires. 5) Des valeurs propres à JS (undefined, NaN, fonctions). Le convertisseur traite les cas 1 à 4 et change undefined et NaN en null ; les fonctions sont à retirer à la main.\"}},{\"@type\":\"Question\",\"name\":\"Comment traite-t-il les dates ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"new Date(...) est du code ; le convertisseur s’arrête donc là et montre l’endroit. Remplacez-le par une date ISO en chaîne comme \\\"2026-05-05T00:00:00Z\\\", que le JSON peut contenir.\"}},{\"@type\":\"Question\",\"name\":\"Et si mon objet a des méthodes ou des fonctions ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Le JSON n’a aucun moyen de contenir une fonction. Le convertisseur s’arrête avec une erreur sur la méthode ; retirez-la, ou mettez une chaîne provisoire à sa place, et le résultat apparaît.\"}},{\"@type\":\"Question\",\"name\":\"Gère-t-il les objets imbriqués ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Oui, à toute profondeur. Chaque niveau est converti de façon récursive ; tous les objets JS imbriqués deviennent donc du JSON valide.\"}},{\"@type\":\"Question\",\"name\":\"Comment traite-t-il BigInt ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Un BigInt littéral comme 123n devient le simple nombre 123. Au-delà de 9007199254740991, où un nombre JSON perdrait des chiffres, il devient une chaîne entre guillemets avec tous ses chiffres.\"}}]}"}</script>
+</head>
+
+## Cas d’utilisation
+
+### Coller un objet JS dans un fichier de configuration JSON
+
+Vous avez copié `const config = \{ ... \}` depuis un fichier JavaScript. Collez la partie de \{ à \} et obtenez un JSON valide pour une configuration `.json`, sans mettre de guillemets à la main.
+
+### Partager des données JS avec des outils qui ne parlent pas JS
+
+Un développeur dit « voici les données » et colle un objet JS. Convertissez en JSON pour alimenter Postman, jq ou tout outil hors JavaScript.
+
+### Créer des fixtures de test JSON à partir d’exemples JS
+
+Votre code de test utilise des objets écrits sur place pour sa préparation. Pour les garder en fixtures `.json` séparées, convertissez chacun et téléchargez-le.
+
+### Réparer un « JSON » collé qui n’en est pas un
+
+Un collègue vous envoie une configuration qu’il a écrite et qu’il appelle JSON. Elle a des virgules finales et des clés sans guillemets ; c’est donc du JavaScript. Collez-la ici et repartez avec un JSON valide.
+
+## Comment ça marche
+
+1. <strong>Collez l’objet littéral JS</strong> : Collez du \{ ou [ ouvrant jusqu’à son crochet fermant, sans `const x =` devant ni point-virgule après. Virgules finales, clés sans guillemets, guillemets simples et commentaires sont tous acceptés.
+2. <strong>Le texte est lu, pas exécuté</strong> : Un petit analyseur lexical parcourt l’objet. Les fonctions, les variables, `new Date()` et $\{...\} entre accents graves sont des expressions, pas des données ; ils arrêtent donc la conversion avec un message qui donne la ligne et la colonne.
+3. <strong>Conversion en JSON strict</strong> : Les clés et les chaînes reçoivent des guillemets doubles, les virgules finales et les commentaires partent. undefined, NaN et Infinity deviennent null, avec une note sous le résultat ; désactivez cette option pour obtenir une erreur à la place.
+4. <strong>Choisissez la présentation et copiez</strong> : Indentez avec 2 espaces (par défaut), 4 espaces ou une tabulation, ou choisissez « Minifier » pour une seule ligne. Vous pouvez aussi trier les clés de A à Z. Copiez ensuite le JSON ou téléchargez converted.json.
+
+## Exemples
+
+<p><strong>Saisie :</strong> <bdi lang="en" dir="ltr" translate="no">{"{name: 'Alice', age: 30,}"}</bdi></p>
+
+<p><strong>Résultat :</strong> <bdi lang="en" dir="ltr" translate="no">{"{\"name\":\"Alice\",\"age\":30} (with \"Minify\" chosen as the indentation)"}</bdi></p>
+
+---
+
+<p><strong>Saisie :</strong> <bdi lang="en" dir="ltr" translate="no">{"{users:[{id:1, role:'admin'},{id:2, role:'user'}]}"}</bdi></p>
+
+<p><strong>Résultat :</strong> <bdi lang="en" dir="ltr" translate="no">{"{\"users\":[{\"id\":1,\"role\":\"admin\"},{\"id\":2,\"role\":\"user\"}]}"}</bdi></p>
+
+---
+
+<p><strong>Saisie :</strong> <bdi lang="en" dir="ltr" translate="no">{"{date: new Date(), fn: () => {}}"}</bdi></p>
+
+<p><strong>Résultat :</strong> <bdi lang="en" dir="ltr" translate="no">{"Error at line 1, column 8: unexpected token \"new\". Only plain data can be converted; expressions, functions and variables can't."}</bdi></p>
+
+## Questions fréquentes
+
+<details>
+<summary><strong>Pourquoi mon objet JavaScript n’est-il pas du JSON valide ?</strong></summary>
+
+Raisons courantes : 1) les clés n’ont pas de guillemets (`name:` au lieu de `"name":`). 2) Des guillemets simples autour des chaînes (`'Alice'` au lieu de `"Alice"`). 3) Des virgules finales (`\{a:1,\}`). 4) Des commentaires. 5) Des valeurs propres à JS (undefined, NaN, fonctions). Le convertisseur traite les cas 1 à 4 et change undefined et NaN en null ; les fonctions sont à retirer à la main.
+
+</details>
+
+<details>
+<summary><strong>Comment traite-t-il les dates ?</strong></summary>
+
+`new Date(...)` est du code ; le convertisseur s’arrête donc là et montre l’endroit. Remplacez-le par une date ISO en chaîne comme "2026-05-05T00:00:00Z", que le JSON peut contenir.
+
+</details>
+
+<details>
+<summary><strong>Et si mon objet a des méthodes ou des fonctions ?</strong></summary>
+
+Le JSON n’a aucun moyen de contenir une fonction. Le convertisseur s’arrête avec une erreur sur la méthode ; retirez-la, ou mettez une chaîne provisoire à sa place, et le résultat apparaît.
+
+</details>
+
+<details>
+<summary><strong>Gère-t-il les objets imbriqués ?</strong></summary>
+
+Oui, à toute profondeur. Chaque niveau est converti de façon récursive ; tous les objets JS imbriqués deviennent donc du JSON valide.
+
+</details>
+
+<details>
+<summary><strong>Comment traite-t-il BigInt ?</strong></summary>
+
+Un BigInt littéral comme 123n devient le simple nombre 123. Au-delà de 9007199254740991, où un nombre JSON perdrait des chiffres, il devient une chaîne entre guillemets avec tous ses chiffres.
+
+</details>
+
+## Astuces
+
+- Pour les dates, utilisez des chaînes ISO comme "2026-05-05T12:34:56Z" : lisibles partout et adaptées au JSON.
+- Les très grands identifiants gardent tous leurs chiffres dans le JSON, mais un programme qui le lit avec JSON.parse peut les arrondir. Mettez-les entre guillemets avant de convertir.
+- Quand vous collez du code JS, incluez les accolades qui l’entourent : collez `\{...\}`, pas `name: 'Alice'` seul.
+- Besoin de l’inverse ? Choisissez « JSON → Objet JS » pour obtenir des clés sans guillemets et des guillemets simples ou doubles, selon le style de votre code.
+
+## Essayer maintenant
+
+Ouvrez Objet JS en JSON sur <strong>[https://ztools.zaions.com/fr/js-object-to-json](https://ztools.zaions.com/fr/js-object-to-json)</strong> pour utiliser l’outil.
+
+[Ouvrir l’outil ↗](https://ztools.zaions.com/fr/js-object-to-json)
+
+---
+
+<small>Dernière mise à jour : 2026-12-27 · Auteur : L’équipe ZTools · [Modifier cette page sur GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/fr/docusaurus-plugin-content-docs/current/tools/data/js-object-to-json.mdx)</small>

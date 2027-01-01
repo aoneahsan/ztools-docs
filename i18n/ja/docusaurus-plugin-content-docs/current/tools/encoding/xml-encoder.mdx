@@ -1,0 +1,136 @@
+---
+id: xml-encoder
+title: "XML の特殊文字 — エスケープし忘れた文字を見つける"
+description: "&amp; や &lt; に置き換え忘れた特殊文字（& < > \" '）がないか、XML を確認。パーサーが行と列を示し、直ったら整形や圧縮もできます。"
+sidebar_label: "XML エスケープチェッカー"
+keywords:
+  - "xml escape"
+  - "xml special characters"
+  - "unescaped ampersand xml"
+  - "xml syntax check"
+  - "rss xml check"
+  - "sitemap xml check"
+last_update:
+  date: 2026-12-27
+  author: "ZTools チーム"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# XML エスケープチェッカー
+
+XML では、& &lt; &gt; " ' の 5 つの文字に特別な意味があり、ただの文字として使うときは &amp; &lt; &gt; &quot; &apos; と書きます。1 つでも忘れると（いちばん多いのは & をそのまま書くこと）、文書全体が壊れます。このページは ZTools の「XML フォーマッター」です。入力するそばから XML を読み取り、エスケープしていない文字で壊れている行と列を示し、整形式になったら、きれいに字下げしたものか圧縮したものを表示します。文字の置き換えはしません。それには、このサイトの「HTML エンティティのエンコード」をお使いください。標準の範囲「特殊文字のみ」が、ちょうどこの 5 文字です。
+
+<ToolCTA href="https://ztools.zaions.com/xml-formatter" toolName="XML エスケープチェッカー" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"名前付きエンティティが 5 つしかないのはなぜですか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"XML の仕様が定めているのは 5 つ（& \\u003c > \\\" '）だけです。HTML には何百もあります。ほかの文字が必要なら、どの Unicode コードポイントにも使える数値参照（&#NNNN;）を使ってください。\"}},{\"@type\":\"Question\",\"name\":\"\\\" と ' をエンコードする必要があるのはいつですか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"同じ引用符で囲んだ属性値の中だけです。要素の中身（タグの間）では、特別な意味はありません。\"}},{\"@type\":\"Question\",\"name\":\"CDATA セクションはどうなりますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"CDATA ブロック（\\u003c![CDATA[ ... ]]>）は、文字を置き換えるのではなく、囲むことでそのまま扱えるようにします。このページは CDATA ブロックをそのまま残し、追加はしません。\"}},{\"@type\":\"Question\",\"name\":\"HTML の名前付きエンティティ（&nbsp; など）を XML で使えますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"いいえ。XML で決められているのは &amp; &lt; &gt; &quot; &apos; だけです。改行しないスペースなど、ほかの Unicode 文字には数値（&#160;）を使ってください。\"}},{\"@type\":\"Question\",\"name\":\"「曲がった引用符」で XML が壊れるのはなぜですか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"ASCII ではない文字だからです。XML の宣言でエンコーディングを示して（\\u003c?xml version=\\\"1.0\\\" encoding=\\\"UTF-8\\\"?>）そのまま書くか、数値参照に直してください。\"}},{\"@type\":\"Question\",\"name\":\"XML のエンコードは URL エンコードとどう違いますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"XML のエンコードでは名前付きエンティティ（&amp;）になり、URL エンコードではパーセント記号の付いた符号（%26）になります。使う場所も、対応表も違います。\"}}]}"}</script>
+</head>
+
+## 使いどころ
+
+### RSS / Atom フィードを作る
+
+フィードの項目には、"&" や "&lt;" の入ったタイトルが混ざります。公開する前に、ここにフィードを貼り付けましょう。&amp; と書かれていない & が、行番号とともに示されます。
+
+### sitemap.xml を作る
+
+クエリ文字列の付いた URL には、よく "&" が入っています。1 つずつ &amp; にする必要があります。サイトマップを貼り付けると、最初に間違っているアドレスで検査が止まります。
+
+### SOAP / XML API のデータ
+
+古い SOAP API は、XML をそのまま使います。&lt;name&gt; や &lt;comment&gt; のような項目に入った利用者の入力が、エンベロープを壊すことがあります。失敗したリクエストを貼り付けて、どこから有効な XML でなくなるかを見ましょう。
+
+### 設定ファイルを作る
+
+Maven や Spring など、XML の設定を使うツールはたくさんあります。スクリプトでファイルを書くなら、結果の 1 つをここで確かめましょう。値に &lt; や & があれば、すぐにわかります。
+
+## 仕組み
+
+1. <strong>XML を貼り付ける</strong>：文書全体、または 1 つの要素を中身ごと貼り付けます。「サンプルを読み込む」を押すと、小さな書店の文書が入ります。
+2. <strong>状態を読む</strong>：入力するそばから、バッジに「有効」か「無効」と表示されます。押すボタンはありません。
+3. <strong>文字を直す</strong>：エラーには、行、列、理由が書かれています。その場所の & を &amp; に、&lt; を &lt; にしてください。まだ間違いがあれば、次のエラーが表示されます。
+4. <strong>整形または圧縮する</strong>：「整形」は、2 つか 4 つのスペース、またはタブで字下げします。「圧縮」は要素の間の空きを取り除きますが、文の単語を分けているところには、スペースを 1 つ残します。&amp; などのエンティティは、書いたとおりに残ります。
+5. <strong>コピーまたはダウンロードする</strong>：結果をコピーするか、formatted.xml または minified.xml としてダウンロードします。
+
+## 例
+
+<p><strong>入力：</strong> <bdi lang="en" dir="ltr" translate="no">{"<shop>AT&T</shop>"}</bdi></p>
+
+<p><strong>出力：</strong> <bdi lang="en" dir="ltr" translate="no">{"Invalid: the & on line 1 has to be written as &amp;"}</bdi></p>
+
+---
+
+<p><strong>入力：</strong> <bdi lang="en" dir="ltr" translate="no">{"<shop>AT&amp;T</shop>"}</bdi></p>
+
+<p><strong>出力：</strong> <bdi lang="en" dir="ltr" translate="no">{"Valid: <shop>AT&amp;T</shop>, with 1 element, 0 attributes and depth 1"}</bdi></p>
+
+---
+
+<p><strong>入力：</strong> <bdi lang="en" dir="ltr" translate="no">{"<a><b>1 &lt; 2</b></a>"}</bdi></p>
+
+<strong>出力：</strong>
+
+<pre className="typedSample" lang="en" dir="ltr" translate="no">{"<a>\n  <b>1 &lt; 2</b>\n</a>"}</pre>
+
+## よくある質問
+
+<details>
+<summary><strong>名前付きエンティティが 5 つしかないのはなぜですか？</strong></summary>
+
+XML の仕様が定めているのは 5 つ（& &lt; &gt; " '）だけです。HTML には何百もあります。ほかの文字が必要なら、どの Unicode コードポイントにも使える数値参照（&#NNNN;）を使ってください。
+
+</details>
+
+<details>
+<summary><strong>" と ' をエンコードする必要があるのはいつですか？</strong></summary>
+
+同じ引用符で囲んだ属性値の中だけです。要素の中身（タグの間）では、特別な意味はありません。
+
+</details>
+
+<details>
+<summary><strong>CDATA セクションはどうなりますか？</strong></summary>
+
+CDATA ブロック（`&lt;\![CDATA[ ... ]]&gt;`）は、文字を置き換えるのではなく、囲むことでそのまま扱えるようにします。このページは CDATA ブロックをそのまま残し、追加はしません。
+
+</details>
+
+<details>
+<summary><strong>HTML の名前付きエンティティ（&nbsp; など）を XML で使えますか？</strong></summary>
+
+いいえ。XML で決められているのは &amp; &lt; &gt; &quot; &apos; だけです。改行しないスペースなど、ほかの Unicode 文字には数値（&#160;）を使ってください。
+
+</details>
+
+<details>
+<summary><strong>「曲がった引用符」で XML が壊れるのはなぜですか？</strong></summary>
+
+ASCII ではない文字だからです。XML の宣言でエンコーディングを示して（`&lt;?xml version="1.0" encoding="UTF-8"?&gt;`）そのまま書くか、数値参照に直してください。
+
+</details>
+
+<details>
+<summary><strong>XML のエンコードは URL エンコードとどう違いますか？</strong></summary>
+
+XML のエンコードでは名前付きエンティティ（&amp;）になり、URL エンコードではパーセント記号の付いた符号（%26）になります。使う場所も、対応表も違います。
+
+</details>
+
+## ヒント
+
+- 利用者が入力した内容は、XML に入れる前に必ずエンコードしましょう。問題なさそうな文字列にも "&" が入っていることがあります。
+- 属性の中では、&、&lt;、そして値を囲む引用符をエスケープしましょう。タグの間では、ほぼどんな場合も & と &lt; だけで足ります。
+- 特殊文字が多い内容では、CDATA で囲むのもすっきりした方法です。まとめて一度に扱えます。中に書けないのは ]]&gt; だけです。
+- XML の文字化けを調べるときは、生のバイトを見ましょう。宣言に間違ったエンコーディングが書かれていることが、よくある原因です。
+- 書き出した XML は、必ず厳密なパーサーで検証しましょう。エスケープし忘れた文字は、何かがファイルを読もうとするまで隠れたままです。
+
+## 今すぐ試す
+
+<strong>[https://ztools.zaions.com/ja/xml-formatter](https://ztools.zaions.com/ja/xml-formatter)</strong>でXML エスケープチェッカーを開いて使います。
+
+[ツールを開く ↗](https://ztools.zaions.com/ja/xml-formatter)
+
+---
+
+<small>最終更新：2026-12-27 · 執筆：ZTools チーム · [このページを GitHub で編集](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/ja/docusaurus-plugin-content-docs/current/tools/encoding/xml-encoder.mdx)</small>

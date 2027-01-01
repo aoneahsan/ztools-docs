@@ -1,0 +1,127 @@
+---
+id: canonical-url-checker
+title: "Canonical URL 检查：缺失、重复或错误的 canonical"
+description: "检查页面 HTML 中的 canonical 标签：缺失、重复、相对地址、HTTP、写在 body 中、带有查询或哈希，或与 og:url 及页面不一致。"
+sidebar_label: "Canonical URL 检查"
+keywords:
+  - "canonical url checker"
+  - "canonical tag checker"
+  - "rel canonical validator"
+  - "canonical tag test"
+  - "canonical seo"
+  - "free canonical tool"
+last_update:
+  date: 2026-12-26
+  author: "ZTools 团队"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# Canonical URL 检查
+
+Canonical URL 检查工具读取页面的 `&lt;link rel="canonical"&gt;`，告诉你设置得对不对。ZTools Canonical URL 检查处理你粘贴的 HTML，或在你登录后抓取的公开网址。它检查：canonical 缺失或重复，地址为空或是相对地址，用了 HTTP 而不是 HTTPS，标签写在 body 中，带有查询字符串和哈希片段；还会把 canonical 与 `og:url` 以及页面自己的地址比较。它只读取 HTML：不会打开 canonical 指向的页面，也不看 HTTP 标头。
+
+<ToolCTA href="https://ztools.zaions.com/canonical-url-checker" toolName="Canonical URL 检查" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"每个页面都应该有自引用的 canonical 吗？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"这是好做法。即使是独一无二的页面，明确的自引用 canonical 也有好处，因为它有助于避免带 URL 参数的重复地址（?utm_source=...）被当作单独的页面。\"}},{\"@type\":\"Question\",\"name\":\"什么是“canonical 链”，为什么不好？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"页面 A 的 canonical 指向 B，而 B 的又指向 C，就形成了链。它给搜索引擎的指示互相矛盾，Google 可能会自行选择 canonical。这个工具一次读取一个页面，所以要追踪链条，请先检查 A，再检查它所指的地址。\"}},{\"@type\":\"Question\",\"name\":\"canonical 能指向另一个域名吗？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"能。跨域名的 canonical 是有效的，用于内容转载（原始来源的 canonical 指向自己，转载网站的指回原文）。如果你没有做内容转载，那很可能是 bug。canonical 与页面不同时，工具会显示两个地址，但不对域名做判断。\"}},{\"@type\":\"Question\",\"name\":\"为什么 Google 可能忽略我的 canonical？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"常见原因：canonical 指向重定向或 404，canonical 链（A→B→C），信号冲突（canonical 说是 X，但 sitemap 和内部链接指向 Y），或质量差别（canonical 所指的页面比源页面弱得多）。\"}},{\"@type\":\"Question\",\"name\":\"canonical 应该用绝对 URL 还是相对 URL？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"始终用绝对 URL。按规范 Google 两种都接受，但推荐绝对 URL，因为一旦页面也能通过预发布域名或 HTTP 访问，相对路径就会出错。\"}},{\"@type\":\"Question\",\"name\":\"canonical 和 `noindex` 之间有什么关系？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"它们是不同的信号。canonical 表示“把此内容索引在 URL X 之下”。noindex 表示“完全不要索引”。不要在同一页面上同时使用，两者互相矛盾，请选一个。\"}}]}"}</script>
+</head>
+
+## 适用场景
+
+### 大规模 SEO 工作之前检查全站的 canonical
+
+抽取 10-20 个有代表性的页面，确认每个都有自引用的 canonical（或有意从副本指向主页面的 canonical）。这样能发现框架在每个页面上都写错 canonical 的情况。
+
+### 排查页面为什么不在索引中
+
+页面从 Google 消失了？检查它的 canonical，往往是指向了另一个页面，而 Google 索引的是那一个。“自引用”检查会在两者不同时显示两个地址。
+
+### 确认分页、筛选或排序的 URL 设置了正确的 canonical
+
+排序和筛选的变体（`?sort=newest`、`?color=red`）通常应把 canonical 指向主 URL，而 Google 建议分页列表的每一页（`?page=2`）都用自己的 canonical。用检查工具逐个确认几个 URL。
+
+### 确认 HTTPS 迁移后没有留下 HTTP 的 canonical
+
+迁移到 HTTPS 后，每个 HTTP 页面都应重定向到 HTTPS，而且每个 HTTPS 页面的 canonical 都应是 HTTPS 的 URL（而不是 HTTP）。只要 canonical 仍使用 HTTP，工具就会警告。
+
+## 工作原理
+
+1. <strong>粘贴 HTML 或抓取网址</strong>：粘贴页面源代码，或输入公开地址。抓取通过我们的服务器进行，需要免费登录。
+2. <strong>如果是粘贴的，请填写页面自己的地址</strong>：在“高级设置”中输入页面 URL，工具就能解析相对的 canonical，并检查它是否指回本页。抓取的页面会自动填写。
+3. <strong>检查 canonical 标签</strong>：是否正好只有一个，有没有地址，是不是绝对地址，是不是 HTTPS，是否在 `&lt;head&gt;` 中，是否不带查询字符串和 `#` 片段？
+4. <strong>与 og:url 和页面比较</strong>：与 `og:url` 不一致是警告。canonical 指向另一个页面时显示为信息，因为可能是有意的。连末尾斜杠的差别也会报告。
+5. <strong>阅读说明并复制报告</strong>：每项检查都有一句话，说明哪里不对、该怎么做。如果没有 canonical 但有 `og:url`，会把该地址提供给你作为起点。
+
+## 示例
+
+<p><strong>输入：</strong> <bdi lang="en" dir="ltr" translate="no">{"Fetched page https://example.com/blog/post with a canonical and og:url of the same address"}</bdi></p>
+
+<p><strong>输出：</strong> <bdi lang="en" dir="ltr" translate="no">{"8 passed, 0 failed, 0 warnings: one canonical, absolute, HTTPS, in the head, matches og:url, self-referencing, no query string."}</bdi></p>
+
+---
+
+<p><strong>输入：</strong> <bdi lang="en" dir="ltr" translate="no">{"Fetched page https://example.com/page?utm_source=email, canonical and og:url https://example.com/page"}</bdi></p>
+
+<p><strong>输出：</strong> <bdi lang="en" dir="ltr" translate="no">{"7 passed, 0 failed, 0 warnings. Self-referencing shows as information: the canonical points to a different URL than this page, which is right for a tracking link."}</bdi></p>
+
+## 常见问题
+
+<details>
+<summary><strong>每个页面都应该有自引用的 canonical 吗？</strong></summary>
+
+这是好做法。即使是独一无二的页面，明确的自引用 canonical 也有好处，因为它有助于避免带 URL 参数的重复地址（`?utm_source=...`）被当作单独的页面。
+
+</details>
+
+<details>
+<summary><strong>什么是“canonical 链”，为什么不好？</strong></summary>
+
+页面 A 的 canonical 指向 B，而 B 的又指向 C，就形成了链。它给搜索引擎的指示互相矛盾，Google 可能会自行选择 canonical。这个工具一次读取一个页面，所以要追踪链条，请先检查 A，再检查它所指的地址。
+
+</details>
+
+<details>
+<summary><strong>canonical 能指向另一个域名吗？</strong></summary>
+
+能。跨域名的 canonical 是有效的，用于内容转载（原始来源的 canonical 指向自己，转载网站的指回原文）。如果你没有做内容转载，那很可能是 bug。canonical 与页面不同时，工具会显示两个地址，但不对域名做判断。
+
+</details>
+
+<details>
+<summary><strong>为什么 Google 可能忽略我的 canonical？</strong></summary>
+
+常见原因：canonical 指向重定向或 404，canonical 链（A→B→C），信号冲突（canonical 说是 X，但 sitemap 和内部链接指向 Y），或质量差别（canonical 所指的页面比源页面弱得多）。
+
+</details>
+
+<details>
+<summary><strong>canonical 应该用绝对 URL 还是相对 URL？</strong></summary>
+
+始终用绝对 URL。按规范 Google 两种都接受，但推荐绝对 URL，因为一旦页面也能通过预发布域名或 HTTP 访问，相对路径就会出错。
+
+</details>
+
+<details>
+<summary><strong>canonical 和 `noindex` 之间有什么关系？</strong></summary>
+
+它们是不同的信号。`canonical` 表示“把此内容索引在 URL X 之下”。`noindex` 表示“完全不要索引”。不要在同一页面上同时使用，两者互相矛盾，请选一个。
+
+</details>
+
+## 技巧
+
+- 默认让每个页面都输出绝对、自引用的 canonical。
+- 对带 URL 参数的地址，让所有变体都指向干净的 URL。
+- 更改 CMS 模板后，抽查 10-20 个 URL，确认 canonical 仍正确输出。
+- 迁移到 HTTPS 时，把检查 canonical 作为迁移后的专门任务。
+
+## 立即试用
+
+前往 <strong>[https://ztools.zaions.com/zh-Hans/canonical-url-checker](https://ztools.zaions.com/zh-Hans/canonical-url-checker)</strong> 打开并使用“Canonical URL 检查”。
+
+[打开工具 ↗](https://ztools.zaions.com/zh-Hans/canonical-url-checker)
+
+---
+
+<small>最近更新：2026-12-26 · 作者：ZTools 团队 · [在 GitHub 上编辑此页](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/zh-Hans/docusaurus-plugin-content-docs/current/tools/seo/canonical-url-checker.mdx)</small>

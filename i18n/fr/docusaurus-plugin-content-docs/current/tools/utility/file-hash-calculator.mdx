@@ -1,0 +1,134 @@
+---
+id: file-hash-calculator
+title: "Calculateur d’empreinte de fichier : MD5, SHA-1, SHA-256"
+description: "Obtenez l’empreinte MD5, SHA-1, SHA-256 ou SHA-512 d’un fichier dans le navigateur, sans envoi. Collez la somme publiée pour vérifier un téléchargement."
+sidebar_label: "Calculateur d’empreinte de fichier"
+keywords:
+  - "file hash calculator"
+  - "md5 calculator"
+  - "sha-256 calculator"
+  - "sha-512 calculator"
+  - "file checksum"
+  - "verify file hash"
+last_update:
+  date: 2026-12-26
+  author: "L’équipe ZTools"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# Calculateur d’empreinte de fichier
+
+L’empreinte d’un fichier est un code de longueur fixe calculé à partir de tout son contenu. Changez un seul bit et le code change entièrement ; comparer deux empreintes montre donc si un téléchargement est exactement le fichier publié par son éditeur. Le Calculateur d’empreinte de fichier de ZTools lit le fichier dans votre navigateur et ne l’envoie jamais. Il accepte MD5 et SHA-1 pour les anciennes sommes de contrôle, SHA-256, SHA-384 et SHA-512 pour la sécurité, et Keccak-256 et Keccak-512, les versions qu’utilise Ethereum. Il traite un fichier à la fois.
+
+<ToolCTA href="https://ztools.zaions.com/tools/file-hash-calculator" toolName="Calculateur d’empreinte de fichier" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"Pourquoi proposer MD5 s’il est cassé ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Parce que beaucoup d’anciens téléchargements ne publient encore qu’une somme MD5. Elle convient pour repérer un fichier abîmé, mais on peut fabriquer deux fichiers différents avec le même MD5 : ne comptez pas dessus pour la sécurité.\"}},{\"@type\":\"Question\",\"name\":\"SHA-256 ou SHA-512 ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Prenez celui que donne l’éditeur. Les deux sont sûrs. SHA-256 est le plus courant, SHA-512 donne une empreinte plus longue.\"}},{\"@type\":\"Question\",\"name\":\"Puis-je calculer l’empreinte d’un texte au lieu d’un fichier ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Pas ici. Pour du texte, prenez le Générateur d’empreintes de ZTools.\"}},{\"@type\":\"Question\",\"name\":\"Le fichier est-il envoyé ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Non. Votre navigateur lit le fichier et calcule l’empreinte sur votre appareil. Rien n’est envoyé.\"}},{\"@type\":\"Question\",\"name\":\"Quelle taille de fichier maximale ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"MD5 et Keccak lisent le fichier par morceaux : la taille compte peu. Les algorithmes SHA ont besoin du fichier entier en mémoire ; un fichier de plusieurs gigaoctets peut donc échouer. Dans ce cas, prenez sha256sum sous Linux, shasum -a 256 sous macOS ou Get-FileHash dans PowerShell.\"}},{\"@type\":\"Question\",\"name\":\"Majuscules ou minuscules, est-ce important ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Non. 5E38B55D et 5e38b55d sont la même valeur, et la comparaison ignore la casse. Activez « Résultat en majuscules » s’il vous en faut.\"}}]}"}</script>
+</head>
+
+## Cas d’utilisation
+
+### Vérifier un installeur ou une image ISO
+
+Ubuntu, Debian et Fedora publient une somme SHA-256 pour chaque ISO. Comparez-la à votre fichier avant l’installation : vous repérez un téléchargement abîmé ou modifié.
+
+### Vérifier une version de logiciel
+
+Beaucoup de projets open source donnent des sommes SHA-256 ou SHA-512 à côté de leurs versions. Si la vôtre est différente, supprimez le fichier et téléchargez-le de nouveau.
+
+### Deux fichiers sont-ils identiques ?
+
+Calculez l’empreinte du premier, collez-la dans le champ de la somme de contrôle, puis choisissez le deuxième fichier. Si elles concordent, le contenu est identique, quels que soient les noms.
+
+### Prouver qu’un fichier n’a pas changé
+
+Notez l’empreinte d’un contrat, d’un journal ou d’une pièce à conviction à sa réception. La même empreinte plus tard montre que rien n’a été touché dans le fichier.
+
+## Comment ça marche
+
+1. <strong>Choisissez un fichier</strong> : Déposez un fichier de n’importe quel type dans le cadre, ou cliquez pour parcourir. L’empreinte SHA-256 est calculée aussitôt.
+2. <strong>Choisissez l’algorithme</strong> : SHA-256 est pris par défaut. Vous pouvez passer à MD5, SHA-1, SHA-384, SHA-512, Keccak-256 ou Keccak-512 ; la nouvelle empreinte est calculée tout de suite.
+3. <strong>Patientez pour un gros fichier</strong> : Une barre de progression montre ce qui est déjà lu, et vous pouvez annuler à tout moment.
+4. <strong>Comparez</strong> : Collez la somme de contrôle de la page de téléchargement. L’outil passe à l’algorithme qui correspond à sa longueur et vous dit si elle concorde.
+5. <strong>Copiez ou téléchargez</strong> : Copiez l’empreinte, ou téléchargez un petit fichier texte avec l’empreinte et le nom du fichier, dans la présentation de `sha256sum`.
+
+## Exemples
+
+<p><strong>Saisie :</strong> <bdi lang="en" dir="ltr" translate="no">{"A Linux ISO and the SHA-256 checksum from its download page"}</bdi></p>
+
+<p><strong>Résultat :</strong> <bdi lang="en" dir="ltr" translate="no">{"\"Match\" in green: your copy is exactly the published file."}</bdi></p>
+
+---
+
+<p><strong>Saisie :</strong> <bdi lang="en" dir="ltr" translate="no">{"The same ISO, but the download stopped early"}</bdi></p>
+
+<p><strong>Résultat :</strong> <bdi lang="en" dir="ltr" translate="no">{"\"No match\" in red. Download it again before you use it."}</bdi></p>
+
+---
+
+<p><strong>Saisie :</strong> <bdi lang="en" dir="ltr" translate="no">{"A program you don't trust, with SHA-256"}</bdi></p>
+
+<p><strong>Résultat :</strong> <bdi lang="en" dir="ltr" translate="no">{"Copy the hash and search for it on VirusTotal. You see what is known about the file without sending it to anyone."}</bdi></p>
+
+## Questions fréquentes
+
+<details>
+<summary><strong>Pourquoi proposer MD5 s’il est cassé ?</strong></summary>
+
+Parce que beaucoup d’anciens téléchargements ne publient encore qu’une somme MD5. Elle convient pour repérer un fichier abîmé, mais on peut fabriquer deux fichiers différents avec le même MD5 : ne comptez pas dessus pour la sécurité.
+
+</details>
+
+<details>
+<summary><strong>SHA-256 ou SHA-512 ?</strong></summary>
+
+Prenez celui que donne l’éditeur. Les deux sont sûrs. SHA-256 est le plus courant, SHA-512 donne une empreinte plus longue.
+
+</details>
+
+<details>
+<summary><strong>Puis-je calculer l’empreinte d’un texte au lieu d’un fichier ?</strong></summary>
+
+Pas ici. Pour du texte, prenez le Générateur d’empreintes de ZTools.
+
+</details>
+
+<details>
+<summary><strong>Le fichier est-il envoyé ?</strong></summary>
+
+Non. Votre navigateur lit le fichier et calcule l’empreinte sur votre appareil. Rien n’est envoyé.
+
+</details>
+
+<details>
+<summary><strong>Quelle taille de fichier maximale ?</strong></summary>
+
+MD5 et Keccak lisent le fichier par morceaux : la taille compte peu. Les algorithmes SHA ont besoin du fichier entier en mémoire ; un fichier de plusieurs gigaoctets peut donc échouer. Dans ce cas, prenez `sha256sum` sous Linux, `shasum -a 256` sous macOS ou `Get-FileHash` dans PowerShell.
+
+</details>
+
+<details>
+<summary><strong>Majuscules ou minuscules, est-ce important ?</strong></summary>
+
+Non. `5E38B55D` et `5e38b55d` sont la même valeur, et la comparaison ignore la casse. Activez « Résultat en majuscules » s’il vous en faut.
+
+</details>
+
+## Astuces
+
+- Prenez SHA-256, sauf si l’éditeur vous donne autre chose.
+- Une somme de contrôle affichée sur la même page que le fichier ne prouve pas grand-chose si cette page a été piratée. Cherchez-la à un deuxième endroit, comme le dépôt du projet ou un fichier signé.
+- Vous pouvez coller une ligne entière d’un fichier de sommes, nom compris. L’outil en tire l’empreinte.
+- N’enregistrez jamais de mots de passe en simple SHA-256. Prenez bcrypt, scrypt ou Argon2.
+- Les empreintes SHA-256 et Keccak-256 ont la même longueur. Si une somme de 64 caractères ne concorde pas, essayez l’autre algorithme.
+
+## Essayer maintenant
+
+Ouvrez Calculateur d’empreinte de fichier sur <strong>[https://ztools.zaions.com/fr/tools/file-hash-calculator](https://ztools.zaions.com/fr/tools/file-hash-calculator)</strong> pour utiliser l’outil.
+
+[Ouvrir l’outil ↗](https://ztools.zaions.com/fr/tools/file-hash-calculator)
+
+---
+
+<small>Dernière mise à jour : 2026-12-26 · Auteur : L’équipe ZTools · [Modifier cette page sur GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/fr/docusaurus-plugin-content-docs/current/tools/utility/file-hash-calculator.mdx)</small>

@@ -1,0 +1,129 @@
+---
+id: url-encoder
+title: "Codificador/decodificador de URL — query strings online"
+description: "Codifique caracteres especiais em URLs e decodifique query strings com %XX. Trata espaços, Unicode e caracteres reservados, um valor ou uma lista inteira. Sem cadastro."
+sidebar_label: "Codificador/decodificador de URL"
+keywords:
+  - "url encoder"
+  - "url decoder"
+  - "percent encoding"
+  - "urlencode online"
+  - "urldecode online"
+  - "query string encoder"
+  - "percent encode unicode"
+  - "encodeuricomponent online"
+last_update:
+  date: 2026-12-26
+  author: "Equipe do ZTools"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# Codificador/decodificador de URL
+
+A codificação de URL (codificação de porcentagem) é o processo de trocar caracteres que têm significado especial em URLs — espaços, `&`, `=`, `?`, `#`, caracteres fora do ASCII — por sequências `%XX`, em que XX é o valor hexadecimal do byte. O Codificador de URL do ZTools usa o `encodeURIComponent` do próprio navegador para codificar e o `decodeURIComponent` para o inverso. Ele trata URLs completas, valores de consulta avulsos e fragmentos, com a escolha entre “Valor único” e “URL inteira” para você não codificar sem querer o `://` de uma URL quando só queria codificar a query string.
+
+<ToolCTA href="https://ztools.zaions.com/url-encoder" toolName="Codificador/decodificador de URL" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"Quando devo usar encodeURIComponent e quando encodeURI?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Use encodeURIComponent para valores individuais de parâmetros de consulta (ele codifica &, = e ?, que de outro modo seriam lidos como separadores). Use encodeURI para uma URL completa cuja estrutura você quer preservar. Aqui eles se chamam Valor único e URL inteira.\"}},{\"@type\":\"Question\",\"name\":\"Por que alguns caracteres não são codificados?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"A RFC 3986 define os caracteres “não reservados” (A-Z a-z 0-9 - _ . ~), que nunca precisam de codificação. A função do navegador não mexe neles nem em ! * ' ( ), que a RFC 3986 lista como reservados. Um servidor rigoroso pode querer esses cinco escapados à mão: %21 %2A %27 %28 %29.\"}},{\"@type\":\"Question\",\"name\":\"O que é codificação dupla e como evito?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"A codificação dupla acontece quando você codifica uma string que já está codificada: %20 vira %2520. Decodifique primeiro, confira e depois codifique de novo, se precisar. Nossa ferramenta NÃO detecta codificação dupla automaticamente — é de propósito, porque às vezes %25 é um valor legítimo.\"}},{\"@type\":\"Question\",\"name\":\"Por que os espaços às vezes são %20 e às vezes +?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Na codificação de URL padrão (RFC 3986), espaços são %20. Em application/x-www-form-urlencoded (envio de formulários HTML), espaços são +. As duas formas são válidas em seus contextos. “Espaços como” alterna entre elas ao codificar, e “Tratar + como espaço” faz isso ao decodificar.\"}},{\"@type\":\"Question\",\"name\":\"A ferramenta aceita Unicode?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Sim. Caracteres fora do ASCII são primeiro codificados em bytes UTF-8 e depois cada byte recebe a codificação de porcentagem. é (U+00E9) → bytes UTF-8 C3 A9 → %C3%A9. Esse é o único comportamento correto hoje; as codificações antigas baseadas em Latin-1 estão obsoletas.\"}},{\"@type\":\"Question\",\"name\":\"Posso codificar um fragmento de URL (depois do #)?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Sim. Fragmentos seguem as mesmas regras de codificação das query strings. Codifique o fragmento como Valor único e depois monte: https://example.com/page#section%20one.\"}}]}"}</script>
+</head>
+
+## Casos de uso
+
+### Montar query strings seguras por código
+
+Quando você monta uma URL como `?q=hello world&filter=size&gt;10`, os espaços e o `&gt;` precisam ser codificados. Cole cada valor no codificador, receba `hello%20world` e `size%3E10` e monte a URL com segurança. Esquecer isso é uma causa comum de erros estranhos de API quando aparecem caracteres especiais no que o usuário digita.
+
+### Decodificar logs com URLs codificadas
+
+Logs de servidor e plataformas de análise costumam guardar as URLs das requisições na forma totalmente codificada. Cole uma linha de log como `?q=caf%C3%A9` no decodificador e recupere o original `?q=café`. Útil para entender o que as pessoas realmente pesquisaram.
+
+### Lidar com Unicode em sistemas antigos
+
+Sistemas mais antigos e muitas APIs exigem URLs só em ASCII. Eles querem cada caractere fora do ASCII escrito como bytes UTF-8 com codificação de porcentagem: `→` vira `%E2%86%92`. Nosso codificador cuida disso sem você perceber — cole qualquer caractere Unicode e receba a codificação correta.
+
+### Montar URLs de redirecionamento de OAuth e SSO
+
+Os parâmetros `state`, `redirect_uri` e `scope` do OAuth precisam ser codificados com precisão — uma codificação que falta quebra o fluxo inteiro com um erro enigmático de "invalid_request". Cole cada valor separadamente, codifique e depois monte a URL de autorização final.
+
+## Como funciona
+
+1. <strong>Escolha Codificar ou Decodificar</strong> — Codificar troca os caracteres reservados por %XX. Decodificar faz o inverso. Trocar inverte a direção e passa a saída para a entrada.
+2. <strong>Diga o que você está codificando: Valor único ou URL inteira</strong> — A escolha fica em Configurações avançadas. Valor único também escapa `:`, `/`, `?`, `#`, `&` e `=`, para um valor de consulta ou segmento de caminho, e é o padrão. URL inteira deixa esses caracteres em paz para o endereço manter a estrutura.
+3. <strong>Cole o texto</strong> — O resultado atualiza enquanto você digita. Codificar usa `encodeURIComponent` ou `encodeURI`; Decodificar sempre usa `decodeURIComponent` e avisa quando um `%` não é seguido de dois dígitos hexadecimais. O Modo em lote trata cada linha como um valor próprio.
+4. <strong>Copie a saída</strong> — A saída codificada pode ser colada com segurança em qualquer posição de uma URL. A saída decodificada pode conter caracteres que precisam ser codificados de novo se você a colocar de volta em uma URL.
+5. <strong>Escreva os espaços como +, se quiser</strong> — application/x-www-form-urlencoded usa `+` para espaços em vez de `%20`. Defina “Espaços como” para + ao codificar um único valor de formulário e ative “Tratar + como espaço” ao decodificar um.
+
+## Exemplos
+
+<p><strong>Entrada:</strong> <bdi lang="en" dir="ltr" translate="no">{"hello world & friends"}</bdi></p>
+
+<p><strong>Saída:</strong> <bdi lang="en" dir="ltr" translate="no">{"hello%20world%20%26%20friends"}</bdi></p>
+
+---
+
+<p><strong>Entrada:</strong> <bdi lang="en" dir="ltr" translate="no">{"https://example.com/search?q=café & friends"}</bdi></p>
+
+<p><strong>Saída:</strong> <bdi lang="en" dir="ltr" translate="no">{"https://example.com/search?q=caf%C3%A9%20&%20friends"}</bdi></p>
+
+## Perguntas frequentes
+
+<details>
+<summary><strong>Quando devo usar encodeURIComponent e quando encodeURI?</strong></summary>
+
+Use encodeURIComponent para valores individuais de parâmetros de consulta (ele codifica `&`, `=` e `?`, que de outro modo seriam lidos como separadores). Use encodeURI para uma URL completa cuja estrutura você quer preservar. Aqui eles se chamam Valor único e URL inteira.
+
+</details>
+
+<details>
+<summary><strong>Por que alguns caracteres não são codificados?</strong></summary>
+
+A RFC 3986 define os caracteres “não reservados” (`A-Z a-z 0-9 - _ . ~`), que nunca precisam de codificação. A função do navegador não mexe neles nem em `! * ' ( )`, que a RFC 3986 lista como reservados. Um servidor rigoroso pode querer esses cinco escapados à mão: %21 %2A %27 %28 %29.
+
+</details>
+
+<details>
+<summary><strong>O que é codificação dupla e como evito?</strong></summary>
+
+A codificação dupla acontece quando você codifica uma string que já está codificada: `%20` vira `%2520`. Decodifique primeiro, confira e depois codifique de novo, se precisar. Nossa ferramenta NÃO detecta codificação dupla automaticamente — é de propósito, porque às vezes %25 é um valor legítimo.
+
+</details>
+
+<details>
+<summary><strong>Por que os espaços às vezes são %20 e às vezes +?</strong></summary>
+
+Na codificação de URL padrão (RFC 3986), espaços são %20. Em application/x-www-form-urlencoded (envio de formulários HTML), espaços são `+`. As duas formas são válidas em seus contextos. “Espaços como” alterna entre elas ao codificar, e “Tratar + como espaço” faz isso ao decodificar.
+
+</details>
+
+<details>
+<summary><strong>A ferramenta aceita Unicode?</strong></summary>
+
+Sim. Caracteres fora do ASCII são primeiro codificados em bytes UTF-8 e depois cada byte recebe a codificação de porcentagem. `é` (U+00E9) → bytes UTF-8 C3 A9 → `%C3%A9`. Esse é o único comportamento correto hoje; as codificações antigas baseadas em Latin-1 estão obsoletas.
+
+</details>
+
+<details>
+<summary><strong>Posso codificar um fragmento de URL (depois do #)?</strong></summary>
+
+Sim. Fragmentos seguem as mesmas regras de codificação das query strings. Codifique o fragmento como Valor único e depois monte: `https://example.com/page#section%20one`.
+
+</details>
+
+## Dicas
+
+- Para valores de query string, use sempre Valor único. Para endereços completos, URL inteira.
+- Ao depurar erros estranhos de API, decodifique a URL primeiro para ver o que o servidor realmente recebeu.
+- Escrever espaços como + é próprio de dados de formulário HTML e query strings. Em um caminho, um + continua sendo sinal de mais, então use %20 ali.
+- Codifique o que o usuário digita antes de colocar em uma URL, para que um `&` ou `#` perdido não acrescente um parâmetro nem corte o endereço.
+
+## Testar agora
+
+Abra Codificador/decodificador de URL em <strong>[https://ztools.zaions.com/pt-BR/url-encoder](https://ztools.zaions.com/pt-BR/url-encoder)</strong> para usar a ferramenta.
+
+[Abrir a ferramenta ↗](https://ztools.zaions.com/pt-BR/url-encoder)
+
+---
+
+<small>Última atualização: 2026-12-26 · Autoria: Equipe do ZTools · [Editar esta página no GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/pt-BR/docusaurus-plugin-content-docs/current/tools/conversion/url-encoder.mdx)</small>

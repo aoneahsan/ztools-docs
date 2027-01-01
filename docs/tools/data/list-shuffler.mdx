@@ -1,7 +1,7 @@
 ---
 id: list-shuffler
 title: "List Shuffler Online — Randomize Order, Fair Shuffle, Free"
-description: "Randomly shuffle any list using Fisher-Yates. Fair, unbiased, cryptographically random optional. Paste names or tasks, shuffle, and copy the new order."
+description: "Shuffle any list into a random order with a fair Fisher-Yates shuffle and secure random numbers. Paste names or tasks, shuffle, and copy the new order."
 sidebar_label: "List Shuffler"
 keywords:
   - "list shuffler online"
@@ -10,15 +10,15 @@ keywords:
   - "shuffle names raffle"
   - "random list order"
 last_update:
-  date: 2026-05-06
-  author: The ZTools team
+  date: 2026-12-26
+  author: "The ZTools team"
 ---
 
 import ToolCTA from '@site/src/components/ToolCTA';
 
 # List Shuffler
 
-A list shuffler reorders items into a random sequence — every permutation equally likely if the algorithm is fair. The naive "sort by random number" trick is biased; the correct algorithm is Fisher-Yates (also called Knuth shuffle), which iterates from the end and swaps each element with a random earlier or current element. The ZTools List Shuffler tool implements Fisher-Yates with a configurable RNG: Math.random (fast, fine for games and casual use) or crypto.getRandomValues (cryptographically secure, for raffles and prize draws where fairness can be challenged).
+A list shuffler reorders items into a random sequence — every permutation equally likely if the algorithm is fair. The common shortcut of sorting with a random comparison is biased; the correct algorithm is Fisher-Yates (also called Knuth shuffle), which iterates from the end and swaps each element with a random earlier or current element. The ZTools List Shuffler tool implements Fisher-Yates with crypto.getRandomValues, your browser's cryptographically secure generator, for every shuffle. You can also remove duplicates, number the result, or show only the first few as winners.
 
 <ToolCTA href="https://ztools.zaions.com/list-shuffler" toolName="List Shuffler" kind="browser" />
 
@@ -26,7 +26,7 @@ A list shuffler reorders items into a random sequence — every permutation equa
 
 ### Run a fair raffle
 
-Paste participant names, shuffle, take the top N. Use the crypto-RNG mode so the draw is auditable as fair.
+Paste the names, set "Pick winners (top N)" to the number of prizes, and shuffle. Every entry has the same chance.
 
 ### Randomise a quiz
 
@@ -38,89 +38,89 @@ Pair-programming rotations: shuffle, then partition. Removes bias from "who work
 
 ### Shuffle a playlist
 
-Spotify's shuffle is famously not uniform. A clean Fisher-Yates pass over your track list does what users expect.
+Some music apps spread artists out instead of shuffling at random. A Fisher-Yates pass over your track list gives a truly random order, so two songs by one artist can land side by side.
 
 ## How it works
 
-1. **Paste the list** — One item per line. Empty lines preserved or skipped per toggle.
-2. **Pick RNG** — Standard (Math.random — pseudo-random, deterministic if seeded) or Cryptographic (crypto.getRandomValues — true randomness from the OS).
-3. **Optionally seed** — For reproducible shuffles (debugging, replays), provide a seed. Same seed + same input = same output.
-4. **Shuffle and copy** — Output is the shuffled list. Re-shuffle for a new order. Original list available alongside.
+1. <strong>Paste the list</strong> — One item per line. Empty lines preserved or skipped per toggle.
+2. <strong>Set the options (optional)</strong> — Under Advanced settings, you can remove duplicates, number the output, or show only the first N as winners.
+3. <strong>Shuffle</strong> — Press "Shuffle list". Press "Shuffle again" for a new order that has nothing to do with the last one.
+4. <strong>Copy the result</strong> — Copy the shuffled list, or download it as a text file. Your original list stays beside it.
 
 ## Examples
 
-**Input:** [A, B, C, D, E]
+<strong>Input:</strong> [A, B, C, D, E]
 
-**Output:** One shuffle: [C, A, E, B, D]. Another shuffle: [B, D, A, C, E]. All 120 permutations equally likely.
-
----
-
-**Input:** Seeded shuffle ("seed=42")
-
-**Output:** Deterministic — every run with seed 42 produces the same result. Useful for tests and reproducible demos.
+<strong>Output:</strong> One shuffle: [C, A, E, B, D]. Another shuffle: [B, D, A, C, E]. All 120 permutations equally likely.
 
 ---
 
-**Input:** Cryptographic shuffle of a 1,000-item raffle
+<strong>Input:</strong> 500 names, pick 3 winners
 
-**Output:** crypto.getRandomValues backs the RNG; an attacker can't predict the result without compromising the OS RNG.
+<strong>Output:</strong> The first 3 names after a full shuffle, with a "Picked 3 of 500" badge. Every group of 3 is equally likely.
+
+---
+
+<strong>Input:</strong> Cryptographic shuffle of a 1,000-item raffle
+
+<strong>Output:</strong> crypto.getRandomValues backs the RNG; an attacker can't predict the result without compromising the OS RNG.
 
 ## Frequently asked questions
 
 <details>
-<summary>**Why not sort by a random number?**</summary>
+<summary><strong>Why not sort by a random number?</strong></summary>
 
-It's biased. JavaScript's sort calls the comparator multiple times per pair — the resulting permutation is not uniform. Fisher-Yates is the correct algorithm.
-
-</details>
-
-<details>
-<summary>**Is Math.random good enough?**</summary>
-
-For games, raffles among friends, randomising tests — yes. For high-stakes (real money raffles, security), use crypto.getRandomValues.
+Sorting with a random comparison gives some orders more often than others, because a sort expects consistent answers. Fisher-Yates makes every order equally likely.
 
 </details>
 
 <details>
-<summary>**Can someone reverse-engineer the result?**</summary>
+<summary><strong>Is Math.random good enough?</strong></summary>
 
-With Math.random and known timing, a determined attacker could narrow down the seed. With crypto.getRandomValues, no — values are sourced from /dev/urandom equivalent.
+For games and tests, yes. It isn't meant for draws where someone gains by guessing the result, so this tool doesn't use it. Every shuffle takes its numbers from crypto.getRandomValues.
 
 </details>
 
 <details>
-<summary>**Does the tool log my list?**</summary>
+<summary><strong>Can someone reverse-engineer the result?</strong></summary>
+
+No. The numbers come from a cryptographically secure generator, so nobody can predict a shuffle from the ones before it.
+
+</details>
+
+<details>
+<summary><strong>Does the tool log my list?</strong></summary>
 
 No — pure browser. Lists never leave the device.
 
 </details>
 
 <details>
-<summary>**What's the largest list it handles?**</summary>
+<summary><strong>What's the largest list it handles?</strong></summary>
 
-Fisher-Yates is O(n). A million items shuffles in ~100 ms. Browser memory is the only ceiling.
+There is no set limit. The time grows in step with the number of items, and your device's memory is the ceiling.
 
 </details>
 
 <details>
-<summary>**How is this different from the List Randomizer?**</summary>
+<summary><strong>How is this different from the List Randomizer?</strong></summary>
 
-Same operation under the hood. We keep both for SEO — different users search for different terms. Internally one shuffle implementation backs both.
+The shuffle is the same. The List Randomizer also has buttons to sort A → Z and Z → A; this tool can number the result.
 
 </details>
 
 ## Tips
 
-- For raffles, paste participant names, run cryptographic shuffle, screenshot the result. Reproducible audit trail without exposing names elsewhere.
-- Seeded shuffles are great for unit tests — the test always sees the same "random" order.
-- If you need to draw N winners (without replacement), shuffle and take the first N. Drawing-with-replacement is a different operation — use the Random Picker tool.
+- For raffles, share your screen while you press the button, and take a screenshot of the list and the result. A shuffle can't be repeated, so the screenshot is your record.
+- Finish the list before you shuffle. Editing it, or changing the trim, blank-line or duplicate settings, clears the shuffled result.
+- To draw N winners, set "Pick winners (top N)" to N. If the same name may win twice, use the Pick Random Item tool, which can allow repeats.
 
 ## Try it now
 
-Open List Shuffler at **[https://ztools.zaions.com/list-shuffler](https://ztools.zaions.com/list-shuffler)** to use the tool.
+Open List Shuffler at <strong>[https://ztools.zaions.com/list-shuffler](https://ztools.zaions.com/list-shuffler)</strong> to use the tool.
 
 [Open the tool ↗](https://ztools.zaions.com/list-shuffler)
 
 ---
 
-*Last updated: 2026-05-06 · Author: The ZTools team · [Edit this page on GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/docs/tools/data/list-shuffler.mdx)*
+<small>Last updated: 2026-12-26 · Author: The ZTools team · [Edit this page on GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/docs/tools/data/list-shuffler.mdx)</small>

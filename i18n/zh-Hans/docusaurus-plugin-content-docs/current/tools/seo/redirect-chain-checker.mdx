@@ -1,0 +1,103 @@
+---
+id: redirect-chain-checker
+title: "重定向链检查：找出 HTML 中的重定向，免费"
+description: "检查页面 HTML 中的重定向链和循环：meta refresh 标签、JavaScript 重定向，以及互相矛盾的 canonical 和 og:url 标签。每一项都附解决办法。"
+sidebar_label: "重定向链检查"
+keywords:
+  - "redirect chain checker"
+  - "meta refresh checker"
+  - "detect redirect loop"
+  - "javascript redirect finder"
+  - "canonical og url mismatch"
+last_update:
+  date: 2026-12-27
+  author: "ZTools 团队"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# 重定向链检查
+
+一个 URL 重定向到另一个 URL，后者又继续重定向，就形成了重定向链。每一跳都会增加延迟，也多一分形成循环的可能；最理想的是一次直达的 301。有些重定向写在页面本身，ZTools 重定向链检查找的正是这些：meta refresh 标签、JavaScript 重定向，以及发出矛盾信号的标签，例如 canonical 与 og:url 不一致。粘贴 HTML 或获取 URL 即可。它不报告服务器返回的 301 和 302，那些要在浏览器的 Network 标签页或用 curl 查看。
+
+<ToolCTA href="https://ztools.zaions.com/redirect-chain-checker" toolName="重定向链检查" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"会显示 301 和 302 重定向吗？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"不会。它们在服务器的响应里，不在 HTML 里。请运行 curl -IL https://example.com，或打开浏览器开发者工具的 Network 标签页，并勾选“Preserve log”。\"}},{\"@type\":\"Question\",\"name\":\"能识别哪些 JavaScript 重定向？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"地址写在引号里的 window.location 或单独的 location，后面可带 .href、.replace() 或 .assign()；以及 document.location，带不带 .href 都行。前面加 top.、self. 或 parent. 的同类写法也算。用变量拼出来的地址找不到。\"}},{\"@type\":\"Question\",\"name\":\"隐私方面呢？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"粘贴的 HTML 留在你的浏览器中。获取 URL 时，由我们的服务器下载页面，所以目标网站会记录到一次来自我们的请求。\"}}]}"}</script>
+</head>
+
+## 适用场景
+
+### 检查迁移后的重定向
+
+域名迁移后，旧模板里可能还留着指向旧地址的 meta refresh 或 window.location。粘贴页面，就能看到每个目标。
+
+### 找出重定向循环
+
+在设置中填写页面自己的 URL。指回同一页面的 meta refresh 或脚本会标为重定向循环。
+
+### 找出叠加的重定向
+
+页面含有两个 meta refresh 标签，或同时有 meta refresh 和脚本重定向，会标为重定向链风险。
+
+### 发现退回 HTTP 的链接
+
+从你的页面重定向到 http:// 地址，访客就离开了 HTTPS。检查工具会把它标为错误。
+
+## 工作原理
+
+1. <strong>粘贴 HTML 或获取 URL</strong>：粘贴 HTML 不需要账号。获取 URL 通过我们的服务器进行，需要 Google 登录，并有每月额度。
+2. <strong>填写页面自己的 URL</strong>：粘贴 HTML 时可选。有了它，相对目标就能补成完整地址，也才能检测循环。
+3. <strong>查看发现的问题</strong>：每一项都写明类型、目标、是错误还是警告，以及该怎么处理。
+4. <strong>复制或下载报告</strong>：一份列出所有问题的纯文本清单，可以直接放进工单。
+
+## 示例
+
+<p><strong>输入：</strong> <bdi lang="en" dir="ltr" translate="no">{"<meta http-equiv=\"refresh\" content=\"0;url=https://example.com/new\">"}</bdi></p>
+
+<p><strong>输出：</strong> <bdi lang="en" dir="ltr" translate="no">{"Error: Meta Refresh (0s) to https://example.com/new, with the advice to use a server-side 301 or 302 instead."}</bdi></p>
+
+---
+
+<p><strong>输入：</strong> <bdi lang="en" dir="ltr" translate="no">{"Page URL https://example.com/old, with a 0-second refresh to /old"}</bdi></p>
+
+<p><strong>输出：</strong> <bdi lang="en" dir="ltr" translate="no">{"Two errors: Meta Refresh (0s) and Redirect Loop, both to https://example.com/old."}</bdi></p>
+
+## 常见问题
+
+<details>
+<summary><strong>会显示 301 和 302 重定向吗？</strong></summary>
+
+不会。它们在服务器的响应里，不在 HTML 里。请运行 curl -IL https://example.com，或打开浏览器开发者工具的 Network 标签页，并勾选“Preserve log”。
+
+</details>
+
+<details>
+<summary><strong>能识别哪些 JavaScript 重定向？</strong></summary>
+
+地址写在引号里的 window.location 或单独的 location，后面可带 .href、.replace() 或 .assign()；以及 document.location，带不带 .href 都行。前面加 top.、self. 或 parent. 的同类写法也算。用变量拼出来的地址找不到。
+
+</details>
+
+<details>
+<summary><strong>隐私方面呢？</strong></summary>
+
+粘贴的 HTML 留在你的浏览器中。获取 URL 时，由我们的服务器下载页面，所以目标网站会记录到一次来自我们的请求。
+
+</details>
+
+## 技巧
+
+- 重定向尽量控制在 0-1 跳。两跳还能接受，3 跳以上会损害 SEO 和用户体验。
+- 迁移到 HTTPS 时，让 http://x.com 直接跳到最终的 https:// 地址。http → https → www 这样的两次重定向很常见，但可以避免。
+- 迁移域名时，请把每个内部链接都改成新 URL，不要依赖重定向。
+
+## 立即试用
+
+前往 <strong>[https://ztools.zaions.com/zh-Hans/redirect-chain-checker](https://ztools.zaions.com/zh-Hans/redirect-chain-checker)</strong> 打开并使用“重定向链检查”。
+
+[打开工具 ↗](https://ztools.zaions.com/zh-Hans/redirect-chain-checker)
+
+---
+
+<small>最近更新：2026-12-27 · 作者：ZTools 团队 · [在 GitHub 上编辑此页](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/zh-Hans/docusaurus-plugin-content-docs/current/tools/seo/redirect-chain-checker.mdx)</small>

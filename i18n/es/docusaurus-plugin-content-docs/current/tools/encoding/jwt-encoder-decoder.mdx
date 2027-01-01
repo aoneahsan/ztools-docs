@@ -1,0 +1,124 @@
+---
+id: jwt-encoder-decoder
+title: "Codificador y decodificador de JWT: firma y verifica, gratis"
+description: "Decodifica cualquier JWT, y firma o verifica tokens con HS256, HS384 y HS512. Cambia un claim, firma otra vez y prueba cómo responde tu API antes de publicar."
+sidebar_label: "Codificador/decodificador de JWT"
+keywords:
+  - "jwt encoder decoder"
+  - "jwt online debugger"
+  - "json web token tool"
+  - "sign jwt online"
+  - "verify jwt signature"
+last_update:
+  date: 2026-12-26
+  author: "El equipo de ZTools"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# Codificador/decodificador de JWT
+
+Un JWT (JSON Web Token) es un formato de token compacto y firmado que se usa para autenticar y autorizar. Tiene tres partes separadas por puntos: header.payload.signature, cada una codificada en base64url. El header declara el algoritmo de firma; el payload contiene las declaraciones o claims (ID de usuario, caducidad, datos propios); la firma prueba que nadie alteró el token. El Codificador/decodificador de JWT de ZTools decodifica cualquier JWT de tres partes para revisar sus claims, codifica uno nuevo con los claims que quieras, y firma o verifica con HS256, HS384 o HS512 (HMAC con un secreto compartido). Los tokens RS256, ES256 y otros de clave pública se pueden decodificar, pero no verificar aquí. Todo se hace en el navegador.
+
+<ToolCTA href="https://ztools.zaions.com/jwt-encoder-decoder" toolName="Codificador/decodificador de JWT" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"¿Es seguro firmar en el navegador?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"La firma se hace con JavaScript en tu dispositivo, y los secretos nunca salen del navegador. Está pensada para pruebas. Los tokens de producción fírmalos en un servidor: nunca confíes en una firma hecha en el cliente en producción.\"}},{\"@type\":\"Question\",\"name\":\"¿HS256, RS256 o ES256?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"HS256 es simétrico (un secreto compartido): simple, pero no puedes dar a otros la capacidad de verificar sin darles también la de firmar. RS256 y ES256 son asimétricos (la clave privada firma, la pública verifica), lo que conviene con varios servicios o socios. ES256 tiene claves y firmas más cortas. Esta herramienta solo firma y verifica la familia HS.\"}},{\"@type\":\"Question\",\"name\":\"¿Puedo leer el payload sin verificar?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Sí: base64 es una codificación, no un cifrado. Cualquiera que tenga el JWT puede leer el payload. No pongas secretos en él.\"}},{\"@type\":\"Question\",\"name\":\"¿Qué hace con “exp”?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"El claim “exp” es una marca de tiempo Unix. La herramienta la escribe como fecha y marca el token como Caducado cuando ya pasó; también revisa “nbf”. La mayoría de las bibliotecas de JWT rechazan los tokens caducados al verificarlos.\"}},{\"@type\":\"Question\",\"name\":\"¿Y la privacidad?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Todo ocurre en el navegador.\"}}]}"}</script>
+</head>
+
+## Casos de uso
+
+### Revisar un JWT al depurar
+
+Una API devolvió un JWT: decodifícalo para ver qué claims lleva y confirmar que el usuario, los permisos y la caducidad son los esperados.
+
+### Crear un token de prueba a medida
+
+Para trabajar en local necesitas un JWT firmado con un secreto conocido. El codificador da un token firmado mientras escribes.
+
+### Verificar la firma de un token
+
+Tu API rechaza un token: escribe el secreto compartido y mira si la firma coincide. Funciona con tokens HS256, HS384 y HS512.
+
+### Aprender cómo es un JWT
+
+Decodifica uno y ve sobre la marcha cómo se relacionan el header, el payload y la firma.
+
+## Cómo funciona
+
+1. <strong>Decodificar y verificar</strong>: Pega un JWT. La herramienta lo separa por los puntos, decodifica de base64 el header y el payload, los muestra como JSON y explica los claims estándar.
+2. <strong>Codificar y firmar</strong>: Elige el algoritmo, escribe el secreto y edita el payload. El header se escribe solo, o puedes editarlo en Configuración avanzada.
+3. <strong>Comprueba una firma</strong>: En la vista de decodificar, escribe el secreto de firma. La herramienta vuelve a calcular el HMAC y dice si coincide. Hay un interruptor para los secretos en Base64.
+4. <strong>Lee el resultado</strong>: Al decodificar: JSON con formato y las fechas escritas. Al codificar: la cadena header.payload.signature para copiar o descargar.
+
+## Ejemplos
+
+<p><strong>Entrada:</strong> <bdi lang="en" dir="ltr" translate="no">{"JWT eyJhbGc...XYZ.abc...123"}</bdi></p>
+
+<p><strong>Resultado:</strong> <bdi lang="en" dir="ltr" translate="no">{"Decoded header: {alg:\"HS256\",typ:\"JWT\"}. Payload: {sub:\"user1\",iat:1700000000,exp:1700003600}."}</bdi></p>
+
+---
+
+<p><strong>Entrada:</strong> <bdi lang="en" dir="ltr" translate="no">{"Encode: payload {\"sub\":\"alice\",\"exp\":9999999999}, alg HS256, secret \"test\""}</bdi></p>
+
+<p><strong>Resultado:</strong> <bdi lang="en" dir="ltr" translate="no">{"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJhbGljZSIsImV4cCI6OTk5OTk5OTk5OX0.iX-hJHJDTUYheIi7pMHHsu0TfN0RELjEfHxIYjrymQY"}</bdi></p>
+
+---
+
+<p><strong>Entrada:</strong> <bdi lang="en" dir="ltr" translate="no">{"Verify with wrong secret"}</bdi></p>
+
+<p><strong>Resultado:</strong> <bdi lang="en" dir="ltr" translate="no">{"\"Signature does not match — wrong secret, or the token was altered.\""}</bdi></p>
+
+## Preguntas frecuentes
+
+<details>
+<summary><strong>¿Es seguro firmar en el navegador?</strong></summary>
+
+La firma se hace con JavaScript en tu dispositivo, y los secretos nunca salen del navegador. Está pensada para pruebas. Los tokens de producción fírmalos en un servidor: nunca confíes en una firma hecha en el cliente en producción.
+
+</details>
+
+<details>
+<summary><strong>¿HS256, RS256 o ES256?</strong></summary>
+
+HS256 es simétrico (un secreto compartido): simple, pero no puedes dar a otros la capacidad de verificar sin darles también la de firmar. RS256 y ES256 son asimétricos (la clave privada firma, la pública verifica), lo que conviene con varios servicios o socios. ES256 tiene claves y firmas más cortas. Esta herramienta solo firma y verifica la familia HS.
+
+</details>
+
+<details>
+<summary><strong>¿Puedo leer el payload sin verificar?</strong></summary>
+
+Sí: base64 es una codificación, no un cifrado. Cualquiera que tenga el JWT puede leer el payload. No pongas secretos en él.
+
+</details>
+
+<details>
+<summary><strong>¿Qué hace con “exp”?</strong></summary>
+
+El claim “exp” es una marca de tiempo Unix. La herramienta la escribe como fecha y marca el token como Caducado cuando ya pasó; también revisa “nbf”. La mayoría de las bibliotecas de JWT rechazan los tokens caducados al verificarlos.
+
+</details>
+
+<details>
+<summary><strong>¿Y la privacidad?</strong></summary>
+
+Todo ocurre en el navegador.
+
+</details>
+
+## Consejos
+
+- Nunca pongas secretos (contraseñas, tokens, datos personales) en el payload de un JWT: los puede leer cualquiera que lo tenga.
+- En producción, usa RS256 o ES256 con rotación de claves cuando otros tengan que verificar tus tokens. HS256 va bien para un servicio que los firma y los comprueba él mismo.
+- Valida siempre los claims “exp”, “iat” y “nbf” en el servidor. No te fíes solo de la estructura del JWT.
+- Para depurar, pulsa “Cargar ejemplo” y escribe el secreto your-256-bit-secret: la firma aparece como verificada, así que primero ves un resultado correcto.
+
+## Probar ahora
+
+Abre Codificador/decodificador de JWT en <strong>[https://ztools.zaions.com/es/jwt-encoder-decoder](https://ztools.zaions.com/es/jwt-encoder-decoder)</strong> para usar la herramienta.
+
+[Abrir la herramienta ↗](https://ztools.zaions.com/es/jwt-encoder-decoder)
+
+---
+
+<small>Última actualización: 2026-12-26 · Autor: El equipo de ZTools · [Editar esta página en GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/es/docusaurus-plugin-content-docs/current/tools/encoding/jwt-encoder-decoder.mdx)</small>

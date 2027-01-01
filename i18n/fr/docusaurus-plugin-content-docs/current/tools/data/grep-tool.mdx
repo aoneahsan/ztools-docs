@@ -1,0 +1,130 @@
+---
+id: grep-tool
+title: "Outil grep : chercher un motif ou une regex en ligne"
+description: "Trouvez les lignes qui correspondent à une regex ou à un simple texte, comme grep, dans le navigateur. Surlignage et compte, sans rien installer. Collez un journal, filtrez."
+sidebar_label: "Outil grep"
+keywords:
+  - "grep online"
+  - "browser grep tool"
+  - "regex search lines"
+  - "pattern match text online"
+  - "grep without terminal"
+last_update:
+  date: 2026-12-26
+  author: "L’équipe ZTools"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# Outil grep
+
+Grep est l’outil Unix classique pour chercher dans du texte brut : donnez-lui un motif (texte littéral ou regex), il rend les lignes qui correspondent. L’Outil grep de ZTools apporte la même chose dans le navigateur. Collez un texte, entrez un motif (texte littéral ou regex JavaScript), et vous obtenez les lignes trouvées, surlignées, avec leur nombre. Utile sans terminal sous la main, ou quand le texte est dans le presse-papiers plutôt que dans un fichier. Il sait ignorer la casse, inverser la recherche (lignes qui ne contiennent PAS le motif), montrer des lignes de contexte (-A / -B), chercher un mot entier et numéroter les lignes.
+
+<ToolCTA href="https://ztools.zaions.com/grep-tool" toolName="Outil grep" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"Est-ce le vrai grep ou une imitation en JavaScript ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Une version JavaScript de la même idée. Les options courantes (-i, -v, -w, -n, -o, -A et -B) marchent à peu près pareil. Les motifs suivent la syntaxe regex de JavaScript, et la recherche porte sur le texte collé, pas sur des fichiers ou des dossiers.\"}},{\"@type\":\"Question\",\"name\":\"PCRE ou regex JavaScript ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Regex JavaScript. Les assertions arrière demandent un navigateur récent ; les groupes nommés sont pris en charge. Pour ce qui n’existe qu’en PCRE (motifs récursifs, conditions), prenez un logiciel de bureau.\"}},{\"@type\":\"Question\",\"name\":\"Quelle taille de texte accepte-t-il ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Il cherche dans les 300 000 premières lignes. Le champ de résultat en montre jusqu’à 5 000 ; Copier et Télécharger donnent toutes les lignes trouvées. Au-delà, prenez grep ou ripgrep en ligne de commande.\"}},{\"@type\":\"Question\",\"name\":\"Et la confidentialité ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Le texte ne quitte jamais le navigateur. Rien n’est envoyé ni enregistré.\"}},{\"@type\":\"Question\",\"name\":\"Peut-il chercher dans plusieurs fichiers ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Non, un seul texte à la fois. Pour plusieurs fichiers, prenez ripgrep ou la recherche de VS Code.\"}}]}"}</script>
+</head>
+
+## Cas d’utilisation
+
+### Filtrer un journal collé
+
+Pas d’accès au shell, et un collègue vous envoie 5 000 lignes de journal. Cherchez ERROR : seuls les échecs restent.
+
+### Trouver où une fonction est utilisée
+
+Vous avez collé un fichier de 1000 lignes. Cherchez « TODO » ou un nom de fonction : il est localisé aussitôt.
+
+### Filtrer les lignes d’un CSV
+
+Il vous faut les lignes dont la colonne e-mail contient « @gmail.com ». Une regex suffit, sans passer par un tableur.
+
+### Tester une regex
+
+Collez un texte d’exemple, entrez le motif, voyez ce qui correspond. C’est plus rapide que de relancer grep sans cesse dans un shell.
+
+## Comment ça marche
+
+1. <strong>Collez le texte</strong> : Un texte ou un journal. La recherche porte sur 300 000 lignes au plus, et rien n’est envoyé.
+2. <strong>Entrez le motif</strong> : C’est du texte simple par défaut : des caractères comme . et * se trouvent eux-mêmes. Activez « Utiliser une regex » pour une expression régulière JavaScript. La casse est ignorée, sauf si vous désactivez ce réglage.
+3. <strong>Réglez le mode</strong> : Sous « Paramètres avancés » : inverser (-v), mot entier (-w, texte simple seulement), correspondances seules (-o), et lignes avant (-B) et après (-A) chaque correspondance.
+4. <strong>Lisez le résultat</strong> : Les lignes trouvées, avec leur numéro si vous l’activez. Un cadre en dessous marque chaque correspondance en couleur, et le nombre s’affiche à côté du motif.
+
+## Exemples
+
+<p><strong>Saisie :</strong> <bdi lang="en" dir="ltr" translate="no">{"Pattern: ERROR; input: 1000 log lines"}</bdi></p>
+
+<p><strong>Résultat :</strong> <bdi lang="en" dir="ltr" translate="no">{"Only the lines that contain \"error\" in any case, with the count beside the pattern, for example 47 matching lines."}</bdi></p>
+
+---
+
+<p><strong>Saisie :</strong> <bdi lang="en" dir="ltr" translate="no">{"Regex: ^\\d{4}-\\d{2}-\\d{2}"}</bdi></p>
+
+<p><strong>Résultat :</strong> <bdi lang="en" dir="ltr" translate="no">{"Returns only lines starting with a YYYY-MM-DD date — useful for filtering log entries by date format."}</bdi></p>
+
+---
+
+<p><strong>Saisie :</strong> <bdi lang="en" dir="ltr" translate="no">{"Pattern DEBUG with \"Invert match (-v)\" on"}</bdi></p>
+
+<p><strong>Résultat :</strong> <bdi lang="en" dir="ltr" translate="no">{"Returns all lines that DON'T contain DEBUG — drop the noisy debug lines."}</bdi></p>
+
+---
+
+<p><strong>Saisie :</strong> <bdi lang="en" dir="ltr" translate="no">{"\"Lines before (-B)\" 2 and \"Lines after (-A)\" 2"}</bdi></p>
+
+<p><strong>Résultat :</strong> <bdi lang="en" dir="ltr" translate="no">{"Each match shows the 2 lines before and 2 lines after — better situational context for log triage."}</bdi></p>
+
+## Questions fréquentes
+
+<details>
+<summary><strong>Est-ce le vrai grep ou une imitation en JavaScript ?</strong></summary>
+
+Une version JavaScript de la même idée. Les options courantes (-i, -v, -w, -n, -o, -A et -B) marchent à peu près pareil. Les motifs suivent la syntaxe regex de JavaScript, et la recherche porte sur le texte collé, pas sur des fichiers ou des dossiers.
+
+</details>
+
+<details>
+<summary><strong>PCRE ou regex JavaScript ?</strong></summary>
+
+Regex JavaScript. Les assertions arrière demandent un navigateur récent ; les groupes nommés sont pris en charge. Pour ce qui n’existe qu’en PCRE (motifs récursifs, conditions), prenez un logiciel de bureau.
+
+</details>
+
+<details>
+<summary><strong>Quelle taille de texte accepte-t-il ?</strong></summary>
+
+Il cherche dans les 300 000 premières lignes. Le champ de résultat en montre jusqu’à 5 000 ; Copier et Télécharger donnent toutes les lignes trouvées. Au-delà, prenez grep ou ripgrep en ligne de commande.
+
+</details>
+
+<details>
+<summary><strong>Et la confidentialité ?</strong></summary>
+
+Le texte ne quitte jamais le navigateur. Rien n’est envoyé ni enregistré.
+
+</details>
+
+<details>
+<summary><strong>Peut-il chercher dans plusieurs fichiers ?</strong></summary>
+
+Non, un seul texte à la fois. Pour plusieurs fichiers, prenez ripgrep ou la recherche de VS Code.
+
+</details>
+
+## Astuces
+
+- Activez « Mot entier (-w) » pour chercher un identifiant court : vous évitez les correspondances à l’intérieur de mots plus longs.
+- Testez d’abord la regex sur quelques lignes. Mieux vaut avancer pas à pas que lancer un mauvais motif sur tout le fichier.
+- La recherche inversée (-v) est le moyen le plus rapide d’écarter le bruit (lignes DEBUG) pour garder l’essentiel (WARN et ERROR).
+- Au-delà de 300 000 lignes, prenez ripgrep en ligne de commande, conçu pour les gros fichiers.
+
+## Essayer maintenant
+
+Ouvrez Outil grep sur <strong>[https://ztools.zaions.com/fr/grep-tool](https://ztools.zaions.com/fr/grep-tool)</strong> pour utiliser l’outil.
+
+[Ouvrir l’outil ↗](https://ztools.zaions.com/fr/grep-tool)
+
+---
+
+<small>Dernière mise à jour : 2026-12-26 · Auteur : L’équipe ZTools · [Modifier cette page sur GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/fr/docusaurus-plugin-content-docs/current/tools/data/grep-tool.mdx)</small>

@@ -1,0 +1,129 @@
+---
+id: json-tree-viewer
+title: "JSON ツリービューアー — 入れ子の JSON をツリーで見る"
+description: "JSON を、折りたためるノード、項目の数、値の型ごとの色分け、検索付きのツリーで表示します。どの行の JSONPath も、1 回のクリックでコピーできます。"
+sidebar_label: "JSON ツリービューアー"
+keywords:
+  - "json tree viewer"
+  - "json viewer online"
+  - "json browser"
+  - "json explorer"
+  - "view json online"
+  - "json structure viewer"
+  - "free json viewer"
+last_update:
+  date: 2026-12-26
+  author: "ZTools チーム"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# JSON ツリービューアー
+
+JSON ツリービューアーは、JSON 文書を、折りたためる入れ子のノードとして表示します。整形した長いテキストをスクロールする代わりに、入れ子の深い API レスポンスや設定ファイルの中を移動できます。ZTools の「JSON ツリービューアー」では、オブジェクトも配列もクリックで開閉でき、キーや項目がいくつあるかがわかります。値は型ごとに色分けされ、検索は一致するキーと値を強調表示して、それが入っている枝を開きます。どの行のアイコンでも、その JSONPath をコピーできます。ブラウザー内で動作します。
+
+<ToolCTA href="https://ztools.zaions.com/json-tree-viewer" toolName="JSON ツリービューアー" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"JSON フォーマッターとは、どう違いますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"フォーマッターはテキストを読みやすく整えます。ツリービューアーは構造を見せ、枝を閉じたり、型と数を見たり、パスをコピーしたりできます。差分を取りやすいテキストにはフォーマッター、調べるときにはビューアーを使ってください。\"}},{\"@type\":\"Question\",\"name\":\"とても大きな JSON ファイルを扱えますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"決まった上限はなく、大きな文書は、描く量が少なくて済むように閉じた状態で始まります。とても大きなファイルですべてを開くと、開いた行がすべてページに置かれるので遅くなります。巨大なファイルでは、jq か専用のビューアーを検討してください。\"}},{\"@type\":\"Question\",\"name\":\".json ファイルを開けますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"直接は開けません。テキストエディターでファイルを開き、中身をコピーして欄に貼り付けてください。テキストはブラウザーの中にとどまり、何もアップロードされません。\"}},{\"@type\":\"Question\",\"name\":\"__proto__ のような隠れた値も、ツリーに表示されますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"いいえ。表示されるのは文書に実際にある JSON の内容だけで、JavaScript 特有のプロパティは含まれません。ブラウザー内部のオブジェクトも表示されません。\"}},{\"@type\":\"Question\",\"name\":\"ツリーの中で値を編集できますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"ツリーは読み取り専用です。何かを変えるには、入力欄のテキストを編集してください。ツリーもそれに合わせて変わります。\"}}]}"}</script>
+</head>
+
+## 使いどころ
+
+### 複雑な API レスポンスを調べる
+
+長い REST のレスポンスでは、すべて折りたたんでから、必要な枝だけを開きましょう。閉じたオブジェクトにも最初のいくつかのキーが表示されるので、次にどこを見ればよいかがわかります。
+
+### Firestore から書き出した文書を調べる
+
+書き出した文書には、入れ子のマップや、マップの配列があります。ツリーなら構造がはっきり見えます。ただの整形テキストでは、字下げに埋もれてしまいます。
+
+### 入れ子の深い設定ファイルをデバッグする
+
+キーが 200 個あるアプリケーションの設定。「timeout」を検索すると、一致したものがすべて強調表示され、その枝が開きます。パスをコピーすれば、設定のどの部分のものかがわかります。
+
+### JSON の構造を教える
+
+ツリーでは、オブジェクトと配列、キーと値の違い、色による値の型がはっきりわかります。詰まったテキストより、学ぶ人にやさしい表示です。
+
+## 仕組み
+
+1. <strong>JSON を貼り付ける</strong>：まず JSON を確かめ、ブラウザーが位置を示せる場合は、エラーの行と列を表示します。その後にツリーが現れます。「例を使う」で、小さなサンプルが入ります。
+2. <strong>ノードを展開し、折りたたむ</strong>：矢印の付いた行をクリックするか、その行で Enter キーか Space キーを押します。「すべて展開」と「すべて折りたたむ」は、ツリー全体に働きます。800 ノードまでの文書はすべて開いた状態で、それより大きいものは最上位で閉じた状態で始まります。
+3. <strong>それぞれのノードを調べる</strong>：文字列は緑、数値はオレンジ、真偽値は紫、null はグレーです。オブジェクトには \{\} とキーの数、配列には [] と項目の数が表示されるので、開く前に大きさがわかります。
+4. <strong>検索してパスをコピーする</strong>：検索する言葉を入力すると、大文字と小文字に関係なく、一致するキーと値が強調表示されます。行の端のリンクのアイコンで、$.address.city のような JSONPath をコピーできます。
+5. <strong>JSON をコピーまたはダウンロードする</strong>：ツリーの上のボタンで、文書全体をスペース 2 個の字下げでコピーするか、formatted.json としてダウンロードできます。
+
+## 例
+
+<p><strong>入力：</strong> <bdi lang="en" dir="ltr" translate="no">{"{\"a\":{\"b\":[1,2,3]}}"}</bdi></p>
+
+<strong>出力：</strong>
+
+<pre className="typedSample" lang="en" dir="ltr" translate="no">{"\"a\": {} 1 key\n  \"b\": [] 3 items\n    [0]: 1\n    [1]: 2\n    [2]: 3"}</pre>
+
+---
+
+<p><strong>入力：</strong> <bdi lang="en" dir="ltr" translate="no">{"A document with more than 800 nodes"}</bdi></p>
+
+<p><strong>出力：</strong> <bdi lang="en" dir="ltr" translate="no">{"Opens with only its top-level keys showing. Open the branches you need, or press \"Expand all\"."}</bdi></p>
+
+---
+
+<p><strong>入力：</strong> <bdi lang="en" dir="ltr" translate="no">{"Search \"timeout\" in {\"timeout\":5,\"db\":{\"timeout\":3,\"timeoutMsg\":\"slow\"}}"}</bdi></p>
+
+<p><strong>出力：</strong> <bdi lang="en" dir="ltr" translate="no">{"3 matches: $.timeout, $.db.timeout and $.db.timeoutMsg."}</bdi></p>
+
+## よくある質問
+
+<details>
+<summary><strong>JSON フォーマッターとは、どう違いますか？</strong></summary>
+
+フォーマッターはテキストを読みやすく整えます。ツリービューアーは構造を見せ、枝を閉じたり、型と数を見たり、パスをコピーしたりできます。差分を取りやすいテキストにはフォーマッター、調べるときにはビューアーを使ってください。
+
+</details>
+
+<details>
+<summary><strong>とても大きな JSON ファイルを扱えますか？</strong></summary>
+
+決まった上限はなく、大きな文書は、描く量が少なくて済むように閉じた状態で始まります。とても大きなファイルですべてを開くと、開いた行がすべてページに置かれるので遅くなります。巨大なファイルでは、jq か専用のビューアーを検討してください。
+
+</details>
+
+<details>
+<summary><strong>.json ファイルを開けますか？</strong></summary>
+
+直接は開けません。テキストエディターでファイルを開き、中身をコピーして欄に貼り付けてください。テキストはブラウザーの中にとどまり、何もアップロードされません。
+
+</details>
+
+<details>
+<summary><strong>__proto__ のような隠れた値も、ツリーに表示されますか？</strong></summary>
+
+いいえ。表示されるのは文書に実際にある JSON の内容だけで、JavaScript 特有のプロパティは含まれません。ブラウザー内部のオブジェクトも表示されません。
+
+</details>
+
+<details>
+<summary><strong>ツリーの中で値を編集できますか？</strong></summary>
+
+ツリーは読み取り専用です。何かを変えるには、入力欄のテキストを編集してください。ツリーもそれに合わせて変わります。
+
+</details>
+
+## ヒント
+
+- なじみのないデータでは、まず「すべて折りたたむ」を押し、枝を 1 つずつ開きましょう。数を見れば、データの大部分がどこにあるかがわかります。
+- 見つけたことをチームに伝えるときは、値そのものではなく、値へのパスをコピーしましょう。構造の中の場所が正確に伝わります。
+- キーが 1,000 個ある文書で値を探すなら、スクロールより検索のほうが早く見つかります。
+- 検索では配列の位置も見つかります。[0] と入力すると、すべての一覧の最初の項目が強調表示されます。
+
+## 今すぐ試す
+
+<strong>[https://ztools.zaions.com/ja/json-tree-viewer](https://ztools.zaions.com/ja/json-tree-viewer)</strong>でJSON ツリービューアーを開いて使います。
+
+[ツールを開く ↗](https://ztools.zaions.com/ja/json-tree-viewer)
+
+---
+
+<small>最終更新：2026-12-26 · 執筆：ZTools チーム · [このページを GitHub で編集](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/ja/docusaurus-plugin-content-docs/current/tools/data/json-tree-viewer.mdx)</small>

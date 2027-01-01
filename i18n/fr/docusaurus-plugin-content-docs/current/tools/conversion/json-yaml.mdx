@@ -1,0 +1,132 @@
+---
+id: json-yaml
+title: "Convertisseur JSON en YAML, et YAML en JSON : les deux sens"
+description: "Convertissez entre JSON et YAML dans les deux sens. Indique la ligne de chaque erreur, garde les nombres et les booléens tels quels et permet de régler l’indentation."
+sidebar_label: "Convertisseur JSON en YAML"
+keywords:
+  - "json to yaml"
+  - "yaml to json"
+  - "json yaml converter"
+  - "kubernetes yaml"
+  - "openapi converter"
+  - "config converter"
+  - "free json yaml tool"
+last_update:
+  date: 2026-12-27
+  author: "L’équipe ZTools"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# Convertisseur JSON en YAML
+
+Un convertisseur JSON vers YAML et YAML vers JSON traduit entre les deux formats de données structurées lisibles les plus courants : JSON (concis, délimité par des accolades, pensé pour les programmeurs) et YAML (fondé sur l’indentation, plus lisible, très utilisé en configuration). Le Convertisseur JSON en YAML de ZTools fonctionne dans les deux sens, valide l’entrée avant de convertir, conserve les types (un nombre reste un nombre, un booléen reste un booléen), développe les ancres et les alias YAML quand il écrit du JSON, et vous laisse choisir l’indentation (2 ou 4 espaces) et trier les clés.
+
+<ToolCTA href="https://ztools.zaions.com/json-yaml" toolName="Convertisseur JSON en YAML" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"Quand utiliser JSON, et quand YAML ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"JSON : données de programmes, requêtes et réponses d’API, échanges entre machines. Atouts : spécification plus simple, analyse plus rapide, pas de piège d’indentation. YAML : fichiers de configuration écrits à la main (Kubernetes, CI, OpenAPI). Atouts : lisible, accepte les commentaires, moins de ponctuation.\"}},{\"@type\":\"Question\",\"name\":\"YAML peut-il exprimer des choses que JSON ne peut pas ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Oui : commentaires, ancres et alias (références pour ne pas se répéter), chaînes sur plusieurs lignes avec les opérateurs littéral et replié, types étiquetés (par exemple !!int \\\"123\\\"). La conversion YAML → JSON les perd : les ancres sont développées, les commentaires abandonnés.\"}},{\"@type\":\"Question\",\"name\":\"Et ce que JSON sait faire et pas YAML ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"En pratique, YAML 1.2 est un sur-ensemble de JSON : tout JSON valide est un YAML valide. La conversion JSON → YAML garde toutes vos données, longs nombres compris ; un navigateur ancien peut arrondir les nombres entiers de plus de 15 chiffres. Le sens inverse perd ce qui est propre à YAML, comme les commentaires, et arrondit les nombres entiers de plus de 15 chiffres, sauf s’ils sont entre guillemets.\"}},{\"@type\":\"Question\",\"name\":\"Comment les dates sont-elles traitées ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"JSON n’a pas de type date : les dates y sont en général des chaînes ISO. YAML 1.1 a un type timestamp, et ce convertisseur le lit : un 2026-05-05 sans guillemets en YAML devient \\\"2026-05-05T00:00:00.000Z\\\" en JSON. Mettez la date entre guillemets pour la garder telle quelle. De JSON en YAML, une date en chaîne reste une chaîne et reçoit des guillemets.\"}},{\"@type\":\"Question\",\"name\":\"Que se passe-t-il avec des clés en double ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"En YAML, c’est une erreur : le convertisseur s’arrête et affiche « Duplicated mapping key » avec la ligne. En JSON, la dernière valeur l’emporte et la précédente est abandonnée sans message, car c’est ainsi que fonctionne JSON.parse.\"}}]}"}</script>
+</head>
+
+## Cas d’utilisation
+
+### Changer de format de configuration entre projets
+
+GitHub Actions utilise YAML, des outils de CI plus anciens utilisent JSON. Convertissez votre configuration quand vous passez de l’un à l’autre.
+
+### Lire des réponses d’API en YAML
+
+Les réponses d’API en JSON sont denses et difficiles à parcourir. Convertissez en YAML pour les revues de code et les bilans d’incident : c’est plus facile à lire.
+
+### Écrire des configurations Kubernetes en JSON, les déployer en YAML
+
+JSON est mieux outillé pour la génération ; YAML est le format qui convient à kubectl. Écrivez en JSON, convertissez au déploiement.
+
+### Passer une spécification OpenAPI / Swagger d’un format à l’autre
+
+Les spécifications OpenAPI fonctionnent dans les deux formats. Certaines équipes préfèrent YAML pour écrire, d’autres JSON pour comparer les versions. Convertissez vers celui de votre équipe.
+
+## Comment ça marche
+
+1. <strong>Choisissez le sens</strong> : JSON → YAML ou YAML → JSON. Les deux boutons du haut servent à choisir. « Inverser » change le sens et place le résultat dans la zone d’entrée.
+2. <strong>Collez vos données</strong> : Elles sont vérifiées pendant la saisie. Un JSON ou un YAML mal formé donne une erreur, avec la ligne et la colonne quand l’analyseur les indique.
+3. <strong>Réglez le format de sortie</strong> : Sortie YAML : indentation (2 ou 4 espaces), style bloc (un élément par ligne) ou style flux (compact, sur la ligne). Sortie JSON : 2 espaces, 4 espaces, une tabulation, ou minifié. Dans les deux cas, les clés peuvent être triées de A à Z.
+4. <strong>Lisez le résultat converti</strong> : L’entrée et la sortie sont côte à côte. Copiez la sortie, ou téléchargez-la sous le nom converted.yaml ou converted.json.
+
+## Exemples
+
+<p><strong>Saisie :</strong> <bdi lang="en" dir="ltr" translate="no">{"JSON: {\"name\":\"Alice\",\"tags\":[\"admin\",\"user\"]}"}</bdi></p>
+
+<strong>Résultat :</strong>
+
+<pre className="typedSample" lang="en" dir="ltr" translate="no">{"YAML:\nname: Alice\ntags:\n  - admin\n  - user"}</pre>
+
+---
+
+<strong>Saisie :</strong>
+
+<pre className="typedSample" lang="en" dir="ltr" translate="no">{"YAML: a: 1\nb: 2"}</pre>
+
+<p><strong>Résultat :</strong> <bdi lang="en" dir="ltr" translate="no">{"JSON: {\"a\":1,\"b\":2} (with \"Minify JSON\" on)"}</bdi></p>
+
+---
+
+<strong>Saisie :</strong>
+
+<pre className="typedSample" lang="en" dir="ltr" translate="no">{"YAML with anchor: defaults: &d\n  retries: 3\nprod: *d"}</pre>
+
+<p><strong>Résultat :</strong> <bdi lang="en" dir="ltr" translate="no">{"JSON: {\"defaults\":{\"retries\":3},\"prod\":{\"retries\":3}}"}</bdi></p>
+
+## Questions fréquentes
+
+<details>
+<summary><strong>Quand utiliser JSON, et quand YAML ?</strong></summary>
+
+JSON : données de programmes, requêtes et réponses d’API, échanges entre machines. Atouts : spécification plus simple, analyse plus rapide, pas de piège d’indentation. YAML : fichiers de configuration écrits à la main (Kubernetes, CI, OpenAPI). Atouts : lisible, accepte les commentaires, moins de ponctuation.
+
+</details>
+
+<details>
+<summary><strong>YAML peut-il exprimer des choses que JSON ne peut pas ?</strong></summary>
+
+Oui : commentaires, ancres et alias (références pour ne pas se répéter), chaînes sur plusieurs lignes avec les opérateurs littéral et replié, types étiquetés (par exemple !!int "123"). La conversion YAML → JSON les perd : les ancres sont développées, les commentaires abandonnés.
+
+</details>
+
+<details>
+<summary><strong>Et ce que JSON sait faire et pas YAML ?</strong></summary>
+
+En pratique, YAML 1.2 est un sur-ensemble de JSON : tout JSON valide est un YAML valide. La conversion JSON → YAML garde toutes vos données, longs nombres compris ; un navigateur ancien peut arrondir les nombres entiers de plus de 15 chiffres. Le sens inverse perd ce qui est propre à YAML, comme les commentaires, et arrondit les nombres entiers de plus de 15 chiffres, sauf s’ils sont entre guillemets.
+
+</details>
+
+<details>
+<summary><strong>Comment les dates sont-elles traitées ?</strong></summary>
+
+JSON n’a pas de type date : les dates y sont en général des chaînes ISO. YAML 1.1 a un type timestamp, et ce convertisseur le lit : un 2026-05-05 sans guillemets en YAML devient "2026-05-05T00:00:00.000Z" en JSON. Mettez la date entre guillemets pour la garder telle quelle. De JSON en YAML, une date en chaîne reste une chaîne et reçoit des guillemets.
+
+</details>
+
+<details>
+<summary><strong>Que se passe-t-il avec des clés en double ?</strong></summary>
+
+En YAML, c’est une erreur : le convertisseur s’arrête et affiche « Duplicated mapping key » avec la ligne. En JSON, la dernière valeur l’emporte et la précédente est abandonnée sans message, car c’est ainsi que fonctionne JSON.parse.
+
+</details>
+
+## Astuces
+
+- Prenez JSON entre machines, YAML pour une configuration modifiée à la main.
+- L’indentation stricte de YAML fait qu’une petite erreur d’espaces casse l’analyse : lisez le numéro de ligne dans l’erreur et corrigez d’abord cette ligne.
+- La conversion de YAML en JSON perd les commentaires ; gardez votre version YAML s’ils comptent.
+- Pour une sortie cohérente, choisissez un seul style par projet (YAML en bloc ou en flux) au lieu de les mélanger.
+
+## Essayer maintenant
+
+Ouvrez Convertisseur JSON en YAML sur <strong>[https://ztools.zaions.com/fr/json-yaml](https://ztools.zaions.com/fr/json-yaml)</strong> pour utiliser l’outil.
+
+[Ouvrir l’outil ↗](https://ztools.zaions.com/fr/json-yaml)
+
+---
+
+<small>Dernière mise à jour : 2026-12-27 · Auteur : L’équipe ZTools · [Modifier cette page sur GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/fr/docusaurus-plugin-content-docs/current/tools/conversion/json-yaml.mdx)</small>

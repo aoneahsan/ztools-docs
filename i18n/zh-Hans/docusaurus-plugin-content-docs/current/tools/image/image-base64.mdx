@@ -1,0 +1,130 @@
+---
+id: image-base64
+title: "图片转 Base64：在 CSS、HTML、JSON 中嵌入图片"
+description: "把图片变成用于 CSS、HTML、JSON 或 Markdown 的 base64 data URI，或粘贴 base64 查看并下载图片。最大 15 MB，在你的浏览器中完成。"
+sidebar_label: "图片转 Base64"
+keywords:
+  - "image to base64"
+  - "base64 image encoder"
+  - "data uri converter"
+  - "image base64 decoder"
+  - "inline image css"
+  - "png to base64"
+  - "jpg to base64"
+  - "svg to base64"
+  - "free base64 image tool"
+last_update:
+  date: 2026-12-26
+  author: "ZTools 团队"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# 图片转 Base64
+
+Base64 图片编码器把二进制图片（JPG、PNG、WebP、GIF、SVG）转换为 `data:image/png;base64,iVBORw0KG...` 形式的 base64 data URI 字符串。ZTools 图片转 Base64 工具可以把不超过 15 MB 的图片编码为可复制的 data URI，用在内联 CSS `background: url(data:...)`、HTML `&lt;img src="data:..."&gt;`、JSON 数据、Markdown 文档，或任何需要图片又不想要单独文件的地方。它也能反过来：粘贴 data URI，就能预览并下载图片。
+
+<ToolCTA href="https://ztools.zaions.com/image-base64" toolName="图片转 Base64" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"什么时候该把图片内联为 base64，什么时候该链接到文件？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"只有约 5 KB 以下，或在关键渲染路径上的图片才适合内联。超过约 5 KB，带宽和解析的开销就超过省下的 HTTP 请求，在 HTTP/2 多路复用下更是如此。\"}},{\"@type\":\"Question\",\"name\":\"图片编码为 base64 后会大多少？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"大约大 33%（每 3 个二进制字节变成 4 个 base64 字符），再加上 data:image/png;base64, 前缀。如果服务器用 gzip 压缩页面，多出的体积大部分又会消失。\"}},{\"@type\":\"Question\",\"name\":\"内联会影响浏览器缓存吗？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"会。内联图片无法与文档分开缓存。多个页面共用的图片，最好用真正的文件并设置较强的缓存标头。\"}},{\"@type\":\"Question\",\"name\":\"能把 base64 字符串解码为可下载的图片吗？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"能。粘贴完整的 data URI（带 data:image/...;base64, 前缀，或只有 base64 内容），工具会显示图片并让你下载。如果从纯 base64 判断不出类型，请在“解码选项”中选择。\"}},{\"@type\":\"Question\",\"name\":\"base64 编码等于加密吗？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"不是。base64 是编码，不是加密。任何人都能轻易还原为原始字节。绝不要用 base64 来“隐藏”敏感图片。\"}},{\"@type\":\"Question\",\"name\":\"我的图片会上传吗？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"不会。编码和解码都由你的浏览器完成，图片和 base64 文本都留在你的设备上。\"}}]}"}</script>
+</head>
+
+## 适用场景
+
+### 在 CSS 中内联小图标或徽标
+
+把 1-2 KB 的图标嵌入为 base64 背景 URL，可以省去一次 HTTP 请求。对关键渲染路径上的图标（首屏徽标、汉堡按钮）来说，慢速网络上就少等一样东西。把“输出形式”选为“CSS background url()”，即可得到完整的规则。
+
+### 在 JSON API 数据中发送图片
+
+有些 API（尤其是较旧或不支持 multipart 的）要求把图片数据放在 JSON 字符串字段中。在这里把图片转换为 base64，粘贴到 JSON 中发送，由接收方服务器解码还原为字节。
+
+### 在自包含的 HTML 报告中嵌入图片
+
+保存为单个 HTML 文件的报告，无论复制到哪里，图表和徽标都还在，因为图片就在文件里。邮件不要这样做：Gmail 和 Outlook 不显示 base64 图片，请改为链接到托管的图片。
+
+### 在 Markdown 文档中包含图片，无需外部资源
+
+需要单独传阅，或在没有网络的地方阅读的文档，用 base64 图片可以把一切放在一个文件里，不会有失效的链接。文件会变大，而且有些网站（包括 GitHub）不显示 data URI 图片。
+
+## 工作原理
+
+1. <strong>拖入或选择图片</strong>：JPG、PNG、WebP、GIF、SVG 和 BMP，不超过 15 MB。大文件生成的字符串太长，大多数场合用不了。
+2. <strong>浏览器以二进制读取文件</strong>：浏览器的 `FileReader` 把图片载入内存，绝不会发送到服务器。
+3. <strong>把字节编码为 base64</strong>：同一个 `FileReader` 会返回编码后的字符串，前面已带上图片类型，例如 image/png。
+4. <strong>输出完整的 data URI</strong>：格式：`data:image/png;base64,iVBORw0KG...`。“输出选项”中可以得到现成的 CSS 规则、HTML `&lt;img&gt;` 标签、不带前缀的纯 base64，或每 76 个字符换行的文本。
+5. <strong>一键复制</strong>：你也可以下载为文件。要反过来转换，请选择“Base64 → 图片”并粘贴，就能看到图片并下载。
+
+## 示例
+
+<p><strong>输入：</strong> <bdi lang="en" dir="ltr" translate="no">{"64×64 PNG logo (3.2 KB)"}</bdi></p>
+
+<p><strong>输出：</strong> <bdi lang="en" dir="ltr" translate="no">{"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAAC..."}</bdi></p>
+
+---
+
+<p><strong>输入：</strong> <bdi lang="en" dir="ltr" translate="no">{"data:image/svg+xml;base64,PHN2Zy..."}</bdi></p>
+
+<p><strong>输出：</strong> <bdi lang="en" dir="ltr" translate="no">{"<previewable, downloadable SVG image>"}</bdi></p>
+
+## 常见问题
+
+<details>
+<summary><strong>什么时候该把图片内联为 base64，什么时候该链接到文件？</strong></summary>
+
+只有约 5 KB 以下，或在关键渲染路径上的图片才适合内联。超过约 5 KB，带宽和解析的开销就超过省下的 HTTP 请求，在 HTTP/2 多路复用下更是如此。
+
+</details>
+
+<details>
+<summary><strong>图片编码为 base64 后会大多少？</strong></summary>
+
+大约大 33%（每 3 个二进制字节变成 4 个 base64 字符），再加上 `data:image/png;base64,` 前缀。如果服务器用 gzip 压缩页面，多出的体积大部分又会消失。
+
+</details>
+
+<details>
+<summary><strong>内联会影响浏览器缓存吗？</strong></summary>
+
+会。内联图片无法与文档分开缓存。多个页面共用的图片，最好用真正的文件并设置较强的缓存标头。
+
+</details>
+
+<details>
+<summary><strong>能把 base64 字符串解码为可下载的图片吗？</strong></summary>
+
+能。粘贴完整的 data URI（带 `data:image/...;base64,` 前缀，或只有 base64 内容），工具会显示图片并让你下载。如果从纯 base64 判断不出类型，请在“解码选项”中选择。
+
+</details>
+
+<details>
+<summary><strong>base64 编码等于加密吗？</strong></summary>
+
+不是。base64 是编码，不是加密。任何人都能轻易还原为原始字节。绝不要用 base64 来“隐藏”敏感图片。
+
+</details>
+
+<details>
+<summary><strong>我的图片会上传吗？</strong></summary>
+
+不会。编码和解码都由你的浏览器完成，图片和 base64 文本都留在你的设备上。
+
+</details>
+
+## 技巧
+
+- 只对 5 KB 以下的图片用 base64 内联；超过这个大小，引用文件并利用缓存更划算。
+- SVG 图片最好直接内联 SVG 标记（更小，还能用 CSS 设置样式），而不是编码为 base64。
+- 整套图标请改用 SVG 雪碧图文件。它只缓存一次，也更容易改颜色。
+- 编码前先用我们的“图片压缩”把原文件缩到最小。
+
+## 立即试用
+
+前往 <strong>[https://ztools.zaions.com/zh-Hans/image-base64](https://ztools.zaions.com/zh-Hans/image-base64)</strong> 打开并使用“图片转 Base64”。
+
+[打开工具 ↗](https://ztools.zaions.com/zh-Hans/image-base64)
+
+---
+
+<small>最近更新：2026-12-26 · 作者：ZTools 团队 · [在 GitHub 上编辑此页](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/zh-Hans/docusaurus-plugin-content-docs/current/tools/image/image-base64.mdx)</small>

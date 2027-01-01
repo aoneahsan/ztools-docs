@@ -1,0 +1,137 @@
+---
+id: sql-encoder
+title: "تهريب نصوص SQL: اعثر على اقتباس غير مهرَّب في الاستعلام"
+description: "اعثر على علامة اقتباس غير مهرَّبة في نص SQL لـ MySQL أو PostgreSQL أو SQLite. الصق الاستعلام، فالسلسلة غير المغلقة تُظهر تنبيهًا والتنسيق يبيّن مكانها."
+sidebar_label: "فاحص تهريب SQL"
+keywords:
+  - "sql escape"
+  - "sql unescaped quote"
+  - "sql unclosed string"
+  - "mysql escape"
+  - "postgresql escape"
+  - "sql literal escape"
+  - "sql query check"
+last_update:
+  date: 2026-12-27
+  author: "فريق ZTools"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# فاحص تهريب SQL
+
+تهريب نص SQL يعني كتابة علامة الاقتباس داخله بحيث لا تعدّها قاعدة البيانات نهاية السلسلة: مضاعفة (`''`) في كل قواعد البيانات الشائعة، أو بشرطة مائلة عكسية (`\\'`) في MySQL. هذه الصفحة هي «منسّق SQL» من ZTools. وهو لا يهرّب القيم عنك، لكنه يقرأ علامات الاقتباس كما تقرؤها قاعدة البيانات المختارة، وينبّه حين لا تُغلق سلسلة، وينسّق الاستعلام فيبرز الموضع المعطوب. **للقيم التي تأتي من المستخدمين استخدم دائمًا الاستعلامات ذات المعاملات: العبارات المُحضّرة مع معاملات الربط هي الدفاع الأول ضد حقن SQL.**
+
+<ToolCTA href="https://ztools.zaions.com/sql-formatter" toolName="فاحص تهريب SQL" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"هل تهرّب هذه الصفحة القيمة عني؟\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"لا. تفحص وتنسّق استعلامًا لديك أصلًا. لسكربت لمرة واحدة استبدل كل ' في القيمة بـ '' في محررك. أما كود الإنتاج فيجب أن يستخدم الاستعلامات ذات المعاملات (عبارات مُحضّرة مع معاملات ربط)، فالتهريب اليدوي يؤدي عاجلًا أو آجلًا إلى حقن SQL.\"}},{\"@type\":\"Question\",\"name\":\"لماذا تختلف اللهجات في التهريب؟\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"تضاعف SQL القياسية علامة الاقتباس ('')، وتتبعها PostgreSQL وSQLite وSQL Server وOracle. وتقبل MySQL ذلك أيضًا وتضيف التهريب بالشرطة المائلة العكسية على طريقة C، فيجب مضاعفة الشرطة المائلة العكسية في سلاسل MySQL كذلك.\"}},{\"@type\":\"Question\",\"name\":\"هل تتعامل مع بايتات NUL؟\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"لا تبحث عنها. لا تسمح PostgreSQL ببايت NUL في النص، وتكتبه MySQL ‏\\\\0.\"}},{\"@type\":\"Question\",\"name\":\"وماذا عن Unicode والإيموجي؟\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"تخزّن معظم قواعد البيانات الحديثة Unicode بترميز UTF-8 أصلًا. اتركها كما هي، فلا تحتاج إلى تهريب ولا يمسّها المنسّق.\"}},{\"@type\":\"Question\",\"name\":\"كيف أكتب استعلامات ذات معاملات؟\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"خارج هذه الأداة: يوفر مشغّل قاعدة البيانات في لغتك واجهات لمعاملات الربط (مثل علامات ? مع مصفوفة قيم). ويعرف المنسّق علامات مثل ? و$1 و:name و@var ويتركها كما هي.\"}},{\"@type\":\"Question\",\"name\":\"هل تختلف معاملات استدعاء الإجراءات المخزّنة؟\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"تتبع قواعد السلاسل النصية نفسها. وتبقى معاملات الربط أفضل حيث تتوفر.\"}}]}"}</script>
+</head>
+
+## حالات الاستخدام
+
+### نقل بيانات لمرة واحدة
+
+تحويل CSV إلى SQL لمرة واحدة. الصق هنا بعض أوامر INSERT قبل تحميل الملف، فاسم مثل O'Reilly بعلامة اقتباس واحدة يُظهر تنبيهًا.
+
+### تتبع الأخطاء باستعلام مكتوب يدويًا
+
+إعادة إنتاج مشكلة بمدخل معيّن فيه فواصل عليا أو شرطات مائلة عكسية. ضاعف علامة الاقتباس، والصق الاستعلام، وتأكد من عدم ظهور تنبيه قبل تشغيله.
+
+### إنشاء سكربتات التعبئة
+
+بيانات اختبار بمحتوى متعدد اللغات (فواصل عليا وأحرف بعلامات واقتباسات منحنية). لا تحتاج الأحرف ذات العلامات والاقتباسات المنحنية إلى تهريب، بل ' المستقيمة وحدها. ولا يغيّر المنسّق أبدًا النص داخل السلسلة.
+
+### أدوات تقارير تكتب SQL
+
+يبني تقرير استعلاماته في الكود ويفشل أحدها. انسخه من السجل والصقه هنا، وانظر أين تنتهي سلسلة قبل أوانها.
+
+## طريقة العمل
+
+1. <strong>اختر اللهجة</strong> — ‏SQL القياسية أو MySQL أو PostgreSQL أو SQLite أو MS SQL Server أو Oracle. تعامل MySQL الشرطة المائلة العكسية كرمز تهريب، ولا تفعل PostgreSQL ذلك إلا في السلاسل المكتوبة E'…'‎.
+2. <strong>الصق الاستعلام</strong> — العبارة كلها وسلاسلها بين علامات الاقتباس أصلًا. وتظهر النتيجة أثناء الكتابة.
+3. <strong>ابحث عن تنبيه</strong> — يعني تنبيه «سلسلة نصية غير مغلقة» أن عدد علامات الاقتباس غير متوازن. وتنبّه الأداة أيضًا حين لا تتطابق الأقواس.
+4. <strong>ضاعف علامة الاقتباس</strong> — اكتب `''` بدل كل `'` تنتمي إلى النص. ويختفي التنبيه حين تُغلق السلسلة في موضعها الصحيح.
+5. <strong>انسخ أو نزّل</strong> — خذ معك الاستعلام المنسّق أو المصغّر. ولا تبنِ SQL للإنتاج أبدًا من نص يكتبه المستخدمون.
+
+## أمثلة
+
+<p><strong>الإدخال:</strong> <bdi lang="en" dir="ltr" translate="no">{"INSERT INTO authors (name) VALUES ('O'Reilly');"}</bdi></p>
+
+<p><strong>الناتج:</strong> <bdi lang="en" dir="ltr" translate="no">{"Warning: an unclosed string literal. The string ends after O, and the last quote opens a new one."}</bdi></p>
+
+---
+
+<p><strong>الإدخال:</strong> <bdi lang="en" dir="ltr" translate="no">{"SELECT * FROM authors WHERE name = 'O''Reilly'"}</bdi></p>
+
+<strong>الناتج:</strong>
+
+<pre className="typedSample" lang="en" dir="ltr" translate="no">{"SELECT *\nFROM\n  authors\nWHERE\n  name = 'O''Reilly'"}</pre>
+
+---
+
+<p><strong>الإدخال:</strong> <bdi lang="en" dir="ltr" translate="no">{"SELECT * FROM t WHERE name = 'It\\'s'"}</bdi></p>
+
+<p><strong>الناتج:</strong> <bdi lang="en" dir="ltr" translate="no">{"No warning with MySQL. With PostgreSQL the string counts as unclosed, because a backslash is an ordinary character there."}</bdi></p>
+
+## الأسئلة الشائعة
+
+<details>
+<summary><strong>هل تهرّب هذه الصفحة القيمة عني؟</strong></summary>
+
+لا. تفحص وتنسّق استعلامًا لديك أصلًا. لسكربت لمرة واحدة استبدل كل ' في القيمة بـ '' في محررك. أما كود الإنتاج فيجب أن يستخدم الاستعلامات ذات المعاملات (عبارات مُحضّرة مع معاملات ربط)، فالتهريب اليدوي يؤدي عاجلًا أو آجلًا إلى حقن SQL.
+
+</details>
+
+<details>
+<summary><strong>لماذا تختلف اللهجات في التهريب؟</strong></summary>
+
+تضاعف SQL القياسية علامة الاقتباس (`''`)، وتتبعها PostgreSQL وSQLite وSQL Server وOracle. وتقبل MySQL ذلك أيضًا وتضيف التهريب بالشرطة المائلة العكسية على طريقة C، فيجب مضاعفة الشرطة المائلة العكسية في سلاسل MySQL كذلك.
+
+</details>
+
+<details>
+<summary><strong>هل تتعامل مع بايتات NUL؟</strong></summary>
+
+لا تبحث عنها. لا تسمح PostgreSQL ببايت NUL في النص، وتكتبه MySQL ‏`\\0`.
+
+</details>
+
+<details>
+<summary><strong>وماذا عن Unicode والإيموجي؟</strong></summary>
+
+تخزّن معظم قواعد البيانات الحديثة Unicode بترميز UTF-8 أصلًا. اتركها كما هي، فلا تحتاج إلى تهريب ولا يمسّها المنسّق.
+
+</details>
+
+<details>
+<summary><strong>كيف أكتب استعلامات ذات معاملات؟</strong></summary>
+
+خارج هذه الأداة: يوفر مشغّل قاعدة البيانات في لغتك واجهات لمعاملات الربط (مثل علامات `?` مع مصفوفة قيم). ويعرف المنسّق علامات مثل `?` و`$1` و`:name` و`@var` ويتركها كما هي.
+
+</details>
+
+<details>
+<summary><strong>هل تختلف معاملات استدعاء الإجراءات المخزّنة؟</strong></summary>
+
+تتبع قواعد السلاسل النصية نفسها. وتبقى معاملات الربط أفضل حيث تتوفر.
+
+</details>
+
+## نصائح
+
+- اجعل الاستعلامات ذات المعاملات هي الأصل، فالتهريب اليدوي للسكربتات التي تُستخدم مرة واحدة.
+- اختر اللهجة الصحيحة. الشرطة المائلة العكسية قبل علامة الاقتباس صحيحة في MySQL وخاطئة في سلاسل PostgreSQL القياسية.
+- للسلاسل المتعددة الأسطر استخدم رموز هروب اللهجة (`\\n` في MySQL، و`E'\\n'` في PostgreSQL) أو اكسر السطر ببساطة داخل علامتي الاقتباس.
+- عدم ظهور تنبيه هنا لا يثبت أن الاستعلام صحيح، فعلامتا اقتباس زائدتان تلغي إحداهما الأخرى. جرّبه على قاعدة اختبار قبل البيانات الحقيقية.
+- وثّق بوضوح أي SQL منشأ آليًا، فقد لا يدرك القراء أن القيم جاءت من قالب.
+
+## جرّبها الآن
+
+افتح «فاحص تهريب SQL» على <strong>[https://ztools.zaions.com/ar/sql-formatter](https://ztools.zaions.com/ar/sql-formatter)</strong> لاستخدام الأداة.
+
+[فتح الأداة ↗](https://ztools.zaions.com/ar/sql-formatter)
+
+---
+
+<small>آخر تحديث: 2026-12-27 · الكاتب: فريق ZTools · [تعديل هذه الصفحة على GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/ar/docusaurus-plugin-content-docs/current/tools/encoding/sql-encoder.mdx)</small>

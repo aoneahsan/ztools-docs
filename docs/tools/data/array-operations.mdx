@@ -10,15 +10,15 @@ keywords:
   - "compare two lists online"
   - "symmetric difference"
 last_update:
-  date: 2026-05-06
-  author: The ZTools team
+  date: 2026-12-26
+  author: "The ZTools team"
 ---
 
 import ToolCTA from '@site/src/components/ToolCTA';
 
 # Array Operations
 
-Array operations — union, intersection, difference, symmetric difference — answer common data-cleanup questions. "What emails are in list A but not list B?" → difference. "What IDs appear in both?" → intersection. "All unique values across both lists?" → union. The ZTools Array Operations tool accepts two arrays (one item per line, or comma-separated, or JSON), runs the operation in the browser, and returns the result with counts. Case-sensitive or insensitive, trim-or-not, dedupe-or-keep-duplicates — all configurable.
+Array operations — union, intersection, difference, symmetric difference — answer common data-cleanup questions. "What emails are in list A but not list B?" → difference. "What IDs appear in both?" → intersection. "All unique values across both lists?" → union. The ZTools Array Operations tool accepts two arrays (one item per line, or separated by commas, semicolons or spaces), runs the operation in the browser, and returns the result with counts. Case-sensitive or insensitive, trim-or-not, dedupe-or-keep-duplicates — all configurable.
 
 <ToolCTA href="https://ztools.zaions.com/array-operations" toolName="Array Operations" kind="browser" />
 
@@ -42,61 +42,61 @@ Old DB had 10,234 records. New DB has 10,233. Difference points to the one recor
 
 ## How it works
 
-1. **Paste list A and list B** — One item per line, comma-separated, or JSON array. Tool auto-detects format.
-2. **Pick operation** — Union (A ∪ B), Intersection (A ∩ B), Difference (A − B), Symmetric Difference (A ⊕ B = items in exactly one).
-3. **Configure matching** — Case-sensitive (default), trim whitespace, treat numbers as numbers (so "1" matches 1).
-4. **Read result** — Output list plus counts: \{input A: 1024, input B: 998, result: 76\}. Copy as plain list or JSON.
+1. <strong>Paste list A and list B</strong> — One item per line. For commas, semicolons or spaces, change "Split items by" under Advanced settings; both lists use the same setting.
+2. <strong>Pick operation</strong> — Union (A ∪ B), Intersection (A ∩ B), Difference (A − B), Symmetric Difference (A ⊕ B = items in exactly one).
+3. <strong>Configure matching</strong> — Case-sensitive by default, with the spaces around each item trimmed. Items are compared as text, so 1 and 01 are different.
+4. <strong>Read result</strong> — The output list with its count, plus how many items are in both lists, only in A and only in B. Copy it, or download it as a text file.
 
 ## Examples
 
-**Input:** A = [1,2,3,4]; B = [3,4,5,6]
+<strong>Input:</strong> A = 1, 2, 3, 4; B = 3, 4, 5, 6 (split by comma)
 
-**Output:** Union: [1,2,3,4,5,6]. Intersect: [3,4]. A−B: [1,2]. B−A: [5,6]. Symmetric: [1,2,5,6].
-
----
-
-**Input:** A = emails subscribed; B = emails bounced
-
-**Output:** A−B = clean recipients. Use this list for the next send.
+<strong>Output:</strong> Union: 1, 2, 3, 4, 5, 6. Intersection: 3, 4. Difference: 1, 2. Symmetric: 1, 2, 5, 6.
 
 ---
 
-**Input:** Case-insensitive intersection of "Alice" and "alice"
+<strong>Input:</strong> A = emails subscribed; B = emails bounced
 
-**Output:** [Alice] (or [alice] — picks first occurrence). Without case-insensitive matching, the result would be empty.
+<strong>Output:</strong> A−B = clean recipients. Use this list for the next send.
+
+---
+
+<strong>Input:</strong> Case-insensitive intersection of "Alice" and "alice"
+
+<strong>Output:</strong> Alice, spelled as in list A. With "Case sensitive" on, the result would be empty.
 
 ## Frequently asked questions
 
 <details>
-<summary>**How big can the lists be?**</summary>
+<summary><strong>How big can the lists be?</strong></summary>
 
-Browser memory is the limit — 1 million items per side works fine in modern browsers. The Set data structure makes operations O(n).
-
-</details>
-
-<details>
-<summary>**Does order of inputs matter?**</summary>
-
-Union and intersection: no. Difference: yes — A−B differs from B−A.
+There is no set limit. Each item is looked at once, so the time grows in step with the lists, and your device's memory is the ceiling.
 
 </details>
 
 <details>
-<summary>**What about duplicates within a list?**</summary>
+<summary><strong>Does order of inputs matter?</strong></summary>
 
-By default, treated as a set (deduplicated). Toggle "preserve duplicates" if you need multiset semantics (e.g. counting).
-
-</details>
-
-<details>
-<summary>**Does it support objects?**</summary>
-
-Primitive comparison only — strings, numbers, booleans. For objects, key on a stable property (id) and operate on that array.
+For difference, yes: A − B is not the same as B − A. To get B − A, swap the two lists. For the other operations, only the order of the result changes.
 
 </details>
 
 <details>
-<summary>**Privacy?**</summary>
+<summary><strong>What about duplicates within a list?</strong></summary>
+
+By default each value appears once in the result. Turn off "Unique results" and every copy is kept, so a union then holds all the items of both lists.
+
+</details>
+
+<details>
+<summary><strong>Does it support objects?</strong></summary>
+
+No. Every item is compared as a piece of text. For objects, take out one stable field, such as the id, and compare those lists.
+
+</details>
+
+<details>
+<summary><strong>Privacy?</strong></summary>
 
 All processing in the browser. Emails / IDs / customer data never leave your device.
 
@@ -104,17 +104,17 @@ All processing in the browser. Emails / IDs / customer data never leave your dev
 
 ## Tips
 
-- For very large lists, paste as JSON arrays — faster than line-splitting in the browser.
-- Trim whitespace by default — accidental trailing spaces are the #1 cause of "items don't match".
-- For approximate matching (fuzzy), use a fuzzy-search tool first to canonicalise, then array-op the cleaned lists.
-- Combine with the Find Duplicate Items tool when you need duplicates inside a single list, not across two.
+- Copy a column from a spreadsheet and paste it straight in: it arrives as one item per line, which is the default.
+- Leave "Trim whitespace" on. Spaces at the end of a line are a common reason why items don't match.
+- Only exact matches count. Fix spelling variants such as "Acme Ltd" and "Acme Limited" before you compare.
+- Combine with the Find Duplicate List Items tool when you need duplicates inside a single list, not across two.
 
 ## Try it now
 
-Open Array Operations at **[https://ztools.zaions.com/array-operations](https://ztools.zaions.com/array-operations)** to use the tool.
+Open Array Operations at <strong>[https://ztools.zaions.com/array-operations](https://ztools.zaions.com/array-operations)</strong> to use the tool.
 
 [Open the tool ↗](https://ztools.zaions.com/array-operations)
 
 ---
 
-*Last updated: 2026-05-06 · Author: The ZTools team · [Edit this page on GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/docs/tools/data/array-operations.mdx)*
+<small>Last updated: 2026-12-26 · Author: The ZTools team · [Edit this page on GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/docs/tools/data/array-operations.mdx)</small>

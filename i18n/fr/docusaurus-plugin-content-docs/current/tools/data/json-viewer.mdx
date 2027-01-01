@@ -1,0 +1,131 @@
+---
+id: json-viewer
+title: "Visionneuse JSON : arbre à replier, recherche, copie du chemin"
+description: "Affichez, dépliez, repliez et fouillez du JSON sous forme d’arbre. Cliquez sur une clé ou une valeur pour voir son chemin, comme $.data.users[3], et copiez-le."
+sidebar_label: "Visionneuse JSON"
+keywords:
+  - "json viewer online"
+  - "json tree viewer"
+  - "view json file"
+  - "json explorer"
+  - "json browser"
+last_update:
+  date: 2026-12-27
+  author: "L’équipe ZTools"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# Visionneuse JSON
+
+Une visionneuse JSON montre le JSON sous forme d’arbre : objets et tableaux s’ouvrent et se referment, les valeurs sont colorées selon leur type, les tableaux indiquent leur nombre d’éléments, et la recherche marque les clés et les valeurs trouvées. Là où un éditeur de code affiche tout, elle cache les branches voisines, pour que vous restiez sur une seule partie d’un objet profond. La Visionneuse JSON de ZTools fonctionne dans le navigateur. Collez votre JSON, dépliez ou repliez tout d’un coup, cherchez dans les clés et les valeurs, et cliquez sur n’importe quel nœud pour voir et copier son chemin, comme $.data.users[3]. La vue « Brut » donne les mêmes données en texte mis en forme. Utile pour déboguer une réponse d’API, parcourir un export de configuration ou explorer le schéma d’un tiers sans écrire de code.
+
+<ToolCTA href="https://ztools.zaions.com/json-viewer" toolName="Visionneuse JSON" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"Quelle taille de fichier accepte-t-elle ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Aucune limite n’est fixée ; c’est la mémoire de votre appareil qui décide. Une liste de plus de 500 entrées montre les 500 premières dans l’arbre, plus toute entrée suivante qui correspond à la recherche, et la vue « Brut » montre tout. Pour un très gros fichier, prenez jq en ligne de commande.\"}},{\"@type\":\"Question\",\"name\":\"Mes données sont-elles envoyées quelque part ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Non. L’analyse et l’affichage se font dans votre navigateur. Les données ne quittent jamais votre appareil.\"}},{\"@type\":\"Question\",\"name\":\"Accepte-t-elle JSON5 ou JSONC (avec commentaires) ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"JSON strict seulement : commentaires et virgules finales font échouer l’analyse. Passez d’abord par un outil qui comprend JSON5.\"}},{\"@type\":\"Question\",\"name\":\"Puis-je modifier le JSON ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Oui, dans le champ d’entrée : l’arbre se met à jour pendant la frappe. L’arbre lui-même est en lecture seule. Pour remettre le texte en forme, prenez le Formateur JSON.\"}},{\"@type\":\"Question\",\"name\":\"Quelle différence avec un formateur JSON ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Le formateur met le texte en forme. La visionneuse en fait un arbre où l’on se déplace en cliquant. Mêmes données, deux écrans pour deux besoins.\"}},{\"@type\":\"Question\",\"name\":\"Puis-je partager l’URL d’un arbre ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Non, le JSON collé reste local. Pour partager, prenez un Gist ou l’outil de revue de code de votre équipe.\"}}]}"}</script>
+</head>
+
+## Cas d’utilisation
+
+### Déboguer une réponse d’API
+
+Postman ou curl vous renvoie 200 Ko de JSON. Collez-le dans l’arbre : en quelques secondes, vous voyez quels champs manquent ou valent null, bien plus vite qu’en faisant défiler le texte brut.
+
+### Parcourir des fichiers de configuration
+
+package.json, composer.json, réglages exportés d’une application : tous finissent en arbres très imbriqués. Repliez les sections inutiles et restez sur celle que vous vérifiez.
+
+### Inspecter le schéma d’un tiers
+
+Les résultats OpenAPI, JSON Schema ou d’introspection GraphQL sont énormes. Repliez tout, puis dépliez ce qui vous intéresse : un bloc de 5 Mo devient lisible.
+
+### Comparer deux réponses à l’œil
+
+Ouvrez deux onglets côte à côte, dépliez le même chemin dans chacun, et le champ manquant se voit aussitôt.
+
+## Comment ça marche
+
+1. <strong>Collez le JSON</strong> : Collez le texte, ou pressez « Exemple ». L’outil l’analyse avec le JSON.parse du navigateur. Un JSON non valide affiche l’erreur, avec sa ligne et sa colonne, et souvent une piste pour la corriger.
+2. <strong>L’arbre s’affiche</strong> : Objets et tableaux portent un badge qui compte leurs clés ou leurs éléments. Les valeurs sont colorées selon leur type (chaîne, nombre, booléen, null). Les longs nombres entiers gardent tous leurs chiffres.
+3. <strong>Dépliez ou repliez</strong> : Cliquez sur la flèche d’un nœud pour l’ouvrir ou le fermer, ou pressez « Tout déplier » et « Tout replier ». Au-delà de 4 000 nœuds, un document s’ouvre avec ses parties imbriquées fermées.
+4. <strong>Cherchez et copiez</strong> : Le champ de recherche marque les clés et les valeurs trouvées, et ouvre les branches qui les contiennent. Cliquez sur un nœud pour voir son chemin, puis pressez « Copier le chemin ».
+
+## Exemples
+
+<p><strong>Saisie :</strong> <bdi lang="en" dir="ltr" translate="no">{"{\"users\":[{\"id\":1,\"name\":\"Alice\"},{\"id\":2,\"name\":\"Bob\"}]}"}</bdi></p>
+
+<p><strong>Résultat :</strong> <bdi lang="en" dir="ltr" translate="no">{"A tree with \"users\" (2 items), then 0 and 1, each with an \"id\" and a \"name\". Click the arrow beside \"users\" to close the whole array."}</bdi></p>
+
+---
+
+<p><strong>Saisie :</strong> <bdi lang="en" dir="ltr" translate="no">{"Search \"Alice\""}</bdi></p>
+
+<p><strong>Résultat :</strong> <bdi lang="en" dir="ltr" translate="no">{"One match, marked at users → 0 → name. Click it, and \"Copy path\" gives $.users[0].name."}</bdi></p>
+
+---
+
+<p><strong>Saisie :</strong> <bdi lang="en" dir="ltr" translate="no">{"{\"a\":1,}"}</bdi></p>
+
+<p><strong>Résultat :</strong> <bdi lang="en" dir="ltr" translate="no">{"An error at line 1, column 8, with a hint: JSON does not allow a trailing comma before \"}\"."}</bdi></p>
+
+## Questions fréquentes
+
+<details>
+<summary><strong>Quelle taille de fichier accepte-t-elle ?</strong></summary>
+
+Aucune limite n’est fixée ; c’est la mémoire de votre appareil qui décide. Une liste de plus de 500 entrées montre les 500 premières dans l’arbre, plus toute entrée suivante qui correspond à la recherche, et la vue « Brut » montre tout. Pour un très gros fichier, prenez jq en ligne de commande.
+
+</details>
+
+<details>
+<summary><strong>Mes données sont-elles envoyées quelque part ?</strong></summary>
+
+Non. L’analyse et l’affichage se font dans votre navigateur. Les données ne quittent jamais votre appareil.
+
+</details>
+
+<details>
+<summary><strong>Accepte-t-elle JSON5 ou JSONC (avec commentaires) ?</strong></summary>
+
+JSON strict seulement : commentaires et virgules finales font échouer l’analyse. Passez d’abord par un outil qui comprend JSON5.
+
+</details>
+
+<details>
+<summary><strong>Puis-je modifier le JSON ?</strong></summary>
+
+Oui, dans le champ d’entrée : l’arbre se met à jour pendant la frappe. L’arbre lui-même est en lecture seule. Pour remettre le texte en forme, prenez le Formateur JSON.
+
+</details>
+
+<details>
+<summary><strong>Quelle différence avec un formateur JSON ?</strong></summary>
+
+Le formateur met le texte en forme. La visionneuse en fait un arbre où l’on se déplace en cliquant. Mêmes données, deux écrans pour deux besoins.
+
+</details>
+
+<details>
+<summary><strong>Puis-je partager l’URL d’un arbre ?</strong></summary>
+
+Non, le JSON collé reste local. Pour partager, prenez un Gist ou l’outil de revue de code de votre équipe.
+
+</details>
+
+## Astuces
+
+- Commencez par tout replier, puis ouvrez niveau par niveau. C’est mieux que de parcourir 10 000 lignes de texte brut.
+- Servez-vous de « Copier le chemin » pour écrire vos scripts de test ou vos requêtes jq : pas de faute de frappe dans un long chemin. Pour jq, retirez le $ du début.
+- Pour comparer deux réponses, ouvrez deux onglets et dépliez les mêmes chemins : les différences ressortent.
+- Pour survoler un tableau d’objets, pressez « Tout replier », puis ouvrez la racine et le tableau. Chaque élément reste fermé et montre son nombre de clés.
+
+## Essayer maintenant
+
+Ouvrez Visionneuse JSON sur <strong>[https://ztools.zaions.com/fr/json-viewer](https://ztools.zaions.com/fr/json-viewer)</strong> pour utiliser l’outil.
+
+[Ouvrir l’outil ↗](https://ztools.zaions.com/fr/json-viewer)
+
+---
+
+<small>Dernière mise à jour : 2026-12-27 · Auteur : L’équipe ZTools · [Modifier cette page sur GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/fr/docusaurus-plugin-content-docs/current/tools/data/json-viewer.mdx)</small>

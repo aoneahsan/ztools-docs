@@ -1,0 +1,129 @@
+---
+id: ip-lookup
+title: "Consulta de IP — localização, provedor, ASN e fuso horário"
+description: "Consulte qualquer endereço IPv4 ou IPv6 — localização aproximada, provedor, ASN e fuso horário. Mostra também seu próprio IP público. Útil ao ler logs."
+sidebar_label: "Consulta de IP"
+keywords:
+  - "ip lookup"
+  - "ip address lookup"
+  - "ip geolocation"
+  - "whois ip"
+  - "ip checker"
+  - "find my ip"
+  - "asn lookup"
+  - "free ip tool"
+last_update:
+  date: 2026-12-26
+  author: "Equipe do ZTools"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# Consulta de IP
+
+Uma consulta de endereço IP mostra o que está registrado publicamente sobre um endereço IPv4 ou IPv6: localização aproximada (país, região, cidade), o provedor de internet (ISP), o Número de Sistema Autônomo (ASN) e a organização, o fuso horário com a hora local e a moeda. A Consulta de IP do ZTools obtém isso do ipwho.is, um serviço público, então o endereço que você consulta é enviado para lá. Ela consulta seu próprio IP público assim que a página abre.
+
+<ToolCTA href="https://ztools.zaions.com/ip-lookup" toolName="Consulta de IP" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"A geolocalização por IP é precisa?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"O país costuma estar certo, a região nem tanto, e a cidade é um palpite, sobretudo em endereços de celular, VPN e proxy. A localização vem de como o endereço é registrado e usado, não do aparelho. Nunca a trate como o endereço residencial de alguém.\"}},{\"@type\":\"Question\",\"name\":\"O que é um ASN?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Um Número de Sistema Autônomo — um identificador único no mundo (1-65.535 nos antigos, até ~4 bilhões no ASN32) de uma operadora de rede. Cada ASN tem um conjunto de faixas de IP e troca informações de roteamento por BGP.\"}},{\"@type\":\"Question\",\"name\":\"Posso consultar meu próprio IP?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Sim — é a primeira coisa que você vê quando a página abre. Depois de consultar outro endereço, clique em “Meu IP” para voltar a ele. O endereço que aparece é o IP público da sua rede, não o endereço da sua rede local.\"}},{\"@type\":\"Question\",\"name\":\"Por que vejo resultados diferentes em outras ferramentas?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Provedores diferentes usam bancos de dados de geolocalização diferentes (MaxMind, IP2Location, ipinfo etc.), atualizados em ritmos diferentes. Esta ferramenta mostra o que o ipwho.is diz, então compare com outro serviço antes de uma decisão importante.\"}},{\"@type\":\"Question\",\"name\":\"Funciona com IPv6?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Sim — aceita consultas de IPv4 e de IPv6. A localização de um endereço IPv6 costuma ser menos exata, porque menos desses endereços foram mapeados.\"}},{\"@type\":\"Question\",\"name\":\"A consulta fica registrada?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Não a guardamos nos nossos servidores. O ipwho.is recebe o endereço que você consulta e pode registrá-lo. Seu navegador guarda as últimas 10 consultas, que Limpar histórico remove. Se mais ninguém pode ver o endereço, use um banco de dados no seu próprio computador, como o MaxMind GeoLite2.\"}}]}"}</script>
+</head>
+
+## Casos de uso
+
+### Diagnosticar por que um usuário diz que o acesso vem do país errado
+
+Um usuário vê avisos de “acesso de local suspeito”? Consulte o IP dele — se ele aparecer em outro país (VPN, proxy, rota da operadora de celular), você sabe o motivo e pode perguntar a ele antes de mudar suas regras antifraude.
+
+### Identificar qual provedor de nuvem hospeda um serviço concorrente
+
+Consulte o IP por trás do domínio de um concorrente (combine com nossa Consulta de DNS). O campo de ASN/Organização diz a que rede o endereço pertence, como Amazon ou Cloudflare. Se for a Cloudflare ou outra CDN, a hospedagem real fica escondida atrás dela.
+
+### Montar uma lista de permissões no servidor para acesso só do escritório ou da VPN
+
+Consulte o IP público do seu escritório (ou o IP de saída da VPN) e acrescente-o à lista de permissões da sua aplicação. O resultado informa o provedor e o ASN, então dá para ver que é a conexão certa e não a do seu celular.
+
+### Rastrear a origem de tráfego suspeito
+
+Seus logs mostram requisições repetidas de um endereço. Consulte-o, veja se pertence a um provedor residencial ou a uma empresa de hospedagem e decida se vai bloquear na borda.
+
+## Como funciona
+
+1. <strong>Digite um endereço IP (ou clique em “Meu IP”)</strong> — Aceita IPv4 (por exemplo, 8.8.8.8) e IPv6 (por exemplo, 2001:4860:4860::8888). “Meu IP” consulta seu próprio endereço, e deixar a caixa vazia faz o mesmo.
+2. <strong>Clique em Consultar</strong> — Seu navegador pergunta diretamente ao ipwho.is. Esse serviço vê o endereço que você consulta e, como qualquer site, o seu próprio IP. Suas últimas 10 consultas ficam no navegador até você limpá-las.
+3. <strong>Confira a localização</strong> — País, região, cidade, código postal, latitude e longitude, com um link para um mapa. O país costuma estar certo; a cidade pode estar bem longe, sobretudo em endereços de celular e VPN.
+4. <strong>Confira o provedor e o ASN</strong> — O ASN é um número que identifica a operadora da rede no mundo todo. Quando o ipwho.is envia sinais de alerta, como VPN, proxy, Tor ou hospedagem, eles também aparecem. Trate-os como indícios, não como prova.
+5. <strong>Copie ou baixe o resultado</strong> — Abra “Dados brutos e exportação” para ver o resultado completo em JSON, pronto para copiar ou baixar para um script ou um relatório de erro.
+
+## Exemplos
+
+<p><strong>Entrada:</strong> <bdi lang="en" dir="ltr" translate="no">{"8.8.8.8"}</bdi></p>
+
+<p><strong>Saída:</strong> <bdi lang="en" dir="ltr" translate="no">{"Google LLC (AS15169), Mountain View, California, United States, with the coordinates, timezone and local time there."}</bdi></p>
+
+---
+
+<p><strong>Entrada:</strong> <bdi lang="en" dir="ltr" translate="no">{"2001:4860:4860::8888"}</bdi></p>
+
+<p><strong>Saída:</strong> <bdi lang="en" dir="ltr" translate="no">{"Google again (AS15169). This is the IPv6 address of Google Public DNS."}</bdi></p>
+
+## Perguntas frequentes
+
+<details>
+<summary><strong>A geolocalização por IP é precisa?</strong></summary>
+
+O país costuma estar certo, a região nem tanto, e a cidade é um palpite, sobretudo em endereços de celular, VPN e proxy. A localização vem de como o endereço é registrado e usado, não do aparelho. Nunca a trate como o endereço residencial de alguém.
+
+</details>
+
+<details>
+<summary><strong>O que é um ASN?</strong></summary>
+
+Um Número de Sistema Autônomo — um identificador único no mundo (1-65.535 nos antigos, até ~4 bilhões no ASN32) de uma operadora de rede. Cada ASN tem um conjunto de faixas de IP e troca informações de roteamento por BGP.
+
+</details>
+
+<details>
+<summary><strong>Posso consultar meu próprio IP?</strong></summary>
+
+Sim — é a primeira coisa que você vê quando a página abre. Depois de consultar outro endereço, clique em “Meu IP” para voltar a ele. O endereço que aparece é o IP público da sua rede, não o endereço da sua rede local.
+
+</details>
+
+<details>
+<summary><strong>Por que vejo resultados diferentes em outras ferramentas?</strong></summary>
+
+Provedores diferentes usam bancos de dados de geolocalização diferentes (MaxMind, IP2Location, ipinfo etc.), atualizados em ritmos diferentes. Esta ferramenta mostra o que o ipwho.is diz, então compare com outro serviço antes de uma decisão importante.
+
+</details>
+
+<details>
+<summary><strong>Funciona com IPv6?</strong></summary>
+
+Sim — aceita consultas de IPv4 e de IPv6. A localização de um endereço IPv6 costuma ser menos exata, porque menos desses endereços foram mapeados.
+
+</details>
+
+<details>
+<summary><strong>A consulta fica registrada?</strong></summary>
+
+Não a guardamos nos nossos servidores. O ipwho.is recebe o endereço que você consulta e pode registrá-lo. Seu navegador guarda as últimas 10 consultas, que Limpar histórico remove. Se mais ninguém pode ver o endereço, use um banco de dados no seu próprio computador, como o MaxMind GeoLite2.
+
+</details>
+
+## Dicas
+
+- Confira em pelo menos dois bancos de dados antes de decisões importantes (fraude, bloqueio, cobrança).
+- Em tráfego de celular, espere pouca precisão no nível da cidade — IPs agregados pela operadora cobrem regiões metropolitanas inteiras.
+- Para verificar um visitante que diz ser o Googlebot, compare o endereço com as faixas de IP que o Google publica. O ASN sozinho não é prova, porque clientes do Google Cloud também usam endereços do Google.
+- Para acesso a servidores, permita um endereço fixo do escritório ou da VPN, não um ASN inteiro. Um ASN deixa entrar todos os clientes daquela rede.
+
+## Testar agora
+
+Abra Consulta de IP em <strong>[https://ztools.zaions.com/pt-BR/ip-lookup](https://ztools.zaions.com/pt-BR/ip-lookup)</strong> para usar a ferramenta.
+
+[Abrir a ferramenta ↗](https://ztools.zaions.com/pt-BR/ip-lookup)
+
+---
+
+<small>Última atualização: 2026-12-26 · Autoria: Equipe do ZTools · [Editar esta página no GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/pt-BR/docusaurus-plugin-content-docs/current/tools/utility/ip-lookup.mdx)</small>

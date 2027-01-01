@@ -1,0 +1,126 @@
+---
+id: unix-timestamp
+title: "Unix 时间戳转换器：时间戳与日期互转"
+description: "把 Unix 时间戳转换为日期，也能反向转换。自动分辨秒和毫秒，显示当地时间、UTC、ISO 8601 和相对时间。"
+sidebar_label: "Unix 时间戳转换器"
+keywords:
+  - "unix timestamp converter"
+  - "epoch converter"
+  - "unix time"
+  - "epoch to date"
+  - "date to epoch"
+  - "iso 8601"
+  - "free epoch converter"
+last_update:
+  date: 2026-12-27
+  author: "ZTools 团队"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# Unix 时间戳转换器
+
+Unix 时间戳转换器在 Unix 时间戳（自 1970-01-01 00:00 UTC 起的整数秒数）与看得懂的日期时间之间转换，单位可以是秒，也可以是毫秒（JavaScript 的惯例）。ZTools Unix 时间戳转换器同时显示 UTC 和当地时间，根据位数判断你粘贴的是秒、毫秒、微秒还是纳秒，接受 1970 年以前日期的负值，并给出 ISO 8601 形式和相对时间（“3 小时前”“2 天后”）。顶部的实时时钟显示当前 Unix 时间。
+
+<ToolCTA href="https://ztools.zaions.com/unix-timestamp" toolName="Unix 时间戳转换器" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"“Unix 时间”和“纪元”是什么？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Unix 时间是自 1970-01-01 00:00:00 UTC 起的秒数，不计闰秒。它是 Unix、Linux、macOS 和大多数服务器系统的标准机器时间戳。“纪元”就是 1970 年的那个起点。\"}},{\"@type\":\"Question\",\"name\":\"为什么有些时间戳是 10 位，有些是 13 位？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"10 位 = 秒（Unix 惯例，大多数语言使用）。13 位 = 毫秒（JavaScript Date.now() 的惯例）。16 位 = 微秒（Python time.time_ns() / 1000）。19 位 = 纳秒。转换器会自动分辨；后两种的日期精确显示到毫秒。\"}},{\"@type\":\"Question\",\"name\":\"什么是“2038 年问题”？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"32 位有符号整数最大为 2,147,483,647 秒，也就是 2038-01-19。用 32 位整数存储 Unix 时间的旧系统到那时会溢出。大多数现代系统使用 64 位整数，约 2920 亿年内都不会溢出。\"}},{\"@type\":\"Question\",\"name\":\"Unix 时间包含闰秒吗？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"不包含。每个 Unix 日都恰好是 86,400 秒，闰秒没有自己的编号。所以 Unix 时间并不是 SI 秒数的完美计数，它落后的正是 1972 年以来增加的闰秒。对大多数应用来说，这没有影响。\"}},{\"@type\":\"Question\",\"name\":\"怎样在不同时区之间转换？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"按定义，Unix 时间始终是 UTC。转换器总会显示你的当地时间和 UTC。在“高级设置”中，可以再从 12 个时区中选一个，例如洛杉矶、伦敦、卡拉奇或东京，日期选择器也会随之使用该时区。\"}}]}"}</script>
+</head>
+
+## 适用场景
+
+### 调试带时间戳的 API 响应
+
+API 返回“createdAt: 1715000000”。转换为“2024-05-06 12:53:20 UTC”，就能与你的日志对照。
+
+### 查看数据库日志记录
+
+数据库为了便于移植，把时间存为 Unix 时间戳。排查事故时，把具体某条日志转换为当地时间。
+
+### 设置 cron 任务和定时事件
+
+“下周一 UTC 上午 9 点的时间戳是多少？”在“高级设置”中把时区设为 UTC，选好日期和时间，再复制秒数。
+
+### 核实令牌是否过期
+
+JWT 和 OAuth 令牌常以 Unix 时间戳表示过期时间。粘贴“exp”的值，如果“相对时间”一行写着“前”，说明令牌已经过期。
+
+## 工作原理
+
+1. <strong>选择转换方向</strong>：时间戳 → 日期，或日期 → 时间戳。两者在页面上各有自己的框，可以同时使用。
+2. <strong>输入时间戳或日期</strong>：时间戳：不超过 12 位的整数按秒读取，13 或 14 位按毫秒，15 到 17 位按微秒，更长的按纳秒。如果判断错了，请在“高级设置”中指定单位。日期：使用日期和时间选择器，或点击“现在”。
+3. <strong>同时查看 UTC 和当地时间</strong>：两者上下排列。UTC 用于服务器时间戳和数据库存储，当地时间让你知道“对我来说是几点”。
+4. <strong>使用其他几行</strong>：ISO 8601、秒、毫秒和相对时间各有复制按钮。在“高级设置”中可以添加第二个时区，或自定义输出格式，例如 YYYY/MM/DD hh:mm A。
+
+## 示例
+
+<p><strong>输入：</strong> <bdi lang="en" dir="ltr" translate="no">{"1714900000 (seconds)"}</bdi></p>
+
+<p><strong>输出：</strong> <bdi lang="en" dir="ltr" translate="no">{"2024-05-05 09:06:40 UTC | Sun, May 5, 2024 · 5:06:40 AM (local time in New York)"}</bdi></p>
+
+---
+
+<p><strong>输入：</strong> <bdi lang="en" dir="ltr" translate="no">{"2026-05-05, 00:00:00, timezone set to UTC"}</bdi></p>
+
+<p><strong>输出：</strong> <bdi lang="en" dir="ltr" translate="no">{"1777939200 (seconds since epoch)"}</bdi></p>
+
+---
+
+<p><strong>输入：</strong> <bdi lang="en" dir="ltr" translate="no">{"0 (epoch)"}</bdi></p>
+
+<p><strong>输出：</strong> <bdi lang="en" dir="ltr" translate="no">{"1970-01-01 00:00:00 UTC — the start of Unix time, also called \"the epoch\"."}</bdi></p>
+
+## 常见问题
+
+<details>
+<summary><strong>“Unix 时间”和“纪元”是什么？</strong></summary>
+
+Unix 时间是自 1970-01-01 00:00:00 UTC 起的秒数，不计闰秒。它是 Unix、Linux、macOS 和大多数服务器系统的标准机器时间戳。“纪元”就是 1970 年的那个起点。
+
+</details>
+
+<details>
+<summary><strong>为什么有些时间戳是 10 位，有些是 13 位？</strong></summary>
+
+10 位 = 秒（Unix 惯例，大多数语言使用）。13 位 = 毫秒（JavaScript Date.now() 的惯例）。16 位 = 微秒（Python time.time_ns() / 1000）。19 位 = 纳秒。转换器会自动分辨；后两种的日期精确显示到毫秒。
+
+</details>
+
+<details>
+<summary><strong>什么是“2038 年问题”？</strong></summary>
+
+32 位有符号整数最大为 2,147,483,647 秒，也就是 2038-01-19。用 32 位整数存储 Unix 时间的旧系统到那时会溢出。大多数现代系统使用 64 位整数，约 2920 亿年内都不会溢出。
+
+</details>
+
+<details>
+<summary><strong>Unix 时间包含闰秒吗？</strong></summary>
+
+不包含。每个 Unix 日都恰好是 86,400 秒，闰秒没有自己的编号。所以 Unix 时间并不是 SI 秒数的完美计数，它落后的正是 1972 年以来增加的闰秒。对大多数应用来说，这没有影响。
+
+</details>
+
+<details>
+<summary><strong>怎样在不同时区之间转换？</strong></summary>
+
+按定义，Unix 时间始终是 UTC。转换器总会显示你的当地时间和 UTC。在“高级设置”中，可以再从 12 个时区中选一个，例如洛杉矶、伦敦、卡拉奇或东京，日期选择器也会随之使用该时区。
+
+</details>
+
+## 技巧
+
+- 始终以 UTC 存储和交换 Unix 时间，只在显示时才转换为当地时间。
+- 在数据库中，优先存储 Unix 时间戳（或 ISO 8601），不要存储随地区变化的日期字符串。
+- 许多 API 返回毫秒（JavaScript 惯例）；如果你的库需要秒，请除以 1000。
+- 要给人看时，ISO 8601（“2026-05-05T12:34:56Z”）是各种程序最普遍能解析的格式。
+
+## 立即试用
+
+前往 <strong>[https://ztools.zaions.com/zh-Hans/unix-timestamp](https://ztools.zaions.com/zh-Hans/unix-timestamp)</strong> 打开并使用“Unix 时间戳转换器”。
+
+[打开工具 ↗](https://ztools.zaions.com/zh-Hans/unix-timestamp)
+
+---
+
+<small>最近更新：2026-12-27 · 作者：ZTools 团队 · [在 GitHub 上编辑此页](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/zh-Hans/docusaurus-plugin-content-docs/current/tools/conversion/unix-timestamp.mdx)</small>

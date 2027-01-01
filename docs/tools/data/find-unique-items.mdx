@@ -1,7 +1,7 @@
 ---
 id: find-unique-items
 title: "Find Unique Items in List — Online Free Tool"
-description: "Extract items that appear exactly once in your list. Find one-offs, anomalies, singletons. Anything that shows up twice is left out of the result."
+description: "Find the items that appear exactly once in a list, or keep one copy of each. Add counts, ignore case, and sort by how often each item appears."
 sidebar_label: "Find Unique List Items"
 keywords:
   - "find unique items online"
@@ -10,15 +10,15 @@ keywords:
   - "extract unique entries"
   - "one-time items finder"
 last_update:
-  date: 2026-05-06
-  author: The ZTools team
+  date: 2026-12-26
+  author: "The ZTools team"
 ---
 
 import ToolCTA from '@site/src/components/ToolCTA';
 
 # Find Unique List Items
 
-Finding unique items means returning the items that appear exactly once in the input — the opposite of finding duplicates. If a list has 1000 entries and 950 are duplicates of something, "unique items" returns the 50 singletons. This is different from deduplication, which keeps one of every distinct value. Use cases: spotting one-time events in a log, isolating outliers in a dataset, finding rare values for analysis. The ZTools Find Unique Items tool counts occurrences in O(n) using a hash map and returns only items with count = 1.
+"Unique" can mean two things. One is the list without its repeats: one copy of each item. The other is only the items that appear exactly once, like the single odd entry in a long log. The ZTools Find Unique List Items tool does both. It starts with one of each. Choose "Only items that appear once" under Advanced settings to get the one-offs, or "Only duplicates" to get the opposite. Use it to spot one-time events in a log, isolate outliers in a dataset, or find rare values. Your browser does the counting as you type.
 
 <ToolCTA href="https://ztools.zaions.com/find-unique-items" toolName="Find Unique List Items" kind="browser" />
 
@@ -38,65 +38,65 @@ Most write-ins repeat common answers. The unique write-ins are the ones to read 
 
 ### Audit a migration
 
-After a CSV import, the IDs that appear in the source but not the destination (and vice versa) tell you what failed.
+Paste the source IDs and the imported IDs into one list. If neither side has repeats of its own, the IDs that appear only once are missing from one side.
 
 ## How it works
 
-1. **Paste list** — One item per line. Tool counts occurrences in a hash map (Map in JS).
-2. **Filter to count = 1** — Walk the map, keep only items with frequency = 1. Output the keys preserving original order.
-3. **Configure matching** — Case-sensitive / insensitive, whitespace trim, numeric coercion. Same options as dedupe.
-4. **Copy result** — Output uniques + count summary: \{input: 1000, distinct: 425, unique once: 50\}.
+1. <strong>Paste list</strong> — One item per line. For commas, semicolons or spaces, change "Items separated by" under Advanced settings.
+2. <strong>Choose what to show</strong> — "Unique items" keeps one of each and is the default. "Only items that appear once" keeps the one-offs. "Only duplicates" keeps what appears two or more times.
+3. <strong>Configure matching</strong> — Case-sensitive or ignore case. Spaces around items are trimmed and blank lines are skipped, unless you turn that off.
+4. <strong>Copy result</strong> — Copy the list or download it as a text file. The badges show the total, the unique items and the duplicates removed.
 
 ## Examples
 
-**Input:** [apple, banana, apple, cherry, banana, date]
+<strong>Input:</strong> [apple, banana, apple, cherry, banana, date]
 
-**Output:** Unique items: [cherry, date]. Each appears exactly once.
-
----
-
-**Input:** Logs with 10,000 lines and 9,800 duplicates
-
-**Output:** Unique items: 200 lines that fired only once. Often the most informative.
+<strong>Output:</strong> Only items that appear once: cherry, date. Unique items: apple, banana, cherry, date.
 
 ---
 
-**Input:** Case-insensitive: ["Alice","alice","Bob"]
+<strong>Input:</strong> A 10,000-line log where 200 lines appear once
 
-**Output:** With case-insensitive: alice appears 2x, Bob 1x → unique: [Bob]. Without: all three are distinct strings, all appear once → unique: all three.
+<strong>Output:</strong> Only items that appear once: those 200 lines. They are often the most informative.
+
+---
+
+<strong>Input:</strong> Alice, alice, Bob
+
+<strong>Output:</strong> Only items that appear once, with case ignored: Bob. Case-sensitive: all three, because Alice and alice then count as different.
 
 ## Frequently asked questions
 
 <details>
-<summary>**How is this different from dedupe?**</summary>
+<summary><strong>How is this different from dedupe?</strong></summary>
 
-Dedupe returns one of each distinct value (apple appears 3x → output keeps one apple). Unique returns only items with frequency 1 (apple appears 3x → output drops apple entirely).
-
-</details>
-
-<details>
-<summary>**What does "find unique" mean exactly?**</summary>
-
-Items with count exactly 1. Items with count 0 don't exist; items with count ≥ 2 are duplicates and excluded.
+Dedupe keeps one of each value: apple three times becomes one apple. Here that is the default, "Unique items". With "Only items that appear once", apple is dropped entirely.
 
 </details>
 
 <details>
-<summary>**Can I see the full frequency table?**</summary>
+<summary><strong>What does "find unique" mean exactly?</strong></summary>
 
-Toggle "show frequencies" — output becomes a table of (item, count) pairs sorted by count. Useful for triage.
-
-</details>
-
-<details>
-<summary>**How big a list?**</summary>
-
-O(n) hash-map walk. Million-line inputs work in seconds.
+It can mean either, so the tool has a setting for it. "Unique items" is one of each value. "Only items that appear once" is the values with a count of exactly 1.
 
 </details>
 
 <details>
-<summary>**Privacy?**</summary>
+<summary><strong>Can I see the full frequency table?</strong></summary>
+
+Turn on "Append occurrence count" and each item shows its count, like apple (×3). Sort by "Most frequent first" to see the common ones at the top.
+
+</details>
+
+<details>
+<summary><strong>How big a list?</strong></summary>
+
+There is no set limit. Each item is looked at once, so the time grows in step with the list, and your device's memory is the ceiling.
+
+</details>
+
+<details>
+<summary><strong>Privacy?</strong></summary>
 
 All client-side. No upload.
 
@@ -104,17 +104,17 @@ All client-side. No upload.
 
 ## Tips
 
-- Combine with sort to produce a sorted list of uniques — easier scanning.
-- Toggle case-insensitive when working with names or emails — "Alice" and "alice" should usually be one entity.
-- For the inverse (only items that repeat), use the Find Duplicate Items tool.
-- Frequency view is the secret weapon — a table of (item, count) sorted descending tells you both the most-common and the rarest items at a glance.
+- Set "Sort result" to alphabetical to get a list that is easier to scan.
+- Choose "Ignore case" for names and emails — "Alice" and "alice" should usually be one entity.
+- For the inverse (only items that repeat), use the Find Duplicate List Items tool.
+- With counts on, "Least frequent first" puts the one-offs at the top and the most repeated items at the bottom.
 
 ## Try it now
 
-Open Find Unique List Items at **[https://ztools.zaions.com/find-unique-items](https://ztools.zaions.com/find-unique-items)** to use the tool.
+Open Find Unique List Items at <strong>[https://ztools.zaions.com/find-unique-items](https://ztools.zaions.com/find-unique-items)</strong> to use the tool.
 
 [Open the tool ↗](https://ztools.zaions.com/find-unique-items)
 
 ---
 
-*Last updated: 2026-05-06 · Author: The ZTools team · [Edit this page on GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/docs/tools/data/find-unique-items.mdx)*
+<small>Last updated: 2026-12-26 · Author: The ZTools team · [Edit this page on GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/docs/tools/data/find-unique-items.mdx)</small>

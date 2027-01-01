@@ -1,0 +1,129 @@
+---
+id: json-tree-viewer
+title: "Visualizador de árvore JSON — veja JSON aninhado em árvore"
+description: "Veja JSON como uma árvore interativa com nós recolhíveis, contagem de itens, tipos em cores e busca. Copie o JSONPath de qualquer linha com um clique."
+sidebar_label: "Visualizador de árvore JSON"
+keywords:
+  - "json tree viewer"
+  - "json viewer online"
+  - "json browser"
+  - "json explorer"
+  - "view json online"
+  - "json structure viewer"
+  - "free json viewer"
+last_update:
+  date: 2026-12-26
+  author: "Equipe do ZTools"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# Visualizador de árvore JSON
+
+Um visualizador de árvore JSON mostra um documento JSON como um conjunto de nós aninhados e recolhíveis, para você percorrer respostas de API e arquivos de configuração com muitos níveis em vez de rolar um longo texto formatado. No Visualizador de árvore JSON do ZTools, cada objeto e array abre e fecha com um clique e mostra quantas chaves ou itens tem, os valores são coloridos por tipo, a busca destaca chaves e valores correspondentes e abre os ramos em que estão, e um ícone em cada linha copia o JSONPath dela. Ele roda no seu navegador.
+
+<ToolCTA href="https://ztools.zaions.com/json-tree-viewer" toolName="Visualizador de árvore JSON" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"Em que isso difere de um formatador de JSON?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Um formatador organiza o texto. Um visualizador de árvore mostra a estrutura: você pode fechar ramos, ver tipos e contagens e copiar um caminho. Use um formatador para ter um texto bom para diffs; um visualizador, para explorar.\"}},{\"@type\":\"Question\",\"name\":\"Ele aguenta arquivos JSON muito grandes?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Não há limite fixo, e documentos grandes começam fechados para pouca coisa ser desenhada. Abrir tudo em um arquivo muito grande é lento, porque cada linha aberta vai para a página. Para arquivos enormes, considere o jq ou um visualizador dedicado.\"}},{\"@type\":\"Question\",\"name\":\"Posso abrir um arquivo .json?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Não diretamente. Abra o arquivo em um editor de texto, copie o conteúdo e cole na caixa. O texto fica no seu navegador; nada é enviado.\"}},{\"@type\":\"Question\",\"name\":\"A árvore mostra valores ocultos como __proto__?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Não — o visualizador mostra só o conteúdo JSON real do documento, não propriedades próprias do JavaScript. Objetos internos do navegador não aparecem.\"}},{\"@type\":\"Question\",\"name\":\"Posso editar valores na árvore?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"A árvore é só para leitura. Para mudar algo, edite o texto na caixa de entrada e a árvore acompanha.\"}}]}"}</script>
+</head>
+
+## Casos de uso
+
+### Explorar uma resposta de API complexa
+
+Uma resposta REST longa. Recolha tudo e abra só os ramos que importam. Objetos fechados ainda mostram as primeiras chaves, então dá para saber aonde ir em seguida.
+
+### Examinar um documento exportado do Firestore
+
+Documentos exportados têm mapas aninhados e arrays de mapas. A árvore deixa a estrutura explícita; o texto formatado comum a enterra no recuo.
+
+### Depurar arquivos de configuração com muitos níveis
+
+A configuração de um aplicativo com 200 chaves. Busque "timeout" e cada correspondência é destacada com o ramo aberto. Copie o caminho de uma delas para ver a que parte da configuração pertence.
+
+### Ensinar a estrutura do JSON
+
+A árvore mostra com clareza objeto e array, chave e valor, e o tipo de cada valor pela cor. Mais fácil para quem está aprendendo do que um texto denso.
+
+## Como funciona
+
+1. <strong>Cole seu JSON</strong> — O JSON é conferido primeiro, e um erro mostra a linha e a coluna quando o navegador informa uma posição. Depois a árvore aparece; “Usar exemplo” carrega uma pequena amostra.
+2. <strong>Expanda e recolha os nós</strong> — Clique em uma linha com seta ou aperte Enter ou Espaço nela. “Expandir tudo” e “Recolher tudo” agem na árvore inteira. Documentos de até 800 nós abrem inteiros; os maiores começam fechados no primeiro nível.
+3. <strong>Examine cada nó</strong> — Textos em verde, números em laranja, booleanos em roxo e null em cinza. Objetos mostram \{\} e a contagem de chaves; arrays, [] e a contagem de itens, então você sabe o tamanho antes de abrir.
+4. <strong>Busque e copie caminhos</strong> — Digite um termo de busca e as chaves e os valores correspondentes são destacados, com qualquer combinação de maiúsculas. O ícone de link no fim de uma linha copia o JSONPath dela, como $.address.city.
+5. <strong>Copie ou baixe o JSON</strong> — Os botões acima da árvore copiam o documento inteiro com recuo de 2 espaços ou o baixam como formatted.json.
+
+## Exemplos
+
+<p><strong>Entrada:</strong> <bdi lang="en" dir="ltr" translate="no">{"{\"a\":{\"b\":[1,2,3]}}"}</bdi></p>
+
+<strong>Saída:</strong>
+
+<pre className="typedSample" lang="en" dir="ltr" translate="no">{"\"a\": {} 1 key\n  \"b\": [] 3 items\n    [0]: 1\n    [1]: 2\n    [2]: 3"}</pre>
+
+---
+
+<p><strong>Entrada:</strong> <bdi lang="en" dir="ltr" translate="no">{"A document with more than 800 nodes"}</bdi></p>
+
+<p><strong>Saída:</strong> <bdi lang="en" dir="ltr" translate="no">{"Opens with only its top-level keys showing. Open the branches you need, or press \"Expand all\"."}</bdi></p>
+
+---
+
+<p><strong>Entrada:</strong> <bdi lang="en" dir="ltr" translate="no">{"Search \"timeout\" in {\"timeout\":5,\"db\":{\"timeout\":3,\"timeoutMsg\":\"slow\"}}"}</bdi></p>
+
+<p><strong>Saída:</strong> <bdi lang="en" dir="ltr" translate="no">{"3 matches: $.timeout, $.db.timeout and $.db.timeoutMsg."}</bdi></p>
+
+## Perguntas frequentes
+
+<details>
+<summary><strong>Em que isso difere de um formatador de JSON?</strong></summary>
+
+Um formatador organiza o texto. Um visualizador de árvore mostra a estrutura: você pode fechar ramos, ver tipos e contagens e copiar um caminho. Use um formatador para ter um texto bom para diffs; um visualizador, para explorar.
+
+</details>
+
+<details>
+<summary><strong>Ele aguenta arquivos JSON muito grandes?</strong></summary>
+
+Não há limite fixo, e documentos grandes começam fechados para pouca coisa ser desenhada. Abrir tudo em um arquivo muito grande é lento, porque cada linha aberta vai para a página. Para arquivos enormes, considere o jq ou um visualizador dedicado.
+
+</details>
+
+<details>
+<summary><strong>Posso abrir um arquivo .json?</strong></summary>
+
+Não diretamente. Abra o arquivo em um editor de texto, copie o conteúdo e cole na caixa. O texto fica no seu navegador; nada é enviado.
+
+</details>
+
+<details>
+<summary><strong>A árvore mostra valores ocultos como __proto__?</strong></summary>
+
+Não — o visualizador mostra só o conteúdo JSON real do documento, não propriedades próprias do JavaScript. Objetos internos do navegador não aparecem.
+
+</details>
+
+<details>
+<summary><strong>Posso editar valores na árvore?</strong></summary>
+
+A árvore é só para leitura. Para mudar algo, edite o texto na caixa de entrada e a árvore acompanha.
+
+</details>
+
+## Dicas
+
+- Em dados que você não conhece, aperte “Recolher tudo” primeiro e abra um ramo por vez; as contagens dizem onde está a maior parte dos dados.
+- Ao mostrar uma descoberta à equipe, copie o caminho de um valor em vez do próprio valor — ele aponta o lugar exato na estrutura.
+- Buscar é mais rápido do que rolar a tela para achar um valor em um documento de 1.000 chaves.
+- A busca também encontra posições de arrays: digitar [0] destaca o primeiro item de cada lista.
+
+## Testar agora
+
+Abra Visualizador de árvore JSON em <strong>[https://ztools.zaions.com/pt-BR/json-tree-viewer](https://ztools.zaions.com/pt-BR/json-tree-viewer)</strong> para usar a ferramenta.
+
+[Abrir a ferramenta ↗](https://ztools.zaions.com/pt-BR/json-tree-viewer)
+
+---
+
+<small>Última atualização: 2026-12-26 · Autoria: Equipe do ZTools · [Editar esta página no GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/pt-BR/docusaurus-plugin-content-docs/current/tools/data/json-tree-viewer.mdx)</small>

@@ -1,0 +1,130 @@
+---
+id: regex-tester
+title: "Testeur de regex : correspondances, groupes et remplacement"
+description: "Testez des expressions régulières JavaScript en direct : correspondances surlignées, groupes de capture, aperçu du remplacement, drapeaux gimsuy. Dans votre navigateur."
+sidebar_label: "Testeur de regex"
+keywords:
+  - "regex tester"
+  - "regular expression tester"
+  - "regex builder"
+  - "javascript regex"
+  - "regex online"
+  - "regex match"
+  - "regex replace"
+last_update:
+  date: 2026-12-26
+  author: "L’équipe ZTools"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# Testeur de regex
+
+Un testeur de regex applique une expression régulière à un texte et montre en temps réel les correspondances, les groupes de capture et les groupes nommés ; vous affinez le motif sans aller-retour entre l’éditeur et l’exécution. Le Testeur de regex de ZTools utilise la variante JavaScript (le moteur même de vos appels à `String.match`), accepte les drapeaux `g`, `i`, `m`, `s`, `u` et `y`, surligne chaque correspondance dans le texte et liste les groupes numérotés et nommés dans un tableau. Sept motifs courants se chargent en un clic, un aperçu montre l’effet d’un remplacement, et un aide-mémoire d’une ligne rappelle les bases.
+
+<ToolCTA href="https://ztools.zaions.com/regex-tester" toolName="Testeur de regex" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"Quelle variante de regex utilise-t-il ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"JavaScript, tel que votre navigateur l’exécute. Node.js a la même syntaxe. Les drapeaux plus récents d et v ne sont pas proposés ici. Pour la syntaxe propre à Python (module re), Java, .NET ou PCRE, prenez un testeur dédié : la plupart des motifs sont portables, mais lookbehind, groupes nommés et propriétés Unicode diffèrent.\"}},{\"@type\":\"Question\",\"name\":\"Pourquoi ma regex avec références arrière ne marche-t-elle pas ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"JavaScript utilise \\\\1, \\\\2 pour les références arrière à l’intérieur du motif (elles reprennent un texte déjà capturé) et $1, $2 dans la chaîne de remplacement. Les confondre, $1 dans le motif ou \\\\1 dans le remplacement, est l’erreur de regex la plus courante.\"}},{\"@type\":\"Question\",\"name\":\"Comment faire correspondre les sauts de ligne ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Par défaut, . ne correspond pas à \\\\n. Ajoutez le drapeau s (dotall) et . correspond à tout, sauts de ligne compris. Ou utilisez [\\\\s\\\\S], qui correspond toujours à n’importe quel caractère, quels que soient les drapeaux.\"}},{\"@type\":\"Question\",\"name\":\"Quelle est la différence entre quantificateurs gourmands et paresseux ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"* et + sont gourmands : ils prennent le plus possible, puis reviennent en arrière. *? et +? sont paresseux : ils prennent le moins possible, puis s’étendent. Avec \\u003c.*> sur \\u003ca>\\u003cb>, le gourmand prend toute la chaîne ; \\u003c.*?> ne prend que \\u003ca>.\"}},{\"@type\":\"Question\",\"name\":\"Puis-je l’utiliser pour des écritures non latines ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Oui, avec le drapeau u. Alors \\\\p{L} correspond à n’importe quelle lettre, \\\\p{N} à n’importe quel nombre, \\\\p{Script=Arabic} aux lettres arabes, etc. Sans u, \\\\w se limite à l’ASCII et échoue sur le cyrillique ou les caractères chinois, japonais et coréens.\"}},{\"@type\":\"Question\",\"name\":\"Une regex est-elle le bon outil pour analyser du HTML ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Presque jamais : le HTML n’est pas un langage régulier et les cas particuliers vous rattraperont. Utilisez un analyseur DOM (DOMParser dans les navigateurs, cheerio ou jsdom dans Node). Une regex convient pour extraire des motifs simples et stables d’un HTML propre ; l’analyse complète est un autre problème.\"}}]}"}</script>
+</head>
+
+## Cas d’utilisation
+
+### Valider le format d’une saisie (e-mail, téléphone, code postal)
+
+Écrivez votre motif, collez 20 exemples (bons et mauvais) et regardez le surlignage confirmer ce qui correspond exactement. Ces allers-retours révèlent les cas limites, comme l’e-mail `+plus@aliases` que votre premier motif refusait, avant que la regex ne parte dans un formulaire.
+
+### Extraire des données de journaux ou de texte non structuré
+
+Collez un journal de 1000 lignes, écrivez un motif avec des groupes de capture pour l’horodatage, la gravité et le message, et le testeur liste les correspondances dans un tableau avec tous les groupes. Copier les correspondances place toutes les correspondances entières dans le presse-papiers, une par ligne, prêtes à coller dans un tableur. Plus rapide qu’un script Python jetable pour fouiller un journal de temps en temps.
+
+### Préparer un rechercher-remplacer pour une refonte de code
+
+Testez motif et remplacement sur un code représentatif avant de les lancer sur tout le projet. Activez Remplacer dans Groupes et remplacement pour voir le résultat. Vous repérez la confusion entre `\\1` et `$1` (JavaScript utilise `$1`) avant qu’elle n’abîme 500 fichiers.
+
+### Apprendre les regex à partir de motifs qui marchent
+
+Motifs courants propose des boutons pour l’e-mail, l’URL, le téléphone américain, l’IPv4, la date, la couleur hex et les groupes nommés. Cliquez pour en charger un, puis changez un caractère à la fois et regardez le surlignage bouger. La meilleure façon de comprendre la différence entre le `*` gourmand et le `*?` paresseux, c’est de les voir traiter autrement la même entrée.
+
+## Comment ça marche
+
+1. <strong>Tapez votre regex dans le champ du motif</strong> : Inutile d’ajouter les barres obliques extérieures, l’outil encadre déjà le motif. Les erreurs s’affichent sur place si la regex n’est pas valide.
+2. <strong>Activez les drapeaux</strong> : g (global), i (insensible à la casse), m (multiligne), s (dotall), u (unicode), y (sticky). La plupart des motifs utilisent g + i.
+3. <strong>Collez un texte de test</strong> : Les correspondances se surlignent pendant la saisie. Dans un texte très long, la recherche porte sur les 500 000 premiers caractères, et l’outil s’arrête après 10 000 correspondances.
+4. <strong>Examinez correspondances et groupes</strong> : Ouvrez Groupes et remplacement pour voir un tableau avec la position, le texte entier et les groupes numérotés et nommés de chaque correspondance, pour les 300 premières.
+5. <strong>Essayez un remplacement</strong> : Activez Remplacer dans la même section et tapez le remplacement. `$1` à `$9` insèrent les groupes numérotés, `$&lt;name&gt;` un groupe nommé et `$&` la correspondance entière. L’aperçu a son propre bouton de copie. Sans le drapeau `g`, seule la première correspondance est remplacée.
+
+## Exemples
+
+<strong>Saisie :</strong>
+
+<pre className="typedSample" lang="en" dir="ltr" translate="no">{"Pattern: `(\\w+)@(\\w+\\.\\w+)` flags: gi  Text: \"alice@example.com bob@test.org\""}</pre>
+
+<p><strong>Résultat :</strong> <bdi lang="en" dir="ltr" translate="no">{"2 matches. Match 1: \"alice@example.com\" — Groups: alice / example.com. Match 2: \"bob@test.org\" — Groups: bob / test.org."}</bdi></p>
+
+---
+
+<p><strong>Saisie :</strong> <bdi lang="en" dir="ltr" translate="no">{"Pattern: `\\d{3}-\\d{4}` Text: \"Call 555-1234 or 800-9999.\""}</bdi></p>
+
+<p><strong>Résultat :</strong> <bdi lang="en" dir="ltr" translate="no">{"2 matches: \"555-1234\", \"800-9999\"."}</bdi></p>
+
+## Questions fréquentes
+
+<details>
+<summary><strong>Quelle variante de regex utilise-t-il ?</strong></summary>
+
+JavaScript, tel que votre navigateur l’exécute. Node.js a la même syntaxe. Les drapeaux plus récents `d` et `v` ne sont pas proposés ici. Pour la syntaxe propre à Python (module re), Java, .NET ou PCRE, prenez un testeur dédié : la plupart des motifs sont portables, mais lookbehind, groupes nommés et propriétés Unicode diffèrent.
+
+</details>
+
+<details>
+<summary><strong>Pourquoi ma regex avec références arrière ne marche-t-elle pas ?</strong></summary>
+
+JavaScript utilise `\\1`, `\\2` pour les références arrière à l’intérieur du motif (elles reprennent un texte déjà capturé) et `$1`, `$2` dans la chaîne de remplacement. Les confondre, `$1` dans le motif ou `\\1` dans le remplacement, est l’erreur de regex la plus courante.
+
+</details>
+
+<details>
+<summary><strong>Comment faire correspondre les sauts de ligne ?</strong></summary>
+
+Par défaut, `.` ne correspond pas à `\\n`. Ajoutez le drapeau `s` (dotall) et `.` correspond à tout, sauts de ligne compris. Ou utilisez `[\\s\\S]`, qui correspond toujours à n’importe quel caractère, quels que soient les drapeaux.
+
+</details>
+
+<details>
+<summary><strong>Quelle est la différence entre quantificateurs gourmands et paresseux ?</strong></summary>
+
+`*` et `+` sont gourmands : ils prennent le plus possible, puis reviennent en arrière. `*?` et `+?` sont paresseux : ils prennent le moins possible, puis s’étendent. Avec `&lt;.*&gt;` sur `&lt;a&gt;&lt;b&gt;`, le gourmand prend toute la chaîne ; `&lt;.*?&gt;` ne prend que `&lt;a&gt;`.
+
+</details>
+
+<details>
+<summary><strong>Puis-je l’utiliser pour des écritures non latines ?</strong></summary>
+
+Oui, avec le drapeau `u`. Alors `\\p\{L\}` correspond à n’importe quelle lettre, `\\p\{N\}` à n’importe quel nombre, `\\p\{Script=Arabic\}` aux lettres arabes, etc. Sans `u`, `\\w` se limite à l’ASCII et échoue sur le cyrillique ou les caractères chinois, japonais et coréens.
+
+</details>
+
+<details>
+<summary><strong>Une regex est-elle le bon outil pour analyser du HTML ?</strong></summary>
+
+Presque jamais : le HTML n’est pas un langage régulier et les cas particuliers vous rattraperont. Utilisez un analyseur DOM (`DOMParser` dans les navigateurs, `cheerio` ou `jsdom` dans Node). Une regex convient pour extraire des motifs simples et stables d’un HTML propre ; l’analyse complète est un autre problème.
+
+</details>
+
+## Astuces
+
+- Commencez précis, généralisez si besoin. `\\d\{3\}-\\d\{4\}` se débogue mieux que `\\d+\\W\\d+`, même si les deux correspondent. Quand un motif marche, enregistrez-le avec votre texte de test et rouvrez-le plus tard ; les motifs enregistrés se synchronisent si vous vous connectez.
+- Passez aux groupes nommés `(?&lt;year&gt;\\d\{4\})` dès que votre motif compte plus de 2 captures ; vous vous remercierez plus tard.
+- Une regex qui paraît longue l’est sans doute. Deux regex simples à la suite sont plus faciles à maintenir qu’un motif monstrueux.
+- Testez toujours au moins 5 exemples négatifs (des entrées qui NE doivent PAS correspondre) ; la plupart des erreurs de regex viennent de motifs trop larges, pas trop étroits.
+
+## Essayer maintenant
+
+Ouvrez Testeur de regex sur <strong>[https://ztools.zaions.com/fr/regex-tester](https://ztools.zaions.com/fr/regex-tester)</strong> pour utiliser l’outil.
+
+[Ouvrir l’outil ↗](https://ztools.zaions.com/fr/regex-tester)
+
+---
+
+<small>Dernière mise à jour : 2026-12-26 · Auteur : L’équipe ZTools · [Modifier cette page sur GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/fr/docusaurus-plugin-content-docs/current/tools/utility/regex-tester.mdx)</small>

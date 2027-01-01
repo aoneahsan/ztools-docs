@@ -1,7 +1,7 @@
 ---
 id: character-counter
-title: "Character Counter — Count Letters, Spaces, Words, Bytes"
-description: "Count characters with and without spaces, words, sentences, and bytes. Live count for tweets, SMS, essays, and meta tags. An emoji counts as one character."
+title: "Character Counter — Count Characters, Words, Lines, Bytes"
+description: "Count characters with and without spaces, words, lines, and bytes. Live countdown for tweets, SMS, captions, and page titles. An emoji counts as one character."
 sidebar_label: "Character Counter"
 keywords:
   - "character counter"
@@ -12,15 +12,15 @@ keywords:
   - "sms character counter"
   - "free character count tool"
 last_update:
-  date: 2026-05-05
-  author: The ZTools team
+  date: 2026-12-26
+  author: "The ZTools team"
 ---
 
 import ToolCTA from '@site/src/components/ToolCTA';
 
 # Character Counter
 
-A character counter measures the length of a text in characters (with and without spaces), words, sentences, paragraphs, and bytes — updating live as you type so writers can hit exact length limits for tweets, SMS messages, meta tags, essays, and form fields. The ZTools Character Counter handles Unicode correctly (an emoji is one character but multiple bytes), shows reading time at the standard 200-300 wpm range, computes UTF-8 byte length for storage estimates, and supports the most common platform-specific limits (Twitter 280, SMS 160, Google title 60, meta description 160).
+A character counter measures the length of a text in characters (with and without spaces), words, lines, and bytes — updating live as you type so writers can hit exact length limits for tweets, SMS messages, meta tags, essays, and form fields. The ZTools Character Counter counts what a reader sees as one character (an emoji, a flag or a family emoji is one), shows the same text as code points, UTF-16 units and UTF-8 bytes next to it, and counts down to a limit you type or pick (Tweet 280, SMS or meta description 160, SEO title 60, Instagram caption 2,200).
 
 <ToolCTA href="https://ztools.zaions.com/character-counter" toolName="Character Counter" kind="browser" />
 
@@ -28,95 +28,95 @@ A character counter measures the length of a text in characters (with and withou
 
 ### Hitting Twitter, SMS, or LinkedIn character limits
 
-Twitter: 280 chars. SMS: 160 chars (or 70 for non-GSM). LinkedIn headline: 220. The counter shows you're at 274/280 in real time so you can trim with confidence.
+Twitter/X: 280. SMS: 160 (or 70 once a character outside the basic SMS set appears). LinkedIn headline: 220. Pick a preset or type your own limit, and the countdown shows 6 left at 274 so you can trim with confidence.
 
 ### Writing meta titles and descriptions for SEO
 
-Title: 50-60 chars (truncates at ~60). Description: 140-160. The counter shows how much of your draft will actually display in Google SERP.
+Titles are usually cut at around 60 characters, descriptions at around 160. The SEO title and meta presets count down to those numbers. Google actually cuts by width in pixels, so treat them as a guide.
 
-### Essay and academic word-count requirements
+### Essay and academic length requirements
 
 A 500-word essay or 2,500-word article — paste your draft, see the count, trim or expand. Some assignments specify "no more than 1,200 characters" instead.
 
 ### Database field length validation
 
-A VARCHAR(255) database field. A "max 500 chars" form. The byte count tells you whether your text fits in storage formats that count bytes (UTF-8) vs characters.
+A VARCHAR(255) column, a form with "max 500 characters". Some systems count characters and some count bytes. The encoding breakdown shows both, so an accented or emoji-heavy text does not surprise you.
 
 ## How it works
 
-1. **Paste or type into the input box** — No size limit beyond browser memory. Counts update on every keystroke without lag.
-2. **Read the live counts** — Characters (with spaces), characters (no spaces), words, sentences, paragraphs, bytes (UTF-8), reading time (at 200/250/300 wpm).
-3. **Compare against platform limits** — Color-coded warnings show when you cross common limits — green at 200/280 chars, yellow at 250/280, red over 280.
-4. **Optionally see character distribution** — Toggle the breakdown for letter / digit / whitespace / punctuation counts — useful for password complexity checks and text fingerprinting.
+1. <strong>Paste or type into the input box</strong> — It opens with a sample; press Clear to empty it. The counts update as you type.
+2. <strong>Read the live counts</strong> — Characters, characters without spaces, words, and lines at the top. Below them, the encoding breakdown: graphemes, code points, UTF-16 units, and UTF-8 bytes.
+3. <strong>Compare against a limit</strong> — Pick None, 60, 160, 280 or 2,200, or type your own limit in Advanced settings. The bar is green, turns amber at 90% of the limit, and red once you are over.
+4. <strong>Change what counts</strong> — Advanced settings can leave spaces out of the main count, ignore invisible characters such as zero-width joiners, or switch to UTF-16 units, the number JavaScript and many web forms use.
 
 ## Examples
 
-**Input:** "Hello, world!"
+<strong>Input:</strong> "Hello, world!"
 
-**Output:** 13 chars | 12 chars (no spaces) | 2 words | 1 sentence | 13 bytes
-
----
-
-**Input:** Tweet at 275 chars
-
-**Output:** 275 / 280 ✓ (5 chars left)
+<strong>Output:</strong> 13 characters | 12 without spaces | 2 words | 1 line | 13 bytes
 
 ---
 
-**Input:** "😀😀😀"
+<strong>Input:</strong> A 275-character draft with the Tweet preset
 
-**Output:** 3 chars | 12 bytes
+<strong>Output:</strong> 275 / 280 characters used, 5 left, amber bar
+
+---
+
+<strong>Input:</strong> "😀😀😀"
+
+<strong>Output:</strong> 3 characters | 6 UTF-16 units | 12 bytes
 
 ## Frequently asked questions
 
 <details>
-<summary>**How is "character" defined?**</summary>
+<summary><strong>How is "character" defined?</strong></summary>
 
-A Unicode code point. So "a" is 1, "é" is 1, "😀" is 1, but a flag emoji like "🇬🇧" is technically 2 code points combined. The counter follows the JavaScript string-length convention, which matches what most platforms count.
-
-</details>
-
-<details>
-<summary>**Why does my emoji count more than one byte?**</summary>
-
-Characters are not bytes. "a" is 1 byte in UTF-8; "é" is 2 bytes; "😀" is 4 bytes. Twitter counts characters, so emoji are usually 1. Database storage counts bytes, so emoji take more space.
+As a grapheme: what a reader sees as one character. So "a", "é", "😀", the flag "🇬🇧" and a family emoji are each 1. The breakdown also shows code points (the flag is 2) and UTF-16 units, which is what JavaScript's string length reports (the flag is 4).
 
 </details>
 
 <details>
-<summary>**How are words counted?**</summary>
+<summary><strong>Why does my emoji count more than one byte?</strong></summary>
+
+Characters are not bytes. "a" is 1 byte in UTF-8; "é" is 2; "😀" is 4. Storage and network limits are often set in bytes, so a text full of emoji reaches them sooner than its character count suggests.
+
+</details>
+
+<details>
+<summary><strong>How are words counted?</strong></summary>
 
 A word is a run of non-whitespace separated by whitespace. "Hello, world!" is 2 words. Hyphenated terms ("user-friendly") count as one word. Period-separated abbreviations ("e.g.") count as one.
 
 </details>
 
 <details>
-<summary>**How is reading time calculated?**</summary>
+<summary><strong>Does it show reading time?</strong></summary>
 
-Word count divided by words per minute. Default is 250 wpm (average adult reading speed). 200 wpm for technical content, 300 wpm for fast readers. Reading speeds vary by content complexity.
+No, this page counts characters, words, lines and bytes. The Reading Time Estimator turns a word count into minutes at a speed you set.
 
 </details>
 
 <details>
-<summary>**Why do some platforms count differently?**</summary>
+<summary><strong>Why do some platforms count differently?</strong></summary>
 
-Twitter counts each Unicode "extended grapheme cluster" as 1 (so a flag emoji is 1, not 2). Some platforms use UTF-16 code units, where "😀" counts as 2. The counter follows the most common convention; check your platform's docs for exact rules.
+There is no single rule. Twitter/X gives every emoji and every Chinese or Japanese character a weight of 2, and any link a weight of 23. Other sites count UTF-16 units, where "😀" is also 2. This tool counts each of those as one character by default; switch to UTF-16 units to match a site that uses them.
 
 </details>
 
 ## Tips
 
-- For SMS: 160 GSM characters or 70 UCS-2 characters per segment. Mixing emoji into a message switches to UCS-2 and costs more per segment.
-- Meta description sweet spot: 150-160. Going under wastes space; going over gets truncated mid-sentence.
-- For essays, word count is more reliable than character count — words better correlate with content quality.
-- Reading-time estimates vary widely; treat 250 wpm as average, but technical content often reads at 150-200 wpm.
+- For SMS: 160 characters of the basic (GSM) set or 70 otherwise, per message. One emoji puts the whole message under the 70 limit, so it may be billed as several.
+- Put the important words of a meta description early: anything past roughly 160 characters is likely to be cut, and phones may show less.
+- For essays, check whether your assignment counts words or characters, and whether spaces count — both numbers are on the page.
+- "Copy counts" copies every number on the page as plain text, ready for a brief or a ticket.
 
 ## Try it now
 
-Open Character Counter at **[https://ztools.zaions.com/character-counter](https://ztools.zaions.com/character-counter)** to use the tool.
+Open Character Counter at <strong>[https://ztools.zaions.com/character-counter](https://ztools.zaions.com/character-counter)</strong> to use the tool.
 
 [Open the tool ↗](https://ztools.zaions.com/character-counter)
 
 ---
 
-*Last updated: 2026-05-05 · Author: The ZTools team · [Edit this page on GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/docs/tools/text/character-counter.mdx)*
+<small>Last updated: 2026-12-26 · Author: The ZTools team · [Edit this page on GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/docs/tools/text/character-counter.mdx)</small>

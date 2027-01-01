@@ -1,0 +1,132 @@
+---
+id: json-minifier
+title: "JSON 压缩：去掉空白，缩小数据"
+description: "把 JSON 压缩为最小的有效形式，去掉空格、换行和缩进，并显示节省了多少字节。在你的浏览器中运行。"
+sidebar_label: "JSON 压缩"
+keywords:
+  - "json minifier"
+  - "minify json online"
+  - "json compressor"
+  - "json size reducer"
+  - "compact json"
+  - "json whitespace remover"
+  - "json strip whitespace"
+  - "free json minifier"
+  - "json minify tool"
+last_update:
+  date: 2026-12-27
+  author: "ZTools 团队"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# JSON 压缩
+
+JSON 压缩工具会去掉 JSON 文档中每一个可有可无的空白字节，包括空格、制表符、换行和缩进，而数据保持不变。ZTools JSON 压缩用浏览器自带的 `JSON.parse` 解析输入，再用不带缩进的 `JSON.stringify(value)` 重新输出，得到一行有效的 JSON。它会显示压缩前后的大小和节省的百分比。嵌套越深、缩进越宽，能去掉的就越多，网络上要传的、数据库或缓存里要存的也就越少。
+
+<ToolCTA href="https://ztools.zaions.com/json-minifier" toolName="JSON 压缩" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"压缩会改变 JSON 的含义吗？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"不会。压缩只去掉标记之间的空白，字符串中的文本和数组的顺序保持不变。数字保持你写的样子；较旧的浏览器可能会对超过 2^53 的整数取舍，遇到这种情况工具会提醒你。另有两点源于 JavaScript 读取 JSON 的方式：重复的键只保留最后一个值；整数形式的键会移到最前面。\"}},{\"@type\":\"Question\",\"name\":\"压缩后 JSON 会小多少？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"取决于缩进和嵌套，粘贴你自己的内容，看输出上方的百分比就知道了。嵌套很深的结构受益最大，因为每一层都会增加缩进。本来就紧凑的 JSON（单行、没有多余空白）几乎不会变小。\"}},{\"@type\":\"Question\",\"name\":\"压缩后的 JSON 是不是更难读？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"是的，本来就是这样。调试时，把压缩后的 JSON 粘贴到我们的“JSON 格式化”，立即就能排版清楚。生产环境传输用压缩版，本地查看时再按需格式化。\"}},{\"@type\":\"Question\",\"name\":\"应用中的 JSON 应该压缩吗？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"凡是通过网络发送的 JSON，都应该。在 JavaScript 中，不带缩进的 JSON.stringify(value) 就已经做到了，大多数 Web 框架也有相应设置。同时打开 gzip 或 brotli，通常能省得更多。\"}},{\"@type\":\"Question\",\"name\":\"能压缩带注释的 JSON 吗？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"严格的 JSON 不支持注释。如果输入中有 // 或 /* */ 注释，工具会指出注释的位置，并请你移除。可以先用 JSON5 或 JSONC 工具去掉它们。\"}},{\"@type\":\"Question\",\"name\":\"我的 JSON 会发送到服务器吗？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"不会。解析和压缩都由你的浏览器完成。粘贴时打开 DevTools → Network，就能看到 JSON 没有发送到任何地方。\"}}]}"}</script>
+</head>
+
+## 适用场景
+
+### 返回体积更小的 API 响应
+
+有些后端会发送带缩进的 JSON，往往是因为忘了关调试设置。发送前先压缩，每个用户要下载的数据就会减少，对高流量端点、移动客户端或按字节计费的 CDN 尤其有用。改设置之前，先把一个真实响应粘贴到这里，看看能省多少。
+
+### 在 URL 或查询字符串中嵌入 JSON
+
+通过 URL 参数传递结构化状态时（例如可分享的筛选条件、重定向回传数据、OAuth state 令牌），每个字节都很重要，因为 URL 有实际的长度限制（旧浏览器约 2,000 个字符，服务器常为 8 KB）。先压缩 JSON，再对结果做 URL 编码。记得检查最终长度，因为 URL 编码会把每个引号和花括号变成三个字符。
+
+### 在缓存键或列式数据库中存放 JSON
+
+Redis 的值、ClickHouse 的 JSON 列和 BigQuery 的 STRING 字段，每个字节都要占内存或计入账单。写入前先压缩，缩进就永远不会存进去。在此基础上，snappy 或 zstd 之类的压缩仍然有用。
+
+### 在 HTML 的 data 属性或 script 标签中嵌入 JSON
+
+前端框架常通过 `&lt;script type="application/json"&gt;` 块把初始状态的 JSON 嵌入页面（例如 Next.js）。先压缩可以让 HTML 更小，在慢速网络上有助于改善最大内容绘制（LCP）。
+
+## 工作原理
+
+1. <strong>把 JSON 粘贴到输入框</strong>：框中已有一段示例，点击“清除”即可清空。这里不能上传文件，请打开文件并复制其中的文本。
+2. <strong>输出边输入边显示</strong>：工具调用 `JSON.parse(input)` 验证，再调用不带缩进的 `JSON.stringify(value)`，标记之间的空白随之消失。如果 JSON 无效，你会看到行、列，以及可能出了什么错的提示。
+3. <strong>需要时更改选项</strong>：“高级设置”中可以按 A 到 Z 对键排序，把结果包成用于源代码的字符串，或改为以 2 个空格缩进美化。
+4. <strong>复制或下载</strong>：一键复制这一行，或下载为 `minified.json`。超过 200,000 个字符时，框中只显示开头部分，但“复制”和“下载”仍会给你全部内容。
+5. <strong>按需在外部再用 gzip 压缩</strong>：想在发送时进一步缩小，可以对压缩后的 JSON 运行 `gzip -9` 或 `brotli -q 11`，或交给 Web 服务器处理。
+
+## 示例
+
+<strong>输入：</strong>
+
+<pre className="typedSample" lang="en" dir="ltr" translate="no">{"{\n  \"name\": \"ZTools\",\n  \"tools\": 519,\n  \"free\": true\n}"}</pre>
+
+<p><strong>输出：</strong> <bdi lang="en" dir="ltr" translate="no">{"{\"name\":\"ZTools\",\"tools\":519,\"free\":true}"}</bdi></p>
+
+---
+
+<p><strong>输入：</strong> <bdi lang="en" dir="ltr" translate="no">{"[{\"id\":1,\"label\":\"alpha\"},{\"id\":2,\"label\":\"beta\"}]"}</bdi></p>
+
+<p><strong>输出：</strong> <bdi lang="en" dir="ltr" translate="no">{"[{\"id\":1,\"label\":\"alpha\"},{\"id\":2,\"label\":\"beta\"}]"}</bdi></p>
+
+## 常见问题
+
+<details>
+<summary><strong>压缩会改变 JSON 的含义吗？</strong></summary>
+
+不会。压缩只去掉标记之间的空白，字符串中的文本和数组的顺序保持不变。数字保持你写的样子；较旧的浏览器可能会对超过 2^53 的整数取舍，遇到这种情况工具会提醒你。另有两点源于 JavaScript 读取 JSON 的方式：重复的键只保留最后一个值；整数形式的键会移到最前面。
+
+</details>
+
+<details>
+<summary><strong>压缩后 JSON 会小多少？</strong></summary>
+
+取决于缩进和嵌套，粘贴你自己的内容，看输出上方的百分比就知道了。嵌套很深的结构受益最大，因为每一层都会增加缩进。本来就紧凑的 JSON（单行、没有多余空白）几乎不会变小。
+
+</details>
+
+<details>
+<summary><strong>压缩后的 JSON 是不是更难读？</strong></summary>
+
+是的，本来就是这样。调试时，把压缩后的 JSON 粘贴到我们的“JSON 格式化”，立即就能排版清楚。生产环境传输用压缩版，本地查看时再按需格式化。
+
+</details>
+
+<details>
+<summary><strong>应用中的 JSON 应该压缩吗？</strong></summary>
+
+凡是通过网络发送的 JSON，都应该。在 JavaScript 中，不带缩进的 `JSON.stringify(value)` 就已经做到了，大多数 Web 框架也有相应设置。同时打开 gzip 或 brotli，通常能省得更多。
+
+</details>
+
+<details>
+<summary><strong>能压缩带注释的 JSON 吗？</strong></summary>
+
+严格的 JSON 不支持注释。如果输入中有 `//` 或 `/* */` 注释，工具会指出注释的位置，并请你移除。可以先用 JSON5 或 JSONC 工具去掉它们。
+
+</details>
+
+<details>
+<summary><strong>我的 JSON 会发送到服务器吗？</strong></summary>
+
+不会。解析和压缩都由你的浏览器完成。粘贴时打开 DevTools → Network，就能看到 JSON 没有发送到任何地方。
+
+</details>
+
+## 技巧
+
+- 测量真实的数据大小前先压缩，带缩进的输入会让数字失真。
+- 把压缩与 HTTP 层的 gzip 或 brotli 结合使用，效果会叠加。
+- 提交到 git 的配置文件最好保留带缩进的格式（差异更清楚），只在构建时压缩。
+- 调试压缩过的内容时，粘贴到“JSON 格式化”中阅读，绝不要手动编辑压缩后的 JSON。
+
+## 立即试用
+
+前往 <strong>[https://ztools.zaions.com/zh-Hans/json-minifier](https://ztools.zaions.com/zh-Hans/json-minifier)</strong> 打开并使用“JSON 压缩”。
+
+[打开工具 ↗](https://ztools.zaions.com/zh-Hans/json-minifier)
+
+---
+
+<small>最近更新：2026-12-27 · 作者：ZTools 团队 · [在 GitHub 上编辑此页](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/zh-Hans/docusaurus-plugin-content-docs/current/tools/data/json-minifier.mdx)</small>

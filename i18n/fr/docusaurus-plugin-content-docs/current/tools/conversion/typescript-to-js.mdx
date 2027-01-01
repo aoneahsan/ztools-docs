@@ -1,0 +1,134 @@
+---
+id: typescript-to-js
+title: "Convertisseur TypeScript en JavaScript : retirer les types"
+description: "Retirez les types TypeScript et obtenez du JavaScript propre dans votre navigateur. La conversion suit la frappe et ne touche ni à la mise en forme, ni aux commentaires, ni au JSX."
+sidebar_label: "Convertisseur TypeScript en JavaScript"
+keywords:
+  - "typescript to js"
+  - "typescript to javascript"
+  - "strip typescript types"
+  - "tsx to jsx"
+  - "ts to js online"
+  - "remove typescript types"
+last_update:
+  date: 2026-12-26
+  author: "L’équipe ZTools"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# Convertisseur TypeScript en JavaScript
+
+Un convertisseur TypeScript en JavaScript retire les annotations de types et vous rend du JS simple. C’est utile pour montrer du code TS à des lecteurs de JS, insérer un extrait là où TS n’est pas admis, comprendre ce que TS ajoute à JS, ou prototyper dans un environnement qui ne lit que JS. Le Convertisseur TypeScript en JavaScript de ZTools est un effaceur de types : il analyse votre code avec l’analyseur de Babel, qui connaît TypeScript, et ne retire que la syntaxe TypeScript. Mise en forme, commentaires et JSX restent donc comme vous les avez écrits. Il n’adapte pas le JavaScript moderne aux vieux navigateurs, et il signale ce qui ne s’efface pas simplement, comme les enums et les namespaces.
+
+<ToolCTA href="https://ztools.zaions.com/typescript-to-js" toolName="Convertisseur TypeScript en JavaScript" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"Puis-je choisir une cible comme ES5 ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Non. Le convertisseur retire les types et laisse le JavaScript tel que vous l’avez écrit : async/await et le chaînage optionnel restent. Pour de vieux navigateurs, passez le résultat dans Babel, esbuild ou tsc.\"}},{\"@type\":\"Question\",\"name\":\"Les décorateurs sont-ils conservés ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Oui, tels quels. Les navigateurs ne les exécutent pas encore ; il vous faut toujours un compilateur pour ce code.\"}},{\"@type\":\"Question\",\"name\":\"Mon JSX marchera-t-il encore ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"De TSX → JSX, seuls les types disparaissent ; le JSX est conservé. Prenez un bundler qui le comprend (Vite, Webpack) pour compiler JSX → appels React.createElement.\"}},{\"@type\":\"Question\",\"name\":\"Et les imports de types seuls ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Ils sont retirés : import type { User } disparaît. Dans un import mixte, seuls les noms marqués type s’en vont. Un type importé sans ce mot-clé reste dans la ligne d’import ; supprimez-le vous-même.\"}},{\"@type\":\"Question\",\"name\":\"Le JS s’exécutera-t-il à l’identique ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Oui, si le code n’emploie que des types, car ils ne font rien à l’exécution. Les enums, les namespaces et les propriétés déclarées dans les paramètres du constructeur produisent, eux, du code en TypeScript : lisez les avertissements et réécrivez ces parties.\"}},{\"@type\":\"Question\",\"name\":\"Quelle différence avec `tsc` ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"tsc vérifie vos types et peut réécrire le code pour des cibles anciennes. Cet outil ne fait ni l’un ni l’autre : il efface les types, rien de plus. Pour un projet, lancez tsc, esbuild ou swc ; pour un extrait, prenez cet outil.\"}}]}"}</script>
+</head>
+
+## Cas d’utilisation
+
+### StackOverflow et blogs où TS n’est pas le bienvenu
+
+La question ou la réponse s’adresse à des lecteurs de JS. Retirez les types ici plutôt que de les supprimer à la main.
+
+### Prototyper vite dans un bac à sable JS
+
+Une console de navigateur ou une simple balise script n’exécute pas TS. Retirez les types, collez, lancez.
+
+### Apprendre TypeScript
+
+Chargez l’exemple et comparez les deux côtés. Les interfaces et les annotations disparaissent complètement ; les enums sont signalés, car ils sont plus que des types.
+
+### Lire du code typé
+
+Des génériques chargés peuvent cacher une logique simple. Retirez les types et lisez ce que fait vraiment la fonction.
+
+## Comment ça marche
+
+1. <strong>Collez le TypeScript</strong> : Fonctions, modules, classes et JSX/TSX. « Charger un exemple » montre un fichier typique.
+2. <strong>Lisez le JavaScript</strong> : Il apparaît à côté de votre code pendant la frappe. Si le TypeScript ne peut pas être analysé, vous obtenez la ligne et la colonne du problème.
+3. <strong>Regardez les avertissements</strong> : Les enums et les namespaces sont retirés et signalés. Les raccourcis de constructeur comme `constructor(private x)` le sont aussi, car le JS simple n’assignera pas le champ.
+4. <strong>Résultat épuré (facultatif)</strong> : Activé par défaut : il referme les lignes vides que laissent les types retirés. Désactivez-le sous « Paramètres avancés ».
+5. <strong>Copiez ou téléchargez</strong> : Dans le presse-papiers, ou dans un fichier nommé converted.js.
+
+## Exemples
+
+<p><strong>Saisie :</strong> <bdi lang="en" dir="ltr" translate="no">{"`function add(a: number, b: number): number { return a + b; }`"}</bdi></p>
+
+<p><strong>Résultat :</strong> <bdi lang="en" dir="ltr" translate="no">{"`function add(a, b) { return a + b; }` — types removed."}</bdi></p>
+
+---
+
+<p><strong>Saisie :</strong> <bdi lang="en" dir="ltr" translate="no">{"TSX: `const Btn = (props: { label: string }) => <button>{props.label}</button>`"}</bdi></p>
+
+<p><strong>Résultat :</strong> <bdi lang="en" dir="ltr" translate="no">{"JSX: `const Btn = (props) => <button>{props.label}</button>` — types stripped, JSX preserved."}</bdi></p>
+
+---
+
+<p><strong>Saisie :</strong> <bdi lang="en" dir="ltr" translate="no">{"`import { type User, load } from './api';`"}</bdi></p>
+
+<p><strong>Résultat :</strong> <bdi lang="en" dir="ltr" translate="no">{"`import { load } from './api';` — the type goes, the function stays."}</bdi></p>
+
+## Questions fréquentes
+
+<details>
+<summary><strong>Puis-je choisir une cible comme ES5 ?</strong></summary>
+
+Non. Le convertisseur retire les types et laisse le JavaScript tel que vous l’avez écrit : async/await et le chaînage optionnel restent. Pour de vieux navigateurs, passez le résultat dans Babel, esbuild ou `tsc`.
+
+</details>
+
+<details>
+<summary><strong>Les décorateurs sont-ils conservés ?</strong></summary>
+
+Oui, tels quels. Les navigateurs ne les exécutent pas encore ; il vous faut toujours un compilateur pour ce code.
+
+</details>
+
+<details>
+<summary><strong>Mon JSX marchera-t-il encore ?</strong></summary>
+
+De TSX → JSX, seuls les types disparaissent ; le JSX est conservé. Prenez un bundler qui le comprend (Vite, Webpack) pour compiler JSX → appels React.createElement.
+
+</details>
+
+<details>
+<summary><strong>Et les imports de types seuls ?</strong></summary>
+
+Ils sont retirés : `import type \{ User \}` disparaît. Dans un import mixte, seuls les noms marqués `type` s’en vont. Un type importé sans ce mot-clé reste dans la ligne d’import ; supprimez-le vous-même.
+
+</details>
+
+<details>
+<summary><strong>Le JS s’exécutera-t-il à l’identique ?</strong></summary>
+
+Oui, si le code n’emploie que des types, car ils ne font rien à l’exécution. Les enums, les namespaces et les propriétés déclarées dans les paramètres du constructeur produisent, eux, du code en TypeScript : lisez les avertissements et réécrivez ces parties.
+
+</details>
+
+<details>
+<summary><strong>Quelle différence avec `tsc` ?</strong></summary>
+
+`tsc` vérifie vos types et peut réécrire le code pour des cibles anciennes. Cet outil ne fait ni l’un ni l’autre : il efface les types, rien de plus. Pour un projet, lancez `tsc`, esbuild ou swc ; pour un extrait, prenez cet outil.
+
+</details>
+
+## Astuces
+
+- Marquez les imports de types avec `import type` avant de convertir : ils seront retirés proprement.
+- Remplacez d’abord les enums par un simple objet (`const Role = \{ Admin: 'admin' \}`), puisque le convertisseur les retire.
+- Le JSX est conservé ; il faut donc encore au résultat un bundler qui le comprend, comme Vite.
+- Pour une bibliothèque, livrez les deux : la source `.ts`, plus le `.js` compilé et les déclarations `.d.ts`.
+- Pour vérifier des types à l’exécution, TS ne peut rien : prenez Zod, io-ts ou un équivalent.
+
+## Essayer maintenant
+
+Ouvrez Convertisseur TypeScript en JavaScript sur <strong>[https://ztools.zaions.com/fr/typescript-to-js](https://ztools.zaions.com/fr/typescript-to-js)</strong> pour utiliser l’outil.
+
+[Ouvrir l’outil ↗](https://ztools.zaions.com/fr/typescript-to-js)
+
+---
+
+<small>Dernière mise à jour : 2026-12-26 · Auteur : L’équipe ZTools · [Modifier cette page sur GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/fr/docusaurus-plugin-content-docs/current/tools/conversion/typescript-to-js.mdx)</small>

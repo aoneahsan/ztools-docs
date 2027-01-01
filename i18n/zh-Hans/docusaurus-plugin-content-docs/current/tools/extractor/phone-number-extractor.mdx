@@ -1,0 +1,133 @@
+---
+id: phone-number-extractor
+title: "电话号码提取：从文本中取出电话号码"
+description: "从文本中提取电话号码。识别美国、英国、欧盟和其他国际格式，补上国家代码，并标明每个号码是有效还是未验证。"
+sidebar_label: "电话号码提取"
+keywords:
+  - "phone number extractor"
+  - "extract phone numbers"
+  - "phone scraper"
+  - "free phone extractor"
+  - "phone parser online"
+last_update:
+  date: 2026-12-26
+  author: "ZTools 团队"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# 电话号码提取
+
+电话号码提取工具扫描文本，寻找符合常见电话格式的数字，例如美国（(555) 123-4567）、英国（+44 20 7946 0958）、国际格式（+1 555 123 4567），分隔符各不相同，然后输出去重后的列表，并补上国家代码（+1 415 555 2671）。ZTools 电话号码提取使用 libphonenumber-js 库，完全在浏览器中运行，可以按国家解析（默认美国，另有 24 个国家可选），显示国家和线路类型，标明每个号码是有效还是未验证，并可导出 CSV、JSON 或纯文本。
+
+<ToolCTA href="https://ztools.zaions.com/phone-number-extractor" toolName="电话号码提取" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"它怎么知道是哪个国家？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"带 + 前缀的号码已经写明。没有前缀的号码按你选择的默认国家处理。来源涉及多个国家时，把默认设为最常见的国家，其余的交给 + 前缀。\"}},{\"@type\":\"Question\",\"name\":\"分机号怎么处理？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"能识别常见写法（“ext 123”、“x123”），并保留在国际号码末尾，例如 +1 415 555 2671 ext. 99。\"}},{\"@type\":\"Question\",\"name\":\"会匹配短号码（例如 911、311）吗？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"不会。至少要有 7 位数字才会匹配，因为三位数的号码和文本中的普通数字无法区分。\"}},{\"@type\":\"Question\",\"name\":\"支持北美编号计划以外、欧盟以外的号码吗？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"支持。假定国家可以从 25 个国家中选择，包括印度、巴基斯坦、日本、巴西和尼日利亚。其他国家的号码，只要以 + 和国家代码书写，也能正确识别。\"}},{\"@type\":\"Question\",\"name\":\"输入会上传吗？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"不会，全部在你的设备上处理。隐私从设计上就有保障。\"}},{\"@type\":\"Question\",\"name\":\"用字母代替数字的号码怎么处理？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"不会转换。用字母书写的号码（1-800-FLOWERS）会跳过，请先把字母换成数字（1-800-356-9377）。\"}}]}"}</script>
+</head>
+
+## 适用场景
+
+### 清理 CRM
+
+客户备注中的电话号码格式五花八门。工具把它们整理成统一的列表，可直接拨号或接入短信系统。
+
+### 会议/活动演讲者名单
+
+公开的演讲者简介中带有联系电话。提取一次，供主办方安排事务使用，未经同意不得用于营销。
+
+### 备份个人通讯录
+
+邮件签名里有好几个联系电话。提取出来导入联系人。
+
+### 跨国团队通讯录
+
+美国、英国、欧盟的号码混在一起。以 + 和国家代码开头的号码，无论你设定哪个国家都能识别；输出始终带有国家代码，谁都不用猜。
+
+## 工作原理
+
+1. <strong>粘贴源文本</strong>：纯文本或带格式的文本（括号、短横线、点、空格都能处理）。
+2. <strong>选择假定国家</strong>：没有国家代码的号码，按这个默认国家解读。国际号码（+44、+91）不受默认国家影响，始终能正确解析。
+3. <strong>查找并检查</strong>：先由 libphonenumber 找出号码，再用较宽松的规则扫一遍，把其他至少 7 位数字的内容加进来，并标为未验证。四位的年份太短，不会匹配。打开“仅有效号码”，可以去掉订单号、IP 地址和较长的日期。
+4. <strong>设置号码格式</strong>：每个号码会显示原文、国际格式（+1 415 555 2671）和国内格式（(415) 555-2671），并在能识别时显示国家和线路类型。
+5. <strong>导出</strong>：CSV 包含原文、国际格式、国内格式、国家、类型和是否有效；也可以导出 JSON 或纯文本。
+
+## 示例
+
+<p><strong>输入：</strong> <bdi lang="en" dir="ltr" translate="no">{"\"Call (415) 555-2671 or +44 20 7946 0958 for support\""}</bdi></p>
+
+<p><strong>输出：</strong> <bdi lang="en" dir="ltr" translate="no">{"+1 415 555 2671 (US, valid) and +44 20 7946 0958 (GB, valid)"}</bdi></p>
+
+---
+
+<p><strong>输入：</strong> <bdi lang="en" dir="ltr" translate="no">{"\"Phone: (415) 555-2671 ext 99\""}</bdi></p>
+
+<p><strong>输出：</strong> <bdi lang="en" dir="ltr" translate="no">{"+1 415 555 2671 ext. 99"}</bdi></p>
+
+---
+
+<p><strong>输入：</strong> <bdi lang="en" dir="ltr" translate="no">{"\"Anniversary: 1985, model 4567\""}</bdi></p>
+
+<p><strong>输出：</strong> <bdi lang="en" dir="ltr" translate="no">{"Nothing found: both numbers have fewer than 7 digits."}</bdi></p>
+
+## 常见问题
+
+<details>
+<summary><strong>它怎么知道是哪个国家？</strong></summary>
+
+带 + 前缀的号码已经写明。没有前缀的号码按你选择的默认国家处理。来源涉及多个国家时，把默认设为最常见的国家，其余的交给 + 前缀。
+
+</details>
+
+<details>
+<summary><strong>分机号怎么处理？</strong></summary>
+
+能识别常见写法（“ext 123”、“x123”），并保留在国际号码末尾，例如 +1 415 555 2671 ext. 99。
+
+</details>
+
+<details>
+<summary><strong>会匹配短号码（例如 911、311）吗？</strong></summary>
+
+不会。至少要有 7 位数字才会匹配，因为三位数的号码和文本中的普通数字无法区分。
+
+</details>
+
+<details>
+<summary><strong>支持北美编号计划以外、欧盟以外的号码吗？</strong></summary>
+
+支持。假定国家可以从 25 个国家中选择，包括印度、巴基斯坦、日本、巴西和尼日利亚。其他国家的号码，只要以 + 和国家代码书写，也能正确识别。
+
+</details>
+
+<details>
+<summary><strong>输入会上传吗？</strong></summary>
+
+不会，全部在你的设备上处理。隐私从设计上就有保障。
+
+</details>
+
+<details>
+<summary><strong>用字母代替数字的号码怎么处理？</strong></summary>
+
+不会转换。用字母书写的号码（1-800-FLOWERS）会跳过，请先把字母换成数字（1-800-356-9377）。
+
+</details>
+
+## 技巧
+
+- 存储时，E.164（没有空格，+14155552671）是最稳妥的形式：在电子表格中去掉国际格式一列的空格即可。
+- 大量拨号前，请用短信/语音服务商的正式验证 API 核实提取到的号码。提取不能保证号码正在使用。
+- 同意很重要。提取到号码 ≠ 获准拨打或发短信。须遵守当地法律（TCPA 等）。
+- 联系人来自多个国家时，保留 CSV 中的国家一列，方便决定线路。
+- 自动拨号时去掉分机号，只有对方支持接通后按键（DTMF）时才保留。
+
+## 立即试用
+
+前往 <strong>[https://ztools.zaions.com/zh-Hans/phone-number-extractor](https://ztools.zaions.com/zh-Hans/phone-number-extractor)</strong> 打开并使用“电话号码提取”。
+
+[打开工具 ↗](https://ztools.zaions.com/zh-Hans/phone-number-extractor)
+
+---
+
+<small>最近更新：2026-12-26 · 作者：ZTools 团队 · [在 GitHub 上编辑此页](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/zh-Hans/docusaurus-plugin-content-docs/current/tools/extractor/phone-number-extractor.mdx)</small>

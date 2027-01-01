@@ -1,0 +1,131 @@
+---
+id: mock-api
+title: "Generador de datos de API simulados: JSON para respuestas REST"
+description: "JSON simulado para respuestas REST: elige personas, usuarios, productos, empresas o transacciones, pide hasta 100 registros y copia el JSON. En tu navegador."
+sidebar_label: "Generador de datos de API simulados"
+keywords:
+  - "mock api generator"
+  - "fake api data online"
+  - "json mock data"
+  - "mock json response"
+  - "msw mock generator"
+last_update:
+  date: 2026-12-27
+  author: "El equipo de ZTools"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# Generador de datos de API simulados
+
+Una API simulada es un servidor falso que devuelve JSON preparado mientras se construye el backend real, para que el trabajo de frontend empiece antes. El Generador de datos de API simulados de ZTools crea el JSON, no el servidor. Elige uno de cinco tipos de registro (persona, cuenta de usuario, producto, empresa o transacción) y entre 1 y 100 registros, y obtienes un arreglo de objetos con valores realistas de la biblioteca Faker: nombres, correos, precios, fechas, UUID, direcciones. Pégalo en un service worker, un handler de msw, un archivo de json-server o tus datos de prueba. También hay resultado en CSV y en SQL INSERT.
+
+<ToolCTA href="https://ztools.zaions.com/dummy-data" toolName="Generador de datos de API simulados" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"¿Es un servidor simulado o solo un generador?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Un generador. Obtienes un documento JSON. Para servirlo por HTTP, ponlo en msw (en el navegador), json-server (Node) o Mockoon.\"}},{\"@type\":\"Question\",\"name\":\"¿Qué tan realistas son los datos?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Lo suficiente para una pantalla o una demostración. Los nombres, las calles y los teléfonos siguen el formato de Estados Unidos, pero el estado, el código postal y el país se eligen por separado, así que una dirección de Georgia puede terminar en Guadalupe.\"}},{\"@type\":\"Question\",\"name\":\"¿Puedo usar una semilla para repetir los datos?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Sí. Escribe un número como semilla en Configuración avanzada. Las fechas también quedan fijas: con una semilla se cuentan desde el 1 de enero de 2020, así que el archivo será idéntico el mes que viene.\"}},{\"@type\":\"Question\",\"name\":\"¿Admite GraphQL?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"El resultado es JSON normal. Puedes devolverlo desde un resolver de GraphQL, pero para datos simulados a partir de tu esquema usa una herramienta como @graphql-tools/mock.\"}},{\"@type\":\"Question\",\"name\":\"¿Y la privacidad?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Los registros se crean en tu navegador, y no se suben ni se guardan.\"}},{\"@type\":\"Question\",\"name\":\"¿Usa Faker.js?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Sí, @faker-js/faker. Si más adelante necesitas tus propios campos, llama a las mismas funciones en tu código, como faker.person.firstName() o faker.commerce.productName().\"}}]}"}</script>
+</head>
+
+## Casos de uso
+
+### Desarrollar el frontend antes de que esté el backend
+
+Faltan dos semanas para el backend. Genera una lista de cuentas de usuario o de productos, devuélvela desde un handler de msw y construye las pantallas con ella. Cambia los nombres de las claves para que coincidan con tu contrato.
+
+### Datos para Storybook
+
+Cada historia necesita props de ejemplo. Genera 20 productos con una semilla fija, guarda el archivo y todas las historias mostrarán la misma lista sin que nadie la escriba.
+
+### Datos para pruebas unitarias
+
+Las pruebas necesitan datos predecibles. Genéralos una vez, guárdalos como JSON e impórtalos en todas partes.
+
+### Demostraciones y presentaciones de ventas
+
+Una demostración en vivo necesita una pantalla con contenido. Los datos simulados la llenan sin mostrar a ningún cliente real.
+
+## Cómo funciona
+
+1. <strong>Elige el tipo de datos</strong>: Persona, cuenta de usuario, producto, empresa o transacción. Los campos de cada uno aparecen debajo del botón Generar. Son fijos; no puedes agregar otros.
+2. <strong>Pon una semilla si la necesitas</strong>: En Configuración avanzada, escribe un número como 42. La misma semilla, el mismo tipo y la misma cantidad dan siempre los mismos datos. Déjala en blanco para tener datos nuevos cada vez.
+3. <strong>Elige la cantidad</strong>: De 1 a 100 registros. El resultado siempre es un arreglo de objetos, aunque haya un solo registro.
+4. <strong>Copia el JSON</strong>: Copia el resultado o descárgalo como archivo .json. Minificar JSON, en Configuración avanzada, lo pone en una sola línea.
+
+## Ejemplos
+
+<p><strong>Entrada:</strong> <bdi lang="en" dir="ltr" translate="no">{"Person, 1 record, seed 42, JSON"}</bdi></p>
+
+<p><strong>Resultado:</strong> <bdi lang="en" dir="ltr" translate="no">{"[{ \"id\": \"0d9b0fd3-…\", \"firstName\": \"Nikita\", \"lastName\": \"Crist\", \"email\": \"Nikita_Crist44@example.com\", \"phone\": \"292.735.5197 x98590\", … }], then avatar, birthDate and an address object"}</bdi></p>
+
+---
+
+<p><strong>Entrada:</strong> <bdi lang="en" dir="ltr" translate="no">{"Nested data in a person or company"}</bdi></p>
+
+<p><strong>Resultado:</strong> <bdi lang="en" dir="ltr" translate="no">{"The address is an object of its own: \"address\": { \"street\": \"83251 Beech Road\", \"city\": \"Salem\", \"state\": \"Georgia\", \"zipCode\": \"87770\", \"country\": \"Guadeloupe\" }. The other three types are flat."}</bdi></p>
+
+---
+
+<p><strong>Entrada:</strong> <bdi lang="en" dir="ltr" translate="no">{"Record IDs"}</bdi></p>
+
+<p><strong>Resultado:</strong> <bdi lang="en" dir="ltr" translate="no">{"Every record gets a UUID, such as 5fb9220d-9b0f-4d32-a248-6492457c3890. There are no 1, 2, 3 IDs; number the rows yourself if a test needs them."}</bdi></p>
+
+## Preguntas frecuentes
+
+<details>
+<summary><strong>¿Es un servidor simulado o solo un generador?</strong></summary>
+
+Un generador. Obtienes un documento JSON. Para servirlo por HTTP, ponlo en msw (en el navegador), json-server (Node) o Mockoon.
+
+</details>
+
+<details>
+<summary><strong>¿Qué tan realistas son los datos?</strong></summary>
+
+Lo suficiente para una pantalla o una demostración. Los nombres, las calles y los teléfonos siguen el formato de Estados Unidos, pero el estado, el código postal y el país se eligen por separado, así que una dirección de Georgia puede terminar en Guadalupe.
+
+</details>
+
+<details>
+<summary><strong>¿Puedo usar una semilla para repetir los datos?</strong></summary>
+
+Sí. Escribe un número como semilla en Configuración avanzada. Las fechas también quedan fijas: con una semilla se cuentan desde el 1 de enero de 2020, así que el archivo será idéntico el mes que viene.
+
+</details>
+
+<details>
+<summary><strong>¿Admite GraphQL?</strong></summary>
+
+El resultado es JSON normal. Puedes devolverlo desde un resolver de GraphQL, pero para datos simulados a partir de tu esquema usa una herramienta como @graphql-tools/mock.
+
+</details>
+
+<details>
+<summary><strong>¿Y la privacidad?</strong></summary>
+
+Los registros se crean en tu navegador, y no se suben ni se guardan.
+
+</details>
+
+<details>
+<summary><strong>¿Usa Faker.js?</strong></summary>
+
+Sí, @faker-js/faker. Si más adelante necesitas tus propios campos, llama a las mismas funciones en tu código, como faker.person.firstName() o faker.commerce.productName().
+
+</details>
+
+## Consejos
+
+- Anota la semilla junto al archivo de datos. Así cualquier persona del equipo puede volver a crear el mismo archivo.
+- Todos los correos terminan en example.com, example.org o example.net. Esos dominios están reservados para ejemplos, así que una prueba no puede escribirle a una persona real.
+- Para las capturas, cambia algunos nombres a mano si tu producto se usa fuera de Estados Unidos. Todos salen de una lista en inglés.
+- Combínalo con msw (Mock Service Worker) para servir los datos durante el desarrollo de frontend sin levantar un servidor de Node.
+
+## Probar ahora
+
+Abre Generador de datos de API simulados en <strong>[https://ztools.zaions.com/es/dummy-data](https://ztools.zaions.com/es/dummy-data)</strong> para usar la herramienta.
+
+[Abrir la herramienta ↗](https://ztools.zaions.com/es/dummy-data)
+
+---
+
+<small>Última actualización: 2026-12-27 · Autor: El equipo de ZTools · [Editar esta página en GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/es/docusaurus-plugin-content-docs/current/tools/generator/mock-api.mdx)</small>

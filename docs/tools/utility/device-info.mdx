@@ -1,7 +1,7 @@
 ---
 id: device-info
-title: "Device Info — Browser, OS, Screen, Free Detection"
-description: "See what your browser knows about your device: OS, browser, screen, GPU, language, timezone. Privacy-aware. Handy when support asks what you are running."
+title: "Device Info — Browser, Screen, GPU and Language, Free"
+description: "See what your browser tells websites about your device: browser version, platform, screen, GPU, language and time zone. Copy it all for a support ticket."
 sidebar_label: "Device Info"
 keywords:
   - "device info checker"
@@ -10,15 +10,15 @@ keywords:
   - "device os detection"
   - "browser info viewer"
 last_update:
-  date: 2026-05-06
-  author: The ZTools team
+  date: 2026-12-26
+  author: "The ZTools team"
 ---
 
 import ToolCTA from '@site/src/components/ToolCTA';
 
 # Device Info
 
-Device info shows what your browser exposes to any website you visit — OS, browser engine + version, screen resolution, GPU (via WebGL renderer string), language, timezone, color depth, supported features (touch, WebGL, WebRTC). Useful for privacy audits ("what fingerprintable data does my browser leak?"), debugging cross-device bugs, and understanding why a site renders differently on your device. The ZTools Device Info tool reads only standard JavaScript APIs — no probing, no upload, no tracking.
+Device info shows what your browser gives to any website you visit: its name and version, the platform, screen size, graphics chip, language, time zone, colour depth, touch support and more. It is useful for seeing what could be used to recognise you, for tracking down a bug that appears on one device only, and for telling support what you are running. The ZTools Device Info tool reads these values from standard browser features and shows them on the page. None of them are uploaded.
 
 <ToolCTA href="https://ztools.zaions.com/screen-info" toolName="Device Info" kind="browser" />
 
@@ -26,64 +26,64 @@ Device info shows what your browser exposes to any website you visit — OS, bro
 
 ### Privacy audit your browser
 
-See what fingerprintable data your browser exposes. Higher entropy = easier to track across sites.
+See what your browser hands over without asking. The more unusual the combination, the easier it is to recognise you on another site.
 
 ### Debug a "works on my machine" bug
 
-A bug only reproduces on a specific OS / browser / GPU combo. Tool exposes the exact env.
+A bug only shows up with one browser, screen or graphics chip. Open this page on that device and copy the details.
 
-### Verify a VPN / privacy extension is working
+### See what a VPN leaves unchanged
 
-Tool shows reported timezone / locale / IP-derived country. If they match your VPN region, the protection is active.
+A VPN changes your IP address, which this page doesn't show. Your time zone and language come from your device, so they usually stay the same and can give your region away.
 
 ### Quick reference for support tickets
 
-Copy device info into a bug report — saves the engineer from asking "what browser version?"
+Press Copy JSON and paste it into a bug report. It saves the engineer from asking "what browser version?"
 
 ## How it works
 
-1. **Page loads** — JavaScript reads navigator, screen, Intl, performance APIs.
-2. **Display** — Sections: OS / browser, screen, language / timezone, GPU, network, supported features.
-3. **Privacy info** — Each value tagged with how fingerprintable it is. High-entropy values (GPU string, timezone + locale combo) flag.
-4. **Copy** — One-click copy of all info as JSON or formatted text — paste into bug reports.
+1. <strong>Open the page</strong> — The values are read from your browser straight away; there is nothing to fill in.
+2. <strong>Read the sections</strong> — A summary comes first, then Browser, Locale & preferences, Screen, and Hardware & capabilities. The last panel shows the window size and connection, and follows along as you resize or scroll.
+3. <strong>Refresh if something changed</strong> — Moved the window to another monitor, or changed your language or dark mode? Press Refresh to read the values again.
+4. <strong>Copy or download</strong> — Copy JSON or Download JSON takes everything. The small copy buttons take one value, such as the user agent.
 
 ## Examples
 
-**Input:** Chrome on macOS
+<strong>Input:</strong> Chrome on macOS
 
-**Output:** OS: macOS 14.5; Browser: Chrome 130; Screen: 2880×1800 @ 2x; GPU: Apple M2 Pro; Language: en-US; Timezone: America/New_York.
+<strong>Output:</strong> Browser: Chrome 130.0. Platform: macOS. Resolution: 1440 × 900 px, pixel ratio 2×. Language: en-US. Time zone: America/New_York.
 
 ---
 
-**Input:** Firefox with privacy add-ons
+<strong>Input:</strong> Firefox on any computer
 
-**Output:** Many fields show "blocked / spoofed". Reduces fingerprint surface.
+<strong>Output:</strong> Device memory shows "Not exposed by this browser", and the Connection panel says the details can't be read. Firefox doesn't offer them to websites.
 
 ## Frequently asked questions
 
 <details>
-<summary>**Is this all websites can see?**</summary>
+<summary><strong>Is this all websites can see?</strong></summary>
 
-It's the obvious data. Websites can also probe rendering quirks (Canvas fingerprinting), audio context, font availability, behavioral signals — these aren't shown here. For a deeper audit, use AmIUnique.org / EFF's Cover Your Tracks.
-
-</details>
-
-<details>
-<summary>**Why does my GPU show as "Apple GPU"?**</summary>
-
-Some browsers redact the precise GPU model to reduce fingerprinting. Safari especially. Chrome and Firefox usually expose the full string.
+No. Websites can also test how your browser draws images, handles sound and which fonts you have, and none of that is shown here. For a deeper check, use AmIUnique.org or the EFF's Cover Your Tracks.
 
 </details>
 
 <details>
-<summary>**Can I block this info?**</summary>
+<summary><strong>Why does my GPU show as "Apple GPU"?</strong></summary>
 
-Privacy extensions (uBlock, Privacy Badger) and browser settings (Firefox's resistFingerprinting, Brave's shields) can spoof or block many fields.
+Safari gives every site that same general answer on purpose, so your exact chip can't be used to recognise you. Chrome usually gives the full name; Firefox gives a similar model instead of the exact one.
 
 </details>
 
 <details>
-<summary>**Privacy?**</summary>
+<summary><strong>Can I block this info?</strong></summary>
+
+Partly. Firefox's resistFingerprinting setting and Brave's shields change or hide some of these values. Extensions such as uBlock Origin and Privacy Badger block many trackers from loading, but leave the values themselves alone.
+
+</details>
+
+<details>
+<summary><strong>Privacy?</strong></summary>
 
 Tool reads locally and shows the values. Nothing is uploaded.
 
@@ -91,17 +91,17 @@ Tool reads locally and shows the values. Nothing is uploaded.
 
 ## Tips
 
-- Run the same audit in different browsers — entropy varies dramatically. Tor Browser leaks the least; Chrome the most.
-- For bug reports, screenshot or copy the full JSON — saves engineers from asking 10 questions.
-- After enabling a privacy extension, re-run to verify the change took effect.
-- For a comprehensive fingerprint audit, also visit AmIUnique.org — combines this info with rendering / audio / WebRTC checks.
+- Open the page in two browsers and compare. Chrome and Edge add memory and connection details that Firefox and Safari leave out.
+- For bug reports, paste the JSON, not a screenshot: the engineer can search it.
+- Don't post the JSON in public. Together, the values can help someone recognise your device.
+- For a full fingerprint check, visit AmIUnique.org as well. It adds the drawing, audio and font tests.
 
 ## Try it now
 
-Open Device Info at **[https://ztools.zaions.com/screen-info](https://ztools.zaions.com/screen-info)** to use the tool.
+Open Device Info at <strong>[https://ztools.zaions.com/screen-info](https://ztools.zaions.com/screen-info)</strong> to use the tool.
 
 [Open the tool ↗](https://ztools.zaions.com/screen-info)
 
 ---
 
-*Last updated: 2026-05-06 · Author: The ZTools team · [Edit this page on GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/docs/tools/utility/device-info.mdx)*
+<small>Last updated: 2026-12-26 · Author: The ZTools team · [Edit this page on GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/docs/tools/utility/device-info.mdx)</small>

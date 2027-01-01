@@ -1,0 +1,134 @@
+---
+id: utf8-to-binary
+title: "UTF-8 转二进制转换器：按位查看文本编码"
+description: "把 UTF-8 文本转换为二进制（0/1）。查看每个字节的 8 位，还可以每行显示 4、8 或 16 个字节。也能解码。"
+sidebar_label: "UTF-8 转二进制转换器"
+keywords:
+  - "utf-8 to binary"
+  - "text to binary unicode"
+  - "utf8 bit-level"
+  - "unicode binary view"
+  - "free binary encoder"
+  - "variable-width encoding demo"
+last_update:
+  date: 2026-12-26
+  author: "ZTools 团队"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# UTF-8 转二进制转换器
+
+UTF-8 转二进制转换器显示文本中每个字符在 UTF-8 编码下的 0 和 1。讲解变长编码、排查字节对齐问题，或制作极客风海报和谜题线索，都用得上。ZTools UTF-8 转二进制转换器支持完整的 Unicode，每个字节写成 8 位，可按每行 4、8 或 16 个字节换行，还能在同一页把二进制解码回文本。
+
+<ToolCTA href="https://ztools.zaions.com/utf8-to-binary" toolName="UTF-8 转二进制转换器" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"UTF-8 怎样表示多字节序列？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"开头的几位说明长度。0xxxxxxx = 1 个字节（ASCII）。110xxxxx = 2 个字节（后接一个延续字节 10xxxxxx）。1110xxxx = 3 个字节。11110xxx = 4 个字节。延续字节始终以 10 开头。\"}},{\"@type\":\"Question\",\"name\":\"怎样区分首字节和延续字节？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"看前两位。以 10 开头的字节接续前一个字符，其他字节则开始一个新字符。每行一个字节时，一眼就能看出来。\"}},{\"@type\":\"Question\",\"name\":\"能输出不带分隔符的二进制吗？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"能。把“字节分隔符”设为“无”，不启用分组大小，就会得到连成一串的 0 和 1。\"}},{\"@type\":\"Question\",\"name\":\"二进制流的延续字节数量不对会怎样？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"解码器会拒绝，并提示这些字节不是有效的 UTF-8 文本。它还会检查位数是否为 8 的倍数。\"}},{\"@type\":\"Question\",\"name\":\"表情符号总是 4 个字节吗？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"很多是。有些较早的符号（♥、☀）只需 3 个字节，由几部分组成的表情符号，例如旗帜，需要 8 个或更多。\"}},{\"@type\":\"Question\",\"name\":\"和“二进制转文本转换器”有什么不同？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"普通 UTF-8 时，两者给出的位相同。这个工具可以按每行 4、8 或 16 个字节换行；“二进制转文本转换器”还支持 Unicode 码点和自定义分隔符。\"}}]}"}</script>
+</head>
+
+## 适用场景
+
+### 讲解变长编码
+
+让学生看 UTF-8 的首字节规律：0xxxxxxx（1 个字节）、110xxxxx 10xxxxxx（2 个字节）、1110xxxx 10xxxxxx 10xxxxxx（3 个字节），依此类推。每一位都看得见。
+
+### 制作教学谜题
+
+谜题给出一串二进制，读者要懂 UTF-8 才能解码，比单纯的 ASCII 二进制更有深度。
+
+### 排查字节对齐
+
+某个比特流协议嵌有 UTF-8 片段；把它的位与这里显示的比较，就能看出文本从哪里开始。
+
+### 极客风艺术图
+
+海报用 0 和 1 写出一句名言。生成、设好格式、打印。
+
+## 工作原理
+
+1. <strong>粘贴文本</strong>：Unicode：拉丁文、CJK、表情符号。
+2. <strong>编码为 UTF-8</strong>：每个码点按 UTF-8 规则变成 1–4 个字节。
+3. <strong>设置位的格式</strong>：每个字节写成 8 位。字节之间用空格（默认）、换行，或不加分隔。还有一个开关，可在每个字节前加 0b。
+4. <strong>设置每行长度</strong>：“高级设置”中的“分组大小”会在每 4、8 或 16 个字节后换行。
+5. <strong>复制或解码</strong>：复制这些位，或下载为 .txt 文件。交换箭头会把它们移到输入框，再变回文本。
+
+## 示例
+
+<p><strong>输入：</strong> <bdi lang="en" dir="ltr" translate="no">{"Hi (UTF-8 → binary)"}</bdi></p>
+
+<p><strong>输出：</strong> <bdi lang="en" dir="ltr" translate="no">{"01001000 01101001"}</bdi></p>
+
+---
+
+<p><strong>输入：</strong> <bdi lang="en" dir="ltr" translate="no">{"€ (UTF-8 → binary)"}</bdi></p>
+
+<p><strong>输出：</strong> <bdi lang="en" dir="ltr" translate="no">{"11100010 10000010 10101100 — leading 1110 indicates 3-byte sequence"}</bdi></p>
+
+---
+
+<p><strong>输入：</strong> <bdi lang="en" dir="ltr" translate="no">{"🚀 (UTF-8 → binary)"}</bdi></p>
+
+<p><strong>输出：</strong> <bdi lang="en" dir="ltr" translate="no">{"11110000 10011111 10011010 10000000 — leading 11110 indicates 4-byte sequence"}</bdi></p>
+
+## 常见问题
+
+<details>
+<summary><strong>UTF-8 怎样表示多字节序列？</strong></summary>
+
+开头的几位说明长度。`0xxxxxxx` = 1 个字节（ASCII）。`110xxxxx` = 2 个字节（后接一个延续字节 `10xxxxxx`）。`1110xxxx` = 3 个字节。`11110xxx` = 4 个字节。延续字节始终以 `10` 开头。
+
+</details>
+
+<details>
+<summary><strong>怎样区分首字节和延续字节？</strong></summary>
+
+看前两位。以 10 开头的字节接续前一个字符，其他字节则开始一个新字符。每行一个字节时，一眼就能看出来。
+
+</details>
+
+<details>
+<summary><strong>能输出不带分隔符的二进制吗？</strong></summary>
+
+能。把“字节分隔符”设为“无”，不启用分组大小，就会得到连成一串的 0 和 1。
+
+</details>
+
+<details>
+<summary><strong>二进制流的延续字节数量不对会怎样？</strong></summary>
+
+解码器会拒绝，并提示这些字节不是有效的 UTF-8 文本。它还会检查位数是否为 8 的倍数。
+
+</details>
+
+<details>
+<summary><strong>表情符号总是 4 个字节吗？</strong></summary>
+
+很多是。有些较早的符号（♥、☀）只需 3 个字节，由几部分组成的表情符号，例如旗帜，需要 8 个或更多。
+
+</details>
+
+<details>
+<summary><strong>和“二进制转文本转换器”有什么不同？</strong></summary>
+
+普通 UTF-8 时，两者给出的位相同。这个工具可以按每行 4、8 或 16 个字节换行；“二进制转文本转换器”还支持 Unicode 码点和自定义分隔符。
+
+</details>
+
+## 技巧
+
+- 教学时设为每行一个字节，让学生标出所有以 10 开头的行。
+- 做极客风海报时，不加分隔符的二进制每行能放更多字符。
+- 解码一次，确认你的位流没有错误。
+- 研究隐写时，要保留完整的字节：丢失一位，后面的全部错位，文本就无法解码。
+- 想要更短？“UTF-8 转十六进制转换器”用两个字符显示同一个字节。
+
+## 立即试用
+
+前往 <strong>[https://ztools.zaions.com/zh-Hans/utf8-to-binary](https://ztools.zaions.com/zh-Hans/utf8-to-binary)</strong> 打开并使用“UTF-8 转二进制转换器”。
+
+[打开工具 ↗](https://ztools.zaions.com/zh-Hans/utf8-to-binary)
+
+---
+
+<small>最近更新：2026-12-26 · 作者：ZTools 团队 · [在 GitHub 上编辑此页](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/zh-Hans/docusaurus-plugin-content-docs/current/tools/encoding/utf8-to-binary.mdx)</small>

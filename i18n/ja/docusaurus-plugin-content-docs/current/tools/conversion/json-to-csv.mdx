@@ -1,0 +1,133 @@
+---
+id: json-to-csv
+title: "JSON→CSV 変換 — オブジェクトを表計算用に展開"
+description: "JSON 配列を CSV に変換します。見出しを自動で検出し、引用符を正しく付け、入れ子のオブジェクトを展開。JSON を貼り付け、できたファイルを Excel や Google スプレッドシートで開けます。"
+sidebar_label: "JSON→CSV"
+keywords:
+  - "json to csv"
+  - "convert json to csv"
+  - "json to spreadsheet"
+  - "json to excel"
+  - "flatten json to csv"
+  - "json csv converter online"
+  - "free json csv tool"
+  - "json array to csv"
+last_update:
+  date: 2026-12-26
+  author: "ZTools チーム"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# JSON→CSV
+
+JSON から CSV への変換では、オブジェクトの JSON 配列から、1 オブジェクトを 1 行とする CSV ファイルを作ります。見出し行には、全オブジェクトのキーを合わせたものを使います。ZTools の JSON→CSV ツールは、引用符の規則が RFC 4180 に準拠し（カンマ、引用符、改行を含むフィールドは二重引用符で囲み、中の引用符は 2 つ重ねる）、入れ子のオブジェクトをドットでつないだキーで展開し、足りないキーは空のセルにします。ファイルは Excel、Google スプレッドシート、Apple Numbers、LibreOffice Calc で開け、`COPY FROM` や `LOAD DATA` でデータベースにも読み込めます。
+
+<ToolCTA href="https://ztools.zaions.com/tools/json-to-csv" toolName="JSON→CSV" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"配列の中のオブジェクトで、キーが違う場合はどうなりますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"見出し行は、全オブジェクトのキーをすべて合わせたものになります。その行にないキーは空のセルになり、列が抜けることはありません。\"}},{\"@type\":\"Question\",\"name\":\"入れ子の配列に対応していますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"入れ子の配列は、JSON の文字列として CSV のセルに入るので、タグは [\\\"a\\\",\\\"b\\\"] のようになります。項目ごとに 1 行必要なら、変換の前に JSON の形を変えてください。\"}},{\"@type\":\"Question\",\"name\":\"すべてのフィールドを引用符で囲みますか？それとも必要なときだけですか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"必要なときだけです（RFC 4180 の最小限の引用符）。区切り文字、引用符、改行を含むフィールドが対象です。規格に沿ったまま、CSV をいちばん小さく保てます。\"}},{\"@type\":\"Question\",\"name\":\"区切り文字をセミコロンやタブに変えられますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"はい。カンマ、セミコロン、タブ、縦棒から選べます。お使いの地域の Excel がセミコロンを標準の区切りにしている場合（ヨーロッパ大陸のほとんど）に便利です。\"}},{\"@type\":\"Question\",\"name\":\"null と undefined はどう扱われますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"null と、一部のオブジェクトにないキーは、空のセルになります。JSON そのものに undefined はありません。\"}},{\"@type\":\"Question\",\"name\":\"同じ JSON を変換し直しても、出力は同じですか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"はい。列の順序は、キーが最初に出てきた順で決まるので、同じ入力ならいつも同じです。何度変換しても、1 バイトも変わらない出力になります。\"}}]}"}</script>
+</head>
+
+## 使いどころ
+
+### 関係者のために、API レスポンスを表計算ファイルにする
+
+プロダクトマネージャー、マーケター、経理の担当者は、毎日表計算ソフトで仕事をしています。`/users.json`、`/orders.json`、アクセス解析の書き出しを CSV に変換して渡せば、JSON に触れることなく、集計も絞り込みもグラフ作成もできます。
+
+### JSON データをリレーショナルデータベースに一括で取り込む
+
+Postgres の `\\copy table FROM 'file.csv' CSV HEADER` は、ファイル全体を一度に読み込みます。JSON のダンプを先に CSV に変換してから一括で読み込めば、1 行ずつ INSERT 文を実行するよりずっと速く済みます。
+
+### 自分のアプリの CSV 書き出しを設計する
+
+アプリで「CSV をダウンロード」がクリックされたとき、フロントエンドが API から JSON を取得し、クライアント側で変換する方法があります。先に実際のレスポンスをここに貼り付けて、ユーザーに渡る列と、もっとよい名前が必要な入れ子の項目を確かめてください。
+
+### 技術者ではない相手と、構造のあるデータを共有する
+
+同僚に JSON ファイルを送ると、「どうやって開くの？」と聞かれます。同じデータを CSV で送れば、ダブルクリックするだけで読めます。技術部門の外で表のデータをやり取りするなら、CSV はどこでも通じる形式です。
+
+## 仕組み
+
+1. <strong>入力欄に JSON 配列を貼り付ける</strong>：オブジェクトの配列を使います：`[\{...\}, \{...\}]`。オブジェクトが 1 つだけなら、1 行になります。数値や文字だけの場合は、何が必要かを伝えるエラーが出ます。
+2. <strong>展開の方法を決める</strong>：入れ子のオブジェクトは、ドットでつないだ列（`address.city`）になります。「入れ子のオブジェクトを展開」をオフにすると、それぞれが JSON のまま 1 つの列に入ります。
+3. <strong>入力に合わせて CSV が表示される</strong>：すべてのオブジェクトを調べ、キーを合わせて見出し行を作り、オブジェクトごとに 1 行の CSV を、RFC 4180 に沿った引用符で書き出します。
+4. <strong>出力を確認する</strong>：見出し行に必要な列がすべてあるか確かめてください。200,000 文字を超えると画面には先頭だけが表示されますが、「コピー」と「ダウンロード」では全体が得られます。
+5. <strong>ダウンロードまたはコピー</strong>：`converted.csv` として保存し、表計算ソフトで開きます。Excel で文字化けするときは、「UTF-8 BOM」をオンにしてもう一度ダウンロードしてください。
+
+## 例
+
+<p><strong>入力：</strong> <bdi lang="en" dir="ltr" translate="no">{"[{\"name\":\"Ahsan\",\"city\":\"Lahore\"},{\"name\":\"Fatima\",\"city\":\"Karachi\"}]"}</bdi></p>
+
+<strong>出力：</strong>
+
+<pre className="typedSample" lang="en" dir="ltr" translate="no">{"name,city\nAhsan,Lahore\nFatima,Karachi"}</pre>
+
+---
+
+<p><strong>入力：</strong> <bdi lang="en" dir="ltr" translate="no">{"[{\"id\":1,\"meta\":{\"tag\":\"a\",\"score\":3}}]"}</bdi></p>
+
+<strong>出力：</strong>
+
+<pre className="typedSample" lang="en" dir="ltr" translate="no">{"id,meta.tag,meta.score\n1,a,3"}</pre>
+
+## よくある質問
+
+<details>
+<summary><strong>配列の中のオブジェクトで、キーが違う場合はどうなりますか？</strong></summary>
+
+見出し行は、全オブジェクトのキーをすべて合わせたものになります。その行にないキーは空のセルになり、列が抜けることはありません。
+
+</details>
+
+<details>
+<summary><strong>入れ子の配列に対応していますか？</strong></summary>
+
+入れ子の配列は、JSON の文字列として CSV のセルに入るので、タグは ["a","b"] のようになります。項目ごとに 1 行必要なら、変換の前に JSON の形を変えてください。
+
+</details>
+
+<details>
+<summary><strong>すべてのフィールドを引用符で囲みますか？それとも必要なときだけですか？</strong></summary>
+
+必要なときだけです（RFC 4180 の最小限の引用符）。区切り文字、引用符、改行を含むフィールドが対象です。規格に沿ったまま、CSV をいちばん小さく保てます。
+
+</details>
+
+<details>
+<summary><strong>区切り文字をセミコロンやタブに変えられますか？</strong></summary>
+
+はい。カンマ、セミコロン、タブ、縦棒から選べます。お使いの地域の Excel がセミコロンを標準の区切りにしている場合（ヨーロッパ大陸のほとんど）に便利です。
+
+</details>
+
+<details>
+<summary><strong>null と undefined はどう扱われますか？</strong></summary>
+
+null と、一部のオブジェクトにないキーは、空のセルになります。JSON そのものに undefined はありません。
+
+</details>
+
+<details>
+<summary><strong>同じ JSON を変換し直しても、出力は同じですか？</strong></summary>
+
+はい。列の順序は、キーが最初に出てきた順で決まるので、同じ入力ならいつも同じです。何度変換しても、1 バイトも変わらない出力になります。
+
+</details>
+
+## ヒント
+
+- 出力の最初の 3 行を必ず見て、見出しが思ったとおりか確かめましょう。
+- 変更のたびに変換し直すので、とても大きな配列では、まず数百行だけ貼り付けて列を確かめてください。
+- Excel ですべてが A 列に入ってしまうときは、区切り文字をセミコロンにしてもう一度ダウンロードしてください。Excel は、お使いの地域のリスト区切り文字に従います。
+- Google スプレッドシートでは、CSV を A1 に貼り付けてから「データ」→「テキストを列に分割」を選びます。
+
+## 今すぐ試す
+
+<strong>[https://ztools.zaions.com/ja/tools/json-to-csv](https://ztools.zaions.com/ja/tools/json-to-csv)</strong>でJSON→CSVを開いて使います。
+
+[ツールを開く ↗](https://ztools.zaions.com/ja/tools/json-to-csv)
+
+---
+
+<small>最終更新：2026-12-26 · 執筆：ZTools チーム · [このページを GitHub で編集](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/ja/docusaurus-plugin-content-docs/current/tools/conversion/json-to-csv.mdx)</small>

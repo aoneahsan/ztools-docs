@@ -1,0 +1,133 @@
+---
+id: ip-address-converter
+title: "Conversor de endereço IP — IPv4, IPv6, decimal, hex e binário"
+description: "Converta IPv4 em inteiro, hex, binário e octal, e IPv6 entre as formas compacta, expandida e de inteiro de 128 bits. Cole uma forma e copie a que você precisa."
+sidebar_label: "Conversor de endereço IP"
+keywords:
+  - "ip address converter"
+  - "ipv4 to integer"
+  - "ipv6 expander"
+  - "ip to hex"
+  - "ip to binary"
+  - "ipv4 ipv6 converter"
+last_update:
+  date: 2026-12-26
+  author: "Equipe do ZTools"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# Conversor de endereço IP
+
+Um conversor de endereço IP passa um endereço de uma representação para outra. No IPv4: decimal com pontos (192.168.1.1), inteiro decimal de 32 bits (3232235777), hex (0xc0a80101) e binário (11000000.10101000.00000001.00000001). No IPv6: forma compacta (2001:db8::1), expandida (2001:0db8:0000:0000:0000:0000:0000:0001), inteiro de 128 bits e hex. Serve para guardar IPs com eficiência em um banco de dados (um inteiro ocupa 4 bytes, contra uma string de 15 caracteres), ler logs de servidor que registram IPs como inteiros, configurar equipamentos de rede e aprender como um IP é codificado. O Conversor de endereço IP do ZTools descobre o que você digitou (IPv4, IPv6, um número comum ou um valor hex com 0x) e lista todos os formatos, cada um com seu botão de copiar, além do nome de DNS reverso e do tipo do endereço, como privado ou loopback.
+
+<ToolCTA href="https://ztools.zaions.com/ip-address-converter" toolName="Conversor de endereço IP" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"Por que guardar IPs como inteiros?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Ocupam menos (4 bytes, contra uma string de ~15 caracteres), permitem consultas por faixa e aceleram as buscas no índice. O MySQL tem INET_ATON() / INET_NTOA() para a conversão.\"}},{\"@type\":\"Question\",\"name\":\"IPv4 ou IPv6: qual usar?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Instalações novas devem aceitar os dois (dual-stack). O IPv6 é o futuro (o IPv4 está esgotado na maioria das regiões). Quase todos os sistemas operacionais e roteadores modernos aceitam os dois de forma transparente.\"}},{\"@type\":\"Question\",\"name\":\"Por que `::1` é um IPv6 válido?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\":: representa uma sequência de grupos de zeros. Então ::1 = 0:0:0:0:0:0:0:1 = loopback do IPv6 (o equivalente do 127.0.0.1 no IPv4).\"}},{\"@type\":\"Question\",\"name\":\"Como funciona o mapeamento de IPv4 em IPv6?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"::ffff:192.168.1.1 é um “IPv6 com IPv4 mapeado”: embute um endereço IPv4 no espaço do IPv6. APIs dual-stack o usam. A ferramenta mostra a forma mapeada de qualquer IPv4 e extrai o IPv4 de um endereço mapeado.\"}},{\"@type\":\"Question\",\"name\":\"O que é um inteiro de 128 bits?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Um endereço IPv6 lido como um só número, de até 2^128 − 1, cerca de 3,4 × 10^38. Os números comuns do JavaScript não o guardam com exatidão, então a ferramenta usa BigInt, e todos os dígitos estão certos.\"}},{\"@type\":\"Question\",\"name\":\"0.0.0.0 é válido?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Sim. Representa “qualquer endereço” e em geral serve para associar um socket a todas as interfaces. Não é um endereço que se possa alcançar.\"}}]}"}</script>
+</head>
+
+## Casos de uso
+
+### Decidir como guardar IPs no banco
+
+Guardar IPs como inteiros de 32 bits economiza espaço e permite consultas por faixa (`WHERE ip BETWEEN x AND y`). Converta aqui o primeiro e o último endereço da faixa e cole os dois números na consulta.
+
+### Ler logs com IPs em números inteiros
+
+Alguns sistemas registram o IP como um número de 32 bits. Cole 3232235777 e leia 192.168.1.1.
+
+### Registros de DNS reverso
+
+Um registro PTR precisa do endereço ao contrário: 192.168.1.1 é 1.1.168.192.in-addr.arpa. No IPv6 são 32 dígitos invertidos, que ninguém quer digitar à mão. Copie das últimas linhas da lista.
+
+### Expandir ou comprimir um IPv6
+
+Forma compacta `::1` ou expandida `0000:0000:...:0001`: uma configuração de ACL pode exigir uma delas, e a ferramenta converte nos dois sentidos.
+
+## Como funciona
+
+1. <strong>Digite o IP</strong> — IPv4 em decimal com pontos, IPv6 compacto ou expandido, um inteiro decimal ou um valor hex que comece com 0x. Não é preciso dizer qual deles é.
+2. <strong>Confira o selo</strong> — “IPv4 detectado” ou “IPv6 detectado”. Qualquer outra coisa gera um erro que diz o que está errado, como um octeto acima de 255.
+3. <strong>Copie um formato</strong> — IPv4: decimal, binário, hex, octal, inteiro de 32 bits e PTR. IPv6: comprimido, expandido, entre colchetes para URLs, inteiro de 128 bits, hex e PTR. Copie tudo ou baixe um arquivo de texto.
+4. <strong>Leia o tipo do endereço</strong> — Acima da lista: privado, loopback, link-local (fe80::/10), unique local (fc00::/7), multicast, público e outros, com a classe (A–E) no IPv4.
+
+## Exemplos
+
+<p><strong>Entrada:</strong> <bdi lang="en" dir="ltr" translate="no">{"192.168.1.1"}</bdi></p>
+
+<p><strong>Saída:</strong> <bdi lang="en" dir="ltr" translate="no">{"Integer: 3232235777. Hex: 0xc0a80101. Binary: 11000000.10101000.00000001.00000001."}</bdi></p>
+
+---
+
+<p><strong>Entrada:</strong> <bdi lang="en" dir="ltr" translate="no">{"2001:db8::1"}</bdi></p>
+
+<p><strong>Saída:</strong> <bdi lang="en" dir="ltr" translate="no">{"Expanded: 2001:0db8:0000:0000:0000:0000:0000:0001. Hex: 0x20010db8000000000000000000000001."}</bdi></p>
+
+---
+
+<p><strong>Entrada:</strong> <bdi lang="en" dir="ltr" translate="no">{"167772161"}</bdi></p>
+
+<p><strong>Saída:</strong> <bdi lang="en" dir="ltr" translate="no">{"IPv4 10.0.0.1. Type: Private — RFC 1918 (10.0.0.0/8) · Class A."}</bdi></p>
+
+## Perguntas frequentes
+
+<details>
+<summary><strong>Por que guardar IPs como inteiros?</strong></summary>
+
+Ocupam menos (4 bytes, contra uma string de ~15 caracteres), permitem consultas por faixa e aceleram as buscas no índice. O MySQL tem `INET_ATON()` / `INET_NTOA()` para a conversão.
+
+</details>
+
+<details>
+<summary><strong>IPv4 ou IPv6: qual usar?</strong></summary>
+
+Instalações novas devem aceitar os dois (dual-stack). O IPv6 é o futuro (o IPv4 está esgotado na maioria das regiões). Quase todos os sistemas operacionais e roteadores modernos aceitam os dois de forma transparente.
+
+</details>
+
+<details>
+<summary><strong>Por que `::1` é um IPv6 válido?</strong></summary>
+
+`::` representa uma sequência de grupos de zeros. Então `::1` = `0:0:0:0:0:0:0:1` = loopback do IPv6 (o equivalente do `127.0.0.1` no IPv4).
+
+</details>
+
+<details>
+<summary><strong>Como funciona o mapeamento de IPv4 em IPv6?</strong></summary>
+
+`::ffff:192.168.1.1` é um “IPv6 com IPv4 mapeado”: embute um endereço IPv4 no espaço do IPv6. APIs dual-stack o usam. A ferramenta mostra a forma mapeada de qualquer IPv4 e extrai o IPv4 de um endereço mapeado.
+
+</details>
+
+<details>
+<summary><strong>O que é um inteiro de 128 bits?</strong></summary>
+
+Um endereço IPv6 lido como um só número, de até 2^128 − 1, cerca de 3,4 × 10^38. Os números comuns do JavaScript não o guardam com exatidão, então a ferramenta usa BigInt, e todos os dígitos estão certos.
+
+</details>
+
+<details>
+<summary><strong>0.0.0.0 é válido?</strong></summary>
+
+Sim. Representa “qualquer endereço” e em geral serve para associar um socket a todas as interfaces. Não é um endereço que se possa alcançar.
+
+</details>
+
+## Dicas
+
+- Em bancos de dados, guarde IPs como INT (IPv4) ou BINARY(16) (IPv6). Use as funções de conversão do próprio banco.
+- Em logs, converta os IPs inteiros em decimal com pontos na hora de mostrar, não na de guardar.
+- Abreviações do IPv6: os zeros à esquerda de cada grupo são opcionais, e `::` substitui uma única sequência de grupos só de zeros.
+- Em programação de rede, teste sempre os dois caminhos, IPv4 e IPv6. O dual-stack faz diferença.
+- Faixas reservadas que vale conhecer: 10/8, 172.16/12, 192.168/16 (IPv4 privado); fc00::/7 (IPv6 unique-local); fe80::/10 (link-local).
+
+## Testar agora
+
+Abra Conversor de endereço IP em <strong>[https://ztools.zaions.com/pt-BR/ip-address-converter](https://ztools.zaions.com/pt-BR/ip-address-converter)</strong> para usar a ferramenta.
+
+[Abrir a ferramenta ↗](https://ztools.zaions.com/pt-BR/ip-address-converter)
+
+---
+
+<small>Última atualização: 2026-12-26 · Autoria: Equipe do ZTools · [Editar esta página no GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/pt-BR/docusaurus-plugin-content-docs/current/tools/conversion/ip-address-converter.mdx)</small>

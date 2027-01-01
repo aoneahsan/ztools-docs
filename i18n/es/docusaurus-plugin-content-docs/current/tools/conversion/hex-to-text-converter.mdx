@@ -1,0 +1,144 @@
+---
+id: hex-to-text-converter
+title: "Conversor de hexadecimal a texto ASCII, y de texto a hex"
+description: "Convierte hexadecimal a texto ASCII y texto a hexadecimal. Acepta 48 65 6c 6c 6f o 48656c6c6f, cuenta los bytes y da mayúsculas o quita los espacios si quieres."
+sidebar_label: "Convertir hexadecimal a texto"
+keywords:
+  - "hex to text"
+  - "hex to ascii"
+  - "hex string to text"
+  - "text to hex"
+  - "hex decoder"
+  - "hexadecimal converter"
+last_update:
+  date: 2026-12-27
+  author: "El equipo de ZTools"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# Convertir hexadecimal a texto
+
+Un conversor de hexadecimal a texto pasa de los valores hexadecimales de los bytes a texto que se puede leer, y al revés. Se usa para decodificar volcados de capturas de paquetes o de inspectores de memoria, codificar cadenas para protocolos binarios, depurar problemas de codificación, crear datos de prueba y resolver retos CTF o de análisis forense. El Conversor de hexadecimal a texto de ZTools lee los bytes como UTF-8, así que las letras simples, las acentuadas y los emojis salen bien. Los espacios, los dos puntos y los saltos de línea entre bytes se ignoran, igual que los prefijos 0x. En el otro sentido escribe hexadecimal en minúsculas y con espacios, y dos botones lo pasan a mayúsculas o quitan los espacios. Una letra simple es un byte; una acentuada ocupa dos y la mayoría de los emojis, cuatro.
+
+<ToolCTA href="https://ztools.zaions.com/hex-to-text-converter" toolName="Convertir hexadecimal a texto" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"¿Decodifica UTF-8?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Sí, en ambos sentidos. C3 A9 da é y F0 9F 98 80 da 😀. Los bytes que no son UTF-8 válido, como un E9 suelto de un archivo Latin-1 antiguo, aparecen como �.\"}},{\"@type\":\"Question\",\"name\":\"¿Por qué los dígitos van de dos en dos?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Cada byte = 8 bits = 2 dígitos hexadecimales (de 4 bits cada uno). Si el número de dígitos es impar, casi siempre se perdió uno al copiar; la herramienta convierte de todos modos y lee el último dígito como un byte aparte.\"}},{\"@type\":\"Question\",\"name\":\"¿Y si pego algo que no es hexadecimal?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Los caracteres que no son 0–9 ni A–F se saltan. Cuidado con las palabras: las letras de la a a la f que contienen cuentan como dígitos hexadecimales, así que pega solo los bytes.\"}},{\"@type\":\"Question\",\"name\":\"¿Sirve para calcular un hash?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"No: un hash requiere el cálculo propio de su algoritmo. Esta herramienta solo cambia la representación. Para un hash, usa el Generador de hash o la Calculadora de hash de archivos.\"}},{\"@type\":\"Question\",\"name\":\"¿Big-endian o little-endian?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"En valores numéricos de varios bytes importa el orden. El texto UTF-8 no tiene ese problema, porque sus bytes siempre van en el mismo orden. Esta herramienta lee los bytes de izquierda a derecha y no convierte números.\"}},{\"@type\":\"Question\",\"name\":\"¿Por qué mi hexadecimal lleva espacios?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Es una convención, y las dos formas son válidas. Unas herramientas escriben 48 65 6c 6c 6f y otras, 48656c6c6f. Esta acepta cualquiera, y “Sin espacios” los quita de su propio resultado.\"}}]}"}</script>
+</head>
+
+## Casos de uso
+
+### Inspeccionar paquetes de red
+
+Wireshark y tcpdump muestran el contenido en hexadecimal. Conviértelo para leer encabezados HTTP y datos de protocolos en texto sin formato.
+
+### Inspeccionar memoria o archivos binarios
+
+hexdump muestra el contenido de un archivo en hexadecimal. Copia solo las columnas de bytes, no las posiciones de la izquierda, y conviértelas para encontrar cadenas incrustadas.
+
+### Retos CTF y de análisis forense
+
+Los retos de captura la bandera suelen esconder la clave en cadenas hexadecimales. Convertirlas es el primer paso.
+
+### Datos de prueba para un protocolo binario
+
+Los datos de prueba de un protocolo binario son “los bytes hexadecimales de este texto”. Codifica “hello” → 68 65 6c 6c 6f.
+
+### Depurar errores de codificación
+
+Una página muestra “Ã©” donde esperabas “é”. Pásalo a hexadecimal: c3 83 c2 a9 es una letra codificada dos veces, porque é sola es c3 a9.
+
+## Cómo funciona
+
+1. <strong>Elige una dirección</strong>: Hexadecimal a texto o Texto a hexadecimal. Ejemplo pone una muestra para la dirección elegida.
+2. <strong>Pega el hexadecimal o el texto</strong>: El hexadecimal puede llevar espacios o no, en mayúsculas o minúsculas. Se ignora `0x` o `\\x` delante de un byte.
+3. <strong>Convierte</strong>: Pulsa “Convertir a texto” o “Convertir a hexadecimal”. Un par de dígitos hexadecimales es un byte. Una letra simple es un par, é son dos y 😀 son cuatro.
+4. <strong>Ajusta el hexadecimal</strong>: Después de pasar de texto a hexadecimal, usa Mayúsculas o Sin espacios para cambiar cómo se escribe el resultado.
+5. <strong>Copia o invierte la dirección</strong>: Copia el resultado, o pulsa Cambiar para invertir la dirección con el resultado como nueva entrada.
+
+## Ejemplos
+
+<p><strong>Entrada:</strong> <bdi lang="en" dir="ltr" translate="no">{"`48 65 6c 6c 6f`"}</bdi></p>
+
+<p><strong>Resultado:</strong> <bdi lang="en" dir="ltr" translate="no">{"\"Hello\" — classic ASCII hex."}</bdi></p>
+
+---
+
+<p><strong>Entrada:</strong> <bdi lang="en" dir="ltr" translate="no">{"`47 45 54 20 2F`"}</bdi></p>
+
+<p><strong>Resultado:</strong> <bdi lang="en" dir="ltr" translate="no">{"\"GET /\" — the start of an HTTP request in a packet capture."}</bdi></p>
+
+---
+
+<p><strong>Entrada:</strong> <bdi lang="en" dir="ltr" translate="no">{"\"World\" → hex"}</bdi></p>
+
+<p><strong>Resultado:</strong> <bdi lang="en" dir="ltr" translate="no">{"`57 6f 72 6c 64` (5 bytes ASCII)."}</bdi></p>
+
+---
+
+<p><strong>Entrada:</strong> <bdi lang="en" dir="ltr" translate="no">{"`c3a9` (no spaces)"}</bdi></p>
+
+<p><strong>Resultado:</strong> <bdi lang="en" dir="ltr" translate="no">{"\"é\" — two bytes, one letter. Digits are read in pairs, so spaces are optional."}</bdi></p>
+
+## Preguntas frecuentes
+
+<details>
+<summary><strong>¿Decodifica UTF-8?</strong></summary>
+
+Sí, en ambos sentidos. C3 A9 da é y F0 9F 98 80 da 😀. Los bytes que no son UTF-8 válido, como un E9 suelto de un archivo Latin-1 antiguo, aparecen como �.
+
+</details>
+
+<details>
+<summary><strong>¿Por qué los dígitos van de dos en dos?</strong></summary>
+
+Cada byte = 8 bits = 2 dígitos hexadecimales (de 4 bits cada uno). Si el número de dígitos es impar, casi siempre se perdió uno al copiar; la herramienta convierte de todos modos y lee el último dígito como un byte aparte.
+
+</details>
+
+<details>
+<summary><strong>¿Y si pego algo que no es hexadecimal?</strong></summary>
+
+Los caracteres que no son 0–9 ni A–F se saltan. Cuidado con las palabras: las letras de la a a la f que contienen cuentan como dígitos hexadecimales, así que pega solo los bytes.
+
+</details>
+
+<details>
+<summary><strong>¿Sirve para calcular un hash?</strong></summary>
+
+No: un hash requiere el cálculo propio de su algoritmo. Esta herramienta solo cambia la representación. Para un hash, usa el Generador de hash o la Calculadora de hash de archivos.
+
+</details>
+
+<details>
+<summary><strong>¿Big-endian o little-endian?</strong></summary>
+
+En valores numéricos de varios bytes importa el orden. El texto UTF-8 no tiene ese problema, porque sus bytes siempre van en el mismo orden. Esta herramienta lee los bytes de izquierda a derecha y no convierte números.
+
+</details>
+
+<details>
+<summary><strong>¿Por qué mi hexadecimal lleva espacios?</strong></summary>
+
+Es una convención, y las dos formas son válidas. Unas herramientas escriben `48 65 6c 6c 6f` y otras, `48656c6c6f`. Esta acepta cualquiera, y “Sin espacios” los quita de su propio resultado.
+
+</details>
+
+## Consejos
+
+- Si el resultado está lleno de �, los bytes no son texto UTF-8. Quizá vienen de una codificación más antigua, como Latin-1, o no son texto.
+- Al analizar paquetes de red, busca bytes ASCII imprimibles: a menudo revelan datos de protocolo en texto sin formato.
+- UTF-8 es la norma en la web moderna: casi todo el texto que encuentres lo usa.
+- En un CTF, prueba también Base64, Base32 y hexadecimal con XOR: la clave puede necesitar varios pasos de decodificación.
+- En protocolos binarios, documenta el orden de bytes esperado (big-endian es el estándar en la red; little-endian, en x86).
+
+## Probar ahora
+
+Abre Convertir hexadecimal a texto en <strong>[https://ztools.zaions.com/es/hex-to-text-converter](https://ztools.zaions.com/es/hex-to-text-converter)</strong> para usar la herramienta.
+
+[Abrir la herramienta ↗](https://ztools.zaions.com/es/hex-to-text-converter)
+
+---
+
+<small>Última actualización: 2026-12-27 · Autor: El equipo de ZTools · [Editar esta página en GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/es/docusaurus-plugin-content-docs/current/tools/conversion/hex-to-text-converter.mdx)</small>

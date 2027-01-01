@@ -1,0 +1,116 @@
+---
+id: reverse-hex
+title: "‏Hex کے ہندسے الٹائیں — endian اور بائٹس کی ترتیب، مفت"
+description: "‏hex اسٹرنگ الٹیں: بائٹس کی ترتیب، نِبل، یا پوری اسٹرنگ۔ endian بدلیں: little-endian اور big-endian قدروں کے بیچ بائٹ ایک ہی پیسٹ میں پلٹ جاتے ہیں۔"
+sidebar_label: "Hex کے ہندسے الٹائیں"
+keywords:
+  - "reverse hex string"
+  - "endianness swap online"
+  - "byte order reverse"
+  - "little endian big endian converter"
+  - "hex byte swap"
+last_update:
+  date: 2026-12-27
+  author: "‏ZTools کی ٹیم"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# Hex کے ہندسے الٹائیں
+
+‏hex الٹنے کے تین مطلب ہو سکتے ہیں: پوری اسٹرنگ الٹنا (⁦"ABCD"⁩ سے ⁦"DCBA"⁩)، بائٹس کی ترتیب پلٹنا (⁦"12 34 56 78"⁩ سے ⁦"78 56 34 12"⁩، یعنی endian بدلنا)، یا ہر بائٹ کے اندر دو نِبل آپس میں بدلنا (⁦"AB"⁩ سے ⁦"BA"⁩)۔ تینوں کے کام الگ ہیں۔ ZTools کے ”Hex کے ہندسے الٹائیں“ میں تینوں طریقے ہیں۔ سب سے زیادہ بائٹس کی ترتیب پلٹنا کام آتا ہے، جب little-endian (Intel) اور big-endian (نیٹ ورک پروٹوکول) کے بیچ آنا جانا ہو۔
+
+<ToolCTA href="https://ztools.zaions.com/reverse-hex" toolName="Hex کے ہندسے الٹائیں" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"‏endian کے لیے کون سا طریقہ؟\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"”بائٹس کی ترتیب الٹیں“۔ بائٹس کی ترتیب بدلتی ہے؛ ہر بائٹ کے اندر کے بٹ وہی رہتے ہیں۔ little-endian اور big-endian کے بیچ عام تبدیلی یہی ہے۔\"}},{\"@type\":\"Question\",\"name\":\"پوری اسٹرنگ کب الٹنی چاہیے؟\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"شاذ ہی۔ پوری اسٹرنگ الٹنا ریاضی میں الگ عمل ہے۔ زیادہ تر پہیلیوں یا شوق میں کام آتا ہے۔\"}},{\"@type\":\"Question\",\"name\":\"‏hex اسٹرنگ کتنی لمبی ہو سکتی ہے؟\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"کوئی حد مقرر نہیں۔ بائٹ اور نِبل والے طریقوں میں پہلے اور بعد کا جدول پہلے 500 بائٹ دکھاتا ہے؛ ”کاپی کریں“ اور ”ڈاؤن لوڈ کریں“ پورا نتیجہ دیتے ہیں۔\"}},{\"@type\":\"Question\",\"name\":\"رازداری؟\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"سب کچھ براؤزر میں ہوتا ہے۔\"}}]}"}</script>
+</head>
+
+## استعمال کے مواقع
+
+### ‏little-endian اور big-endian ایک دوسرے میں بدلنا
+
+نیٹ ورک پروٹوکول big-endian لیتے ہیں؛ x86 اور ARM little-endian۔ 32 بٹ کی قدر 0x12345678 میموری میں ⁦78 56 34 12⁩ رکھی جاتی ہے مگر بھیجی ⁦12 34 56 78⁩ جاتی ہے۔ ٹول دونوں طرف پلٹتا ہے۔
+
+### چیک سم یا ہیش ملانا
+
+کچھ ٹول CRC یا ہیش کے بائٹ الٹی ترتیب میں دکھاتے ہیں۔ معیاری شکل سے ملانے کے لیے الٹ لیں۔
+
+### ‏endian کی گڑبڑ ڈھونڈنا
+
+‏C کا struct توقع سے مختلف محفوظ ہوا؟ بائٹ الٹ کر دیکھیں کہ فرق endian ہی کا ہے یا نہیں۔
+
+### الٹے ان پٹ کی ٹیسٹ قدریں بنانا
+
+اپنے کوڈ کو دونوں شکلیں دے کر دیکھیں کہ وہ دونوں endian ٹھیک سنبھالتا ہے۔ دو بار الٹیں تو اصل واپس آ جاتا ہے۔
+
+## یہ کیسے کام کرتا ہے
+
+1. ‏<strong>‏hex پیسٹ کریں</strong> — خالی جگہوں کے ساتھ یا ان کے بغیر۔ جو حروف hex کے ہندسے نہیں وہ چھوڑ دیے جاتے ہیں اور ان کی گنتی بتا دی جاتی ہے۔ شروع کا 0x ہٹ جاتا ہے۔
+2. ‏<strong>الٹانے کا طریقہ چنیں</strong> — ”بائٹس کی ترتیب الٹیں“، ”نِبل الٹیں“ (ہر بائٹ کے اندر کے دو ہندسے) یا ”تمام حروف الٹیں“۔ ہر کارڈ پر چھوٹی سی مثال ہے۔
+3. ‏<strong>شکل رکھیں</strong> — ”مزید سیٹنگز“ میں حروف ویسے ہی رہنے دیں یا سب بڑے یا چھوٹے کر دیں، اور بائٹس کے بیچ فاصلہ چاہیے تو ”خالی جگہ کے ساتھ“ چنیں۔
+4. ‏<strong>کاپی یا ڈاؤن لوڈ کریں</strong> — ان پٹ جیسا بھی ہو، ”خالی جگہ کے ساتھ“ چنے بغیر نتیجے میں خالی جگہیں نہیں ہوتیں۔ بائٹ والے دونوں طریقوں میں ایک جدول ہر بائٹ پہلے اور بعد میں دکھاتا ہے۔
+
+## مثالیں
+
+<p><strong>ان پٹ:</strong> <bdi lang="en" dir="ltr" translate="no">{"\"12 34 56 78\", Reverse byte order, Spaced"}</bdi></p>
+
+<p><strong>نتیجہ:</strong> <bdi lang="en" dir="ltr" translate="no">{"\"78 56 34 12\" — little-endian → big-endian (or vice versa)."}</bdi></p>
+
+---
+
+<p><strong>ان پٹ:</strong> <bdi lang="en" dir="ltr" translate="no">{"Same input, Reverse all characters, Spaced"}</bdi></p>
+
+<p><strong>نتیجہ:</strong> <bdi lang="en" dir="ltr" translate="no">{"\"87 65 43 21\" — full string reversal, also swaps nibbles within each byte."}</bdi></p>
+
+---
+
+<p><strong>ان پٹ:</strong> <bdi lang="en" dir="ltr" translate="no">{"\"AB CD\", Reverse nibbles, Spaced"}</bdi></p>
+
+<p><strong>نتیجہ:</strong> <bdi lang="en" dir="ltr" translate="no">{"\"BA DC\" — within each byte the high and low nibbles flip."}</bdi></p>
+
+## اکثر پوچھے جانے والے سوالات
+
+<details>
+<summary><strong>‏endian کے لیے کون سا طریقہ؟</strong></summary>
+
+”بائٹس کی ترتیب الٹیں“۔ بائٹس کی ترتیب بدلتی ہے؛ ہر بائٹ کے اندر کے بٹ وہی رہتے ہیں۔ little-endian اور big-endian کے بیچ عام تبدیلی یہی ہے۔
+
+</details>
+
+<details>
+<summary><strong>پوری اسٹرنگ کب الٹنی چاہیے؟</strong></summary>
+
+شاذ ہی۔ پوری اسٹرنگ الٹنا ریاضی میں الگ عمل ہے۔ زیادہ تر پہیلیوں یا شوق میں کام آتا ہے۔
+
+</details>
+
+<details>
+<summary><strong>‏hex اسٹرنگ کتنی لمبی ہو سکتی ہے؟</strong></summary>
+
+کوئی حد مقرر نہیں۔ بائٹ اور نِبل والے طریقوں میں پہلے اور بعد کا جدول پہلے 500 بائٹ دکھاتا ہے؛ ”کاپی کریں“ اور ”ڈاؤن لوڈ کریں“ پورا نتیجہ دیتے ہیں۔
+
+</details>
+
+<details>
+<summary><strong>رازداری؟</strong></summary>
+
+سب کچھ براؤزر میں ہوتا ہے۔
+
+</details>
+
+## مشورے
+
+- ایک وقت میں ایک قدر بدلیں۔ پورا ان پٹ ایک ہی عدد سمجھا جاتا ہے، اس لیے 32 بٹ کی دو قدریں ساتھ پیسٹ کریں تو ان کی اپنی جگہیں بھی بدل جاتی ہیں۔
+- ‏C میں x86 جیسی little-endian مشین پر 32 بٹ کی قدروں کے لیے htonl اور ntohl یہی کام کرتے ہیں۔
+- اسے بٹس کی ترتیب الٹنا نہ سمجھیں۔ یہ طریقے hex کے ہندسے اور بائٹ ہلاتے ہیں؛ ہندسے کے اندر کے بٹ کبھی نہیں الٹتے۔
+
+## ابھی آزمائیں
+
+ٹول استعمال کرنے کے لیے <strong>[https://ztools.zaions.com/ur/reverse-hex](https://ztools.zaions.com/ur/reverse-hex)</strong> پر Hex کے ہندسے الٹائیں کھولیں۔
+
+[ٹول کھولیں ↗](https://ztools.zaions.com/ur/reverse-hex)
+
+---
+
+<small>آخری اپ ڈیٹ: 2026-12-27 · تحریر: ‏ZTools کی ٹیم · [اس صفحے میں GitHub پر ترمیم کریں](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/ur/docusaurus-plugin-content-docs/current/tools/data/reverse-hex.mdx)</small>

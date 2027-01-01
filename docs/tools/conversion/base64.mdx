@@ -1,7 +1,7 @@
 ---
 id: base64
 title: "Base64 Encoder & Decoder — Text, Files, Images (Client-side)"
-description: "Encode any text or file to Base64, decode back to original. Supports UTF-8, binary files, data URLs. Runs in your browser — no upload. Paste or drop a file."
+description: "Encode text or any file to Base64 and decode it back. Supports UTF-8, binary files, data URLs and URL-safe output. Runs in your browser with no upload."
 sidebar_label: "Base64 Encoder/Decoder"
 keywords:
   - "base64 encoder"
@@ -14,15 +14,15 @@ keywords:
   - "base64url"
   - "mime base64"
 last_update:
-  date: 2026-05-05
-  author: The ZTools team
+  date: 2026-12-26
+  author: "The ZTools team"
 ---
 
 import ToolCTA from '@site/src/components/ToolCTA';
 
 # Base64 Encoder/Decoder
 
-Base64 is an encoding that represents arbitrary binary data using only 64 printable ASCII characters (A–Z, a–z, 0–9, +, /). It is the standard way to embed images in HTML/CSS as `data:` URLs, transmit binary payloads in JSON or email (MIME), and pass file contents through APIs that only accept text. The ZTools Base64 tool encodes UTF-8 strings, raw binary files (drag-drop), and decodes Base64 back to either text or a downloadable file — all in the browser using the standard `btoa`/`atob` plus a UTF-8-safe wrapper for non-ASCII input.
+Base64 is an encoding that represents arbitrary binary data using only 64 printable ASCII characters (A–Z, a–z, 0–9, +, /). It is the standard way to embed images in HTML/CSS as `data:` URLs, transmit binary payloads in JSON or email (MIME), and pass file contents through APIs that only accept text. The ZTools Base64 tool encodes UTF-8 text and the raw bytes of any file, and decodes Base64 back to text or to a downloadable file. It works directly on bytes in your browser, so accents, emoji and binary files come back exactly as they went in.
 
 <ToolCTA href="https://ztools.zaions.com/base64" toolName="Base64 Encoder/Decoder" kind="browser" />
 
@@ -30,7 +30,7 @@ Base64 is an encoding that represents arbitrary binary data using only 64 printa
 
 ### Embedding small images in CSS as data URLs
 
-Drag a small icon (under ~4 KB) into the encoder, copy the Base64 output, and paste it into your CSS as `background-image: url("data:image/png;base64, ...")`. This eliminates one HTTP request per icon — meaningful on landing pages with many tiny assets. Above ~4 KB, the encoded size penalty (33% bloat) outweighs the request savings.
+Press Encode a file, choose a small icon (under ~4 KB), press Copy data URI, and paste it into your CSS as `background-image: url("data:image/png;base64,...")`. This eliminates one HTTP request per icon — meaningful on landing pages with many tiny assets. Above ~4 KB, the encoded size penalty (33% bloat) outweighs the request savings.
 
 ### Generating Authorization: Basic headers for HTTP testing
 
@@ -46,81 +46,81 @@ When an API requires binary data (a PDF, a private key, an image) but only accep
 
 ## How it works
 
-1. **Choose mode** — Encode (text → Base64) or Decode (Base64 → text/file). The tool auto-detects when you paste, but you can lock it manually.
-2. **Paste text or drop a file** — Text mode handles UTF-8 (emoji, CJK, accented characters) via a TextEncoder wrapper. File mode reads the raw bytes via the FileReader API and encodes them losslessly.
-3. **Click Encode (or Decode)** — For text → Base64, the tool runs `btoa(unescape(encodeURIComponent(input)))`. For Base64 → text, the inverse. For files, `FileReader.readAsArrayBuffer` + a custom byte-to-Base64 loop.
-4. **Copy the result** — Encoded output is text — one click to copy. Decoded output is either text (rendered in the right pane) or a file (Download button appears with the original MIME type detected from the bytes).
-5. **Optionally use URL-safe variant** — Toggle "Base64URL" to swap `+/=` for `-_` (no padding). Required for JWTs, OAuth state parameters, and anything passed in URLs without escaping.
+1. <strong>Choose mode</strong> — Encode (text → Base64) or Decode (Base64 → text/file). Swap flips the direction and moves the output into the input.
+2. <strong>Paste text or choose a file</strong> — Text is turned into UTF-8 bytes first, so emoji, Chinese and accented characters are safe. When encoding, the Encode a file button reads the raw bytes of any file instead.
+3. <strong>Read the result as you type</strong> — There is no button to press: the output changes with every edit. Decoding ignores spaces, line breaks and missing `=`, and names the first character that is not Base64.
+4. <strong>Copy the result</strong> — Copy or download the encoded text. When decoding, the text appears in the output pane and Download file saves the exact bytes as decoded.bin. Base64 does not carry a file name or type, so rename the file to the extension you expect.
+5. <strong>Optionally change the output format</strong> — Under Advanced settings, URL-safe alphabet swaps `+` and `/` for `-` and `_`, and Add “=” padding can be turned off; use both changes for JWT-style Base64URL. Line wrap breaks the output every 64 (PEM) or 76 (MIME) characters.
 
 ## Examples
 
-**Input:** Hello, world!
+<strong>Input:</strong> Hello, world!
 
-**Output:** SGVsbG8sIHdvcmxkIQ==
+<strong>Output:</strong> SGVsbG8sIHdvcmxkIQ==
 
 ---
 
-**Input:** A 4KB PNG icon (binary)
+<strong>Input:</strong> A 4KB PNG icon (binary)
 
-**Output:** iVBORw0KGgoAAAANSUhEUgAA... (5.4 KB Base64)
+<strong>Output:</strong> iVBORw0KGgoAAAANSUhEUgAA... (about 5.3 KB of Base64)
 
 ## Frequently asked questions
 
 <details>
-<summary>**Why is the encoded version longer than the original?**</summary>
+<summary><strong>Why is the encoded version longer than the original?</strong></summary>
 
-Base64 represents 3 input bytes (24 bits) as 4 output characters (32 bits = 4 × 8). That is a fixed 33% size increase, plus 1–2 padding `=` characters to align. There is no way to make it smaller without compressing the input first.
+Base64 represents 3 input bytes (24 bits) as 4 output characters (32 bits = 4 × 8). That is a fixed 33% size increase, plus up to 2 padding `=` characters to align. There is no way to make it smaller without compressing the input first.
 
 </details>
 
 <details>
-<summary>**What is the difference between Base64 and Base64URL?**</summary>
+<summary><strong>What is the difference between Base64 and Base64URL?</strong></summary>
 
 Standard Base64 uses `+`, `/`, and `=` characters. Those have special meanings in URLs (path separator, padding) so Base64URL replaces them with `-`, `_`, and drops `=` padding. Use Base64URL anywhere the encoded string ends up in a URL or HTTP header (JWTs, OAuth flows).
 
 </details>
 
 <details>
-<summary>**Is Base64 encryption?**</summary>
+<summary><strong>Is Base64 encryption?</strong></summary>
 
-No. Base64 is encoding, not encryption. The transformation is fully reversible without a key. Anything Base64-encoded is trivially decoded back to plaintext. For confidentiality, use AES (our AES Tool) or PGP.
-
-</details>
-
-<details>
-<summary>**Can I encode a 100 MB file?**</summary>
-
-In theory yes, but browsers struggle with single strings over ~256 MB. For files larger than ~50 MB, use a CLI tool (`base64 &lt; input &gt; output.b64` on Linux/Mac, `certutil -encode` on Windows) or stream-encode chunks.
+No. Base64 is encoding, not encryption. The transformation is fully reversible without a key. Anything Base64-encoded is trivially decoded back to plaintext. For confidentiality, encrypt the data first, with AES or PGP for example, and Base64-encode the result if it has to travel as text.
 
 </details>
 
 <details>
-<summary>**Why does my UTF-8 text get garbled when I decode someone else's Base64?**</summary>
+<summary><strong>Can I encode a 100 MB file?</strong></summary>
 
-Some Base64 generators encode raw UTF-8 bytes, others first treat the input as Latin-1. Our tool always uses UTF-8. If the source used Latin-1, decode here, then re-encode in your target encoding to fix.
+The page sets no size limit, but the whole file and its Base64 text are held in memory, so a file that big can freeze the tab. For files larger than ~50 MB, use a CLI tool (`base64 &lt; input &gt; output.b64` on Linux/Mac, `certutil -encode` on Windows).
 
 </details>
 
 <details>
-<summary>**What is a data URL?**</summary>
+<summary><strong>Why does my UTF-8 text get garbled when I decode someone else's Base64?</strong></summary>
 
-A URL of the form `data:[mime];base64,[data]` that embeds the file inline instead of pointing to it. Browsers render data URLs natively in `&lt;img&gt;`, CSS `background-image`, etc. Our encoder offers a "wrap as data URL" toggle to produce one in a single step.
+Some Base64 generators encode raw UTF-8 bytes, others first treat the input as Latin-1. Our tool always reads the bytes as UTF-8 and shows � where they are not. If the source used Latin-1, press Download file to get the untouched bytes, then open them in an editor that lets you choose the encoding.
+
+</details>
+
+<details>
+<summary><strong>What is a data URL?</strong></summary>
+
+A URL of the form `data:[mime];base64,[data]` that embeds the file inline instead of pointing to it. Browsers render data URLs natively in `&lt;img&gt;`, CSS `background-image`, etc. When you encode a file here, Copy data URI gives you the whole thing in one step.
 
 </details>
 
 ## Tips
 
-- Use the URL-safe variant for any encoded value that ends up in a URL or query string.
+- Turn on URL-safe alphabet for any encoded value that ends up in a URL or query string.
 - Don't Base64-encode large images for production — `&lt;img src&gt;` with a separate request is usually faster (browser cache + parallel download).
 - Verify decoded files by checking magic bytes — a real PNG starts with `89 50 4E 47`.
 - If you need JWT inspection, use our JWT Decoder instead — it splits the three parts and parses the JSON claims for you.
 
 ## Try it now
 
-Open Base64 Encoder/Decoder at **[https://ztools.zaions.com/base64](https://ztools.zaions.com/base64)** to use the tool.
+Open Base64 Encoder/Decoder at <strong>[https://ztools.zaions.com/base64](https://ztools.zaions.com/base64)</strong> to use the tool.
 
 [Open the tool ↗](https://ztools.zaions.com/base64)
 
 ---
 
-*Last updated: 2026-05-05 · Author: The ZTools team · [Edit this page on GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/docs/tools/conversion/base64.mdx)*
+<small>Last updated: 2026-12-26 · Author: The ZTools team · [Edit this page on GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/docs/tools/conversion/base64.mdx)</small>

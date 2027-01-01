@@ -1,0 +1,137 @@
+---
+id: sql-query-generator
+title: "SQL 查询生成器：SELECT、INSERT、UPDATE、DELETE"
+description: "填写表单，得到 SELECT、INSERT、UPDATE 或 DELETE 语句。行数限制和引号写法适配 MySQL、PostgreSQL、SQLite 和 SQL Server。在你的浏览器中运行。"
+sidebar_label: "SQL 查询生成器"
+keywords:
+  - "sql query generator"
+  - "sql builder online"
+  - "mysql postgres query generator"
+  - "select insert update generator"
+  - "sql template tool"
+last_update:
+  date: 2026-12-27
+  author: "ZTools 团队"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# SQL 查询生成器
+
+SQL 查询生成器把几个表单字段变成可以运行的语句。这个工具为单个表编写 SELECT、INSERT、UPDATE 和 DELETE：你填写表名、列、值和条件，SQL 边输入边重新生成。它支持五种方言（MySQL、PostgreSQL、SQLite、SQL Server 和标准 SQL），不同方言之间有两处变化：限制行数的写法，以及给名称加引号的写法。文本值会自动加上引号，并转义其中的撇号。需要 JOIN 和子查询时，请以结果为起点，再手工写完。
+
+<ToolCTA href="https://ztools.zaions.com/tools/sql-query-generator" toolName="SQL 查询生成器" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"它会执行查询吗？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"不会，只负责生成。要运行，请粘贴到你的数据库客户端（DBeaver、psql、MySQL Workbench）。\"}},{\"@type\":\"Question\",\"name\":\"表名和列名该不该加引号？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"名称是 order、user 这样的保留字，或含有空格时，请打开这个选项。在 PostgreSQL 中，带引号的名称还区分大小写，所以 \\\"Users\\\" 和 users 是两个不同的表。它初始是关闭的，并且从不影响 SELECT 的列。\"}},{\"@type\":\"Question\",\"name\":\"能处理 JOIN 吗？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"表单不支持，它只针对一个表。请复制 SELECT，再手工加上 JOIN。\"}},{\"@type\":\"Question\",\"name\":\"隐私有保障吗？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"有。查询在你的浏览器中生成，表名和值不会上传。\"}},{\"@type\":\"Question\",\"name\":\"结果能防止 SQL 注入吗？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"不能直接用在应用里。值中的引号会转义，但 WHERE 和 ORDER BY 是原样写入的。在代码中，请使用带占位符的预处理语句，由驱动程序传入值。\"}},{\"@type\":\"Question\",\"name\":\"能写 upsert 或存储过程吗？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"不能。它只写 SELECT、INSERT、UPDATE 和 DELETE。需要 upsert 时，在这里生成 INSERT，再自己加上 ON CONFLICT（PostgreSQL、SQLite）或 ON DUPLICATE KEY UPDATE（MySQL）。\"}}]}"}</script>
+</head>
+
+## 适用场景
+
+### 写 INSERT 不用数逗号
+
+一行输入列名，下一行输入值。工具给文本加上引号，数字保持原样；两边的数量不一致时，会提醒你。
+
+### 把查询移到另一种数据库
+
+为 PostgreSQL 写的查询，要用在 SQL Server 上？切换方言即可：LIMIT 10 变成 SELECT TOP (10)，带引号的名称从 "users" 变成 [users]。
+
+### 运行之前检查 UPDATE
+
+UPDATE 或 DELETE 的 WHERE 留空时，会有警告说明每一行都会受影响。在这里看到，总比事后才发现好。
+
+### 教 SQL
+
+当着学生的面切换方言，同一条查询就在原处变化。四个示例，每种查询类型一个，点一下就能载入。
+
+## 工作原理
+
+1. <strong>选择查询类型</strong>：SELECT、INSERT、UPDATE 或 DELETE。表单只显示该类型需要的字段，示例按钮会替你填好。
+2. <strong>输入表名、列和值</strong>：列和值都用逗号分隔。文本会加上引号；数字、NULL、TRUE、FALSE 以及 NOW() 这样的调用保持原样。
+3. <strong>添加条件</strong>：WHERE 按它应有的样子书写，例如 age &gt; 18 AND status = 'active'。对于 SELECT，ORDER BY 和 LIMIT 在“高级设置”中。这些内容会原封不动地写进查询。
+4. <strong>选择方言</strong>：在“高级设置”中选择 MySQL、PostgreSQL、SQLite、SQL Server 或标准 SQL，旁边是“标识符加引号”和“末尾分号”的开关。然后复制 SQL，或下载为 .sql 文件。
+
+## 示例
+
+<p><strong>输入：</strong> <bdi lang="en" dir="ltr" translate="no">{"Table users, WHERE age > 18, ORDER BY name, LIMIT 10, quoted names (MySQL)"}</bdi></p>
+
+<p><strong>输出：</strong> <bdi lang="en" dir="ltr" translate="no">{"SELECT * FROM `users` WHERE age > 18 ORDER BY name LIMIT 10;"}</bdi></p>
+
+---
+
+<p><strong>输入：</strong> <bdi lang="en" dir="ltr" translate="no">{"The same query (SQL Server)"}</bdi></p>
+
+<p><strong>输出：</strong> <bdi lang="en" dir="ltr" translate="no">{"SELECT TOP (10) * FROM [users] WHERE age > 18 ORDER BY name;"}</bdi></p>
+
+---
+
+<p><strong>输入：</strong> <bdi lang="en" dir="ltr" translate="no">{"INSERT into users, columns name, email, values O'Brien, a@example.com, quoted names (PostgreSQL)"}</bdi></p>
+
+<p><strong>输出：</strong> <bdi lang="en" dir="ltr" translate="no">{"INSERT INTO \"users\" (\"name\", \"email\") VALUES ('O''Brien', 'a@example.com');"}</bdi></p>
+
+---
+
+<p><strong>输入：</strong> <bdi lang="en" dir="ltr" translate="no">{"UPDATE orders, columns status, updated_at, values shipped, NOW(), WHERE id = 123"}</bdi></p>
+
+<p><strong>输出：</strong> <bdi lang="en" dir="ltr" translate="no">{"UPDATE orders SET status = 'shipped', updated_at = NOW() WHERE id = 123;"}</bdi></p>
+
+## 常见问题
+
+<details>
+<summary><strong>它会执行查询吗？</strong></summary>
+
+不会，只负责生成。要运行，请粘贴到你的数据库客户端（DBeaver、psql、MySQL Workbench）。
+
+</details>
+
+<details>
+<summary><strong>表名和列名该不该加引号？</strong></summary>
+
+名称是 order、user 这样的保留字，或含有空格时，请打开这个选项。在 PostgreSQL 中，带引号的名称还区分大小写，所以 "Users" 和 users 是两个不同的表。它初始是关闭的，并且从不影响 SELECT 的列。
+
+</details>
+
+<details>
+<summary><strong>能处理 JOIN 吗？</strong></summary>
+
+表单不支持，它只针对一个表。请复制 SELECT，再手工加上 JOIN。
+
+</details>
+
+<details>
+<summary><strong>隐私有保障吗？</strong></summary>
+
+有。查询在你的浏览器中生成，表名和值不会上传。
+
+</details>
+
+<details>
+<summary><strong>结果能防止 SQL 注入吗？</strong></summary>
+
+不能直接用在应用里。值中的引号会转义，但 WHERE 和 ORDER BY 是原样写入的。在代码中，请使用带占位符的预处理语句，由驱动程序传入值。
+
+</details>
+
+<details>
+<summary><strong>能写 upsert 或存储过程吗？</strong></summary>
+
+不能。它只写 SELECT、INSERT、UPDATE 和 DELETE。需要 upsert 时，在这里生成 INSERT，再自己加上 ON CONFLICT（PostgreSQL、SQLite）或 ON DUPLICATE KEY UPDATE（MySQL）。
+
+</details>
+
+## 技巧
+
+- 含有逗号的值请放在单引号中：'Doe, Jane' 就是一个值。不加引号会读成两个，并出现数量不一致的警告。
+- 换了数据库？除了连接，这里的方言也要换。LIMIT 在 SQL Server 上会报错。
+- 运行 UPDATE 或 DELETE 之前，先用同样的 WHERE 运行一次 SELECT，看看哪些行会改变。
+- 空的值会变成 NULL。想要空字符串，请输入两个单引号。
+
+## 立即试用
+
+前往 <strong>[https://ztools.zaions.com/zh-Hans/tools/sql-query-generator](https://ztools.zaions.com/zh-Hans/tools/sql-query-generator)</strong> 打开并使用“SQL 查询生成器”。
+
+[打开工具 ↗](https://ztools.zaions.com/zh-Hans/tools/sql-query-generator)
+
+---
+
+<small>最近更新：2026-12-27 · 作者：ZTools 团队 · [在 GitHub 上编辑此页](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/zh-Hans/docusaurus-plugin-content-docs/current/tools/generator/sql-query-generator.mdx)</small>

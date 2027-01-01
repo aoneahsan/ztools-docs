@@ -1,0 +1,137 @@
+---
+id: sql-encoder
+title: "Escapar cadenas SQL: encuentra una comilla sin escapar"
+description: "Encuentra una comilla sin escapar en una cadena SQL de MySQL, PostgreSQL o SQLite. Pega la consulta: una cadena sin cerrar da un aviso, y el formato muestra dónde."
+sidebar_label: "Comprobador de escapes SQL"
+keywords:
+  - "sql escape"
+  - "sql unescaped quote"
+  - "sql unclosed string"
+  - "mysql escape"
+  - "postgresql escape"
+  - "sql literal escape"
+  - "sql query check"
+last_update:
+  date: 2026-12-27
+  author: "El equipo de ZTools"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# Comprobador de escapes SQL
+
+Escapar una cadena SQL es escribir una comilla dentro de ella de modo que la base de datos no la tome por el final de la cadena: duplicada (`''`) en todas las bases de datos habituales, o con una barra invertida (`\\'`) en MySQL. Esta página es el Formateador de SQL de ZTools. No escapa valores por ti, pero lee las comillas como lo hace la base de datos elegida, avisa cuando una cadena no se cierra y ordena la consulta para que el lugar roto salte a la vista. **Para los valores que vienen de usuarios, usa siempre consultas parametrizadas: las sentencias preparadas con parámetros vinculados son la defensa principal contra la inyección SQL.**
+
+<ToolCTA href="https://ztools.zaions.com/sql-formatter" toolName="Comprobador de escapes SQL" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"¿Esta página escapa un valor por mí?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"No. Revisa y da formato a una consulta que ya tienes. En un script de un solo uso, reemplaza en tu editor cada ' del valor por ''. El código de producción debe usar consultas parametrizadas (sentencias preparadas con parámetros vinculados); escapar a mano lleva, tarde o temprano, a una inyección SQL.\"}},{\"@type\":\"Question\",\"name\":\"¿Por qué cada dialecto escapa distinto?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"El SQL estándar duplica la comilla (''), y PostgreSQL, SQLite, SQL Server y Oracle lo siguen. MySQL también lo acepta y agrega escapes con barra invertida al estilo de C, así que en una cadena de MySQL también hay que duplicar la barra invertida.\"}},{\"@type\":\"Question\",\"name\":\"¿Detecta bytes NUL?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"No los busca. PostgreSQL no permite un byte NUL en el texto; MySQL lo escribe como \\\\0.\"}},{\"@type\":\"Question\",\"name\":\"¿Y Unicode o los emojis?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"La mayoría de las bases de datos modernas guardan Unicode de forma nativa como UTF-8. Déjalos como están: no necesitan escape, y el formateador no los toca.\"}},{\"@type\":\"Question\",\"name\":\"¿Cómo genero consultas parametrizadas?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Fuera de esta herramienta: el controlador de base de datos de tu lenguaje ofrece API para vincular parámetros (p. ej., marcadores ? + un arreglo de valores). El formateador reconoce marcadores como ?, $1, :name y @var, y no los toca.\"}},{\"@type\":\"Question\",\"name\":\"¿Son distintos los argumentos al llamar a un procedimiento almacenado?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Siguen las mismas reglas de las cadenas literales. Donde se admitan, siguen siendo preferibles los parámetros vinculados.\"}}]}"}</script>
+</head>
+
+## Casos de uso
+
+### Migraciones de datos puntuales
+
+Una conversión de CSV a SQL que harás una sola vez. Pega aquí unas cuantas sentencias INSERT antes de cargar el archivo; un nombre como O'Reilly con una sola comilla hace saltar un aviso.
+
+### Depurar con una consulta escrita a mano
+
+Quieres reproducir un problema con una entrada concreta que contiene apóstrofos o barras invertidas. Duplica la comilla, pega la consulta y comprueba que no sale ningún aviso antes de ejecutarla.
+
+### Generar scripts con datos iniciales
+
+Datos de prueba en varios idiomas (apóstrofos, letras con acento, comillas tipográficas). Los acentos y las comillas tipográficas no necesitan escape; solo la ' recta. El formateador nunca cambia el texto dentro de una cadena.
+
+### Herramientas de informes que generan SQL
+
+Un informe arma sus consultas en el código y una falla. Cópiala del registro, pégala aquí y mira dónde termina una cadena antes de tiempo.
+
+## Cómo funciona
+
+1. <strong>Elige el dialecto</strong>: SQL estándar, MySQL, PostgreSQL, SQLite, MS SQL Server u Oracle. MySQL trata la barra invertida como escape; PostgreSQL solo lo hace en las cadenas escritas como E'…'.
+2. <strong>Pega la consulta</strong>: La sentencia completa, con sus cadenas ya entre comillas. El resultado aparece mientras escribes.
+3. <strong>Busca un aviso</strong>: El aviso de “una cadena literal … sin cerrar” significa que el número de comillas no cuadra. La herramienta también avisa cuando los paréntesis no coinciden.
+4. <strong>Duplica la comilla</strong>: Escribe `''` por cada `'` que pertenezca al texto. El aviso desaparece cuando la cadena se cierra en el lugar correcto.
+5. <strong>Copia o descarga</strong>: Llévate la consulta con formato o minificada. Nunca armes SQL de producción con texto que escriben los usuarios.
+
+## Ejemplos
+
+<p><strong>Entrada:</strong> <bdi lang="en" dir="ltr" translate="no">{"INSERT INTO authors (name) VALUES ('O'Reilly');"}</bdi></p>
+
+<p><strong>Resultado:</strong> <bdi lang="en" dir="ltr" translate="no">{"Warning: an unclosed string literal. The string ends after O, and the last quote opens a new one."}</bdi></p>
+
+---
+
+<p><strong>Entrada:</strong> <bdi lang="en" dir="ltr" translate="no">{"SELECT * FROM authors WHERE name = 'O''Reilly'"}</bdi></p>
+
+<strong>Resultado:</strong>
+
+<pre className="typedSample" lang="en" dir="ltr" translate="no">{"SELECT *\nFROM\n  authors\nWHERE\n  name = 'O''Reilly'"}</pre>
+
+---
+
+<p><strong>Entrada:</strong> <bdi lang="en" dir="ltr" translate="no">{"SELECT * FROM t WHERE name = 'It\\'s'"}</bdi></p>
+
+<p><strong>Resultado:</strong> <bdi lang="en" dir="ltr" translate="no">{"No warning with MySQL. With PostgreSQL the string counts as unclosed, because a backslash is an ordinary character there."}</bdi></p>
+
+## Preguntas frecuentes
+
+<details>
+<summary><strong>¿Esta página escapa un valor por mí?</strong></summary>
+
+No. Revisa y da formato a una consulta que ya tienes. En un script de un solo uso, reemplaza en tu editor cada ' del valor por ''. El código de producción debe usar consultas parametrizadas (sentencias preparadas con parámetros vinculados); escapar a mano lleva, tarde o temprano, a una inyección SQL.
+
+</details>
+
+<details>
+<summary><strong>¿Por qué cada dialecto escapa distinto?</strong></summary>
+
+El SQL estándar duplica la comilla (`''`), y PostgreSQL, SQLite, SQL Server y Oracle lo siguen. MySQL también lo acepta y agrega escapes con barra invertida al estilo de C, así que en una cadena de MySQL también hay que duplicar la barra invertida.
+
+</details>
+
+<details>
+<summary><strong>¿Detecta bytes NUL?</strong></summary>
+
+No los busca. PostgreSQL no permite un byte NUL en el texto; MySQL lo escribe como `\\0`.
+
+</details>
+
+<details>
+<summary><strong>¿Y Unicode o los emojis?</strong></summary>
+
+La mayoría de las bases de datos modernas guardan Unicode de forma nativa como UTF-8. Déjalos como están: no necesitan escape, y el formateador no los toca.
+
+</details>
+
+<details>
+<summary><strong>¿Cómo genero consultas parametrizadas?</strong></summary>
+
+Fuera de esta herramienta: el controlador de base de datos de tu lenguaje ofrece API para vincular parámetros (p. ej., marcadores `?` + un arreglo de valores). El formateador reconoce marcadores como `?`, `$1`, `:name` y `@var`, y no los toca.
+
+</details>
+
+<details>
+<summary><strong>¿Son distintos los argumentos al llamar a un procedimiento almacenado?</strong></summary>
+
+Siguen las mismas reglas de las cadenas literales. Donde se admitan, siguen siendo preferibles los parámetros vinculados.
+
+</details>
+
+## Consejos
+
+- Usa consultas parametrizadas por norma: escapar a mano es para scripts de un solo uso.
+- Elige el dialecto correcto. Una barra invertida antes de una comilla es correcta en MySQL e incorrecta en las cadenas estándar de PostgreSQL.
+- Para cadenas de varias líneas, usa los escapes del dialecto (`\\n` en MySQL, `E'\\n'` en PostgreSQL) o simplemente parte la línea dentro de las comillas.
+- Que aquí no salga un aviso no demuestra que la consulta esté bien: dos comillas sueltas se anulan entre sí. Pruébala en una base de datos de prueba antes de usar datos reales.
+- Documenta con claridad todo SQL generado: puede que quien lo lea no sepa que los valores vienen de una plantilla.
+
+## Probar ahora
+
+Abre Comprobador de escapes SQL en <strong>[https://ztools.zaions.com/es/sql-formatter](https://ztools.zaions.com/es/sql-formatter)</strong> para usar la herramienta.
+
+[Abrir la herramienta ↗](https://ztools.zaions.com/es/sql-formatter)
+
+---
+
+<small>Última actualización: 2026-12-27 · Autor: El equipo de ZTools · [Editar esta página en GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/es/docusaurus-plugin-content-docs/current/tools/encoding/sql-encoder.mdx)</small>

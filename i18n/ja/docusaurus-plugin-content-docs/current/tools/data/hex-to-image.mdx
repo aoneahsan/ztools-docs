@@ -1,0 +1,116 @@
+---
+id: hex-to-image
+title: "16 進数を画像に変換 — バイトをピクセルに、無料"
+description: "16 進数のバイト列を画像に変えます。1 バイト、または 1 色が 1 ピクセルになります。幅とカラーモードを選んで、PNG、JPG、WebP で保存しましょう。"
+sidebar_label: "16 進数を画像に変換"
+keywords:
+  - "hex to image online"
+  - "hex to pixels"
+  - "hex to png converter"
+  - "binary data visualizer"
+  - "hex dump to image"
+last_update:
+  date: 2026-12-27
+  author: "ZTools チーム"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# 16 進数を画像に変換
+
+どんなバイト列もピクセルとして描くことができ、16 進数の桁では見えない構造が見えてくることがよくあります。ZTools の「16 進数を画像に変換」は、16 進数の文字列を受け取り、選んだ幅で左から右へ、上から下へ描きます。1 バイトをグレーの 1 ピクセルにする、3 バイトを赤、緑、青にする、4 バイトにして透明度を加える、の 3 通りがあります。画像ファイルをデコードするものではありません。PNG や JPG のバイトを貼り付けても、見えるのは写真ではなく、バイトの点です。未加工のピクセルデータ、メモリーダンプ、ファイルのヘッダー、手で作ったドットの模様を見るのに役立ちます。
+
+<ToolCTA href="https://ztools.zaions.com/hex-to-image" toolName="16 進数を画像に変換" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"16 進数にカンマやほかの文字が入っていたらどうなりますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"0–9 と A–F 以外の文字は、デコードの前にすべて取り除かれます。ただし、hexdump や xxd の一覧にあるオフセットとテキストの列にも数字や英字が入っているので、バイトの列だけをコピーしてください。\"}},{\"@type\":\"Question\",\"name\":\"サイズの上限は？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"4,194,304 ピクセル、つまり 2048 × 2048 の画像と同じ大きさまで描きます。それを超えた分は省かれ、注記が表示されます。\"}},{\"@type\":\"Question\",\"name\":\"16 進数で書いた PNG や JPG を開けますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"いいえ。バイトそのものを描くので、圧縮されたファイルはノイズのように見えます。元のファイルに戻すには、16 進数をバイナリファイルに書き出すツールを使ってください。たとえば、ターミナルの xxd -r -p です。\"}},{\"@type\":\"Question\",\"name\":\"プライバシーは守られますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"すべてブラウザー内で動作します。\"}}]}"}</script>
+</head>
+
+## 使いどころ
+
+### 16 進ダンプの模様を見る
+
+テキスト、パディング、表、圧縮データは、ピクセルにすると違って見えます。ダンプをグレースケールで貼り付けて、帯、すき間、ノイズを探しましょう。
+
+### 未加工のピクセルデータを見る
+
+デバイスやシェーダーから、ファイルのヘッダーのないバッファーを受け取ったとき。貼り付けて、作られたときの幅を設定し、RGB か RGBA を選べば、画像が見えます。
+
+### 未知のデータの 1 行の長さを見つける
+
+「幅」のスライダーを動かしましょう。行がまっすぐな列にそろったら、それがレコードや行の長さ（バイト数）です。
+
+### 小さな模様を手で描く
+
+白は FF、黒は 00 と入力し、幅を決めて、1 バイト 1 ピクセルの小さな模様をダウンロードしましょう。
+
+## 仕組み
+
+1. <strong>16 進数を貼り付ける</strong>：スペース、カンマ、改行、先頭の 0x は無視されます。16 進数 2 桁が 1 バイトになります。
+2. <strong>幅とカラーモードを決める</strong>：幅は 1〜512 ピクセルで、高さはデータの量で決まります。カラーモードには、グレースケール（1 ピクセルに 1 バイト）、RGB（3 バイト）、RGBA（4 バイト）があります。
+3. <strong>プレビューを見る</strong>：入力に合わせて画像が更新され、下にバイト数、ピクセル数、大きさが表示されます。「詳細設定」の「プレビューの倍率」で大きくなるのは、画面の表示だけです。
+4. <strong>ダウンロードする</strong>：バイトの組 1 つを 1 ピクセルとして、PNG、JPG、WebP で保存します。JPG と WebP には品質のスライダーがあります。
+
+## 例
+
+<p><strong>入力：</strong> <bdi lang="en" dir="ltr" translate="no">{"FF0000 00FF00 0000FF, RGB, width 3"}</bdi></p>
+
+<p><strong>出力：</strong> <bdi lang="en" dir="ltr" translate="no">{"A 3 × 1 image: one red, one green and one blue pixel."}</bdi></p>
+
+---
+
+<p><strong>入力：</strong> <bdi lang="en" dir="ltr" translate="no">{"00 55 AA FF, Grayscale, width 2"}</bdi></p>
+
+<p><strong>出力：</strong> <bdi lang="en" dir="ltr" translate="no">{"A 2 × 2 image: black and dark grey above, light grey and white below."}</bdi></p>
+
+---
+
+<p><strong>入力：</strong> <bdi lang="en" dir="ltr" translate="no">{"Load sample"}</bdi></p>
+
+<p><strong>出力：</strong> <bdi lang="en" dir="ltr" translate="no">{"3,072 bytes in RGB at width 32: a 32 × 32 colour gradient with 1,024 pixels."}</bdi></p>
+
+## よくある質問
+
+<details>
+<summary><strong>16 進数にカンマやほかの文字が入っていたらどうなりますか？</strong></summary>
+
+0–9 と A–F 以外の文字は、デコードの前にすべて取り除かれます。ただし、hexdump や xxd の一覧にあるオフセットとテキストの列にも数字や英字が入っているので、バイトの列だけをコピーしてください。
+
+</details>
+
+<details>
+<summary><strong>サイズの上限は？</strong></summary>
+
+4,194,304 ピクセル、つまり 2048 × 2048 の画像と同じ大きさまで描きます。それを超えた分は省かれ、注記が表示されます。
+
+</details>
+
+<details>
+<summary><strong>16 進数で書いた PNG や JPG を開けますか？</strong></summary>
+
+いいえ。バイトそのものを描くので、圧縮されたファイルはノイズのように見えます。元のファイルに戻すには、16 進数をバイナリファイルに書き出すツールを使ってください。たとえば、ターミナルの xxd -r -p です。
+
+</details>
+
+<details>
+<summary><strong>プライバシーは守られますか？</strong></summary>
+
+すべてブラウザー内で動作します。
+
+</details>
+
+## ヒント
+
+- 画像が斜めにずれているなら、幅が少し違います。縁がまっすぐになるまで、1 ピクセルずつ変えましょう。
+- RGB の色がずれて見えるなら、データの先頭にヘッダーがあるのかもしれません。先頭から数バイト消して、もう一度見ましょう。
+- 正確な値が大事なら、PNG で保存しましょう。JPG は色がわずかに変わり、透明部分も保存できません。
+
+## 今すぐ試す
+
+<strong>[https://ztools.zaions.com/ja/hex-to-image](https://ztools.zaions.com/ja/hex-to-image)</strong>で16 進数を画像に変換を開いて使います。
+
+[ツールを開く ↗](https://ztools.zaions.com/ja/hex-to-image)
+
+---
+
+<small>最終更新：2026-12-27 · 執筆：ZTools チーム · [このページを GitHub で編集](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/ja/docusaurus-plugin-content-docs/current/tools/data/hex-to-image.mdx)</small>

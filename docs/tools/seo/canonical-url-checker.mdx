@@ -1,25 +1,25 @@
 ---
 id: canonical-url-checker
-title: "Canonical URL Checker: Wrong, Missing and Chained Canonicals"
-description: "Check the canonical URL of any page. Detects self-referential, cross-domain, redirected, missing, and chained canonicals. Finds ones that end in a 404."
+title: "Canonical URL Checker: Missing, Double or Wrong Canonicals"
+description: "Check the canonical tag in a page's HTML: missing, duplicated, relative, HTTP, in the body, with a query or hash, or not matching og:url and the page."
 sidebar_label: "Canonical URL Checker"
 keywords:
   - "canonical url checker"
   - "canonical tag checker"
   - "rel canonical validator"
-  - "canonical chain detector"
+  - "canonical tag test"
   - "canonical seo"
   - "free canonical tool"
 last_update:
-  date: 2026-05-05
-  author: The ZTools team
+  date: 2026-12-26
+  author: "The ZTools team"
 ---
 
 import ToolCTA from '@site/src/components/ToolCTA';
 
 # Canonical URL Checker
 
-A canonical URL checker fetches a page and reports its canonical declaration — both the `&lt;link rel="canonical"&gt;` in HTML and any HTTP `Link: rel="canonical"` header — then verifies the canonical points to a 200-OK page that doesn't itself canonicalize away. The ZTools Canonical URL Checker catches the four failure modes that cause Google to drop pages from the index: missing canonical, canonical pointing to a 404 or redirect, canonical pointing cross-domain (rare but legitimate; usually a bug), and chained canonicals (A → B → C, which Google often refuses to follow).
+A canonical URL checker reads a page's `&lt;link rel="canonical"&gt;` and tells you whether it is set up properly. The ZTools Canonical URL Checker works on HTML you paste or a public URL it fetches once you are signed in. It looks for a missing or repeated canonical, an empty or relative address, HTTP instead of HTTPS, a tag placed in the body, query strings and hash fragments, and it compares the canonical with `og:url` and with the page's own address. It reads the HTML only: it does not open the canonical's target or look at HTTP headers.
 
 <ToolCTA href="https://ztools.zaions.com/canonical-url-checker" toolName="Canonical URL Checker" kind="browser" />
 
@@ -27,81 +27,81 @@ A canonical URL checker fetches a page and reports its canonical declaration —
 
 ### Auditing a site for canonical hygiene before a major SEO push
 
-Sample 10-20 representative pages. Confirm each has a self-referential canonical (or a deliberate alias-to-master canonical). Catches the "framework auto-generated wrong canonicals" disaster early.
+Sample 10-20 representative pages. Confirm each has a self-referential canonical (or a deliberate alias-to-master canonical). That catches a framework that writes the wrong canonical on every page.
 
 ### Diagnosing why a page is missing from the index
 
-A page disappeared from Google? Check its canonical — often it points to a different page that Google indexed instead, or it points to a redirect that confuses crawlers. The checker reveals both.
+A page disappeared from Google? Check its canonical — often it points to a different page that Google indexed instead. The "Self-referencing" check shows both addresses when they differ.
 
 ### Verifying that paginated, faceted, or sorted URLs canonicalize correctly
 
-Pagination (`?page=2`), faceted browsing (`?color=red`), and sort variants (`?sort=newest`) should canonicalize to the master URL. Run several variants through the checker to confirm.
+Sorted and filtered variants (`?sort=newest`, `?color=red`) should usually canonicalize to the main URL, while Google advises giving each page of a paginated list (`?page=2`) its own canonical. Run several through the checker to confirm.
 
 ### Confirming HTTPS migration didn't leave HTTP canonicals behind
 
-After migrating to HTTPS, every HTTP page should redirect to HTTPS AND every HTTPS page's canonical should be the HTTPS URL (not HTTP). Test sample URLs to verify.
+After migrating to HTTPS, every HTTP page should redirect to HTTPS AND every HTTPS page's canonical should be the HTTPS URL (not HTTP). The checker warns whenever a canonical still uses HTTP.
 
 ## How it works
 
-1. **Enter a URL** — Public HTTP/HTTPS URL. The tool fetches the page and any HTTP headers.
-2. **Check both HTML and HTTP-header canonicals** — Reports both. If they conflict, that's a bug — Google's behavior on conflict is undefined.
-3. **Verify the canonical target** — Fetches the canonical URL. Reports its HTTP status, its own canonical, and any redirect chain.
-4. **Flag the four failure modes** — Missing canonical (warning), canonical to 404/redirect (error), cross-domain canonical (warning, may be intentional), chained canonical (error).
-5. **Recommend the fix per failure** — For each issue, the recommended canonical declaration is shown ready to paste into your template.
+1. <strong>Paste HTML or fetch a URL</strong> — Paste the page source, or enter a public address. Fetching goes through our server and needs a free sign-in.
+2. <strong>Add the page's own address if you pasted</strong> — Under the advanced settings, enter the page URL so the tool can resolve a relative canonical and check that it points back to the page. A fetched page fills this in by itself.
+3. <strong>The canonical tag is checked</strong> — Is there exactly one, does it have an address, is it absolute, is it HTTPS, is it in the `&lt;head&gt;`, and is it free of query strings and `#` fragments?
+4. <strong>It is compared with og:url and the page</strong> — A mismatch with `og:url` is a warning. A canonical that names another page is shown as information, because it can be intended. Even a trailing slash is reported.
+5. <strong>Read the notes and copy the report</strong> — Every check has a sentence saying what is wrong and what to do. If there is no canonical but there is an `og:url`, that address is offered as a starting point.
 
 ## Examples
 
-**Input:** https://example.com/blog/post
+<strong>Input:</strong> Fetched page https://example.com/blog/post with a canonical and og:url of the same address
 
-**Output:** Canonical: https://example.com/blog/post (self-referential ✓). Target status: 200. No chain. PASS.
+<strong>Output:</strong> 8 passed, 0 failed, 0 warnings: one canonical, absolute, HTTPS, in the head, matches og:url, self-referencing, no query string.
 
 ---
 
-**Input:** https://example.com/page?utm_source=email
+<strong>Input:</strong> Fetched page https://example.com/page?utm_source=email, canonical and og:url https://example.com/page
 
-**Output:** Canonical: https://example.com/page (clean URL ✓). Target: 200. PASS — UTM parameter correctly stripped.
+<strong>Output:</strong> 7 passed, 0 failed, 0 warnings. Self-referencing shows as information: the canonical points to a different URL than this page, which is right for a tracking link.
 
 ## Frequently asked questions
 
 <details>
-<summary>**Should every page have a self-referential canonical?**</summary>
+<summary><strong>Should every page have a self-referential canonical?</strong></summary>
 
-Yes — even unique pages benefit from an explicit self-referential canonical because it pre-empts URL-parameter duplicates (`?utm_source=...`) from being indexed as separate pages.
-
-</details>
-
-<details>
-<summary>**What's a "canonical chain" and why is it bad?**</summary>
-
-When page A canonicalizes to B, and B canonicalizes to C. Google's documented behavior: it prefers single-hop canonicals. Multi-hop chains often cause Google to ignore the canonical entirely and pick its own.
+It is good practice — even unique pages benefit from an explicit self-referential canonical because it helps keep URL-parameter duplicates (`?utm_source=...`) from being treated as separate pages.
 
 </details>
 
 <details>
-<summary>**Can the canonical point to a different domain?**</summary>
+<summary><strong>What's a "canonical chain" and why is it bad?</strong></summary>
 
-Yes — cross-domain canonicals are valid, used by content syndication (the original source canonicalizes to itself; the syndicating site canonicalizes back to the original). Most accidental cross-domain canonicals are bugs, so the checker warns by default.
+When page A canonicalizes to B, and B canonicalizes to C. It gives search engines mixed instructions, and Google may pick its own canonical instead. This tool reads one page at a time, so to follow a chain, check A, then check the address it names.
 
 </details>
 
 <details>
-<summary>**Why might Google ignore my canonical?**</summary>
+<summary><strong>Can the canonical point to a different domain?</strong></summary>
+
+Yes — cross-domain canonicals are valid, used by content syndication (the original source canonicalizes to itself; the syndicating site canonicalizes back to the original). If you don't syndicate, it is probably a bug. The checker shows both addresses when the canonical differs from the page but doesn't judge the domain.
+
+</details>
+
+<details>
+<summary><strong>Why might Google ignore my canonical?</strong></summary>
 
 Common reasons: canonical points to a redirect or 404, canonical chain (A→B→C), conflicting signals (canonical says X but sitemap and internal links point to Y), or quality difference (canonical-target page is much weaker than the source).
 
 </details>
 
 <details>
-<summary>**Should the canonical use absolute or relative URL?**</summary>
+<summary><strong>Should the canonical use absolute or relative URL?</strong></summary>
 
-Always absolute. Google accepts both per spec, but relative canonicals are frequently misinterpreted by less-permissive crawlers and social-share scrapers.
+Always absolute. Google accepts both per spec, but recommends absolute ones, because a relative path goes wrong as soon as the page is also served from a staging domain or over HTTP.
 
 </details>
 
 <details>
-<summary>**How do canonical and `noindex` interact?**</summary>
+<summary><strong>How do canonical and `noindex` interact?</strong></summary>
 
-They're different signals. `canonical` says "index this content under URL X". `noindex` says "don't index at all". Don't use both on the same page — Google's behavior is undefined; pick one.
+They're different signals. `canonical` says "index this content under URL X". `noindex` says "don't index at all". Don't use both on the same page — they contradict each other; pick one.
 
 </details>
 
@@ -114,10 +114,10 @@ They're different signals. `canonical` says "index this content under URL X". `n
 
 ## Try it now
 
-Open Canonical URL Checker at **[https://ztools.zaions.com/canonical-url-checker](https://ztools.zaions.com/canonical-url-checker)** to use the tool.
+Open Canonical URL Checker at <strong>[https://ztools.zaions.com/canonical-url-checker](https://ztools.zaions.com/canonical-url-checker)</strong> to use the tool.
 
 [Open the tool ↗](https://ztools.zaions.com/canonical-url-checker)
 
 ---
 
-*Last updated: 2026-05-05 · Author: The ZTools team · [Edit this page on GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/docs/tools/seo/canonical-url-checker.mdx)*
+<small>Last updated: 2026-12-26 · Author: The ZTools team · [Edit this page on GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/docs/tools/seo/canonical-url-checker.mdx)</small>

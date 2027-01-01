@@ -1,0 +1,134 @@
+---
+id: regex-builder
+title: "正規表現ビルダー＆テスター — 正規表現を目で見て組み立てる"
+description: "正規表現を視覚的に作成。文字クラス、アンカー、グループの部品をタップし、プリセットから始め、一致をその場で確かめ、置換も試してコピーできます。"
+sidebar_label: "正規表現ビルダー＆テスター"
+keywords:
+  - "regex builder"
+  - "regex generator"
+  - "regular expression builder"
+  - "visual regex"
+  - "regex tester builder"
+  - "free regex tool"
+last_update:
+  date: 2026-12-27
+  author: "ZTools チーム"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# 正規表現ビルダー＆テスター
+
+正規表現ビルダー＆テスターは、よく使う部品（文字クラス、量指定子、アンカー、文字セット、名前付きグループ）を並べて正規表現を組み立てるツールです。構文を覚えていなくても、テスト用のテキストとの一致を見ながら作れます。ZTools の正規表現ビルダー＆テスターは、カーソルの位置に部品を挿入し、パターンが正しくなければ知らせ、すべての一致をハイライトし、キャプチャグループを一覧にし、置換の結果を見せます。使うのはブラウザー自身の JavaScript の正規表現エンジンです。メールアドレス、URL、アメリカの電話番号、IPv4、日付、時刻、16 進数カラー、郵便番号（ZIP）、名前付きの ISO 日付という、9 つの定番のパターンがあります。
+
+<ToolCTA href="https://ztools.zaions.com/regex-builder" toolName="正規表現ビルダー＆テスター" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"できた正規表現は、自分の使う言語でも動きますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"JavaScript と TypeScript では、表示どおりに動きます。単純なパターンならほとんどの言語で使えますが、違いは確かめてください。Python では名前付きグループを (?P\\u003cname>...) と書き、Go には先読みと後読みがありません。\"}},{\"@type\":\"Question\",\"name\":\"複数の入力をまとめて試せますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"はい。1 行に 1 つずつ貼り付け、m フラグをオンにすると、^ と $ が行ごとに働きます。詳細の表には、最初の 300 件の一致がグループとともに並びます。\"}},{\"@type\":\"Question\",\"name\":\"後読みに対応していますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"はい、入力すれば使えます。(?\\u003c=...) と (?\\u003c!...) は、今のどのブラウザーでも動きます。ボタンはありません。\"}},{\"@type\":\"Question\",\"name\":\"正規表現を速くするには？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"破滅的なバックトラックを避けましょう。量指定子を入れ子にせず（例：(a+)+）、.* ではなく [^\\\"]* のように具体的に書きます。テキストの処理に 1.5 秒を超えるパターンは、ビルダーが止めて知らせます。\"}},{\"@type\":\"Question\",\"name\":\"テキストに一致しないのはなぜですか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"よくある原因は、大文字と小文字の違い（i フラグを使う）、アンカー（^ / $）の抜け、. や ( のエスケープ忘れです。一致がその場で見えるので、すぐに気づけます。\"}},{\"@type\":\"Question\",\"name\":\"作った正規表現をチームの人と共有できますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"はい。ページの上でパターンとして保存し、そのリンクをコピーするボタンを使ってください。リンクにはパターン、フラグ、テスト文字列、置換後の文字列が入り、「正規表現テスター」で開きます。人に見せられないテキストは入れないでください。\"}}]}"}</script>
+</head>
+
+## 使いどころ
+
+### 利用者の入力を検証する
+
+メールアドレスや電話番号の正規表現を、思い出さなくても作れます。「メールアドレス」のプリセットをタップし、入力全体が一致するように先頭に ^、末尾に $ を付けて、パターンをコピーしましょう。
+
+### ログの解析
+
+ログの行から日時、レベル、メッセージを取り出します。「名前付きの日付」のプリセットから始め、\\s、レベルのグループ、メッセージのグループを加えます。一致がその場で見えるので、デプロイの前に確かめられます。
+
+### エディターでの検索と置換
+
+「置換」をオンにして、$1 や $&lt;name&gt; を使った置換後の文字列を入力し、結果を読んでから、同じパターンを VS Code で実行しましょう。
+
+### データの整理
+
+制御文字を取り除く、空白をそろえる、特定の部分を取り出す。「一致をコピー」を押すと、見つかったものが 1 行に 1 つずつコピーされます。
+
+## 仕組み
+
+1. <strong>プリセットのパターンを選ぶ（任意）</strong>：メールアドレス、URL、電話番号（米国）、IPv4、日付（MM/DD/YYYY）、時刻、16 進数カラー、郵便番号（ZIP）、名前付きの日付の 9 つがあります。プリセットを選ぶと、欄の内容が置き換わります。
+2. <strong>部品を挿入する</strong>：文字クラス、アンカー、量指定子（?、*、+、\{n,m\}）、グループ、文字セット、選択が、カーソルの位置に入ります。欄に直接入力することもできます。先読みと後読みのボタンはありませんが、入力すれば動きます。
+3. <strong>サンプルのテキストで試す</strong>：サンプルを貼り付けると、入力に合わせて一致がハイライトされます。「置換と一致の詳細」には、それぞれの一致の位置とグループが並びます。
+4. <strong>フラグを調整する</strong>：大文字と小文字を区別しない（i）、グローバル（g）、複数行（m）、dotAll（s）、Unicode（u）、sticky（y）があります。
+5. <strong>正規表現をコピーする</strong>：/pattern/flags という JavaScript の形でコピーされます。ほかの言語では、スラッシュの間の部分を使い、構文を手で調整してください。
+
+## 例
+
+<p><strong>入力：</strong> <bdi lang="en" dir="ltr" translate="no">{"Blocks: (\\d{4})-(\\d{2})-(\\d{2}), no flags"}</bdi></p>
+
+<p><strong>出力：</strong> <bdi lang="en" dir="ltr" translate="no">{"/(\\d{4})-(\\d{2})-(\\d{2})/"}</bdi></p>
+
+---
+
+<p><strong>入力：</strong> <bdi lang="en" dir="ltr" translate="no">{"Email preset, flags g and i"}</bdi></p>
+
+<p><strong>出力：</strong> <bdi lang="en" dir="ltr" translate="no">{"/[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}/gi"}</bdi></p>
+
+---
+
+<p><strong>入力：</strong> <bdi lang="en" dir="ltr" translate="no">{"Phone (US) preset, flag g"}</bdi></p>
+
+<p><strong>出力：</strong> <bdi lang="en" dir="ltr" translate="no">{"/\\(?([0-9]{3})\\)?[-. ]?([0-9]{3})[-. ]?([0-9]{4})/g"}</bdi></p>
+
+## よくある質問
+
+<details>
+<summary><strong>できた正規表現は、自分の使う言語でも動きますか？</strong></summary>
+
+JavaScript と TypeScript では、表示どおりに動きます。単純なパターンならほとんどの言語で使えますが、違いは確かめてください。Python では名前付きグループを `(?P&lt;name&gt;...)` と書き、Go には先読みと後読みがありません。
+
+</details>
+
+<details>
+<summary><strong>複数の入力をまとめて試せますか？</strong></summary>
+
+はい。1 行に 1 つずつ貼り付け、m フラグをオンにすると、^ と $ が行ごとに働きます。詳細の表には、最初の 300 件の一致がグループとともに並びます。
+
+</details>
+
+<details>
+<summary><strong>後読みに対応していますか？</strong></summary>
+
+はい、入力すれば使えます。`(?&lt;=...)` と `(?&lt;!...)` は、今のどのブラウザーでも動きます。ボタンはありません。
+
+</details>
+
+<details>
+<summary><strong>正規表現を速くするには？</strong></summary>
+
+破滅的なバックトラックを避けましょう。量指定子を入れ子にせず（例：`(a+)+`）、`.*` ではなく `[^"]*` のように具体的に書きます。テキストの処理に 1.5 秒を超えるパターンは、ビルダーが止めて知らせます。
+
+</details>
+
+<details>
+<summary><strong>テキストに一致しないのはなぜですか？</strong></summary>
+
+よくある原因は、大文字と小文字の違い（i フラグを使う）、アンカー（^ / $）の抜け、`.` や `(` のエスケープ忘れです。一致がその場で見えるので、すぐに気づけます。
+
+</details>
+
+<details>
+<summary><strong>作った正規表現をチームの人と共有できますか？</strong></summary>
+
+はい。ページの上でパターンとして保存し、そのリンクをコピーするボタンを使ってください。リンクにはパターン、フラグ、テスト文字列、置換後の文字列が入り、「正規表現テスター」で開きます。人に見せられないテキストは入れないでください。
+
+</details>
+
+## ヒント
+
+- メールや URL ではプリセットから始め、フォームが受け付けるべき形に絞り込みましょう。
+- 検証では ^ と $ で固定しましょう。ないと、文字列の一部にも一致します。
+- キャプチャグループには名前を付けましょう。ほかの人が読むコードでは、`(\\d\{4\})` より `(?&lt;year&gt;\\d\{4\})` のほうがわかりやすくなります。
+- 端の場合も試しましょう（空の文字列、Unicode、長い入力）。長さは少しずつ増やしてください。1.5 秒で止まるなら、バックトラックが多すぎます。
+- 正規表現は小さく保ちましょう。複雑な解析では、巨大な 1 つより、2 つの正規表現とつなぎのコードのほうがうまくいきます。
+
+## 今すぐ試す
+
+<strong>[https://ztools.zaions.com/ja/regex-builder](https://ztools.zaions.com/ja/regex-builder)</strong>で正規表現ビルダー＆テスターを開いて使います。
+
+[ツールを開く ↗](https://ztools.zaions.com/ja/regex-builder)
+
+---
+
+<small>最終更新：2026-12-27 · 執筆：ZTools チーム · [このページを GitHub で編集](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/ja/docusaurus-plugin-content-docs/current/tools/generator/regex-builder.mdx)</small>

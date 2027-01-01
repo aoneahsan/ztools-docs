@@ -1,0 +1,117 @@
+---
+id: safe-app-identifier-generator
+title: "安全なアプリ識別子ジェネレーター — 逆引き DNS 形式、無料"
+description: "アプリ名とドメインから、com.acmecorp.mycoolapp のような有効な Android パッケージ名と iOS バンドル ID を作成。両方の形式の規則を確かめます。"
+sidebar_label: "安全なアプリ識別子ジェネレーター"
+keywords:
+  - "app identifier generator"
+  - "bundle id generator"
+  - "android package name generator"
+  - "reverse dns app id"
+  - "capacitor app id"
+last_update:
+  date: 2026-12-27
+  author: "ZTools チーム"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# 安全なアプリ識別子ジェネレーター
+
+アプリの識別子（パッケージ名、バンドル ID とも呼ばれます）は、`com.company.appname` のような逆引き DNS 形式の文字列で、アプリを一意に区別します。Android と iOS は同じ形式ですが、規則は違います。Android では、どの部分も英字で始める必要があり、ハイフンと、`class` のような Java の予約語は使えません。iOS では、ハイフンは使えますが、アンダースコアは使えません。ZTools の「安全なアプリ識別子ジェネレーター」は、アプリ名とドメインから、プラットフォームごとに識別子を 1 つずつ作り、これらの規則に合うかを確かめます。確かめるのは形式だけで、すでに使われている名前かどうかは調べません。
+
+<ToolCTA href="https://ztools.zaions.com/safe-app-identifier-generator" toolName="安全なアプリ識別子ジェネレーター" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"公開したあとで識別子を変えられますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"いいえ。com.x.y という ID で公開したら、違う ID は別のアプリになります。今のユーザーに更新は届かず、評価とインストール数もゼロから始まります。\"}},{\"@type\":\"Question\",\"name\":\"ハイフンは使えますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Android のパッケージ名では使えませんが、iOS では使えます。そのため、Android の名前では省き、iOS の名前では単語の間に入れます。\"}},{\"@type\":\"Question\",\"name\":\"名前を確保するにはどうすればよいですか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Google Play では、そのパッケージ名で最初にアップロードしたアプリの名前になります。Apple では、デベロッパーアカウントでバンドル ID を登録します。自分のドメインから始めれば、ほかの人が同じ名前を選ぶ理由がなくなります。\"}},{\"@type\":\"Question\",\"name\":\"プライバシーは守られますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"すべてブラウザー内で動作します。\"}}]}"}</script>
+</head>
+
+## 使いどころ
+
+### 新しいプロジェクトのアプリ ID を決める
+
+Capacitor、Flutter、React Native のプロジェクトには、必ずアプリ ID が必要です。アプリ名とドメインを入力して、正しい形になった ID をコピーしましょう。
+
+### 使いにくい文字の入った名前を直す
+
+「Café Finder」は `cafefinder` に、「2048 Game」は Android では `a2048game` になります。Android では、どの部分も数字で始められないためです。
+
+### 公開前に ID を決める
+
+公開したアプリの識別子は変えられません。新しい識別子は、別のアプリになります。先に「ほかの候補」も見て、比べておきましょう。
+
+### Android と iOS をそろえる
+
+2 つの識別子は、同じ名前とドメインから並んで作られます。2 つのアプリの ID がばらばらになりません。
+
+## 仕組み
+
+1. <strong>アプリ名とドメインを入力する</strong>：アプリ名は何でもかまいません。ドメインは、acmecorp.com のような自分のものを使います。ウェブのアドレスをそのまま貼り付けても、https://、www、パスは取り除かれます。
+2. <strong>識別子を読む</strong>：ドメインの順番が逆になり（acmecorp.com は com.acmecorp）、小文字にしたアプリ名が付きます。結果には、「有効」か「無効」かと、その理由が表示されます。
+3. <strong>形を調整する</strong>：「詳細設定」で、Android の単語の間にアンダースコアを入れる、末尾に「app」を付ける、一方のプラットフォームだけを表示する、といった設定ができます。
+4. <strong>コピーかダウンロードをする</strong>：どちらかの識別子をコピーするか、「ほかの候補」をタップしてコピーするか、両方を app-identifiers.txt でダウンロードします。
+
+## 例
+
+<p><strong>入力：</strong> <bdi lang="en" dir="ltr" translate="no">{"app \"My Cool App\", domain \"acmecorp.com\""}</bdi></p>
+
+<p><strong>出力：</strong> <bdi lang="en" dir="ltr" translate="no">{"Android: com.acmecorp.mycoolapp. iOS: com.acmecorp.my-cool-app."}</bdi></p>
+
+---
+
+<p><strong>入力：</strong> <bdi lang="en" dir="ltr" translate="no">{"app \"Privacy Tool 2\", domain \"z-tools.io\""}</bdi></p>
+
+<p><strong>出力：</strong> <bdi lang="en" dir="ltr" translate="no">{"Android: io.ztools.privacytool2, with the hyphen dropped. iOS: io.z-tools.privacy-tool-2, with it kept."}</bdi></p>
+
+---
+
+<p><strong>入力：</strong> <bdi lang="en" dir="ltr" translate="no">{"app \"Class\", domain \"acmecorp.com\""}</bdi></p>
+
+<p><strong>出力：</strong> <bdi lang="en" dir="ltr" translate="no">{"Android: com.acmecorp.class_app, because class is a Java reserved word. iOS: com.acmecorp.class."}</bdi></p>
+
+## よくある質問
+
+<details>
+<summary><strong>公開したあとで識別子を変えられますか？</strong></summary>
+
+いいえ。com.x.y という ID で公開したら、違う ID は別のアプリになります。今のユーザーに更新は届かず、評価とインストール数もゼロから始まります。
+
+</details>
+
+<details>
+<summary><strong>ハイフンは使えますか？</strong></summary>
+
+Android のパッケージ名では使えませんが、iOS では使えます。そのため、Android の名前では省き、iOS の名前では単語の間に入れます。
+
+</details>
+
+<details>
+<summary><strong>名前を確保するにはどうすればよいですか？</strong></summary>
+
+Google Play では、そのパッケージ名で最初にアップロードしたアプリの名前になります。Apple では、デベロッパーアカウントでバンドル ID を登録します。自分のドメインから始めれば、ほかの人が同じ名前を選ぶ理由がなくなります。
+
+</details>
+
+<details>
+<summary><strong>プライバシーは守られますか？</strong></summary>
+
+すべてブラウザー内で動作します。
+
+</details>
+
+## ヒント
+
+- 先頭には、自分のドメインを使いましょう。名前の衝突を避けるいちばん簡単な方法です。
+- 短くしましょう。コンソール、設定ファイル、コマンドに、何年も入力することになります。
+- ドメインを空にすると com.example が入り、Android の名前は「無効」になります。Google Play が受け付けないためです。必ず自分のドメインを入力しましょう。
+- 両方のプラットフォームで同じ ID にしたいなら、アンダースコアのない Android の形を使いましょう。iOS でも有効です。
+
+## 今すぐ試す
+
+<strong>[https://ztools.zaions.com/ja/safe-app-identifier-generator](https://ztools.zaions.com/ja/safe-app-identifier-generator)</strong>で安全なアプリ識別子ジェネレーターを開いて使います。
+
+[ツールを開く ↗](https://ztools.zaions.com/ja/safe-app-identifier-generator)
+
+---
+
+<small>最終更新：2026-12-27 · 執筆：ZTools チーム · [このページを GitHub で編集](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/ja/docusaurus-plugin-content-docs/current/tools/generator/safe-app-identifier-generator.mdx)</small>

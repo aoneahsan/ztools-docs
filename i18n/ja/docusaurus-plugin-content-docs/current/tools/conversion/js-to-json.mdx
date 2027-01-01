@@ -1,0 +1,133 @@
+---
+id: js-to-json
+title: "JavaScript から JSON に変換 — オブジェクトリテラルを厳密な JSON に"
+description: "JS のオブジェクトリテラル（一重引用符、末尾のカンマ、コメント）を、ブラウザー内ですぐに厳密で有効な JSON に変換。コードの設定をそのまま貼り付けられます。"
+sidebar_label: "JavaScript から JSON に変換"
+keywords:
+  - "js to json"
+  - "javascript to json"
+  - "js object to json"
+  - "object literal to json"
+  - "js to json converter"
+last_update:
+  date: 2026-12-26
+  author: "ZTools チーム"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# JavaScript から JSON に変換
+
+JavaScript から JSON への変換ツールは、JavaScript のオブジェクトリテラルを厳密な JSON に書き直します。キーを二重引用符で囲み、一重引用符を二重引用符に変え、末尾のカンマとコメントを取り除き、特殊文字をエスケープします。JS のオブジェクトリテラルの書き方は JSON よりずっと緩く、JSON には厳しいルールがあります。コンソールの出力、コードの一部、手書きの設定からコピーした JS は、そのままでは JSON として読めないことがよくあります。ZTools の変換ツールは、引用符のないキー、一重引用符、末尾のカンマ、コメント（// と /* */）、undefined、NaN、Infinity（null になります）、16 進数、2 進数、アンダースコアで区切った数値に対応しています。関数や日付など JSON で表せないものがあると変換を止め、問題のある行と列を示します。
+
+<ToolCTA href="https://ztools.zaions.com/js-to-json" toolName="JavaScript から JSON に変換" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"JSON で表せない値はどうなりますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"undefined、NaN、Infinity と配列の空の要素は null になり、注記で知らせます。関数、new の式、変数、${...} を含むテンプレート文字列があると、エラーを出して変換を止めます。知らないうちに何かが消えることはありません。\"}},{\"@type\":\"Question\",\"name\":\"コメントは残りますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"いいえ。JSON の仕様にコメントはないので、// と /* */ のどちらも取り除きます。「コメント付きの JSON」が必要なら、別の形式である JSONC（VS Code の設定で使われています）を使ってください。\"}},{\"@type\":\"Question\",\"name\":\"末尾のカンマはどうなりますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"取り除かれます。JS では使えますが、JSON の仕様では認められていません。\"}},{\"@type\":\"Question\",\"name\":\"BigInt、Date、正規表現は使えますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"いいえ。10n、new Date()、/regex/ は、どれも位置を示すエラーになります。保存したい形に書き直してください。たとえば、日付は ISO 8601 の文字列に、BigInt は引用符で囲みます。\"}},{\"@type\":\"Question\",\"name\":\"JSON → JS → JSON と往復できますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"はい、単純なオブジェクトならできます。「JSON から JavaScript に変換」は const data = とセミコロンを付けるので、その結果をここに貼り付けるときは、この 2 つを除いてください。\"}},{\"@type\":\"Question\",\"name\":\"JSON5 に対応していますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"ほとんどの JSON5 を変換できます。コメント、末尾のカンマ、一重引用符、引用符のないキー、16 進数など、同じ緩いルールを使っているからです。出力は、いつも厳密な JSON です。\"}}]}"}</script>
+</head>
+
+## 使いどころ
+
+### コンソールの出力から API のペイロードへ
+
+コンソールからコピーしたオブジェクトを、curl で JSON として送りたい。ここに貼り付けて、厳密な JSON をコピーしましょう。
+
+### 手書きの設定を JSON にする
+
+気軽に `\{name: "x", value: 42, // important\}` と書いたけれど、使いたいツールは厳密な JSON しか受け付けない。そんなときに使えます。
+
+### JS の設定ファイルから JSON への移行
+
+オブジェクトを書き出している `config.js` を `config.json` にします。貼り付けるのは `\{` から `\}` までだけにして、`export default` と最後のセミコロンは残しておきましょう。
+
+### テストデータ
+
+JS のテストではオブジェクトリテラルを使いますが、ほかの言語や外部のツールには JSON が必要です。テストデータを変換し、converted.json としてダウンロードしましょう。
+
+## 仕組み
+
+1. <strong>JS のオブジェクトリテラルを貼り付ける</strong>：オブジェクト `\{...\}` か配列 `[...]` を貼り付けます。前の `const x =` と、終わりのセミコロンは含めないでください。
+2. <strong>変換する</strong>：入力に合わせて解析し、結果を厳密な JSON で書き出します。
+3. <strong>形式を選ぶ</strong>：「詳細設定」で、字下げをスペース 2 個、スペース 4 個、タブから選べます。1 行に圧縮したり、すべての階層のキーをアルファベット順に並べ替えたりもできます。
+4. <strong>注記を読む</strong>：エラーには行と列が示されます。出力の下の注記には、null に変えたものが並びます。
+5. <strong>コピーするかダウンロードする</strong>：クリップボードにコピーするか、converted.json というファイルでダウンロードします。
+
+## 例
+
+<p><strong>入力：</strong> <bdi lang="en" dir="ltr" translate="no">{"`{name: 'Alice', age: 30, // age in years\\n active: true,}`"}</bdi></p>
+
+<p><strong>出力：</strong> <bdi lang="en" dir="ltr" translate="no">{"`{\"name\":\"Alice\",\"age\":30,\"active\":true}` — keys quoted, comments removed, trailing comma stripped (shown minified)."}</bdi></p>
+
+---
+
+<p><strong>入力：</strong> <bdi lang="en" dir="ltr" translate="no">{"`{ undefined: undefined, fn: () => {} }`"}</bdi></p>
+
+<p><strong>出力：</strong> <bdi lang="en" dir="ltr" translate="no">{"Error at line 1, column 29: a function has no JSON form. Take `fn` out and you get `{\"undefined\": null}`."}</bdi></p>
+
+---
+
+<p><strong>入力：</strong> <bdi lang="en" dir="ltr" translate="no">{"`{ color: 0xff, big: 1_000, rate: NaN }`"}</bdi></p>
+
+<p><strong>出力：</strong> <bdi lang="en" dir="ltr" translate="no">{"`{ \"color\": 255, \"big\": 1000, \"rate\": null }`, with a note that NaN became null."}</bdi></p>
+
+## よくある質問
+
+<details>
+<summary><strong>JSON で表せない値はどうなりますか？</strong></summary>
+
+`undefined`、`NaN`、`Infinity` と配列の空の要素は null になり、注記で知らせます。関数、`new` の式、変数、`$\{...\}` を含むテンプレート文字列があると、エラーを出して変換を止めます。知らないうちに何かが消えることはありません。
+
+</details>
+
+<details>
+<summary><strong>コメントは残りますか？</strong></summary>
+
+いいえ。JSON の仕様にコメントはないので、// と /* */ のどちらも取り除きます。「コメント付きの JSON」が必要なら、別の形式である JSONC（VS Code の設定で使われています）を使ってください。
+
+</details>
+
+<details>
+<summary><strong>末尾のカンマはどうなりますか？</strong></summary>
+
+取り除かれます。JS では使えますが、JSON の仕様では認められていません。
+
+</details>
+
+<details>
+<summary><strong>BigInt、Date、正規表現は使えますか？</strong></summary>
+
+いいえ。`10n`、`new Date()`、`/regex/` は、どれも位置を示すエラーになります。保存したい形に書き直してください。たとえば、日付は ISO 8601 の文字列に、BigInt は引用符で囲みます。
+
+</details>
+
+<details>
+<summary><strong>JSON → JS → JSON と往復できますか？</strong></summary>
+
+はい、単純なオブジェクトならできます。「JSON から JavaScript に変換」は `const data =` とセミコロンを付けるので、その結果をここに貼り付けるときは、この 2 つを除いてください。
+
+</details>
+
+<details>
+<summary><strong>JSON5 に対応していますか？</strong></summary>
+
+ほとんどの JSON5 を変換できます。コメント、末尾のカンマ、一重引用符、引用符のないキー、16 進数など、同じ緩いルールを使っているからです。出力は、いつも厳密な JSON です。
+
+</details>
+
+## ヒント
+
+- 厳密な JSON の条件は、二重引用符だけを使い、コメント、末尾のカンマ、関数、undefined を含まないことです。
+- コメントが必要な設定には、JSON ではなく JSONC（コメント付きの JSON）か YAML を使いましょう。
+- 人が編集する JSON は必ず整形し、通信で送るときやサイズを減らしたいときは圧縮しましょう。
+- 2 つのオブジェクトの差分を見る前に、「キーを並べ替え」をオンにしましょう。本当の違いだけが残ります。
+- 日付には ISO 8601 の文字列を使いましょう。どの言語でも解析できます。
+
+## 今すぐ試す
+
+<strong>[https://ztools.zaions.com/ja/js-to-json](https://ztools.zaions.com/ja/js-to-json)</strong>でJavaScript から JSON に変換を開いて使います。
+
+[ツールを開く ↗](https://ztools.zaions.com/ja/js-to-json)
+
+---
+
+<small>最終更新：2026-12-26 · 執筆：ZTools チーム · [このページを GitHub で編集](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/ja/docusaurus-plugin-content-docs/current/tools/conversion/js-to-json.mdx)</small>

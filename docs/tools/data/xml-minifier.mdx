@@ -1,7 +1,7 @@
 ---
 id: xml-minifier
 title: "XML Minifier — Remove Whitespace, Compress XML Documents"
-description: "Minify XML by removing unnecessary whitespace, comments, and line breaks. Optional comment preservation. Reduces size 20-60%. Free. Leaves xml:space text alone."
+description: "Minify XML by removing whitespace between tags, comments and line breaks. Keep comments if you need them. Shows the bytes saved, and beautifies XML too. Free."
 sidebar_label: "XML Minifier"
 keywords:
   - "xml minifier"
@@ -11,15 +11,15 @@ keywords:
   - "remove xml whitespace"
   - "free xml minifier"
 last_update:
-  date: 2026-05-05
-  author: The ZTools team
+  date: 2026-12-27
+  author: "The ZTools team"
 ---
 
 import ToolCTA from '@site/src/components/ToolCTA';
 
 # XML Minifier
 
-An XML minifier removes the whitespace and comments that aid human readability but waste bandwidth and storage in production XML — emitting a single compact line that parsers consume identically while shrinking documents by 20-60%. The ZTools XML Minifier preserves the meaningful whitespace inside &lt;pre&gt;-style elements (or any element with xml:space="preserve"), optionally retains comments for legal/copyright headers, never breaks well-formedness, handles documents up to several megabytes, and reports the before/after size difference so users can quantify the gain.
+An XML minifier removes the whitespace and comments that help people read XML but only take up space in transfer and storage. The ZTools XML Minifier drops the indentation between tags and the extra spaces inside them, removes comments unless you choose to keep them, and leaves attribute values, CDATA sections and the text inside elements as they are. It shows the size before and after, with the bytes and the percentage saved. Switch the mode to Beautify and the same page indents XML again.
 
 <ToolCTA href="https://ztools.zaions.com/xml-minifier" toolName="XML Minifier" kind="browser" />
 
@@ -27,7 +27,7 @@ An XML minifier removes the whitespace and comments that aid human readability b
 
 ### Reducing payload size for SOAP/REST APIs
 
-A formatted 100KB SOAP request shrinks to 60KB minified. Faster transfer, less bandwidth cost. The receiving service parses the same data either way.
+A nicely indented SOAP request carries a lot of spaces and line breaks. Take them out and the service on the other side still receives the same elements and values, in fewer bytes.
 
 ### Production deployment of XML configuration
 
@@ -35,90 +35,91 @@ Authoring uses pretty-printed XML for review; production embeds the minified ver
 
 ### Storing XML in databases or log fields
 
-A VARCHAR(2048) DB column won't fit a verbose XML payload. Minify first; pretty-print on read for inspection.
+A verbose XML payload may not fit a VARCHAR(2048) column. Minify it first and check the size shown; pretty-print it again when you need to read it.
 
 ### Embedding XML inside JSON or CDATA
 
-When XML needs to be a value in another format, minified is much friendlier — no embedded newlines requiring escapes.
+When XML has to be a value in another format, a compact version is much friendlier: far fewer line breaks to escape.
 
 ## How it works
 
-1. **Paste your XML** — Any well-formed XML, formatted or not. The minifier validates first; malformed XML produces an error.
-2. **Choose what to remove** — Whitespace between tags (default on), line breaks (on), comments (off — keep legal headers), unnecessary self-closing-tag spaces (on).
-3. **Preserve significant whitespace** — Elements with xml:space="preserve" keep their internal whitespace. Common in &lt;pre&gt;, &lt;code&gt;, and certain mixed-content elements.
-4. **Read minified output and savings** — Single-line compact XML alongside a size-saving stat ("85KB → 47KB, saved 45%").
+1. <strong>Paste your XML</strong> — Any XML, formatted or not. If it is not well-formed you see a warning with the reason; the minifier still runs, but check the result.
+2. <strong>Choose what to remove</strong> — Indentation between tags always goes. "Remove comments" is on, so switch it off to keep a licence header. "Collapse whitespace in text" is off, because it changes the text itself.
+3. <strong>Check documents where spaces matter</strong> — Text such as "  hi  " keeps its spaces. A gap between two tags in the middle of a sentence is cut to one space, not removed. Inside an element with xml:space="preserve" the text and gaps stay exactly as they are.
+4. <strong>Read minified output and savings</strong> — The compact XML appears as you type, with a size line above it, such as 36 B → 29 B, −7 B (19%). Copy it or download minified.xml.
 
 ## Examples
 
-**Input:** &lt;root&gt;
-  &lt;a&gt;x&lt;/a&gt;
-  &lt;b&gt;y&lt;/b&gt;
-&lt;/root&gt;
+<strong>Input:</strong>
 
-**Output:** &lt;root&gt;&lt;a&gt;x&lt;/a&gt;&lt;b&gt;y&lt;/b&gt;&lt;/root&gt;
+<pre className="typedSample">{"<root>\n  <a>x</a>\n  <b>y</b>\n</root>"}</pre>
 
----
-
-**Input:** Verbose SOAP envelope (1,200 bytes)
-
-**Output:** Minified envelope (480 bytes), saving 60% bandwidth.
+<strong>Output:</strong> &lt;root&gt;&lt;a&gt;x&lt;/a&gt;&lt;b&gt;y&lt;/b&gt;&lt;/root&gt;
 
 ---
 
-**Input:** Document with xml:space="preserve"
+<strong>Input:</strong>
 
-**Output:** Whitespace inside the preserved element is left alone; everything else is minified.
+<pre className="typedSample">{"<!-- v2 -->\n<a  x=\"1\"   />"}</pre>
+
+<strong>Output:</strong> &lt;a x="1"/&gt;
+
+---
+
+<strong>Input:</strong> &lt;p&gt;Hello &lt;b&gt;big&lt;/b&gt; &lt;i&gt;world&lt;/i&gt;&lt;/p&gt;
+
+<strong>Output:</strong> &lt;p&gt;Hello &lt;b&gt;big&lt;/b&gt; &lt;i&gt;world&lt;/i&gt;&lt;/p&gt;. Nothing changes: the space between the two inline tags stays, so "big" and "world" don't touch.
 
 ## Frequently asked questions
 
 <details>
-<summary>**Will minification change the meaning of my XML?**</summary>
+<summary><strong>Will minification change the meaning of my XML?</strong></summary>
 
-No, as long as the document doesn't depend on whitespace between elements. Documents with significant whitespace need xml:space="preserve" on the relevant elements; without that, parsers may treat removed whitespace as significant in mixed content.
-
-</details>
-
-<details>
-<summary>**Why are comments preserved by default?**</summary>
-
-Many XML files contain copyright or license comments at the top that legal/compliance requires you keep. The minifier defaults to preserving comments so accidental stripping doesn't cause compliance issues. Toggle off for full minification.
+No: elements, attributes and text values stay the same. In documents with tags in the middle of sentences, the space between two tags is kept as one space. "Collapse whitespace in text" is the switch that does change text; it is off until you turn it on.
 
 </details>
 
 <details>
-<summary>**Is minified XML faster to parse?**</summary>
+<summary><strong>Are comments kept?</strong></summary>
 
-Slightly — less data to scan. But the bigger win is bandwidth/storage. For parser performance, schema-driven parsing matters far more than whitespace removal.
+Not by default. Some XML files carry a copyright or licence comment at the top that has to stay; for those, open the settings and turn "Remove comments" off.
 
 </details>
 
 <details>
-<summary>**How does this differ from XML compression?**</summary>
+<summary><strong>Is minified XML faster to parse?</strong></summary>
+
+Slightly, since there is less data to scan. The bigger win is in transfer and storage.
+
+</details>
+
+<details>
+<summary><strong>How does this differ from XML compression?</strong></summary>
 
 Minification removes whitespace, leaving plain text. Compression (gzip, EXI) wraps the bytes into a smaller binary format. They're complementary — minify, then compress, for maximum savings.
 
 </details>
 
 <details>
-<summary>**Can I round-trip — minify and then re-format?**</summary>
+<summary><strong>Can I round-trip — minify and then re-format?</strong></summary>
 
-Yes — the data is identical. Use the XML Formatter to re-pretty-print minified XML for inspection or editing.
+Yes. Choose Beautify and paste the minified XML to get it indented again, with 2 spaces, 4 spaces or a tab. Comments that were removed do not come back.
 
 </details>
 
 ## Tips
 
-- For truly maximum savings, gzip the minified XML — combined, you often get 80-90% size reduction.
-- If your data has mixed content (text inside elements that contain other elements), test minified output carefully — whitespace there can be semantically significant.
+- Gzip the minified XML as well if your server supports it; repeated tag names compress very well.
+- If your data has mixed content (text inside elements that contain other elements), put xml:space="preserve" on the elements where every space and line break counts; the minifier leaves those alone.
 - Keep human-readable XML in source control; minify at build time. Don't commit minified files.
-- For very large documents, EXI binary XML compresses better than gzipped text XML — but tooling support is narrower.
+- EXI, a binary form of XML, can be smaller still than gzipped text, but far fewer tools read it.
 
 ## Try it now
 
-Open XML Minifier at **[https://ztools.zaions.com/xml-minifier](https://ztools.zaions.com/xml-minifier)** to use the tool.
+Open XML Minifier at <strong>[https://ztools.zaions.com/xml-minifier](https://ztools.zaions.com/xml-minifier)</strong> to use the tool.
 
 [Open the tool ↗](https://ztools.zaions.com/xml-minifier)
 
 ---
 
-*Last updated: 2026-05-05 · Author: The ZTools team · [Edit this page on GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/docs/tools/data/xml-minifier.mdx)*
+<small>Last updated: 2026-12-27 · Author: The ZTools team · [Edit this page on GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/docs/tools/data/xml-minifier.mdx)</small>

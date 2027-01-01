@@ -1,0 +1,126 @@
+---
+id: analyze-json
+title: "JSON を分析 — 有効性、構造、値の型を調べる"
+description: "JSON を確認し、構造を数で示します：サイズ、深さ、キーの合計、オブジェクト、配列、文字列、数値、真偽値、null の数。重複したキーも見つけます。"
+sidebar_label: "JSON を分析"
+keywords:
+  - "analyze json"
+  - "json structure analyzer"
+  - "json profiler"
+  - "json statistics"
+  - "json type analyzer"
+  - "free json analyzer"
+last_update:
+  date: 2026-12-26
+  author: "ZTools チーム"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# JSON を分析
+
+JSON の分析ツールは、それを前提にしたコードを書く前に、文書が有効かどうかと、何でできているかを教えてくれます。ZTools の「JSON を分析」は、ブラウザー自身のパーサーを使い、入力に合わせて JSON を確かめます。有効な入力では、サイズ、キーとノードの合計、最大の深さ、オブジェクト、配列、文字列、数値、真偽値、null の数を表示し、同じオブジェクトに 2 回現れるキーを警告します。無効な入力では、エラー、その場所、直すためのヒントを表示します。ブラウザー内で動作します。
+
+<ToolCTA href="https://ztools.zaions.com/analyze-json" toolName="JSON を分析" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"コードを書く前に、数を見るのはなぜですか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"意外な点に早く気付けるからです。null が多ければ値がない場合への対応が必要で、深ければ入れ子のループか再帰が必要です。重複したキーがあれば、前の段階のどこかでデータが失われています。\"}},{\"@type\":\"Question\",\"name\":\"深さは、どう数えますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"オブジェクトや配列が別のものの中にあるたびに、1 段増えます。{\\\"a\\\":1} の深さは 1、{\\\"a\\\":{\\\"b\\\":[1]}} は 3、単独の数値や文字列は 0 です。\"}},{\"@type\":\"Question\",\"name\":\"JSON Schema や TypeScript の型を生成できますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"いいえ。ZTools には、そのための別のツール「JSON から TypeScript に変換」と「JSON Schema 生成」があります。先にここで、サンプルが有効で、重複したキーがないことを確かめてください。\"}},{\"@type\":\"Question\",\"name\":\"すべてのキーの型が並びますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"いいえ。型はキーごとではなく、文書全体で数えます。1 つのキーの値を見るには、「JSON パス検索」で $..price のようなパスを実行してください。\"}},{\"@type\":\"Question\",\"name\":\"巨大な JSON でも使えますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"決まった上限はありませんが、変更のたびにテキスト全体を解析し直すので、何メガバイトもあるファイルでは遅くなります。巨大なデータでは、有効な JSON のままになるように切り取った、代表的な部分を貼り付けてください。\"}}]}"}</script>
+</head>
+
+## 使いどころ
+
+### なじみのない API レスポンスの全体像をつかむ
+
+新しい取引先の API と連携するとき、レスポンスを貼り付ければ、パーサーを書く前に、どれだけ深いか、キーがいくつあるか、null の値がいくつあるかがわかります。
+
+### 重複したキーを見つける
+
+1 つのオブジェクトに同じキーを 2 回書いても構文エラーにはならず、JavaScript は何も言わずに最後の値だけを残します。このツールは、繰り返しをすべて、行と列とともに並べます。
+
+### 解析できない JSON を直す
+
+末尾のカンマ、一重引用符、コメント、足りない括弧。メッセージ、行と列、問題の箇所の下に印の付いたその行、直すための提案が表示されます。
+
+### 容量の計画と大きさの見積もり
+
+この文書が 100 万件あると、どれだけの容量が必要でしょうか。典型的なものを 1 つ貼り付け、サイズのバイト数を読んで、掛け算してください。
+
+## 仕組み
+
+1. <strong>JSON 文書を貼り付ける</strong>：オブジェクト、配列、単独の値など、有効な JSON の値なら何でも使えます。「サンプル」で、小さな設定の文書が入ります。
+2. <strong>判定を読む</strong>：入力している間、「有効な JSON」か「無効な JSON」のバッジが表示されます。押すボタンはありません。
+3. <strong>無効なら、エラーの場所へ進む</strong>：パーサーのメッセージ、行、列、位置と、該当する文字の下の印が表示されます。その下には、末尾のカンマを取り除くなどの提案が出ます。
+4. <strong>有効なら、統計を読む</strong>：概要：サイズ、キーの合計、ノードの合計、最大の深さ。型の内訳：オブジェクト、配列、文字列、数値、真偽値、null。重複したキーは、その上に並びます。
+5. <strong>コピーまたはダウンロードする</strong>：JSON を整形版か圧縮版でコピーするか、validated.json としてダウンロードします。設定では、スペース 2 個、4 個、タブを選べ、重複の確認や統計をオフにできます。
+
+## 例
+
+<p><strong>入力：</strong> <bdi lang="en" dir="ltr" translate="no">{"{\"id\":7,\"tags\":[\"a\",\"b\"],\"ok\":true,\"x\":null}"}</bdi></p>
+
+<p><strong>出力：</strong> <bdi lang="en" dir="ltr" translate="no">{"Valid. 44 bytes, 4 keys, 7 nodes, depth 2. 1 object, 1 array, 2 strings, 1 number, 1 boolean, 1 null."}</bdi></p>
+
+---
+
+<p><strong>入力：</strong> <bdi lang="en" dir="ltr" translate="no">{"{\"id\":7,\"id\":8}"}</bdi></p>
+
+<p><strong>出力：</strong> <bdi lang="en" dir="ltr" translate="no">{"Valid, with a warning: \"id\" is repeated at line 1, column 9. Only the value 8 would be kept."}</bdi></p>
+
+---
+
+<p><strong>入力：</strong> <bdi lang="en" dir="ltr" translate="no">{"{\"a\":1,}"}</bdi></p>
+
+<p><strong>出力：</strong> <bdi lang="en" dir="ltr" translate="no">{"Invalid, line 1, column 8. Suggestion: remove the trailing comma before the closing }."}</bdi></p>
+
+## よくある質問
+
+<details>
+<summary><strong>コードを書く前に、数を見るのはなぜですか？</strong></summary>
+
+意外な点に早く気付けるからです。null が多ければ値がない場合への対応が必要で、深ければ入れ子のループか再帰が必要です。重複したキーがあれば、前の段階のどこかでデータが失われています。
+
+</details>
+
+<details>
+<summary><strong>深さは、どう数えますか？</strong></summary>
+
+オブジェクトや配列が別のものの中にあるたびに、1 段増えます。\{"a":1\} の深さは 1、\{"a":\{"b":[1]\}\} は 3、単独の数値や文字列は 0 です。
+
+</details>
+
+<details>
+<summary><strong>JSON Schema や TypeScript の型を生成できますか？</strong></summary>
+
+いいえ。ZTools には、そのための別のツール「JSON から TypeScript に変換」と「JSON Schema 生成」があります。先にここで、サンプルが有効で、重複したキーがないことを確かめてください。
+
+</details>
+
+<details>
+<summary><strong>すべてのキーの型が並びますか？</strong></summary>
+
+いいえ。型はキーごとではなく、文書全体で数えます。1 つのキーの値を見るには、「JSON パス検索」で $..price のようなパスを実行してください。
+
+</details>
+
+<details>
+<summary><strong>巨大な JSON でも使えますか？</strong></summary>
+
+決まった上限はありませんが、変更のたびにテキスト全体を解析し直すので、何メガバイトもあるファイルでは遅くなります。巨大なデータでは、有効な JSON のままになるように切り取った、代表的な部分を貼り付けてください。
+
+</details>
+
+## ヒント
+
+- 印の付いた箇所に問題がなさそうなら、数文字前を見ましょう。パーサーは、足りないカンマや引用符に、次の文字で初めて気付くことがよくあります。
+- JSON としては有効でも、重複したキーは、そのファイルを作った側の不具合として扱いましょう。
+- コピーでは解析したデータを書き直すので、重複した 2 つのキーのうち、最後のものだけが残ります。
+- 2 つの書き出しデータのキーとノードの数を比べましょう。どんなに似て見えても、数が違えばデータも違います。
+
+## 今すぐ試す
+
+<strong>[https://ztools.zaions.com/ja/analyze-json](https://ztools.zaions.com/ja/analyze-json)</strong>でJSON を分析を開いて使います。
+
+[ツールを開く ↗](https://ztools.zaions.com/ja/analyze-json)
+
+---
+
+<small>最終更新：2026-12-26 · 執筆：ZTools チーム · [このページを GitHub で編集](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/ja/docusaurus-plugin-content-docs/current/tools/data/analyze-json.mdx)</small>

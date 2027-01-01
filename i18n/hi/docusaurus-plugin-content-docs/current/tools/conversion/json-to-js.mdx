@@ -1,0 +1,133 @@
+---
+id: json-to-js
+title: "JSON से JS कन्वर्टर — JS ऑब्जेक्ट बनाएँ, मुफ़्त"
+description: "JSON को साफ़ सिंटैक्स वाले JavaScript ऑब्जेक्ट में बदलें: बिना उद्धरण की कुंजियाँ, इकहरे उद्धरण, चाहें तो आगे const। API का रिस्पॉन्स पेस्ट करें, कोड में लगाएँ।"
+sidebar_label: "JSON से JavaScript कन्वर्टर"
+keywords:
+  - "json to js"
+  - "json to javascript"
+  - "json to object literal"
+  - "json to js object"
+  - "json to js converter"
+last_update:
+  date: 2026-12-26
+  author: "ZTools टीम"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# JSON से JavaScript कन्वर्टर
+
+JSON से JS कन्वर्टर सख़्त JSON को JavaScript ऑब्जेक्ट में बदलता है: जहाँ नाम सही हो वहाँ कुंजी से उद्धरण हटाता है, इकहरे उद्धरण लगाता है (JS में यही चलन है), आगे `const`, `export const` या `module.exports` जोड़ता है, और इंडेंट आपकी पसंद का रखता है। JSON कॉन्फ़िग को साफ़ सिंटैक्स में JS फ़ाइल में डालने, API के JSON रिस्पॉन्स से नकली डेटा के फ़िक्स्चर बनाने और JSON से पढ़ने लायक JS लिखने में काम आता है। ZTools का यह कन्वर्टर स्ट्रिंग के लाइन ब्रेक और कंट्रोल अक्षर एस्केप करता है, जो कुंजी सीधा-सादा नाम न हो उस पर उद्धरण रहने देता है, और चेतावनी देता है जब कोई पूर्ण संख्या इतनी बड़ी हो कि JavaScript उसे ठीक-ठीक न रख सके।
+
+<ToolCTA href="https://ztools.zaions.com/json-to-js" toolName="JSON से JavaScript कन्वर्टर" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"कुंजी पर उद्धरण कब बना रहता है?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"जब वह अंक से शुरू हो, उसमें हाइफ़न या स्पेस हों, वह आरक्षित शब्द हो, या उसमें सादी अंग्रेज़ी से बाहर के अक्षर हों। इनमें से कुछ को JavaScript बिना उद्धरण के भी मानता है, पर उद्धरण हमेशा सुरक्षित हैं।\"}},{\"@type\":\"Question\",\"name\":\"इकहरे या दोहरे उद्धरण?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"JS में दोनों सही हैं। JS और TS के बहुत-से कोड में इकहरे चलते हैं, और Prettier शुरू में दोहरे रखता है। टूल इकहरे से शुरू होता है; बदला जा सकता है।\"}},{\"@type\":\"Question\",\"name\":\"क्या आउटपुट ESLint में साफ़ निकलेगा?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"यह आपके नियमों पर टिका है। आउटपुट में सेमीकोलन होते हैं, आख़िरी कॉमा नहीं, और जहाँ हो सके कुंजियाँ बिना उद्धरण की। पेस्ट करने के बाद eslint --fix या Prettier चलाकर अपने प्रोजेक्ट जैसा कर लें।\"}},{\"@type\":\"Question\",\"name\":\"क्या JS से वापस JSON बनता है?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"हाँ, आउटपुट सही JS है और चलाने पर वही डेटा देता है। वापस JSON बनाने के लिए { से } तक का हिस्सा JavaScript से JSON कन्वर्टर में पेस्ट करें।\"}},{\"@type\":\"Question\",\"name\":\"क्या ISO तारीख़ें Date ऑब्जेक्ट बनती हैं?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"नहीं। JSON में तारीख़ का कोई प्रकार नहीं है, इसलिए तारीख़ स्ट्रिंग है और स्ट्रिंग ही रहती है। ऑब्जेक्ट चाहिए, तो अपने कोड में new Date(data.created) लिखें।\"}},{\"@type\":\"Question\",\"name\":\"बहुत बड़ी संख्याएँ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"9,00,71,99,25,47,40,991 से बड़ी पूर्ण संख्याएँ JavaScript ठीक-ठीक नहीं रख सकता, इसलिए वे पूर्णांकित हो जाती हैं और टूल चेतावनी देता है। लंबी ID को JSON में स्ट्रिंग ही रखें।\"}}]}"}</script>
+</head>
+
+## कहाँ काम आता है
+
+### JSON कॉन्फ़िग → JS मॉड्यूल
+
+`.json` कॉन्फ़िग को `.js` मॉड्यूल बनाना है, ताकि टिप्पणियाँ और हिसाब से निकले मान रखे जा सकें: "ES6 export" चुनें, नाम config रखें, और `export const config = \{...\};` मिल जाता है।
+
+### API का रिस्पॉन्स → नकली फ़िक्स्चर
+
+API का JSON रिस्पॉन्स सहेजा है और टेस्ट के लिए JS में फ़िक्स्चर चाहिए। पेस्ट करें, नतीजा कॉपी करें, और अपनी टिप्पणियाँ जोड़ें।
+
+### JSON का ढेर → पढ़ने लायक JS
+
+200 लाइनों का JSON कॉन्फ़िग पढ़ना मुश्किल है। बिना उद्धरण की कुंजियों और इकहरे उद्धरण वाला JS ऑब्जेक्ट आँखों पर हल्का पड़ता है।
+
+### JSON से CommonJS मॉड्यूल पर जाना
+
+`module.exports` चुनें और JSON ऐसी CommonJS फ़ाइल बन जाता है जिसे `require` किया, टिप्पणियों से समझाया और बढ़ाया जा सकता है।
+
+## यह कैसे काम करता है
+
+1. <strong>JSON पेस्ट करें</strong> — सख़्त और सही JSON, या "नमूना लोड करें" दबाएँ। JSON सही न हो, तो पार्सर का संदेश दिखता है।
+2. <strong>आउटपुट की शैली चुनें</strong> — `const`, `module.exports` या ES6 export। पहले और आख़िरी के लिए वेरिएबल का नाम लिखें (शुरू में data)।
+3. <strong>उद्धरण और कुंजियाँ तय करें (वैकल्पिक)</strong> — उन्नत सेटिंग में: इकहरे या दोहरे उद्धरण, उद्धरण वाली या बिना उद्धरण की कुंजियाँ, और 2 स्पेस, 4 स्पेस या टैब।
+4. <strong>नतीजा पढ़ें</strong> — लिखते-लिखते बदलता है। बहुत बड़ी पूर्ण संख्या पूर्णांकित हुई हो, तो चेतावनी आती है।
+5. <strong>कॉपी या डाउनलोड करें</strong> — क्लिपबोर्ड, या converted.js नाम की फ़ाइल।
+
+## उदाहरण
+
+<p><strong>इनपुट:</strong> <bdi lang="en" dir="ltr" translate="no">{"`{\"name\":\"Alice\",\"age\":30,\"active\":true}`"}</bdi></p>
+
+<p><strong>आउटपुट:</strong> <bdi lang="en" dir="ltr" translate="no">{"`const data = { name: 'Alice', age: 30, active: true };` with one property per line — keys unquoted, single quotes, idiomatic JS."}</bdi></p>
+
+---
+
+<p><strong>इनपुट:</strong> <bdi lang="en" dir="ltr" translate="no">{"`{\"created\":\"2026-05-06T10:00:00Z\"}`"}</bdi></p>
+
+<p><strong>आउटपुट:</strong> <bdi lang="en" dir="ltr" translate="no">{"`const data = { created: '2026-05-06T10:00:00Z' };` — dates stay strings. Wrap one in `new Date(...)` yourself where you need it."}</bdi></p>
+
+---
+
+<p><strong>इनपुट:</strong> <bdi lang="en" dir="ltr" translate="no">{"JSON with `\"2nd-key\": ...`"}</bdi></p>
+
+<p><strong>आउटपुट:</strong> <bdi lang="en" dir="ltr" translate="no">{"`'2nd-key'` stays quoted (not a valid JS identifier)."}</bdi></p>
+
+## अक्सर पूछे जाने वाले सवाल
+
+<details>
+<summary><strong>कुंजी पर उद्धरण कब बना रहता है?</strong></summary>
+
+जब वह अंक से शुरू हो, उसमें हाइफ़न या स्पेस हों, वह आरक्षित शब्द हो, या उसमें सादी अंग्रेज़ी से बाहर के अक्षर हों। इनमें से कुछ को JavaScript बिना उद्धरण के भी मानता है, पर उद्धरण हमेशा सुरक्षित हैं।
+
+</details>
+
+<details>
+<summary><strong>इकहरे या दोहरे उद्धरण?</strong></summary>
+
+JS में दोनों सही हैं। JS और TS के बहुत-से कोड में इकहरे चलते हैं, और Prettier शुरू में दोहरे रखता है। टूल इकहरे से शुरू होता है; बदला जा सकता है।
+
+</details>
+
+<details>
+<summary><strong>क्या आउटपुट ESLint में साफ़ निकलेगा?</strong></summary>
+
+यह आपके नियमों पर टिका है। आउटपुट में सेमीकोलन होते हैं, आख़िरी कॉमा नहीं, और जहाँ हो सके कुंजियाँ बिना उद्धरण की। पेस्ट करने के बाद `eslint --fix` या Prettier चलाकर अपने प्रोजेक्ट जैसा कर लें।
+
+</details>
+
+<details>
+<summary><strong>क्या JS से वापस JSON बनता है?</strong></summary>
+
+हाँ, आउटपुट सही JS है और चलाने पर वही डेटा देता है। वापस JSON बनाने के लिए `\{` से `\}` तक का हिस्सा JavaScript से JSON कन्वर्टर में पेस्ट करें।
+
+</details>
+
+<details>
+<summary><strong>क्या ISO तारीख़ें Date ऑब्जेक्ट बनती हैं?</strong></summary>
+
+नहीं। JSON में तारीख़ का कोई प्रकार नहीं है, इसलिए तारीख़ स्ट्रिंग है और स्ट्रिंग ही रहती है। ऑब्जेक्ट चाहिए, तो अपने कोड में `new Date(data.created)` लिखें।
+
+</details>
+
+<details>
+<summary><strong>बहुत बड़ी संख्याएँ?</strong></summary>
+
+9,00,71,99,25,47,40,991 से बड़ी पूर्ण संख्याएँ JavaScript ठीक-ठीक नहीं रख सकता, इसलिए वे पूर्णांकित हो जाती हैं और टूल चेतावनी देता है। लंबी ID को JSON में स्ट्रिंग ही रखें।
+
+</details>
+
+## सुझाव
+
+- इकहरे उद्धरण + बिना उद्धरण की कुंजियाँ + 2 स्पेस का इंडेंट = आज के JS का आम ढंग।
+- कॉपी से पहले वेरिएबल का नाम रख लें; आरक्षित शब्द हो या अंक से शुरू हो, तो टूल बता देता है।
+- TypeScript में प्रकारों के लिए "JSON से TypeScript" टूल लें, और डेटा के लिए यह।
+- JSON बहुत बड़ा हो (10 हज़ार से ज़्यादा लाइनें), तो उसे JSON ही रहने दें और `import json from "./data.json"` लिखें।
+- कुंजियाँ चलते समय बनती हों, तो आउटपुट में कई कुंजियों पर उद्धरण रहेंगे — यह ठीक है, JS का नियम है।
+
+## अभी आज़माएँ
+
+टूल इस्तेमाल करने के लिए "JSON से JavaScript कन्वर्टर" को <strong>[https://ztools.zaions.com/hi/json-to-js](https://ztools.zaions.com/hi/json-to-js)</strong> पर खोलें।
+
+[टूल खोलें ↗](https://ztools.zaions.com/hi/json-to-js)
+
+---
+
+<small>पिछला अपडेट: 2026-12-26 · लेखक: ZTools टीम · [इस पेज को GitHub पर बदलें](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/hi/docusaurus-plugin-content-docs/current/tools/conversion/json-to-js.mdx)</small>

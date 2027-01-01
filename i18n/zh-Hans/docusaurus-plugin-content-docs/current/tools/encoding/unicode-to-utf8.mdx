@@ -1,0 +1,121 @@
+---
+id: unicode-to-utf8
+title: "Unicode 转 UTF-8 转换器：文本与字节互转，免费"
+description: "在浏览器中把 Unicode 文本转换为 UTF-8 字节（😀 变成 F0 9F 98 80），也能把字节变回文本。十六进制、十进制、八进制或二进制，可直接复制。"
+sidebar_label: "Unicode 转 UTF-8 转换器"
+keywords:
+  - "unicode to utf-8 converter"
+  - "text to utf-8 bytes"
+  - "utf-8 encoder"
+  - "unicode hex bytes"
+  - "character encoding converter"
+last_update:
+  date: 2026-12-26
+  author: "ZTools 团队"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# Unicode 转 UTF-8 转换器
+
+Unicode 转 UTF-8，就是把字符（😀 = U+1F600）变成 UTF-8 用来表示它的字节序列（F0 9F 98 80）。UTF-8 长度可变：ASCII 字符（0x00-0x7F）占 1 字节，非 ASCII 字符占 2-4 字节。处理底层字符串、排查编码错误，或想弄懂文本怎样变成字节时，都用得上。ZTools Unicode 转 UTF-8 转换器接收文本本身，而不是 U+0041 这样的码点写法，并把字节写成十六进制、十进制、八进制或二进制。切换到“解码”，就能把字节变回文本。
+
+<ToolCTA href="https://ztools.zaions.com/unicode-to-utf8" toolName="Unicode 转 UTF-8 转换器" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"为什么 é 是 2 字节，A 却是 1 字节？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"UTF-8 长度可变。ASCII（U+0000 到 U+007F）只占 1 字节，以便与 ASCII 兼容。再往上，每个码点用 2-4 字节编码。英文文本因此更省空间，非拉丁文字则占得更多。\"}},{\"@type\":\"Question\",\"name\":\"和 URL 编码有什么不同？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"URL 编码在每个字节前写一个 %，所以 UTF-8 字节 C3 A9 在网址中变成 %C3%A9。内容相同，写法不同。这个工具给出字节，我们的 URL 编码/解码给出网址形式。\"}},{\"@type\":\"Question\",\"name\":\"支持组合字符吗？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"支持。组合重音（例如 é 写成 e + 组合用尖音符 U+0301）会按单独的码点编码，各有自己的 UTF-8 序列。\"}},{\"@type\":\"Question\",\"name\":\"隐私有保障吗？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"全部在浏览器中进行。\"}}]}"}</script>
+</head>
+
+## 适用场景
+
+### 排查字符串编码问题
+
+代码以为表情符号是 4 字节的 UTF-8，拿到的却是 2 字节。转换器显示标准的 UTF-8，供你比较。
+
+### 写出 URL 百分号编码
+
+😀（U+1F600）→ F0 9F 98 80。在每个字节前加上 %，就是 URL 形式 %F0%9F%98%80。我们的 URL 编码/解码会替你完成。
+
+### 把文本以字节形式写进代码
+
+源文件中需要字节？选择 0x 前缀、逗号分隔符和 C 数组包裹，"Hi" 就变成 \{ 0x48, 0x69 \}。
+
+### 讲解 UTF-8 编码
+
+展示每个字符对应哪些字节，学生就能看出长度可变的规律（1-4 字节）。
+
+## 工作原理
+
+1. <strong>粘贴文本</strong>：任何字符：带重音的字母、中文、阿拉伯文、表情符号。U+1F600 或 \\u00e9 这样的代码会当作普通字母读取，所以请粘贴字符本身。
+2. <strong>编码</strong>：字节边输入边显示：ASCII 为 1 字节，到 U+07FF 为 2 字节，到 U+FFFF 为 3 字节，再往上为 4 字节。要从字节变回文本，请选择“解码”。
+3. <strong>设置格式</strong>：在“高级设置”中：进制、分隔符、0x 或 \\x 前缀、数组包裹和大写十六进制字母。然后复制或下载结果。
+
+## 示例
+
+<p><strong>输入：</strong> <bdi lang="en" dir="ltr" translate="no">{"A (U+0041)"}</bdi></p>
+
+<p><strong>输出：</strong> <bdi lang="en" dir="ltr" translate="no">{"1 byte: 41. ASCII range."}</bdi></p>
+
+---
+
+<p><strong>输入：</strong> <bdi lang="en" dir="ltr" translate="no">{"é (U+00E9)"}</bdi></p>
+
+<p><strong>输出：</strong> <bdi lang="en" dir="ltr" translate="no">{"2 bytes: C3 A9."}</bdi></p>
+
+---
+
+<p><strong>输入：</strong> <bdi lang="en" dir="ltr" translate="no">{"€ (U+20AC)"}</bdi></p>
+
+<p><strong>输出：</strong> <bdi lang="en" dir="ltr" translate="no">{"3 bytes: E2 82 AC."}</bdi></p>
+
+---
+
+<p><strong>输入：</strong> <bdi lang="en" dir="ltr" translate="no">{"😀 (U+1F600)"}</bdi></p>
+
+<p><strong>输出：</strong> <bdi lang="en" dir="ltr" translate="no">{"4 bytes: F0 9F 98 80."}</bdi></p>
+
+## 常见问题
+
+<details>
+<summary><strong>为什么 é 是 2 字节，A 却是 1 字节？</strong></summary>
+
+UTF-8 长度可变。ASCII（U+0000 到 U+007F）只占 1 字节，以便与 ASCII 兼容。再往上，每个码点用 2-4 字节编码。英文文本因此更省空间，非拉丁文字则占得更多。
+
+</details>
+
+<details>
+<summary><strong>和 URL 编码有什么不同？</strong></summary>
+
+URL 编码在每个字节前写一个 %，所以 UTF-8 字节 C3 A9 在网址中变成 %C3%A9。内容相同，写法不同。这个工具给出字节，我们的 URL 编码/解码给出网址形式。
+
+</details>
+
+<details>
+<summary><strong>支持组合字符吗？</strong></summary>
+
+支持。组合重音（例如 é 写成 e + 组合用尖音符 U+0301）会按单独的码点编码，各有自己的 UTF-8 序列。
+
+</details>
+
+<details>
+<summary><strong>隐私有保障吗？</strong></summary>
+
+全部在浏览器中进行。
+
+</details>
+
+## 技巧
+
+- 做 URL 编码时，请先转换为 UTF-8 字节，再做百分号转义。不要直接编码码点。
+- 写入二进制文件时，请直接写字节序列，不要经过可能重新编码的字符串类型。
+- 大多数表情符号是 4 字节，因为它们在 U+FFFF 以上。有些更多：旗帜是两个码点，所以是 8 字节。少数较早的占 3 字节，例如 ☺（U+263A）。
+
+## 立即试用
+
+前往 <strong>[https://ztools.zaions.com/zh-Hans/unicode-to-utf8](https://ztools.zaions.com/zh-Hans/unicode-to-utf8)</strong> 打开并使用“Unicode 转 UTF-8 转换器”。
+
+[打开工具 ↗](https://ztools.zaions.com/zh-Hans/unicode-to-utf8)
+
+---
+
+<small>最近更新：2026-12-26 · 作者：ZTools 团队 · [在 GitHub 上编辑此页](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/zh-Hans/docusaurus-plugin-content-docs/current/tools/encoding/unicode-to-utf8.mdx)</small>

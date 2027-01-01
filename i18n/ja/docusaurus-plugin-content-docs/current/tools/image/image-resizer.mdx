@@ -1,0 +1,130 @@
+---
+id: image-resizer
+title: "画像のサイズ変更：ピクセル指定またはパーセント指定"
+description: "幅と高さをピクセルで、または 50% のようにパーセントで入力し、サイズを変えた JPG、PNG、WebP をダウンロードします。縦横比の固定もできます。アップロードはありません。"
+sidebar_label: "画像のサイズ変更"
+keywords:
+  - "image resizer"
+  - "resize image online"
+  - "photo resizer"
+  - "image scaler"
+  - "resize jpg"
+  - "resize png"
+  - "resize webp"
+  - "free image resizer"
+  - "image dimension changer"
+last_update:
+  date: 2026-12-26
+  author: "ZTools チーム"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# 画像のサイズ変更
+
+画像のサイズを変えるには、ここに画像をドロップし、必要な幅と高さをピクセル（または 50% のようなパーセント）で入力して、結果を JPG、PNG、WebP でダウンロードします。縦横比を保ったまま、目的の幅と高さに合わせることもできます。ZTools の画像のサイズ変更は、ブラウザーの `Canvas` API を高品質の補間で使います。小さくしても画像はくっきりしたままです。大きくもできますが、細部が増えることはありません。25 MB までの JPG、PNG、WebP、GIF（最初のコマ）を 1 枚ずつ扱えます。ファイルがデバイスの外に出ることはなく、透かしも登録もありません。
+
+<ToolCTA href="https://ztools.zaions.com/image-resizer" toolName="画像のサイズ変更" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"サイズを変えると画質は落ちますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"小さくする場合は、きれいなままです。大きくする場合は、元の画像にない細部は作れません。それには「画像の拡大」がありますが、このツールと違い、画像を ZTools のサーバーに送信します。\"}},{\"@type\":\"Question\",\"name\":\"画像はサーバーにアップロードされますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"いいえ。サイズの変更はブラウザー内の Canvas API で行い、ファイルがデバイスの外に出ることはありません。\"}},{\"@type\":\"Question\",\"name\":\"ファイルサイズの上限は？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"1 枚 25 MB です。変更後の画像は、長いほうの辺が最大 8,000 px です。それを超えると 8,000 px に縮め、ページでお知らせします。\"}},{\"@type\":\"Question\",\"name\":\"EXIF メタデータは残りますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"いいえ。Canvas を使うサイズ変更では、EXIF（カメラの情報、日付、GPS の位置）が取り除かれます。プライバシーの面では好都合です。残す必要があるなら、-strip を付けない限り EXIF を残す ImageMagick などのデスクトップ用ツールを使ってください。\"}},{\"@type\":\"Question\",\"name\":\"サイズを変えた JPG が、少し違って見えるのはなぜですか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"JPG は非可逆の形式なので、エンコードし直すと必ず少し情報が失われます。損失を減らすには、品質を標準の 90 より上げるか、可逆の PNG を選んでください。\"}},{\"@type\":\"Question\",\"name\":\"たくさんの画像をまとめて処理できますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"このツールは 1 枚ずつ扱います。枚数が多いときは、最大 100 枚まで扱え、長いほうの辺を制限できる「画像形式の一括変換」を使ってください。\"}}]}"}</script>
+</head>
+
+## 使いどころ
+
+### LCP を改善するために、Web サイト用の写真を準備する
+
+表示する枠よりずっと大きな写真は、誰にも見えないピクセルのためにページを待たせます。カメラで撮った 4000×3000 の写真は、アップロードする前に 1200×900（モバイル専用のギャラリーなら 800×600）にしましょう。ピクセル数は約 10 分の 1 になり、ファイルもはるかに小さくなって、遅い回線での Largest Contentful Paint が改善します。
+
+### レスポンシブな `&lt;picture&gt;` 用に、複数サイズの画像を作る
+
+最近のレスポンシブ画像には、320w、640w、1024w、1920w の版が必要です。元の画像 1 枚をここでそれぞれの幅に変え、`srcset` でファイルを指定してください。ダウンロードするファイル名には、photo_640x480.jpg のようにサイズが入っています。
+
+### アップロードの上限に収まるように画像を小さくする
+
+応募フォーム、行政のサイト、学校の入学手続きなど、アップロードを 1 MB や 2 MB に制限しているフォームは多くあります。大きすぎる写真を 1024×768 に縮め、プレビューの下に出る新しいサイズを確かめてください。画像圧縮と組み合わせると、さらに小さくなります。
+
+### プロフィール画像やアバターを作る
+
+多くのサービスでは、200×200、400×400、512×512 の正方形のアバターが求められます。正方形のサイズを入力し、縦横比の固定を外して、「サイズ変更のモード」で「埋めて切り抜く」を選ぶと、中央を残して両側が均等に切り取られます。
+
+## 仕組み
+
+1. <strong>画像をドロップ、選択、または貼り付ける</strong>：25 MB までの JPG、PNG、WebP、GIF に対応します。元のファイルはディスクに残り、キャンバスに読み込まれるのはメモリ上のコピーだけです。
+2. <strong>目的の寸法を決める</strong>：正確なピクセル数か、元の画像に対するパーセントを入力します。最初は縦横比が固定されているので、一方を変えるともう一方も変わります。「クイックプリセット」には、Instagram 正方形やフル HD など、よく使うサイズがあります。
+3. <strong>出力形式を選ぶ</strong>：標準では、JPG と WebP は元の形式のまま、それ以外は PNG になります。ファイルを小さくするには WebP を選んでください。JPG と WebP の品質スライダーは 90 から始まります。
+4. <strong>結果をすぐに確かめる</strong>：サイズ変更のボタンはありません。ブラウザーが新しいサイズで画像をキャンバスに描き、元の画像と並べて、両方のファイルサイズと一緒に表示します。長いほうの辺は最大 8,000 px です。
+5. <strong>ダウンロードする</strong>：サイズを変えたファイルを保存します。ファイル名には、新しい幅と高さが入ります。
+
+## 例
+
+<p><strong>入力：</strong> <bdi lang="en" dir="ltr" translate="no">{"4032×3024 JPG (smartphone photo, 4.2 MB)"}</bdi></p>
+
+<p><strong>出力：</strong> <bdi lang="en" dir="ltr" translate="no">{"1200×900 JPG (for example 280 KB)"}</bdi></p>
+
+---
+
+<p><strong>入力：</strong> <bdi lang="en" dir="ltr" translate="no">{"512×512 PNG logo"}</bdi></p>
+
+<p><strong>出力：</strong> <bdi lang="en" dir="ltr" translate="no">{"256×256 PNG (icon-ready, smaller)"}</bdi></p>
+
+## よくある質問
+
+<details>
+<summary><strong>サイズを変えると画質は落ちますか？</strong></summary>
+
+小さくする場合は、きれいなままです。大きくする場合は、元の画像にない細部は作れません。それには「画像の拡大」がありますが、このツールと違い、画像を ZTools のサーバーに送信します。
+
+</details>
+
+<details>
+<summary><strong>画像はサーバーにアップロードされますか？</strong></summary>
+
+いいえ。サイズの変更はブラウザー内の Canvas API で行い、ファイルがデバイスの外に出ることはありません。
+
+</details>
+
+<details>
+<summary><strong>ファイルサイズの上限は？</strong></summary>
+
+1 枚 25 MB です。変更後の画像は、長いほうの辺が最大 8,000 px です。それを超えると 8,000 px に縮め、ページでお知らせします。
+
+</details>
+
+<details>
+<summary><strong>EXIF メタデータは残りますか？</strong></summary>
+
+いいえ。Canvas を使うサイズ変更では、EXIF（カメラの情報、日付、GPS の位置）が取り除かれます。プライバシーの面では好都合です。残す必要があるなら、`-strip` を付けない限り EXIF を残す ImageMagick などのデスクトップ用ツールを使ってください。
+
+</details>
+
+<details>
+<summary><strong>サイズを変えた JPG が、少し違って見えるのはなぜですか？</strong></summary>
+
+JPG は非可逆の形式なので、エンコードし直すと必ず少し情報が失われます。損失を減らすには、品質を標準の 90 より上げるか、可逆の PNG を選んでください。
+
+</details>
+
+<details>
+<summary><strong>たくさんの画像をまとめて処理できますか？</strong></summary>
+
+このツールは 1 枚ずつ扱います。枚数が多いときは、最大 100 枚まで扱え、長いほうの辺を制限できる「画像形式の一括変換」を使ってください。
+
+</details>
+
+## ヒント
+
+- 画像は、アップロードする前に、実際に表示するサイズに変えておきましょう。通信量が減り、Core Web Vitals も改善します。
+- Web 用には WebP で出力し、とても古いブラウザーにも対応するなら、`&lt;picture&gt;` で JPG も用意してください。
+- 高 DPI の画面には、CSS の寸法の 2 倍を目安にします（たとえば Retina で 400px の表示枠なら、幅 800px）。
+- 画像圧縮と組み合わせると、それ以上サイズを変えなくても、ファイルをさらに小さくできます。
+
+## 今すぐ試す
+
+<strong>[https://ztools.zaions.com/ja/image-resizer](https://ztools.zaions.com/ja/image-resizer)</strong>で画像のサイズ変更を開いて使います。
+
+[ツールを開く ↗](https://ztools.zaions.com/ja/image-resizer)
+
+---
+
+<small>最終更新：2026-12-26 · 執筆：ZTools チーム · [このページを GitHub で編集](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/ja/docusaurus-plugin-content-docs/current/tools/image/image-resizer.mdx)</small>

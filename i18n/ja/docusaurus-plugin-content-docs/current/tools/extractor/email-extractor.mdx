@@ -1,0 +1,134 @@
+---
+id: email-extractor
+title: "メールアドレス抽出 — テキストからメールアドレスを取り出す"
+description: "貼り付けたテキスト、HTML、テキストファイルから、すべてのメールアドレスを抽出。小文字にそろえ、重複を削除し、形式を確認します。整ったリストをコピーするか、CSV で保存できます。"
+sidebar_label: "メールアドレス抽出"
+keywords:
+  - "email extractor"
+  - "extract emails from text"
+  - "email scraper"
+  - "free email extractor"
+  - "pull emails from text"
+  - "email harvester"
+last_update:
+  date: 2026-12-26
+  author: "ZTools チーム"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# メールアドレス抽出
+
+メールアドレス抽出は、文書、Web ページの HTML、ログ、連絡先リストなどから貼り付けたテキストを調べ、中にあるメールアドレスをすべて取り出すツールです。重複をなくし、表記をそろえるので、差し込み印刷、CRM への取り込み、連絡先のバックアップにすぐ使えるリストになります。ZTools のメールアドレス抽出は、すべてブラウザー内で動作します。一般的な name@domain.tld の形を探し、大文字と小文字を区別せずに重複をまとめ、形式の正しくない候補を外します。結果はコピーするか、CSV、JSON、書式なしテキストでダウンロードできます。アップロードはありません。
+
+<ToolCTA href="https://ztools.zaions.com/email-extractor" toolName="メールアドレス抽出" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"正規表現はどのくらい正確ですか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"プラス記号のタグやサブドメインも含め、普通に使われる形を見つけます。まれな形（引用符付きのローカル部、IP アドレスのドメイン、アクセント付きの文字やラテン文字以外のアドレス）は、見落とすことがあります。RFC 5322 の完全な文法は複雑なので、この正規表現は現実に使われる形に絞っています。\"}},{\"@type\":\"Question\",\"name\":\"隠し書きのアドレス（foo [at] bar [dot] com）も見つかりますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"いいえ。@ とドットのある、本物の形のアドレスだけが一致します。先にテキストエディターで [at] を @ に、[dot] を . に置き換えてから、貼り付けてください。\"}},{\"@type\":\"Question\",\"name\":\"入力した内容はアップロードされますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"いいえ。すべてブラウザー内で処理され、貼り付けたテキストがブラウザーの外に出ることはありません。初めからそのように設計しています。\"}},{\"@type\":\"Question\",\"name\":\"面識のない相手への営業メールに使えますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"技術的にはできますが、法的には場合によります。CAN-SPAM（米国）、CASL（カナダ）、GDPR（EU）、PIPEDA などが、同意についての規則を定めています。メールアドレスを抽出することと、メールを送る同意を得ることは別です。自分の国や地域で合法かを確認してください。\"}},{\"@type\":\"Question\",\"name\":\"リストを絞り込めますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"はい。詳細設定で、特定のドメインだけを残す、よくある使い捨てのドメインを除く、info@ や support@ のような役割名のアドレスを除く、という絞り込みができます。前後の文は保存されません。\"}},{\"@type\":\"Question\",\"name\":\"一部のメールアドレスが外れるのはなぜですか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"ドメインの末尾がないもの（「foo@bar」）は一致せず、ドットが続いていたり位置がおかしかったりするアドレスは、形式の検証で外れるからです。もっとゆるく探したいときは、「形式を検証」をオフにしてください。\"}}]}"}</script>
+</head>
+
+## 使いどころ
+
+### 展示会や会議のあとの連絡
+
+公開されている参加者リスト（長い文章に混ざっていることがよくあります）を貼り付けると、メールアドレスをすべて取り出します。使うのは、本人の明確な同意があり、適用される法律（CAN-SPAM、GDPR）を守れる場合だけにしてください。
+
+### CRM のデータの整理
+
+古い書き出しファイルのメモ欄に、メールアドレスが埋もれているときに。1 つのリストに集めて、取り込み直したり、既存の記録との重複を調べたりできます。
+
+### 自分の連絡先のバックアップ
+
+転送されたスレッドに 30 通の返信が入っているときに。差出人のアドレスをすべて取り出せるので、スマートフォンやアドレス帳を失ったあとの、連絡先の作り直しに役立ちます。
+
+### ダウンロードした Web ページから取り出す
+
+文章とタグが混ざった、保存済みの HTML ページに。HTML を読み通し、mailto: でも普通の文字でも、メールアドレスを見つけます。
+
+## 仕組み
+
+1. <strong>元のテキストを貼り付ける</strong>：書式なしテキスト、HTML、JSON、ログを貼り付けるか、15 MB までのファイルを読み込みます。いろいろなものが混ざっていてもかまいません。まわりのタグに関係なく見つけます。
+2. <strong>形に当てはめて探す</strong>：探すのは、ローカル部 + @ + domain.tld の形です。プラス記号のタグ、ドット、ハイフン、サブドメインにも対応しています。
+3. <strong>形式を検証する</strong>：「形式を検証」は初めからオンです。ドットが 2 つ続くものや、名前の最初か最後にドットがあるものを外します。ドメインの末尾がない文字列は、そもそも一致しません。
+4. <strong>重複をまとめる</strong>：大文字と小文字を区別せずに重複をまとめます（Email@Example.com = email@example.com）。「大文字と小文字を区別」をオンにしないかぎり、リストは小文字になります。
+5. <strong>書き出す</strong>：すべてコピーするか、CSV（メールアドレス、ローカル部、ドメイン、TLD）、JSON、書式なしテキスト（1 行に 1 件）でダウンロードします。ドメインだけ、ローカル部だけを出力することもできます。
+
+## 例
+
+<p><strong>入力：</strong> <bdi lang="en" dir="ltr" translate="no">{"\"Contact alice@example.com or bob@test.org for details\""}</bdi></p>
+
+<p><strong>出力：</strong> <bdi lang="en" dir="ltr" translate="no">{"alice@example.com, bob@test.org"}</bdi></p>
+
+---
+
+<p><strong>入力：</strong> <bdi lang="en" dir="ltr" translate="no">{"HTML: <a href=\"mailto:hi@site.com\">hi</a>; text: \"fallback: hi@site.com\""}</bdi></p>
+
+<p><strong>出力：</strong> <bdi lang="en" dir="ltr" translate="no">{"hi@site.com (deduplicated)"}</bdi></p>
+
+---
+
+<p><strong>入力：</strong> <bdi lang="en" dir="ltr" translate="no">{"Long thread with 50 emails (some duplicate)"}</bdi></p>
+
+<p><strong>出力：</strong> <bdi lang="en" dir="ltr" translate="no">{"~30 unique emails after dedupe"}</bdi></p>
+
+## よくある質問
+
+<details>
+<summary><strong>正規表現はどのくらい正確ですか？</strong></summary>
+
+プラス記号のタグやサブドメインも含め、普通に使われる形を見つけます。まれな形（引用符付きのローカル部、IP アドレスのドメイン、アクセント付きの文字やラテン文字以外のアドレス）は、見落とすことがあります。RFC 5322 の完全な文法は複雑なので、この正規表現は現実に使われる形に絞っています。
+
+</details>
+
+<details>
+<summary><strong>隠し書きのアドレス（foo [at] bar [dot] com）も見つかりますか？</strong></summary>
+
+いいえ。@ とドットのある、本物の形のアドレスだけが一致します。先にテキストエディターで [at] を @ に、[dot] を . に置き換えてから、貼り付けてください。
+
+</details>
+
+<details>
+<summary><strong>入力した内容はアップロードされますか？</strong></summary>
+
+いいえ。すべてブラウザー内で処理され、貼り付けたテキストがブラウザーの外に出ることはありません。初めからそのように設計しています。
+
+</details>
+
+<details>
+<summary><strong>面識のない相手への営業メールに使えますか？</strong></summary>
+
+技術的にはできますが、法的には場合によります。CAN-SPAM（米国）、CASL（カナダ）、GDPR（EU）、PIPEDA などが、同意についての規則を定めています。メールアドレスを抽出することと、メールを送る同意を得ることは別です。自分の国や地域で合法かを確認してください。
+
+</details>
+
+<details>
+<summary><strong>リストを絞り込めますか？</strong></summary>
+
+はい。詳細設定で、特定のドメインだけを残す、よくある使い捨てのドメインを除く、info@ や support@ のような役割名のアドレスを除く、という絞り込みができます。前後の文は保存されません。
+
+</details>
+
+<details>
+<summary><strong>一部のメールアドレスが外れるのはなぜですか？</strong></summary>
+
+ドメインの末尾がないもの（「foo@bar」）は一致せず、ドットが続いていたり位置がおかしかったりするアドレスは、形式の検証で外れるからです。もっとゆるく探したいときは、「形式を検証」をオフにしてください。
+
+</details>
+
+## ヒント
+
+- 送る前に確かめましょう。抽出したアドレスは、もう使われていなかったり、役割名（info@、support@）だったり、配信を停止した人のものだったりすることがあります。
+- 差し込みで一斉に送るなら、抽出したリストを必ず、同意済みの人と配信停止の人のリストで絞り込んでから送りましょう。
+- info@ や support@ のような共用の受信箱ではなく、個人に連絡したいときは、「役割名のアドレスを除外」をオンにしましょう。
+- 1 つの会社の連絡先だけが必要なときは、ドメインの絞り込みで 1 つのドメインだけを残しましょう。
+- GDPR、CAN-SPAM、CASL を守りましょう。抽出はデータを集めるだけのことで、同意にはなりません。
+
+## 今すぐ試す
+
+<strong>[https://ztools.zaions.com/ja/email-extractor](https://ztools.zaions.com/ja/email-extractor)</strong>でメールアドレス抽出を開いて使います。
+
+[ツールを開く ↗](https://ztools.zaions.com/ja/email-extractor)
+
+---
+
+<small>最終更新：2026-12-26 · 執筆：ZTools チーム · [このページを GitHub で編集](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/ja/docusaurus-plugin-content-docs/current/tools/extractor/email-extractor.mdx)</small>

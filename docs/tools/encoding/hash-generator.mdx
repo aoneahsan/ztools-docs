@@ -1,7 +1,7 @@
 ---
 id: hash-generator
 title: "Hash Generator — MD5, SHA-1, SHA-256, SHA-512 Online"
-description: "Generate MD5, SHA-1, SHA-256, SHA-384, SHA-512 hashes from text or files. Verify file integrity. WebCrypto API — runs in your browser. Drop a file to check it."
+description: "Type text and get MD5, SHA-1, SHA-256, SHA-384 and SHA-512 at once, plus SHA-224, Keccak, RIPEMD-160 and HMAC. Hex or Base64, in your browser."
 sidebar_label: "Hash Generator"
 keywords:
   - "hash generator"
@@ -9,101 +9,100 @@ keywords:
   - "md5 generator"
   - "sha1 generator"
   - "sha512 hash"
-  - "file checksum online"
   - "hash calculator"
   - "webcrypto hash"
 last_update:
-  date: 2026-05-05
-  author: The ZTools team
+  date: 2026-12-26
+  author: "The ZTools team"
 ---
 
 import ToolCTA from '@site/src/components/ToolCTA';
 
 # Hash Generator
 
-A hash function maps arbitrary input data to a fixed-size string of bytes such that the same input always produces the same output, but the input cannot be recovered from the output. The ZTools Hash Generator computes MD5, SHA-1, SHA-256, SHA-384, and SHA-512 digests using the browser's WebCrypto API (the SHA family) and a pure-JS implementation for MD5 (which WebCrypto omits because it is cryptographically broken). Output is hex-lowercase by default with toggles for hex-uppercase, Base64, and Base64URL. Useful for file integrity checks, lookup-table prevention, password storage analysis, and content addressing.
+A hash function maps arbitrary input data to a fixed-size string of bytes such that the same input always produces the same output, but the input cannot be recovered from the output. The ZTools Hash Generator hashes your text with several algorithms at once: MD5, SHA-1, SHA-256, SHA-384 and SHA-512 to start with, and SHA-224, Keccak-256, Keccak-512 and RIPEMD-160 if you select them. SHA-1, SHA-256, SHA-384 and SHA-512 use the browser's Web Crypto API; the rest use the noble-hashes library, because Web Crypto does not offer them. Output is lowercase hex, uppercase hex or Base64, and a secret key turns every hash into an HMAC.
 
 <ToolCTA href="https://ztools.zaions.com/hash-generator" toolName="Hash Generator" kind="browser" />
 
 ## Use cases
 
-### Verifying a downloaded file matches its published checksum
+### Checking a webhook signature
 
-Most software downloads (Linux ISOs, npm packages, container images) publish a SHA-256 checksum. Download the file, drop it into the hasher, set algorithm to SHA-256, and compare the output with the published value. If they match byte-for-byte, the file is intact and not tampered with.
+Many services sign their webhooks with HMAC-SHA256 of the raw request body. Turn on HMAC under Advanced settings, enter the signing secret, paste the body exactly as it arrived, and compare the SHA-256 row with the signature header. A single extra space or line break changes the result, so this also shows whether your code altered the body.
 
 ### Generating ETags for HTTP caching
 
-A SHA-256 of a response body makes a strong ETag — clients can cache and `If-None-Match` to skip re-downloads when content is unchanged. Use SHA-256 (or its 16-char prefix for shorter ETags) for static assets in your build pipeline.
+A SHA-256 of a response body makes a strong ETag — clients can cache and `If-None-Match` to skip re-downloads when content is unchanged. Paste a response body here to check the value your server sends.
 
 ### Content-addressing in databases or filesystems
 
-Rather than storing duplicate files, hash each file with SHA-256 and use the digest as the storage key. Identical files share storage. This is how Git, IPFS, and Docker layers all work internally.
+Rather than storing duplicate files, hash each file with SHA-256 and use the digest as the storage key. Identical files share storage. Git, IPFS and Docker image layers all work on this idea.
 
 ### Detecting changes in large blobs of text
 
-Hashing two big config files and comparing digests is faster than diffing them when you only care whether they differ. Useful in CI pipelines where "did anything change?" is the question.
+Hashing two big config files and comparing digests is quicker than reading a diff when you only care whether they differ. Useful in CI pipelines where "did anything change?" is the question.
 
 ## How it works
 
-1. **Pick algorithm** — MD5 (128-bit, BROKEN — use only for integrity, never for security). SHA-1 (160-bit, deprecated). SHA-256/SHA-384/SHA-512 (current standards, recommended).
-2. **Paste text or drop a file** — Text mode encodes UTF-8 bytes before hashing. File mode reads the raw bytes via FileReader. Files up to ~2 GB work on modern desktops.
-3. **Click Hash** — For SHA family, the tool calls `crypto.subtle.digest()` — the W3C-standard SubtleCrypto API. For MD5, a pure-JS implementation is used because WebCrypto refuses to ship MD5.
-4. **Copy in your preferred format** — Hex-lowercase (most common in checksums), hex-uppercase, Base64 (common in headers), or Base64URL (URL-safe).
-5. **Optionally compare against expected value** — Paste an expected hash; the tool highlights a match in green or mismatch in red, sparing you a manual byte-by-byte check.
+1. <strong>Pick the algorithms</strong> — Five are on at first: MD5 and SHA-1 (both broken, for checksums only) and SHA-256, SHA-384 and SHA-512 (current standards). Four more can be selected under Advanced settings. Each card carries a label such as Insecure or Recommended.
+2. <strong>Type or paste your text</strong> — The text is turned into UTF-8 bytes before hashing. Spaces and line breaks count. To hash a file, use our File Hash Calculator.
+3. <strong>Read the hashes</strong> — There is no button to press. Every selected algorithm gets its own row with its size in bits, and the rows update as you type.
+4. <strong>Copy in your preferred format</strong> — Lowercase hex (most common in checksums), uppercase hex, or Base64 (common in headers). Copy one row or all of them together.
+5. <strong>Optionally add a secret key</strong> — Turn on HMAC and enter a key to get keyed hashes for message authentication. The two Keccak options have no HMAC here and are skipped.
 
 ## Examples
 
-**Input:** Algorithm: SHA-256. Input: "hello"
+<strong>Input:</strong> Algorithm: SHA-256. Input: "hello"
 
-**Output:** 2cf24dba5fb0a30e26e83b2ac5b9e29e1b161e5c1fa7425e73043362938b9824
+<strong>Output:</strong> 2cf24dba5fb0a30e26e83b2ac5b9e29e1b161e5c1fa7425e73043362938b9824
 
 ---
 
-**Input:** Algorithm: MD5. Input: file "ubuntu-24.04.iso" (4.7 GB)
+<strong>Input:</strong> Algorithm: MD5. Input: "hello"
 
-**Output:** b6c73ee0...8d4 (32 hex chars)
+<strong>Output:</strong> 5d41402abc4b2a76b9719d911017c592
 
 ## Frequently asked questions
 
 <details>
-<summary>**Should I use MD5?**</summary>
+<summary><strong>Should I use MD5?</strong></summary>
 
 Only for non-security integrity checks (file checksums, deduplication keys). MD5 has been cryptographically broken since 2004 — collisions can be generated in seconds. Never use it for password hashing, signatures, or anything an attacker could exploit a collision against.
 
 </details>
 
 <details>
-<summary>**Is SHA-256 secure for password hashing?**</summary>
+<summary><strong>Is SHA-256 secure for password hashing?</strong></summary>
 
 No. Plain SHA-256 is too fast — attackers can compute billions per second on a GPU. For password hashing, use bcrypt, scrypt, or argon2, all of which are deliberately slow and salt-based. SHA-256 is correct for file integrity, not password storage.
 
 </details>
 
 <details>
-<summary>**What is the difference between SHA-256 and SHA-512?**</summary>
+<summary><strong>What is the difference between SHA-256 and SHA-512?</strong></summary>
 
-Both are SHA-2 family. SHA-256 produces 256-bit (32-byte) output, SHA-512 produces 512-bit (64-byte) output. SHA-512 is faster on 64-bit hardware (it operates on 64-bit words natively). For most uses, SHA-256 is sufficient and more widely supported.
+Both are SHA-2 family. SHA-256 produces 256-bit (32-byte) output, SHA-512 produces 512-bit (64-byte) output. SHA-512 is faster on 64-bit hardware (it operates on 64-bit words natively). For most uses, SHA-256 is enough and more widely supported. Some processors have SHA-256 instructions, and there SHA-256 can be the faster one.
 
 </details>
 
 <details>
-<summary>**Can I reverse a hash to get the original input?**</summary>
+<summary><strong>Can I reverse a hash to get the original input?</strong></summary>
 
 No, by design. Hashes are one-way functions. The only way to "reverse" is brute-force or rainbow-table lookup — feasible only when the input space is small and unsalted (which is why password salting matters).
 
 </details>
 
 <details>
-<summary>**Why are my hashes different from another tool's?**</summary>
+<summary><strong>Why are my hashes different from another tool's?</strong></summary>
 
-Almost always a text encoding mismatch. We always UTF-8-encode text before hashing. Some tools default to UTF-16 or Latin-1 on Windows. If you need to match Windows-tool output, paste the bytes directly (file mode) or set the encoding explicitly.
+Usually because the bytes differ, even when the text looks the same. We always UTF-8-encode text before hashing. Some tools default to UTF-16 or Latin-1 on Windows. A hidden line break at the end is the other usual cause: `echo hello | sha256sum` hashes the line break too, and `printf hello | sha256sum` does not.
 
 </details>
 
 <details>
-<summary>**Does the file hashing send my file anywhere?**</summary>
+<summary><strong>Is my text or secret key sent anywhere?</strong></summary>
 
-No. The file is read via the FileReader API and hashed by `crypto.subtle.digest()` entirely in your browser. Open DevTools → Network and confirm zero requests during hashing — important when verifying confidential files.
+No. Both are hashed in your browser and neither is saved. Open DevTools → Network while you type to check.
 
 </details>
 
@@ -111,15 +110,15 @@ No. The file is read via the FileReader API and hashed by `crypto.subtle.digest(
 
 - Default to SHA-256 for any new use case. It is fast, secure, and universally supported.
 - For checksum publication, also publish a GPG signature of the checksum file — the hash alone proves nothing if the page itself was tampered with.
-- Use MD5 hex output as a deterministic ID generator (low security, but high collision-rarity for typical use).
+- Use MD5 hex output as a deterministic ID generator (accidental collisions are very unlikely, but anyone can make one on purpose).
 - For passwords, never use this tool. Use bcrypt/argon2 in your application code.
 
 ## Try it now
 
-Open Hash Generator at **[https://ztools.zaions.com/hash-generator](https://ztools.zaions.com/hash-generator)** to use the tool.
+Open Hash Generator at <strong>[https://ztools.zaions.com/hash-generator](https://ztools.zaions.com/hash-generator)</strong> to use the tool.
 
 [Open the tool ↗](https://ztools.zaions.com/hash-generator)
 
 ---
 
-*Last updated: 2026-05-05 · Author: The ZTools team · [Edit this page on GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/docs/tools/encoding/hash-generator.mdx)*
+<small>Last updated: 2026-12-26 · Author: The ZTools team · [Edit this page on GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/docs/tools/encoding/hash-generator.mdx)</small>

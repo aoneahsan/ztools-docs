@@ -1,7 +1,7 @@
 ---
 id: find-replace
 title: "Find and Replace Text — Bulk Edit with Regex and Case"
-description: "Find and replace text in any document with case-sensitive, whole-word, and regex options. Multiple replacements at once. Counts the matches before applying."
+description: "Find and replace text with case-sensitive, whole-word and regex options. Counts the matches live and marks them in your source text while you type."
 sidebar_label: "Find & Replace"
 keywords:
   - "find and replace"
@@ -11,15 +11,15 @@ keywords:
   - "text editor find replace"
   - "free find replace tool"
 last_update:
-  date: 2026-05-05
-  author: The ZTools team
+  date: 2026-12-26
+  author: "The ZTools team"
 ---
 
 import ToolCTA from '@site/src/components/ToolCTA';
 
 # Find & Replace
 
-A find and replace tool searches a body of text for a target string or pattern and substitutes it with replacement text, supporting case-sensitive matching, whole-word boundaries, and regular expressions for advanced patterns. The ZTools Find and Replace tool processes any size paste, supports multiple search/replace pairs in one pass, previews matches with a count before applying, and offers regex backreferences ($1, $2) so users can transform patterns rather than just swap fixed strings — useful for renaming variables, fixing inconsistent formatting, and bulk-cleaning data exports.
+A find and replace tool searches a body of text for a target string or pattern and substitutes it with replacement text, supporting case-sensitive matching, whole-word boundaries, and regular expressions for advanced patterns. The ZTools Find and Replace tool updates the result as you type, shows how many matches it found, marks them in a copy of your source text, and in regex mode accepts backreferences ($1, $2) so you can rearrange what was matched rather than just swap fixed strings — useful for renaming variables, fixing inconsistent formatting, and cleaning data exports.
 
 <ToolCTA href="https://ztools.zaions.com/find-replace" toolName="Find & Replace" kind="browser" />
 
@@ -27,96 +27,98 @@ A find and replace tool searches a body of text for a target string or pattern a
 
 ### Renaming a variable across a code paste
 
-Paste a function from a codebase, find every `userId` and replace with `accountId`. Whole-word matching prevents partial-match disasters like `userIdValue` getting mangled.
+Paste a function from a codebase, find every `userId` and replace with `accountId`. Turn on Whole word so `userIdValue` is left alone, and Case sensitive so `userID` is too.
 
 ### Fixing inconsistent terminology in a document
 
-A draft uses "client", "customer", and "user" interchangeably. Run three find-replaces to standardize on one term, ensuring case is preserved (Customer vs customer).
+A draft uses "client", "customer", and "user" interchangeably. Replace them one term at a time to settle on a single word. The replacement goes in exactly as you typed it, so with Case sensitive on, do "Customer" and "customer" as two separate passes.
 
 ### Cleaning up a CSV export with bad delimiters
 
-Vendor exports CSVs with semicolons instead of commas, double-spaces between columns, and trailing whitespace. A regex find-replace rewrites them into clean, parseable CSV in seconds.
+A vendor exports CSVs with semicolons instead of commas, double spaces between columns, and trailing whitespace. Three short passes fix it: `;` to `,`, then ` \{2,\}` to a single space, then `\\s+$` with Multiline on to nothing. Check first that no value already contains a comma.
 
 ### Updating dates or version strings in bulk
 
-Push a documentation update from "v2.3" to "v2.4" across hundreds of references. Regex with capture groups handles "v2.3.0" through "v2.3.99" in one pass.
+Push a documentation update from "v2.3" to "v2.4" across hundreds of references. The regex \\bv2\\.3\\.(\\d+)\\b with the replacement v2.4.$1 handles "v2.3.0" through "v2.3.99" in one pass.
 
 ## How it works
 
-1. **Paste your source text** — No size limit beyond browser memory. The tool handles megabytes of text without lag.
-2. **Enter the find pattern** — Plain text by default. Toggle "regex" for pattern matching with metacharacters like \\d, \\w, ^, $, [...], and capture groups (...).
-3. **Configure match options** — Case-sensitive (default off), whole word (matches only complete tokens), multiline (^ and $ match line starts/ends instead of string boundaries).
-4. **Enter the replacement** — Plain text or, with regex enabled, backreferences like $1, $2 to rebuild matched groups. Empty replacement deletes matches.
-5. **Preview and apply** — Match count shows before applying. Inline highlight shows what will change. Apply replaces all; or step through one-by-one.
+1. <strong>Paste your source text</strong> — It opens with a short sample; press Clear or paste over it. The text stays in your browser, so the only size limit is its memory. Match marking switches off above 20,000 characters to keep replacing fast.
+2. <strong>Enter the find pattern</strong> — Plain text by default. Turn on "Use regex" for pattern matching with metacharacters like \\d, \\w, ^, $, [...], and capture groups (...).
+3. <strong>Configure match options</strong> — Case sensitive (off by default), Whole word (plain text only), Replace all (off changes just the first match), and two regex options: Multiline, where ^ and $ match at each line, and Dot matches newline.
+4. <strong>Enter the replacement</strong> — Plain text or, with regex enabled, backreferences like $1, $2 to rebuild matched groups. Empty replacement deletes matches.
+5. <strong>Check and copy</strong> — The result updates as you type, with the match count beside the Find box and every match marked in a copy of your source. Copy the result, or download it as find-replace-result.txt.
 
 ## Examples
 
-**Input:** Find: "color" → Replace: "colour" (case-sensitive)
+<strong>Input:</strong> "color, Color, colorful" · Find: color → Replace: colour (Case sensitive on)
 
-**Output:** Replaces "color" but leaves "Color" untouched. 14 matches found, 14 replaced.
-
----
-
-**Input:** Regex find: \\b(\\d\{3\})-(\\d\{4\})\\b → Replace: $1.$2
-
-**Output:** Phone numbers like "555-1234" become "555.1234". Whole-word boundary prevents matching inside longer numbers.
+<strong>Output:</strong> "colour, Color, colourful". 2 matches replaced; "Color" stays, and Whole word would have spared "colorful" too.
 
 ---
 
-**Input:** Find: " " (multiple spaces) → Replace: " " (single)
+<strong>Input:</strong> Regex find: \\b(\\d\{3\})-(\\d\{4\})\\b → Replace: $1.$2
 
-**Output:** Collapses runs of whitespace to single spaces. Useful for cleaning copy-pasted text.
+<strong>Output:</strong> Phone numbers like "555-1234" become "555.1234". Whole-word boundary prevents matching inside longer numbers.
+
+---
+
+<strong>Input:</strong> Regex find: " \{2,\}" (two or more spaces) → Replace: " " (one space)
+
+<strong>Output:</strong>
+
+<pre className="typedSample">{"\"a    b  c\" becomes \"a b c\". Useful for cleaning copy-pasted text."}</pre>
 
 ## Frequently asked questions
 
 <details>
-<summary>**What's the difference between plain text and regex find?**</summary>
+<summary><strong>What's the difference between plain text and regex find?</strong></summary>
 
 Plain text matches the literal string you type. Regex treats the input as a pattern, where characters like . * ? + [ ] ^ $ have special meanings. Regex is more powerful but requires syntax knowledge.
 
 </details>
 
 <details>
-<summary>**How do I match a literal special character with regex?**</summary>
+<summary><strong>How do I match a literal special character with regex?</strong></summary>
 
-Escape it with a backslash: \\. matches a literal period, \\* matches a literal asterisk, \\\\ matches a literal backslash. The tool can also disable regex if you only need literal matching.
-
-</details>
-
-<details>
-<summary>**Why isn't my replacement working?**</summary>
-
-Common causes: case-sensitive option mismatched, whole-word boundary excluding partial matches, regex syntax error in the find pattern, or replacement using $ without regex enabled. Check the match count first; if it's zero, the find is wrong.
+Escape it with a backslash: \\. matches a literal period, \\* matches a literal asterisk, \\\\ matches a literal backslash. If you only need literal matching, leave "Use regex" off and type the characters as they are.
 
 </details>
 
 <details>
-<summary>**Can I do multiple find-replaces at once?**</summary>
+<summary><strong>Why isn't my replacement working?</strong></summary>
 
-Yes — toggle the "batch" mode and enter pairs as one find/replace per row. Replacements run in order, so consider whether earlier substitutions affect later ones (e.g., replacing "AB" then "B" is different from "B" then "AB").
+Common causes: Case sensitive is on and the capitals differ, Whole word is excluding partial matches, or a regex has a syntax error (the page then says what is wrong with it). $1 only works as a group with "Use regex" on; in plain text it is inserted literally. If the match count is zero, the find text is the problem.
 
 </details>
 
 <details>
-<summary>**Does the tool send my text to a server?**</summary>
+<summary><strong>Can I do multiple find-replaces at once?</strong></summary>
 
-No — all processing runs in your browser. The text never leaves your device, which matters for sensitive documents, source code, and proprietary data.
+Not in one go: there is one find and one replacement at a time. Copy the result back into the source box and run the next pair. Order matters (replacing "AB" then "B" is different from "B" then "AB"). For several fixed words with the same replacement, one regex does it: (client|customer).
+
+</details>
+
+<details>
+<summary><strong>Does the tool send my text to a server?</strong></summary>
+
+No. The searching and replacing run in your browser and the text is not sent anywhere, which matters for sensitive documents, source code, and proprietary data.
 
 </details>
 
 ## Tips
 
-- Always preview the match count before applying — surprises usually mean the pattern matches more than you expected.
-- Use word boundaries (\\b in regex, "whole word" toggle in plain mode) to prevent partial-match disasters.
-- For multi-line replacements, enable multiline mode so ^ and $ match each line, not just the document start/end.
-- Save complex regex patterns as bookmarks — rebuilding a 30-character regex from memory wastes time.
+- Look at the match count before you copy — a surprising number usually means the pattern matches more than you expected.
+- Use word boundaries (\\b in regex, the Whole word switch in plain text) to prevent partial-match disasters.
+- For line-by-line patterns, turn on Multiline so ^ and $ match at each line, not just at the start and end of the text.
+- Keep the regex patterns you reuse in a note of your own — the page does not remember them after you leave.
 
 ## Try it now
 
-Open Find & Replace at **[https://ztools.zaions.com/find-replace](https://ztools.zaions.com/find-replace)** to use the tool.
+Open Find & Replace at <strong>[https://ztools.zaions.com/find-replace](https://ztools.zaions.com/find-replace)</strong> to use the tool.
 
 [Open the tool ↗](https://ztools.zaions.com/find-replace)
 
 ---
 
-*Last updated: 2026-05-05 · Author: The ZTools team · [Edit this page on GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/docs/tools/text/find-replace.mdx)*
+<small>Last updated: 2026-12-26 · Author: The ZTools team · [Edit this page on GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/docs/tools/text/find-replace.mdx)</small>

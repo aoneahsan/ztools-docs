@@ -1,0 +1,127 @@
+---
+id: open-graph-debugger
+title: "Отладка Open Graph: проверьте теги og и карточку ссылки"
+description: "Проверьте теги Open Graph по HTML или URL: нет og:image, относительные ссылки, name= вместо property=, размер изображения. И предпросмотр карточки."
+sidebar_label: "Отладка Open Graph"
+keywords:
+  - "open graph debugger"
+  - "og tag tester"
+  - "facebook preview debugger"
+  - "linkedin preview tester"
+  - "og image checker"
+  - "free open graph tool"
+last_update:
+  date: 2026-12-26
+  author: "Команда ZTools"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# Отладка Open Graph
+
+Инструмент читает метатеги `og:*` страницы и показывает, из чего соберётся карточка ссылки. «Отладка Open Graph» от ZTools проверяет четыре обязательных тега (og:title, og:type, og:image, og:url), рекомендуемые (og:description, og:site_name, og:locale), указанные ширину, высоту и alt-текст изображения и ставит оценку из 100. Она перечисляет все найденные связанные теги, в том числе article: и product:, и рисует карточку, как в Facebook и LinkedIn. Вставьте HTML или войдите, чтобы загрузить открытый URL.
+
+<ToolCTA href="https://ztools.zaions.com/open-graph-debugger" toolName="Отладка Open Graph" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"Какой размер og:image рекомендуется?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"1200×630 (соотношение 1,91:1) — общий совет, который подходит Facebook, LinkedIn, Slack, Discord и Twitter (вместе с twitter:card summary_large_image). Больше можно, а с меньшим рискуете получить обрезку или поля.\"}},{\"@type\":\"Question\",\"name\":\"Почему в Slack или Facebook видно не то изображение?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Из-за кеша. Площадки сохраняют предпросмотр после первой отправки ссылки. Для Facebook откройте Sharing Debugger и нажмите «Scrape Again»; копию LinkedIn обновляет Post Inspector. У Slack открытой кнопки обновления нет, но его копия со временем устаревает сама.\"}},{\"@type\":\"Question\",\"name\":\"Нужны ли и Open Graph, и Twitter Card?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"OG работает в Facebook, LinkedIn, Slack, Discord, WhatsApp, iMessage и в Twitter как запасной вариант. Теги twitter:card добавляйте, только если для Twitter нужен свой вид (summary_large_image, app card, player card).\"}},{\"@type\":\"Question\",\"name\":\"Можно ли задать каждой странице своё изображение OG?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Да, и нужно. Картинка с темой или автором статьи скажет больше, чем один баннер сайта на всех ссылках.\"}},{\"@type\":\"Question\",\"name\":\"Нужен ли для og:image HTTPS?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Очень советуем. Изображение по http:// может не показаться в предпросмотре на защищённых страницах, и инструмент об этом предупреждает. Всегда отдавайте изображения OG по HTTPS.\"}},{\"@type\":\"Question\",\"name\":\"Как создавать og:image в большом количестве?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Возьмите Vercel OG, Cloudinary или свой генератор на Satori, который собирает картинку для каждой страницы из её заголовка и метаданных.\"}}]}"}</script>
+</head>
+
+## Когда пригодится
+
+### Посмотреть карточку новой страницы до анонса
+
+Прежде чем делиться новой статьёй, загрузите её URL. Видно, какие изображение, заголовок и описание попадут в карточку, и ошибку можно исправить до анонса, а не после.
+
+### Понять, почему Slack показывает не то изображение
+
+Slack, как и другие приложения, некоторое время хранит копию предпросмотра. Инструмент показывает теги, которые есть на странице сейчас: если здесь всё верно, старая картинка взята из кеша, а если нет, вы нашли ошибку.
+
+### Проверить указанный размер og:image
+
+Обычно советуют 1200×630, а Facebook нужно не меньше 200×200. Инструмент читает `og:image:width` и `og:image:height`, показывает соотношение и предупреждает, если их нет или они слишком малы. Сам файл изображения он не измеряет.
+
+### Проверить OG на нескольких страницах
+
+Проверьте несколько URL по очереди и найдите, где OG нет или он слабый. Часто виноват один шаблон CMS без og:image: исправьте его один раз, и лучше станет каждая страница.
+
+## Как это работает
+
+1. <strong>Вставьте HTML или загрузите URL</strong> — Вставьте исходный код страницы или введите открытый адрес. Загрузка идёт через наш сервер и требует бесплатного входа. JavaScript не выполняется.
+2. <strong>Извлекаются все теги OG и связанные с ними</strong> — Все теги `og:`, `article:`, `product:`, `fb:`, `book:`, `profile:`, `music:` и `video:` попадают в таблицу со значениями, а те, где `name=` вместо `property=`, отмечены.
+3. <strong>Проверяются обязательные и рекомендуемые теги</strong> — Отмечаются пропущенные и пустые теги, повторы, относительные адреса и http://, заголовок длиннее 90 или описание длиннее 200 символов и неверно записанный язык.
+4. <strong>Рисуется карточка ссылки</strong> — Одна карточка в стиле Facebook и LinkedIn с вашим настоящим og:image. Если изображение не загрузилось, на карточке это написано. Slack, Discord и WhatsApp читают те же теги, но оформляют их по-своему.
+5. <strong>Скопируйте или скачайте отчёт</strong> — «Показывать только проблемы» скрывает пройденное. Отчёт — текстовый файл с оценкой, всеми проверками и всеми найденными тегами.
+
+## Примеры
+
+<p><strong>Исходные данные:</strong> <bdi lang="en" dir="ltr" translate="no">{"A page with only og:title, og:description and an https og:image"}</bdi></p>
+
+<p><strong>Результат:</strong> <bdi lang="en" dir="ltr" translate="no">{"Score 56/100 — 3 present, 4 warnings, 2 missing: og:type and og:url are missing; og:site_name, og:locale, image size and image alt are not set."}</bdi></p>
+
+---
+
+<p><strong>Исходные данные:</strong> <bdi lang="en" dir="ltr" translate="no">{"All tags set, but og:image:width and og:image:height are both 180"}</bdi></p>
+
+<p><strong>Результат:</strong> <bdi lang="en" dir="ltr" translate="no">{"Score 94/100 — 1 warning: 180×180 (1.00:1) — Facebook needs at least 200×200; 1200×630 is recommended."}</bdi></p>
+
+## Частые вопросы
+
+<details>
+<summary><strong>Какой размер og:image рекомендуется?</strong></summary>
+
+1200×630 (соотношение 1,91:1) — общий совет, который подходит Facebook, LinkedIn, Slack, Discord и Twitter (вместе с twitter:card summary_large_image). Больше можно, а с меньшим рискуете получить обрезку или поля.
+
+</details>
+
+<details>
+<summary><strong>Почему в Slack или Facebook видно не то изображение?</strong></summary>
+
+Из-за кеша. Площадки сохраняют предпросмотр после первой отправки ссылки. Для Facebook откройте Sharing Debugger и нажмите «Scrape Again»; копию LinkedIn обновляет Post Inspector. У Slack открытой кнопки обновления нет, но его копия со временем устаревает сама.
+
+</details>
+
+<details>
+<summary><strong>Нужны ли и Open Graph, и Twitter Card?</strong></summary>
+
+OG работает в Facebook, LinkedIn, Slack, Discord, WhatsApp, iMessage и в Twitter как запасной вариант. Теги twitter:card добавляйте, только если для Twitter нужен свой вид (summary_large_image, app card, player card).
+
+</details>
+
+<details>
+<summary><strong>Можно ли задать каждой странице своё изображение OG?</strong></summary>
+
+Да, и нужно. Картинка с темой или автором статьи скажет больше, чем один баннер сайта на всех ссылках.
+
+</details>
+
+<details>
+<summary><strong>Нужен ли для og:image HTTPS?</strong></summary>
+
+Очень советуем. Изображение по http:// может не показаться в предпросмотре на защищённых страницах, и инструмент об этом предупреждает. Всегда отдавайте изображения OG по HTTPS.
+
+</details>
+
+<details>
+<summary><strong>Как создавать og:image в большом количестве?</strong></summary>
+
+Возьмите Vercel OG, Cloudinary или свой генератор на Satori, который собирает картинку для каждой страницы из её заголовка и метаданных.
+
+</details>
+
+## Советы
+
+- По умолчанию берите og:image 1200×630: он подходит Facebook, LinkedIn и большой карточке X.
+- Всегда ставьте абсолютный og:url: с относительным ломается предпросмотр в LinkedIn.
+- Проверяйте важные страницы после каждой публикации, а потом обновляйте предпросмотр в инструментах самих Facebook и LinkedIn.
+- Создавайте og:image для каждой страницы при сборке по шаблону (Vercel OG / Satori).
+
+## Попробовать сейчас
+
+Откройте «Отладка Open Graph» по адресу <strong>[https://ztools.zaions.com/ru/open-graph-debugger](https://ztools.zaions.com/ru/open-graph-debugger)</strong>, чтобы начать работу.
+
+[Открыть инструмент ↗](https://ztools.zaions.com/ru/open-graph-debugger)
+
+---
+
+<small>Последнее обновление: 2026-12-26 · Автор: Команда ZTools · [Редактировать эту страницу на GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/ru/docusaurus-plugin-content-docs/current/tools/seo/open-graph-debugger.mdx)</small>

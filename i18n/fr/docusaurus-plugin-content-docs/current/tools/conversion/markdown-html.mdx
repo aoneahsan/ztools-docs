@@ -1,0 +1,136 @@
+---
+id: markdown-html
+title: "Convertisseur Markdown ↔ HTML : GFM, tableaux, aperçu direct"
+description: "Convertissez du Markdown en HTML propre, ou du HTML en Markdown. Tableaux façon GitHub, listes de tâches, blocs de code et liens, avec aperçu en direct dans votre navigateur."
+sidebar_label: "Markdown en HTML"
+keywords:
+  - "markdown to html"
+  - "md to html converter"
+  - "markdown converter"
+  - "markdown parser"
+  - "gfm to html"
+  - "github markdown converter"
+  - "markdown preview online"
+last_update:
+  date: 2026-12-26
+  author: "L’équipe ZTools"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# Markdown en HTML
+
+Markdown est un langage de mise en forme léger, lisible comme du texte brut et facile à convertir en HTML. Le convertisseur Markdown de ZTools lit le GitHub-Flavored Markdown (GFM), avec tableaux, blocs de code délimités, listes de tâches, liens automatiques et texte barré, et écrit un HTML propre et sémantique. Il fonctionne aussi dans l’autre sens, de HTML vers Markdown. Le résultat est assaini pour retirer les balises dangereuses (`&lt;script&gt;`, `&lt;iframe&gt;`, etc.) ; vous pouvez donc y coller sans risque du Markdown envoyé par des utilisateurs. Le résultat se met à jour pendant la saisie. Passez de Code, pour copier le HTML dans votre CMS ou votre générateur de site statique, à Aperçu, pour voir le rendu.
+
+<ToolCTA href="https://ztools.zaions.com/markdown-html" toolName="Markdown en HTML" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"Quelle variante de Markdown est prise en charge ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"GitHub-Flavored Markdown (GFM) : la syntaxe Markdown habituelle plus les tableaux, les blocs de code avec langage indiqué, les listes de tâches (- [x]), le texte barré (~~) et les liens automatiques. Un réglage par défaut diffère des README de GitHub : un simple saut de ligne devient \\u003cbr>. Vous pouvez désactiver cela, et GFM aussi, dans les options.\"}},{\"@type\":\"Question\",\"name\":\"Mon Markdown est-il envoyé quelque part ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Non. L’analyse, le rendu et l’assainissement se font tous dans votre navigateur. Ouvrez outils de développement → Réseau et vérifiez que rien de ce que vous tapez n’est envoyé. Important pour des brouillons confidentiels ou une documentation interne.\"}},{\"@type\":\"Question\",\"name\":\"Pourquoi certaines balises attendues manquent-elles dans mon HTML ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"L’assainissement retire les balises potentiellement dangereuses (\\u003cscript>, \\u003ciframe>, \\u003cembed>, \\u003cobject>) et les gestionnaires d’événements intégrés. S’il vous faut vraiment un \\u003ciframe> (une vidéo YouTube, par exemple), désactivez « Assainir le HTML en sortie » pour un texte que vous avez écrit vous-même, ou ajoutez la balise ensuite dans votre CMS.\"}},{\"@type\":\"Question\",\"name\":\"Les notes de bas de page sont-elles prises en charge ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Non. La syntaxe des notes ([^1]) n’est pas convertie et donne un résultat faux. Écrivez les notes en liste ordinaire à la fin, ou ajoutez-les dans votre CMS après la conversion.\"}},{\"@type\":\"Question\",\"name\":\"Peut-il colorer les blocs de code ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Pas avec des couleurs, mais il les y prépare. Un bloc délimité avec un langage ( javascript) est rendu en \\u003cpre>\\u003ccode class=\\\"language-javascript\\\">. Ajoutez Prism.js ou Highlight.js à la page de destination pour la vraie coloration syntaxique (le convertisseur ne fait que poser les classes).\"}},{\"@type\":\"Question\",\"name\":\"Affiche-t-il le LaTeX ou les maths ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Non. Les formules simples entre $..$ ou $$..$$ restent dans le HTML telles que vous les avez tapées ; MathJax ou KaTeX peut alors les dessiner sur votre page. Vérifiez après conversion les formules qui contiennent *, _ ou des barres obliques inverses, car Markdown peut y voir de la mise en forme.\"}}]}"}</script>
+</head>
+
+## Cas d’utilisation
+
+### Rédiger des articles en Markdown pour les coller dans un CMS
+
+Écrivez l’article en Markdown (plus rapide qu’un éditeur visuel, versionnable dans Git), convertissez-le une fois en HTML et collez-le dans la vue HTML de WordPress, Ghost ou d’un autre CMS. Chaque article part ainsi du même balisage simple.
+
+### Générer le HTML d’un e-mail à partir de Markdown
+
+Gardez le contenu de votre newsletter en fichiers Markdown dans un dépôt Git. Convertissez chaque numéro en HTML et passez-le au mode « HTML brut » de votre service d’e-mail. Les relectures se font sur la source Markdown, lisible ; le HTML est un produit de fabrication, pas le document que vous modifiez.
+
+### Voir un README avant de le valider
+
+Collez votre README.md en cours pour vérifier les listes imbriquées, les blocs de code, les tableaux et les listes de tâches avant de pousser. Désactivez d’abord « Changer les sauts de ligne en &lt;br&gt; », car GitHub ignore les sauts de ligne simples dans les README. Les couleurs et le style propres à GitHub ne s’affichent pas ici.
+
+### Essayer une page avant d’automatiser la génération
+
+Essayez d’abord une page ici, puis lancez `marked`, la bibliothèque open source qu’utilise cet outil, dans votre propre script de build et placez le HTML dans votre modèle de documentation. Docusaurus, MkDocs et d’autres générateurs suivent la même idée avec leur propre analyseur.
+
+## Comment ça marche
+
+1. <strong>Collez le Markdown dans la zone d’entrée</strong> : Le résultat se met à jour pendant la saisie. Inverser retourne l’outil : il prend alors du HTML et donne du Markdown.
+2. <strong>L’analyseur découpe le Markdown</strong> : La bibliothèque `marked`, avec GFM activé, sépare le texte en titres, paragraphes, listes, blocs de code, etc.
+3. <strong>Chaque morceau devient du HTML</strong> : Chaque morceau prend son équivalent HTML sémantique : `#` → `&lt;h1&gt;`, éléments de liste → `&lt;li&gt;` dans `&lt;ul&gt;`/`&lt;ol&gt;`, code délimité → `&lt;pre&gt;&lt;code class="language-X"&gt;`, etc.
+4. <strong>Le HTML est assaini</strong> : Les balises `&lt;script&gt;`, `&lt;iframe&gt;` et `&lt;object&gt;` ainsi que les gestionnaires d’événements intégrés (`onclick=`, etc.) sont retirés par DOMPurify. Vous pouvez le désactiver pour le code que vous copiez, mais l’aperçu est toujours nettoyé.
+5. <strong>Passez de Code à Aperçu</strong> : Code montre le texte HTML, avec des boutons pour le copier ou le télécharger sous converted.html. Aperçu montre la page rendue.
+
+## Exemples
+
+<strong>Saisie :</strong>
+
+<pre className="typedSample" lang="en" dir="ltr" translate="no">{"# Title\n\nA paragraph with **bold** and `code`.\n\n- item 1\n- item 2"}</pre>
+
+<strong>Résultat :</strong>
+
+<pre className="typedSample" lang="en" dir="ltr" translate="no">{"<h1>Title</h1>\n<p>A paragraph with <strong>bold</strong> and <code>code</code>.</p>\n<ul>\n<li>item 1</li>\n<li>item 2</li>\n</ul>"}</pre>
+
+---
+
+<strong>Saisie :</strong>
+
+<pre className="typedSample" lang="en" dir="ltr" translate="no">{"| col1 | col2 |\n|---|---|\n| a | b |"}</pre>
+
+<strong>Résultat :</strong>
+
+<pre className="typedSample" lang="en" dir="ltr" translate="no">{"<table>\n<thead>\n<tr>\n<th>col1</th>\n<th>col2</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>a</td>\n<td>b</td>\n</tr>\n</tbody></table>"}</pre>
+
+## Questions fréquentes
+
+<details>
+<summary><strong>Quelle variante de Markdown est prise en charge ?</strong></summary>
+
+GitHub-Flavored Markdown (GFM) : la syntaxe Markdown habituelle plus les tableaux, les blocs de code avec langage indiqué, les listes de tâches (`- [x]`), le texte barré (`~~`) et les liens automatiques. Un réglage par défaut diffère des README de GitHub : un simple saut de ligne devient `&lt;br&gt;`. Vous pouvez désactiver cela, et GFM aussi, dans les options.
+
+</details>
+
+<details>
+<summary><strong>Mon Markdown est-il envoyé quelque part ?</strong></summary>
+
+Non. L’analyse, le rendu et l’assainissement se font tous dans votre navigateur. Ouvrez outils de développement → Réseau et vérifiez que rien de ce que vous tapez n’est envoyé. Important pour des brouillons confidentiels ou une documentation interne.
+
+</details>
+
+<details>
+<summary><strong>Pourquoi certaines balises attendues manquent-elles dans mon HTML ?</strong></summary>
+
+L’assainissement retire les balises potentiellement dangereuses (`&lt;script&gt;`, `&lt;iframe&gt;`, `&lt;embed&gt;`, `&lt;object&gt;`) et les gestionnaires d’événements intégrés. S’il vous faut vraiment un `&lt;iframe&gt;` (une vidéo YouTube, par exemple), désactivez « Assainir le HTML en sortie » pour un texte que vous avez écrit vous-même, ou ajoutez la balise ensuite dans votre CMS.
+
+</details>
+
+<details>
+<summary><strong>Les notes de bas de page sont-elles prises en charge ?</strong></summary>
+
+Non. La syntaxe des notes (`[^1]`) n’est pas convertie et donne un résultat faux. Écrivez les notes en liste ordinaire à la fin, ou ajoutez-les dans votre CMS après la conversion.
+
+</details>
+
+<details>
+<summary><strong>Peut-il colorer les blocs de code ?</strong></summary>
+
+Pas avec des couleurs, mais il les y prépare. Un bloc délimité avec un langage (` ```javascript`) est rendu en `&lt;pre&gt;&lt;code class="language-javascript"&gt;`. Ajoutez Prism.js ou Highlight.js à la page de destination pour la vraie coloration syntaxique (le convertisseur ne fait que poser les classes).
+
+</details>
+
+<details>
+<summary><strong>Affiche-t-il le LaTeX ou les maths ?</strong></summary>
+
+Non. Les formules simples entre `$..$` ou `$$..$$` restent dans le HTML telles que vous les avez tapées ; MathJax ou KaTeX peut alors les dessiner sur votre page. Vérifiez après conversion les formules qui contiennent `*`, `_` ou des barres obliques inverses, car Markdown peut y voir de la mise en forme.
+
+</details>
+
+## Astuces
+
+- Utilisez des blocs délimités (` ``` `) avec le langage indiqué plutôt que des blocs indentés ; ils se lisent mieux et permettent la coloration syntaxique.
+- Pour les images, préférez la syntaxe `\![alt\]\(url)` aux balises `&lt;img&gt;` brutes. Plus facile à maintenir, et le texte alternatif sert aussi l’accessibilité.
+- Le front matter (YAML en tête du fichier `--- ... ---`) n’est pas reconnu et devient une ligne et un titre. Retirez-le avant de convertir.
+- Pour un tableau complexe, écrivez-le en Markdown puis passez-le dans ce convertisseur ; un tableau Markdown se modifie bien plus facilement ensuite que du HTML brut.
+
+## Essayer maintenant
+
+Ouvrez Markdown en HTML sur <strong>[https://ztools.zaions.com/fr/markdown-html](https://ztools.zaions.com/fr/markdown-html)</strong> pour utiliser l’outil.
+
+[Ouvrir l’outil ↗](https://ztools.zaions.com/fr/markdown-html)
+
+---
+
+<small>Dernière mise à jour : 2026-12-26 · Auteur : L’équipe ZTools · [Modifier cette page sur GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/fr/docusaurus-plugin-content-docs/current/tools/conversion/markdown-html.mdx)</small>

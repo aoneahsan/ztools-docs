@@ -1,0 +1,128 @@
+---
+id: json-schema-generator
+title: "JSON Schema 生成 — サンプルデータからスキーマを推論"
+description: "JSON のサンプルから JSON Schema を生成します。型、必須のフィールド、メールや日付などの形式を推論。Draft 7、2020-12、Draft 4 に対応します。"
+sidebar_label: "JSON Schema 生成"
+keywords:
+  - "json schema generator"
+  - "infer json schema"
+  - "json to schema"
+  - "json schema draft 2020-12"
+  - "json schema from sample"
+  - "free json schema tool"
+  - "json to json schema"
+last_update:
+  date: 2026-12-27
+  author: "ZTools チーム"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# JSON Schema 生成
+
+JSON Schema 生成は、JSON のサンプルを調べ、それに合う JSON Schema の文書を書き出します。JSON Schema はデータの形を正式に定めたもので、実行時の検証、API の文書、コード生成に使われます。ZTools の JSON Schema 生成は、型、必須か省略可能か（配列の中の一部のオブジェクトにないキーは省略可能）、形式のヒント（`date-time`、`date`、`email`、`uuid`、`uri`、IP アドレスを文字列そのものから判別）を推論します。出力は Draft 7（標準）、Draft 2020-12（最新）、Draft 4（旧式）のどれかにできます。
+
+<ToolCTA href="https://ztools.zaions.com/tools/json-schema-generator" toolName="JSON Schema 生成" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"必須のフィールドは、どうやって決めていますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"同じ配列のすべてのオブジェクトにあるキーを必須とします。オブジェクトが 1 つだけなら、すべてのキーが必須になります。省略可能なフィールドがあるなら、レコードの配列を貼り付けてください。値が null のキーも、あるものとみなします。\"}},{\"@type\":\"Question\",\"name\":\"JSON Schema のドラフトは、何が違いますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Draft 4 は旧式（2013 年）、Draft 7（2018 年）は Ajv を含むほとんどの検証ツールで使え、Draft 2020-12 は現行版で OpenAPI 3.1 が使っています。ここで作るスキーマは、3 つすべてで同じ意味になる基本のキーワードを使うので、検証ツールが求めるドラフトを選んでください。\"}},{\"@type\":\"Question\",\"name\":\"生成したスキーマを検証に使えますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"はい。Ajv（Node.js / ブラウザー）、Python の jsonschema、Go の xeipuuv/gojsonschema など、どの JSON Schema 検証ツールにも渡せます。Ajv で format も検査するには、ajv-formats パッケージを加えてください。\"}},{\"@type\":\"Question\",\"name\":\"入れ子のオブジェクトや配列に対応していますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"はい、奥までたどります。入れ子のオブジェクトは入れ子の properties に、配列は全要素をまとめた 1 つの items 定義になります。空の配列は items: {} になり、何でも許します。\"}},{\"@type\":\"Question\",\"name\":\"値の型が複数ある場合は？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"型が並べて書かれます。[1, \\\"a\\\", true] は \\\"type\\\": [\\\"string\\\", \\\"integer\\\", \\\"boolean\\\"]、null のことがあるフィールドは [\\\"integer\\\", \\\"null\\\"] になります。anyOf、oneOf、enum は書きません。\"}},{\"@type\":\"Question\",\"name\":\"スキーマで、実行時の問題はすべて見つかりますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"形と型の問題は見つかりますが、意味の制約（「この数値は正でなければならない」「この文字列は 50 文字以下」など）は見つかりません。生成した後、手で加えてください。\"}}]}"}</script>
+</head>
+
+## 使いどころ
+
+### API レスポンスを実行時に検証するスキーマを作る
+
+API レスポンスのサンプルを貼り付けて JSON Schema を作り、Ajv などの検証ツールに組み込みます。API の形が変わったとき、3 画面先で起きる不可解なバグではなく、わかりやすい検証エラーとして現れます。
+
+### 今ある API の OpenAPI 仕様を作る
+
+OpenAPI 3.1 は、リクエストとレスポンスの形に JSON Schema 2020-12 を使います。サンプルのペイロードからスキーマを生成し、`$schema` の行を外して、`components` の下に置いてください。OpenAPI 3.0 には独自の方言があるため、`["string", "null"]` のような型の一覧は `nullable: true` に直す必要があります。
+
+### 複雑な JSON ファイル形式を文書にする
+
+名前の整った JSON Schema は、JSON ファイル形式のいちばん正確な文書になります。実例から生成し、説明を整え、仕様として公開しましょう。人にもツールにも読めます。
+
+### コード生成：どの言語でも、型付きのクライアントを
+
+JSON Schema は `quicktype`（TypeScript、Go、Java、C#、Python、Rust など）の入力形式です。ここでスキーマを生成し、quicktype を実行すれば、チームで使うすべての言語の型付きクライアントが得られます。
+
+## 仕組み
+
+1. <strong>JSON のサンプルを 1 つ貼り付ける</strong>：JSON の値を 1 つ貼り付けます。複数のレコードを渡すには、配列に入れてください。どのフィールドが省略可能かは、そこから判断します。エラーには行と列が示されます。
+2. <strong>ドラフトを選ぶ</strong>：Draft 7（標準）、2020-12（最新）、Draft 4（旧式）です。変わるのは `$schema` の行で、キーワードは同じです。ただし、Draft 4 には `examples` がないため付きません。
+3. <strong>オプションを決める</strong>：「詳細設定」では、必須項目を並べる、文字列の形式を判別する（どちらも最初からオン）、`additionalProperties: false` で追加のキーを禁止する、サンプルの値を `examples` として加える、スキーマを 1 行で書く、といった設定ができます。
+4. <strong>入力しながらスキーマを読む</strong>：JSON を順にたどり、すべての値に型を付けます。整数は `integer`、それ以外の数値は `number` になります。配列の項目は、1 つの `items` スキーマにまとめられます。
+5. <strong>見直して仕上げる</strong>：スキーマをコピーするか、`schema.json` としてダウンロードします。人が読むものなら、`title` と `description` を手で加えてください。
+
+## 例
+
+<p><strong>入力：</strong> <bdi lang="en" dir="ltr" translate="no">{"{ \"id\": 1, \"name\": \"Ahsan\", \"email\": \"a@b.com\" }"}</bdi></p>
+
+<p><strong>出力：</strong> <bdi lang="en" dir="ltr" translate="no">{"{\"$schema\":\"http://json-schema.org/draft-07/schema#\",\"type\":\"object\",\"properties\":{\"id\":{\"type\":\"integer\"},\"name\":{\"type\":\"string\"},\"email\":{\"type\":\"string\",\"format\":\"email\"}},\"required\":[\"id\",\"name\",\"email\"]}"}</bdi></p>
+
+---
+
+<p><strong>入力：</strong> <bdi lang="en" dir="ltr" translate="no">{"[{\"x\":1,\"y\":2}, {\"x\":3}]"}</bdi></p>
+
+<p><strong>出力：</strong> <bdi lang="en" dir="ltr" translate="no">{"{\"$schema\":\"http://json-schema.org/draft-07/schema#\",\"type\":\"array\",\"items\":{\"type\":\"object\",\"properties\":{\"x\":{\"type\":\"integer\"},\"y\":{\"type\":\"integer\"}},\"required\":[\"x\"]}}"}</bdi></p>
+
+## よくある質問
+
+<details>
+<summary><strong>必須のフィールドは、どうやって決めていますか？</strong></summary>
+
+同じ配列のすべてのオブジェクトにあるキーを必須とします。オブジェクトが 1 つだけなら、すべてのキーが必須になります。省略可能なフィールドがあるなら、レコードの配列を貼り付けてください。値が `null` のキーも、あるものとみなします。
+
+</details>
+
+<details>
+<summary><strong>JSON Schema のドラフトは、何が違いますか？</strong></summary>
+
+Draft 4 は旧式（2013 年）、Draft 7（2018 年）は Ajv を含むほとんどの検証ツールで使え、Draft 2020-12 は現行版で OpenAPI 3.1 が使っています。ここで作るスキーマは、3 つすべてで同じ意味になる基本のキーワードを使うので、検証ツールが求めるドラフトを選んでください。
+
+</details>
+
+<details>
+<summary><strong>生成したスキーマを検証に使えますか？</strong></summary>
+
+はい。Ajv（Node.js / ブラウザー）、Python の `jsonschema`、Go の `xeipuuv/gojsonschema` など、どの JSON Schema 検証ツールにも渡せます。Ajv で `format` も検査するには、`ajv-formats` パッケージを加えてください。
+
+</details>
+
+<details>
+<summary><strong>入れ子のオブジェクトや配列に対応していますか？</strong></summary>
+
+はい、奥までたどります。入れ子のオブジェクトは入れ子の `properties` に、配列は全要素をまとめた 1 つの `items` 定義になります。空の配列は `items: \{\}` になり、何でも許します。
+
+</details>
+
+<details>
+<summary><strong>値の型が複数ある場合は？</strong></summary>
+
+型が並べて書かれます。`[1, "a", true]` は `"type": ["string", "integer", "boolean"]`、null のことがあるフィールドは `["integer", "null"]` になります。`anyOf`、`oneOf`、`enum` は書きません。
+
+</details>
+
+<details>
+<summary><strong>スキーマで、実行時の問題はすべて見つかりますか？</strong></summary>
+
+形と型の問題は見つかりますが、意味の制約（「この数値は正でなければならない」「この文字列は 50 文字以下」など）は見つかりません。生成した後、手で加えてください。
+
+</details>
+
+## ヒント
+
+- 必須のフィールドと省略可能なフィールドを見分けられるように、本物のレコードをいくつか 1 つの配列に入れましょう。
+- 生成した後、各フィールドに `title` と `description` を加えましょう。スキーマが、いつも使われる生きた文書になります。
+- JavaScript/TypeScript のプロジェクトでは、Ajv と組み合わせて実行時に検証しましょう。
+- 最も厳密な取り決めにするには、意味の制約（minimum、maximum、pattern、enum）を手で書いてください。サンプルからはわかりません。
+
+## 今すぐ試す
+
+<strong>[https://ztools.zaions.com/ja/tools/json-schema-generator](https://ztools.zaions.com/ja/tools/json-schema-generator)</strong>でJSON Schema 生成を開いて使います。
+
+[ツールを開く ↗](https://ztools.zaions.com/ja/tools/json-schema-generator)
+
+---
+
+<small>最終更新：2026-12-27 · 執筆：ZTools チーム · [このページを GitHub で編集](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/ja/docusaurus-plugin-content-docs/current/tools/data/json-schema-generator.mdx)</small>

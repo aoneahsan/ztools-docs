@@ -1,24 +1,24 @@
 ---
 id: count-binary-zeros
 title: "Count Binary Zeros Online — Free, Browser-Only"
-description: "Count the 0-bits in any binary, hex or decimal number with a bit width you set. Pick the width yourself, or let it use the smallest one the number fits in."
+description: "Count the 0-bits in a binary string as you type, with the percentage of zeros, the longest run of 0s and a preview that marks every zero."
 sidebar_label: "Count Binary Zeros"
 keywords:
   - "count binary zeros"
   - "count 0 bits"
-  - "leading zeros counter"
-  - "trailing zeros tool"
+  - "longest run of zeros"
+  - "percentage of zero bits"
   - "bit count zeros"
 last_update:
-  date: 2026-05-06
-  author: The ZTools team
+  date: 2026-12-27
+  author: "The ZTools team"
 ---
 
 import ToolCTA from '@site/src/components/ToolCTA';
 
 # Count Binary Zeros
 
-Counting 0-bits in a number is the inverse of popcount: total bits minus popcount. Whether the answer is meaningful depends on the chosen bit width — 5 (binary 101) has zero 0-bits in width 3, but five 0-bits in width 8 (00000101). The ZTools Count Binary Zeros tool accepts numbers in binary, hex, or decimal, requires a width selection (or auto-uses the smallest fitting width), and returns the count. Useful for trailing-zero analysis (alignment), leading-zero counts (CLZ instruction context), and bitmask audits.
+Counting 0-bits is the inverse of popcount: total bits minus popcount. The answer depends on how many digits you write — 5 as 101 has one 0-bit, but as an 8-bit value (00000101) it has six. The ZTools Count Binary Zeros tool counts exactly the digits you paste, so write the leading zeros when the width matters. It takes binary only, and shows the zeros, the ones, the total, both percentages, and the longest run of 0s. Useful for bitmap density, padding checks, and bitmask audits.
 
 <ToolCTA href="https://ztools.zaions.com/count-binary-zeros" toolName="Count Binary Zeros" kind="browser" />
 
@@ -26,7 +26,7 @@ Counting 0-bits in a number is the inverse of popcount: total bits minus popcoun
 
 ### Check alignment / power-of-2
 
-Powers of 2 have one 1 and many trailing 0s. Counting trailing zeros tells you the alignment.
+A power of 2 is one 1 followed by zeros. Paste it without leading zeros and the longest run of 0s is its alignment: 1000000 has six, so it is aligned to 64.
 
 ### Audit a sparse bitmap
 
@@ -34,7 +34,7 @@ Powers of 2 have one 1 and many trailing 0s. Counting trailing zeros tells you t
 
 ### Verify bit operations
 
-After clearing certain bits, count zeros to confirm the right ones got cleared.
+After clearing bits, count the zeros before and after to confirm how many changed.
 
 ### Hamming-distance complement
 
@@ -42,54 +42,54 @@ Same-bit count = total − Hamming distance. Useful in some coding-theory contex
 
 ## How it works
 
-1. **Paste number** — Binary / hex / decimal.
-2. **Set width** — Required — 8, 16, 32, 64, or custom. Without a width, "count zeros" is ambiguous (leading zeros depend on width).
-3. **Compute** — count_zeros = width − popcount(n).
-4. **Display** — Total zeros + binary representation + position of leading 0 + position of trailing 0.
+1. <strong>Paste binary digits</strong> — Only 0 and 1 count. Spaces are fine; other characters are skipped, with a note saying how many.
+2. <strong>Write the full width</strong> — There is no width setting. For an 8-bit answer type all 8 digits, leading zeros included, because "count zeros" is ambiguous without them.
+3. <strong>Read the result</strong> — The number of 0s, its share of all bits, and a bar of zeros against ones, updated as you type.
+4. <strong>Copy or download</strong> — Copy the count alone, copy the summary, or download it as a text file. The preview marks every 0 in the first 512 bits.
 
 ## Examples
 
-**Input:** Decimal 5, width 8
+<strong>Input:</strong> 00000101 (decimal 5 in 8 bits)
 
-**Output:** Binary 00000101. 0-bits: 6. 1-bits: 2.
-
----
-
-**Input:** Decimal 5, width 16
-
-**Output:** Binary 0000000000000101. 0-bits: 14. Width matters.
+<strong>Output:</strong> 0-bits: 6. 1-bits: 2. Longest run of 0s: 5.
 
 ---
 
-**Input:** Hex 0xF0, width 8
+<strong>Input:</strong> 0000000000000101 (decimal 5 in 16 bits)
 
-**Output:** Binary 11110000. 0-bits: 4. 1-bits: 4.
+<strong>Output:</strong> 0-bits: 14. 1-bits: 2. Same number, different width.
+
+---
+
+<strong>Input:</strong> 11110000 (hex 0xF0)
+
+<strong>Output:</strong> 0-bits: 4. 1-bits: 4. Both are 50%.
 
 ## Frequently asked questions
 
 <details>
-<summary>**Why does width matter so much?**</summary>
+<summary><strong>Why does width matter so much?</strong></summary>
 
-In a fixed-width field (8, 16, 32, 64), leading zeros are real bits. In an unbounded integer, leading zeros are implicit and not counted. Always pick the right width for context.
-
-</details>
-
-<details>
-<summary>**Trailing vs leading zeros?**</summary>
-
-Trailing: count of 0s after the lowest set bit (CTZ instruction). Leading: count of 0s before the highest set bit (CLZ instruction). Both available — toggle "include trailing" / "include leading".
+In a fixed-width field (8, 16, 32, 64), leading zeros are real bits. In an unbounded integer, leading zeros are implicit and not counted. Type as many digits as your field has.
 
 </details>
 
 <details>
-<summary>**Power-of-2 detection?**</summary>
+<summary><strong>Trailing vs leading zeros?</strong></summary>
+
+Trailing: count of 0s after the lowest set bit (CTZ instruction). Leading: count of 0s before the highest set bit (CLZ instruction). The tool doesn't separate them; it gives the total and the longest run, wherever that run sits.
+
+</details>
+
+<details>
+<summary><strong>Power-of-2 detection?</strong></summary>
 
 A number is a power of 2 iff it has exactly one 1-bit. Use Count Binary Ones, not zeros, for that check.
 
 </details>
 
 <details>
-<summary>**Privacy?**</summary>
+<summary><strong>Privacy?</strong></summary>
 
 All in browser.
 
@@ -97,16 +97,16 @@ All in browser.
 
 ## Tips
 
-- Always specify width — without it, "zero count" varies by interpretation.
-- For alignment checks, count trailing zeros — n is aligned to 2^k iff trailing zeros &gt;= k.
-- For sparse bitmap density, total bits / popcount gives sparsity ratio. Counting zeros directly is the same info.
+- You can leave a 0b prefix in: 0b1011 has one 0, because the 0 of the prefix isn't counted.
+- For alignment checks, count trailing zeros — n is aligned to 2^k if it ends in at least k zeros.
+- For the density of a sparse bitmap, read the percentage of 0s; the summary has both percentages.
 
 ## Try it now
 
-Open Count Binary Zeros at **[https://ztools.zaions.com/count-binary-zeros](https://ztools.zaions.com/count-binary-zeros)** to use the tool.
+Open Count Binary Zeros at <strong>[https://ztools.zaions.com/count-binary-zeros](https://ztools.zaions.com/count-binary-zeros)</strong> to use the tool.
 
 [Open the tool ↗](https://ztools.zaions.com/count-binary-zeros)
 
 ---
 
-*Last updated: 2026-05-06 · Author: The ZTools team · [Edit this page on GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/docs/tools/data/count-binary-zeros.mdx)*
+<small>Last updated: 2026-12-27 · Author: The ZTools team · [Edit this page on GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/docs/tools/data/count-binary-zeros.mdx)</small>

@@ -1,0 +1,116 @@
+---
+id: hilbert-curve
+title: "ヒルベルト曲線生成 — 平面を埋めるフラクタル、無料"
+description: "平面を埋めるヒルベルト曲線を次数 1〜7 で生成し、1 本の線が正方形を埋める様子を見られます。色と線の太さを決め、動きを再生し、SVG か PNG で書き出せます。"
+sidebar_label: "ヒルベルト曲線生成"
+keywords:
+  - "hilbert curve generator"
+  - "space filling curve online"
+  - "hilbert fractal svg"
+  - "hilbert curve animation"
+  - "recursive curve fractal"
+last_update:
+  date: 2026-12-26
+  author: "ZTools チーム"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# ヒルベルト曲線生成
+
+ヒルベルト曲線は、1 次元の線で 2 次元の正方形を埋めるフラクタルです。無限に繰り返すと、すべての点を通ります。次数 N の曲線は、2^N × 2^N のマス目を、どのマスも 1 回ずつ通ります。線の上で近い点は、正方形の中でも近くにあります（局所性の保存）。画像のディザリング、Google の S2 ライブラリのような空間インデックス、キャッシュを生かしたコンピューターグラフィックスの走査に使われています。ZTools の「ヒルベルト曲線生成」は、次数 1〜7 の曲線を、好きな線の色、背景、太さで描き、始点から終点までの道筋をアニメーションで見せます。
+
+<ToolCTA href="https://ztools.zaions.com/hilbert-curve" toolName="ヒルベルト曲線生成" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"局所性が保たれるのはなぜですか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"線の上を 1 つ進むと、必ず隣のマスに移るからです。そのため、線の上で近い点は、正方形の中でも必ず近くにあります。逆はほぼ正しいものの、いつもではありません。隣り合う 2 つのマスが、線の上では遠く離れていることもあります。画像のピクセルをヒルベルト曲線の順に保存すると、隣のピクセルがたいていメモリーでも近くに並び、キャッシュが効きやすくなります。\"}},{\"@type\":\"Question\",\"name\":\"Z 階数曲線（モートン順序）とはどう違いますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"どちらも空間を埋める曲線です。Z 階数曲線は、ビットを交互に並べるだけなので速く計算できますが、局所性は劣ります（区画の境目で大きく飛びます）。ヒルベルト曲線は局所性に優れていますが、計算に手間がかかります。\"}},{\"@type\":\"Question\",\"name\":\"次数の上限は？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"このツールでは 7（線分 16,383 本）です。600 px のキャンバスでは、線の間隔が約 4 px になります。それ以上にすると、線がつながって塗りつぶしたように見えます。\"}},{\"@type\":\"Question\",\"name\":\"プライバシーは守られますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"すべてブラウザー内で動作します。\"}}]}"}</script>
+</head>
+
+## 使いどころ
+
+### 空間を埋める曲線を目で見る
+
+情報科学の授業で。局所性を保ったまま、1 次元を 2 次元に対応させるには？ 次数を上げながら、ヒルベルト曲線を見せましょう。
+
+### 空間インデックスを説明する
+
+Google の S2 ライブラリは、地図のマスにヒルベルト曲線に沿って番号を付けています。番号の近いマスが地図でも近い理由が、図を見るとわかります。
+
+### ジェネラティブアート
+
+次数の高い曲線をはっきりした 1 色で描くと、ポスターや背景の模様になります。「色をランダムに変更」を押すと、新しい線の色が提案されます。
+
+### 再帰と構造的帰納法を教える
+
+それぞれの次数は、1 つ前の次数の曲線 4 つを、向きを変えて並べ、3 本の短い線でつないだものです。
+
+## 仕組み
+
+1. <strong>次数を決める</strong>：1（簡単な U の形）から 7（16,384 個の点を 16,383 本の線分でつないだ形）まで選べます。
+2. <strong>見た目を決める</strong>：「詳細設定」で、線の太さ（1〜10 px）、キャンバスのサイズ、線の色、背景を決めます。背景は透明にもできます。曲線全体が 1 色で描かれます。
+3. <strong>アニメーションを見る</strong>：「アニメーション」を押すと、線が最初の点から最後の点まで描かれていきます。どこまで進んだかは「進み具合」でわかります。
+4. <strong>書き出す</strong>：曲線が 1 つのパスになった SVG、キャンバスのサイズの PNG、またはコードを取り出す「SVG をコピー」があります。
+
+## 例
+
+<p><strong>入力：</strong> <bdi lang="en" dir="ltr" translate="no">{"order 1"}</bdi></p>
+
+<p><strong>出力：</strong> <bdi lang="en" dir="ltr" translate="no">{"Simple U: 4 cells visited."}</bdi></p>
+
+---
+
+<p><strong>入力：</strong> <bdi lang="en" dir="ltr" translate="no">{"order 4"}</bdi></p>
+
+<p><strong>出力：</strong> <bdi lang="en" dir="ltr" translate="no">{"256 cells joined by 255 segments. This is what the page opens with."}</bdi></p>
+
+---
+
+<p><strong>入力：</strong> <bdi lang="en" dir="ltr" translate="no">{"order 6, press Animate"}</bdi></p>
+
+<p><strong>出力：</strong> <bdi lang="en" dir="ltr" translate="no">{"4,096 cells filled in about two and a half seconds, so you can follow which part of the square comes first and which comes last."}</bdi></p>
+
+## よくある質問
+
+<details>
+<summary><strong>局所性が保たれるのはなぜですか？</strong></summary>
+
+線の上を 1 つ進むと、必ず隣のマスに移るからです。そのため、線の上で近い点は、正方形の中でも必ず近くにあります。逆はほぼ正しいものの、いつもではありません。隣り合う 2 つのマスが、線の上では遠く離れていることもあります。画像のピクセルをヒルベルト曲線の順に保存すると、隣のピクセルがたいていメモリーでも近くに並び、キャッシュが効きやすくなります。
+
+</details>
+
+<details>
+<summary><strong>Z 階数曲線（モートン順序）とはどう違いますか？</strong></summary>
+
+どちらも空間を埋める曲線です。Z 階数曲線は、ビットを交互に並べるだけなので速く計算できますが、局所性は劣ります（区画の境目で大きく飛びます）。ヒルベルト曲線は局所性に優れていますが、計算に手間がかかります。
+
+</details>
+
+<details>
+<summary><strong>次数の上限は？</strong></summary>
+
+このツールでは 7（線分 16,383 本）です。600 px のキャンバスでは、線の間隔が約 4 px になります。それ以上にすると、線がつながって塗りつぶしたように見えます。
+
+</details>
+
+<details>
+<summary><strong>プライバシーは守られますか？</strong></summary>
+
+すべてブラウザー内で動作します。
+
+</details>
+
+## ヒント
+
+- 局所性を教えるなら、「アニメーション」を押してよく見せましょう。線は、正方形の半分を埋めてから、もう半分に入ります。
+- 次数 6 か 7 では、線の太さを 1〜2 px、キャンバスを 1000 px にしましょう。太い線は互いにくっつきます。
+- 実際の空間インデックスには、Python の hilbertcurve のようなライブラリを使いましょう。このページは、曲線のしくみを見るためのものです。
+
+## 今すぐ試す
+
+<strong>[https://ztools.zaions.com/ja/hilbert-curve](https://ztools.zaions.com/ja/hilbert-curve)</strong>でヒルベルト曲線生成を開いて使います。
+
+[ツールを開く ↗](https://ztools.zaions.com/ja/hilbert-curve)
+
+---
+
+<small>最終更新：2026-12-26 · 執筆：ZTools チーム · [このページを GitHub で編集](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/ja/docusaurus-plugin-content-docs/current/tools/generator/hilbert-curve.mdx)</small>

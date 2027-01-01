@@ -1,0 +1,133 @@
+---
+id: domain-extractor
+title: "Extrator de domínios: tire domínios de URLs, e-mails e textos"
+description: "Cole URLs, e-mails ou logs e receba os domínios: https://blog.example.com/post dá blog.example.com ou, sem subdomínios, example.com. Sem duplicatas."
+sidebar_label: "Extrator de domínios"
+keywords:
+  - "domain extractor"
+  - "extract domain from url"
+  - "subdomain extractor"
+  - "free domain parser"
+  - "url to domain"
+last_update:
+  date: 2026-12-26
+  author: "Equipe do ZTools"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# Extrator de domínios
+
+Cole uma lista de URLs, e-mails ou linhas de log e o Extrator de domínios devolve o domínio de cada um: https://blog.example.com/post?id=1 dá blog.example.com, e ana@shop.bbc.co.uk dá shop.bbc.co.uk. Tire os subdomínios para ficar só com o domínio raiz (example.com, bbc.co.uk). Sufixos de duas partes, como .co.uk, são reconhecidos, e nomes de arquivo como photo.jpg são ignorados, a menos que tenham vindo de uma URL. Dá também para remover duplicatas e ordenar a lista. Serve para auditar links, anotar incidentes e arrumar listas longas de referências. Tudo roda no seu navegador. A conferência usa uma lista embutida de TLDs de países e genéricos comuns, não a Public Suffix List completa, então um sufixo raro pode exigir que você desative o filtro de TLDs reconhecidos.
+
+<ToolCTA href="https://ztools.zaions.com/domain-extractor" toolName="Extrator de domínios" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"O que é a Public Suffix List?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Uma lista mantida pela comunidade (publicsuffix.org) com os “domínios de topo efetivos”, inclusive sufixos compostos como co.uk, com.au e github.io. Os navegadores a usam para decidir o alcance dos cookies. Esta ferramenta usa a própria lista, mais curta, de sufixos comuns de duas partes.\"}},{\"@type\":\"Question\",\"name\":\"Qual é a diferença entre subdomínio, domínio e TLD?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Em “blog.example.co.uk”: TLD = .uk, sufixo público = co.uk, domínio registrável = example.co.uk, subdomínio = blog. Dividir só pelos pontos erra nos sufixos compostos; uma lista de sufixos, não.\"}},{\"@type\":\"Question\",\"name\":\"Por que não pegar simplesmente as duas últimas partes?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Em “sub.foo.co.uk”, isso daria co.uk, que é o sufixo, não um domínio. A lista embutida conhece co.uk, com.au, com.br e uns 75 outros, então você recebe foo.co.uk. Um sufixo que não está nela, como github.io, é tratado como um domínio comum.\"}},{\"@type\":\"Question\",\"name\":\"E as URLs com endereço IP?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"São ignoradas, porque um endereço IP não tem domínio. Para elas, use o Extrator de endereços IP.\"}},{\"@type\":\"Question\",\"name\":\"O texto é enviado?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Não, tudo acontece no seu dispositivo. A lista de sufixos já vem na página, então não há consulta a lugar nenhum.\"}},{\"@type\":\"Question\",\"name\":\"Posso extrair o caminho ou a consulta?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Não, só o nome do host. O Extrator de URLs lista os links completos, com caminhos e consultas.\"}}]}"}</script>
+</head>
+
+## Casos de uso
+
+### Auditar links de saída para SEO
+
+Cole as URLs dos seus posts e remova os subdomínios. Cada site que você cita aparece uma vez, e fica fácil achar os que você não quer mais apoiar.
+
+### Analisar a origem dos backlinks
+
+Uma lista de backlinks do Ahrefs ou SEMrush: reduza a domínios raiz. O selo acima da lista mostra quantos domínios de referência únicos você tem (uma métrica importante de SEO).
+
+### Analisar domínios em logs de segurança
+
+Extraia os domínios das URLs suspeitas de um log de phishing e ordene o CSV por domínio raiz para identificar padrões de campanha.
+
+### Inventário de subdomínios
+
+Com uma lista de URLs de um só domínio raiz, liste todos os subdomínios que aparecem nela para uma auditoria de segurança ou de conteúdo.
+
+## Como funciona
+
+1. <strong>Cole a lista de URLs ou o texto</strong> — Uma URL por linha, texto livre, endereços de e-mail ou um arquivo de texto de até 15 MB.
+2. <strong>Cada URL é interpretada</strong> — Só o host é mantido: saem o protocolo (http://), o nome de usuário, se houver, a porta (:80), o caminho (/foo) e a consulta (?bar).
+3. <strong>O domínio raiz é encontrado</strong> — Uma lista embutida de sufixos de duas partes acha o domínio raiz. Em “blog.example.co.uk”, co.uk está na lista, então o domínio raiz é example.co.uk.
+4. <strong>Leia as colunas</strong> — Cada linha mostra o domínio, o domínio raiz (example.co.uk) e o subdomínio (blog). “Remover subdomínios” reduz cada entrada ao domínio raiz.
+5. <strong>Ordene e exporte</strong> — Ordene de A a Z, mantenha só certos TLDs se quiser e copie a lista ou baixe em CSV, JSON ou texto simples.
+
+## Exemplos
+
+<p><strong>Entrada:</strong> <bdi lang="en" dir="ltr" translate="no">{"URLs: https://blog.example.com/a, https://shop.example.com/b, https://other.org/c (subdomains stripped)"}</bdi></p>
+
+<p><strong>Saída:</strong> <bdi lang="en" dir="ltr" translate="no">{"example.com and other.org."}</bdi></p>
+
+---
+
+<p><strong>Entrada:</strong> <bdi lang="en" dir="ltr" translate="no">{"URL: https://api.user.example.co.uk"}</bdi></p>
+
+<p><strong>Saída:</strong> <bdi lang="en" dir="ltr" translate="no">{"Root domain: example.co.uk; Subdomain: api.user"}</bdi></p>
+
+---
+
+<p><strong>Entrada:</strong> <bdi lang="en" dir="ltr" translate="no">{"500 URLs across many domains"}</bdi></p>
+
+<p><strong>Saída:</strong> <bdi lang="en" dir="ltr" translate="no">{"Each domain once, with the number of unique root domains and of entries that have a subdomain."}</bdi></p>
+
+## Perguntas frequentes
+
+<details>
+<summary><strong>O que é a Public Suffix List?</strong></summary>
+
+Uma lista mantida pela comunidade (publicsuffix.org) com os “domínios de topo efetivos”, inclusive sufixos compostos como co.uk, com.au e github.io. Os navegadores a usam para decidir o alcance dos cookies. Esta ferramenta usa a própria lista, mais curta, de sufixos comuns de duas partes.
+
+</details>
+
+<details>
+<summary><strong>Qual é a diferença entre subdomínio, domínio e TLD?</strong></summary>
+
+Em “blog.example.co.uk”: TLD = .uk, sufixo público = co.uk, domínio registrável = example.co.uk, subdomínio = blog. Dividir só pelos pontos erra nos sufixos compostos; uma lista de sufixos, não.
+
+</details>
+
+<details>
+<summary><strong>Por que não pegar simplesmente as duas últimas partes?</strong></summary>
+
+Em “sub.foo.co.uk”, isso daria co.uk, que é o sufixo, não um domínio. A lista embutida conhece co.uk, com.au, com.br e uns 75 outros, então você recebe foo.co.uk. Um sufixo que não está nela, como github.io, é tratado como um domínio comum.
+
+</details>
+
+<details>
+<summary><strong>E as URLs com endereço IP?</strong></summary>
+
+São ignoradas, porque um endereço IP não tem domínio. Para elas, use o Extrator de endereços IP.
+
+</details>
+
+<details>
+<summary><strong>O texto é enviado?</strong></summary>
+
+Não, tudo acontece no seu dispositivo. A lista de sufixos já vem na página, então não há consulta a lugar nenhum.
+
+</details>
+
+<details>
+<summary><strong>Posso extrair o caminho ou a consulta?</strong></summary>
+
+Não, só o nome do host. O Extrator de URLs lista os links completos, com caminhos e consultas.
+
+</details>
+
+## Dicas
+
+- Para analisar backlinks, conte os domínios raiz únicos, não as URLs únicas; um mesmo site pode citar você cem vezes.
+- Cada domínio aparece uma vez, sem contagem. Para contar links por site, use o CSV do Extrator de URLs e conte a coluna de domínio.
+- A ferramenta lista só os subdomínios que estão no seu texto. Para descobrir outros, use DNS passivo ou uma ferramenta de varredura, em domínios que você tem permissão para testar.
+- Tire os seus próprios domínios antes de analisar concorrentes; links internos inflam os números.
+- Se falta uma terminação rara no resultado, desative “Só TLDs reconhecidos” e extraia de novo.
+
+## Testar agora
+
+Abra Extrator de domínios em <strong>[https://ztools.zaions.com/pt-BR/domain-extractor](https://ztools.zaions.com/pt-BR/domain-extractor)</strong> para usar a ferramenta.
+
+[Abrir a ferramenta ↗](https://ztools.zaions.com/pt-BR/domain-extractor)
+
+---
+
+<small>Última atualização: 2026-12-26 · Autoria: Equipe do ZTools · [Editar esta página no GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/pt-BR/docusaurus-plugin-content-docs/current/tools/extractor/domain-extractor.mdx)</small>

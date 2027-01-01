@@ -1,0 +1,133 @@
+---
+id: csv-parser
+title: "CSV 解析器：把 CSV 读成表格、JSON 或数组（免费）"
+description: "把粘贴的 CSV 解析为表格、JSON 对象或数组。可自定义分隔符，支持表头行和带引号的字段，并列出错误。能区分逗号、制表符、分号和竖线。"
+sidebar_label: "CSV 解析器"
+keywords:
+  - "csv parser"
+  - "csv viewer"
+  - "parse csv online"
+  - "csv to table"
+  - "csv reader"
+  - "csv inspector"
+  - "free csv tool"
+last_update:
+  date: 2026-12-26
+  author: "ZTools 团队"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# CSV 解析器
+
+CSV 解析器读取以逗号分隔的值，转换为行和列，并应付真实 CSV 中的种种混乱：其他分隔符、含有逗号的带引号字段、转义的引号，以及列数过少或过多的行。ZTools CSV 解析器在你的浏览器中处理粘贴的文本。它自动检测分隔符（逗号、制表符、分号、竖线），把第一行用作表头，统计列数不符的行，并把结果显示为表格、JSON 对象或普通数组，可以复制或下载为 JSON。
+
+<ToolCTA href="https://ztools.zaions.com/csv-parser" toolName="CSV 解析器" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"为什么我的字段拆分错了？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"最常见的情况：字段含有分隔符却没加引号，或含有换行。RFC 4180 的 CSV 要求含有分隔符、换行或引号的字段用双引号括起来；请检查源文件是否遵守这条规则。\"}},{\"@type\":\"Question\",\"name\":\"带引号的字段中的引号怎样处理？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"按照 RFC 4180，带引号的字段中的一个双引号写作两个双引号（\\\"\\\" → \\\"）。解析器能处理；如果源文件用反斜杠转义（\\\\\\\"），那不符合标准，解析结果可能有误。\"}},{\"@type\":\"Question\",\"name\":\"能处理几百万行的文件吗？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"没有行数上限，但所有内容都放在浏览器的内存中，所以很大的文件会变慢。为了保持流畅，页面只绘制前 300 行。几百万行的文件请使用流式解析器或数据库导入工具。\"}},{\"@type\":\"Question\",\"name\":\"如果我的 CSV 使用不标准的分隔符怎么办？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"不用自动检测：选择逗号、制表符、分号、竖线，或选择“自定义”并输入分隔符。解析器能顺利处理单字符分隔符；多字符分隔符需要预先处理。\"}},{\"@type\":\"Question\",\"name\":\"支持 BOM（字节顺序标记）吗？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"支持。文本开头的 UTF-8 BOM 会去掉。否则第一列的名称里会藏着一个看不见的字符。\"}}]}"}</script>
+</head>
+
+## 适用场景
+
+### 不打开 Excel 就能快速查看 CSV
+
+粘贴一份导出的数据，以表格形式查看列、行数和前 300 行。不用打开电子表格，读取时也不会重新格式化：每个值都原样保留为文本。
+
+### 导入数据库之前核对 CSV
+
+确认行数、列数和表头名称，并留意“行列数不齐”标记。供应商发来的 CSV 有几行少了一列？导入到一半失败之前，你就会知道。
+
+### 检查使用特殊分隔符的 CSV
+
+欧洲的导出文件常用分号，因为逗号是小数点。还有些文件名为 CSV，用的却是制表符。解析器两种都能识别，其他字符可以自己输入。
+
+### 抽查自己代码生成的 CSV
+
+你写了一个生成 CSV 的函数。粘贴一段输出，看看能不能顺利解析。未转义的引号或缺少的字段，会在用户碰到之前就在这里显现。
+
+## 工作原理
+
+1. <strong>粘贴 CSV</strong>：分隔符根据文本自动检测。如果猜错了，可以选择逗号、制表符、分号、竖线，或自己指定一个字符。
+2. <strong>指明有没有表头</strong>：默认把第一行当作表头。如果你的 CSV 没有表头，请关闭该选项，各列会命名为 第 1 列、第 2 列，依此类推。
+3. <strong>解析器处理引号和转义</strong>：带引号的字段可以含有分隔符、换行和转义的引号（在带引号的字段内写作 ""），符合 RFC 4180。引号字符也可以设为单引号或反引号。
+4. <strong>选择表格、JSON 或数组</strong>：“表格”显示行和列，“JSON”每行给出一个对象，“数组”每行给出一个数组。页面只显示前 300 行；“复制 JSON”和“下载”包含全部。
+5. <strong>查看标记</strong>：它们显示行数和列数、检测到的分隔符、有多少行宽度不对（“行列数不齐”），以及解析器遇到了多少问题，例如未关闭的引号。
+
+## 示例
+
+<strong>输入：</strong>
+
+<pre className="typedSample" lang="en" dir="ltr" translate="no">{"name,age\nAlice,30\nBob,25"}</pre>
+
+<p><strong>输出：</strong> <bdi lang="en" dir="ltr" translate="no">{"2 rows, 2 columns, comma. As JSON: [{\"name\":\"Alice\",\"age\":\"30\"},{\"name\":\"Bob\",\"age\":\"25\"}]"}</bdi></p>
+
+---
+
+<strong>输入：</strong>
+
+<pre className="typedSample" lang="en" dir="ltr" translate="no">{"name;city\n\"Smith, John\";\"Paris\""}</pre>
+
+<p><strong>输出：</strong> <bdi lang="en" dir="ltr" translate="no">{"Semicolon-delimited, quoted fields containing commas handled correctly. Parsed as: name=Smith, John | city=Paris."}</bdi></p>
+
+---
+
+<strong>输入：</strong>
+
+<pre className="typedSample" lang="en" dir="ltr" translate="no">{"a,b,c\n1,2\n3,4,5"}</pre>
+
+<p><strong>输出：</strong> <bdi lang="en" dir="ltr" translate="no">{"2 rows, 3 columns, 1 ragged: the row \"1,2\" has two values where the header has three."}</bdi></p>
+
+## 常见问题
+
+<details>
+<summary><strong>为什么我的字段拆分错了？</strong></summary>
+
+最常见的情况：字段含有分隔符却没加引号，或含有换行。RFC 4180 的 CSV 要求含有分隔符、换行或引号的字段用双引号括起来；请检查源文件是否遵守这条规则。
+
+</details>
+
+<details>
+<summary><strong>带引号的字段中的引号怎样处理？</strong></summary>
+
+按照 RFC 4180，带引号的字段中的一个双引号写作两个双引号（"" → "）。解析器能处理；如果源文件用反斜杠转义（\\"），那不符合标准，解析结果可能有误。
+
+</details>
+
+<details>
+<summary><strong>能处理几百万行的文件吗？</strong></summary>
+
+没有行数上限，但所有内容都放在浏览器的内存中，所以很大的文件会变慢。为了保持流畅，页面只绘制前 300 行。几百万行的文件请使用流式解析器或数据库导入工具。
+
+</details>
+
+<details>
+<summary><strong>如果我的 CSV 使用不标准的分隔符怎么办？</strong></summary>
+
+不用自动检测：选择逗号、制表符、分号、竖线，或选择“自定义”并输入分隔符。解析器能顺利处理单字符分隔符；多字符分隔符需要预先处理。
+
+</details>
+
+<details>
+<summary><strong>支持 BOM（字节顺序标记）吗？</strong></summary>
+
+支持。文本开头的 UTF-8 BOM 会去掉。否则第一列的名称里会藏着一个看不见的字符。
+
+</details>
+
+## 技巧
+
+- 可能含有分隔符、换行或双引号的字段始终加引号；省略这一步的生成程序，会产生解析器无法读取的输出。
+- 处理欧洲的数据时，预期会是分号而不是逗号；检测到的分隔符显示在标记中，看一眼就能确认。
+- 生成 CSV 时，请使用不带 BOM 的 UTF-8，除非接收方明确要求带上（有些 Excel 用户需要）。
+- 如果解析出的表格看着不对，试试只粘贴前 5 行，问题在小样本中通常一眼可见。
+
+## 立即试用
+
+前往 <strong>[https://ztools.zaions.com/zh-Hans/csv-parser](https://ztools.zaions.com/zh-Hans/csv-parser)</strong> 打开并使用“CSV 解析器”。
+
+[打开工具 ↗](https://ztools.zaions.com/zh-Hans/csv-parser)
+
+---
+
+<small>最近更新：2026-12-26 · 作者：ZTools 团队 · [在 GitHub 上编辑此页](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/zh-Hans/docusaurus-plugin-content-docs/current/tools/data/csv-parser.mdx)</small>

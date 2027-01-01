@@ -1,0 +1,135 @@
+---
+id: yaml-to-json
+title: "‏YAML سے JSON کنورٹر — دونوں سمتوں میں، غلطی کی سطر کے ساتھ"
+description: "لکھتے لکھتے YAML کو JSON یا JSON کو YAML میں بدلیں۔ anchors، کئی سطروں کا متن اور تہیں سنبھالتا ہے۔ ہر غلطی کی سطر اور کالم دکھاتا ہے۔ اپ لوڈ نہیں۔"
+sidebar_label: "‏YAML سے JSON"
+keywords:
+  - "yaml to json"
+  - "json to yaml"
+  - "yaml json converter"
+  - "convert yaml to json"
+  - "yaml parser online"
+  - "yaml validator"
+  - "kubernetes yaml to json"
+  - "free yaml tool"
+last_update:
+  date: 2026-12-27
+  author: "‏ZTools کی ٹیم"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# ‏YAML سے JSON
+
+‏YAML سے JSON کنورٹر YAML پڑھ کر وہی ڈیٹا JSON میں لکھتا ہے؛ فہرستیں، mapping، اعداد اور اسٹرنگ ویسے ہی رہتے ہیں۔ ZTools کا YAML ↔ JSON ٹول js-yaml لائبریری سے anchors، ‏aliases، کئی سطروں کی قدریں (literal `|` اور folded `&gt;`)، واضح قسم کے ٹیگ (`!!str`، ‏`!!int`) اور تہ در تہ mapping اور فہرستیں سنبھالتا ہے۔ عام استعمال: Kubernetes manifests، ‏GitHub Actions کے ورک فلو، Docker Compose فائلیں اور Ansible playbooks، جب کوئی ٹول ان دونوں میں سے صرف ایک فارمیٹ لیتا ہو۔
+
+<ToolCTA href="https://ztools.zaions.com/tools/yaml-to-json" toolName="‏YAML سے JSON" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"یہ ٹول YAML کا کون سا ورژن سنبھالتا ہے؟\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"ایک ملا جلا انداز جو سیٹنگز فائلوں کے لیے ٹھیک بیٹھتا ہے۔ بغیر کوٹس کے yes، ‏no، ‏on اور off لفظ ہی رہتے ہیں، جیسے YAML 1.2 میں؛ صرف true اور false ‏boolean بنتے ہیں۔ اعداد اور تاریخیں YAML 1.1 پر چلتی ہیں، اس لیے 010 کو octal عدد 8 اور 1:30 کو 90 پڑھا جاتا ہے۔ ایسی قدریں متن رکھنی ہوں تو کوٹس لگائیں۔\"}},{\"@type\":\"Question\",\"name\":\"کیا YAML کے anchors اور aliases باقی رہتے ہیں؟\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"پڑھتے وقت ان کی جگہ اصل قدریں آ جاتی ہیں — JSON میں پوری پھیلی ہوئی ساخت ہوتی ہے۔ الٹی سمت میں YAML خود anchors نہیں بناتا؛ چاہییں تو بدلنے کے بعد ہاتھ سے لگا لیں۔\"}},{\"@type\":\"Question\",\"name\":\"کئی سطروں کی اسٹرنگ کا کیا ہوتا ہے؟\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"‏Literal بلاک (|) نئی سطریں برقرار رکھتے ہیں؛ folded (>) سطروں کو خالی جگہ سے جوڑ دیتے ہیں۔ دونوں \\\\n والی عام JSON اسٹرنگ بن جاتے ہیں۔\"}},{\"@type\":\"Question\",\"name\":\"کمنٹس کا کیا ہوتا ہے؟\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"‏YAML کے کمنٹ پڑھتے وقت نکل جاتے ہیں — JSON میں کمنٹ ہوتے ہی نہیں۔ انہیں رکھنا ہو تو بدلے ہوئے JSON کے ساتھ اصل YAML بھی سنبھال کر رکھیں۔\"}},{\"@type\":\"Question\",\"name\":\"کیا یہ YAML کے واضح قسم والے ٹیگ سمجھتا ہے؟\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"جی ہاں — !!str، ‏!!int، ‏!!float، ‏!!bool، ‏!!null، ‏!!seq، ‏!!map اور !!timestamp سب پہچانے جاتے ہیں۔ تاریخیں ‎2024-11-05T00:00:00.000Z‎ جیسے ISO متن میں نکلتی ہیں۔ JSON میں !!set اور !!binary کی کوئی شکل نہیں، اس لیے set فہرست بن جاتا ہے اور بائنری ڈیٹا Base64 متن ہی رہتا ہے۔\"}},{\"@type\":\"Question\",\"name\":\"کیا یہ ایک فائل میں کئی YAML دستاویزات سنبھالتا ہے؟\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"جی ہاں۔ کئی دستاویزات والی YAML (--- سے الگ) JSON ایرے بن جاتی ہے، ہر دستاویز ایک چیز۔\"}}]}"}</script>
+</head>
+
+## استعمال کے مواقع
+
+### ‏Kubernetes manifest کو YAML سے JSON میں بدلنا
+
+‏Kubernetes کے زیادہ تر وسائل YAML میں لکھے جاتے ہیں، مگر Pulumi، ‏CDK8s یا اپنے بنائے ہوئے controllers کو اکثر JSON چاہیے۔ YAML پیسٹ کریں، JSON میں بدلیں، اور نتیجہ اپنے ٹول کو دے دیں، manifest ہاتھ سے دوبارہ لکھے بغیر۔
+
+### ‏CI/CD ورک فلو کی فائل جانچنا
+
+‏GitHub Actions، ‏GitLab CI اور CircleCI سب YAML استعمال کرتے ہیں۔ فائل پیسٹ کریں تو غائب anchor یا دہرائی گئی کلید سطر اور کالم کے ساتھ بتا دی جاتی ہے۔ بدل جائے تو JSON میں پوری ساخت نظر آتی ہے، ہر alias کی اصل قدر کے ساتھ، اور GitHub Actions فائل کی `on:` کلید کا نام بھی وہی رہتا ہے۔
+
+### ہاتھ سے ترمیم کے لیے سیٹنگز JSON سے YAML میں لانا
+
+گہری تہوں والی `config.json` ہاتھ سے بدلنا عذاب ہے۔ اسے YAML میں بدلیں جو پڑھنے میں آسان ہے، اپنے ایڈیٹر میں ترمیم کریں، اور سسٹم کو JSON ہی چاہیے تو لگانے سے پہلے واپس JSON بنا لیں۔
+
+### ‏JSON سے گزار کر YAML جانچنا
+
+‏YAML → JSON کامیاب ہو تو ثابت ہو گیا کہ YAML ٹھیک پڑھی جاتی ہے۔ ناکام ہو تو پیغام سطر اور کالم بتاتا ہے اور متن میں وہ جگہ دکھاتا ہے۔ JSON → YAML → JSON کریں تو وہی JSON واپس ملنا چاہیے۔
+
+## یہ کیسے کام کرتا ہے
+
+1. ‏<strong>ان پٹ کے خانے میں YAML یا JSON پیسٹ کریں</strong> — متن خود پیسٹ کریں؛ فائل اپ لوڈ نہیں ہے۔ ”نمونہ لوڈ کریں“ خانے میں ایک مثال بھر دیتا ہے۔
+2. ‏<strong>سمت چنیں</strong> — صفحہ YAML → JSON پر کھلتا ہے۔ دوسری سمت اوپر سے چنیں، یا ”آپس میں بدلیں“ دبائیں تاکہ سمت الٹ جائے اور نتیجہ نیا ان پٹ بن جائے۔
+3. ‏<strong>پڑھنا اور جانچنا</strong> — ‏js-yaml لکھتے لکھتے anchors اور aliases کی قدریں بھرتا اور قسم کے ٹیگ لگاتا ہے۔ غلطیاں سطر اور کالم کے نمبر کے ساتھ آتی ہیں۔
+4. ‏<strong>مطلوبہ فارمیٹ میں لکھنا</strong> — حاشیہ 2 خالی جگہیں ہے، جب تک آپ 4 یا، JSON کے لیے، ٹیب نہ چنیں۔ کلیدیں ترتیب بھی دے سکتے ہیں، JSON ایک سطر میں رکھ سکتے ہیں، یا YAML مختصر فلو انداز میں لکھ سکتے ہیں۔
+5. ‏<strong>کاپی یا ڈاؤن لوڈ کریں</strong> — ایک کلک میں کاپی کریں یا `converted.json` یا `converted.yaml` کے نام سے ڈاؤن لوڈ کریں۔ آپ کا ان پٹ اپنی جگہ رہتا ہے، اس لیے سیٹنگ بدل کر دوبارہ بدل سکتے ہیں۔
+
+## مثالیں
+
+<strong>ان پٹ:</strong>
+
+<pre className="typedSample" lang="en" dir="ltr" translate="no">{"name: ZTools\ntools: 519\ncategories:\n  - text\n  - image\n  - data"}</pre>
+
+<strong>نتیجہ:</strong>
+
+<pre className="typedSample" lang="en" dir="ltr" translate="no">{"{\n  \"name\": \"ZTools\",\n  \"tools\": 519,\n  \"categories\": [\n    \"text\",\n    \"image\",\n    \"data\"\n  ]\n}"}</pre>
+
+---
+
+<p><strong>ان پٹ:</strong> <bdi lang="en" dir="ltr" translate="no">{"{ \"version\": 1, \"services\": { \"web\": { \"port\": 8080 } } }"}</bdi></p>
+
+<strong>نتیجہ:</strong>
+
+<pre className="typedSample" lang="en" dir="ltr" translate="no">{"version: 1\nservices:\n  web:\n    port: 8080"}</pre>
+
+## اکثر پوچھے جانے والے سوالات
+
+<details>
+<summary><strong>یہ ٹول YAML کا کون سا ورژن سنبھالتا ہے؟</strong></summary>
+
+ایک ملا جلا انداز جو سیٹنگز فائلوں کے لیے ٹھیک بیٹھتا ہے۔ بغیر کوٹس کے yes، ‏no، ‏on اور off لفظ ہی رہتے ہیں، جیسے YAML 1.2 میں؛ صرف true اور false ‏boolean بنتے ہیں۔ اعداد اور تاریخیں YAML 1.1 پر چلتی ہیں، اس لیے 010 کو octal عدد 8 اور 1:30 کو 90 پڑھا جاتا ہے۔ ایسی قدریں متن رکھنی ہوں تو کوٹس لگائیں۔
+
+</details>
+
+<details>
+<summary><strong>کیا YAML کے anchors اور aliases باقی رہتے ہیں؟</strong></summary>
+
+پڑھتے وقت ان کی جگہ اصل قدریں آ جاتی ہیں — JSON میں پوری پھیلی ہوئی ساخت ہوتی ہے۔ الٹی سمت میں YAML خود anchors نہیں بناتا؛ چاہییں تو بدلنے کے بعد ہاتھ سے لگا لیں۔
+
+</details>
+
+<details>
+<summary><strong>کئی سطروں کی اسٹرنگ کا کیا ہوتا ہے؟</strong></summary>
+
+‏Literal بلاک (`|`) نئی سطریں برقرار رکھتے ہیں؛ folded (`&gt;`) سطروں کو خالی جگہ سے جوڑ دیتے ہیں۔ دونوں `\\n` والی عام JSON اسٹرنگ بن جاتے ہیں۔
+
+</details>
+
+<details>
+<summary><strong>کمنٹس کا کیا ہوتا ہے؟</strong></summary>
+
+‏YAML کے کمنٹ پڑھتے وقت نکل جاتے ہیں — JSON میں کمنٹ ہوتے ہی نہیں۔ انہیں رکھنا ہو تو بدلے ہوئے JSON کے ساتھ اصل YAML بھی سنبھال کر رکھیں۔
+
+</details>
+
+<details>
+<summary><strong>کیا یہ YAML کے واضح قسم والے ٹیگ سمجھتا ہے؟</strong></summary>
+
+جی ہاں — `!!str`، ‏`!!int`، ‏`!!float`، ‏`!!bool`، ‏`!!null`، ‏`!!seq`، ‏`!!map` اور `!!timestamp` سب پہچانے جاتے ہیں۔ تاریخیں ‎2024-11-05T00:00:00.000Z‎ جیسے ISO متن میں نکلتی ہیں۔ JSON میں `!!set` اور `!!binary` کی کوئی شکل نہیں، اس لیے set فہرست بن جاتا ہے اور بائنری ڈیٹا Base64 متن ہی رہتا ہے۔
+
+</details>
+
+<details>
+<summary><strong>کیا یہ ایک فائل میں کئی YAML دستاویزات سنبھالتا ہے؟</strong></summary>
+
+جی ہاں۔ کئی دستاویزات والی YAML (`---` سے الگ) JSON ایرے بن جاتی ہے، ہر دستاویز ایک چیز۔
+
+</details>
+
+## مشورے
+
+- ‏YAML کا نحو جانچنے کے لیے اسے بدل کر دیکھیں — کامیابی سے بدل جانا درست ہونے کا پکا اشارہ ہے۔
+- ‏YAML 1.1 کے دوسرے پارسر اب بھی ”yes“ اور ”no“ کو `true` اور `false` بنا سکتے ہیں، حالانکہ یہ ٹول انہیں لفظ رکھتا ہے۔ جو فائلیں دوسرے پروگرام پڑھتے ہوں ان میں کوٹس لگائیں۔
+- ‏GitHub Actions کی خرابی ڈھونڈنی ہو تو workflow.yml کو JSON میں بدلیں، ہر job اور step اپنی پوری قدروں کے ساتھ نظر آئے گا۔
+- واپس YAML میں بدلتے وقت پڑھنے کی آسانی کے لیے بلاک انداز رکھیں، فلو صرف چھوٹی ایک سطری چیزوں کے لیے۔
+
+## ابھی آزمائیں
+
+ٹول استعمال کرنے کے لیے <strong>[https://ztools.zaions.com/ur/tools/yaml-to-json](https://ztools.zaions.com/ur/tools/yaml-to-json)</strong> پر ‏YAML سے JSON کھولیں۔
+
+[ٹول کھولیں ↗](https://ztools.zaions.com/ur/tools/yaml-to-json)
+
+---
+
+<small>آخری اپ ڈیٹ: 2026-12-27 · تحریر: ‏ZTools کی ٹیم · [اس صفحے میں GitHub پر ترمیم کریں](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/ur/docusaurus-plugin-content-docs/current/tools/data/yaml-to-json.mdx)</small>

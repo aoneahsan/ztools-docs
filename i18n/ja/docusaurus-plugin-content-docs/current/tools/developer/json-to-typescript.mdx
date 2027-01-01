@@ -1,0 +1,132 @@
+---
+id: json-to-typescript
+title: "JSON から TypeScript に変換 — インターフェースを 1 クリックで"
+description: "JSON オブジェクトから TypeScript のインターフェースを生成します。入れ子の型、省略可能なフィールド、配列、ユニオン型を見分けます。API のレスポンスを貼り付けるだけ。"
+sidebar_label: "JSON から TypeScript に変換"
+keywords:
+  - "json to typescript"
+  - "typescript interface generator"
+  - "json to ts"
+  - "generate typescript from json"
+  - "ts type generator"
+  - "json types"
+  - "free typescript generator"
+last_update:
+  date: 2026-12-26
+  author: "ZTools チーム"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# JSON から TypeScript に変換
+
+このツールは、JSON のサンプル（たいていは API のレスポンス）を調べ、それに合う TypeScript の `interface` 定義を書き出します。プリミティブ、配列、入れ子のオブジェクトに加え、並んだ例からユニオン型も自動で推論します。ZTools の JSON から TypeScript への変換は、深い入れ子の構造、省略可能なフィールド（配列の中で、あるオブジェクトにはあり、別のオブジェクトにはないキー）、ユニオン型（文字列のことも数値のこともある値）に対応しています。結果はそのまま `.ts` ファイルに入れられます。
+
+<ToolCTA href="https://ztools.zaions.com/json-to-typescript" toolName="JSON から TypeScript に変換" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"null の値はどう扱われますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"null のことがあるフィールドは T | null になります。いつも null のフィールドはただの null になるので、値の入ったサンプルを使ってください。\"}},{\"@type\":\"Question\",\"name\":\"配列の中のユニオン型は？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"同じ配列のオブジェクトは、1 つの型にまとめられます。[{type: \\\"a\\\", x: 1}, {type: \\\"b\\\", y: 2}] は、判別可能なユニオン型ではなく、type: string と、省略可能な x と y になります。必要なら手で書いてください。単純な値が混ざっている場合はユニオン型になり、[1, \\\"a\\\"] は (number | string)[] です。\"}},{\"@type\":\"Question\",\"name\":\"JSON Schema から直接、型を生成できますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"このツールはサンプルのデータから型を推論します。JSON Schema を入力にするなら、npm パッケージの json-schema-to-typescript を使ってください。\"}},{\"@type\":\"Question\",\"name\":\"日付は自動で見分けられますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"JSON に日付の型はなく、日付は文字列として現れるので、このツールでは string になります。JSON.parse の結果も文字列なので、Date は、コードで先に値を変換する場合にだけ使ってください。\"}},{\"@type\":\"Question\",\"name\":\"出力は `interface` と `type` のどちらですか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"標準は interface です（オブジェクトの形に向いていて、宣言のマージにも対応）。type がよければ、「出力の種類」を「型エイリアス」に切り替えてください。ルートが配列なら、いつも type になります。\"}},{\"@type\":\"Question\",\"name\":\"生成した型で、実行時の不一致はすべて見つかりますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"型は 1 つのサンプルから推論したものなので、サンプルにない例（違う形、予想外の null）は見つかりません。本番のコードでは、必ず入り口で zod や io-ts を使って検証してください。\"}}]}"}</script>
+</head>
+
+## 使いどころ
+
+### 外部 API との連携に型の安全性を加える
+
+TypeScript の SDK がない REST API を呼び出しているなら、レスポンスのサンプルを貼り付けてインターフェースを生成してください。コンパイラーもエディターもフィールドを理解し、`response: any` は要らなくなります。
+
+### テスト用の JSON ファイルから型を作る
+
+テスト用のデータが JSON ファイルなら、TypeScript のインターフェースに変換し、同じ型をテストと本番のコードの両方で読み込みます。
+
+### JavaScript のコードを TypeScript に移す
+
+少しずつ移行するときは、サンプルデータの形を TypeScript のインターフェースに変換し、型のなかった JS のコードに付けていきます。
+
+### 新しいメンバーのために、データの構造を文書にする
+
+データの形を説明する文書として、TypeScript のインターフェースほど正確なものはありません。サンプルから生成してドキュメントや型のモジュールに入れておけば、新しい開発者にも構造全体がひと目でわかります。
+
+## 仕組み
+
+1. <strong>入力欄に JSON のサンプルを貼り付ける</strong>：オブジェクト、配列、値 1 つだけでも構いません。有効な JSON である必要があり、そうでなければパーサーのメッセージが表示されます。構造を奥までたどり、入れ子の型もすべて推論します。
+2. <strong>名前を決める</strong>：「ルートの型名」を設定します（標準は `Root`）。入れ子の型にはキーをもとにした名前が付き（`address` → `Address`）、一覧の項目は単数形になります（`projects` → `Project`）。
+3. <strong>「インターフェース」か「型エイリアス」を選ぶ</strong>：出力は入力に合わせて更新されます。「詳細設定」では、`export` を外す、すべてのプロパティを省略可能や読み取り専用にする、といったことができます。入れ子の型は、それを使う型より前に書かれます。
+4. <strong>出力を確かめる</strong>：右側に型が表示されます。一部の項目にないフィールドには `?` が付き、値の種類が混ざっていれば `string | number` になります。
+5. <strong>コピーまたはダウンロード</strong>：プロジェクトに貼り付けるか、`types.ts` としてダウンロードします。
+
+## 例
+
+<p><strong>入力：</strong> <bdi lang="en" dir="ltr" translate="no">{"{ \"name\": \"Ahsan\", \"age\": 32, \"tags\": [\"admin\", \"user\"] }"}</bdi></p>
+
+<strong>出力：</strong>
+
+<pre className="typedSample" lang="en" dir="ltr" translate="no">{"export interface Root {\n  name: string;\n  age: number;\n  tags: string[];\n}"}</pre>
+
+---
+
+<p><strong>入力：</strong> <bdi lang="en" dir="ltr" translate="no">{"[{ \"id\": 1, \"label\": \"a\" }, { \"id\": 2, \"label\": \"b\", \"extra\": true }]"}</bdi></p>
+
+<strong>出力：</strong>
+
+<pre className="typedSample" lang="en" dir="ltr" translate="no">{"export interface RootItem {\n  id: number;\n  label: string;\n  extra?: boolean;\n}\n\nexport type Root = RootItem[];"}</pre>
+
+## よくある質問
+
+<details>
+<summary><strong>null の値はどう扱われますか？</strong></summary>
+
+null のことがあるフィールドは `T | null` になります。いつも null のフィールドはただの `null` になるので、値の入ったサンプルを使ってください。
+
+</details>
+
+<details>
+<summary><strong>配列の中のユニオン型は？</strong></summary>
+
+同じ配列のオブジェクトは、1 つの型にまとめられます。`[\{type: "a", x: 1\}, \{type: "b", y: 2\}]` は、判別可能なユニオン型ではなく、`type: string` と、省略可能な `x` と `y` になります。必要なら手で書いてください。単純な値が混ざっている場合はユニオン型になり、`[1, "a"]` は `(number | string)[]` です。
+
+</details>
+
+<details>
+<summary><strong>JSON Schema から直接、型を生成できますか？</strong></summary>
+
+このツールはサンプルのデータから型を推論します。JSON Schema を入力にするなら、npm パッケージの `json-schema-to-typescript` を使ってください。
+
+</details>
+
+<details>
+<summary><strong>日付は自動で見分けられますか？</strong></summary>
+
+JSON に日付の型はなく、日付は文字列として現れるので、このツールでは `string` になります。`JSON.parse` の結果も文字列なので、`Date` は、コードで先に値を変換する場合にだけ使ってください。
+
+</details>
+
+<details>
+<summary><strong>出力は `interface` と `type` のどちらですか？</strong></summary>
+
+標準は `interface` です（オブジェクトの形に向いていて、宣言のマージにも対応）。`type` がよければ、「出力の種類」を「型エイリアス」に切り替えてください。ルートが配列なら、いつも `type` になります。
+
+</details>
+
+<details>
+<summary><strong>生成した型で、実行時の不一致はすべて見つかりますか？</strong></summary>
+
+型は 1 つのサンプルから推論したものなので、サンプルにない例（違う形、予想外の null）は見つかりません。本番のコードでは、必ず入り口で `zod` や `io-ts` を使って検証してください。
+
+</details>
+
+## ヒント
+
+- 代表的なサンプルを使いましょう。違うレコードをいくつか入れた配列がいちばん向いています。一部にしかないフィールドが、省略可能になるからです。
+- 生成した後、JSON の `string` がもっと意味のある型を表しているところでは、`string` をブランド型やリテラルのユニオン型に置き換えましょう。
+- 実行時の検証には、生成した型を `zod` のスキーマと組み合わせてください。型だけでは、実行時の形の崩れた入力を防げません。
+- API が変わったら生成し直し、新しい出力と古い出力を比べて、互換性のない変更を見つけましょう。
+
+## 今すぐ試す
+
+<strong>[https://ztools.zaions.com/ja/json-to-typescript](https://ztools.zaions.com/ja/json-to-typescript)</strong>でJSON から TypeScript に変換を開いて使います。
+
+[ツールを開く ↗](https://ztools.zaions.com/ja/json-to-typescript)
+
+---
+
+<small>最終更新：2026-12-26 · 執筆：ZTools チーム · [このページを GitHub で編集](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/ja/docusaurus-plugin-content-docs/current/tools/developer/json-to-typescript.mdx)</small>

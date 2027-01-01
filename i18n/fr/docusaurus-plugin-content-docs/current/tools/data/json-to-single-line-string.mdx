@@ -1,0 +1,132 @@
+---
+id: json-to-single-line-string
+title: "JSON en chaîne sur une ligne : échapper et mettre entre guillemets"
+description: "Transformez un JSON de plusieurs lignes en une seule chaîne échappée pour du code, une variable d’environnement ou une config. Ou retrouvez le JSON à partir de la chaîne."
+sidebar_label: "JSON en chaîne sur une ligne"
+keywords:
+  - "json to single line"
+  - "json stringify online"
+  - "minify json one line"
+  - "json escape string"
+  - "json to env var"
+last_update:
+  date: 2026-12-26
+  author: "L’équipe ZTools"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# JSON en chaîne sur une ligne
+
+Mettre un JSON sur une ligne, c’est retirer les sauts de ligne et échapper les guillemets, pour que le résultat tienne dans une chaîne littérale JavaScript, une valeur de configuration ou le champ d’un autre document JSON. L’outil JSON en chaîne sur une ligne de ZTools vérifie le JSON, le minifie, l’entoure des guillemets que vous choisissez (doubles, simples ou accents graves) et n’échappe que ce qu’ils exigent. Il marche aussi dans l’autre sens : collez une chaîne échappée, vous retrouvez un JSON lisible.
+
+<ToolCTA href="https://ztools.zaions.com/json-to-single-line-string" toolName="JSON en chaîne sur une ligne" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"Quelle différence avec un minificateur JSON ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Un minificateur retire les blancs et s’arrête là. Cet outil échappe aussi le résultat et le met entre guillemets, pour qu’il tienne dans un autre code ou un autre document JSON. S’il vous faut seulement un JSON sur une ligne, prenez le Minificateur JSON.\"}},{\"@type\":\"Question\",\"name\":\"L’ordre des clés est-il gardé ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Oui, à une exception près : les clés qui sont des nombres entiers, comme \\\"10\\\" et \\\"2\\\", passent en tête par ordre croissant, car les objets JavaScript fonctionnent ainsi.\"}},{\"@type\":\"Question\",\"name\":\"Et les caractères Unicode ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Ils restent tels quels par défaut. Activez « Échapper les caractères non ASCII » si le système de destination abîme les accents ou les emojis ; é devient alors \\\\u00e9.\"}},{\"@type\":\"Question\",\"name\":\"Accepte-t-il 10 Mo de JSON ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Aucune limite n’est fixée. C’est votre appareil qui travaille : plusieurs mégaoctets peuvent ralentir les champs de texte.\"}},{\"@type\":\"Question\",\"name\":\"Le résultat est-il encore du JSON valide ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Avec des guillemets doubles, oui : c’est une seule chaîne JSON. Analysez-la une fois pour retrouver le texte de votre JSON, une seconde fois pour les données. Les versions à guillemets simples et à accents graves sont du JavaScript, pas du JSON.\"}},{\"@type\":\"Question\",\"name\":\"Les commentaires sont-ils retirés ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Le JSON strict n’a pas de commentaires : une entrée qui en contient ne passe pas l’analyse. Passez d’abord par un préprocesseur qui comprend JSON5 si nécessaire.\"}}]}"}</script>
+</head>
+
+## Cas d’utilisation
+
+### Placer du JSON dans un fichier .env
+
+Les applications « douze facteurs » mettent leur configuration dans des variables d’environnement. Un JSON de plusieurs lignes doit donc tenir sur une seule, et le shell oblige en général à échapper les guillemets.
+
+### Écrire une commande curl
+
+Choisissez les guillemets simples et collez le résultat après curl -d. La commande tient sur une ligne, plus facile à copier et à partager. Si vos données contiennent une apostrophe ou une barre oblique inverse, enregistrez plutôt le JSON dans un fichier et utilisez -d @file.json.
+
+### Insérer du JSON dans un scalaire YAML
+
+Une ligne entre guillemets est plus simple qu’un bloc de plusieurs lignes : config: '\{...\}'. Si le JSON contient une apostrophe, doublez-la, car YAML ne comprend pas \\' entre guillemets simples.
+
+### Coller dans une colonne SQL TEXT
+
+Pour stocker du JSON dans une colonne TEXT ou VARCHAR, une seule ligne convient mieux aux clients SQL qui affichent un enregistrement par ligne.
+
+## Comment ça marche
+
+1. <strong>Collez un JSON mis en forme</strong> : L’outil le vérifie avec JSON.parse, puis retire les espaces et les sauts de ligne hors des chaînes.
+2. <strong>Choisissez un sens</strong> : « JSON → chaîne » fabrique une chaîne échappée. « chaîne → JSON » refait d’une telle chaîne un JSON lisible.
+3. <strong>Choisissez les guillemets</strong> : Les doubles marchent en JSON et dans la plupart des langages. Les simples donnent plus court, car les guillemets doubles à l’intérieur n’ont pas besoin d’échappement. L’accent grave est fait pour les gabarits JavaScript. Désactivez « Mettre le résultat entre guillemets » pour n’avoir que l’intérieur.
+4. <strong>Copiez le résultat</strong> : En un clic. Vous obtenez la chaîne entière, prête à coller dans une variable d’environnement, une commande curl ou du code.
+
+## Exemples
+
+<strong>Saisie :</strong>
+
+<pre className="typedSample" lang="en" dir="ltr" translate="no">{"{\n  \"name\": \"Alice\",\n  \"tags\": [\"a\", \"b\"]\n}"}</pre>
+
+<p><strong>Résultat :</strong> <bdi lang="en" dir="ltr" translate="no">{"With single quotes: '{\"name\":\"Alice\",\"tags\":[\"a\",\"b\"]}'"}</bdi></p>
+
+---
+
+<p><strong>Saisie :</strong> <bdi lang="en" dir="ltr" translate="no">{"Same input, double quotes"}</bdi></p>
+
+<p><strong>Résultat :</strong> <bdi lang="en" dir="ltr" translate="no">{"\"{\\\"name\\\":\\\"Alice\\\",\\\"tags\\\":[\\\"a\\\",\\\"b\\\"]}\" — fits inside a JS string literal or a JSON string field."}</bdi></p>
+
+---
+
+<p><strong>Saisie :</strong> <bdi lang="en" dir="ltr" translate="no">{"For curl: --data \"{...}\""}</bdi></p>
+
+<p><strong>Résultat :</strong> <bdi lang="en" dir="ltr" translate="no">{"curl -X POST -d '{\"name\":\"Alice\",\"tags\":[\"a\",\"b\"]}' https://api.example.com — single quotes survive the shell unescaped."}</bdi></p>
+
+## Questions fréquentes
+
+<details>
+<summary><strong>Quelle différence avec un minificateur JSON ?</strong></summary>
+
+Un minificateur retire les blancs et s’arrête là. Cet outil échappe aussi le résultat et le met entre guillemets, pour qu’il tienne dans un autre code ou un autre document JSON. S’il vous faut seulement un JSON sur une ligne, prenez le Minificateur JSON.
+
+</details>
+
+<details>
+<summary><strong>L’ordre des clés est-il gardé ?</strong></summary>
+
+Oui, à une exception près : les clés qui sont des nombres entiers, comme "10" et "2", passent en tête par ordre croissant, car les objets JavaScript fonctionnent ainsi.
+
+</details>
+
+<details>
+<summary><strong>Et les caractères Unicode ?</strong></summary>
+
+Ils restent tels quels par défaut. Activez « Échapper les caractères non ASCII » si le système de destination abîme les accents ou les emojis ; é devient alors \\u00e9.
+
+</details>
+
+<details>
+<summary><strong>Accepte-t-il 10 Mo de JSON ?</strong></summary>
+
+Aucune limite n’est fixée. C’est votre appareil qui travaille : plusieurs mégaoctets peuvent ralentir les champs de texte.
+
+</details>
+
+<details>
+<summary><strong>Le résultat est-il encore du JSON valide ?</strong></summary>
+
+Avec des guillemets doubles, oui : c’est une seule chaîne JSON. Analysez-la une fois pour retrouver le texte de votre JSON, une seconde fois pour les données. Les versions à guillemets simples et à accents graves sont du JavaScript, pas du JSON.
+
+</details>
+
+<details>
+<summary><strong>Les commentaires sont-ils retirés ?</strong></summary>
+
+Le JSON strict n’a pas de commentaires : une entrée qui en contient ne passe pas l’analyse. Passez d’abord par un préprocesseur qui comprend JSON5 si nécessaire.
+
+</details>
+
+## Astuces
+
+- Pour une variable d’environnement, encodez plutôt un très gros JSON en base64 : illisible, mais sans souci d’échappement.
+- Dans une commande shell, préférez les guillemets simples (') aux doubles (") : le shell n’interprète rien de ce qu’ils entourent.
+- Dans Postman, collez le JSON tel quel dans le corps brut. Une seule ligne ne sert que pour les variables d’environnement, les arguments de commande et les chaînes littérales.
+
+## Essayer maintenant
+
+Ouvrez JSON en chaîne sur une ligne sur <strong>[https://ztools.zaions.com/fr/json-to-single-line-string](https://ztools.zaions.com/fr/json-to-single-line-string)</strong> pour utiliser l’outil.
+
+[Ouvrir l’outil ↗](https://ztools.zaions.com/fr/json-to-single-line-string)
+
+---
+
+<small>Dernière mise à jour : 2026-12-26 · Auteur : L’équipe ZTools · [Modifier cette page sur GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/fr/docusaurus-plugin-content-docs/current/tools/data/json-to-single-line-string.mdx)</small>

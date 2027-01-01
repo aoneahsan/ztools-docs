@@ -1,0 +1,130 @@
+---
+id: cron-expression
+title: "Cron 表达式生成器：编写、解读、预览运行时间"
+description: "可视化编写 cron 表达式，或把现有表达式解读为通俗文字。以你的时区和 UTC 显示接下来的 5 次运行时间。适用于 5 字段 cron。"
+sidebar_label: "Cron 表达式生成器"
+keywords:
+  - "cron expression"
+  - "cron generator"
+  - "cron builder"
+  - "cron decoder"
+  - "cron tester"
+  - "crontab generator"
+  - "kubernetes cron"
+  - "github actions cron"
+  - "free cron tool"
+last_update:
+  date: 2026-12-27
+  author: "ZTools 团队"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# Cron 表达式生成器
+
+Cron 表达式是由 5 个字段组成的字符串，用来定义 unix `cron`、Kubernetes CronJob、GitHub Actions 和许多其他调度程序的周期计划。ZTools Cron 表达式工具可以用可视化字段编辑（分钟、小时、日、月、星期）生成表达式，把现有表达式变成通俗文字（“上午9:00，限星期一至星期五。”），并以你的本地时区显示接下来的 5 次运行时间，每次下方附上 UTC。它能读取标准的 5 字段语法（Linux cron、Kubernetes）、MON 或 JAN 之类的名称、表示每月最后一天的 `L`，以及 @daily 和 @hourly 等简写。它不能读取带秒或年字段的格式（Quartz、Spring、AWS EventBridge）。
+
+<ToolCTA href="https://ztools.zaions.com/cron-expression" toolName="Cron 表达式生成器" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"5 字段和 6 字段 cron 有什么区别？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"5 字段是经典的 Linux/POSIX 格式：分钟、小时、日、月、星期。Quartz 和 Spring 在前面加了秒字段，Quartz 还允许在末尾加年。AWS EventBridge 有六个字段，因为它加的是年，而不是秒。这个工具读取 5 字段格式。\"}},{\"@type\":\"Question\",\"name\":\"怎样让作业每 15 分钟运行一次？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"使用 */15 * * * *。*/N 语法表示该字段“每 N 个单位”。等同于 0,15,30,45 * * * *。\"}},{\"@type\":\"Question\",\"name\":\"“@daily”是什么意思？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"“0 0 * * *”的简写，每天零点运行一次。其他简写有 @hourly、@weekly、@monthly 和 @yearly，这个工具也能读取。@reboot 在启动时运行一次，所以没有运行时间可显示。\"}},{\"@type\":\"Question\",\"name\":\"为什么我的 cron 作业没有在预期的时间运行？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"常见原因：cron 守护进程的时区与你以为的不同（请设置 CRON_TZ 或使用 UTC）；没有载入用户的 shell 环境（请使用完整路径）；表达式有笔误。粘贴到这里就能排除笔误。\"}},{\"@type\":\"Question\",\"name\":\"怎样只在每月最后一天运行作业？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"标准 cron 不支持“最后一天”。请使用 0 0 28-31 * *，并在脚本中加上判断 [ \\\"$(date +\\\\%d -d tomorrow)\\\" = \\\"01\\\" ]。Quartz 和其他一些调度程序用 L 表示最后一天（在这个工具中写作 0 0 L * *）。\"}},{\"@type\":\"Question\",\"name\":\"日和星期有什么区别？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"日是 1-31；星期是 0-6（星期日=0）或 1-7，视具体实现而定。两者都指定时，经典 cron 按“或”处理（满足任意一个就运行）。\"}}]}"}</script>
+</head>
+
+## 适用场景
+
+### 安排 Kubernetes CronJob
+
+需要一个每周日 03:00 UTC 运行的作业？用可视化字段编辑选好时间，复制得到的 `0 3 * * 0`，粘贴到 CronJob 的 `schedule:` 字段。预览按你自己的时区解读计划，而 CronJob 使用集群的时区，除非你设置了 `timeZone`。所以请把每次运行的第一行当作集群的时钟时间。
+
+### 设置 GitHub Actions 定时工作流
+
+GitHub Actions 在 `schedule.cron` 中使用标准的 5 字段 cron。编写表达式，核对通俗说明，再粘贴到工作流文件。GitHub 按 UTC 运行计划。要在本地某个钟点运行，请按自己的时间编写，查看运行时间下方的 UTC 时间，再把那个小时写进工作流。
+
+### 解读接手来的 cron 表达式
+
+你接手了一台服务器，crontab 里写着 `*/15 9-17 * * 1-5`。粘贴到这里，工具会说明“9 至 17 点的第 0、15、30 和 45 分钟，限星期一至星期五。”，并列出接下来的运行时间，你就能看到当天最后一次在 17:45。
+
+### 检查在月末最后一天运行的作业
+
+选择“每月最后一天”预设，得到 `0 0 L * *`，再看接下来的运行时间：12 月 31 日、1 月 31 日，然后是 2 月 28 日。使用前请确认你的调度程序认识 `L`，因为普通的 Linux cron 不认识。
+
+## 工作原理
+
+1. <strong>从预设或自己的表达式开始</strong>：点击“工作日 · 上午 9 点”之类的预设，或输入 5 字段表达式。页面打开时是 `0 9 * * 1-5`。
+2. <strong>或在可视化编辑中设置每个字段</strong>：打开“可视化字段编辑”，分钟、小时、日、月和星期各有一个下拉列表。它与你输入的内容保持同步，列表中没有的值会显示为“自定义”。
+3. <strong>查看实时更新的通俗说明</strong>：表达式每次改动，说明都会更新：“上午9:00，限星期一至星期五。”如果有错，你会看到是哪个字段，以及原因。
+4. <strong>检查接下来的 5 次运行时间</strong>：时间按你浏览器的时区计算，时区名称写在列表下方；除非你自己的时间就是 UTC，否则每次运行下方都会标出同一时刻的 UTC。如果计划永远不会触发，例如 2 月 30 日，工具会告诉你。
+5. <strong>复制表达式</strong>：把它复制到调度程序的配置中。你也可以复制摘要，或连同运行时间一起下载为文本文件。
+
+## 示例
+
+<p><strong>输入：</strong> <bdi lang="en" dir="ltr" translate="no">{"Build: every weekday at 9:00 AM"}</bdi></p>
+
+<p><strong>输出：</strong> <bdi lang="en" dir="ltr" translate="no">{"0 9 * * 1-5"}</bdi></p>
+
+---
+
+<p><strong>输入：</strong> <bdi lang="en" dir="ltr" translate="no">{"Decode: */15 9-17 * * 1-5"}</bdi></p>
+
+<p><strong>输出：</strong> <bdi lang="en" dir="ltr" translate="no">{"At minute 0, 15, 30, and 45 past hour 9 through 17, on Monday through Friday."}</bdi></p>
+
+## 常见问题
+
+<details>
+<summary><strong>5 字段和 6 字段 cron 有什么区别？</strong></summary>
+
+5 字段是经典的 Linux/POSIX 格式：分钟、小时、日、月、星期。Quartz 和 Spring 在前面加了秒字段，Quartz 还允许在末尾加年。AWS EventBridge 有六个字段，因为它加的是年，而不是秒。这个工具读取 5 字段格式。
+
+</details>
+
+<details>
+<summary><strong>怎样让作业每 15 分钟运行一次？</strong></summary>
+
+使用 `*/15 * * * *`。`*/N` 语法表示该字段“每 N 个单位”。等同于 `0,15,30,45 * * * *`。
+
+</details>
+
+<details>
+<summary><strong>“@daily”是什么意思？</strong></summary>
+
+“0 0 * * *”的简写，每天零点运行一次。其他简写有 @hourly、@weekly、@monthly 和 @yearly，这个工具也能读取。@reboot 在启动时运行一次，所以没有运行时间可显示。
+
+</details>
+
+<details>
+<summary><strong>为什么我的 cron 作业没有在预期的时间运行？</strong></summary>
+
+常见原因：cron 守护进程的时区与你以为的不同（请设置 `CRON_TZ` 或使用 UTC）；没有载入用户的 shell 环境（请使用完整路径）；表达式有笔误。粘贴到这里就能排除笔误。
+
+</details>
+
+<details>
+<summary><strong>怎样只在每月最后一天运行作业？</strong></summary>
+
+标准 cron 不支持“最后一天”。请使用 `0 0 28-31 * *`，并在脚本中加上判断 `[ "$(date +\\%d -d tomorrow)" = "01" ]`。Quartz 和其他一些调度程序用 `L` 表示最后一天（在这个工具中写作 `0 0 L * *`）。
+
+</details>
+
+<details>
+<summary><strong>日和星期有什么区别？</strong></summary>
+
+日是 1-31；星期是 0-6（星期日=0）或 1-7，视具体实现而定。两者都指定时，经典 cron 按“或”处理（满足任意一个就运行）。
+
+</details>
+
+## 技巧
+
+- 每次都预览接下来的运行时间，在笔误让你错过夜间作业之前就能发现。
+- 生产环境请用 UTC，避免夏令时带来意外；并在 cron 那一行旁边用注释写明时区。
+- 不要把许多作业都安排在第 0 分钟。把负载分散到整个小时，减少扎堆启动造成的 CPU 峰值。
+- 复杂的计划（每月第 2 个星期二）请用 Airflow 或 Temporal 这类真正的调度程序，cron 适合简单的情况。
+
+## 立即试用
+
+前往 <strong>[https://ztools.zaions.com/zh-Hans/cron-expression](https://ztools.zaions.com/zh-Hans/cron-expression)</strong> 打开并使用“Cron 表达式生成器”。
+
+[打开工具 ↗](https://ztools.zaions.com/zh-Hans/cron-expression)
+
+---
+
+<small>最近更新：2026-12-27 · 作者：ZTools 团队 · [在 GitHub 上编辑此页](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/zh-Hans/docusaurus-plugin-content-docs/current/tools/generator/cron-expression.mdx)</small>

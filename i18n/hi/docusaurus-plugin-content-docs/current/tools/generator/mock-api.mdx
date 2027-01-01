@@ -1,0 +1,131 @@
+---
+id: mock-api
+title: "Mock API डेटा जनरेटर — REST रिस्पॉन्स के लिए नकली JSON"
+description: "REST रिस्पॉन्स के लिए नकली JSON: व्यक्ति, यूज़र, प्रोडक्ट, कंपनियाँ या लेन-देन चुनें, 100 रिकॉर्ड तक लें और JSON कॉपी करें। सब आपके ब्राउज़र में।"
+sidebar_label: "Mock API डेटा जनरेटर"
+keywords:
+  - "mock api generator"
+  - "fake api data online"
+  - "json mock data"
+  - "mock json response"
+  - "msw mock generator"
+last_update:
+  date: 2026-12-27
+  author: "ZTools टीम"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# Mock API डेटा जनरेटर
+
+Mock API एक नकली सर्वर होता है, जो असली बैकएंड बनने तक तैयार JSON लौटाता है, ताकि फ़्रंटएंड का काम जल्दी शुरू हो सके। ZTools का Mock API डेटा जनरेटर सर्वर नहीं, JSON बनाता है। पाँच में से एक प्रकार चुनें (व्यक्ति, यूज़र खाता, प्रोडक्ट, कंपनी या लेन-देन), 1 से 100 रिकॉर्ड लें, और ऑब्जेक्ट का एक ऐरे मिलता है, जिसमें Faker लाइब्रेरी के असली जैसे मान होते हैं: नाम, ईमेल, कीमतें, तारीख़ें, UUID, पते। इसे service worker, msw हैंडलर, json-server की फ़ाइल या टेस्ट फ़िक्स्चर में पेस्ट करें। CSV और SQL INSERT का आउटपुट भी है।
+
+<ToolCTA href="https://ztools.zaions.com/dummy-data" toolName="Mock API डेटा जनरेटर" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"यह नकली सर्वर है या सिर्फ़ जनरेटर?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"जनरेटर। आपको JSON दस्तावेज़ मिलता है। HTTP पर देना हो, तो उसे msw (ब्राउज़र में), json-server (Node) या Mockoon में डालें।\"}},{\"@type\":\"Question\",\"name\":\"डेटा कितना असली लगता है?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"स्क्रीन या डेमो के लिए काफ़ी। नाम, सड़क के पते और फ़ोन नंबर अमेरिकी अंग्रेज़ी के ढंग से बनते हैं, पर राज्य, ZIP और देश अलग-अलग चुने जाते हैं, इसलिए जॉर्जिया का पता ग्वाडेलूप पर ख़त्म हो सकता है।\"}},{\"@type\":\"Question\",\"name\":\"क्या सीड से वही डेटा दोबारा बन सकता है?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"हाँ। उन्नत सेटिंग में सीड की जगह कोई संख्या लिखें। तारीख़ें भी बँधी रहती हैं: सीड होने पर वे 1 जनवरी 2020 से गिनी जाती हैं, इसलिए अगले महीने भी फ़ाइल हूबहू वही बनती है।\"}},{\"@type\":\"Question\",\"name\":\"क्या GraphQL चलता है?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"आउटपुट सादा JSON है। इसे GraphQL resolver से लौटाया जा सकता है, पर अपने स्कीमा से नकली डेटा बनाने के लिए @graphql-tools/mock जैसा टूल लें।\"}},{\"@type\":\"Question\",\"name\":\"निजता?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"हाँ। रिकॉर्ड आपके ब्राउज़र में बनते हैं, न अपलोड होते हैं, न सहेजे जाते हैं।\"}},{\"@type\":\"Question\",\"name\":\"क्या इसमें Faker.js है?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"हाँ, @faker-js/faker। बाद में अपने फ़ील्ड चाहिए हों, तो अपने कोड में यही फ़ंक्शन चलाएँ, जैसे faker.person.firstName() या faker.commerce.productName()।\"}}]}"}</script>
+</head>
+
+## कहाँ काम आता है
+
+### बैकएंड तैयार होने से पहले फ़्रंटएंड
+
+बैकएंड आने में दो हफ़्ते हैं। यूज़र खातों या प्रोडक्ट की सूची बनाएँ, msw हैंडलर से लौटाएँ और उसी पर स्क्रीन बनाएँ। कुंजियों के नाम अपने अनुबंध के हिसाब से बदल लें।
+
+### Storybook के फ़िक्स्चर
+
+हर स्टोरी को नमूने के props चाहिए। तय सीड से 20 प्रोडक्ट बनाएँ, फ़ाइल सहेजें, और हर स्टोरी में वही सूची दिखती है, बिना किसी के लिखे।
+
+### यूनिट टेस्ट का डेटा
+
+टेस्ट को ऐसा डेटा चाहिए जो बदले नहीं। एक बार बनाएँ, JSON फ़िक्स्चर में सहेजें, हर जगह import करें।
+
+### डेमो और बिक्री की प्रेज़ेंटेशन
+
+लाइव डेमो में भरी हुई स्क्रीन चाहिए। नकली डेटा उसे भर देता है, और कोई असली ग्राहक नहीं दिखता।
+
+## यह कैसे काम करता है
+
+1. <strong>डेटा का प्रकार चुनें</strong> — व्यक्ति, यूज़र खाता, प्रोडक्ट, कंपनी या लेन-देन। हर एक के फ़ील्ड "बनाएँ" वाले बटन के नीचे लिखे होते हैं। वे तय हैं; अपने फ़ील्ड नहीं जोड़े जा सकते।
+2. <strong>ज़रूरत हो, तो सीड रखें</strong> — उन्नत सेटिंग में 42 जैसी कोई संख्या लिखें। वही सीड, प्रकार और गिनती हर बार वही डेटा देते हैं। हर बार नया डेटा चाहिए, तो ख़ाली छोड़ दें।
+3. <strong>गिनती तय करें</strong> — 1 से 100 रिकॉर्ड। नतीजा हमेशा ऑब्जेक्ट का ऐरे होता है, एक ही रिकॉर्ड हो तब भी।
+4. <strong>JSON कॉपी करें</strong> — नतीजा कॉपी करें या .json फ़ाइल के रूप में डाउनलोड करें। उन्नत सेटिंग का "JSON मिनिफ़ाई करें" उसे एक लाइन में कर देता है।
+
+## उदाहरण
+
+<p><strong>इनपुट:</strong> <bdi lang="en" dir="ltr" translate="no">{"Person, 1 record, seed 42, JSON"}</bdi></p>
+
+<p><strong>आउटपुट:</strong> <bdi lang="en" dir="ltr" translate="no">{"[{ \"id\": \"0d9b0fd3-…\", \"firstName\": \"Nikita\", \"lastName\": \"Crist\", \"email\": \"Nikita_Crist44@example.com\", \"phone\": \"292.735.5197 x98590\", … }], then avatar, birthDate and an address object"}</bdi></p>
+
+---
+
+<p><strong>इनपुट:</strong> <bdi lang="en" dir="ltr" translate="no">{"Nested data in a person or company"}</bdi></p>
+
+<p><strong>आउटपुट:</strong> <bdi lang="en" dir="ltr" translate="no">{"The address is an object of its own: \"address\": { \"street\": \"83251 Beech Road\", \"city\": \"Salem\", \"state\": \"Georgia\", \"zipCode\": \"87770\", \"country\": \"Guadeloupe\" }. The other three types are flat."}</bdi></p>
+
+---
+
+<p><strong>इनपुट:</strong> <bdi lang="en" dir="ltr" translate="no">{"Record IDs"}</bdi></p>
+
+<p><strong>आउटपुट:</strong> <bdi lang="en" dir="ltr" translate="no">{"Every record gets a UUID, such as 5fb9220d-9b0f-4d32-a248-6492457c3890. There are no 1, 2, 3 IDs; number the rows yourself if a test needs them."}</bdi></p>
+
+## अक्सर पूछे जाने वाले सवाल
+
+<details>
+<summary><strong>यह नकली सर्वर है या सिर्फ़ जनरेटर?</strong></summary>
+
+जनरेटर। आपको JSON दस्तावेज़ मिलता है। HTTP पर देना हो, तो उसे msw (ब्राउज़र में), json-server (Node) या Mockoon में डालें।
+
+</details>
+
+<details>
+<summary><strong>डेटा कितना असली लगता है?</strong></summary>
+
+स्क्रीन या डेमो के लिए काफ़ी। नाम, सड़क के पते और फ़ोन नंबर अमेरिकी अंग्रेज़ी के ढंग से बनते हैं, पर राज्य, ZIP और देश अलग-अलग चुने जाते हैं, इसलिए जॉर्जिया का पता ग्वाडेलूप पर ख़त्म हो सकता है।
+
+</details>
+
+<details>
+<summary><strong>क्या सीड से वही डेटा दोबारा बन सकता है?</strong></summary>
+
+हाँ। उन्नत सेटिंग में सीड की जगह कोई संख्या लिखें। तारीख़ें भी बँधी रहती हैं: सीड होने पर वे 1 जनवरी 2020 से गिनी जाती हैं, इसलिए अगले महीने भी फ़ाइल हूबहू वही बनती है।
+
+</details>
+
+<details>
+<summary><strong>क्या GraphQL चलता है?</strong></summary>
+
+आउटपुट सादा JSON है। इसे GraphQL resolver से लौटाया जा सकता है, पर अपने स्कीमा से नकली डेटा बनाने के लिए @graphql-tools/mock जैसा टूल लें।
+
+</details>
+
+<details>
+<summary><strong>निजता?</strong></summary>
+
+हाँ। रिकॉर्ड आपके ब्राउज़र में बनते हैं, न अपलोड होते हैं, न सहेजे जाते हैं।
+
+</details>
+
+<details>
+<summary><strong>क्या इसमें Faker.js है?</strong></summary>
+
+हाँ, @faker-js/faker। बाद में अपने फ़ील्ड चाहिए हों, तो अपने कोड में यही फ़ंक्शन चलाएँ, जैसे faker.person.firstName() या faker.commerce.productName()।
+
+</details>
+
+## सुझाव
+
+- सीड को फ़िक्स्चर के साथ लिखकर रखें। तब टीम का कोई भी वही फ़ाइल फिर से बना सकता है।
+- हर ईमेल example.com, example.org या example.net पर ख़त्म होता है। ये डोमेन नमूनों के लिए रखे गए हैं, इसलिए टेस्ट से किसी असली इंसान को मेल नहीं जा सकता।
+- आपके प्रोडक्ट के यूज़र अमेरिका से बाहर भी हों, तो स्क्रीनशॉट के लिए कुछ नाम हाथ से बदल लें। सारे नाम अंग्रेज़ी सूची से आते हैं।
+- फ़्रंटएंड बनाते समय इसे msw (Mock Service Worker) के साथ चलाएँ, तो Node सर्वर खड़ा किए बिना नकली जवाब मिलते हैं।
+
+## अभी आज़माएँ
+
+टूल इस्तेमाल करने के लिए "Mock API डेटा जनरेटर" को <strong>[https://ztools.zaions.com/hi/dummy-data](https://ztools.zaions.com/hi/dummy-data)</strong> पर खोलें।
+
+[टूल खोलें ↗](https://ztools.zaions.com/hi/dummy-data)
+
+---
+
+<small>पिछला अपडेट: 2026-12-27 · लेखक: ZTools टीम · [इस पेज को GitHub पर बदलें](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/hi/docusaurus-plugin-content-docs/current/tools/generator/mock-api.mdx)</small>

@@ -1,0 +1,127 @@
+---
+id: line-counter
+title: "Compteur de lignes : comptez les lignes d’un texte, d’un code"
+description: "Comptez les lignes d’un texte, d’un code ou d’un document. Lignes vides et non vides, total des caractères et des mots. Fins de ligne Windows et Unix lues."
+sidebar_label: "Compteur de lignes"
+keywords:
+  - "line counter"
+  - "count lines of text"
+  - "count lines of code"
+  - "loc counter"
+  - "line count online"
+  - "free line counter tool"
+last_update:
+  date: 2026-12-26
+  author: "L’équipe ZTools"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# Compteur de lignes
+
+Un compteur de lignes donne le nombre de lignes d’un texte collé (total, lignes non vides, lignes qui ont un vrai contenu) ; c’est utile pour mesurer des fichiers source, analyser des journaux, contrôler des jeux de données et valider des formulaires. Le Compteur de lignes de ZTools accepte un collage de n’importe quelle taille, reconnaît sans réglage les fins de ligne Unix (LF), Windows (CRLF) et Mac classique (CR), distingue les lignes vides (seulement des blancs) des autres et affiche d’autres statistiques (nombre de caractères, nombre de mots, longueur de la plus longue ligne) pour donner la mesure complète sur un seul écran.
+
+<ToolCTA href="https://ztools.zaions.com/line-numbers" toolName="Compteur de lignes" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"Le compteur de lignes ignore-t-il le saut de ligne final ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Oui, par défaut : « Hello\\\\n » compte pour 1 ligne. Activez « Saut de ligne final » sous « Options de comptage », et il compte pour 2, comme un éditeur montre une dernière ligne vide.\"}},{\"@type\":\"Question\",\"name\":\"Comment les différentes fins de ligne sont-elles gérées ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"LF (\\\\n) sous Unix/Mac, CRLF (\\\\r\\\\n) sous Windows, CR (\\\\r) sous Mac classique. Les trois sont reconnues ; les mélanger ne fait rien compter deux fois.\"}},{\"@type\":\"Question\",\"name\":\"Qu’est-ce qui compte comme une ligne vide ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Une ligne qui ne contient rien, ou seulement des blancs (espaces, tabulations). À régler au besoin : vraiment vide (zéro caractère) ou seulement des blancs.\"}},{\"@type\":\"Question\",\"name\":\"En quoi est-ce différent de `wc -l` ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"wc -l compte les caractères de saut de ligne ; un fichier sans saut de ligne final affiche donc une ligne de moins que prévu. Ce compteur compte aussi cette dernière ligne.\"}},{\"@type\":\"Question\",\"name\":\"Peut-il compter des motifs précis par ligne ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Pas ici. Dans l’outil Rechercher et remplacer, activez « Utiliser une regex » et Multiligne, puis cherchez ^.*ERROR.*$ : le nombre de correspondances est le nombre de lignes qui contiennent ERROR.\"}}]}"}</script>
+</head>
+
+## Cas d’utilisation
+
+### Compter les lignes de code (LOC) d’un projet
+
+Collez un fichier source ou une fonction et voyez combien de lignes il compte, avec un compte séparé pour les lignes « physiques » et les lignes « non vides ». Utile pour les revues de code et le suivi de la complexité.
+
+### Mesurer un journal ou une trace d’appels
+
+Collez un journal de serveur. Le compteur montre si vous avez affaire à 50 000 lignes ou à 500 000. Pratique avant de le passer à un analyseur.
+
+### Nombre de lignes d’un jeu de données avant l’import
+
+Un CSV collé : 10 247 lignes. Retirez-en 1 pour l’en-tête → 10 246 lignes de données. De quoi confirmer que le fichier correspond à ce qu’annonçait le système source.
+
+### Vérifier les règles d’un formulaire
+
+Un formulaire accepte 100 lignes max. Collez une saisie candidate, comptez les lignes et décidez s’il faut couper avant de l’envoyer. Cela évite un aller-retour avec le formulaire.
+
+## Comment ça marche
+
+1. <strong>Collez le texte</strong> : Les comptes se mettent à jour pendant la saisie. Les fins de ligne (LF, CRLF, CR) sont uniformisées en interne pour un compte cohérent.
+2. <strong>Fixez les règles de comptage</strong> : Sous « Options de comptage », choisissez ce qu’est une ligne vide (seulement des blancs, ou vraiment vide) et si un saut de ligne tout à la fin ajoute une ligne.
+3. <strong>Lisez toutes les statistiques d’un coup</strong> : Total, lignes non vides et vides, mots, caractères, caractères sans espaces, ligne la plus longue et longueur moyenne. Copiez les statistiques ou téléchargez-les sous le nom line-count.txt.
+4. <strong>Regardez la ligne la plus longue et la plus courte</strong> : Les deux sont affichées sous les statistiques, avec leur longueur. Utile pour repérer les lignes démesurées dans du code source.
+
+## Exemples
+
+<strong>Saisie :</strong>
+
+<pre className="typedSample" lang="en" dir="ltr" translate="no">{"Hello\n\nWorld\n"}</pre>
+
+<p><strong>Résultat :</strong> <bdi lang="en" dir="ltr" translate="no">{"3 total lines | 2 non-blank | 1 blank | longest: 5 characters"}</bdi></p>
+
+---
+
+<p><strong>Saisie :</strong> <bdi lang="en" dir="ltr" translate="no">{"5,000-line CSV"}</bdi></p>
+
+<p><strong>Résultat :</strong> <bdi lang="en" dir="ltr" translate="no">{"5,000 total | 5,000 non-blank | 0 blank. Take off the header row yourself: 4,999 data rows"}</bdi></p>
+
+---
+
+<p><strong>Saisie :</strong> <bdi lang="en" dir="ltr" translate="no">{"Code with comments and blank separators"}</bdi></p>
+
+<p><strong>Résultat :</strong> <bdi lang="en" dir="ltr" translate="no">{"120 total | 95 non-blank | 25 blank | longest: 87 chars"}</bdi></p>
+
+## Questions fréquentes
+
+<details>
+<summary><strong>Le compteur de lignes ignore-t-il le saut de ligne final ?</strong></summary>
+
+Oui, par défaut : « Hello\\n » compte pour 1 ligne. Activez « Saut de ligne final » sous « Options de comptage », et il compte pour 2, comme un éditeur montre une dernière ligne vide.
+
+</details>
+
+<details>
+<summary><strong>Comment les différentes fins de ligne sont-elles gérées ?</strong></summary>
+
+LF (\\n) sous Unix/Mac, CRLF (\\r\\n) sous Windows, CR (\\r) sous Mac classique. Les trois sont reconnues ; les mélanger ne fait rien compter deux fois.
+
+</details>
+
+<details>
+<summary><strong>Qu’est-ce qui compte comme une ligne vide ?</strong></summary>
+
+Une ligne qui ne contient rien, ou seulement des blancs (espaces, tabulations). À régler au besoin : vraiment vide (zéro caractère) ou seulement des blancs.
+
+</details>
+
+<details>
+<summary><strong>En quoi est-ce différent de `wc -l` ?</strong></summary>
+
+`wc -l` compte les caractères de saut de ligne ; un fichier sans saut de ligne final affiche donc une ligne de moins que prévu. Ce compteur compte aussi cette dernière ligne.
+
+</details>
+
+<details>
+<summary><strong>Peut-il compter des motifs précis par ligne ?</strong></summary>
+
+Pas ici. Dans l’outil Rechercher et remplacer, activez « Utiliser une regex » et Multiligne, puis cherchez ^.*ERROR.*$ : le nombre de correspondances est le nombre de lignes qui contiennent ERROR.
+
+</details>
+
+## Astuces
+
+- Le compteur ne reconnaît pas les commentaires. Pour un chiffre « ni vides ni commentaires », retirez les commentaires avant de coller.
+- Quand vous importez un CSV, retirez toujours la ligne d’en-tête pour avoir le vrai nombre de lignes de données.
+- Des fins de ligne mélangées (fichiers Windows modifiés sous Linux) créent souvent des lignes vides fantômes ; le compteur les uniformise.
+- Pour numéroter les lignes, ouvrez « Ajouter ou retirer des numéros de ligne » sous les statistiques : choisissez le numéro de départ, le séparateur et les zéros de remplissage. L’outil peut aussi retirer des numéros déjà présents.
+
+## Essayer maintenant
+
+Ouvrez Compteur de lignes sur <strong>[https://ztools.zaions.com/fr/line-numbers](https://ztools.zaions.com/fr/line-numbers)</strong> pour utiliser l’outil.
+
+[Ouvrir l’outil ↗](https://ztools.zaions.com/fr/line-numbers)
+
+---
+
+<small>Dernière mise à jour : 2026-12-26 · Auteur : L’équipe ZTools · [Modifier cette page sur GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/fr/docusaurus-plugin-content-docs/current/tools/text/line-counter.mdx)</small>

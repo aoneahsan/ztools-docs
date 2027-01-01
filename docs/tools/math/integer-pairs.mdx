@@ -1,7 +1,7 @@
 ---
 id: integer-pairs
 title: "Generate Integer Pairs — Cartesian, Range, Free"
-description: "Generate all (i, j) integer pairs in a range. Cartesian product, ordered, distinct. Keep only pairs you need, such as i < j or a fixed sum, and copy them out."
+description: "Find every pair of integers that adds up to a target, or list all (a, b) pairs from two ranges. Unique or ordered pairs, ready to copy or download as text."
 sidebar_label: "Generate Integer Pairs"
 keywords:
   - "integer pair generator"
@@ -10,15 +10,15 @@ keywords:
   - "enumerate i j pairs"
   - "integer combinations"
 last_update:
-  date: 2026-05-06
-  author: The ZTools team
+  date: 2026-12-26
+  author: "The ZTools team"
 ---
 
 import ToolCTA from '@site/src/components/ToolCTA';
 
 # Generate Integer Pairs
 
-Generating integer pairs produces tuples (i, j) where i and j range over integers — useful for grid coordinates, test-case enumeration, combinatorial problems, and data-fixture generation. The ZTools Integer Pairs tool builds the Cartesian product i × j over user-defined ranges, with optional filters (i &lt; j, i + j = constant, distinct, etc.). Output as JSON array of pairs, CSV, or human-readable list. Lazy evaluation handles large ranges without blowing browser memory.
+The Integer Pairs tool does two jobs. Target sum finds every pair of whole numbers in a range that adds up to a number you give, such as all the ways to make 10. Range pairs takes two ranges and lists every combination of one number from each, which mathematicians call the Cartesian product. Both help with grid coordinates, test cases, puzzles and number work in class. The result can be written as (a, b), a + b = c, CSV or plain text with a space. It shows up to 10,000 pairs, and it runs in your browser.
 
 <ToolCTA href="https://ztools.zaions.com/integer-pairs" toolName="Generate Integer Pairs" kind="browser" />
 
@@ -26,95 +26,95 @@ Generating integer pairs produces tuples (i, j) where i and j range over integer
 
 ### Generate grid coordinates
 
-5×5 grid: pairs (0,0), (0,1), ..., (4,4) — 25 cells. Useful for board games, simulation seeds, image processing.
+For a 5×5 grid, set both ranges to 0–4 in Range pairs. You get (0, 0), (0, 1) and so on to (4, 4): 25 cells for a board game or a drawing exercise.
 
 ### Test-case enumeration
 
-Test a function f(a, b) for all pairs in [−5, 5] × [−5, 5]. 121 cases. Generator outputs them — feed directly to your test runner.
+Test a function f(a, b) on every pair from −5 to 5. That is 121 cases. Choose the CSV format and paste them into your test file.
 
-### Combinatorial problems
+### Number bonds and puzzles
 
-"All pairs (i, j) with i + j = 10 and i, j ∈ [1, 10]". Constraint filtering finds them.
+Which pairs from 1 to 10 add up to 10? Target sum lists all five, from 1 + 9 to 5 + 5. Useful for number bonds in primary school and for Kakuro sums.
 
-### Generate test data for ML
+### Check your own two-sum code
 
-Synthetic feature pairs for regression / classification testing. Predictable ranges, no random surprises.
+"Find two numbers that add up to a target" is a common interview question. Run your code on a range of numbers and compare its pairs with this list.
 
 ## How it works
 
-1. **Set ranges** — Range for i (start, end, step). Range for j (separate start, end, step). Or one range used for both.
-2. **Apply filter** — i &lt; j (no duplicates), i + j = constant, GCD(i, j) = 1 (coprime), or custom expression.
-3. **Pick output format** — JSON array of [i, j] pairs, CSV (i,j per row), or "i j" pairs separated by newlines.
-4. **Generate + copy** — For very large outputs (&gt;10k pairs), download as file rather than copy.
+1. <strong>Choose a mode</strong> — Target sum finds pairs that add up to one number. Range pairs combines two ranges.
+2. <strong>Enter the numbers</strong> — Target sum needs the target and a smallest and largest number. Range pairs needs a start and an end for each range. Whole numbers only; negatives are fine.
+3. <strong>Pick output format</strong> — Under Advanced settings: (a, b), a + b = c, CSV (a,b) or a space (a b). For a target sum, also choose between unique combinations and all ordered pairs.
+4. <strong>Copy or download</strong> — The list updates as you type, one pair per line, with the total count above it. Download saves it as a text file.
 
 ## Examples
 
-**Input:** i ∈ [0, 2], j ∈ [0, 2]
+<strong>Input:</strong> Range pairs: 0 to 2 and 0 to 2
 
-**Output:** 9 pairs: (0,0), (0,1), (0,2), (1,0), ..., (2,2).
-
----
-
-**Input:** i, j ∈ [1, 10] with i &lt; j
-
-**Output:** 45 pairs (10 choose 2): (1,2), (1,3), ..., (9,10).
+<strong>Output:</strong> 9 pairs: (0, 0), (0, 1), (0, 2), (1, 0) … (2, 2).
 
 ---
 
-**Input:** i, j ∈ [1, 10] with i + j = 10
+<strong>Input:</strong> Target sum 10, from 1 to 10
 
-**Output:** Pairs where sum is 10: (0, 10), (1, 9), (2, 8), ..., (10, 0). Filter to "i ≤ j" if you want unique combinations.
+<strong>Output:</strong> 5 pairs: 1 + 9 = 10, 2 + 8 = 10, 3 + 7 = 10, 4 + 6 = 10, 5 + 5 = 10.
+
+---
+
+<strong>Input:</strong> The same, with all ordered pairs
+
+<strong>Output:</strong> 9 pairs, because 1 + 9 and 9 + 1 now both count. 5 + 5 still appears once.
 
 ## Frequently asked questions
 
 <details>
-<summary>**Maximum number of pairs?**</summary>
+<summary><strong>Maximum number of pairs?</strong></summary>
 
-Browser limit is ~10 million in memory. For more, use a streaming download mode (lazy generation, write directly to file).
-
-</details>
-
-<details>
-<summary>**Can I include negative integers?**</summary>
-
-Yes — set range start to a negative number.
+It shows the first 10,000 pairs and tells you how many there are in all. For a target sum, the range can span up to 2,000,000 numbers. Copy and Download take only the pairs shown, so split a bigger job into smaller ranges.
 
 </details>
 
 <details>
-<summary>**Custom step?**</summary>
+<summary><strong>Can I include negative integers?</strong></summary>
 
-Yes — non-1 steps are supported (e.g. only even integers).
-
-</details>
-
-<details>
-<summary>**Output ordering?**</summary>
-
-Lexicographic by default — (0,0), (0,1), (0,2), (1,0), ... Can switch to "i first then j" or column-major if needed.
+Yes, in the target and in every range. Type -5 as the start, for example.
 
 </details>
 
 <details>
-<summary>**Privacy?**</summary>
+<summary><strong>Can I use a step, such as even numbers only?</strong></summary>
 
-All in browser.
+No. A range always counts up by 1. Decimals aren't accepted either.
+
+</details>
+
+<details>
+<summary><strong>What order are the pairs in?</strong></summary>
+
+By the first number, then the second: (0, 0), (0, 1), (0, 2), (1, 0) and so on. The order can't be changed.
+
+</details>
+
+<details>
+<summary><strong>Privacy?</strong></summary>
+
+Everything runs in your browser. No numbers are uploaded.
 
 </details>
 
 ## Tips
 
-- For symmetric problems (where (i,j) = (j,i) doesn't add info), use the i &lt; j filter — halves the output count.
-- For very large ranges, prefer downloading the file — copying 10 million pairs to clipboard freezes the browser.
-- For combinatorial constraints, use the custom expression filter — supports arbitrary boolean conditions on (i, j).
-- For test cases, also generate edge values (0, max, min, off-by-one) explicitly — uniform grids miss boundary bugs.
+- When (a, b) and (b, a) mean the same thing to you, keep Unique combinations. It lists each pair once, roughly halving the list.
+- Multiply the sizes of the two ranges before you start: 100 × 100 is already 10,000 pairs, the most the page will show.
+- For a spreadsheet, choose CSV. Each pair lands on its own row, with the two numbers in separate columns.
+- For test cases, add the edge values yourself (0, the largest, the smallest, one past the end). An even grid can miss them.
 
 ## Try it now
 
-Open Generate Integer Pairs at **[https://ztools.zaions.com/integer-pairs](https://ztools.zaions.com/integer-pairs)** to use the tool.
+Open Generate Integer Pairs at <strong>[https://ztools.zaions.com/integer-pairs](https://ztools.zaions.com/integer-pairs)</strong> to use the tool.
 
 [Open the tool ↗](https://ztools.zaions.com/integer-pairs)
 
 ---
 
-*Last updated: 2026-05-06 · Author: The ZTools team · [Edit this page on GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/docs/tools/math/integer-pairs.mdx)*
+<small>Last updated: 2026-12-26 · Author: The ZTools team · [Edit this page on GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/docs/tools/math/integer-pairs.mdx)</small>

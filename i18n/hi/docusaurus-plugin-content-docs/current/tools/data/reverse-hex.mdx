@@ -1,0 +1,116 @@
+---
+id: reverse-hex
+title: "Hex अंक उलटें — endianness और बाइट का क्रम, मुफ़्त"
+description: "hex स्ट्रिंग उलटें: बाइट का क्रम, nibble का क्रम, या पूरी स्ट्रिंग। एक बार पेस्ट करके little-endian और big-endian मान आपस में बदलें।"
+sidebar_label: "Hex अंक उलटें"
+keywords:
+  - "reverse hex string"
+  - "endianness swap online"
+  - "byte order reverse"
+  - "little endian big endian converter"
+  - "hex byte swap"
+last_update:
+  date: 2026-12-27
+  author: "ZTools टीम"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# Hex अंक उलटें
+
+hex उलटने के तीन मतलब हो सकते हैं। पूरी स्ट्रिंग उलटना ("ABCD" → "DCBA"), बाइट का क्रम उलटना ("12 34 56 78" → "78 56 34 12", यानी endianness बदलना), या हर बाइट के भीतर दोनों nibble की अदला-बदली ("AB" → "BA")। हर एक का अपना काम है, और ZTools के "Hex अंक उलटें" टूल में तीनों मोड हैं। सबसे ज़्यादा काम बाइट का क्रम उलटने का पड़ता है, जब little-endian (Intel) और big-endian (नेटवर्क प्रोटोकॉल) रूप आपस में बदलने हों।
+
+<ToolCTA href="https://ztools.zaions.com/reverse-hex" toolName="Hex अंक उलटें" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"endianness के लिए कौन-सा मोड?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"\\\"बाइट का क्रम उलटें\\\"। बाइट का क्रम बदलता है; हर बाइट के भीतर की बिट वही रहती हैं। little-endian ↔ big-endian का आम तरीक़ा यही है।\"}},{\"@type\":\"Question\",\"name\":\"पूरी स्ट्रिंग उलटने की ज़रूरत कब पड़ती है?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"कम ही — गणित के हिसाब से यह अलग काम है। ज़्यादातर पहेलियों और शौक़ के लिए।\"}},{\"@type\":\"Question\",\"name\":\"hex स्ट्रिंग कितनी बड़ी हो सकती है?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"कोई तय सीमा नहीं है। बाइट के क्रम और nibble वाले मोड में पहले और बाद की तालिका पहले 500 बाइट दिखाती है; कॉपी और डाउनलोड में पूरा नतीजा मिलता है।\"}},{\"@type\":\"Question\",\"name\":\"निजता?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"सब ब्राउज़र में।\"}}]}"}</script>
+</head>
+
+## कहाँ काम आता है
+
+### little-endian और big-endian आपस में बदलना
+
+नेटवर्क प्रोटोकॉल big-endian लेते हैं; x86/ARM little-endian। 32-bit मान 0x12345678 मेमोरी में 78 56 34 12 रखा जाता है, पर भेजा 12 34 56 78 जाता है। टूल दोनों दिशाओं में बदलता है।
+
+### चेकसम / हैश मिलाना
+
+कुछ टूल CRC या हैश के बाइट उलटे क्रम में दिखाते हैं। उलटकर उन्हें मानक रूप से मिलाएँ।
+
+### endian वाली गड़बड़ी पकड़ना
+
+C का struct उम्मीद से अलग क्रम में लिखा गया — बाइट उलटें और पक्का करें कि बात endianness की ही है।
+
+### उलटे इनपुट वाले टेस्ट मान बनाना
+
+अपने कोड को दोनों रूप देकर परखें कि वह दोनों endianness ठीक सँभालता है। दो बार उलटने पर मूल मान लौट आता है।
+
+## यह कैसे काम करता है
+
+1. <strong>hex पेस्ट करें</strong> — स्पेस के साथ या बिना। जो अक्षर hex अंक नहीं हैं, वे छोड़ दिए जाते हैं और गिनती दिखती है। आगे का 0x हट जाता है।
+2. <strong>उलटने का मोड चुनें</strong> — "बाइट का क्रम उलटें", "Nibble उलटें" (हर बाइट के भीतर के दो अंक), या "सभी अक्षर उलटें"। हर कार्ड पर एक छोटा उदाहरण है।
+3. <strong>फ़ॉर्मैट रखें</strong> — उन्नत सेटिंग में अक्षर जैसे लिखे हैं वैसे ही रखें, या सब बड़े या सब छोटे करें, और बाइट के बीच जगह के लिए "स्पेस के साथ" चुनें।
+4. <strong>कॉपी या डाउनलोड करें</strong> — "स्पेस के साथ" न चुनें, तो नतीजे में स्पेस नहीं होते, इनपुट चाहे जैसा रहा हो। बाइट वाले दोनों मोड में एक तालिका हर बाइट को पहले और बाद में दिखाती है।
+
+## उदाहरण
+
+<p><strong>इनपुट:</strong> <bdi lang="en" dir="ltr" translate="no">{"\"12 34 56 78\", Reverse byte order, Spaced"}</bdi></p>
+
+<p><strong>आउटपुट:</strong> <bdi lang="en" dir="ltr" translate="no">{"\"78 56 34 12\" — little-endian → big-endian (or vice versa)."}</bdi></p>
+
+---
+
+<p><strong>इनपुट:</strong> <bdi lang="en" dir="ltr" translate="no">{"Same input, Reverse all characters, Spaced"}</bdi></p>
+
+<p><strong>आउटपुट:</strong> <bdi lang="en" dir="ltr" translate="no">{"\"87 65 43 21\" — full string reversal, also swaps nibbles within each byte."}</bdi></p>
+
+---
+
+<p><strong>इनपुट:</strong> <bdi lang="en" dir="ltr" translate="no">{"\"AB CD\", Reverse nibbles, Spaced"}</bdi></p>
+
+<p><strong>आउटपुट:</strong> <bdi lang="en" dir="ltr" translate="no">{"\"BA DC\" — within each byte the high and low nibbles flip."}</bdi></p>
+
+## अक्सर पूछे जाने वाले सवाल
+
+<details>
+<summary><strong>endianness के लिए कौन-सा मोड?</strong></summary>
+
+"बाइट का क्रम उलटें"। बाइट का क्रम बदलता है; हर बाइट के भीतर की बिट वही रहती हैं। little-endian ↔ big-endian का आम तरीक़ा यही है।
+
+</details>
+
+<details>
+<summary><strong>पूरी स्ट्रिंग उलटने की ज़रूरत कब पड़ती है?</strong></summary>
+
+कम ही — गणित के हिसाब से यह अलग काम है। ज़्यादातर पहेलियों और शौक़ के लिए।
+
+</details>
+
+<details>
+<summary><strong>hex स्ट्रिंग कितनी बड़ी हो सकती है?</strong></summary>
+
+कोई तय सीमा नहीं है। बाइट के क्रम और nibble वाले मोड में पहले और बाद की तालिका पहले 500 बाइट दिखाती है; कॉपी और डाउनलोड में पूरा नतीजा मिलता है।
+
+</details>
+
+<details>
+<summary><strong>निजता?</strong></summary>
+
+सब ब्राउज़र में।
+
+</details>
+
+## सुझाव
+
+- एक बार में एक ही मान बदलें। पूरा इनपुट एक संख्या माना जाता है, इसलिए साथ पेस्ट किए दो 32-bit मान आपस में जगह भी बदल लेंगे।
+- C में htonl और ntohl 32-bit मानों पर यही अदला-बदली करते हैं, x86 जैसी little-endian मशीन पर।
+- इसे बिट का क्रम उलटना न समझें। ये मोड hex अंक और बाइट सरकाते हैं; किसी अंक के भीतर की बिट कभी नहीं उलटते।
+
+## अभी आज़माएँ
+
+टूल इस्तेमाल करने के लिए "Hex अंक उलटें" को <strong>[https://ztools.zaions.com/hi/reverse-hex](https://ztools.zaions.com/hi/reverse-hex)</strong> पर खोलें।
+
+[टूल खोलें ↗](https://ztools.zaions.com/hi/reverse-hex)
+
+---
+
+<small>पिछला अपडेट: 2026-12-27 · लेखक: ZTools टीम · [इस पेज को GitHub पर बदलें](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/hi/docusaurus-plugin-content-docs/current/tools/data/reverse-hex.mdx)</small>

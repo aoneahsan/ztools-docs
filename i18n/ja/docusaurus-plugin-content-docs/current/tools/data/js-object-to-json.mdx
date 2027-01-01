@@ -1,0 +1,125 @@
+---
+id: js-object-to-json
+title: "JavaScript オブジェクトを JSON に — キーと文字列に引用符"
+description: "JavaScript オブジェクトを有効な JSON に変換：キーを引用符で囲み、一重引用符を直し、コメントと末尾のカンマを取り除きます。入れ子にも、逆の変換にも対応。"
+sidebar_label: "JS オブジェクトから JSON に変換"
+keywords:
+  - "javascript object to json"
+  - "js to json converter"
+  - "object to json online"
+  - "fix unquoted keys"
+  - "js literal to json"
+  - "free js json tool"
+last_update:
+  date: 2026-12-27
+  author: "ZTools チーム"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# JS オブジェクトから JSON に変換
+
+JavaScript オブジェクトから JSON への変換ツールは、引用符のないキー、一重引用符、コメント、末尾のカンマのある、`.js` ファイルに書くような JavaScript のオブジェクトリテラルを、パーサーが受け付ける厳密な JSON に変えます。ZTools の「JS オブジェクトから JSON に変換」は、小さなトークナイザーでテキストを読み、コードとして実行することはありません。入れ子のオブジェクトと配列、バッククォートの文字列、16 進数、1_000 のような区切りに対応し、undefined、NaN、Infinity は null に置き換えて、そのことを知らせます。変換できないものは、行と列で示します。JSON を JavaScript オブジェクトに戻すこともできます。
+
+<ToolCTA href="https://ztools.zaions.com/js-object-to-json" toolName="JS オブジェクトから JSON に変換" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"自分の JavaScript オブジェクトが、有効な JSON にならないのはなぜですか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"よくある理由：1) キーが引用符で囲まれていない（\\\"name\\\": ではなく name:）。2) 文字列が一重引用符（\\\"Alice\\\" ではなく 'Alice'）。3) 末尾のカンマ（{a:1,}）。4) コメント。5) JS だけの値（undefined、NaN、関数）。この変換ツールは 1〜4 に対応し、undefined と NaN は null に変えます。関数は手で取り除く必要があります。\"}},{\"@type\":\"Question\",\"name\":\"日付は、どう扱われますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"new Date(...) はコードなので、変換はそこで止まり、場所を示します。JSON に入れられる \\\"2026-05-05T00:00:00Z\\\" のような ISO 形式の日付の文字列に置き換えてください。\"}},{\"@type\":\"Question\",\"name\":\"オブジェクトにメソッドや関数がある場合は？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"JSON には関数を入れる方法がありません。変換はメソッドのところでエラーとともに止まります。それを取り除くか、代わりの文字列を入れると、結果が表示されます。\"}},{\"@type\":\"Question\",\"name\":\"入れ子のオブジェクトを扱えますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"はい、どんな深さでも扱えます。各階層を再帰的に変換するので、入れ子の JS オブジェクトリテラルもすべて有効な JSON になります。\"}},{\"@type\":\"Question\",\"name\":\"BigInt は、どう扱われますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"123n のような BigInt のリテラルは、普通の数値 123 になります。JSON の数値では桁が失われる 9007199254740991 より大きいものは、すべての桁を残したまま、引用符で囲んだ文字列になります。\"}}]}"}</script>
+</head>
+
+## 使いどころ
+
+### JS のオブジェクトリテラルを JSON の設定ファイルに貼り付ける
+
+JavaScript ファイルから `const config = \{ ... \}` をコピーしました。\{ から \} までを貼り付ければ、手で引用符を付けなくても、`.json` の設定に使える有効な JSON になります。
+
+### JS のデータを、JS 以外のツールと共有する
+
+開発者が「これがデータです」と、JS オブジェクトを貼り付けてきました。JSON に変換すれば、Postman、jq など、JS 以外のツールに渡せます。
+
+### JS の例から JSON のテストデータを作る
+
+テストコードの準備に、直接書いたオブジェクトを使っています。別々の `.json` のテストデータにするなら、1 つずつ変換してダウンロードしてください。
+
+### 実は JSON ではない「JSON」を整える
+
+同僚が、自分で書いた設定を JSON だと言って送ってきました。末尾のカンマと引用符のないキーがあるので、本当は JavaScript です。ここに貼り付けて、有効な JSON を持ち帰りましょう。
+
+## 仕組み
+
+1. <strong>JS のオブジェクトリテラルを貼り付ける</strong>：最初の \{ か [ から、対応する閉じ括弧までを貼り付けます。前の `const x =` や、後ろのセミコロンは付けないでください。末尾のカンマ、引用符のないキー、一重引用符、コメントは、どれも受け付けます。
+2. <strong>テキストは読み取るだけで、実行しない</strong>：小さなトークナイザーがリテラルを順に読みます。関数、変数、`new Date()`、バッククォートの中の $\{...\} は、データではなく式なので、変換はそこで止まり、行と列を示すメッセージが出ます。
+3. <strong>厳密な JSON に変換される</strong>：キーと文字列には二重引用符が付き、末尾のカンマとコメントはなくなります。undefined、NaN、Infinity は null になり、結果の下に注記が出ます。代わりにエラーにしたいなら、そのオプションをオフにしてください。
+4. <strong>形を選んでコピーする</strong>：スペース 2 個（初期設定）、4 個、タブで字下げするか、「圧縮」を選んで 1 行にします。キーを A から Z の順に並べ替えることもできます。その後、JSON をコピーするか、converted.json をダウンロードしてください。
+
+## 例
+
+<p><strong>入力：</strong> <bdi lang="en" dir="ltr" translate="no">{"{name: 'Alice', age: 30,}"}</bdi></p>
+
+<p><strong>出力：</strong> <bdi lang="en" dir="ltr" translate="no">{"{\"name\":\"Alice\",\"age\":30} (with \"Minify\" chosen as the indentation)"}</bdi></p>
+
+---
+
+<p><strong>入力：</strong> <bdi lang="en" dir="ltr" translate="no">{"{users:[{id:1, role:'admin'},{id:2, role:'user'}]}"}</bdi></p>
+
+<p><strong>出力：</strong> <bdi lang="en" dir="ltr" translate="no">{"{\"users\":[{\"id\":1,\"role\":\"admin\"},{\"id\":2,\"role\":\"user\"}]}"}</bdi></p>
+
+---
+
+<p><strong>入力：</strong> <bdi lang="en" dir="ltr" translate="no">{"{date: new Date(), fn: () => {}}"}</bdi></p>
+
+<p><strong>出力：</strong> <bdi lang="en" dir="ltr" translate="no">{"Error at line 1, column 8: unexpected token \"new\". Only plain data can be converted; expressions, functions and variables can't."}</bdi></p>
+
+## よくある質問
+
+<details>
+<summary><strong>自分の JavaScript オブジェクトが、有効な JSON にならないのはなぜですか？</strong></summary>
+
+よくある理由：1) キーが引用符で囲まれていない（`"name":` ではなく `name:`）。2) 文字列が一重引用符（`"Alice"` ではなく `'Alice'`）。3) 末尾のカンマ（`\{a:1,\}`）。4) コメント。5) JS だけの値（undefined、NaN、関数）。この変換ツールは 1〜4 に対応し、undefined と NaN は null に変えます。関数は手で取り除く必要があります。
+
+</details>
+
+<details>
+<summary><strong>日付は、どう扱われますか？</strong></summary>
+
+`new Date(...)` はコードなので、変換はそこで止まり、場所を示します。JSON に入れられる "2026-05-05T00:00:00Z" のような ISO 形式の日付の文字列に置き換えてください。
+
+</details>
+
+<details>
+<summary><strong>オブジェクトにメソッドや関数がある場合は？</strong></summary>
+
+JSON には関数を入れる方法がありません。変換はメソッドのところでエラーとともに止まります。それを取り除くか、代わりの文字列を入れると、結果が表示されます。
+
+</details>
+
+<details>
+<summary><strong>入れ子のオブジェクトを扱えますか？</strong></summary>
+
+はい、どんな深さでも扱えます。各階層を再帰的に変換するので、入れ子の JS オブジェクトリテラルもすべて有効な JSON になります。
+
+</details>
+
+<details>
+<summary><strong>BigInt は、どう扱われますか？</strong></summary>
+
+123n のような BigInt のリテラルは、普通の数値 123 になります。JSON の数値では桁が失われる 9007199254740991 より大きいものは、すべての桁を残したまま、引用符で囲んだ文字列になります。
+
+</details>
+
+## ヒント
+
+- 日付には "2026-05-05T12:34:56Z" のような ISO 形式の文字列を使いましょう。どこでも読み取れ、JSON に向いています。
+- とても大きな ID も JSON ではすべての桁が残りますが、JSON.parse で読むプログラムが丸めてしまうことがあります。そうした ID は、変換する前に引用符で囲みましょう。
+- JS のコードを貼り付けるときは、外側の波括弧も含めましょう。`name: 'Alice'` だけではなく `\{...\}` を貼り付けてください。
+- 逆の変換が必要なら、「JSON → JS オブジェクト」を選びましょう。引用符のないキーと、コードの書き方に合わせた一重または二重の引用符になります。
+
+## 今すぐ試す
+
+<strong>[https://ztools.zaions.com/ja/js-object-to-json](https://ztools.zaions.com/ja/js-object-to-json)</strong>でJS オブジェクトから JSON に変換を開いて使います。
+
+[ツールを開く ↗](https://ztools.zaions.com/ja/js-object-to-json)
+
+---
+
+<small>最終更新：2026-12-27 · 執筆：ZTools チーム · [このページを GitHub で編集](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/ja/docusaurus-plugin-content-docs/current/tools/data/js-object-to-json.mdx)</small>

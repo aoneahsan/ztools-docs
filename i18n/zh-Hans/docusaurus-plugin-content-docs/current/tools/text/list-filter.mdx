@@ -1,0 +1,146 @@
+---
+id: list-filter
+title: "列表筛选：保留包含某文本、以它开头或结尾的行"
+description: "粘贴列表，只保留符合条件的行：包含、开头为、结尾为、完全匹配或非空行。需要时才区分大小写。复制结果即可。"
+sidebar_label: "列表筛选"
+keywords:
+  - "list filter"
+  - "filter lines by text"
+  - "filter list online"
+  - "remove blank lines"
+  - "starts with filter"
+  - "ends with filter"
+  - "exact match filter"
+  - "text line filter"
+last_update:
+  date: 2026-12-26
+  author: "ZTools 团队"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# 列表筛选
+
+列表筛选只保留列表中符合所选规则的行，其余的去掉。ZTools 的列表筛选每行处理一项，提供六种匹配方式：包含、开头为、结尾为、完全匹配、空行和非空行，还可以选择区分大小写。它相当于纯文本版的电子表格筛选或 grep 命令，适合一种很常见的情况：你的数据是粘贴来的一列，而不是能用管道处理的文件。点击“筛选列表”，符合的行就出现在输入框旁边；筛选在你的浏览器中进行，不会上传。
+
+<ToolCTA href="https://ztools.zaions.com/list-filter" toolName="列表筛选" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"会保留原来的顺序吗？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"会。筛选只去掉不符合的行，留下的仍按你粘贴的顺序排列。\"}},{\"@type\":\"Question\",\"name\":\"可以反过来，去掉匹配的行而不是保留它们吗？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"不能直接做到，筛选总是保留匹配的行。空行和非空行是内置的例外，因为“非空行”其实就是“去掉空行”。其他情况请先筛选看看哪些匹配，再手动从自己的列表中删除。\"}},{\"@type\":\"Question\",\"name\":\"支持正则表达式吗？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"不支持。六种匹配方式都是按字面比较字符串。需要模式匹配时，请用正则表达式测试；这个工具有意保持简单，结果才好预料。\"}},{\"@type\":\"Question\",\"name\":\"我的列表会上传吗？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"不会。筛选全部在你的浏览器中进行，列表不会上传，所以含有内部数据的列表不会离开你的设备。\"}},{\"@type\":\"Question\",\"name\":\"什么算空行？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"没有内容的行，或者只有空格或制表符的行。“非空行”会把这两种都去掉。\"}},{\"@type\":\"Question\",\"name\":\"能处理多大的列表？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"没有固定的限制，平常粘贴的几百或几千行都没问题。它适合剪贴板大小的数据，不能代替处理超大文件的命令行工具。\"}},{\"@type\":\"Question\",\"name\":\"它和排序或去重有什么不同？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"筛选决定保留哪些行，排序改变顺序，去重去掉重复项。ZTools 有列表排序和列表去重，三者常常一个接一个地使用。\"}}]}"}</script>
+</head>
+
+## 适用场景
+
+### 从粘贴的邮箱列表中挑出一个域名
+
+粘贴从电子表格导出的一列地址，用“结尾为”加上你的域名来筛选，就能把内部收件人和外部收件人分开。不用写公式，从消息或报告里直接复制出来的列表也能用。
+
+### 清除粘贴数据中的空行
+
+从 PDF、网页表格或聊天消息中复制，经常会带进空行。“非空行”一次就能去掉，得到干净的列表，可以直接粘贴到表单、配置文件或其他工具里。
+
+### 从日志或导出内容中找出匹配的条目
+
+手上有几百行，只想要提到某个 ID、状态或路径的那些，用“包含”马上就能找到。数据已经在剪贴板上、搬到终端或编辑器反而更慢时，特别好用。
+
+### 检查某个准确的值是否存在
+
+“完全匹配”回答的是“列表里有没有这个准确的字符串？”，不会像子字符串搜索那样误报。所以“user”不会匹配“username”，较长条目中的一部分，也不会被误认为是条目本身。
+
+## 工作原理
+
+1. <strong>粘贴列表</strong>：在输入框中每行填一项。能复制的列表都可以用：电子表格的一列、导出内容、一段日志。
+2. <strong>选择筛选类型</strong>：选择包含、开头为、结尾为、完全匹配、空行或非空行。最后两种不需要筛选文本。
+3. <strong>输入要匹配的文本</strong>：输入用来匹配的字符串。选择空行或非空行时，不使用这一栏。
+4. <strong>设置是否区分大小写</strong>：不勾选“区分大小写”，就不管大小写都匹配；差别很重要时再勾选，例如筛选标识符或代码。
+5. <strong>筛选并复制</strong>：点击“筛选列表”。符合的行出现在输出框中，旁边有复制按钮，并有消息说明找到几项。有任何改动后，请再点一次。
+
+## 示例
+
+<strong>输入：</strong>
+
+<pre className="typedSample" lang="en" dir="ltr" translate="no">{"List: alice@example.com, bob@other.org, carol@example.com\nFilter: ends with \"@example.com\""}</pre>
+
+<strong>输出：</strong>
+
+<pre className="typedSample" lang="en" dir="ltr" translate="no">{"alice@example.com\ncarol@example.com"}</pre>
+
+---
+
+<p><strong>输入：</strong> <bdi lang="en" dir="ltr" translate="no">{"List with several blank lines · Filter: non-empty lines"}</bdi></p>
+
+<p><strong>输出：</strong> <bdi lang="en" dir="ltr" translate="no">{"Every line that has content, with the blanks removed and the original order preserved."}</bdi></p>
+
+---
+
+<p><strong>输入：</strong> <bdi lang="en" dir="ltr" translate="no">{"List: user, username, users · Filter: exact match \"user\""}</bdi></p>
+
+<p><strong>输出：</strong> <bdi lang="en" dir="ltr" translate="no">{"user"}</bdi></p>
+
+## 常见问题
+
+<details>
+<summary><strong>会保留原来的顺序吗？</strong></summary>
+
+会。筛选只去掉不符合的行，留下的仍按你粘贴的顺序排列。
+
+</details>
+
+<details>
+<summary><strong>可以反过来，去掉匹配的行而不是保留它们吗？</strong></summary>
+
+不能直接做到，筛选总是保留匹配的行。空行和非空行是内置的例外，因为“非空行”其实就是“去掉空行”。其他情况请先筛选看看哪些匹配，再手动从自己的列表中删除。
+
+</details>
+
+<details>
+<summary><strong>支持正则表达式吗？</strong></summary>
+
+不支持。六种匹配方式都是按字面比较字符串。需要模式匹配时，请用正则表达式测试；这个工具有意保持简单，结果才好预料。
+
+</details>
+
+<details>
+<summary><strong>我的列表会上传吗？</strong></summary>
+
+不会。筛选全部在你的浏览器中进行，列表不会上传，所以含有内部数据的列表不会离开你的设备。
+
+</details>
+
+<details>
+<summary><strong>什么算空行？</strong></summary>
+
+没有内容的行，或者只有空格或制表符的行。“非空行”会把这两种都去掉。
+
+</details>
+
+<details>
+<summary><strong>能处理多大的列表？</strong></summary>
+
+没有固定的限制，平常粘贴的几百或几千行都没问题。它适合剪贴板大小的数据，不能代替处理超大文件的命令行工具。
+
+</details>
+
+<details>
+<summary><strong>它和排序或去重有什么不同？</strong></summary>
+
+筛选决定保留哪些行，排序改变顺序，去重去掉重复项。ZTools 有列表排序和列表去重，三者常常一个接一个地使用。
+
+</details>
+
+## 技巧
+
+- 从 PDF 或聊天消息粘贴时，先用“非空行”，再把结果复制回输入框，做下一次筛选。
+- 如果某个值可能出现在较长的条目里，就用完全匹配，不要用包含，否则会混进误报。
+- 人工输入的内容不要区分大小写；标识符、代码和密钥的大小写有意义时，再打开它。
+- 把工具串起来用：先在这里筛选，再去重或排序，几步就能把杂乱的粘贴内容变成干净的列表。
+
+## 立即试用
+
+前往 <strong>[https://ztools.zaions.com/zh-Hans/list-filter](https://ztools.zaions.com/zh-Hans/list-filter)</strong> 打开并使用“列表筛选”。
+
+[打开工具 ↗](https://ztools.zaions.com/zh-Hans/list-filter)
+
+---
+
+<small>最近更新：2026-12-26 · 作者：ZTools 团队 · [在 GitHub 上编辑此页](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/zh-Hans/docusaurus-plugin-content-docs/current/tools/text/list-filter.mdx)</small>

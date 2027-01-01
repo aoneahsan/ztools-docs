@@ -11,15 +11,15 @@ keywords:
   - "string joiner"
   - "merge lines"
 last_update:
-  date: 2026-05-06
-  author: The ZTools team
+  date: 2026-12-27
+  author: "The ZTools team"
 ---
 
 import ToolCTA from '@site/src/components/ToolCTA';
 
 # Join Strings
 
-A string joiner concatenates a list of lines (or array elements) into a single string with a chosen separator between elements. It's the inverse of split-string. Daily uses: building SQL `IN (...)` clauses, comma-separated config strings, CSV row reconstruction, JSON-array literal generation from row data, URL query-parameter assembly, and CSV-to-prose conversion for natural-language reports. The ZTools Join Strings tool supports any separator (single char, multi-char, escape sequences like `\\n`, `\\t`), per-element quoting (single, double, backtick), prefix/suffix wrapping, and trim/dedupe/empty-skip pre-processing.
+A string joiner concatenates a list of lines into a single string with a chosen separator between elements. It's the inverse of split-string. Daily uses: value lists for SQL `IN (...)` clauses, comma-separated config strings, simple CSV rows, the inside of a JSON array, and bullet lists. The ZTools Join Strings tool supports any separator (single char, multi-char, escape sequences like `\\n`, `\\t`), wrapping each item in quotes, backticks or brackets, a prefix and suffix for each item, and trimming and skipping empty lines.
 
 <ToolCTA href="https://ztools.zaions.com/join-strings" toolName="Join Strings" kind="browser" />
 
@@ -27,109 +27,109 @@ A string joiner concatenates a list of lines (or array elements) into a single s
 
 ### Build SQL IN clauses
 
-Paste a list of user IDs, get `IN ('id1', 'id2', 'id3', ...)` ready for the WHERE clause. Single-quote each element + comma separator + parens prefix/suffix.
+Paste a list of user IDs, turn on "Wrap each item" with single quotes, and get `'id1', 'id2', 'id3'` to put between the parentheses of `IN (...)`.
 
 ### CSV reconstruction
 
-Joining columns back into a CSV row after manipulation. Comma separator + double-quote each element when contents contain commas.
+Join values back into a CSV row with a comma as separator. Wrap each item in double quotes when values contain commas.
 
 ### Comma-separated config strings
 
 Environment variables like `ALLOWED_HOSTS=a.com,b.com,c.com`. Paste hostnames as lines, join with comma, paste into .env.
 
-### JSON array literal
+### JSON array items
 
-Build `["item1", "item2", "item3"]` from a list of names. Double-quote, comma-separate, square-bracket prefix/suffix.
+Get `"item1", "item2", "item3"` from a list of names with double quotes and a comma, then type the square brackets around it.
 
-### Natural-language list
+### Markdown bullet list
 
-Convert a list of names into "Alice, Bob, Carol, and Dave" with proper Oxford comma. The tool supports the special "human list" join mode.
+Set the prefix to "- " and the separator to Newline, and every line becomes a bullet. Use a suffix the same way to end each line with a semicolon.
 
 ## How it works
 
-1. **Paste lines** — One element per line. Up to 100,000 lines.
-2. **Pick separator** — Common (comma, pipe, semicolon, tab, newline) or custom (any string, including escape sequences).
-3. **Optional quoting** — Wrap each element in single quotes, double quotes, or backticks.
-4. **Optional prefix/suffix** — e.g. prefix="(", suffix=")" produces parenthesised output.
-5. **Pre-process** — Trim whitespace, drop empty lines, dedupe, lowercase before join.
-6. **Copy result** — One-click clipboard.
+1. <strong>Paste lines</strong> — One element per line. A sample list of fruit is already there.
+2. <strong>Pick separator</strong> — Quick buttons for comma, comma + space, semicolon, pipe, space, newline and tab, or type any text, including escapes such as `\\n`, `\\t` and `\\u2022`.
+3. <strong>Optional wrapping</strong> — In Advanced settings, wrap each item in double quotes, single quotes, backticks, square brackets, parentheses or curly braces.
+4. <strong>Optional prefix/suffix</strong> — Added to every item, not to the whole result: prefix "(" and suffix ")" give `(alice), (bob), (carol)` with a comma and space between.
+5. <strong>Pre-process</strong> — "Trim each line" and "Remove blank lines" are on by default. "Trailing separator" adds one after the last item too.
+6. <strong>Copy result</strong> — The result updates as you type. Copy it, or download joined-strings.txt.
 
 ## Examples
 
-**Input:** Lines: alice, bob, carol. Sep: ", ", quote: single, prefix: "(", suffix: ")"
+<strong>Input:</strong> Lines: alice, bob, carol. Separator: comma + space, wrap in single quotes
 
-**Output:** ('alice', 'bob', 'carol') — ready for SQL `IN`.
-
----
-
-**Input:** Lines: 192.168.0.1, 192.168.0.2. Sep: ",", no quote
-
-**Output:** 192.168.0.1,192.168.0.2 — ready for env var.
+<strong>Output:</strong> 'alice', 'bob', 'carol' — ready to go inside SQL `IN (...)`.
 
 ---
 
-**Input:** Lines: red, green, blue. "Human list" mode
+<strong>Input:</strong> Lines: 192.168.0.1, 192.168.0.2. Sep: ",", no quote
 
-**Output:** red, green, and blue — Oxford comma included.
+<strong>Output:</strong> 192.168.0.1,192.168.0.2 — ready for env var.
+
+---
+
+<strong>Input:</strong> Lines: red, green, blue. Prefix "- ", separator: Newline
+
+<strong>Output:</strong> "- red", "- green" and "- blue" on three lines — a Markdown list.
 
 ## Frequently asked questions
 
 <details>
-<summary>**How is this different from manually typing the result?**</summary>
+<summary><strong>How is this different from manually typing the result?</strong></summary>
 
-For 5 items, manual is fine. For 50, 500, or 5000, manual is error-prone. The tool also handles edge cases (escape sequences, embedded quotes, trailing commas) you might miss.
+For 5 items, manual is fine. For 50, 500, or 5000, manual is error-prone. The tool never misses a comma, and it skips blank lines and stray spaces for you.
 
 </details>
 
 <details>
-<summary>**Can the separator be a tab or newline?**</summary>
+<summary><strong>Can the separator be a tab or newline?</strong></summary>
 
 Yes — use `\\t` for tab, `\\n` for newline. The tool unescapes these to actual control characters before joining.
 
 </details>
 
 <details>
-<summary>**What about elements that contain the separator?**</summary>
+<summary><strong>What about elements that contain the separator?</strong></summary>
 
-The "quote each element" option wraps elements so embedded separators don't corrupt parsing. For CSV specifically, double-quote with double-quote escaping is the spec.
-
-</details>
-
-<details>
-<summary>**Does it handle trailing newlines correctly?**</summary>
-
-Yes — empty trailing lines are dropped by default (toggleable). Avoids the common bug of an extra empty element appearing in the output.
+Wrap each item in double quotes so a comma inside an item does not split it. Quotes already inside an item are doubled for you, as CSV expects.
 
 </details>
 
 <details>
-<summary>**Why is my SQL output not safe to execute?**</summary>
+<summary><strong>Does it handle trailing newlines correctly?</strong></summary>
+
+Yes — empty lines are dropped by default (switch off "Remove blank lines" to keep them). Avoids the common bug of an extra empty element appearing in the output.
+
+</details>
+
+<details>
+<summary><strong>Why is my SQL output not safe to execute?</strong></summary>
 
 String concatenation is NOT safe against SQL injection. The tool helps build static IN-clauses; for user-provided data, use parameterised queries.
 
 </details>
 
 <details>
-<summary>**Can I escape embedded quotes?**</summary>
+<summary><strong>Can I escape embedded quotes?</strong></summary>
 
-Yes — toggle "escape embedded quotes". Single quotes become `''` (SQL standard) or `\\'` (JS), depending on dialect.
+It is done for you. When items are wrapped in quotes, a quote inside an item is doubled: `O'Brien` becomes `'O''Brien'`, which SQL and CSV both read correctly.
 
 </details>
 
 ## Tips
 
-- For SQL IN clauses, single-quote + comma + paren-wrap is the safe default; verify against your DB engine's quoting rules.
-- For CSV, use double-quote per RFC 4180 + escape embedded double quotes by doubling.
-- For JSON arrays, prefer JSON.stringify on the actual array — but for quick text-to-JSON, the joiner with double-quote + bracket wrap works.
-- For human-readable lists, "human list" mode handles the Oxford comma and "and" before the last item correctly.
-- Combine with split-strings (the inverse tool) for round-trip transforms.
+- For SQL IN clauses, single quotes + comma, then add the parentheses yourself; verify against your DB engine's quoting rules.
+- For CSV, wrap in double quotes per RFC 4180; a quote inside a value is doubled for you.
+- For JSON arrays, prefer JSON.stringify on the actual array — but for quick text-to-JSON, double-quote wrapping works as long as no item contains a quote or backslash.
+- For a sentence such as "red, green, and blue", join with a comma and space, then type the "and" by hand.
+- Combine with split-string (the inverse tool) for round-trip transforms.
 
 ## Try it now
 
-Open Join Strings at **[https://ztools.zaions.com/join-strings](https://ztools.zaions.com/join-strings)** to use the tool.
+Open Join Strings at <strong>[https://ztools.zaions.com/join-strings](https://ztools.zaions.com/join-strings)</strong> to use the tool.
 
 [Open the tool ↗](https://ztools.zaions.com/join-strings)
 
 ---
 
-*Last updated: 2026-05-06 · Author: The ZTools team · [Edit this page on GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/docs/tools/text/join-strings.mdx)*
+<small>Last updated: 2026-12-27 · Author: The ZTools team · [Edit this page on GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/docs/tools/text/join-strings.mdx)</small>

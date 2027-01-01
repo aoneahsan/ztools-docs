@@ -1,7 +1,7 @@
 ---
 id: json-schema-generator
 title: "JSON Schema Generator — Infer a Schema from Sample Data"
-description: "Generate a JSON Schema from any JSON sample. Infers types, required fields, formats. Supports Draft 2020-12, Draft 7 and Draft 4. Add samples to refine it."
+description: "Generate a JSON Schema from any JSON sample. Infers types, required fields, and formats such as email and date. For Draft 7, 2020-12, and Draft 4."
 sidebar_label: "JSON Schema Generator"
 keywords:
   - "json schema generator"
@@ -10,17 +10,17 @@ keywords:
   - "json schema draft 2020-12"
   - "json schema from sample"
   - "free json schema tool"
-  - "openapi schema generator"
+  - "json to json schema"
 last_update:
-  date: 2026-05-05
-  author: The ZTools team
+  date: 2026-12-27
+  author: "The ZTools team"
 ---
 
 import ToolCTA from '@site/src/components/ToolCTA';
 
 # JSON Schema Generator
 
-A JSON Schema generator analyzes a JSON sample and emits a matching JSON Schema document — a formal specification of the data's shape, used for runtime validation, API documentation, and code generation. The ZTools JSON Schema Generator infers types, required vs optional fields (based on which keys appear across multiple samples), enum candidates (when a string field has a small fixed set of observed values), and format hints (`date-time`, `email`, `uri` detected from string content). Output supports JSON Schema Draft 2020-12 (latest), Draft 7 (most widely tooled), and Draft 4 (legacy).
+A JSON Schema generator analyzes a JSON sample and emits a matching JSON Schema document — a formal specification of the data's shape, used for runtime validation, API documentation, and code generation. The ZTools JSON Schema Generator infers types, required vs optional fields (a key that is missing from some objects in an array is optional), and format hints (`date-time`, `date`, `email`, `uuid`, `uri`, and IP addresses, from the text itself). The output can be marked as Draft 7 (the default), Draft 2020-12 (latest), or Draft 4 (legacy).
 
 <ToolCTA href="https://ztools.zaions.com/tools/json-schema-generator" toolName="JSON Schema Generator" kind="browser" />
 
@@ -28,11 +28,11 @@ A JSON Schema generator analyzes a JSON sample and emits a matching JSON Schema 
 
 ### Generating a schema for runtime validation of API responses
 
-Paste a sample API response, get a JSON Schema, plug into Ajv or `zod`-from-schema for runtime validation. Catches API breaking changes the moment they hit production rather than at the next downstream consumer.
+Paste a sample API response, get a JSON Schema, and plug it into a validator such as Ajv. When the API changes shape, you get a clear validation error instead of a strange bug three screens later.
 
 ### Building an OpenAPI specification for an existing API
 
-OpenAPI uses JSON Schema for request/response shapes. Generate schemas from sample payloads, paste into your `openapi.yaml`. Faster than authoring schemas by hand for every endpoint.
+OpenAPI 3.1 uses JSON Schema 2020-12 for request and response shapes. Generate a schema from a sample payload, remove the `$schema` line, and put it under `components`. OpenAPI 3.0 has its own dialect, so a type list such as `["string", "null"]` has to become `nullable: true` there.
 
 ### Documenting a complex JSON file format
 
@@ -44,63 +44,63 @@ JSON Schema is the input format for `quicktype` (TypeScript, Go, Java, C#, Pytho
 
 ## How it works
 
-1. **Paste JSON sample(s) into the input pane** — Single object, single array, or multiple objects (best — more samples means better required/optional inference).
-2. **Choose target draft** — Draft 2020-12 (latest), Draft 7 (broadest tooling), Draft 4 (legacy compatibility).
-3. **Configure inference options** — Detect formats (`date-time`, `email`, `uri` from string patterns), generate enum from low-cardinality strings, mark fields as required if present in all samples.
-4. **Click Generate** — The tool walks the JSON tree, infers a type for every leaf, builds an `object` definition for every node with `properties`, `required`, and `additionalProperties: false`.
-5. **Review and refine** — Generated schema appears in the right pane. Add `title`, `description`, and `examples` fields by hand to enrich the spec for documentation use.
+1. <strong>Paste one JSON sample</strong> — One JSON value. To give it several records, put them in an array: that is how it learns which fields are optional. Errors show the line and column.
+2. <strong>Choose the draft</strong> — Draft 7 (the default), 2020-12 (latest), or Draft 4 (legacy). This changes the `$schema` line; the keywords stay the same, except that Draft 4 has no `examples` and gets none.
+3. <strong>Set the options</strong> — In Advanced settings: list required fields and detect string formats (both on), close objects with `additionalProperties: false`, add the sample values as `examples`, or write the schema on one line.
+4. <strong>Read the schema as you type</strong> — The tool walks through the JSON and gives every value a type. Whole numbers become `integer`, others `number`. Items of an array are merged into one `items` schema.
+5. <strong>Review and refine</strong> — Copy the schema or download it as `schema.json`, then add `title` and `description` by hand if people will read it.
 
 ## Examples
 
-**Input:** \{ "id": 1, "name": "Ahsan", "email": "a@b.com" \}
+<strong>Input:</strong> \{ "id": 1, "name": "Ahsan", "email": "a@b.com" \}
 
-**Output:** \{ "$schema": "https://json-schema.org/draft/2020-12/schema", "type": "object", "properties": \{ "id": \{"type":"number"\}, "name": \{"type":"string"\}, "email": \{"type":"string", "format": "email"\} \}, "required": ["id","name","email"] \}
+<strong>Output:</strong> \{"$schema":"http://json-schema.org/draft-07/schema#","type":"object","properties":\{"id":\{"type":"integer"\},"name":\{"type":"string"\},"email":\{"type":"string","format":"email"\}\},"required":["id","name","email"]\}
 
 ---
 
-**Input:** [\{"x":1,"y":2\}, \{"x":3\}]
+<strong>Input:</strong> [\{"x":1,"y":2\}, \{"x":3\}]
 
-**Output:** `x` required, `y` optional (only present in first element).
+<strong>Output:</strong> \{"$schema":"http://json-schema.org/draft-07/schema#","type":"array","items":\{"type":"object","properties":\{"x":\{"type":"integer"\},"y":\{"type":"integer"\}\},"required":["x"]\}\}
 
 ## Frequently asked questions
 
 <details>
-<summary>**How does the tool decide what fields are required?**</summary>
+<summary><strong>How does the tool decide what fields are required?</strong></summary>
 
-A field is marked required if it appears in every sample object. With a single sample, every field is required (provide multiple samples for accurate optionality detection).
-
-</details>
-
-<details>
-<summary>**What's the difference between JSON Schema drafts?**</summary>
-
-Draft 4 is legacy (2013); Draft 7 (2018) is the most widely supported by tools (Ajv, OpenAPI 3.0); Draft 2020-12 is current and adds `$dynamicRef`, `unevaluatedProperties`, etc. Pick the draft your downstream tool requires.
+A key is required when every object in the same array has it. For a single object that means all of its keys, so paste an array of records if some fields are optional. A key whose value is `null` still counts as present.
 
 </details>
 
 <details>
-<summary>**Can I use the generated schema for validation?**</summary>
+<summary><strong>What's the difference between JSON Schema drafts?</strong></summary>
 
-Yes — feed it to Ajv (Node.js / browser), Python `jsonschema`, Go `xeipuuv/gojsonschema`, or any other JSON Schema validator. The generated schema is valid against the spec.
-
-</details>
-
-<details>
-<summary>**Does it handle nested objects and arrays?**</summary>
-
-Yes — recursively. Nested objects produce nested `properties` blocks; arrays produce `items` definitions inferred from element samples.
+Draft 4 is legacy (2013); Draft 7 (2018) works in most validators, including Ajv; Draft 2020-12 is the current one and is what OpenAPI 3.1 uses. The schemas made here use basic keywords that mean the same in all three, so choose the draft your validator expects.
 
 </details>
 
 <details>
-<summary>**How are union types handled?**</summary>
+<summary><strong>Can I use the generated schema for validation?</strong></summary>
 
-Heterogeneous arrays (e.g., `[1, "a", true]`) produce `items: \{ anyOf: [...] \}`. Properties whose values vary in type across samples produce `anyOf` for that property.
+Yes — feed it to Ajv (Node.js / browser), Python `jsonschema`, Go `xeipuuv/gojsonschema`, or any other JSON Schema validator. In Ajv, add the `ajv-formats` package so that `format` is checked.
 
 </details>
 
 <details>
-<summary>**Will the schema catch every runtime issue?**</summary>
+<summary><strong>Does it handle nested objects and arrays?</strong></summary>
+
+Yes — recursively. Nested objects produce nested `properties` blocks; arrays produce one `items` definition merged from all their elements. An empty array gives `items: \{\}`, which allows anything.
+
+</details>
+
+<details>
+<summary><strong>What if a value has more than one type?</strong></summary>
+
+The types are listed together. `[1, "a", true]` gives `"type": ["string", "integer", "boolean"]`, and a field that is sometimes null gives `["integer", "null"]`. The tool does not write `anyOf`, `oneOf`, or `enum`.
+
+</details>
+
+<details>
+<summary><strong>Will the schema catch every runtime issue?</strong></summary>
 
 It catches shape and type issues but not semantic constraints (e.g., "this number must be positive", "this string must be ≤ 50 chars"). Add those manually after generation.
 
@@ -108,17 +108,17 @@ It catches shape and type issues but not semantic constraints (e.g., "this numbe
 
 ## Tips
 
-- Provide multiple samples for accurate required-vs-optional inference.
+- Put several real records in one array, so the tool can tell required fields from optional ones.
 - After generation, add `title` and `description` to each field — turns the schema into living documentation.
 - Pair with Ajv for runtime validation in JavaScript/TypeScript projects.
-- For the strongest contract, hand-write semantic constraints (min/max, pattern) — generation can't infer those.
+- For the strongest contract, hand-write semantic constraints (minimum, maximum, pattern, enum). A sample cannot show those.
 
 ## Try it now
 
-Open JSON Schema Generator at **[https://ztools.zaions.com/tools/json-schema-generator](https://ztools.zaions.com/tools/json-schema-generator)** to use the tool.
+Open JSON Schema Generator at <strong>[https://ztools.zaions.com/tools/json-schema-generator](https://ztools.zaions.com/tools/json-schema-generator)</strong> to use the tool.
 
 [Open the tool ↗](https://ztools.zaions.com/tools/json-schema-generator)
 
 ---
 
-*Last updated: 2026-05-05 · Author: The ZTools team · [Edit this page on GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/docs/tools/data/json-schema-generator.mdx)*
+<small>Last updated: 2026-12-27 · Author: The ZTools team · [Edit this page on GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/docs/tools/data/json-schema-generator.mdx)</small>

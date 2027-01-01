@@ -1,7 +1,7 @@
 ---
 id: yaml-validator
 title: "YAML Validator — Check Indentation & Syntax Errors (Free)"
-description: "Validate YAML for syntax errors, indentation issues, and duplicate keys. Inline error highlighting with fix suggestions. Free. Points at the line that breaks."
+description: "Validate YAML for syntax errors, indentation issues, and duplicate keys. Points at the line and column that break, and previews valid YAML as JSON. Free."
 sidebar_label: "YAML Validator"
 keywords:
   - "yaml validator"
@@ -12,15 +12,15 @@ keywords:
   - "free yaml tool"
   - "yaml indentation checker"
 last_update:
-  date: 2026-05-05
-  author: The ZTools team
+  date: 2026-12-27
+  author: "The ZTools team"
 ---
 
 import ToolCTA from '@site/src/components/ToolCTA';
 
 # YAML Validator
 
-A YAML validator parses a YAML document according to the YAML 1.2 specification and reports syntax errors — bad indentation, mixed tabs and spaces, duplicate map keys, malformed flow sequences, unclosed quotes — with precise line numbers so authors can fix issues before YAML-driven tooling (Kubernetes, CI configs, OpenAPI specs, Ansible playbooks) blows up at runtime. The ZTools YAML Validator runs entirely in your browser, supports YAML 1.2 (the modern flavor), explicitly flags indentation inconsistencies that some validators silently accept, and converts to JSON as an optional post-validation step for sanity checks against a known-good representation.
+A YAML validator parses a YAML document and reports syntax errors (bad indentation, tabs used as indentation, duplicate map keys, malformed flow sequences, unclosed quotes) with a line number, so authors can fix them before YAML-driven tooling such as Kubernetes, CI configs, OpenAPI specs or Ansible playbooks fails on them. The ZTools YAML Validator runs entirely in your browser on the js-yaml library, reads values by the YAML 1.1 rules, accepts several documents separated by ---, and shows valid input as JSON or as freshly formatted YAML, so you can check that it means what you intended.
 
 <ToolCTA href="https://ztools.zaions.com/yaml-validator" toolName="YAML Validator" kind="browser" />
 
@@ -28,81 +28,83 @@ A YAML validator parses a YAML document according to the YAML 1.2 specification 
 
 ### Validating Kubernetes manifests before kubectl apply
 
-A bad indent in a Deployment manifest will be rejected silently or partially applied. Catching it locally beats discovering it in cluster errors.
+A manifest with broken indentation is refused by kubectl. Checking it here first gives you the line to fix before you touch the cluster. Field names are not checked, only the YAML itself.
 
 ### CI / GitHub Actions YAML
 
-GitHub Actions workflows are YAML; one wrong indent breaks the entire workflow. Validate before committing and save a CI-burning round-trip.
+GitHub Actions workflows are YAML; one wrong indent can stop the whole workflow from running. Validate before committing and save yourself a failed run.
 
 ### OpenAPI / Swagger spec authoring
 
-OpenAPI specs are large nested YAML. The validator catches typos before the spec viewer fails to render or, worse, renders something subtly wrong.
+OpenAPI specs are large nested YAML. The validator catches a broken indent or a repeated key, and the JSON preview shows whether each block landed under the right parent.
 
 ### Docker Compose and Ansible playbooks
 
-docker-compose.yml and ansible playbooks are YAML — indentation errors there cause silent misconfigurations. Validation prevents the "why isn't my container starting?" mystery.
+A docker-compose.yml or playbook can be valid YAML and still have a setting nested in the wrong place. Look at the JSON preview: the braces show exactly which service or task each setting belongs to.
 
 ## How it works
 
-1. **Paste your YAML** — Any size. Tabs vs spaces are visualized so you can see hidden indentation issues.
-2. **Parser scans line-by-line** — Tracks indentation levels, sequence/mapping context, anchor/alias use, and quote balancing. Reports first-encountered error and continues to find more.
-3. **Read the error list** — Each issue: line, column, severity, message. Common errors include "found character that cannot start any token", "mapping values are not allowed here", and "duplicate key".
-4. **Optionally view as JSON** — Once well-formed, the document is converted to JSON for an alternative rendering. Useful when YAML's flexibility makes the structure ambiguous.
+1. <strong>Paste your YAML</strong> — The check runs as you type. Several documents in one paste are fine when --- separates them.
+2. <strong>The parser reads the document</strong> — It follows indentation levels, lists and mappings, anchors and aliases, and quotes. It stops at the first error, so fix that one and the next appears.
+3. <strong>Read the error</strong> — You get the reason, the line, the column and a snippet of the text around it. Common ones are "Bad indentation of a mapping entry", "Duplicated mapping key" and "Tab characters must not be used in indentation".
+4. <strong>View it as JSON or clean YAML</strong> — Once valid, switch between the JSON preview and Formatted YAML, pick the indentation, sort keys A to Z if you like, then copy or download. Formatted YAML leaves out comments and writes anchors out in full.
 
 ## Examples
 
-**Input:** name: x
- age: 5
+<strong>Input:</strong>
 
-**Output:** ERROR line 2: bad indentation — expected 0 spaces, got 1.
+<pre className="typedSample">{"name: x\n age: 5"}</pre>
 
----
-
-**Input:** list:
-- a
- -b
-
-**Output:** ERROR line 3: indentation must align with sequence items above.
+<strong>Output:</strong> Bad indentation of a mapping entry. Line 2, column 5.
 
 ---
 
-**Input:** a: 1
-a: 2
+<strong>Input:</strong>
 
-**Output:** WARNING: duplicate key "a" — second value will overwrite first in most parsers.
+<pre className="typedSample">{"items:\n  - a\n - b"}</pre>
+
+<strong>Output:</strong> Bad indentation of a mapping entry. Line 3, column 2: the second item does not line up with the first.
+
+---
+
+<strong>Input:</strong>
+
+<pre className="typedSample">{"a: 1\na: 2"}</pre>
+
+<strong>Output:</strong> Duplicated mapping key. Line 2, column 1.
 
 ## Frequently asked questions
 
 <details>
-<summary>**Why is YAML so picky about indentation?**</summary>
+<summary><strong>Why is YAML so picky about indentation?</strong></summary>
 
-Unlike JSON which uses braces, YAML uses indentation to signal nesting. So inconsistent or mixed indentation directly changes the structure. The strict validator catches issues that YAML parsers might silently misinterpret.
-
-</details>
-
-<details>
-<summary>**Should I use tabs or spaces?**</summary>
-
-YAML 1.2 disallows tabs for indentation entirely. Always use spaces — 2 is the de-facto convention in Kubernetes and CI configs.
+Unlike JSON, which uses braces, YAML uses indentation to signal nesting. So a different indent directly changes the structure. Some wrong indents are errors and are reported here; others are valid YAML with another meaning, and the JSON preview is the way to spot those.
 
 </details>
 
 <details>
-<summary>**What does "mapping values are not allowed here" mean?**</summary>
+<summary><strong>Should I use tabs or spaces?</strong></summary>
 
-A `:` appeared where the parser expected a list item or scalar. Usually caused by missing quotes around a value containing colons (e.g., "url: http://example.com" needs quotes).
-
-</details>
-
-<details>
-<summary>**How are duplicate keys handled?**</summary>
-
-YAML 1.2 says duplicate keys are an error, but most popular parsers silently keep the last value. The validator flags duplicates as warnings — they're almost always bugs.
+Spaces. YAML does not allow tabs for indentation, and this validator reports one as an error. Two spaces per level is the usual convention in Kubernetes and CI configs.
 
 </details>
 
 <details>
-<summary>**Does it validate against a schema (e.g., Kubernetes API)?**</summary>
+<summary><strong>What does "mapping values are not allowed here" mean?</strong></summary>
+
+It is the message many YAML parsers give when a second `: ` turns up inside a value, as in `title: Notes: part 1`. Put quotes around the value. This validator reports the same mistake as "Bad indentation of a mapping entry". A colon with no space after it, as in `url: http://example.com`, is fine.
+
+</details>
+
+<details>
+<summary><strong>How are duplicate keys handled?</strong></summary>
+
+The YAML specification says keys must be unique, but some parsers silently keep the last value. This validator treats a duplicate as an error and shows its line, because it is almost always a mistake.
+
+</details>
+
+<details>
+<summary><strong>Does it validate against a schema (e.g., Kubernetes API)?</strong></summary>
 
 No — this tool only checks YAML syntax. For schema validation against Kubernetes, OpenAPI, or JSON Schema, use a dedicated tool that loads the relevant schema definition.
 
@@ -111,16 +113,16 @@ No — this tool only checks YAML syntax. For schema validation against Kubernet
 ## Tips
 
 - Configure your editor to show whitespace and tabs; many YAML errors are invisible without it.
-- Quote any value containing colons, pound signs, or starting with special characters (- ? : etc.).
+- Quote any value that contains a colon followed by a space, a space followed by #, or that starts with a special character (- ? : @ % and so on).
 - For multi-line strings, use the | (literal) or &gt; (folded) operators rather than fighting quote escaping.
-- Always validate Kubernetes/CI YAML locally before committing — pipeline failures are slow and expensive.
+- Check numbers in the JSON preview: by the YAML 1.1 rules 010 becomes 8 and 1:30 becomes 90. Put quotes around them if you mean the text. The words yes, no, on and off stay words here, but some older parsers read them as true or false, so quote those too.
 
 ## Try it now
 
-Open YAML Validator at **[https://ztools.zaions.com/yaml-validator](https://ztools.zaions.com/yaml-validator)** to use the tool.
+Open YAML Validator at <strong>[https://ztools.zaions.com/yaml-validator](https://ztools.zaions.com/yaml-validator)</strong> to use the tool.
 
 [Open the tool ↗](https://ztools.zaions.com/yaml-validator)
 
 ---
 
-*Last updated: 2026-05-05 · Author: The ZTools team · [Edit this page on GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/docs/tools/data/yaml-validator.mdx)*
+<small>Last updated: 2026-12-27 · Author: The ZTools team · [Edit this page on GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/docs/tools/data/yaml-validator.mdx)</small>

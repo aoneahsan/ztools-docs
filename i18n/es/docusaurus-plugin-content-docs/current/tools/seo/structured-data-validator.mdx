@@ -1,0 +1,128 @@
+---
+id: structured-data-validator
+title: "Validador de datos estructurados: JSON-LD y Schema.org"
+description: "Pega JSON-LD y revísalo mientras escribes: JSON válido, @context, @type y campos obligatorios o recomendados de 16 tipos de Schema.org. Gratis, en tu navegador."
+sidebar_label: "Validador de datos estructurados"
+keywords:
+  - "structured data validator"
+  - "json-ld validator"
+  - "schema.org validator"
+  - "rich results test"
+  - "json-ld syntax checker"
+  - "free schema tester"
+  - "json ld checker"
+last_update:
+  date: 2026-12-27
+  author: "El equipo de ZTools"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# Validador de datos estructurados
+
+Un validador de datos estructurados revisa la descripción de una página pensada para máquinas antes de que la lean los buscadores. El Validador de datos estructurados de ZTools trabaja con JSON-LD, el formato que recomienda Google: pega el código o la etiqueta `&lt;script&gt;` entera y comprueba la sintaxis JSON, `@context`, `@type`, los objetos anidados y los valores vacíos. En 16 tipos comunes (Article, NewsArticle, BlogPosting, Product, Offer, Organization, LocalBusiness, Person, WebSite, WebPage, FAQPage, BreadcrumbList, Event, Recipe, VideoObject, SoftwareApplication) también indica qué campos obligatorios y recomendados faltan. No lee Microdata ni RDFa.
+
+<ToolCTA href="https://ztools.zaions.com/structured-data-validator" toolName="Validador de datos estructurados" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"JSON-LD, Microdata o RDFa: ¿cuál uso?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"JSON-LD es el formato que recomienda Google y el más fácil de mantener (vive en un solo bloque \\u003cscript> en el \\u003chead>). Microdata y RDFa mezclan atributos con el HTML y son más difíciles de manejar. Usa JSON-LD en sitios nuevos; convierte el Microdata antiguo cuando reorganices el código.\"}},{\"@type\":\"Question\",\"name\":\"¿Ser apto para resultados enriquecidos es lo mismo que obtenerlos?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"No. Ser apto es necesario, pero no basta. Google decide cuándo mostrarlos según otras señales de calidad (E-E-A-T, profundidad del contenido, reputación del sitio). Una página puede ser 100% válida y no mostrar nunca el resultado enriquecido.\"}},{\"@type\":\"Question\",\"name\":\"¿Puedo tener varios bloques JSON-LD en una página?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Sí, y conviene cuando la página representa de verdad varias entidades (p. ej., un artículo con BreadcrumbList o una página de producto con Organization). Aquí puedes pegar todas las etiquetas script a la vez; cada entidad recibe su propio informe.\"}},{\"@type\":\"Question\",\"name\":\"¿En qué se diferencia de la prueba de resultados enriquecidos de Google?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Este validador funciona en tu navegador, cambia mientras escribes y también revisa tipos que no tienen resultado enriquecido, como Person y WebSite. La prueba de Google puede leer una página publicada y aplica todas las reglas actuales de Google. Usa este mientras escribes el código y la de Google antes de publicar.\"}},{\"@type\":\"Question\",\"name\":\"¿Y el abuso de FAQPage? ¿Todavía se indexa?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"En agosto de 2023 Google limitó los resultados enriquecidos de preguntas frecuentes a sitios conocidos del gobierno y de salud. Otros sitios pueden seguir publicando el marcado FAQPage, que sigue describiendo la página, pero no esperes ver las preguntas desplegables en los resultados.\"}},{\"@type\":\"Question\",\"name\":\"¿El validador detecta esquemas duplicados o en conflicto?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"No. Cada entidad se revisa por separado, así que dos bloques con el mismo @id o con precios distintos para un producto pasan los dos. Compáralos a ojo en el informe.\"}}]}"}</script>
+</head>
+
+## Casos de uso
+
+### Revisar un JSON-LD nuevo antes de publicarlo
+
+Agregaste el esquema Article a una plantilla del blog. Pégalo y mira al instante si están el titular, el autor y la fecha, y qué campos recomendados, como la imagen y el editor, siguen faltando.
+
+### Averiguar por qué GSC informa de errores de esquema
+
+GSC dice que falta un campo. Copia el bloque JSON-LD del código de la página y pégalo; el validador nombra la entidad y el campo que falta, y puedes editar el código en el recuadro hasta que desaparezca la advertencia.
+
+### Pasar de Microdata a JSON-LD
+
+Escribe la versión JSON-LD de tu antiguo Microdata y valídala aquí antes de cambiarlos. La herramienta solo lee el JSON-LD nuevo, así que compara tú los campos con el marcado anterior.
+
+### Revisar el marcado Product y Offer antes de un lanzamiento
+
+En Product, el validador exige un nombre y recomienda imagen, marca, ofertas, sku y valoraciones. Pega un Offer por separado y exige price y priceCurrency. La lista de Google para resultados de comercios es más larga, así que termina con la prueba de resultados enriquecidos.
+
+## Cómo funciona
+
+1. <strong>Pega tu JSON-LD</strong>: Pega el JSON solo o con su etiqueta `&lt;script type="application/ld+json"&gt;`. Si pegas varias etiquetas script, se leen y se revisan juntos todos sus bloques JSON-LD. No hay campo para una URL.
+2. <strong>Cada entidad se identifica por su @type</strong>: Sirven un objeto suelto, un arreglo y un `@graph`, y cada entidad recibe su propio informe. Un tipo que no está entre los 16 recibe una advertencia y solo las comprobaciones generales.
+3. <strong>Los campos se comparan con una lista incluida</strong>: Cada tipo conocido tiene sus campos obligatorios y recomendados. La herramienta comprueba que estén y no estén vacíos; no comprueba que una fecha o un precio tengan sentido.
+4. <strong>Lee las aprobadas, las fallidas y las advertencias</strong>: Fallidas: JSON roto, `@context` o `@type` que faltan, campos obligatorios que faltan. Advertencias: campos recomendados que faltan, objetos anidados sin tipo, cadenas vacías. “Ocultar las comprobaciones aprobadas” deja solo los problemas.
+5. <strong>Copia o descarga el informe</strong>: El informe es un archivo de texto simple con todas las comprobaciones de cada entidad.
+
+## Ejemplos
+
+<p><strong>Entrada:</strong> <bdi lang="en" dir="ltr" translate="no">{"JSON-LD Article with @context, @type, headline, author, datePublished"}</bdi></p>
+
+<p><strong>Resultado:</strong> <bdi lang="en" dir="ltr" translate="no">{"0 failed, 5 warnings: recommended fields image, dateModified, publisher, description and mainEntityOfPage are missing."}</bdi></p>
+
+---
+
+<p><strong>Entrada:</strong> <bdi lang="en" dir="ltr" translate="no">{"JSON-LD FAQPage with 3 questions"}</bdi></p>
+
+<p><strong>Resultado:</strong> <bdi lang="en" dir="ltr" translate="no">{"0 failed, 0 warnings. mainEntity is present, and the nested Question and Answer objects are noted as typed. Whether each answer has text is not checked."}</bdi></p>
+
+## Preguntas frecuentes
+
+<details>
+<summary><strong>JSON-LD, Microdata o RDFa: ¿cuál uso?</strong></summary>
+
+JSON-LD es el formato que recomienda Google y el más fácil de mantener (vive en un solo bloque `&lt;script&gt;` en el `&lt;head&gt;`). Microdata y RDFa mezclan atributos con el HTML y son más difíciles de manejar. Usa JSON-LD en sitios nuevos; convierte el Microdata antiguo cuando reorganices el código.
+
+</details>
+
+<details>
+<summary><strong>¿Ser apto para resultados enriquecidos es lo mismo que obtenerlos?</strong></summary>
+
+No. Ser apto es necesario, pero no basta. Google decide cuándo mostrarlos según otras señales de calidad (E-E-A-T, profundidad del contenido, reputación del sitio). Una página puede ser 100% válida y no mostrar nunca el resultado enriquecido.
+
+</details>
+
+<details>
+<summary><strong>¿Puedo tener varios bloques JSON-LD en una página?</strong></summary>
+
+Sí, y conviene cuando la página representa de verdad varias entidades (p. ej., un artículo con BreadcrumbList o una página de producto con Organization). Aquí puedes pegar todas las etiquetas script a la vez; cada entidad recibe su propio informe.
+
+</details>
+
+<details>
+<summary><strong>¿En qué se diferencia de la prueba de resultados enriquecidos de Google?</strong></summary>
+
+Este validador funciona en tu navegador, cambia mientras escribes y también revisa tipos que no tienen resultado enriquecido, como Person y WebSite. La prueba de Google puede leer una página publicada y aplica todas las reglas actuales de Google. Usa este mientras escribes el código y la de Google antes de publicar.
+
+</details>
+
+<details>
+<summary><strong>¿Y el abuso de FAQPage? ¿Todavía se indexa?</strong></summary>
+
+En agosto de 2023 Google limitó los resultados enriquecidos de preguntas frecuentes a sitios conocidos del gobierno y de salud. Otros sitios pueden seguir publicando el marcado FAQPage, que sigue describiendo la página, pero no esperes ver las preguntas desplegables en los resultados.
+
+</details>
+
+<details>
+<summary><strong>¿El validador detecta esquemas duplicados o en conflicto?</strong></summary>
+
+No. Cada entidad se revisa por separado, así que dos bloques con el mismo `@id` o con precios distintos para un producto pasan los dos. Compáralos a ojo en el informe.
+
+</details>
+
+## Consejos
+
+- Adopta JSON-LD como único formato y retira Microdata a medida que reorganices el código.
+- En Article y BlogPosting, incluye siempre `datePublished` Y `dateModified`: `dateModified` es la señal de actualidad.
+- En el esquema Product, rellena desde el principio las ofertas con price y priceCurrency: un producto sin eso no puede mostrar un precio en los resultados.
+- Vuelve a validar después de cada cambio en una plantilla del CMS; un error de plantilla se repite en todas las páginas que la usan.
+
+## Probar ahora
+
+Abre Validador de datos estructurados en <strong>[https://ztools.zaions.com/es/structured-data-validator](https://ztools.zaions.com/es/structured-data-validator)</strong> para usar la herramienta.
+
+[Abrir la herramienta ↗](https://ztools.zaions.com/es/structured-data-validator)
+
+---
+
+<small>Última actualización: 2026-12-27 · Autor: El equipo de ZTools · [Editar esta página en GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/es/docusaurus-plugin-content-docs/current/tools/seo/structured-data-validator.mdx)</small>

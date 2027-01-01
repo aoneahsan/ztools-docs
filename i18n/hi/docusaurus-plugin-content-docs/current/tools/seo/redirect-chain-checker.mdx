@@ -1,0 +1,103 @@
+---
+id: redirect-chain-checker
+title: "रीडायरेक्ट चेन चेकर — HTML में छिपे रीडायरेक्ट खोजें, मुफ़्त"
+description: "पेज के HTML में रीडायरेक्ट की कड़ियाँ और चक्कर जाँचें: meta refresh टैग, JavaScript रीडायरेक्ट, और आपस में न मिलते canonical और og:url टैग। हर एक का सुधार साथ में।"
+sidebar_label: "रीडायरेक्ट चेन चेकर"
+keywords:
+  - "redirect chain checker"
+  - "meta refresh checker"
+  - "detect redirect loop"
+  - "javascript redirect finder"
+  - "canonical og url mismatch"
+last_update:
+  date: 2026-12-27
+  author: "ZTools टीम"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# रीडायरेक्ट चेन चेकर
+
+जब एक URL दूसरे पर भेजे, दूसरा तीसरे पर और यह सिलसिला चलता रहे, तो उसे रीडायरेक्ट की कड़ी कहते हैं। हर पड़ाव देर बढ़ाता है और चक्कर में फँसने का एक और मौक़ा देता है; सबसे अच्छा है एक सीधा 301। कुछ रीडायरेक्ट पेज के भीतर ही लिखे होते हैं, और ZTools का रीडायरेक्ट चेन चेकर उन्हीं को खोजता है: meta refresh टैग, JavaScript रीडायरेक्ट, और उलझे हुए इशारे देने वाले टैग, जैसे og:url से अलग canonical। HTML पेस्ट करें या URL लाएँ। सर्वर जो 301 और 302 जवाब भेजता है, वे यहाँ नहीं दिखते; उन्हें आपके ब्राउज़र का Network टैब या curl दिखाता है।
+
+<ToolCTA href="https://ztools.zaions.com/redirect-chain-checker" toolName="रीडायरेक्ट चेन चेकर" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"क्या यह 301 और 302 रीडायरेक्ट दिखाता है?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"नहीं। वे सर्वर के जवाब में होते हैं, HTML में नहीं। curl -IL https://example.com चलाएँ, या अपने ब्राउज़र के डेवलपर टूल में Network टैब खोलकर \\\"Preserve log\\\" चालू करें।\"}},{\"@type\":\"Question\",\"name\":\"यह कौन-से JavaScript रीडायरेक्ट पहचानता है?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"window.location या सिर्फ़ location, .href, .replace() या .assign() के साथ, और document.location, .href के साथ या बिना, बशर्ते पता उद्धरण चिह्नों में लिखा हो। top., self. या parent. के बाद यही रूप आएँ, तो वे भी गिने जाते हैं। वेरिएबल जोड़कर बनाया गया पता नहीं मिलता।\"}},{\"@type\":\"Question\",\"name\":\"निजता?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"पेस्ट किया HTML आपके ब्राउज़र में ही रहता है। URL लाने पर हमारा सर्वर वह पेज डाउनलोड करता है, इसलिए उस साइट के लॉग में हमारी तरफ़ से एक अनुरोध दर्ज होता है।\"}}]}"}</script>
+</head>
+
+## कहाँ काम आता है
+
+### साइट बदलने के बाद रीडायरेक्ट जाँचना
+
+डोमेन बदलने के बाद भी पुराने टेम्पलेट में पुराने पते वाला meta refresh या window.location की लाइन बची रह सकती है। पेज पेस्ट करें और देखें कि हर एक कहाँ जाता है।
+
+### रीडायरेक्ट का चक्कर खोजना
+
+सेटिंग में पेज का अपना URL लिखें। जो meta refresh या स्क्रिप्ट उसी पेज पर वापस भेजे, उस पर "रीडायरेक्ट का चक्कर" लिखा आता है।
+
+### एक के ऊपर एक रीडायरेक्ट खोजना
+
+जिस पेज पर दो meta refresh टैग हों, या meta refresh और स्क्रिप्ट वाला रीडायरेक्ट साथ हों, उस पर कड़ी के जोखिम का निशान लगता है।
+
+### HTTP पर वापस ले जाने वाले लिंक पकड़ना
+
+आपके पेज से http:// वाले पते पर रीडायरेक्ट हो, तो आने वाला HTTPS से बाहर चला जाता है। चेकर इसे गड़बड़ी गिनता है।
+
+## यह कैसे काम करता है
+
+1. <strong>HTML पेस्ट करें या URL लाएँ</strong> — पेस्ट किए HTML के लिए खाता नहीं चाहिए। URL हमारे सर्वर के रास्ते लाया जाता है, इसलिए Google से साइन इन करना पड़ता है और हर महीने की एक सीमा है।
+2. <strong>पेज का अपना URL जोड़ें</strong> — यह पेस्ट किए HTML के लिए है और ज़रूरी नहीं। इससे अधूरे पते पूरे हो जाते हैं और चक्कर पकड़ना मुमकिन होता है।
+3. <strong>नतीजे पढ़ें</strong> — हर नतीजे में उसका प्रकार, वह कहाँ जाता है, वह गड़बड़ी है या चेतावनी, और क्या करना है, सब लिखा होता है।
+4. <strong>रिपोर्ट कॉपी या डाउनलोड करें</strong> — सारे नतीजों की सादे टेक्स्ट में सूची, टिकट में लगाने के लिए तैयार।
+
+## उदाहरण
+
+<p><strong>इनपुट:</strong> <bdi lang="en" dir="ltr" translate="no">{"<meta http-equiv=\"refresh\" content=\"0;url=https://example.com/new\">"}</bdi></p>
+
+<p><strong>आउटपुट:</strong> <bdi lang="en" dir="ltr" translate="no">{"Error: Meta Refresh (0s) to https://example.com/new, with the advice to use a server-side 301 or 302 instead."}</bdi></p>
+
+---
+
+<p><strong>इनपुट:</strong> <bdi lang="en" dir="ltr" translate="no">{"Page URL https://example.com/old, with a 0-second refresh to /old"}</bdi></p>
+
+<p><strong>आउटपुट:</strong> <bdi lang="en" dir="ltr" translate="no">{"Two errors: Meta Refresh (0s) and Redirect Loop, both to https://example.com/old."}</bdi></p>
+
+## अक्सर पूछे जाने वाले सवाल
+
+<details>
+<summary><strong>क्या यह 301 और 302 रीडायरेक्ट दिखाता है?</strong></summary>
+
+नहीं। वे सर्वर के जवाब में होते हैं, HTML में नहीं। curl -IL https://example.com चलाएँ, या अपने ब्राउज़र के डेवलपर टूल में Network टैब खोलकर "Preserve log" चालू करें।
+
+</details>
+
+<details>
+<summary><strong>यह कौन-से JavaScript रीडायरेक्ट पहचानता है?</strong></summary>
+
+window.location या सिर्फ़ location, .href, .replace() या .assign() के साथ, और document.location, .href के साथ या बिना, बशर्ते पता उद्धरण चिह्नों में लिखा हो। top., self. या parent. के बाद यही रूप आएँ, तो वे भी गिने जाते हैं। वेरिएबल जोड़कर बनाया गया पता नहीं मिलता।
+
+</details>
+
+<details>
+<summary><strong>निजता?</strong></summary>
+
+पेस्ट किया HTML आपके ब्राउज़र में ही रहता है। URL लाने पर हमारा सर्वर वह पेज डाउनलोड करता है, इसलिए उस साइट के लॉग में हमारी तरफ़ से एक अनुरोध दर्ज होता है।
+
+</details>
+
+## सुझाव
+
+- रीडायरेक्ट के 0-1 पड़ाव का लक्ष्य रखें। दो चल जाते हैं, 3 या उससे ज़्यादा SEO और पाठक, दोनों को नुकसान पहुँचाते हैं।
+- HTTPS पर जाते समय http://x.com को सीधे आख़िरी https:// पते पर भेजें। दोहरे रीडायरेक्ट (http → https → www) आम हैं, पर उनसे बचा जा सकता है।
+- डोमेन बदलें, तो हर आंतरिक लिंक में नया URL डालें — रीडायरेक्ट के भरोसे न रहें।
+
+## अभी आज़माएँ
+
+टूल इस्तेमाल करने के लिए "रीडायरेक्ट चेन चेकर" को <strong>[https://ztools.zaions.com/hi/redirect-chain-checker](https://ztools.zaions.com/hi/redirect-chain-checker)</strong> पर खोलें।
+
+[टूल खोलें ↗](https://ztools.zaions.com/hi/redirect-chain-checker)
+
+---
+
+<small>पिछला अपडेट: 2026-12-27 · लेखक: ZTools टीम · [इस पेज को GitHub पर बदलें](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/hi/docusaurus-plugin-content-docs/current/tools/seo/redirect-chain-checker.mdx)</small>

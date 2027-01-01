@@ -1,0 +1,130 @@
+---
+id: sort-csv-data
+title: "CSV データの並べ替え — 文字、数値、ISO 形式の日付で行を並べる"
+description: "CSV の行を、どの列でも昇順か降順に並べ替えます。文字順、数値順、自然順に対応し、数値は自動で検出。見出しは一番上に残り、空のセルは一方の端にまとまります。"
+sidebar_label: "CSV データの並べ替え"
+keywords:
+  - "sort csv"
+  - "csv sorter"
+  - "order csv rows"
+  - "natural sort csv"
+  - "csv sort online"
+  - "free csv sort tool"
+last_update:
+  date: 2026-12-27
+  author: "ZTools チーム"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# CSV データの並べ替え
+
+CSV の並べ替えツールは、CSV の行を 1 つの列を基準に並べ替えます。表計算ソフトを開いたりスクリプトを書いたりしなくても、報告、取り込み、比較の準備ができます。ZTools の「CSV データの並べ替え」では、CSV を貼り付け、列と向きを選ぶと、並べ替えたものが横に表示されます。数値の列を見分けて値の順に並べ、文字は item2 が item10 より前に来る自然順でも並べられます。見出し行は一番上に残り、空のセルは一番下か一番上にまとまります。ブラウザー内で動作します。
+
+<ToolCTA href="https://ztools.zaions.com/sort-csv-data" toolName="CSV データの並べ替え" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"Excel での並べ替えとは、どう違いますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"開くものもインストールするものもなく、すべての値がテキストのままなので、先頭のゼロや長い ID が変わりません。Excel は複数の列で一度に並べ替えられ、数式もあります。このツールは、一度に 1 つの列で並べ替えます。\"}},{\"@type\":\"Question\",\"name\":\"形式の違う日付は、どう扱われますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"日付は文字として並べ替えます。ISO 形式の日付（\\\"2026-05-05\\\"）なら、それで正しい順になります。\\\"05/05/2026\\\" のような形式は、年が最後に来るため正しい順になりません。先に ISO 形式に変えてください。\"}},{\"@type\":\"Question\",\"name\":\"複数の列で並べ替えられますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"一度にはできません。先に重要度の低い列で並べ替え、結果を入力に貼り付け直し、主な列で並べ替えてください。値が同じ行は、それまでの順序を保ちます。\"}},{\"@type\":\"Question\",\"name\":\"見出し行は保たれますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"はい。「最初の行を見出しにする」をオフにしない限り、最初の行は見出しとして一番上に残ります。並べ替えるのはデータの行だけです。\"}},{\"@type\":\"Question\",\"name\":\"とても大きな CSV を扱えますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"決まった上限はありませんが、テキストを貼り付ける必要があり、ブラウザーのメモリに置くので、とても大きなファイルでは遅くなります。その場合は、sort コマンド、csvkit、データベースを使ってください。\"}}]}"}</script>
+</head>
+
+## 使いどころ
+
+### 四半期の報告のために、売上データを日付順に並べる
+
+注文の CSV を order_date の降順で並べると、新しいものが上に来ます。数式も、表計算ソフトとの往復も要りません。日付が 2026-05-05 のように書かれている場合に使えます。
+
+### 2 回に分けて、2 つの列で並べ替える
+
+salary の降順で並べ、結果を入力に貼り付け直し、次に department で並べます。同じ部署の行は順序を保つので、どの部署でも給与の高い人が先に来ます。
+
+### データベースに取り込む前に並べ替えておく
+
+主キーの順に挿入すると速くなるデータベースもあります。取り込みを速くするために、先に CSV を並べ替えておきましょう。
+
+### 毎回同じ形になる、差分を取りやすい CSV を作る
+
+同じデータの 2 つの CSV が、行の順序だけ違うことがあります。両方を同じキーで並べ替えてから差分を取れば、内容の本当の変更が見つかります。
+
+## 仕組み
+
+1. <strong>CSV を貼り付ける</strong>：区切り文字（カンマ、セミコロン、タブ、パイプ）は検出され、最初の行が見出しになります。どちらも設定で変えられます。
+2. <strong>列と順序を選ぶ</strong>：「並べ替えの基準の列」で列を名前で選び、「昇順」か「降順」を選びます。
+3. <strong>必要なら並べ替えの方法を選ぶ</strong>：「自動」は、列の空でないセルがすべて数値なら値の順、そうでなければ文字の順に並べます。「文字」「数値」のほか、「file2」を「file10」より前に置く「自然順」も選べます。
+4. <strong>並べ替えた行を確かめる</strong>：結果は入力に合わせて更新され、見出しは一番上に残ります。バッジには、行数、使った並べ替えの種類、区切り文字、列数の違う行が表示されます。
+5. <strong>並べ替えた CSV を書き出す</strong>：コピーするか、sorted.csv をダウンロードします。区切り文字は入力と同じで、元のデータは左に残るので、別の列で並べ直せます。
+
+## 例
+
+<strong>入力：</strong>
+
+<pre className="typedSample" lang="en" dir="ltr" translate="no">{"Sort by salary, descending:\nname,salary\nAnn,5200\nBob,12000\nCy,9800"}</pre>
+
+<strong>出力：</strong>
+
+<pre className="typedSample" lang="en" dir="ltr" translate="no">{"name,salary\nBob,12000\nCy,9800\nAnn,5200"}</pre>
+
+---
+
+<p><strong>入力：</strong> <bdi lang="en" dir="ltr" translate="no">{"A price column with \"1,200\" and \"900\", Auto mode"}</bdi></p>
+
+<p><strong>出力：</strong> <bdi lang="en" dir="ltr" translate="no">{"Sorted as numbers: 900, then 1,200. A comma between thousands is read as part of the number, and the cell is written back as it was."}</bdi></p>
+
+---
+
+<p><strong>入力：</strong> <bdi lang="en" dir="ltr" translate="no">{"Sort filenames CSV (file1.txt, file10.txt, file2.txt)"}</bdi></p>
+
+<p><strong>出力：</strong> <bdi lang="en" dir="ltr" translate="no">{"Natural mode: file1.txt, file2.txt, file10.txt. Text mode puts file10.txt before file2.txt."}</bdi></p>
+
+## よくある質問
+
+<details>
+<summary><strong>Excel での並べ替えとは、どう違いますか？</strong></summary>
+
+開くものもインストールするものもなく、すべての値がテキストのままなので、先頭のゼロや長い ID が変わりません。Excel は複数の列で一度に並べ替えられ、数式もあります。このツールは、一度に 1 つの列で並べ替えます。
+
+</details>
+
+<details>
+<summary><strong>形式の違う日付は、どう扱われますか？</strong></summary>
+
+日付は文字として並べ替えます。ISO 形式の日付（"2026-05-05"）なら、それで正しい順になります。"05/05/2026" のような形式は、年が最後に来るため正しい順になりません。先に ISO 形式に変えてください。
+
+</details>
+
+<details>
+<summary><strong>複数の列で並べ替えられますか？</strong></summary>
+
+一度にはできません。先に重要度の低い列で並べ替え、結果を入力に貼り付け直し、主な列で並べ替えてください。値が同じ行は、それまでの順序を保ちます。
+
+</details>
+
+<details>
+<summary><strong>見出し行は保たれますか？</strong></summary>
+
+はい。「最初の行を見出しにする」をオフにしない限り、最初の行は見出しとして一番上に残ります。並べ替えるのはデータの行だけです。
+
+</details>
+
+<details>
+<summary><strong>とても大きな CSV を扱えますか？</strong></summary>
+
+決まった上限はありませんが、テキストを貼り付ける必要があり、ブラウザーのメモリに置くので、とても大きなファイルでは遅くなります。その場合は、sort コマンド、csvkit、データベースを使ってください。
+
+</details>
+
+## ヒント
+
+- 2 つの列で並べ替えるには、重要度の低い列から始め、主な列で終わりましょう。
+- 数値の列がおかしな順になったら、バッジを見ましょう。「文字順」なら、少なくとも 1 つのセルに、通貨記号など、ただの数値ではないものが入っています。
+- 数の入った名前では、「file10」が「file2」の後に来るように「自然順」を選びましょう。
+- 並べ替え、書き出し、差分。CSV の版どうしで、内容の本当の変更を見つけるのにとてもよい手順です。
+
+## 今すぐ試す
+
+<strong>[https://ztools.zaions.com/ja/sort-csv-data](https://ztools.zaions.com/ja/sort-csv-data)</strong>でCSV データの並べ替えを開いて使います。
+
+[ツールを開く ↗](https://ztools.zaions.com/ja/sort-csv-data)
+
+---
+
+<small>最終更新：2026-12-27 · 執筆：ZTools チーム · [このページを GitHub で編集](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/ja/docusaurus-plugin-content-docs/current/tools/data/sort-csv-data.mdx)</small>

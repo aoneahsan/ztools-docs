@@ -1,0 +1,135 @@
+---
+id: yaml-to-json
+title: "YAML→JSON 変換 — 双方向対応、エラーの行も表示"
+description: "YAML から JSON、JSON から YAML へ、入力しながら変換します。アンカー、複数行のテキスト、入れ子に対応。間違いのある行と列を表示します。アップロードはありません。"
+sidebar_label: "YAML→JSON"
+keywords:
+  - "yaml to json"
+  - "json to yaml"
+  - "yaml json converter"
+  - "convert yaml to json"
+  - "yaml parser online"
+  - "yaml validator"
+  - "kubernetes yaml to json"
+  - "free yaml tool"
+last_update:
+  date: 2026-12-27
+  author: "ZTools チーム"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# YAML→JSON
+
+YAML から JSON への変換では、YAML の文書を読み取り、リスト、マッピング、数値、文字列をそのままに、同じデータを JSON で書き出します。ZTools の YAML ↔ JSON ツールは js-yaml ライブラリを使い、アンカー、エイリアス、複数行のスカラー（リテラルの `|` と折りたたみの `&gt;`）、明示的な型タグ（`!!str`、`!!int`）、入れ子のマッピングとシーケンスを扱います。片方の形式しか受け付けないツールのために、Kubernetes のマニフェスト、GitHub Actions のワークフロー、Docker Compose のファイル、Ansible のプレイブックを変換するときによく使われます。
+
+<ToolCTA href="https://ztools.zaions.com/tools/yaml-to-json" toolName="YAML→JSON" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"YAML のどのバージョンに対応していますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"設定ファイルに合わせた組み合わせです。引用符のない yes、no、on、off は、YAML 1.2 と同じく単語のままで、真偽値になるのは true と false だけです。数値と日付は YAML 1.1 に従うので、010 は 8 進数の 8、1:30 は 90 と読まれます。文字のまま残すには、引用符で囲んでください。\"}},{\"@type\":\"Question\",\"name\":\"YAML のアンカーとエイリアスは残りますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"解析のときに展開され、JSON の出力にはすべて展開した構造が入ります。逆方向の YAML の出力に、アンカーが自動で付くことはありません。必要なら、変換した後に手で加えてください。\"}},{\"@type\":\"Question\",\"name\":\"複数行の文字列はどう扱われますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"リテラルのブロックスカラー（|）では改行が残り、折りたたみのスカラー（>）では行がスペースでつながります。どちらも、\\\\n のエスケープを使った標準の JSON 文字列になります。\"}},{\"@type\":\"Question\",\"name\":\"コメントはどうなりますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"JSON はコメントに対応していないため、YAML のコメントは解析のときに取り除かれます。残しておきたい場合は、変換した JSON と一緒に元の YAML も保管してください。\"}},{\"@type\":\"Question\",\"name\":\"YAML の明示的な型タグに対応していますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"はい。!!str、!!int、!!float、!!bool、!!null、!!seq、!!map、!!timestamp をすべて認識します。日付は 2024-11-05T00:00:00.000Z のような ISO 形式のテキストになります。JSON には !!set と !!binary にあたる形がないため、セットはリストに、バイナリデータは Base64 のテキストのままになります。\"}},{\"@type\":\"Question\",\"name\":\"複数の文書を含む YAML に対応していますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"はい。--- で区切られた複数文書の YAML は、文書 1 つを 1 要素とする JSON 配列に変換されます。\"}}]}"}</script>
+</head>
+
+## 使いどころ
+
+### Kubernetes のマニフェストを YAML から JSON に変換する
+
+Kubernetes のリソースはたいてい YAML で書かれますが、Pulumi、CDK8s、独自のコントローラーなどでは JSON が必要なことがよくあります。YAML を貼り付けて JSON に変換し、出力をそのままツールに渡せば、マニフェストを手で書き直さずに済みます。
+
+### CI/CD のワークフローファイルを調べる
+
+GitHub Actions、GitLab CI、CircleCI はどれも YAML を使います。ファイルを貼り付けると、アンカーの不足やキーの重複が、行と列とともに報告されます。変換できれば、すべてのエイリアスを展開した構造が JSON で見えます。GitHub Actions のファイルの `on:` というキーも、名前がそのまま残ります。
+
+### 人が編集しやすいように、設定を JSON から YAML に移す
+
+入れ子の深い `config.json` は、編集がつらくなります。読みやすい YAML に変換してエディターで編集し、実行環境が JSON を求めるなら、デプロイの前に JSON に戻してください。
+
+### JSON を経由して YAML を検証する
+
+YAML → JSON の変換が成功すれば、YAML が正しく解析できる証拠になります。失敗すると、エラーメッセージに行と列が示され、テキスト中の場所も表示されます。JSON → YAML → JSON と往復すれば、同じ JSON に戻るはずです。
+
+## 仕組み
+
+1. <strong>入力欄に YAML か JSON を貼り付ける</strong>：テキストそのものを貼り付けます。ファイルのアップロードはありません。「サンプルを読み込む」で例が入ります。
+2. <strong>方向を選ぶ</strong>：最初は YAML → JSON です。上で逆の方向を選ぶか、「入れ替え」を押すと、向きが逆になり、出力が新しい入力に移ります。
+3. <strong>解析と検証</strong>：入力に合わせて、js-yaml がアンカーとエイリアスを展開し、型タグを適用します。エラーには行番号と列番号が付きます。
+4. <strong>目的の形式で書き出す</strong>：字下げはスペース 2 つですが、4 つに、JSON ならタブにも変えられます。キーを並べ替える、JSON を 1 行にする、YAML を短いフロースタイルで書く、といった選択もできます。
+5. <strong>コピーまたはダウンロード</strong>：1 クリックでコピーするか、`converted.json` または `converted.yaml` としてダウンロードします。入力は左側に残るので、設定を変えて何度でも変換できます。
+
+## 例
+
+<strong>入力：</strong>
+
+<pre className="typedSample" lang="en" dir="ltr" translate="no">{"name: ZTools\ntools: 519\ncategories:\n  - text\n  - image\n  - data"}</pre>
+
+<strong>出力：</strong>
+
+<pre className="typedSample" lang="en" dir="ltr" translate="no">{"{\n  \"name\": \"ZTools\",\n  \"tools\": 519,\n  \"categories\": [\n    \"text\",\n    \"image\",\n    \"data\"\n  ]\n}"}</pre>
+
+---
+
+<p><strong>入力：</strong> <bdi lang="en" dir="ltr" translate="no">{"{ \"version\": 1, \"services\": { \"web\": { \"port\": 8080 } } }"}</bdi></p>
+
+<strong>出力：</strong>
+
+<pre className="typedSample" lang="en" dir="ltr" translate="no">{"version: 1\nservices:\n  web:\n    port: 8080"}</pre>
+
+## よくある質問
+
+<details>
+<summary><strong>YAML のどのバージョンに対応していますか？</strong></summary>
+
+設定ファイルに合わせた組み合わせです。引用符のない yes、no、on、off は、YAML 1.2 と同じく単語のままで、真偽値になるのは true と false だけです。数値と日付は YAML 1.1 に従うので、010 は 8 進数の 8、1:30 は 90 と読まれます。文字のまま残すには、引用符で囲んでください。
+
+</details>
+
+<details>
+<summary><strong>YAML のアンカーとエイリアスは残りますか？</strong></summary>
+
+解析のときに展開され、JSON の出力にはすべて展開した構造が入ります。逆方向の YAML の出力に、アンカーが自動で付くことはありません。必要なら、変換した後に手で加えてください。
+
+</details>
+
+<details>
+<summary><strong>複数行の文字列はどう扱われますか？</strong></summary>
+
+リテラルのブロックスカラー（`|`）では改行が残り、折りたたみのスカラー（`&gt;`）では行がスペースでつながります。どちらも、`\\n` のエスケープを使った標準の JSON 文字列になります。
+
+</details>
+
+<details>
+<summary><strong>コメントはどうなりますか？</strong></summary>
+
+JSON はコメントに対応していないため、YAML のコメントは解析のときに取り除かれます。残しておきたい場合は、変換した JSON と一緒に元の YAML も保管してください。
+
+</details>
+
+<details>
+<summary><strong>YAML の明示的な型タグに対応していますか？</strong></summary>
+
+はい。`!!str`、`!!int`、`!!float`、`!!bool`、`!!null`、`!!seq`、`!!map`、`!!timestamp` をすべて認識します。日付は 2024-11-05T00:00:00.000Z のような ISO 形式のテキストになります。JSON には `!!set` と `!!binary` にあたる形がないため、セットはリストに、バイナリデータは Base64 のテキストのままになります。
+
+</details>
+
+<details>
+<summary><strong>複数の文書を含む YAML に対応していますか？</strong></summary>
+
+はい。`---` で区切られた複数文書の YAML は、文書 1 つを 1 要素とする JSON 配列に変換されます。
+
+</details>
+
+## ヒント
+
+- YAML の構文を確かめたいときは、変換してみましょう。変換できれば、正しく書けているとほぼ判断できます。
+- このツールは "yes" と "no" を単語のまま残しますが、YAML 1.1 のほかのパーサーでは、今でも `true` と `false` に変わることがあります。ほかのプログラムが読むファイルでは、引用符で囲んでください。
+- GitHub Actions をデバッグするときは、workflow.yml を JSON に変換すると、アンカーを展開した状態で、すべてのジョブとステップを確認できます。
+- YAML に戻すときは、読みやすいブロックスタイルを選び、フロースタイルは短い構造を 1 行で書くときだけにしましょう。
+
+## 今すぐ試す
+
+<strong>[https://ztools.zaions.com/ja/tools/yaml-to-json](https://ztools.zaions.com/ja/tools/yaml-to-json)</strong>でYAML→JSONを開いて使います。
+
+[ツールを開く ↗](https://ztools.zaions.com/ja/tools/yaml-to-json)
+
+---
+
+<small>最終更新：2026-12-27 · 執筆：ZTools チーム · [このページを GitHub で編集](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/ja/docusaurus-plugin-content-docs/current/tools/data/yaml-to-json.mdx)</small>

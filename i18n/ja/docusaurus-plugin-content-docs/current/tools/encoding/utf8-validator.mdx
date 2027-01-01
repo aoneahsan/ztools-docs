@@ -1,0 +1,117 @@
+---
+id: utf8-validator
+title: "UTF-8 検証ツール — 文字コードを確かめる、無料"
+description: "テキスト、16 進数、エスケープしたバイトの UTF-8 を検証します。無効な並びと BOM を見つけ、どのバイトが規則に反しているかを理由と一緒に示します。"
+sidebar_label: "UTF-8 検証ツール"
+keywords:
+  - "utf-8 validator online"
+  - "check utf8 encoding"
+  - "detect mojibake"
+  - "utf8 byte validator"
+  - "utf-8 bom check"
+last_update:
+  date: 2026-12-26
+  author: "ZTools チーム"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# UTF-8 検証ツール
+
+UTF-8 は、今の Web で最も広く使われている文字コードです。ASCII と互換性があり、すべての Unicode の文字に対応し、長さは可変です（1 コードポイントにつき 1〜4 バイト）。違う文字コードで読んだバイトは「文字化け」になり、無効な UTF-8 は、厳密なパーサー（Python、Rust、JSON のパーサー）ではエラーになります。ZTools の「UTF-8 検証ツール」は、テキスト、16 進数のバイト、\\xC3\\xA9 のようなエスケープしたバイトが、UTF-8 として正しく並んでいるかを確かめます。最初の無効なバイトを理由と一緒に示し、バイト順マーク（BOM）も見つけます。
+
+<ToolCTA href="https://ztools.zaions.com/utf8-validator" toolName="UTF-8 検証ツール" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"文字化けとは何ですか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"エンコードとデコードの文字コードが違うために、崩れてしまったテキストのことです。「Ã©」は、「é」の UTF-8 の 2 バイトを Latin-1 として読んだものです。何が起きたのかは、バイト表示を見るとわかります。\"}},{\"@type\":\"Question\",\"name\":\"BOM は残したほうがよいですか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"UTF-8 では BOM は任意で、今のほとんどのパーサーは処理できます。できないものもあります。Python では、ファイルを utf-8-sig で開かないと、CSV の最初の列名に BOM が残ります。迷ったら取り除いてください。\"}},{\"@type\":\"Question\",\"name\":\"冗長なエンコードとは何ですか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"必要より多いバイトで文字を書くことです。たとえば「/」（0x2F）を C0 AF と書きます。昔はこれを受け入れるデコーダーがあり、攻撃者がパスの検査をすり抜けられました。標準では禁止されていて、このツールも無効と判定します。\"}},{\"@type\":\"Question\",\"name\":\"プライバシーは守られますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"すべてブラウザー内で動作します。\"}}]}"}</script>
+</head>
+
+## 使いどころ
+
+### 集めたテキストの「文字化け」を調べる
+
+「é」ではなく「Ã©」と表示される。貼り付けると、バイト表示は C3 83 C2 A9 になります。UTF-8 としては有効ですが、2 回エンコードされています。é だけなら C3 A9 だからです。
+
+### 失敗した読み込みのバイトを調べる
+
+ある文字で読み込みが止まってしまう。前後のバイトを 16 進数のビューアーからコピーし、「16 進」を選んで、どのバイトが規則に反しているかを確かめましょう。
+
+### BOM（バイト順マーク）があるか確かめる
+
+UTF-8 の BOM（0xEF 0xBB 0xBF）を付けるツールがあります。ほとんどのパーサーは処理できますが、つまずくものもあります。BOM があるかどうかがわかります。
+
+### バイトがテキストかどうか確かめる
+
+ランダムなバイナリが、有効な UTF-8 になることはめったにありません。一部を 16 進数で貼り付けましょう。初めのほうでエラーになるなら、UTF-8 のテキストではなさそうです。
+
+## 仕組み
+
+1. <strong>テキストかバイトを入力する</strong>：初めの設定はテキストです。バイトなら、「詳細設定」の「入力の読み取り方」で「16 進」か \\xNN を選ぶか、例をクリックします。
+2. <strong>検証する</strong>：バイトを順に調べます。UTF-8 の規則は、ASCII（0xxxxxxx）、2 バイト（110xxxxx 10xxxxxx）、3 バイト、4 バイトです。継続バイトは、どれも 10 で始まります。
+3. <strong>問題を示す</strong>：無効な先頭バイト、足りない、または間違った継続バイト、冗長なエンコード、サロゲート、U+10FFFF を超える値を見つけます。
+4. <strong>表示する</strong>：有効なら、バイトとコードポイントの数と、最初の 48 文字のバイトを表示します。無効なら、バイトの位置と理由を表示します。「レポートをコピー」で、テキストの概要をコピーできます。
+
+## 例
+
+<p><strong>入力：</strong> <bdi lang="en" dir="ltr" translate="no">{"Hex \"C3 A9\" (é in UTF-8)"}</bdi></p>
+
+<p><strong>出力：</strong> <bdi lang="en" dir="ltr" translate="no">{"Valid. 2 bytes, 1 code point: \"é\" (U+00E9)."}</bdi></p>
+
+---
+
+<p><strong>入力：</strong> <bdi lang="en" dir="ltr" translate="no">{"Hex \"E9\" (é in Latin-1)"}</bdi></p>
+
+<p><strong>出力：</strong> <bdi lang="en" dir="ltr" translate="no">{"Invalid UTF-8: E9 starts a 3-byte sequence, and the input ends before the other two bytes. A lone E9 often means Latin-1 / Windows-1252."}</bdi></p>
+
+---
+
+<p><strong>入力：</strong> <bdi lang="en" dir="ltr" translate="no">{"Hex \"EF BB BF E2 9C 93\""}</bdi></p>
+
+<p><strong>出力：</strong> <bdi lang="en" dir="ltr" translate="no">{"Valid UTF-8 with BOM (EF BB BF) prefix. The breakdown shows the BOM, then \"✓\"."}</bdi></p>
+
+## よくある質問
+
+<details>
+<summary><strong>文字化けとは何ですか？</strong></summary>
+
+エンコードとデコードの文字コードが違うために、崩れてしまったテキストのことです。「Ã©」は、「é」の UTF-8 の 2 バイトを Latin-1 として読んだものです。何が起きたのかは、バイト表示を見るとわかります。
+
+</details>
+
+<details>
+<summary><strong>BOM は残したほうがよいですか？</strong></summary>
+
+UTF-8 では BOM は任意で、今のほとんどのパーサーは処理できます。できないものもあります。Python では、ファイルを utf-8-sig で開かないと、CSV の最初の列名に BOM が残ります。迷ったら取り除いてください。
+
+</details>
+
+<details>
+<summary><strong>冗長なエンコードとは何ですか？</strong></summary>
+
+必要より多いバイトで文字を書くことです。たとえば「/」（0x2F）を C0 AF と書きます。昔はこれを受け入れるデコーダーがあり、攻撃者がパスの検査をすり抜けられました。標準では禁止されていて、このツールも無効と判定します。
+
+</details>
+
+<details>
+<summary><strong>プライバシーは守られますか？</strong></summary>
+
+すべてブラウザー内で動作します。
+
+</details>
+
+## ヒント
+
+- 「文字化け」を調べるとき、流れはたいてい、元の文字コード → X として誤ってデコード → Y として再びエンコード、です。正しい文字のバイトと比べると、どの段階で間違えたかがわかります。
+- UTF-8 のファイルをつなげるときは、必ず BOM を取り除きましょう。ファイルの途中の BOM は、見えない文字として残ります。
+- ユーザーがアップロードしたものは、処理の前に検証しましょう。無効な UTF-8 は、処理の奥ではなく入口で拒否します。
+- 変換して元に戻しても壊れないように、RFC 3629 の定めるとおり、厳密な UTF-8 のデコーダー（冗長な形もサロゲートも認めないもの）を使いましょう。
+
+## 今すぐ試す
+
+<strong>[https://ztools.zaions.com/ja/utf8-validator](https://ztools.zaions.com/ja/utf8-validator)</strong>でUTF-8 検証ツールを開いて使います。
+
+[ツールを開く ↗](https://ztools.zaions.com/ja/utf8-validator)
+
+---
+
+<small>最終更新：2026-12-26 · 執筆：ZTools チーム · [このページを GitHub で編集](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/ja/docusaurus-plugin-content-docs/current/tools/encoding/utf8-validator.mdx)</small>

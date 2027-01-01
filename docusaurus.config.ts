@@ -6,6 +6,7 @@ import path from 'node:path';
 import localeFiles from './plugins/locale-files';
 import {DEFAULT_LOCALE, LOCALES, OFFERED_LOCALES, WEBSITE_LOCALES, isLocale, localePrefix, localeRow} from './plugins/locales';
 import noGlobalHighlighter from './plugins/no-global-highlighter';
+import plainSamples from './plugins/plain-samples';
 import reactApart from './plugins/react-apart';
 import {seoRedirects} from './plugins/seo-redirects';
 
@@ -259,6 +260,7 @@ const config: Config = {
       {
         docs: {
           sidebarPath: './sidebars.ts',
+          beforeDefaultRemarkPlugins: [plainSamples],
           // `docs/` is BOTH the published content dir and the home of the
           // fixed-path internal file docs/MANUAL-TASKS.md. Keep the path (the
           // global rule fixes it) but never publish it — this repo is public.

@@ -1,0 +1,138 @@
+---
+id: split-string
+title: "文字列の分割 — 区切り文字でテキストを行に分ける（無料）"
+description: "カンマ、縦線、正規表現、固定長など、どんな区切りでも文字列を分割し、行、番号付きのリスト、JSON 配列、CSV の行に。前後の空白を整え、空の部分を取り除きます。"
+sidebar_label: "文字列の分割"
+keywords:
+  - "split string"
+  - "string splitter"
+  - "split by separator"
+  - "csv split tool"
+  - "text splitter"
+  - "split by delimiter"
+last_update:
+  date: 2026-12-27
+  author: "ZTools チーム"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# 文字列の分割
+
+1 つの文字列を、区切り文字（1 文字、複数の文字、正規表現）、固定長、1 文字ずつのどれかで分け、リストにするツールです。文字列の結合の逆にあたります。カンマ区切りの設定をリストに戻す、長い URL をクエリパラメータごとに分ける、メールの宛先をばらす、ログの行を処理する、といった作業に使えます。ZTools の「文字列の分割」は、指定した文字（カンマ、縦線、セミコロン、タブ、好きな文字）、正規表現、固定長、1 文字ずつの分割に対応しています。分けた部分の前後の空白を整え、空のものを取り除き、行、番号付きのリスト、JSON 配列、CSV の行で出力できます。
+
+<ToolCTA href="https://ztools.zaions.com/split-string" toolName="文字列の分割" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"正規表現の区切りに対応していますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"はい、JavaScript の正規表現の書き方です。続いた空白（\\\\s+）や、「,;| のどれか」を [,;|] で分けるときに役立ちます。\"}},{\"@type\":\"Question\",\"name\":\"区切り文字を残すには、どうすればよいですか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"([,;]) のように、キャプチャグループの入った正規表現を使ってください。「a,b;c」は、a、「,」、b、「;」、c に分かれます。JavaScript の split は、グループに一致したものを部分の間に入れるからです。\"}},{\"@type\":\"Question\",\"name\":\"引用符の付いた CSV のセルは、どうなりますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"単純にカンマで分けると、\\\"a, b\\\", c, d のようなセルで間違えます（3 つのはずが 4 つになります）。RFC 4180 の CSV には、カンマでの分割ではなく、本物の CSV パーサーを使ってください。\"}},{\"@type\":\"Question\",\"name\":\"JSON 配列に分割できますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"はい。「出力形式」で「JSON 配列」を選んでください。結果は、角括弧の中に、引用符の付いた項目が 1 行に 1 つずつ入り、そのままコードに貼り付けられます。\"}},{\"@type\":\"Question\",\"name\":\"sed や awk とは、どう違いますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"考え方は同じです。ZTools はブラウザーで動くのでシェルが要らず、区切り文字、正規表現、固定長、1 文字ずつの分割を 1 つのページで行えます。\"}},{\"@type\":\"Question\",\"name\":\"空の部分は、どうなりますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"区切り文字が先頭や末尾にあったり、続いていたりすると（,a,b,,c, など）、空の部分ができます。初めの設定では取り除かれます。位置が大事なときなど、残したい場合は「空の部分を削除」をオフにしてください。\"}}]}"}</script>
+</head>
+
+## 使いどころ
+
+### 環境変数や設定の文字列を読み解く
+
+`ALLOWED_ORIGINS=a.com,b.com,c.com` のような環境変数を、ホスト名のリストに分けて、確かめたり、別の形式に貼り付けたりできます。
+
+### メールの宛先をばらす
+
+50 件のアドレスが入った長い宛先欄を、1 行に 1 件のリストに変え、確認やメーリングリストへの移行に使えます。分割した数で、何件あるかもわかります。
+
+### CSV のセルの分解
+
+タグのリスト `red;green;blue` が入った CSV のセルを `;` で分け、1 つずつのタグとして整えられます。
+
+### URL のクエリパラメータの分解
+
+`?a=1&b=2&c=3` を `&` で分け、パラメータを 1 行ずつ確かめます。長いリダイレクトの URL を調べるときに役立ちます。
+
+### 固定長での分割
+
+64 文字の 16 進数のハッシュを、4 文字ずつ 16 組に分けましょう。2 人で見比べたり、電話で読み上げたりできます。
+
+## 仕組み
+
+1. <strong>文字列を貼り付ける</strong>：1 行でも、何行でもかまいません。分割の前に、入力全体を 1 つの文字列として扱います。
+2. <strong>分割の方法を選ぶ</strong>：「詳細設定」の「分割の方法」で、「区切り文字」（初めの設定）、「正規表現」、「固定長」（N 文字ごと）、「1 文字ずつ」から選びます。空白で分けるには、初めから `\\s+` が入っている「正規表現」を使ってください。
+3. <strong>区切り文字を指定する</strong>：カンマ、セミコロン、縦線、スペース、タブ、改行のボタンを使うか、好きな文字を入力します。「正規表現」では、スラッシュなしでパターンを入力してください。
+4. <strong>整え方と形式を決める</strong>：「前後を整理」と「空の部分を削除」は、初めからオンです。出力形式は、「行」「番号付き」「JSON 配列」「CSV の行」から選べます。
+5. <strong>コピーまたはダウンロードする</strong>：結果をコピーするか、形式に合わせて .txt、.json、.csv でダウンロードします。
+
+## 例
+
+<p><strong>入力：</strong> <bdi lang="en" dir="ltr" translate="no">{"\"alice@x.com, bob@x.com,carol@x.com\" — split by \",\""}</bdi></p>
+
+<p><strong>出力：</strong> <bdi lang="en" dir="ltr" translate="no">{"3 lines: alice@x.com, bob@x.com, carol@x.com. The space before \"bob\" is trimmed."}</bdi></p>
+
+---
+
+<p><strong>入力：</strong> <bdi lang="en" dir="ltr" translate="no">{"\"abcdefgh\" — split every 2 chars"}</bdi></p>
+
+<p><strong>出力：</strong> <bdi lang="en" dir="ltr" translate="no">{"4 lines: \"ab\", \"cd\", \"ef\", \"gh\"."}</bdi></p>
+
+---
+
+<p><strong>入力：</strong> <bdi lang="en" dir="ltr" translate="no">{"\"key1=v1&key2=v2&key3=v3\" — regex [&=]"}</bdi></p>
+
+<p><strong>出力：</strong> <bdi lang="en" dir="ltr" translate="no">{"6 lines: key1, v1, key2, v2, key3, v3. Splitting by \"&\" alone gives the 3 pairs."}</bdi></p>
+
+## よくある質問
+
+<details>
+<summary><strong>正規表現の区切りに対応していますか？</strong></summary>
+
+はい、JavaScript の正規表現の書き方です。続いた空白（`\\s+`）や、「,;| のどれか」を `[,;|]` で分けるときに役立ちます。
+
+</details>
+
+<details>
+<summary><strong>区切り文字を残すには、どうすればよいですか？</strong></summary>
+
+`([,;])` のように、キャプチャグループの入った正規表現を使ってください。「a,b;c」は、a、「,」、b、「;」、c に分かれます。JavaScript の split は、グループに一致したものを部分の間に入れるからです。
+
+</details>
+
+<details>
+<summary><strong>引用符の付いた CSV のセルは、どうなりますか？</strong></summary>
+
+単純にカンマで分けると、`"a, b", c, d` のようなセルで間違えます（3 つのはずが 4 つになります）。RFC 4180 の CSV には、カンマでの分割ではなく、本物の CSV パーサーを使ってください。
+
+</details>
+
+<details>
+<summary><strong>JSON 配列に分割できますか？</strong></summary>
+
+はい。「出力形式」で「JSON 配列」を選んでください。結果は、角括弧の中に、引用符の付いた項目が 1 行に 1 つずつ入り、そのままコードに貼り付けられます。
+
+</details>
+
+<details>
+<summary><strong>sed や awk とは、どう違いますか？</strong></summary>
+
+考え方は同じです。ZTools はブラウザーで動くのでシェルが要らず、区切り文字、正規表現、固定長、1 文字ずつの分割を 1 つのページで行えます。
+
+</details>
+
+<details>
+<summary><strong>空の部分は、どうなりますか？</strong></summary>
+
+区切り文字が先頭や末尾にあったり、続いていたりすると（`,a,b,,c,` など）、空の部分ができます。初めの設定では取り除かれます。位置が大事なときなど、残したい場合は「空の部分を削除」をオフにしてください。
+
+</details>
+
+## ヒント
+
+- 人が手で入力した文章では、「前後を整理」と「空の部分を削除」をオンのままにしましょう。余分なスペースやカンマのほとんどが消えます。
+- CSV には、本物のパーサー（Papa Parse や、CSV から JSON への変換ツール）を使いましょう。引用符の付いたセルでは、カンマでの分割は安全ではありません。
+- 正規表現で分けたら、コピーの前に、分割した数と最初の数行を見ましょう。一致しすぎるパターンでも、見た目は整ったリストになります。
+- 文字列の結合と組み合わせると、分割、変更、再結合を続けて行えます。
+- 固定長と 1 文字ずつの分割では、スペースも含めてすべての文字が残ります。そのため、「前後を整理」と「空の部分を削除」は使われません。
+
+## 今すぐ試す
+
+<strong>[https://ztools.zaions.com/ja/split-string](https://ztools.zaions.com/ja/split-string)</strong>で文字列の分割を開いて使います。
+
+[ツールを開く ↗](https://ztools.zaions.com/ja/split-string)
+
+---
+
+<small>最終更新：2026-12-27 · 執筆：ZTools チーム · [このページを GitHub で編集](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/ja/docusaurus-plugin-content-docs/current/tools/text/split-string.mdx)</small>

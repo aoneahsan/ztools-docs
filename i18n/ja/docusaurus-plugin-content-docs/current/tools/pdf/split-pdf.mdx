@@ -1,0 +1,130 @@
+---
+id: split-pdf
+title: "PDF 分割 — ページを抜き出す、ファイルをいくつかに分ける"
+description: "PDF を、ページ範囲、N ページごと、1 ページずつのどれかで複数のファイルに分けます。ブラウザー内で動作し、アップロード、透かし、メールアドレスは不要です。"
+sidebar_label: "PDF 分割"
+keywords:
+  - "split pdf"
+  - "pdf splitter"
+  - "split pdf into multiple files"
+  - "extract pdf pages"
+  - "break pdf"
+  - "divide pdf"
+  - "separate pdf pages"
+  - "free pdf splitter"
+  - "pdf splitter no upload"
+last_update:
+  date: 2026-12-27
+  author: "ZTools チーム"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# PDF 分割
+
+PDF 分割は、1 つの PDF を、ページ範囲または決まったページ数で 2 つ以上の小さな PDF に分けるツールです。ZTools の PDF 分割は、`pdf-lib` を使ってすべてブラウザー内で動作します。アップロードも透かしもなく、100 MB までのファイルに対応します。分け方は、ページ範囲（例：「1-5, 7, 10-12」）、N ページごと（長いファイルを均等に分けるときに便利）、または 1 ページにつき 1 つの PDF（複数ページのスキャンを個別に保管するとき）から選べます。
+
+<ToolCTA href="https://ztools.zaions.com/split-pdf" toolName="PDF 分割" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"PDF はサーバーにアップロードされますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"いいえ。分割は pdf-lib を使ってすべてブラウザー内で行います。分割しながら DevTools → Network を開くと、PDF がどこにも送信されていないことがわかります。\"}},{\"@type\":\"Question\",\"name\":\"ファイルサイズに上限はありますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"はい、PDF 1 つにつき 100 MB です。とても大きなファイルにはブラウザーの空きメモリも必要なので、パソコンなら問題なくても、スマートフォンでは苦しいことがあります。\"}},{\"@type\":\"Question\",\"name\":\"分割したファイルは、元より小さくなりますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"自分のページだけを含むので、ふつうは小さくなります。ただし、複数のページで共有しているフォントや画像は、必要とするファイルのすべてにコピーされるため、合計すると元より大きくなることがあります。さらに小さくするには、出力を「PDF 圧縮 アドバンス」にかけてください。\"}},{\"@type\":\"Question\",\"name\":\"フォームの欄、しおり、注釈は残りますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"ページ上のコメント、リンク、その他の注釈はコピーされます。しおりはコピーされません。フォームの枠は表示されますが、新しいファイルではフォームとして動かないので、分割する前に記入してください。\"}},{\"@type\":\"Question\",\"name\":\"パスワードで保護された PDF を分割できますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"先に「PDF ロック解除」で解除してください（パスワードを知っている必要があります）。暗号化されたままの PDF は、その旨のメッセージを出して受け付けません。\"}},{\"@type\":\"Question\",\"name\":\"出力ファイルの名前はどうなりますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"「出力ファイル名の先頭に付ける文字」に番号が付きます。split-1.pdf、split-2.pdf、全部まとめたものは split.zip です。ダウンロードする前に、「split」を好きな言葉に変えてください。\"}}]}"}</script>
+</head>
+
+## 使いどころ
+
+### 長いレポートの必要な章だけを共有する
+
+200 ページの取締役会資料に、役員ごとの章があるとします。章ごとにページ範囲を 1 つ入力して分割し、それぞれの担当部分だけを送ります。確認が早く、メールも軽くなり、「87 ページまでスクロールしてください」と書く必要も減ります。
+
+### 複数ページのスキャンを、1 ページずつの文書として保管する
+
+スキャナーは、30 枚のレシートの束を 1 つの PDF にしてしまうことがよくあります。30 個のファイルに分ければ、レシートごとに帳簿の項目、経費精算書、取引先のフォルダーへ整理できます。
+
+### 社外に渡す前に、機密の部分を外す
+
+契約書の 28〜35 ページに、社内の価格を載せた付録があるとします。「1〜27 ページ」（相手に送る版）と「28〜35 ページ」（社内に残す版）に分けましょう。クリックできる目次がそのページを指していた場合でも、切り離したページとその文字は新しいファイルに入りません。そのページだけで使われていた画像も入りません。古い PDF や壊れた PDF の中には、そこまで分解できないものがわずかにあります。本当に秘密の資料を送る前に、新しいファイルを開いて確かめてください。
+
+### 試験問題や請求書の束を準備する
+
+クラス全員分、30 種類の試験問題を 1 つの PDF にまとめて作り、1 ページずつに分ければ、メールや LMS へのアップロード用に、生徒ごとのファイルができます。請求書をまとめて発行するときも同じ手順です。
+
+## 仕組み
+
+1. <strong>PDF をドラッグ＆ドロップするか、選択する</strong>：ファイルは、File API でブラウザーのメモリに読み込まれます。何もアップロードされません。上限は 100 MB です。
+2. <strong>分割の方法を選ぶ</strong>：「範囲」（例：「1-5, 7, 10-12」）、均等に分ける「N ページごと」、1 ページにつき 1 つの PDF にする「1 ページずつ」があります。
+3. <strong>プレビューを確かめる</strong>：ページのサムネイルは、どの出力ファイルに入るかで色分けされ、どの範囲にも入っていないページ数も表示されます。プレビューは最初の 240 ページまでですが、残りもきちんと分割されます。
+4. <strong>「分割して PDF をダウンロード」を押す</strong>：`pdf-lib` が各範囲のページを新しい文書にコピーし、テキスト、フォント、画像はそのままに、個別の PDF として保存します。
+5. <strong>ファイルを保存する</strong>：1 ファイルなら、そのままダウンロードされます。複数なら ZIP にまとめてダウンロードされ、それぞれのサイズと個別の「ダウンロード」ボタンも一覧に並びます。
+
+## 例
+
+<p><strong>入力：</strong> <bdi lang="en" dir="ltr" translate="no">{"120-page user manual, \"Every N\" set to 30, file name prefix \"manual\""}</bdi></p>
+
+<p><strong>出力：</strong> <bdi lang="en" dir="ltr" translate="no">{"`manual.zip` with 4 PDFs: `manual-1.pdf` (pages 1-30), `manual-2.pdf` (31-60), `manual-3.pdf` (61-90), `manual-4.pdf` (91-120)"}</bdi></p>
+
+---
+
+<p><strong>入力：</strong> <bdi lang="en" dir="ltr" translate="no">{"50-page invoice batch, \"Each page\""}</bdi></p>
+
+<p><strong>出力：</strong> <bdi lang="en" dir="ltr" translate="no">{"50 single-page PDFs in a ZIP — ready to file or email individually"}</bdi></p>
+
+## よくある質問
+
+<details>
+<summary><strong>PDF はサーバーにアップロードされますか？</strong></summary>
+
+いいえ。分割は `pdf-lib` を使ってすべてブラウザー内で行います。分割しながら DevTools → Network を開くと、PDF がどこにも送信されていないことがわかります。
+
+</details>
+
+<details>
+<summary><strong>ファイルサイズに上限はありますか？</strong></summary>
+
+はい、PDF 1 つにつき 100 MB です。とても大きなファイルにはブラウザーの空きメモリも必要なので、パソコンなら問題なくても、スマートフォンでは苦しいことがあります。
+
+</details>
+
+<details>
+<summary><strong>分割したファイルは、元より小さくなりますか？</strong></summary>
+
+自分のページだけを含むので、ふつうは小さくなります。ただし、複数のページで共有しているフォントや画像は、必要とするファイルのすべてにコピーされるため、合計すると元より大きくなることがあります。さらに小さくするには、出力を「PDF 圧縮 アドバンス」にかけてください。
+
+</details>
+
+<details>
+<summary><strong>フォームの欄、しおり、注釈は残りますか？</strong></summary>
+
+ページ上のコメント、リンク、その他の注釈はコピーされます。しおりはコピーされません。フォームの枠は表示されますが、新しいファイルではフォームとして動かないので、分割する前に記入してください。
+
+</details>
+
+<details>
+<summary><strong>パスワードで保護された PDF を分割できますか？</strong></summary>
+
+先に「PDF ロック解除」で解除してください（パスワードを知っている必要があります）。暗号化されたままの PDF は、その旨のメッセージを出して受け付けません。
+
+</details>
+
+<details>
+<summary><strong>出力ファイルの名前はどうなりますか？</strong></summary>
+
+「出力ファイル名の先頭に付ける文字」に番号が付きます。`split-1.pdf`、`split-2.pdf`、全部まとめたものは `split.zip` です。ダウンロードする前に、「split」を好きな言葉に変えてください。
+
+</details>
+
+## ヒント
+
+- 「範囲」では、カンマごとに新しいファイルになります。「1-5, 7, 10」なら PDF は 3 つです。それらのページを 1 つの PDF にまとめるなら、「PDF ページの抽出」を使ってください。
+- 1 ページずつの文書の束（レシート、請求書、試験問題）には、「1 ページずつ」を使いましょう。
+- メール用に各ファイルをできるだけ小さくしたいなら、後で「PDF 圧縮 アドバンス」も使いましょう。
+- 毎月同じ分け方をするなら、範囲の文字列をメモに残して貼り付けましょう。ツールは覚えていません。
+
+## 今すぐ試す
+
+<strong>[https://ztools.zaions.com/ja/split-pdf](https://ztools.zaions.com/ja/split-pdf)</strong>でPDF 分割を開いて使います。
+
+[ツールを開く ↗](https://ztools.zaions.com/ja/split-pdf)
+
+---
+
+<small>最終更新：2026-12-27 · 執筆：ZTools チーム · [このページを GitHub で編集](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/ja/docusaurus-plugin-content-docs/current/tools/pdf/split-pdf.mdx)</small>

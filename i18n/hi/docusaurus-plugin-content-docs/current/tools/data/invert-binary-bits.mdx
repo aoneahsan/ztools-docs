@@ -1,0 +1,116 @@
+---
+id: invert-binary-bits
+title: "बाइनरी बिट उलटें — bitwise NOT, एक का पूरक, मुफ़्त"
+description: "बाइनरी स्ट्रिंग की हर बिट अपने ब्राउज़र में उलटें (NOT)। पहले और बाद की बिट बाइट-दर-बाइट देखें, हर एक के बिना चिह्न वाले दशमलव मान के साथ।"
+sidebar_label: "बाइनरी बिट उलटें"
+keywords:
+  - "invert binary bits"
+  - "bitwise NOT online"
+  - "ones complement calculator"
+  - "flip bits tool"
+  - "binary inverter"
+last_update:
+  date: 2026-12-27
+  author: "ZTools टीम"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# बाइनरी बिट उलटें
+
+बाइनरी बिट उलटने पर हर 0, 1 हो जाता है और हर 1, 0। यह bitwise NOT (~) है, जिसे एक का पूरक (one's complement) भी कहते हैं। नतीजा बिट की चौड़ाई पर टिका है: 0 का NOT एक बिट में 1 है, और 8 बिट में 11111111 (255)। ZTools का "बाइनरी बिट उलटें" टूल आपके लिखे बाइनरी अंक उलटता है, इसलिए जितने अंक, उतनी चौड़ाई। वह पहले और बाद की बिट 8 के समूहों में दिखाता है, और 256 बिट तक दोनों का बिना चिह्न वाला दशमलव मान भी। बिटमास्क बनाने, दो का पूरक सीखने और बिट वाला कोड जाँचने में काम आता है।
+
+<ToolCTA href="https://ztools.zaions.com/invert-binary-bits" toolName="बाइनरी बिट उलटें" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"नतीजा चौड़ाई पर क्यों टिका है?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"NOT(5) है 1...11010 — पर आगे कितने 1 होंगे, यह चौड़ाई से तय होता है। 8-bit में 250 (चिह्न के साथ −6)। 16-bit में 65530 (चिह्न के साथ −6)। 32-bit में 4294967290 (चिह्न के साथ −6)। टूल उतनी ही बिट लेता है जितनी आप लिखते हैं, और बिना चिह्न वाला मान दिखाता है।\"}},{\"@type\":\"Question\",\"name\":\"JavaScript में ~5 = -6 — क्यों?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"JavaScript bitwise काम चिह्न वाले 32-bit पूर्णांकों पर करता है। ~5 है 0xFFFFFFFA, जो चिह्न के साथ −6 पढ़ा जाता है। यहाँ देखना हो, तो 5 को 32 अंकों में लिखें: उलटा मान 4294967290 दिखेगा, यानी वही बिट, बिना चिह्न के।\"}},{\"@type\":\"Question\",\"name\":\"एक का पूरक या दो का पूरक?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"एक का पूरक = NOT (बस सारी बिट उलट दें)। दो का पूरक = NOT + 1 (साफ़ ऋणात्मक मान देता है)। आज के कंप्यूटर ऋणात्मक संख्याओं के लिए दो का पूरक लेते हैं।\"}},{\"@type\":\"Question\",\"name\":\"निजता?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"सब ब्राउज़र में।\"}}]}"}</script>
+</head>
+
+## कहाँ काम आता है
+
+### बिट को 0 करने का मास्क बनाना
+
+किसी मान की बिट 2, 3 और 5 को 0 करना है? मास्क 0b00101100 बनाएँ, उसका NOT लें (0b11010011), और मान के साथ AND करें।
+
+### दो का पूरक सीखना
+
+n का दो का पूरक = NOT(n) + 1 (तय चौड़ाई में)। टूल NOT वाला क़दम देता है; 1 आप ख़ुद जोड़ें।
+
+### कोड में bitwise NOT जाँचना
+
+C, Rust, Python और JavaScript में NOT की चौड़ाई और चिह्न अलग-अलग होते हैं। अंक उतनी चौड़ाई में लिखें जितनी आपका कोड लेता है, और बिट मिलाएँ।
+
+### "सारी बिट 1" वाला पैटर्न बनाना
+
+NOT(0) = सब 1। 32 शून्य लिखें और मास्क के लिए 32 एक कॉपी करें।
+
+## यह कैसे काम करता है
+
+1. <strong>बाइनरी अंक लिखें</strong> — सिर्फ़ बाइनरी। hex या दशमलव संख्या को पहले बदल लें। स्पेस चलते हैं, बाकी अक्षर छोड़ दिए जाते हैं।
+2. <strong>शून्य से चौड़ाई तय करें</strong> — चौड़ाई का कोई मेन्यू नहीं है। 5 का 8-bit NOT चाहिए, तो 101 नहीं, 00000101 लिखें।
+3. <strong>उलटा हुआ आउटपुट पढ़ें</strong> — लिखते-लिखते हर 0, 1 हो जाता है और हर 1, 0। उन्नत सेटिंग में आउटपुट को हर 4 या 8 अंकों पर समूह में बाँटें, या अपने स्पेस वैसे ही रखें।
+4. <strong>मिलाएँ और कॉपी करें</strong> — मूल बाइट ऊपर और उलटे हुए नीचे दिखते हैं, हर एक के बिना चिह्न वाले दशमलव के साथ। नतीजा कॉपी करें या टेक्स्ट फ़ाइल के रूप में डाउनलोड करें।
+
+## उदाहरण
+
+<p><strong>इनपुट:</strong> <bdi lang="en" dir="ltr" translate="no">{"00000101 (5 in 8 bits)"}</bdi></p>
+
+<p><strong>आउटपुट:</strong> <bdi lang="en" dir="ltr" translate="no">{"11111010. Input = 5, inverted = 250. Read as a signed byte, that is −6."}</bdi></p>
+
+---
+
+<p><strong>इनपुट:</strong> <bdi lang="en" dir="ltr" translate="no">{"11110000 (hex 0xF0)"}</bdi></p>
+
+<p><strong>आउटपुट:</strong> <bdi lang="en" dir="ltr" translate="no">{"00001111, which is 0x0F. Input = 240, inverted = 15."}</bdi></p>
+
+---
+
+<p><strong>इनपुट:</strong> <bdi lang="en" dir="ltr" translate="no">{"32 ones (hex 0xFFFFFFFF)"}</bdi></p>
+
+<p><strong>आउटपुट:</strong> <bdi lang="en" dir="ltr" translate="no">{"32 zeros. NOT of all-1s is all-0s, regardless of width."}</bdi></p>
+
+## अक्सर पूछे जाने वाले सवाल
+
+<details>
+<summary><strong>नतीजा चौड़ाई पर क्यों टिका है?</strong></summary>
+
+NOT(5) है 1...11010 — पर आगे कितने 1 होंगे, यह चौड़ाई से तय होता है। 8-bit में 250 (चिह्न के साथ −6)। 16-bit में 65530 (चिह्न के साथ −6)। 32-bit में 4294967290 (चिह्न के साथ −6)। टूल उतनी ही बिट लेता है जितनी आप लिखते हैं, और बिना चिह्न वाला मान दिखाता है।
+
+</details>
+
+<details>
+<summary><strong>JavaScript में ~5 = -6 — क्यों?</strong></summary>
+
+JavaScript bitwise काम चिह्न वाले 32-bit पूर्णांकों पर करता है। ~5 है 0xFFFFFFFA, जो चिह्न के साथ −6 पढ़ा जाता है। यहाँ देखना हो, तो 5 को 32 अंकों में लिखें: उलटा मान 4294967290 दिखेगा, यानी वही बिट, बिना चिह्न के।
+
+</details>
+
+<details>
+<summary><strong>एक का पूरक या दो का पूरक?</strong></summary>
+
+एक का पूरक = NOT (बस सारी बिट उलट दें)। दो का पूरक = NOT + 1 (साफ़ ऋणात्मक मान देता है)। आज के कंप्यूटर ऋणात्मक संख्याओं के लिए दो का पूरक लेते हैं।
+
+</details>
+
+<details>
+<summary><strong>निजता?</strong></summary>
+
+सब ब्राउज़र में।
+
+</details>
+
+## सुझाव
+
+- आगे शून्य लगाकर अपने टाइप की चौड़ाई पूरी करें (Java int = 32 बिट, long = 64 बिट)।
+- बिट को 0 करने वाला मास्क चाहिए, तो पूरी चौड़ाई में उन बिट की जगह 1 लिखें और उलट दें।
+- आगे का 0b नहीं गिना जाता, इसलिए 0b0101 से 1010 मिलता है।
+
+## अभी आज़माएँ
+
+टूल इस्तेमाल करने के लिए "बाइनरी बिट उलटें" को <strong>[https://ztools.zaions.com/hi/invert-binary-bits](https://ztools.zaions.com/hi/invert-binary-bits)</strong> पर खोलें।
+
+[टूल खोलें ↗](https://ztools.zaions.com/hi/invert-binary-bits)
+
+---
+
+<small>पिछला अपडेट: 2026-12-27 · लेखक: ZTools टीम · [इस पेज को GitHub पर बदलें](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/hi/docusaurus-plugin-content-docs/current/tools/data/invert-binary-bits.mdx)</small>

@@ -1,0 +1,128 @@
+---
+id: find-replace
+title: "テキストの検索と置換 — 正規表現と大文字小文字でまとめて編集"
+description: "大文字と小文字の区別、単語単位、正規表現のオプションでテキストを検索して置換。一致した数をその場で数え、入力中に元のテキストの一致部分に印を付けます。"
+sidebar_label: "検索と置換"
+keywords:
+  - "find and replace"
+  - "bulk text replace"
+  - "regex replace"
+  - "replace text online"
+  - "text editor find replace"
+  - "free find replace tool"
+last_update:
+  date: 2026-12-26
+  author: "ZTools チーム"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# 検索と置換
+
+検索と置換のツールは、テキストの中から目的の文字列やパターンを探し、置換後のテキストに置き換えます。大文字と小文字の区別、単語単位での一致、高度なパターンのための正規表現に対応します。ZTools の「検索と置換」は、入力に合わせて結果を更新し、一致した数を表示し、元のテキストの写しに印を付けます。正規表現モードでは後方参照（$1、$2）が使えるので、決まった文字列を入れ替えるだけでなく、一致した部分を並べ替えられます。変数名の変更、ばらばらな書式の修正、書き出したデータの整理に役立ちます。
+
+<ToolCTA href="https://ztools.zaions.com/find-replace" toolName="検索と置換" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"プレーンテキストと正規表現の検索は、どう違いますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"プレーンテキストは、入力した文字列そのものに一致します。正規表現は入力をパターンとして扱い、. * ? + [ ] ^ $ などの文字が特別な意味を持ちます。正規表現のほうが強力ですが、書き方の知識が必要です。\"}},{\"@type\":\"Question\",\"name\":\"正規表現で、特別な文字そのものに一致させるには？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"バックスラッシュを前に付けます。\\\\. はピリオドそのもの、\\\\* はアスタリスクそのもの、\\\\\\\\ はバックスラッシュそのものに一致します。文字どおりの検索だけでよければ、「正規表現を使う」をオフのままにして、そのまま入力してください。\"}},{\"@type\":\"Question\",\"name\":\"置換がうまくいかないのはなぜですか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"よくある原因は、「大文字と小文字を区別」がオンで大文字小文字が違う、「単語単位」が部分的な一致を除いている、正規表現の書き方が間違っている（何が違うかがページに表示されます）、のどれかです。$1 がグループとして働くのは「正規表現を使う」がオンのときだけで、プレーンテキストではそのまま挿入されます。一致した数がゼロなら、問題は検索するテキストにあります。\"}},{\"@type\":\"Question\",\"name\":\"複数の検索と置換を一度にできますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"一度にはできません。検索と置換は 1 組ずつです。結果を元のテキストの欄にコピーして、次の組を実行してください。順番も大切です（「AB」の次に「B」を置き換えるのと、「B」の次に「AB」では、結果が違います）。決まったいくつかの単語を同じ言葉に置き換えるなら、正規表現 1 つで済みます：(client|customer)。\"}},{\"@type\":\"Question\",\"name\":\"テキストはサーバーに送信されますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"いいえ。検索も置換もブラウザー内で行い、テキストはどこにも送信しません。機密の文書、ソースコード、社外秘のデータを扱うときに大切な点です。\"}}]}"}</script>
+</head>
+
+## 使いどころ
+
+### 貼り付けたコードの変数名をまとめて変える
+
+コードベースから関数を貼り付け、すべての `userId` を検索して `accountId` に置き換えます。「単語単位」をオンにすれば `userIdValue` はそのまま残り、「大文字と小文字を区別」をオンにすれば `userID` も残ります。
+
+### 文書の中でばらばらな用語をそろえる
+
+下書きに「client」「customer」「user」が混ざっているなら、1 語ずつ置き換えて、1 つの言葉に統一します。置換後のテキストは入力したとおりに入るので、「大文字と小文字を区別」をオンにしているときは、「Customer」と「customer」を 2 回に分けて置き換えてください。
+
+### 区切り文字のおかしな CSV を整える
+
+取引先から届いた CSV は、カンマの代わりにセミコロン、列の間に 2 つのスペース、行末に余分な空白。短い置換を 3 回行えば直ります。`;` を `,` に、次に ` \{2,\}` をスペース 1 つに、最後に「複数行」をオンにして `\\s+$` を空に置き換えます。値の中にもともとカンマがないかを、先に確かめてください。
+
+### 日付やバージョンの文字列をまとめて更新する
+
+何百か所もの「v2.3」を「v2.4」に変えて、ドキュメントを更新するとします。正規表現 \\bv2\\.3\\.(\\d+)\\b と置換後の v2.4.$1 で、「v2.3.0」から「v2.3.99」までを一度に置き換えられます。
+
+## 仕組み
+
+1. <strong>元のテキストを貼り付ける</strong>：開いたときは短いサンプルが入っています。「クリア」を押すか、上から貼り付けてください。テキストはブラウザーの中にとどまるので、長さの制限はメモリだけです。20,000 文字を超えると、置換の速さを保つため、一致部分の印はオフになります。
+2. <strong>検索するパターンを入力する</strong>：初めはプレーンテキストです。「正規表現を使う」をオンにすると、\\d、\\w、^、$、[...] などのメタ文字やキャプチャグループ (...) を使ったパターンで検索できます。
+3. <strong>一致のオプションを設定する</strong>：「大文字と小文字を区別」（初めはオフ）、「単語単位」（プレーンテキストのみ）、「すべて置換」（オフなら最初の一致だけを置換）に加え、正規表現のオプションが 2 つあります。^ と $ が各行で一致する「複数行」と、「ドットを改行に一致させる」です。
+4. <strong>置換後のテキストを入力する</strong>：プレーンテキストか、正規表現がオンなら $1、$2 などの後方参照で、一致したグループを組み立て直せます。空にすると、一致した部分が削除されます。
+5. <strong>確かめてコピーする</strong>：結果は入力に合わせて更新され、検索欄の横に一致した数が、元のテキストの写しにすべての一致部分の印が表示されます。結果をコピーするか、find-replace-result.txt としてダウンロードしてください。
+
+## 例
+
+<p><strong>入力：</strong> <bdi lang="en" dir="ltr" translate="no">{"\"color, Color, colorful\" · Find: color → Replace: colour (Case sensitive on)"}</bdi></p>
+
+<p><strong>出力：</strong> <bdi lang="en" dir="ltr" translate="no">{"\"colour, Color, colourful\". 2 matches replaced; \"Color\" stays, and Whole word would have spared \"colorful\" too."}</bdi></p>
+
+---
+
+<p><strong>入力：</strong> <bdi lang="en" dir="ltr" translate="no">{"Regex find: \\b(\\d{3})-(\\d{4})\\b → Replace: $1.$2"}</bdi></p>
+
+<p><strong>出力：</strong> <bdi lang="en" dir="ltr" translate="no">{"Phone numbers like \"555-1234\" become \"555.1234\". Whole-word boundary prevents matching inside longer numbers."}</bdi></p>
+
+---
+
+<p><strong>入力：</strong> <bdi lang="en" dir="ltr" translate="no">{"Regex find: \" {2,}\" (two or more spaces) → Replace: \" \" (one space)"}</bdi></p>
+
+<strong>出力：</strong>
+
+<pre className="typedSample" lang="en" dir="ltr" translate="no">{"\"a    b  c\" becomes \"a b c\". Useful for cleaning copy-pasted text."}</pre>
+
+## よくある質問
+
+<details>
+<summary><strong>プレーンテキストと正規表現の検索は、どう違いますか？</strong></summary>
+
+プレーンテキストは、入力した文字列そのものに一致します。正規表現は入力をパターンとして扱い、. * ? + [ ] ^ $ などの文字が特別な意味を持ちます。正規表現のほうが強力ですが、書き方の知識が必要です。
+
+</details>
+
+<details>
+<summary><strong>正規表現で、特別な文字そのものに一致させるには？</strong></summary>
+
+バックスラッシュを前に付けます。\\. はピリオドそのもの、\\* はアスタリスクそのもの、\\\\ はバックスラッシュそのものに一致します。文字どおりの検索だけでよければ、「正規表現を使う」をオフのままにして、そのまま入力してください。
+
+</details>
+
+<details>
+<summary><strong>置換がうまくいかないのはなぜですか？</strong></summary>
+
+よくある原因は、「大文字と小文字を区別」がオンで大文字小文字が違う、「単語単位」が部分的な一致を除いている、正規表現の書き方が間違っている（何が違うかがページに表示されます）、のどれかです。$1 がグループとして働くのは「正規表現を使う」がオンのときだけで、プレーンテキストではそのまま挿入されます。一致した数がゼロなら、問題は検索するテキストにあります。
+
+</details>
+
+<details>
+<summary><strong>複数の検索と置換を一度にできますか？</strong></summary>
+
+一度にはできません。検索と置換は 1 組ずつです。結果を元のテキストの欄にコピーして、次の組を実行してください。順番も大切です（「AB」の次に「B」を置き換えるのと、「B」の次に「AB」では、結果が違います）。決まったいくつかの単語を同じ言葉に置き換えるなら、正規表現 1 つで済みます：(client|customer)。
+
+</details>
+
+<details>
+<summary><strong>テキストはサーバーに送信されますか？</strong></summary>
+
+いいえ。検索も置換もブラウザー内で行い、テキストはどこにも送信しません。機密の文書、ソースコード、社外秘のデータを扱うときに大切な点です。
+
+</details>
+
+## ヒント
+
+- コピーする前に、一致した数を見ましょう。意外な数字なら、たいてい、パターンが思ったより多くの箇所に一致しています。
+- 単語の境界（正規表現なら \\b、プレーンテキストなら「単語単位」）を使い、単語の一部まで置き換えてしまう事故を防ぎましょう。
+- 行ごとのパターンでは「複数行」をオンにしましょう。^ と $ が、テキスト全体の先頭と末尾だけでなく、各行で一致します。
+- 何度も使う正規表現は、自分のメモに残しておきましょう。ページを離れると、パターンは残りません。
+
+## 今すぐ試す
+
+<strong>[https://ztools.zaions.com/ja/find-replace](https://ztools.zaions.com/ja/find-replace)</strong>で検索と置換を開いて使います。
+
+[ツールを開く ↗](https://ztools.zaions.com/ja/find-replace)
+
+---
+
+<small>最終更新：2026-12-26 · 執筆：ZTools チーム · [このページを GitHub で編集](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/ja/docusaurus-plugin-content-docs/current/tools/text/find-replace.mdx)</small>

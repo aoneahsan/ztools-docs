@@ -1,0 +1,128 @@
+---
+id: hash-generator
+title: "哈希生成器：在线计算 MD5、SHA-1、SHA-256、SHA-512"
+description: "输入文本，同时得到 MD5、SHA-1、SHA-256、SHA-384 和 SHA-512，另有 SHA-224、Keccak、RIPEMD-160 和 HMAC。十六进制或 Base64，在你的浏览器中完成。"
+sidebar_label: "哈希生成器"
+keywords:
+  - "hash generator"
+  - "sha256 generator"
+  - "md5 generator"
+  - "sha1 generator"
+  - "sha512 hash"
+  - "hash calculator"
+  - "webcrypto hash"
+last_update:
+  date: 2026-12-26
+  author: "ZTools 团队"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# 哈希生成器
+
+哈希函数把任意输入数据映射为固定长度的字节串：相同的输入始终得到相同的输出，但无法从输出还原输入。ZTools 哈希生成器会同时用多种算法计算文本的哈希：默认是 MD5、SHA-1、SHA-256、SHA-384 和 SHA-512，选中后还有 SHA-224、Keccak-256、Keccak-512 和 RIPEMD-160。SHA-1、SHA-256、SHA-384 和 SHA-512 使用浏览器的 Web Crypto API，其余使用 noble-hashes 库，因为 Web Crypto 不提供这些算法。输出可以是小写十六进制、大写十六进制或 Base64；填写密钥后，每个哈希都会变成 HMAC。
+
+<ToolCTA href="https://ztools.zaions.com/hash-generator" toolName="哈希生成器" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"该用 MD5 吗？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"只能用于与安全无关的完整性检查（文件校验和、去重键）。MD5 自 2004 年起在密码学上已被攻破，几秒钟就能制造碰撞。绝不要把它用于密码哈希、签名，或任何攻击者可以利用碰撞的地方。\"}},{\"@type\":\"Question\",\"name\":\"用 SHA-256 计算密码哈希安全吗？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"不安全。单纯的 SHA-256 太快，攻击者用 GPU 每秒能计算数十亿次。密码哈希请用 bcrypt、scrypt 或 argon2，它们都特意设计得很慢，并且加盐。SHA-256 适合检查文件完整性，不适合存储密码。\"}},{\"@type\":\"Question\",\"name\":\"SHA-256 和 SHA-512 有什么区别？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"两者都属于 SHA-2 系列。SHA-256 输出 256 位（32 字节），SHA-512 输出 512 位（64 字节）。SHA-512 在 64 位硬件上更快（它原生按 64 位字运算）。大多数用途 SHA-256 就够了，支持也更广泛。有些处理器带有 SHA-256 指令，在这些处理器上 SHA-256 可能更快。\"}},{\"@type\":\"Question\",\"name\":\"能从哈希反推出原始输入吗？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"不能，这是有意的设计。哈希是单向函数。“反推”的唯一办法是暴力破解或查彩虹表，只有在输入范围很小且没有加盐时才可行（这正是密码要加盐的原因）。\"}},{\"@type\":\"Question\",\"name\":\"为什么我的哈希和别的工具不一样？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"通常是因为字节不同，哪怕文本看起来一样。我们始终先把文本按 UTF-8 编码再计算哈希。有些工具在 Windows 上默认用 UTF-16 或 Latin-1。另一个常见原因是末尾藏着换行：echo hello | sha256sum 会把换行也算进去，而 printf hello | sha256sum 不会。\"}},{\"@type\":\"Question\",\"name\":\"我的文本或密钥会发送到别处吗？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"不会。两者都在你的浏览器中计算哈希，也都不会保存。你可以打开 DevTools → Network，边输入边核实。\"}}]}"}</script>
+</head>
+
+## 适用场景
+
+### 核对 webhook 签名
+
+许多服务用原始请求正文的 HMAC-SHA256 给 webhook 签名。在“高级设置”中打开 HMAC，输入签名密钥，原样粘贴收到的正文，再把 SHA-256 一行与签名标头比较。多一个空格或换行都会改变结果，所以也能看出你的代码有没有改动过正文。
+
+### 为 HTTP 缓存生成 ETag
+
+响应正文的 SHA-256 是很好的强 ETag：客户端可以缓存，并用 `If-None-Match` 在内容未变时跳过重复下载。把响应正文粘贴到这里，就能核对服务器发送的值。
+
+### 在数据库或文件系统中按内容寻址
+
+不必保存重复的文件，给每个文件计算 SHA-256，用摘要作为存储键，相同的文件就共用一份存储。Git、IPFS 和 Docker 镜像层都基于这个思路。
+
+### 检测大段文本是否有变化
+
+如果只关心两个大型配置文件是否不同，计算哈希后比较摘要，比逐行看差异更快。适合 CI 流水线中“有没有改动？”这类判断。
+
+## 工作原理
+
+1. <strong>选择算法</strong>：初始开启五种：MD5 和 SHA-1（均已被攻破，仅用于校验和），以及 SHA-256、SHA-384 和 SHA-512（现行标准）。“高级设置”中还可以选另外四种。每张卡片都带有“不安全”或“推荐”之类的标签。
+2. <strong>输入或粘贴文本</strong>：文本在计算哈希前会转换为 UTF-8 字节，空格和换行也算在内。要计算文件的哈希，请用我们的“文件哈希计算器”。
+3. <strong>查看哈希</strong>：不需要点任何按钮。每个选中的算法各占一行，并标出位数，边输入边更新。
+4. <strong>以你需要的格式复制</strong>：小写十六进制（校验和中最常见）、大写十六进制或 Base64（标头中常见）。可以复制一行，也可以全部一起复制。
+5. <strong>按需添加密钥</strong>：打开 HMAC 并输入密钥，即可得到用于消息认证的带密钥哈希。两个 Keccak 选项在这里没有 HMAC，会被跳过。
+
+## 示例
+
+<p><strong>输入：</strong> <bdi lang="en" dir="ltr" translate="no">{"Algorithm: SHA-256. Input: \"hello\""}</bdi></p>
+
+<p><strong>输出：</strong> <bdi lang="en" dir="ltr" translate="no">{"2cf24dba5fb0a30e26e83b2ac5b9e29e1b161e5c1fa7425e73043362938b9824"}</bdi></p>
+
+---
+
+<p><strong>输入：</strong> <bdi lang="en" dir="ltr" translate="no">{"Algorithm: MD5. Input: \"hello\""}</bdi></p>
+
+<p><strong>输出：</strong> <bdi lang="en" dir="ltr" translate="no">{"5d41402abc4b2a76b9719d911017c592"}</bdi></p>
+
+## 常见问题
+
+<details>
+<summary><strong>该用 MD5 吗？</strong></summary>
+
+只能用于与安全无关的完整性检查（文件校验和、去重键）。MD5 自 2004 年起在密码学上已被攻破，几秒钟就能制造碰撞。绝不要把它用于密码哈希、签名，或任何攻击者可以利用碰撞的地方。
+
+</details>
+
+<details>
+<summary><strong>用 SHA-256 计算密码哈希安全吗？</strong></summary>
+
+不安全。单纯的 SHA-256 太快，攻击者用 GPU 每秒能计算数十亿次。密码哈希请用 bcrypt、scrypt 或 argon2，它们都特意设计得很慢，并且加盐。SHA-256 适合检查文件完整性，不适合存储密码。
+
+</details>
+
+<details>
+<summary><strong>SHA-256 和 SHA-512 有什么区别？</strong></summary>
+
+两者都属于 SHA-2 系列。SHA-256 输出 256 位（32 字节），SHA-512 输出 512 位（64 字节）。SHA-512 在 64 位硬件上更快（它原生按 64 位字运算）。大多数用途 SHA-256 就够了，支持也更广泛。有些处理器带有 SHA-256 指令，在这些处理器上 SHA-256 可能更快。
+
+</details>
+
+<details>
+<summary><strong>能从哈希反推出原始输入吗？</strong></summary>
+
+不能，这是有意的设计。哈希是单向函数。“反推”的唯一办法是暴力破解或查彩虹表，只有在输入范围很小且没有加盐时才可行（这正是密码要加盐的原因）。
+
+</details>
+
+<details>
+<summary><strong>为什么我的哈希和别的工具不一样？</strong></summary>
+
+通常是因为字节不同，哪怕文本看起来一样。我们始终先把文本按 UTF-8 编码再计算哈希。有些工具在 Windows 上默认用 UTF-16 或 Latin-1。另一个常见原因是末尾藏着换行：`echo hello | sha256sum` 会把换行也算进去，而 `printf hello | sha256sum` 不会。
+
+</details>
+
+<details>
+<summary><strong>我的文本或密钥会发送到别处吗？</strong></summary>
+
+不会。两者都在你的浏览器中计算哈希，也都不会保存。你可以打开 DevTools → Network，边输入边核实。
+
+</details>
+
+## 技巧
+
+- 新的用途默认选 SHA-256。它快速、安全，到处都支持。
+- 公布校验和时，请同时公布校验和文件的 GPG 签名。如果页面本身被篡改，单凭哈希什么也证明不了。
+- 可以用 MD5 的十六进制输出生成固定的 ID（意外碰撞的可能性极小，但任何人都能故意制造碰撞）。
+- 处理密码时绝不要用这个工具。请在应用代码中使用 bcrypt/argon2。
+
+## 立即试用
+
+前往 <strong>[https://ztools.zaions.com/zh-Hans/hash-generator](https://ztools.zaions.com/zh-Hans/hash-generator)</strong> 打开并使用“哈希生成器”。
+
+[打开工具 ↗](https://ztools.zaions.com/zh-Hans/hash-generator)
+
+---
+
+<small>最近更新：2026-12-26 · 作者：ZTools 团队 · [在 GitHub 上编辑此页](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/zh-Hans/docusaurus-plugin-content-docs/current/tools/encoding/hash-generator.mdx)</small>

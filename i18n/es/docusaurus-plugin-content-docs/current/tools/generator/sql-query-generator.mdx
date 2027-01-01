@@ -1,0 +1,137 @@
+---
+id: sql-query-generator
+title: "Generador de consultas SQL: SELECT, INSERT, UPDATE, DELETE"
+description: "Rellena un formulario y obtén un SELECT, INSERT, UPDATE o DELETE, con los límites y las comillas de MySQL, PostgreSQL, SQLite y SQL Server. En tu navegador."
+sidebar_label: "Generador de consultas SQL"
+keywords:
+  - "sql query generator"
+  - "sql builder online"
+  - "mysql postgres query generator"
+  - "select insert update generator"
+  - "sql template tool"
+last_update:
+  date: 2026-12-27
+  author: "El equipo de ZTools"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# Generador de consultas SQL
+
+Un generador de consultas SQL convierte unos campos de formulario en una sentencia lista para ejecutar. Este escribe SELECT, INSERT, UPDATE y DELETE para una sola tabla: tú das el nombre de la tabla, las columnas, los valores y las condiciones, y el SQL se rehace mientras escribes. Conoce cinco dialectos (MySQL, PostgreSQL, SQLite, SQL Server y SQL estándar) y entre ellos cambia dos cosas: cómo se limita el número de filas y cómo se ponen comillas a los nombres. Los valores de texto van entre comillas automáticamente, con los apóstrofos escapados. Para JOIN y subconsultas, usa el resultado como punto de partida y termínalo a mano.
+
+<ToolCTA href="https://ztools.zaions.com/tools/sql-query-generator" toolName="Generador de consultas SQL" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"¿Ejecuta la consulta?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"No, solo la genera. Para ejecutarla, pégala en tu cliente de base de datos (DBeaver, psql, MySQL Workbench).\"}},{\"@type\":\"Question\",\"name\":\"¿Debo poner comillas a los nombres de tablas y columnas?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Actívalas cuando un nombre sea una palabra reservada, como order o user, o contenga un espacio. En PostgreSQL, un nombre entre comillas distingue además mayúsculas, así que \\\"Users\\\" y users son dos tablas distintas. Al principio está desactivado, y nunca toca las columnas de un SELECT.\"}},{\"@type\":\"Question\",\"name\":\"¿Maneja JOIN?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Desde el formulario, no. Trabaja con una sola tabla. Copia el SELECT y agrega el JOIN a mano.\"}},{\"@type\":\"Question\",\"name\":\"¿Y la privacidad?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"La consulta se arma en tu navegador, y los nombres de tablas y los valores no se suben.\"}},{\"@type\":\"Question\",\"name\":\"¿El resultado es seguro frente a la inyección SQL?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"No para usarlo dentro de una aplicación. Las comillas de los valores se escapan, pero WHERE y ORDER BY entran tal como los escribes. En tu código, usa sentencias preparadas con marcadores y deja que el controlador pase los valores.\"}},{\"@type\":\"Question\",\"name\":\"¿Puede escribir un upsert o un procedimiento almacenado?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"No. Escribe SELECT, INSERT, UPDATE y DELETE. Para un upsert, haz aquí el INSERT y agrega tú ON CONFLICT (PostgreSQL, SQLite) u ON DUPLICATE KEY UPDATE (MySQL).\"}}]}"}</script>
+</head>
+
+## Casos de uso
+
+### Escribir un INSERT sin contar comas
+
+Escribe las columnas en una línea y los valores en la siguiente. La herramienta pone comillas al texto, deja los números como están y te avisa si las dos listas tienen distinta longitud.
+
+### Pasar una consulta a otra base de datos
+
+¿La escribiste para PostgreSQL y la necesitas en SQL Server? Cambia el dialecto: LIMIT 10 pasa a ser SELECT TOP (10), y los nombres entre comillas pasan de "users" a [users].
+
+### Revisar un UPDATE antes de ejecutarlo
+
+Si dejas WHERE vacío en un UPDATE o un DELETE, una advertencia te dice que se verán afectadas todas las filas. Sale más barato leerla aquí que enterarse después.
+
+### Enseñar SQL
+
+Cambia el dialecto delante de quien está aprendiendo y la misma consulta cambia en su sitio. Hay cuatro ejemplos, uno por tipo de consulta, a un clic.
+
+## Cómo funciona
+
+1. <strong>Elige el tipo de consulta</strong>: SELECT, INSERT, UPDATE o DELETE. El formulario muestra solo los campos que necesita ese tipo. Los botones de ejemplo lo rellenan por ti.
+2. <strong>Escribe la tabla, las columnas y los valores</strong>: Separa las columnas y los valores con comas. El texto recibe comillas; los números, NULL, TRUE, FALSE y las llamadas como NOW() quedan como están.
+3. <strong>Agrega condiciones</strong>: Escribe el WHERE tal como debe aparecer, por ejemplo age &gt; 18 AND status = 'active'. En SELECT, ORDER BY y LIMIT están en Configuración avanzada. Todo esto entra en la consulta exactamente como lo escribes.
+4. <strong>Elige el dialecto</strong>: MySQL, PostgreSQL, SQLite, SQL Server o SQL estándar, en Configuración avanzada, junto a los interruptores para poner comillas a los nombres y para el punto y coma final. Después copia el SQL o descárgalo como archivo .sql.
+
+## Ejemplos
+
+<p><strong>Entrada:</strong> <bdi lang="en" dir="ltr" translate="no">{"Table users, WHERE age > 18, ORDER BY name, LIMIT 10, quoted names (MySQL)"}</bdi></p>
+
+<p><strong>Resultado:</strong> <bdi lang="en" dir="ltr" translate="no">{"SELECT * FROM `users` WHERE age > 18 ORDER BY name LIMIT 10;"}</bdi></p>
+
+---
+
+<p><strong>Entrada:</strong> <bdi lang="en" dir="ltr" translate="no">{"The same query (SQL Server)"}</bdi></p>
+
+<p><strong>Resultado:</strong> <bdi lang="en" dir="ltr" translate="no">{"SELECT TOP (10) * FROM [users] WHERE age > 18 ORDER BY name;"}</bdi></p>
+
+---
+
+<p><strong>Entrada:</strong> <bdi lang="en" dir="ltr" translate="no">{"INSERT into users, columns name, email, values O'Brien, a@example.com, quoted names (PostgreSQL)"}</bdi></p>
+
+<p><strong>Resultado:</strong> <bdi lang="en" dir="ltr" translate="no">{"INSERT INTO \"users\" (\"name\", \"email\") VALUES ('O''Brien', 'a@example.com');"}</bdi></p>
+
+---
+
+<p><strong>Entrada:</strong> <bdi lang="en" dir="ltr" translate="no">{"UPDATE orders, columns status, updated_at, values shipped, NOW(), WHERE id = 123"}</bdi></p>
+
+<p><strong>Resultado:</strong> <bdi lang="en" dir="ltr" translate="no">{"UPDATE orders SET status = 'shipped', updated_at = NOW() WHERE id = 123;"}</bdi></p>
+
+## Preguntas frecuentes
+
+<details>
+<summary><strong>¿Ejecuta la consulta?</strong></summary>
+
+No, solo la genera. Para ejecutarla, pégala en tu cliente de base de datos (DBeaver, psql, MySQL Workbench).
+
+</details>
+
+<details>
+<summary><strong>¿Debo poner comillas a los nombres de tablas y columnas?</strong></summary>
+
+Actívalas cuando un nombre sea una palabra reservada, como order o user, o contenga un espacio. En PostgreSQL, un nombre entre comillas distingue además mayúsculas, así que "Users" y users son dos tablas distintas. Al principio está desactivado, y nunca toca las columnas de un SELECT.
+
+</details>
+
+<details>
+<summary><strong>¿Maneja JOIN?</strong></summary>
+
+Desde el formulario, no. Trabaja con una sola tabla. Copia el SELECT y agrega el JOIN a mano.
+
+</details>
+
+<details>
+<summary><strong>¿Y la privacidad?</strong></summary>
+
+La consulta se arma en tu navegador, y los nombres de tablas y los valores no se suben.
+
+</details>
+
+<details>
+<summary><strong>¿El resultado es seguro frente a la inyección SQL?</strong></summary>
+
+No para usarlo dentro de una aplicación. Las comillas de los valores se escapan, pero WHERE y ORDER BY entran tal como los escribes. En tu código, usa sentencias preparadas con marcadores y deja que el controlador pase los valores.
+
+</details>
+
+<details>
+<summary><strong>¿Puede escribir un upsert o un procedimiento almacenado?</strong></summary>
+
+No. Escribe SELECT, INSERT, UPDATE y DELETE. Para un upsert, haz aquí el INSERT y agrega tú ON CONFLICT (PostgreSQL, SQLite) u ON DUPLICATE KEY UPDATE (MySQL).
+
+</details>
+
+## Consejos
+
+- Pon entre comillas simples un valor que contenga una coma: 'García, Ana' sigue siendo un solo valor. Sin ellas se lee como dos y aparece la advertencia de cantidad.
+- ¿Cambias de base de datos? Cambia aquí también el dialecto, no solo la conexión. LIMIT da error en SQL Server.
+- Antes de un UPDATE o un DELETE, ejecuta un SELECT con el mismo WHERE. Así ves qué filas van a cambiar.
+- Un valor vacío se convierte en NULL. Para una cadena vacía, escribe dos comillas simples.
+
+## Probar ahora
+
+Abre Generador de consultas SQL en <strong>[https://ztools.zaions.com/es/tools/sql-query-generator](https://ztools.zaions.com/es/tools/sql-query-generator)</strong> para usar la herramienta.
+
+[Abrir la herramienta ↗](https://ztools.zaions.com/es/tools/sql-query-generator)
+
+---
+
+<small>Última actualización: 2026-12-27 · Autor: El equipo de ZTools · [Editar esta página en GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/es/docusaurus-plugin-content-docs/current/tools/generator/sql-query-generator.mdx)</small>

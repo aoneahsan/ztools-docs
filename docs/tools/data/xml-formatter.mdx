@@ -1,7 +1,7 @@
 ---
 id: xml-formatter
 title: "XML Formatter — Pretty Print, Indent & Validate XML (Free)"
-description: "Format and pretty-print XML with proper indentation. Validates structure, highlights errors, expandable tree view. Indent with 2 or 4 spaces or a tab."
+description: "Format and pretty-print XML with proper indentation, or minify it. Checks that the XML is well-formed. Indent with 2 or 4 spaces or a tab, and sort attributes."
 sidebar_label: "XML Formatter"
 keywords:
   - "xml formatter"
@@ -12,15 +12,15 @@ keywords:
   - "free xml tool"
   - "xml beautifier"
 last_update:
-  date: 2026-05-05
-  author: The ZTools team
+  date: 2026-12-27
+  author: "The ZTools team"
 ---
 
 import ToolCTA from '@site/src/components/ToolCTA';
 
 # XML Formatter
 
-An XML formatter parses an XML document, validates that tags are well-formed and properly nested, then re-emits the document with consistent indentation, line breaks, and attribute alignment so the structure becomes visually scannable. The ZTools XML Formatter handles documents of any size, supports configurable indentation (2/4 spaces or tab), highlights syntax errors with line numbers, optionally collapses self-closing tags, and provides a tree-view alongside the formatted text so deeply nested structures stay navigable.
+An XML formatter parses an XML document, checks that tags are well-formed and properly nested, then re-emits the document with consistent indentation and line breaks so the structure becomes easy to scan. The ZTools XML Formatter runs in your browser as you type, indents with 2 spaces, 4 spaces or a tab, can sort each element's attributes A to Z, reports a syntax error with its line and column, and counts the elements, the attributes and the depth. The same page also minifies XML back to a compact form.
 
 <ToolCTA href="https://ztools.zaions.com/xml-formatter" toolName="XML Formatter" kind="browser" />
 
@@ -32,7 +32,7 @@ Paste a one-line SOAP response, get a properly indented document. Saves the squi
 
 ### Comparing two XML config files
 
-Format both config files identically, then run a diff. Same structure but different content stands out instantly instead of being hidden in formatting noise.
+Format both config files with the same indentation and "Sort attributes A→Z" on, then run a diff. A real difference in content stands out instead of being hidden in formatting noise.
 
 ### Cleaning up exported XML data for documentation
 
@@ -40,88 +40,88 @@ A vendor exports XML in compact form. Format it, paste into your README or wiki 
 
 ### Catching malformed XML before deploying
 
-Mismatched closing tag? Unescaped ampersand inside an attribute? The formatter shows the exact line and reason so you fix it before pushing to production.
+Mismatched closing tag? Unescaped ampersand inside an attribute? The formatter shows the line, the column and the reason, so you fix it before pushing to production.
 
 ## How it works
 
-1. **Paste your XML** — Any size. Documents with or without an XML declaration both work.
-2. **Pick indentation style** — 2 spaces (default), 4 spaces, or tab. Self-closing tags can be preserved or expanded depending on preference.
-3. **Parser checks well-formedness** — Mismatched tags, unclosed elements, unescaped & &lt; &gt; inside text, malformed CDATA — each is flagged with the exact line and column.
-4. **Read the formatted output** — Side-by-side preview shows source vs formatted. The tree-view collapses deep nodes for navigation.
-5. **Copy or download** — One-click copy. Optional download as .xml. Original input is preserved in case you want to re-format with different settings.
+1. <strong>Paste your XML</strong> — Documents with or without an XML declaration both work. "Load sample" fills in a small bookstore document if you only want to try it.
+2. <strong>Pick indentation style</strong> — 2 spaces (default), 4 spaces, or tab. Turn on "Sort attributes A→Z" if you want the attributes in a fixed order. Self-closing tags stay self-closing.
+3. <strong>Parser checks well-formedness</strong> — Mismatched tags, unclosed elements, a bare & or &lt; inside text, malformed CDATA: the parser stops at the first one and shows its line and column. Fix it and the next one, if any, appears.
+4. <strong>Read the formatted output</strong> — Source and result sit side by side. Badges show how many elements and attributes the document has and how deep it goes.
+5. <strong>Copy or download</strong> — One click copies the result, or download it as formatted.xml. Your input stays in its own box, so you can switch the indentation and get a new version at once.
 
 ## Examples
 
-**Input:** &lt;root&gt;&lt;a&gt;&lt;b&gt;x&lt;/b&gt;&lt;/a&gt;&lt;/root&gt;
+<strong>Input:</strong> &lt;root&gt;&lt;a&gt;&lt;b&gt;x&lt;/b&gt;&lt;/a&gt;&lt;/root&gt;
 
-**Output:** &lt;root&gt;
-  &lt;a&gt;
-    &lt;b&gt;x&lt;/b&gt;
-  &lt;/a&gt;
-&lt;/root&gt;
+<strong>Output:</strong>
+
+<pre className="typedSample">{"<root>\n  <a>\n    <b>x</b>\n  </a>\n</root>"}</pre>
 
 ---
 
-**Input:** &lt;note&gt;&lt;to&gt;Tom&lt;/to&gt;&lt;msg&gt;Hi&lt;/msg&gt;&lt;/note&gt;
+<strong>Input:</strong> &lt;note&gt;&lt;to&gt;Tom&lt;/to&gt;&lt;msg&gt;Hi&lt;/msg&gt;&lt;/note&gt;
 
-**Output:** Pretty-printed XML with each tag on its own line and indentation per level.
+<strong>Output:</strong>
+
+<pre className="typedSample">{"<note>\n  <to>Tom</to>\n  <msg>Hi</msg>\n</note>"}</pre>
 
 ---
 
-**Input:** &lt;bad&gt;&lt;tag&gt;&lt;/bad&gt;
+<strong>Input:</strong> &lt;bad&gt;&lt;tag&gt;&lt;/bad&gt;
 
-**Output:** ERROR at line 1 col 11: unexpected closing tag &lt;/bad&gt; — expected &lt;/tag&gt;.
+<strong>Output:</strong> Invalid. The message gives line 1 and says that the closing tag &lt;/bad&gt; does not match the open &lt;tag&gt;.
 
 ## Frequently asked questions
 
 <details>
-<summary>**Does formatting change the XML's meaning?**</summary>
+<summary><strong>Does formatting change the XML's meaning?</strong></summary>
 
-No — pretty-printing only adds whitespace between tags. The semantic content (elements, attributes, text) is identical. Note: text nodes that contain meaningful whitespace (like &lt;pre&gt;-like content) need xml:space="preserve" to survive reformatting.
-
-</details>
-
-<details>
-<summary>**How is XML different from HTML?**</summary>
-
-XML is strict: every tag must close, attributes must be quoted, names are case-sensitive. HTML is forgiving — browsers auto-fix many errors. The formatter assumes XML rules; for HTML, use the HTML formatter.
+For most data files, no: the elements, attributes and text stay the same and only the whitespace around them changes. It does matter where the spaces themselves are content. Beautify trims text, except inside an element with xml:space="preserve", which stays as written.
 
 </details>
 
 <details>
-<summary>**Will it validate against a schema (DTD or XSD)?**</summary>
+<summary><strong>How is XML different from HTML?</strong></summary>
+
+XML is strict: every tag must close, attributes must be quoted, names are case-sensitive. HTML is forgiving, and browsers auto-fix many errors. The formatter assumes XML rules, so ordinary HTML with unclosed &lt;br&gt; or &lt;img&gt; tags is reported as an error.
+
+</details>
+
+<details>
+<summary><strong>Will it validate against a schema (DTD or XSD)?</strong></summary>
 
 No — this tool checks well-formedness only (syntax). For DTD or XSD validation, use an XML validator with schema support; that requires the schema file and is a separate operation.
 
 </details>
 
 <details>
-<summary>**How does it handle namespaces?**</summary>
+<summary><strong>How does it handle namespaces?</strong></summary>
 
-Namespace declarations and prefixes are preserved exactly. Element ordering and attribute ordering are not changed (just indented). Some formatters re-order attributes alphabetically; this one preserves source order.
+Namespace declarations and prefixes are preserved exactly. Elements keep their order, and attributes keep the order of the source unless you turn on "Sort attributes A→Z".
 
 </details>
 
 <details>
-<summary>**Can it format very large XML files?**</summary>
+<summary><strong>Can it format very large XML files?</strong></summary>
 
-Yes — multi-megabyte documents work in modern browsers, though very deep nesting (10k+ levels) is slow. For massive files, consider a streaming XML parser instead.
+There is no fixed limit. Everything happens in your browser tab, so your device's memory and speed decide, and a file of many megabytes takes longer to redraw after each change. For massive files, consider a streaming XML parser instead.
 
 </details>
 
 ## Tips
 
 - Always pretty-print before diffing — formatting differences hide content differences.
-- Use the tree-view for documents with deep nesting; the flat formatted text gets unwieldy past 5 levels.
+- Look at the depth badge first: a high number tells you how many levels of nesting to expect before you start reading.
 - Watch for unescaped ampersands inside attributes — XML rejects bare &, requires &amp;.
 - Element ordering matters in XML; don't assume A=B just because they have the same children.
 
 ## Try it now
 
-Open XML Formatter at **[https://ztools.zaions.com/xml-formatter](https://ztools.zaions.com/xml-formatter)** to use the tool.
+Open XML Formatter at <strong>[https://ztools.zaions.com/xml-formatter](https://ztools.zaions.com/xml-formatter)</strong> to use the tool.
 
 [Open the tool ↗](https://ztools.zaions.com/xml-formatter)
 
 ---
 
-*Last updated: 2026-05-05 · Author: The ZTools team · [Edit this page on GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/docs/tools/data/xml-formatter.mdx)*
+<small>Last updated: 2026-12-27 · Author: The ZTools team · [Edit this page on GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/docs/tools/data/xml-formatter.mdx)</small>

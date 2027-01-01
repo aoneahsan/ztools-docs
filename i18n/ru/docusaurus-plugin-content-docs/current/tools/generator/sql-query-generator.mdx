@@ -1,0 +1,137 @@
+---
+id: sql-query-generator
+title: "Генератор запросов SQL: SELECT, INSERT, UPDATE, DELETE"
+description: "Заполните форму и получите SELECT, INSERT, UPDATE или DELETE. Предел строк и кавычки для MySQL, PostgreSQL, SQLite и SQL Server. Работает в браузере."
+sidebar_label: "Генератор запросов SQL"
+keywords:
+  - "sql query generator"
+  - "sql builder online"
+  - "mysql postgres query generator"
+  - "select insert update generator"
+  - "sql template tool"
+last_update:
+  date: 2026-12-27
+  author: "Команда ZTools"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# Генератор запросов SQL
+
+Генератор запросов SQL превращает несколько полей формы в запрос, который можно выполнить. Этот пишет SELECT, INSERT, UPDATE и DELETE для одной таблицы: вы даёте имя таблицы, столбцы, значения и условия, а SQL перестраивается при вводе. Он знает пять диалектов (MySQL, PostgreSQL, SQLite, SQL Server и стандартный SQL) и меняет между ними две вещи: как ограничить число строк и как взять в кавычки имена. Текстовые значения он сам берёт в кавычки и экранирует апострофы. Для JOIN и подзапросов возьмите результат за основу и допишите вручную.
+
+<ToolCTA href="https://ztools.zaions.com/tools/sql-query-generator" toolName="Генератор запросов SQL" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"Выполняет ли он запрос?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Нет, только пишет. Чтобы выполнить, вставьте запрос в свою программу для баз данных (DBeaver, psql, MySQL Workbench).\"}},{\"@type\":\"Question\",\"name\":\"Брать ли в кавычки имена таблиц и столбцов?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Включайте, если имя — зарезервированное слово, как order или user, или в нём есть пробел. В PostgreSQL имя в кавычках ещё и зависит от регистра, поэтому \\\"Users\\\" и users — две разные таблицы. Вначале это выключено, а столбцы SELECT кавычки не получают никогда.\"}},{\"@type\":\"Question\",\"name\":\"Умеет ли он JOIN?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Из формы — нет, она работает с одной таблицей. Скопируйте SELECT и допишите JOIN вручную.\"}},{\"@type\":\"Question\",\"name\":\"Что с конфиденциальностью?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Да. Запрос составляется в вашем браузере, имена таблиц и значения не загружаются.\"}},{\"@type\":\"Question\",\"name\":\"Защищён ли результат от SQL-инъекций?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Для приложения — нет. В значениях кавычки экранированы, но WHERE и ORDER BY попадают в запрос как есть. В коде берите подготовленные запросы с параметрами, и пусть значения передаёт драйвер.\"}},{\"@type\":\"Question\",\"name\":\"Напишет ли он upsert или хранимую процедуру?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Нет. Он пишет SELECT, INSERT, UPDATE и DELETE. Для upsert сделайте здесь INSERT и сами добавьте ON CONFLICT (PostgreSQL, SQLite) или ON DUPLICATE KEY UPDATE (MySQL).\"}}]}"}</script>
+</head>
+
+## Когда пригодится
+
+### Написать INSERT, не считая запятые
+
+Введите столбцы в одну строку, значения в следующую. Инструмент возьмёт текст в кавычки, числа не тронет и предупредит, если длина списков разная.
+
+### Перенести запрос в другую базу
+
+Запрос написан для PostgreSQL, а нужен в SQL Server? Смените диалект: LIMIT 10 станет SELECT TOP (10), а имена в кавычках вместо "users" станут [users].
+
+### Проверить UPDATE до запуска
+
+Оставьте WHERE пустым в UPDATE или DELETE, и появится предупреждение, что изменятся все строки. Лучше прочитать это здесь, чем узнать потом.
+
+### Учить SQL
+
+Меняйте диалект на глазах у ученика: тот же запрос меняется на месте. Четыре примера, по одному на каждый тип запроса, загружаются одним нажатием.
+
+## Как это работает
+
+1. <strong>Выберите тип запроса</strong> — SELECT, INSERT, UPDATE или DELETE. В форме останутся только нужные поля. Кнопки примеров заполнят её за вас.
+2. <strong>Введите таблицу, столбцы и значения</strong> — Столбцы и значения разделяйте запятыми. Текст попадёт в кавычки, а числа, NULL, TRUE, FALSE и вызовы вроде NOW() останутся как есть.
+3. <strong>Добавьте условия</strong> — Пишите WHERE так, как он должен стоять в запросе, например age &gt; 18 AND status = 'active'. Для SELECT в дополнительных настройках есть ORDER BY и LIMIT. Всё это попадает в запрос ровно так, как вы ввели.
+4. <strong>Выберите диалект</strong> — MySQL, PostgreSQL, SQLite, SQL Server или стандартный SQL — в дополнительных настройках, рядом с переключателями «Имена в кавычках» и «Точка с запятой в конце». Потом скопируйте SQL или скачайте файлом .sql.
+
+## Примеры
+
+<p><strong>Исходные данные:</strong> <bdi lang="en" dir="ltr" translate="no">{"Table users, WHERE age > 18, ORDER BY name, LIMIT 10, quoted names (MySQL)"}</bdi></p>
+
+<p><strong>Результат:</strong> <bdi lang="en" dir="ltr" translate="no">{"SELECT * FROM `users` WHERE age > 18 ORDER BY name LIMIT 10;"}</bdi></p>
+
+---
+
+<p><strong>Исходные данные:</strong> <bdi lang="en" dir="ltr" translate="no">{"The same query (SQL Server)"}</bdi></p>
+
+<p><strong>Результат:</strong> <bdi lang="en" dir="ltr" translate="no">{"SELECT TOP (10) * FROM [users] WHERE age > 18 ORDER BY name;"}</bdi></p>
+
+---
+
+<p><strong>Исходные данные:</strong> <bdi lang="en" dir="ltr" translate="no">{"INSERT into users, columns name, email, values O'Brien, a@example.com, quoted names (PostgreSQL)"}</bdi></p>
+
+<p><strong>Результат:</strong> <bdi lang="en" dir="ltr" translate="no">{"INSERT INTO \"users\" (\"name\", \"email\") VALUES ('O''Brien', 'a@example.com');"}</bdi></p>
+
+---
+
+<p><strong>Исходные данные:</strong> <bdi lang="en" dir="ltr" translate="no">{"UPDATE orders, columns status, updated_at, values shipped, NOW(), WHERE id = 123"}</bdi></p>
+
+<p><strong>Результат:</strong> <bdi lang="en" dir="ltr" translate="no">{"UPDATE orders SET status = 'shipped', updated_at = NOW() WHERE id = 123;"}</bdi></p>
+
+## Частые вопросы
+
+<details>
+<summary><strong>Выполняет ли он запрос?</strong></summary>
+
+Нет, только пишет. Чтобы выполнить, вставьте запрос в свою программу для баз данных (DBeaver, psql, MySQL Workbench).
+
+</details>
+
+<details>
+<summary><strong>Брать ли в кавычки имена таблиц и столбцов?</strong></summary>
+
+Включайте, если имя — зарезервированное слово, как order или user, или в нём есть пробел. В PostgreSQL имя в кавычках ещё и зависит от регистра, поэтому "Users" и users — две разные таблицы. Вначале это выключено, а столбцы SELECT кавычки не получают никогда.
+
+</details>
+
+<details>
+<summary><strong>Умеет ли он JOIN?</strong></summary>
+
+Из формы — нет, она работает с одной таблицей. Скопируйте SELECT и допишите JOIN вручную.
+
+</details>
+
+<details>
+<summary><strong>Что с конфиденциальностью?</strong></summary>
+
+Да. Запрос составляется в вашем браузере, имена таблиц и значения не загружаются.
+
+</details>
+
+<details>
+<summary><strong>Защищён ли результат от SQL-инъекций?</strong></summary>
+
+Для приложения — нет. В значениях кавычки экранированы, но WHERE и ORDER BY попадают в запрос как есть. В коде берите подготовленные запросы с параметрами, и пусть значения передаёт драйвер.
+
+</details>
+
+<details>
+<summary><strong>Напишет ли он upsert или хранимую процедуру?</strong></summary>
+
+Нет. Он пишет SELECT, INSERT, UPDATE и DELETE. Для upsert сделайте здесь INSERT и сами добавьте ON CONFLICT (PostgreSQL, SQLite) или ON DUPLICATE KEY UPDATE (MySQL).
+
+</details>
+
+## Советы
+
+- Значение с запятой возьмите в одинарные кавычки: 'Doe, Jane' останется одним. Без них оно прочитается как два, и появится предупреждение о количестве.
+- Меняете базу? Смените диалект и здесь, а не только подключение. В SQL Server LIMIT вызывает ошибку.
+- Перед UPDATE или DELETE выполните SELECT с тем же WHERE. Вы увидите строки, которые изменятся.
+- Пустое значение становится NULL. Для пустой строки введите две одинарные кавычки.
+
+## Попробовать сейчас
+
+Откройте «Генератор запросов SQL» по адресу <strong>[https://ztools.zaions.com/ru/tools/sql-query-generator](https://ztools.zaions.com/ru/tools/sql-query-generator)</strong>, чтобы начать работу.
+
+[Открыть инструмент ↗](https://ztools.zaions.com/ru/tools/sql-query-generator)
+
+---
+
+<small>Последнее обновление: 2026-12-27 · Автор: Команда ZTools · [Редактировать эту страницу на GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/ru/docusaurus-plugin-content-docs/current/tools/generator/sql-query-generator.mdx)</small>

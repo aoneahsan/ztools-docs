@@ -1,0 +1,133 @@
+---
+id: punycode
+title: "Punycode 转换器：Unicode IDN 与 ASCII（xn--）域名互转"
+description: "把国际化域名（IDN）与 punycode（xn--）互相转换，可以是域名，也可以是完整 URL。逐个查看每个标签，发现形似的字母。"
+sidebar_label: "Punycode 转换器"
+keywords:
+  - "punycode converter"
+  - "idn converter"
+  - "xn-- domain"
+  - "unicode domain"
+  - "free punycode tool"
+last_update:
+  date: 2026-12-27
+  author: "ZTools 团队"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# Punycode 转换器
+
+Punycode 是与 ASCII 兼容的编码（RFC 3492），用来表示 Unicode 域名。传输时，浏览器和 DNS 解析器把 `bücher.de` 这样的 IDN 转成 `xn--bcher-kva.de`。处理国际网站流量、注册 IDN 域名、排查邮件 DNS，都需要在两者之间转换。查出同形字钓鱼攻击也靠它，例如攻击者注册 `аррle.com`（其中 а 和 р 是西里尔字母，l 和 e 是拉丁字母），希望受害者看不出来。ZTools Punycode 转换器可以处理域名、完整 URL 或单个标签，并显示每个标签怎样转换。它在你的浏览器中运行，不会把名称发送到任何服务器。
+
+<ToolCTA href="https://ztools.zaions.com/punycode" toolName="Punycode 转换器" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"为什么浏览器显示 Unicode，服务器却看到 punycode？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"DNS 只传输 ASCII。浏览器在解析之前，会把地址栏中显示的 IDN 转为 punycode。用户看到 bücher.de，解析器收到 xn--bcher-kva.de。\"}},{\"@type\":\"Question\",\"name\":\"所有浏览器都会显示 Unicode 吗？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"不一定。为了防范同形字攻击，浏览器会对混用多种文字的可疑域名显示 punycode。Chrome、Firefox 和 Safari 都有这样的规则。\"}},{\"@type\":\"Question\",\"name\":\"怎样判断一个域名是不是同形字攻击？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"在这里编码。只含普通 ASCII 字母的名称不会改变，含有形似字母的名称会带上 xn--。再把得到的 punycode 与真正的地址比较。工具不会替你下结论，正当的外文域名同样有 xn-- 形式。\"}},{\"@type\":\"Question\",\"name\":\"表情符号域名允许使用吗？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"少数 TLD（.ws、.to）接受表情符号，大多数不接受。Punycode 能编码它们，但还要注册局允许才行。\"}},{\"@type\":\"Question\",\"name\":\"为什么转换失败？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"解码时，说明 xn-- 之后的内容不是有效的 punycode，通常是少了或多了一个字符。编码时，请检查输入类型是否合适：整个网址需要选“完整 URL”。\"}},{\"@type\":\"Question\",\"name\":\"子域名是单独转换的吗？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"是，每个标签分别转换。混用 Unicode 和 ASCII 标签没有问题（例如 ASCII 根域名配 Unicode 子域名）。\"}}]}"}</script>
+</head>
+
+## 适用场景
+
+### 注册国际化域名
+
+德国书商注册 `bücher.de`。有些注册商和 DNS 表单只接受 punycode 形式。转换一次，直接提交。
+
+### 排查邮件 DNS
+
+发往 `测试.中国` 的邮件被退回。转换为 punycode（`xn--0zwm56d.xn--fiqs8s`），再用常规 DNS 工具查看 MX 记录。
+
+### 发现钓鱼/同形字
+
+邮件中的链接看着没错，却总觉得不对劲。选择编码和“完整 URL”，把它粘贴进来。如果你熟悉的品牌地址变成了以 xn-- 开头的内容，就说明至少有一个字母不是你以为的那个。
+
+### 日志和报告
+
+日志有时显示 punycode，而人想看 Unicode。做报告和仪表板时，先转换一下。
+
+## 工作原理
+
+1. <strong>选择方向并粘贴</strong>：“编码”把 Unicode（`bücher.de`）转成 punycode，“解码”把 `xn--bcher-kva.de` 转回来。“交换”会切换方向，并沿用当前结果。
+2. <strong>转换</strong>：结果边输入边显示。每个标签单独转换，“com”这样的纯 ASCII 标签保持不变。
+3. <strong>查看标签明细</strong>：列表显示名称的每个部分及转换后的形式，并标明“已转换”或“未更改”，这样就知道特殊字母在哪一部分。
+4. <strong>选择输入类型</strong>：“高级设置”中有域名、完整 URL（只改变主机，路径和查询保持不变）和单个标签（原始），最后一项不带 xn-- 前缀。
+5. <strong>复制</strong>：复制结果，或下载为文本文件。
+
+## 示例
+
+<p><strong>输入：</strong> <bdi lang="en" dir="ltr" translate="no">{"bücher.de"}</bdi></p>
+
+<p><strong>输出：</strong> <bdi lang="en" dir="ltr" translate="no">{"xn--bcher-kva.de"}</bdi></p>
+
+---
+
+<p><strong>输入：</strong> <bdi lang="en" dir="ltr" translate="no">{"xn--0zwm56d.xn--fiqs8s"}</bdi></p>
+
+<p><strong>输出：</strong> <bdi lang="en" dir="ltr" translate="no">{"测试.中国"}</bdi></p>
+
+---
+
+<p><strong>输入：</strong> <bdi lang="en" dir="ltr" translate="no">{"аррle.com (Cyrillic а, р, р)"}</bdi></p>
+
+<p><strong>输出：</strong> <bdi lang="en" dir="ltr" translate="no">{"xn--le-6kc8da.com (the real apple.com would stay apple.com)"}</bdi></p>
+
+## 常见问题
+
+<details>
+<summary><strong>为什么浏览器显示 Unicode，服务器却看到 punycode？</strong></summary>
+
+DNS 只传输 ASCII。浏览器在解析之前，会把地址栏中显示的 IDN 转为 punycode。用户看到 `bücher.de`，解析器收到 `xn--bcher-kva.de`。
+
+</details>
+
+<details>
+<summary><strong>所有浏览器都会显示 Unicode 吗？</strong></summary>
+
+不一定。为了防范同形字攻击，浏览器会对混用多种文字的可疑域名显示 punycode。Chrome、Firefox 和 Safari 都有这样的规则。
+
+</details>
+
+<details>
+<summary><strong>怎样判断一个域名是不是同形字攻击？</strong></summary>
+
+在这里编码。只含普通 ASCII 字母的名称不会改变，含有形似字母的名称会带上 xn--。再把得到的 punycode 与真正的地址比较。工具不会替你下结论，正当的外文域名同样有 xn-- 形式。
+
+</details>
+
+<details>
+<summary><strong>表情符号域名允许使用吗？</strong></summary>
+
+少数 TLD（.ws、.to）接受表情符号，大多数不接受。Punycode 能编码它们，但还要注册局允许才行。
+
+</details>
+
+<details>
+<summary><strong>为什么转换失败？</strong></summary>
+
+解码时，说明 xn-- 之后的内容不是有效的 punycode，通常是少了或多了一个字符。编码时，请检查输入类型是否合适：整个网址需要选“完整 URL”。
+
+</details>
+
+<details>
+<summary><strong>子域名是单独转换的吗？</strong></summary>
+
+是，每个标签分别转换。混用 Unicode 和 ASCII 标签没有问题（例如 ASCII 根域名配 Unicode 子域名）。
+
+</details>
+
+## 技巧
+
+- 做安全审查时，点击可疑地址之前先编码。本该是普通字母，却出现 xn--，就应该停下来。
+- 大写没有影响：`BÜCHER.de` 和 `bücher.de` 都得到 `xn--bcher-kva.de`，与浏览器中一样。
+- 日志通常保留 xn-- 形式。写进报告之前，先把它解码。
+- DNS 存储的是 punycode 形式，所以查询 MX、SPF 和 DKIM 记录时，要用带 xn-- 的名称。
+- 本页不检查名称能否注册，也不检查是否过长；DNS 允许每个标签最多 63 个字符。
+
+## 立即试用
+
+前往 <strong>[https://ztools.zaions.com/zh-Hans/punycode](https://ztools.zaions.com/zh-Hans/punycode)</strong> 打开并使用“Punycode 转换器”。
+
+[打开工具 ↗](https://ztools.zaions.com/zh-Hans/punycode)
+
+---
+
+<small>最近更新：2026-12-27 · 作者：ZTools 团队 · [在 GitHub 上编辑此页](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/zh-Hans/docusaurus-plugin-content-docs/current/tools/encoding/punycode.mdx)</small>

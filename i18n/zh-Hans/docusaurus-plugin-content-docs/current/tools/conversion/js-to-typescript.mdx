@@ -1,0 +1,133 @@
+---
+id: js-to-typescript
+title: "JavaScript 转 TypeScript 转换器：免费自动添加类型注解"
+description: "在线把 JavaScript 转换为 TypeScript：根据字面值推断类型，为参数加上 any 或 unknown，把 require 改成 import。提交前请先检查。"
+sidebar_label: "JavaScript 转 TypeScript 转换器"
+keywords:
+  - "js to typescript"
+  - "javascript to typescript converter"
+  - "auto typescript types"
+  - "require to import converter"
+  - "js typescript migration"
+last_update:
+  date: 2026-12-27
+  author: "ZTools 团队"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# JavaScript 转 TypeScript 转换器
+
+JavaScript 转 TypeScript 转换器给普通的 JavaScript 代码加上类型注解，改写成 TypeScript。这个工具做三件事：根据变量开头的字面值确定类型（`const PORT = 3000` 得到 `: number`）；为没有类型的函数参数加上 `any` 或 `unknown`；把 CommonJS 的 `require` 和 `module.exports` 改成 ES 的 `import` 和 `export`。它适合逐步把旧 JS 代码库迁移到 TS，适合对照着学习 JS 在 TS 中怎么写，也适合偶尔转换一个文件。ZTools JavaScript 转 TypeScript 转换器只变换文本，不是 TypeScript 编译器，所以不会推断返回类型、类成员或对象结构。输出一定要由你检查。
+
+<ToolCTA href="https://ztools.zaions.com/js-to-typescript" toolName="JavaScript 转 TypeScript 转换器" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"任何 JS 都能转换吗？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"它能读取大多数普通 JS，但只处理它认识的部分：函数、箭头函数、简单变量和 CommonJS 模块。类方法、this 和对象结构要由你添加类型。调用中的回调，例如 arr.map(x => x.id)，会保持不变，因为 TypeScript 能推断出它的类型。\"}},{\"@type\":\"Question\",\"name\":\"输出可以直接用于生产环境吗？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"不可以，必须人工检查。参数得到的是 any 或 unknown，所以在你换成 User[] 这样的真实类型之前，代码的类型安全并没有提高多少。\"}},{\"@type\":\"Question\",\"name\":\"会使用我的 JSDoc 类型吗？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"不会。JSDoc 注释原样保留，但其中的类型不会写进代码。TypeScript 编辑器提供快速修复“Annotate with type from JSDoc”，可以完成这一步。\"}},{\"@type\":\"Question\",\"name\":\"会保留注释吗？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"会。注释、JSDoc 和字符串中的文字都原样保留。\"}},{\"@type\":\"Question\",\"name\":\"泛型呢？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"不会添加。identity(x) 这样的函数会得到 x: any；泛型版本（function identity\\u003cT>(x: T): T）请自己写。\"}},{\"@type\":\"Question\",\"name\":\"React JSX → TSX 呢？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"JSX 保持原样，组件解构出来的 props 得到 any。请自己定义 props 的类型，并把文件存为 .tsx，因为下载的文件名是 converted.ts。\"}}]}"}</script>
+</head>
+
+## 适用场景
+
+### 把旧 JS 迁移到 TS
+
+一个 1 万行的 JS 代码库需要迁移。每次粘贴一个文件，让转换器完成重复的部分（导入、导出、参数注解），再把每个 `any` 换成真正的类型。
+
+### 学习 TypeScript
+
+粘贴你熟悉的 JS，看看注解加在哪里。拿自己的代码学，比看刻意编出来的例子容易。
+
+### 在只接受 TS 的地方分享代码片段
+
+StackOverflow 或博客文章要求用 TS，而你写的是 JS。快速转换，再手工润色一下。
+
+### CommonJS → ES 模块
+
+旧的 Node 文件使用 `require` 和 `module.exports`。转换器把它们改写为 `import` 和 `export default`；如果只想改模块，请关掉两个类型选项。
+
+## 工作原理
+
+1. <strong>粘贴 JS</strong>：也可以载入一个示例：完整示例、模块或函数。边输入边显示 TypeScript。
+2. <strong>选择后备类型</strong>：在“高级设置”中选择 `any`（默认）或更严格的 `unknown`，不知道更合适的类型时使用。
+3. <strong>打开或关闭各项改写</strong>：“转换为 ES 模块”“推断变量类型”和“标注参数”各有自己的开关。
+4. <strong>检查</strong>：面板上方有一行，统计处理了多少个模块、变量和参数。未经人工检查，绝不要上线。
+5. <strong>复制或下载</strong>：下载为 converted.ts，再用 `tsc` 检查。
+
+## 示例
+
+<p><strong>输入：</strong> <bdi lang="en" dir="ltr" translate="no">{"`function add(a, b) { return a + b; }`"}</bdi></p>
+
+<p><strong>输出：</strong> <bdi lang="en" dir="ltr" translate="no">{"`function add(a: any, b: any) { return a + b; }` — parameters get the fallback type; the return type is left for TypeScript to infer."}</bdi></p>
+
+---
+
+<p><strong>输入：</strong> <bdi lang="en" dir="ltr" translate="no">{"`const retries = 3; const API = '/v1'; const list = [];`"}</bdi></p>
+
+<p><strong>输出：</strong> <bdi lang="en" dir="ltr" translate="no">{"`const retries: number = 3; const API: string = '/v1'; const list: any[] = [];` — typed from the literal values."}</bdi></p>
+
+---
+
+<p><strong>输入：</strong> <bdi lang="en" dir="ltr" translate="no">{"`function wait(ms = 500, ...tags) {}`"}</bdi></p>
+
+<p><strong>输出：</strong> <bdi lang="en" dir="ltr" translate="no">{"`function wait(ms: number = 500, ...tags: any[]) {}` — the default value sets the first type; rest parameters become arrays."}</bdi></p>
+
+## 常见问题
+
+<details>
+<summary><strong>任何 JS 都能转换吗？</strong></summary>
+
+它能读取大多数普通 JS，但只处理它认识的部分：函数、箭头函数、简单变量和 CommonJS 模块。类方法、`this` 和对象结构要由你添加类型。调用中的回调，例如 `arr.map(x =&gt; x.id)`，会保持不变，因为 TypeScript 能推断出它的类型。
+
+</details>
+
+<details>
+<summary><strong>输出可以直接用于生产环境吗？</strong></summary>
+
+不可以，必须人工检查。参数得到的是 `any` 或 `unknown`，所以在你换成 `User[]` 这样的真实类型之前，代码的类型安全并没有提高多少。
+
+</details>
+
+<details>
+<summary><strong>会使用我的 JSDoc 类型吗？</strong></summary>
+
+不会。JSDoc 注释原样保留，但其中的类型不会写进代码。TypeScript 编辑器提供快速修复“Annotate with type from JSDoc”，可以完成这一步。
+
+</details>
+
+<details>
+<summary><strong>会保留注释吗？</strong></summary>
+
+会。注释、JSDoc 和字符串中的文字都原样保留。
+
+</details>
+
+<details>
+<summary><strong>泛型呢？</strong></summary>
+
+不会添加。`identity(x)` 这样的函数会得到 `x: any`；泛型版本（`function identity&lt;T&gt;(x: T): T`）请自己写。
+
+</details>
+
+<details>
+<summary><strong>React JSX → TSX 呢？</strong></summary>
+
+JSX 保持原样，组件解构出来的 props 得到 `any`。请自己定义 props 的类型，并把文件存为 .tsx，因为下载的文件名是 converted.ts。
+
+</details>
+
+## 技巧
+
+- 转换后一定要运行 `tsc --strict`，它能找出工具漏掉的宽松类型。
+- 检查时把 `any` 收紧为具体类型，TS 的价值就在这里。
+- 逐个文件迁移时，在 tsconfig 中设置 `allowJs: true`，JS 和 TS 文件就能共存。
+- 在合适的地方给参数设默认值（`retries = 3`）：转换器会根据默认值写出真正的类型，而不是 `any`。
+- 对于 React，先从共用的辅助函数和最底层的小组件开始，再转换使用它们的页面。
+
+## 立即试用
+
+前往 <strong>[https://ztools.zaions.com/zh-Hans/js-to-typescript](https://ztools.zaions.com/zh-Hans/js-to-typescript)</strong> 打开并使用“JavaScript 转 TypeScript 转换器”。
+
+[打开工具 ↗](https://ztools.zaions.com/zh-Hans/js-to-typescript)
+
+---
+
+<small>最近更新：2026-12-27 · 作者：ZTools 团队 · [在 GitHub 上编辑此页](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/zh-Hans/docusaurus-plugin-content-docs/current/tools/conversion/js-to-typescript.mdx)</small>

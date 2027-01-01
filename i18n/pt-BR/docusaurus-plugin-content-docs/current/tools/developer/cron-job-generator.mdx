@@ -1,0 +1,117 @@
+---
+id: cron-job-generator
+title: "Gerador de tarefas cron — grátis online, com validação"
+description: "Gere expressões cron de forma visual. Escolha minuto, hora e dia em listas ou parta de uma predefinição e veja a agenda em palavras, com as próximas execuções."
+sidebar_label: "Gerador de tarefas cron"
+keywords:
+  - "cron job generator"
+  - "cron expression builder"
+  - "crontab generator online"
+  - "cron schedule tool"
+  - "cron validator"
+last_update:
+  date: 2026-12-27
+  author: "Equipe do ZTools"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# Gerador de tarefas cron
+
+Expressões cron são strings de 5 campos (“0 0 * * *”) que agendam tarefas recorrentes: minuto, hora, dia do mês, mês e dia da semana. É fácil se confundir: troque “0 0 * * *” por “* 0 * * *” e uma tarefa que rodava uma vez, à meia-noite, passa a rodar 60 vezes entre a meia-noite e a 1h. O Gerador de tarefas cron do ZTools monta a expressão de forma visual. Parta de uma das 12 predefinições ou escolha cada campo em uma lista, e receba a expressão de 5 campos com uma descrição em português claro e os próximos horários de execução. Cole uma expressão que já existe para ver a explicação dela. Serve para crontab, GitHub Actions e GitLab CI, que usam os mesmos 5 campos.
+
+<ToolCTA href="https://ztools.zaions.com/cron-job-generator" toolName="Gerador de tarefas cron" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"Dia do mês ou dia da semana?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Com os dois definidos, a maioria das versões do cron roda a tarefa quando qualquer um coincide: 0 0 13 * 5 roda todo dia 13 e toda sexta-feira. Se um dos dois começa com *, como */2, os dois precisam coincidir. Para exigir os dois nos outros casos, defina um no cron e teste o outro no seu script.\"}},{\"@type\":\"Question\",\"name\":\"6 campos ou 5?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Alguns sistemas (Quartz, Spring) põem um campo de segundos no começo, e o AWS EventBridge põe o ano no fim. Esta ferramenta só escreve e confere os 5 padrão.\"}},{\"@type\":\"Question\",\"name\":\"E o fuso horário?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"O cron usa o fuso local do sistema; o GitHub Actions usa UTC, a menos que você indique outro. Os horários mostrados aqui estão no fuso do seu navegador, então considere a diferença se o servidor estiver em outro lugar.\"}},{\"@type\":\"Question\",\"name\":\"E a privacidade?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Tudo no navegador.\"}}]}"}</script>
+</head>
+
+## Casos de uso
+
+### Agendar um backup diário
+
+“Todos os dias às 2h” → 0 2 * * *. A ferramenta mostra a expressão e a explicação em português claro.
+
+### Agendar um relatório semanal
+
+“Toda segunda-feira às 9h” → 0 9 * * 1.
+
+### Tarefa de hora em hora nos dias úteis
+
+“A cada hora nos dias úteis” → 0 * * * 1-5.
+
+### Agendas personalizadas complexas
+
+“A cada 15 min, das 9h às 16h45, nos dias úteis” → */15 9-16 * * 1-5. Com 9-17, a última execução seria às 17h45.
+
+## Como funciona
+
+1. <strong>Parta de uma predefinição</strong> — A cada minuto, a cada hora, todo dia, dias úteis, mensal, trimestral e outras. Ou ignore-as e monte a sua.
+2. <strong>Defina os cinco campos</strong> — Uma lista para cada um: minuto, hora, dia do mês, mês e dia da semana. Para o que as listas não têm, digite a expressão nas configurações.
+3. <strong>Corrija os erros</strong> — Um valor fora da faixa ou um campo que falta aparece em uma mensagem que diz qual é. Se você definir os dois tipos de dia, a descrição diz se a tarefa roda quando um deles coincide ou só quando os dois coincidem.
+4. <strong>Confira e copie</strong> — Leia a descrição e os próximos 5 horários de execução, ou até 25, no seu próprio fuso. Copie a expressão ou baixe um crontab.txt.
+
+## Exemplos
+
+<p><strong>Entrada:</strong> <bdi lang="en" dir="ltr" translate="no">{"\"Every day at 2 AM\""}</bdi></p>
+
+<p><strong>Saída:</strong> <bdi lang="en" dir="ltr" translate="no">{"0 2 * * * — \"At 02:00\". Next runs: 2 AM on each of the coming days."}</bdi></p>
+
+---
+
+<p><strong>Entrada:</strong> <bdi lang="en" dir="ltr" translate="no">{"\"Every Monday at 9 AM\""}</bdi></p>
+
+<p><strong>Saída:</strong> <bdi lang="en" dir="ltr" translate="no">{"0 9 * * 1 — \"At 09:00 on Monday\". Next runs: the next 5 Mondays at 9 AM."}</bdi></p>
+
+---
+
+<p><strong>Entrada:</strong> <bdi lang="en" dir="ltr" translate="no">{"\"Every 15 min on weekdays, 9 AM to 4:45 PM\""}</bdi></p>
+
+<p><strong>Saída:</strong> <bdi lang="en" dir="ltr" translate="no">{"*/15 9-16 * * 1-5."}</bdi></p>
+
+## Perguntas frequentes
+
+<details>
+<summary><strong>Dia do mês ou dia da semana?</strong></summary>
+
+Com os dois definidos, a maioria das versões do cron roda a tarefa quando qualquer um coincide: 0 0 13 * 5 roda todo dia 13 e toda sexta-feira. Se um dos dois começa com *, como */2, os dois precisam coincidir. Para exigir os dois nos outros casos, defina um no cron e teste o outro no seu script.
+
+</details>
+
+<details>
+<summary><strong>6 campos ou 5?</strong></summary>
+
+Alguns sistemas (Quartz, Spring) põem um campo de segundos no começo, e o AWS EventBridge põe o ano no fim. Esta ferramenta só escreve e confere os 5 padrão.
+
+</details>
+
+<details>
+<summary><strong>E o fuso horário?</strong></summary>
+
+O cron usa o fuso local do sistema; o GitHub Actions usa UTC, a menos que você indique outro. Os horários mostrados aqui estão no fuso do seu navegador, então considere a diferença se o servidor estiver em outro lugar.
+
+</details>
+
+<details>
+<summary><strong>E a privacidade?</strong></summary>
+
+Tudo no navegador.
+
+</details>
+
+## Dicas
+
+- Compare sempre uma nova expressão cron com os próximos horários de execução: eles confirmam se a agenda é a que você espera.
+- Em sistemas Linux com cronie, como Fedora e RHEL, uma linha CRON_TZ=UTC no crontab define o fuso das tarefas abaixo dela. Nos outros, consulte o manual do seu cron.
+- Para tarefas muito frequentes (a cada minuto), pense se o cron é a ferramenta certa: filas de mensagens e sistemas orientados a eventos muitas vezes funcionam melhor.
+- “Último dia” escreve L no campo do dia. O cron comum do Linux não aceita L, então use essa opção só onde a documentação do seu agendador a listar.
+
+## Testar agora
+
+Abra Gerador de tarefas cron em <strong>[https://ztools.zaions.com/pt-BR/cron-job-generator](https://ztools.zaions.com/pt-BR/cron-job-generator)</strong> para usar a ferramenta.
+
+[Abrir a ferramenta ↗](https://ztools.zaions.com/pt-BR/cron-job-generator)
+
+---
+
+<small>Última atualização: 2026-12-27 · Autoria: Equipe do ZTools · [Editar esta página no GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/pt-BR/docusaurus-plugin-content-docs/current/tools/developer/cron-job-generator.mdx)</small>

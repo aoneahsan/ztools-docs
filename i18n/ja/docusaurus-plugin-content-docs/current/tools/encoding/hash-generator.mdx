@@ -1,0 +1,128 @@
+---
+id: hash-generator
+title: "ハッシュ生成 — MD5、SHA-1、SHA-256、SHA-512 をオンラインで"
+description: "テキストを入力すると、MD5、SHA-1、SHA-256、SHA-384、SHA-512 を一度に表示します。SHA-224、Keccak、RIPEMD-160、HMAC にも対応。Hex または Base64 で、ブラウザー内で計算します。"
+sidebar_label: "ハッシュ生成"
+keywords:
+  - "hash generator"
+  - "sha256 generator"
+  - "md5 generator"
+  - "sha1 generator"
+  - "sha512 hash"
+  - "hash calculator"
+  - "webcrypto hash"
+last_update:
+  date: 2026-12-26
+  author: "ZTools チーム"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# ハッシュ生成
+
+ハッシュ関数は、任意の入力データを固定長のバイト列に変えます。同じ入力からはいつも同じ出力が得られますが、出力から入力を復元することはできません。ZTools のハッシュ生成は、テキストを複数のアルゴリズムで一度にハッシュ化します。最初は MD5、SHA-1、SHA-256、SHA-384、SHA-512 で、選べば SHA-224、Keccak-256、Keccak-512、RIPEMD-160 も加わります。SHA-1、SHA-256、SHA-384、SHA-512 にはブラウザーの Web Crypto API を使い、残りは Web Crypto にないため noble-hashes ライブラリを使います。出力は小文字の Hex、大文字の Hex、Base64 から選べ、シークレットを入力するとすべてのハッシュが HMAC になります。
+
+<ToolCTA href="https://ztools.zaions.com/hash-generator" toolName="ハッシュ生成" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"MD5 を使ってもよいですか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"使えるのは、セキュリティに関係のない整合性の確認（ファイルのチェックサム、重複を見つけるためのキー）だけです。MD5 は 2004 年から暗号学的に破られており、衝突を数秒で作れます。パスワードのハッシュ化、署名など、攻撃者が衝突を悪用できるものには決して使わないでください。\"}},{\"@type\":\"Question\",\"name\":\"SHA-256 はパスワードのハッシュ化に使っても安全ですか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"いいえ。単純な SHA-256 は速すぎて、攻撃者は GPU で 1 秒に数十億回も計算できます。パスワードのハッシュ化には、わざと遅く作られ、ソルトを使う bcrypt、scrypt、argon2 を使ってください。SHA-256 が向いているのは、パスワードの保存ではなくファイルの整合性の確認です。\"}},{\"@type\":\"Question\",\"name\":\"SHA-256 と SHA-512 の違いは何ですか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"どちらも SHA-2 ファミリーです。SHA-256 の出力は 256 ビット（32 バイト）、SHA-512 は 512 ビット（64 バイト）です。SHA-512 は 64 ビットのワードで計算するため、64 ビットのハードウェアでは速くなります。たいていの用途には SHA-256 で十分で、対応も広がっています。SHA-256 専用の命令を持つプロセッサーでは、SHA-256 のほうが速いこともあります。\"}},{\"@type\":\"Question\",\"name\":\"ハッシュから元の入力に戻せますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"いいえ、戻せないように作られています。ハッシュは一方向の関数です。「戻す」には、総当たりかレインボーテーブルの検索しかなく、入力の候補が少なく、ソルトもない場合にしか成り立ちません。パスワードにソルトが大切なのはこのためです。\"}},{\"@type\":\"Question\",\"name\":\"ほかのツールとハッシュが違うのはなぜですか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"たいていは、テキストが同じに見えてもバイトが違うためです。このツールは、いつもテキストを UTF-8 にしてからハッシュ化します。Windows では UTF-16 や Latin-1 が標準のツールもあります。末尾に見えない改行があるのも、よくある原因です。echo hello | sha256sum は改行もハッシュ化しますが、printf hello | sha256sum はしません。\"}},{\"@type\":\"Question\",\"name\":\"テキストやシークレットはどこかに送信されますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"いいえ。どちらもブラウザー内でハッシュ化され、保存もされません。入力しながら DevTools → Network を開いて確かめられます。\"}}]}"}</script>
+</head>
+
+## 使いどころ
+
+### Webhook の署名を確認する
+
+多くのサービスは、リクエスト本文をそのまま HMAC-SHA256 にかけて Webhook に署名します。「詳細設定」で HMAC をオンにし、署名用のシークレットを入力し、受け取った本文をそのまま貼り付けて、SHA-256 の行を署名のヘッダーと比べてください。余分なスペースや改行が 1 つあるだけで結果が変わるので、自分のコードが本文を変えていないかも確かめられます。
+
+### HTTP キャッシュ用の ETag を作る
+
+レスポンス本文の SHA-256 は、強い ETag として使えます。クライアントはキャッシュし、`If-None-Match` を使って、内容が変わっていなければ再ダウンロードを省けます。ここにレスポンス本文を貼り付けると、サーバーが送っている値を確認できます。
+
+### データベースやファイルシステムで、内容をもとに保存先を決める
+
+同じファイルを何度も保存する代わりに、各ファイルを SHA-256 でハッシュ化し、その値を保存用のキーにします。中身が同じファイルは保存場所を共有します。Git、IPFS、Docker イメージのレイヤーは、どれもこの考え方で動いています。
+
+### 大きなテキストの変更を見つける
+
+違いがあるかどうかだけを知りたいなら、大きな設定ファイル 2 つをハッシュ化して値を比べるほうが、差分を読むより早く済みます。「何か変わったか」だけが問題になる CI パイプラインで役立ちます。
+
+## 仕組み
+
+1. <strong>アルゴリズムを選ぶ</strong>：最初は 5 つがオンです。MD5 と SHA-1（どちらも破られているため、チェックサム専用）、SHA-256、SHA-384、SHA-512（現在の標準）です。ほかの 4 つは「詳細設定」で選べます。カードには「安全ではない」「おすすめ」などのラベルが付いています。
+2. <strong>テキストを入力または貼り付ける</strong>：テキストは UTF-8 のバイトに変えてからハッシュ化します。スペースと改行も対象になります。ファイルをハッシュ化するには「ファイルハッシュ計算」を使ってください。
+3. <strong>ハッシュを読む</strong>：押すボタンはありません。選んだアルゴリズムごとに、ビット数付きの行が表示され、入力に合わせて更新されます。
+4. <strong>好きな形式でコピーする</strong>：小文字の Hex（チェックサムで最も一般的）、大文字の Hex、Base64（ヘッダーでよく使用）から選びます。1 行だけでも、すべてまとめてでもコピーできます。
+5. <strong>必要ならシークレットを加える</strong>：HMAC をオンにして鍵を入力すると、メッセージ認証用の鍵付きハッシュになります。2 つの Keccak には、ここでは HMAC がないため除外されます。
+
+## 例
+
+<p><strong>入力：</strong> <bdi lang="en" dir="ltr" translate="no">{"Algorithm: SHA-256. Input: \"hello\""}</bdi></p>
+
+<p><strong>出力：</strong> <bdi lang="en" dir="ltr" translate="no">{"2cf24dba5fb0a30e26e83b2ac5b9e29e1b161e5c1fa7425e73043362938b9824"}</bdi></p>
+
+---
+
+<p><strong>入力：</strong> <bdi lang="en" dir="ltr" translate="no">{"Algorithm: MD5. Input: \"hello\""}</bdi></p>
+
+<p><strong>出力：</strong> <bdi lang="en" dir="ltr" translate="no">{"5d41402abc4b2a76b9719d911017c592"}</bdi></p>
+
+## よくある質問
+
+<details>
+<summary><strong>MD5 を使ってもよいですか？</strong></summary>
+
+使えるのは、セキュリティに関係のない整合性の確認（ファイルのチェックサム、重複を見つけるためのキー）だけです。MD5 は 2004 年から暗号学的に破られており、衝突を数秒で作れます。パスワードのハッシュ化、署名など、攻撃者が衝突を悪用できるものには決して使わないでください。
+
+</details>
+
+<details>
+<summary><strong>SHA-256 はパスワードのハッシュ化に使っても安全ですか？</strong></summary>
+
+いいえ。単純な SHA-256 は速すぎて、攻撃者は GPU で 1 秒に数十億回も計算できます。パスワードのハッシュ化には、わざと遅く作られ、ソルトを使う bcrypt、scrypt、argon2 を使ってください。SHA-256 が向いているのは、パスワードの保存ではなくファイルの整合性の確認です。
+
+</details>
+
+<details>
+<summary><strong>SHA-256 と SHA-512 の違いは何ですか？</strong></summary>
+
+どちらも SHA-2 ファミリーです。SHA-256 の出力は 256 ビット（32 バイト）、SHA-512 は 512 ビット（64 バイト）です。SHA-512 は 64 ビットのワードで計算するため、64 ビットのハードウェアでは速くなります。たいていの用途には SHA-256 で十分で、対応も広がっています。SHA-256 専用の命令を持つプロセッサーでは、SHA-256 のほうが速いこともあります。
+
+</details>
+
+<details>
+<summary><strong>ハッシュから元の入力に戻せますか？</strong></summary>
+
+いいえ、戻せないように作られています。ハッシュは一方向の関数です。「戻す」には、総当たりかレインボーテーブルの検索しかなく、入力の候補が少なく、ソルトもない場合にしか成り立ちません。パスワードにソルトが大切なのはこのためです。
+
+</details>
+
+<details>
+<summary><strong>ほかのツールとハッシュが違うのはなぜですか？</strong></summary>
+
+たいていは、テキストが同じに見えてもバイトが違うためです。このツールは、いつもテキストを UTF-8 にしてからハッシュ化します。Windows では UTF-16 や Latin-1 が標準のツールもあります。末尾に見えない改行があるのも、よくある原因です。`echo hello | sha256sum` は改行もハッシュ化しますが、`printf hello | sha256sum` はしません。
+
+</details>
+
+<details>
+<summary><strong>テキストやシークレットはどこかに送信されますか？</strong></summary>
+
+いいえ。どちらもブラウザー内でハッシュ化され、保存もされません。入力しながら DevTools → Network を開いて確かめられます。
+
+</details>
+
+## ヒント
+
+- 新しい用途では、まず SHA-256 を選びましょう。速く、安全で、どこでも使えます。
+- チェックサムを公開するなら、チェックサムのファイルに対する GPG 署名も公開してください。ページ自体が改ざんされていれば、ハッシュだけでは何の証明にもなりません。
+- MD5 の Hex 出力は、同じ入力から同じ ID を作る用途に使えます（偶然の衝突はまず起きませんが、意図的になら誰でも作れます）。
+- パスワードには、このツールを決して使わないでください。アプリのコードで bcrypt か argon2 を使います。
+
+## 今すぐ試す
+
+<strong>[https://ztools.zaions.com/ja/hash-generator](https://ztools.zaions.com/ja/hash-generator)</strong>でハッシュ生成を開いて使います。
+
+[ツールを開く ↗](https://ztools.zaions.com/ja/hash-generator)
+
+---
+
+<small>最終更新：2026-12-26 · 執筆：ZTools チーム · [このページを GitHub で編集](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/ja/docusaurus-plugin-content-docs/current/tools/encoding/hash-generator.mdx)</small>

@@ -1,0 +1,138 @@
+---
+id: split-string
+title: "拆分字符串：按分隔符把文本拆成多行（免费）"
+description: "按任意分隔符（逗号、竖线、正则）或固定长度拆分字符串，得到多行、编号列表、JSON 数组或 CSV 行。可去除首尾空白并去掉空段。"
+sidebar_label: "拆分字符串"
+keywords:
+  - "split string"
+  - "string splitter"
+  - "split by separator"
+  - "csv split tool"
+  - "text splitter"
+  - "split by delimiter"
+last_update:
+  date: 2026-12-27
+  author: "ZTools 团队"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# 拆分字符串
+
+拆分字符串工具按分隔符（固定字符、多个字符或正则表达式）、固定长度或逐个字符，把一个字符串拆成多个子字符串，与合并字符串正好相反。实际用途有：把逗号分隔的配置值还原为列表，把长 URL 拆成一个个查询参数，拆开邮件收件人字符串，以及处理日志行。ZTools 拆分字符串支持固定分隔符（逗号、竖线、分号、制表符、自定义）、正则分隔符、固定长度分段和逐字符拆分。它可以去除每段首尾空白并去掉空段，输出多行、编号列表、JSON 数组或 CSV 行。
+
+<ToolCTA href="https://ztools.zaions.com/split-string" toolName="拆分字符串" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"支持正则分隔符吗？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"支持，使用 JavaScript 正则语法。适合按连续空白（\\\\s+）拆分，或用 [,;|] 表示“[,;|] 中的任意一个”。\"}},{\"@type\":\"Question\",\"name\":\"怎样保留分隔符？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"使用带捕获组的正则，例如 ([,;])：“a,b;c”会得到 a、“,”、b、“;”、c。JavaScript 的 split 会把捕获组匹配的内容放在各段之间。\"}},{\"@type\":\"Question\",\"name\":\"带引号的 CSV 单元格怎么办？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"简单地按逗号拆分，遇到 \\\"a, b\\\", c, d 这样的单元格就会出错（想要 3 个单元格，却得到 4 个）。RFC-4180 CSV 请使用真正的 CSV 解析器，不要按逗号拆分。\"}},{\"@type\":\"Question\",\"name\":\"可以拆成 JSON 数组吗？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"可以，在“输出格式”下选择“JSON 数组”。结果在方括号内每行一个带引号的项，可以直接粘贴到代码中。\"}},{\"@type\":\"Question\",\"name\":\"这和 sed/awk 有什么不同？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"概念上是同样的操作。ZTools 在浏览器中运行，不需要命令行，在一个页面上就能完成分隔符、正则、固定长度和逐字符拆分。\"}},{\"@type\":\"Question\",\"name\":\"空段会怎样处理？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"开头、结尾或连续的分隔符（例如 ,a,b,,c,）会产生空段。它们默认会移除；位置有意义时，请关闭“移除空段”来保留。\"}}]}"}</script>
+</head>
+
+## 适用场景
+
+### 解析环境变量/配置字符串
+
+`ALLOWED_ORIGINS=a.com,b.com,c.com` 这样的环境变量 → 主机名列表，方便检查，或复制粘贴成其他格式。
+
+### 拆开邮件收件人
+
+含有 50 个邮箱的长“收件人”字符串 → 每行一个的列表，方便检查或迁移到邮件列表工具。段数会显示共有多少个。
+
+### 解析 CSV 单元格
+
+含有标签列表 `red;green;blue` 的 CSV 单元格 → 按 `;` 拆成单独的标签，便于规范化。
+
+### 拆解 URL 查询参数
+
+按 `&` 拆分 `?a=1&b=2&c=3`，每个参数单独一行查看，调试很长的重定向 URL 时很有用。
+
+### 固定长度分段
+
+把 64 个字符的十六进制哈希分成 16 组，每组 4 个，两个人就能用眼睛比对，或在电话里念出来。
+
+## 工作原理
+
+1. <strong>粘贴输入字符串</strong>：单行或多行均可，拆分前工具会把全部输入当作一个字符串。
+2. <strong>选择拆分方式</strong>：“高级设置”中的“拆分依据”：分隔符（默认）、正则、固定长度（每 N 个字符）或每个字符。按空白拆分时请用正则，初始模式是 `\\s+`。
+3. <strong>指定分隔符</strong>：按钮有逗号、分号、竖线、空格、制表符和换行符，也可以输入自己的文本。在正则模式下，输入模式时不要加斜杠。
+4. <strong>设置清理和格式</strong>：“去除每段首尾空白”和“移除空段”默认打开。输出格式可以是行、编号、JSON 数组或 CSV 行。
+5. <strong>复制/下载</strong>：复制结果，或按格式下载为 .txt、.json 或 .csv。
+
+## 示例
+
+<p><strong>输入：</strong> <bdi lang="en" dir="ltr" translate="no">{"\"alice@x.com, bob@x.com,carol@x.com\" — split by \",\""}</bdi></p>
+
+<p><strong>输出：</strong> <bdi lang="en" dir="ltr" translate="no">{"3 lines: alice@x.com, bob@x.com, carol@x.com. The space before \"bob\" is trimmed."}</bdi></p>
+
+---
+
+<p><strong>输入：</strong> <bdi lang="en" dir="ltr" translate="no">{"\"abcdefgh\" — split every 2 chars"}</bdi></p>
+
+<p><strong>输出：</strong> <bdi lang="en" dir="ltr" translate="no">{"4 lines: \"ab\", \"cd\", \"ef\", \"gh\"."}</bdi></p>
+
+---
+
+<p><strong>输入：</strong> <bdi lang="en" dir="ltr" translate="no">{"\"key1=v1&key2=v2&key3=v3\" — regex [&=]"}</bdi></p>
+
+<p><strong>输出：</strong> <bdi lang="en" dir="ltr" translate="no">{"6 lines: key1, v1, key2, v2, key3, v3. Splitting by \"&\" alone gives the 3 pairs."}</bdi></p>
+
+## 常见问题
+
+<details>
+<summary><strong>支持正则分隔符吗？</strong></summary>
+
+支持，使用 JavaScript 正则语法。适合按连续空白（`\\s+`）拆分，或用 `[,;|]` 表示“[,;|] 中的任意一个”。
+
+</details>
+
+<details>
+<summary><strong>怎样保留分隔符？</strong></summary>
+
+使用带捕获组的正则，例如 `([,;])`：“a,b;c”会得到 a、“,”、b、“;”、c。JavaScript 的 split 会把捕获组匹配的内容放在各段之间。
+
+</details>
+
+<details>
+<summary><strong>带引号的 CSV 单元格怎么办？</strong></summary>
+
+简单地按逗号拆分，遇到 `"a, b", c, d` 这样的单元格就会出错（想要 3 个单元格，却得到 4 个）。RFC-4180 CSV 请使用真正的 CSV 解析器，不要按逗号拆分。
+
+</details>
+
+<details>
+<summary><strong>可以拆成 JSON 数组吗？</strong></summary>
+
+可以，在“输出格式”下选择“JSON 数组”。结果在方括号内每行一个带引号的项，可以直接粘贴到代码中。
+
+</details>
+
+<details>
+<summary><strong>这和 sed/awk 有什么不同？</strong></summary>
+
+概念上是同样的操作。ZTools 在浏览器中运行，不需要命令行，在一个页面上就能完成分隔符、正则、固定长度和逐字符拆分。
+
+</details>
+
+<details>
+<summary><strong>空段会怎样处理？</strong></summary>
+
+开头、结尾或连续的分隔符（例如 `,a,b,,c,`）会产生空段。它们默认会移除；位置有意义时，请关闭“移除空段”来保留。
+
+</details>
+
+## 技巧
+
+- 处理手工输入的文本时，请保持“去除每段首尾空白”和“移除空段”打开，它们能清掉大多数多余的空格和逗号。
+- 处理 CSV 请使用真正的解析器（Papa Parse，或 CSV 转 JSON 转换器）。对带引号的单元格，按逗号拆分并不安全。
+- 用正则拆分时，复制之前先看看段数和前几行。匹配过多的模式，得到的列表看起来也很整齐。
+- 与合并字符串配合，可以来回转换（拆分 → 修改 → 重新合并）。
+- 固定长度和逐字符拆分会保留每个字符，包括空格，所以这两种方式不使用“去除每段首尾空白”和“移除空段”。
+
+## 立即试用
+
+前往 <strong>[https://ztools.zaions.com/zh-Hans/split-string](https://ztools.zaions.com/zh-Hans/split-string)</strong> 打开并使用“拆分字符串”。
+
+[打开工具 ↗](https://ztools.zaions.com/zh-Hans/split-string)
+
+---
+
+<small>最近更新：2026-12-27 · 作者：ZTools 团队 · [在 GitHub 上编辑此页](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/zh-Hans/docusaurus-plugin-content-docs/current/tools/text/split-string.mdx)</small>

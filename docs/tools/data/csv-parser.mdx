@@ -1,7 +1,7 @@
 ---
 id: csv-parser
-title: "CSV Parser — View, Validate & Browse Any CSV File (Free)"
-description: "Parse and view CSV files in a sortable table. Custom delimiters, header detection, quoted fields, error reporting. Tells comma, tab, semicolon and pipe apart."
+title: "CSV Parser — Read CSV as a Table, JSON or Arrays (Free)"
+description: "Parse pasted CSV into a table, JSON objects or arrays. Custom delimiters, header row, quoted fields, errors listed. Tells comma, tab, semicolon and pipe apart."
 sidebar_label: "CSV Parser"
 keywords:
   - "csv parser"
@@ -12,15 +12,15 @@ keywords:
   - "csv inspector"
   - "free csv tool"
 last_update:
-  date: 2026-05-05
-  author: The ZTools team
+  date: 2026-12-26
+  author: "The ZTools team"
 ---
 
 import ToolCTA from '@site/src/components/ToolCTA';
 
 # CSV Parser
 
-A CSV parser reads comma-separated values from a paste or file and renders the data as a sortable, scrollable table — handling the messy realities of real-world CSV: custom delimiters, quoted fields containing commas, escaped quotes, mismatched column counts per row, and header detection. The ZTools CSV Parser handles tens of thousands of rows in your browser, auto-detects the delimiter (comma, tab, semicolon, pipe), recognizes the header row, validates row width consistency, and lets you sort and filter columns interactively without re-parsing.
+A CSV parser reads comma-separated values and turns them into rows and columns, handling the messy realities of real-world CSV: other delimiters, quoted fields containing commas, escaped quotes, and rows with too few or too many columns. The ZTools CSV Parser works on the text you paste, in your browser. It auto-detects the delimiter (comma, tab, semicolon, pipe), uses the first row as the header, counts the rows whose width does not match, and shows the result as a table, as JSON objects or as plain arrays, ready to copy or download as JSON.
 
 <ToolCTA href="https://ztools.zaions.com/csv-parser" toolName="CSV Parser" kind="browser" />
 
@@ -28,101 +28,102 @@ A CSV parser reads comma-separated values from a paste or file and renders the d
 
 ### Quick view of a CSV without opening Excel
 
-Drop a 10k-row export, scan for outliers, sort by column, find the rows you want. Faster than waiting for Excel to open and process the file.
+Paste an export and see its columns, its row count and its first 300 rows as a table. No spreadsheet to open, and nothing is reformatted on the way in: every value stays exactly as text.
 
 ### Validating a CSV before importing into a database
 
-Confirm row count, column count consistency, and presence of expected headers. Catches "vendor sent us a CSV with one row missing a column" before the import partially-fails.
+Confirm the row count, the column count and the header names, and look at the "ragged" badge. It catches "vendor sent us a CSV with a column missing in some rows" before the import fails halfway.
 
-### Inspecting CSV with weird delimiters or encodings
+### Inspecting CSV with unusual delimiters
 
-European exports often use semicolons (since comma is the decimal separator). Tab-delimited files masquerading as CSV. The parser handles all of them.
+European exports often use semicolons, since the comma is the decimal separator. Other files are called CSV and use tabs. The parser recognises both, and for anything else you can type the character yourself.
 
 ### Spot-checking a generated CSV from your own code
 
-You wrote a CSV-generation function. Paste a sample of the output, see if it parses cleanly. Catches subtle bugs (unescaped quotes, missing newlines) before users hit them.
+You wrote a CSV-generation function. Paste a sample of the output and see if it parses cleanly. An unescaped quote or a missing field shows up here before users hit it.
 
 ## How it works
 
-1. **Paste or drop a CSV file** — Auto-detects the delimiter from the first line. Override manually if detection guesses wrong.
-2. **Header detection** — First row treated as headers by default. Toggle if your CSV has no header row — synthetic column names (col_1, col_2) are generated.
-3. **Parser handles quoting and escaping** — Fields wrapped in double quotes can contain delimiters, newlines, and escaped quotes ("" inside a quoted field). Standards-compliant per RFC 4180.
-4. **Render as a sortable table** — Click a column header to sort ascending/descending. Filter by column. Pagination for large datasets keeps scrolling fast.
-5. **Report inconsistencies** — Rows with the wrong column count are highlighted. Empty cells, extra delimiters, and misquoted fields produce warnings.
+1. <strong>Paste your CSV</strong> — The delimiter is detected from the text. Choose comma, tab, semicolon, pipe or a character of your own if detection guesses wrong.
+2. <strong>Say whether there is a header</strong> — The first row is treated as the header by default. Switch that off if your CSV has none, and the columns are named Column 1, Column 2 and so on.
+3. <strong>Parser handles quoting and escaping</strong> — Quoted fields can contain delimiters, newlines, and escaped quotes ("" inside a quoted field), as RFC 4180 describes. The quote character can also be set to a single quote or a backtick.
+4. <strong>Pick Table, JSON or Arrays</strong> — Table shows rows and columns, JSON gives one object per row, and Arrays gives one array per row. The page shows the first 300 rows; Copy JSON and Download include all of them.
+5. <strong>Check the badges</strong> — They show the number of rows and columns, the delimiter found, how many rows have the wrong width ("ragged"), and how many issues the parser met, such as an unclosed quote.
 
 ## Examples
 
-**Input:** name,age
-Alice,30
-Bob,25
+<strong>Input:</strong>
 
-**Output:** Two rows | 2 columns | headers: name, age. Rendered as a sortable table.
+<pre className="typedSample">{"name,age\nAlice,30\nBob,25"}</pre>
 
----
-
-**Input:** name;city
-"Smith, John";"Paris"
-
-**Output:** Semicolon-delimited, quoted fields containing commas handled correctly. Parsed as: name=Smith, John | city=Paris.
+<strong>Output:</strong> 2 rows, 2 columns, comma. As JSON: [\{"name":"Alice","age":"30"\},\{"name":"Bob","age":"25"\}]
 
 ---
 
-**Input:** a,b,c
-1,2
-3,4,5
+<strong>Input:</strong>
 
-**Output:** WARNING row 2: 2 columns (expected 3 from header). Row 3 OK.
+<pre className="typedSample">{"name;city\n\"Smith, John\";\"Paris\""}</pre>
+
+<strong>Output:</strong> Semicolon-delimited, quoted fields containing commas handled correctly. Parsed as: name=Smith, John | city=Paris.
+
+---
+
+<strong>Input:</strong>
+
+<pre className="typedSample">{"a,b,c\n1,2\n3,4,5"}</pre>
+
+<strong>Output:</strong> 2 rows, 3 columns, 1 ragged: the row "1,2" has two values where the header has three.
 
 ## Frequently asked questions
 
 <details>
-<summary>**Why are my fields being split incorrectly?**</summary>
+<summary><strong>Why are my fields being split incorrectly?</strong></summary>
 
 Most often: the field contains the delimiter but isn't quoted, or it contains a newline. RFC-4180 CSV requires fields with delimiter/newline/quote to be wrapped in double quotes; check whether the source file follows that rule.
 
 </details>
 
 <details>
-<summary>**How does the parser handle quotes inside quoted fields?**</summary>
+<summary><strong>How does the parser handle quotes inside quoted fields?</strong></summary>
 
 Per RFC 4180, a literal double quote inside a quoted field is encoded as two double quotes ("" → "). The parser handles this; if the source uses backslash escaping (\\") it's non-standard and may produce wrong parsing.
 
 </details>
 
 <details>
-<summary>**Can it handle files with millions of rows?**</summary>
+<summary><strong>Can it handle files with millions of rows?</strong></summary>
 
-Browser memory is the limit. ~100k rows works smoothly; ~1M is slow but possible. For files larger than that, consider a streaming parser or a dedicated DB import tool.
+There is no row limit, but everything is held in your browser's memory, so a very large file gets slow. The page draws only the first 300 rows to keep it quick. For files with millions of rows, use a streaming parser or a database import tool.
 
 </details>
 
 <details>
-<summary>**What if my CSV uses a non-standard delimiter?**</summary>
+<summary><strong>What if my CSV uses a non-standard delimiter?</strong></summary>
 
 Override the auto-detection: pick comma, tab, semicolon, pipe, or "custom" and type the delimiter. The parser handles single-character delimiters cleanly; multi-character delimiters need pre-processing.
 
 </details>
 
 <details>
-<summary>**Does it support BOM (byte-order mark)?**</summary>
+<summary><strong>Does it support BOM (byte-order mark)?</strong></summary>
 
-Yes — UTF-8 BOM at file start is detected and stripped. Without that, BOM characters would appear inside the first column header value.
+Yes. A UTF-8 BOM at the start of the text is stripped. Without that, an invisible character would sit inside the first column name.
 
 </details>
 
 ## Tips
 
 - Always quote fields that might contain the delimiter, a newline, or a double quote — generators that skip this produce parser-breaking output.
-- For European data, expect semicolons not commas; the parser auto-detects but worth confirming.
+- For European data, expect semicolons rather than commas; the detected delimiter is shown as a badge, so a glance confirms it.
 - When generating CSV, use UTF-8 with no BOM unless your consumer specifically requires it (some Excel users do).
 - If the parsed table looks wrong, try pasting just the first 5 rows — the issue is usually visible in the small sample.
 
 ## Try it now
 
-Open CSV Parser at **[https://ztools.zaions.com/csv-parser](https://ztools.zaions.com/csv-parser)** to use the tool.
+Open CSV Parser at <strong>[https://ztools.zaions.com/csv-parser](https://ztools.zaions.com/csv-parser)</strong> to use the tool.
 
 [Open the tool ↗](https://ztools.zaions.com/csv-parser)
 
 ---
 
-*Last updated: 2026-05-05 · Author: The ZTools team · [Edit this page on GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/docs/tools/data/csv-parser.mdx)*
+<small>Last updated: 2026-12-26 · Author: The ZTools team · [Edit this page on GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/docs/tools/data/csv-parser.mdx)</small>

@@ -1,108 +1,108 @@
 ---
 id: structured-data-validator
-title: "Structured Data Validator — JSON-LD, Microdata, RDFa"
-description: "Validate JSON-LD, Microdata, and RDFa schema against schema.org and Google rich-result rules. Catch missing required fields. Free, instant. Paste code or a URL."
+title: "Structured Data Validator — Check JSON-LD and Schema.org"
+description: "Paste JSON-LD and check it as you type: valid JSON, @context, @type, and required or recommended fields for 16 Schema.org types. Free, runs in your browser."
 sidebar_label: "Structured Data Validator"
 keywords:
   - "structured data validator"
   - "json-ld validator"
   - "schema.org validator"
   - "rich results test"
-  - "microdata validator"
+  - "json-ld syntax checker"
   - "free schema tester"
   - "json ld checker"
 last_update:
-  date: 2026-05-05
-  author: The ZTools team
+  date: 2026-12-27
+  author: "The ZTools team"
 ---
 
 import ToolCTA from '@site/src/components/ToolCTA';
 
 # Structured Data Validator
 
-A structured data validator parses the structured data on a page (JSON-LD, Microdata, or RDFa), validates it against the schema.org vocabulary, and checks Google's rich-result eligibility rules — the additional required fields beyond schema.org's baseline. The ZTools Structured Data Validator covers all common types (Article, BlogPosting, FAQPage, HowTo, Product, Recipe, LocalBusiness, Organization, BreadcrumbList, Event, Person, Review, Course, JobPosting, SoftwareApplication, VideoObject, ImageObject, WebSite, WebPage), flags missing required and recommended fields, and links each error to the exact spec.
+A structured data validator checks the machine-readable description of a page before search engines read it. The ZTools Structured Data Validator works on JSON-LD, the format Google recommends: paste the code or the whole `&lt;script&gt;` tag and it checks the JSON syntax, `@context`, `@type`, nested objects and empty values. For 16 common types (Article, NewsArticle, BlogPosting, Product, Offer, Organization, LocalBusiness, Person, WebSite, WebPage, FAQPage, BreadcrumbList, Event, Recipe, VideoObject, SoftwareApplication) it also lists which required and recommended fields are missing. Microdata and RDFa are not read.
 
 <ToolCTA href="https://ztools.zaions.com/structured-data-validator" toolName="Structured Data Validator" kind="browser" />
 
 ## Use cases
 
-### Pre-publish check that your JSON-LD will trigger rich results
+### Pre-publish check on new JSON-LD
 
-You added FAQPage schema to a help article. Will Google show the FAQ-rich result? The validator confirms required fields (question text, accepted answer, etc.) and warns on recommended-but-missing extras.
+You added Article schema to a blog template. Paste it and see at once whether the headline, author and date are there, and which recommended fields, such as image and publisher, are still missing.
 
 ### Diagnosing why GSC reports schema errors
 
-GSC says "Article: missing dateModified." Paste the page; the validator shows the exact JSON-LD block and the missing field, faster than navigating GSC's coverage report.
+GSC says a field is missing. Copy the JSON-LD block from the page source and paste it; the validator names the entity and the missing field, and you can edit the code in the box until the warning goes.
 
 ### Migrating from Microdata to JSON-LD
 
-Validate the existing Microdata, generate equivalent JSON-LD, validate the new version produces the same entities. Removes the risk of regression during the migration.
+Write the JSON-LD version of your old Microdata and validate it here before you swap them. The tool reads only the new JSON-LD, so compare the fields with the old markup yourself.
 
-### Building a Product page that qualifies for the merchant rich result
+### Checking Product and Offer markup before launch
 
-Product schema has many required fields for the rich result (price, availability, currency, image). The validator flags exactly which are missing before you publish.
+For Product the validator requires a name and recommends image, brand, offers, sku and ratings. Paste an Offer on its own and it requires price and priceCurrency. Google's own list for merchant results is longer, so finish with the Rich Results Test.
 
 ## How it works
 
-1. **Paste a URL or raw JSON-LD/HTML** — URL: the tool fetches the page and extracts every structured-data block. Raw input: validates directly.
-2. **Each block is parsed and identified by @type** — Article, FAQPage, Product, etc. The tool finds the schema definition and required-field list.
-3. **Validation runs against schema.org and Google rules** — Schema.org: which fields are valid. Google rich-results: which fields are required for eligibility (often a stricter superset of schema.org).
-4. **Errors and warnings are listed per block** — Errors: invalid types, malformed values, missing required fields. Warnings: missing recommended fields (eligibility OK but quality lower).
-5. **Each issue links to the spec** — Click any error for the schema.org definition or the Google rich-result requirement.
+1. <strong>Paste your JSON-LD</strong> — Paste the JSON alone or with its `&lt;script type="application/ld+json"&gt;` tag. If you paste several script tags, all their JSON-LD blocks are read and checked together. There is no URL field.
+2. <strong>Each entity is identified by @type</strong> — A single object, an array and an `@graph` all work, and every entity in them gets its own report. A type outside the 16 gets a warning and only the general checks.
+3. <strong>Fields are checked against a built-in list</strong> — Each known type has its required and recommended fields. The tool checks that they are there and not empty; it does not check that a date or a price makes sense.
+4. <strong>Read passes, fails and warnings</strong> — Fails: broken JSON, missing `@context` or `@type`, missing required fields. Warnings: missing recommended fields, untyped nested objects, empty strings. "Hide passed checks" leaves only the problems.
+5. <strong>Copy or download the report</strong> — The report is a plain text file listing every check for every entity.
 
 ## Examples
 
-**Input:** JSON-LD Article with @context, @type, headline, author, datePublished
+<strong>Input:</strong> JSON-LD Article with @context, @type, headline, author, datePublished
 
-**Output:** VALID. Warnings: missing dateModified (recommended), missing image (required for rich-result eligibility).
+<strong>Output:</strong> 0 failed, 5 warnings: recommended fields image, dateModified, publisher, description and mainEntityOfPage are missing.
 
 ---
 
-**Input:** JSON-LD FAQPage with 3 questions
+<strong>Input:</strong> JSON-LD FAQPage with 3 questions
 
-**Output:** VALID. Eligible for FAQ rich-result. Each Question has acceptedAnswer with text — minimum requirements met.
+<strong>Output:</strong> 0 failed, 0 warnings. mainEntity is present, and the nested Question and Answer objects are noted as typed. Whether each answer has text is not checked.
 
 ## Frequently asked questions
 
 <details>
-<summary>**JSON-LD vs Microdata vs RDFa — which should I use?**</summary>
+<summary><strong>JSON-LD vs Microdata vs RDFa — which should I use?</strong></summary>
 
 JSON-LD is Google's recommended format and the easiest to maintain (lives in a single `&lt;script&gt;` block in `&lt;head&gt;`). Microdata and RDFa interleave attributes with HTML, harder to manage. Use JSON-LD for new sites; convert legacy Microdata when refactoring.
 
 </details>
 
 <details>
-<summary>**Is rich-result eligibility the same as actually getting the rich result?**</summary>
+<summary><strong>Is rich-result eligibility the same as actually getting the rich result?</strong></summary>
 
 No. Eligibility is necessary but not sufficient. Google chooses when to show rich results based on additional quality signals (E-E-A-T, content depth, site reputation). Pages can be 100% valid and never trigger the rich result.
 
 </details>
 
 <details>
-<summary>**Can I have multiple JSON-LD blocks on one page?**</summary>
+<summary><strong>Can I have multiple JSON-LD blocks on one page?</strong></summary>
 
-Yes — and you should, when the page legitimately represents multiple entities (e.g., an article that's also a HowTo, or a product page that's also a BreadcrumbList). Each `&lt;script type="application/ld+json"&gt;` block is parsed independently.
-
-</details>
-
-<details>
-<summary>**How does this differ from Google's Rich Results Test?**</summary>
-
-This validator runs entirely in your browser, supports more types (including non-rich-result types like Person, Organization), and gives you the spec citations inline. Google's test is the canonical "will this render in SERP" check; use both.
+Yes — and you should, when the page legitimately represents multiple entities (e.g., an article with a BreadcrumbList, or a product page with an Organization). Here you can paste all the script tags at once; every entity gets its own report.
 
 </details>
 
 <details>
-<summary>**What about FAQPage abuse — is it still indexed?**</summary>
+<summary><strong>How does this differ from Google's Rich Results Test?</strong></summary>
 
-In August 2023 Google narrowed FAQ rich-results to only government and health sites. Other sites can still emit FAQPage schema (good for AI search citations and general structured data) but the SERP rich-result is rare.
+This validator runs in your browser, updates as you type and also checks types that have no rich result, such as Person and WebSite. Google's test can fetch a live page and applies Google's full, current rules. Use this while writing the code and Google's before you publish.
 
 </details>
 
 <details>
-<summary>**Will the validator flag duplicate or conflicting schema?**</summary>
+<summary><strong>What about FAQPage abuse — is it still indexed?</strong></summary>
 
-Yes — duplicate `@id` values across blocks, conflicting types for the same entity, and contradictory property values are all flagged.
+In August 2023 Google limited FAQ rich results to well-known government and health sites. Other sites can still publish FAQPage markup, and it still describes the page, but don't expect the expandable questions in search results.
+
+</details>
+
+<details>
+<summary><strong>Will the validator catch duplicate or conflicting schema?</strong></summary>
+
+No. Each entity is checked on its own, so two blocks with the same `@id` or different prices for one product will both pass. Compare those by eye in the report.
 
 </details>
 
@@ -110,15 +110,15 @@ Yes — duplicate `@id` values across blocks, conflicting types for the same ent
 
 - Standardize on JSON-LD; deprecate Microdata as you refactor.
 - For Article/BlogPosting, always include both `datePublished` AND `dateModified` — `dateModified` is the freshness signal.
-- For Product schema, include all required fields the first time — eligibility errors block the whole rich-result.
-- Re-validate after every CMS template change; a single template bug nullifies schema across the whole site.
+- For Product schema, fill in offers with price and priceCurrency from the start — a product without them can't show a price in search.
+- Re-validate after every CMS template change; one template bug repeats on every page that uses it.
 
 ## Try it now
 
-Open Structured Data Validator at **[https://ztools.zaions.com/structured-data-validator](https://ztools.zaions.com/structured-data-validator)** to use the tool.
+Open Structured Data Validator at <strong>[https://ztools.zaions.com/structured-data-validator](https://ztools.zaions.com/structured-data-validator)</strong> to use the tool.
 
 [Open the tool ↗](https://ztools.zaions.com/structured-data-validator)
 
 ---
 
-*Last updated: 2026-05-05 · Author: The ZTools team · [Edit this page on GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/docs/tools/seo/structured-data-validator.mdx)*
+<small>Last updated: 2026-12-27 · Author: The ZTools team · [Edit this page on GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/docs/tools/seo/structured-data-validator.mdx)</small>

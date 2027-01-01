@@ -1,0 +1,130 @@
+---
+id: image-cropper
+title: "画像の切り抜き — JPG、PNG、WebP を好きな縦横比に"
+description: "画像を、正確なピクセル数か、決まった縦横比（1:1、4:3、3:2、16:9、9:16、3:4）で切り抜きます。ブラウザー内で動作し、アップロードも透かしもありません。JPG、PNG、WebP で保存できます。"
+sidebar_label: "画像の切り抜き"
+keywords:
+  - "image cropper"
+  - "crop image online"
+  - "photo cropper"
+  - "aspect ratio cropper"
+  - "free image cropper"
+  - "crop jpg"
+  - "crop png"
+  - "instagram crop"
+  - "avatar cropper"
+last_update:
+  date: 2026-12-26
+  author: "ZTools チーム"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# 画像の切り抜き
+
+画像の切り抜きは、元の画像から四角い範囲を取り出し、その大きさの新しい画像を作ります。ZTools の画像の切り抜きは、自由な範囲、固定の縦横比（アバターの 1:1、縦長の投稿の 3:4、TikTok / リールの 9:16、動画サムネイルの 16:9、写真プリントの 3:2）、位置と大きさの正確なピクセル指定に対応します。すべてブラウザー内の Canvas API で行い、アップロードも透かしもありません。
+
+<ToolCTA href="https://ztools.zaions.com/image-cropper" toolName="画像の切り抜き" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"画像はアップロードされますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"いいえ。切り抜きはすべてブラウザー内の Canvas API で行います。ページは、デバイスにある画像をそのまま表示しています。\"}},{\"@type\":\"Question\",\"name\":\"画像のサイズに上限はありますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"1 ファイル 30 MB です。それより大きければ、先に画像圧縮かスマートフォンで小さくしてください。保存する切り抜きは、長いほうの辺が最大 8192 ピクセルです。\"}},{\"@type\":\"Question\",\"name\":\"EXIF メタデータは残りますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"いいえ。Canvas での処理では EXIF が取り除かれます（プライバシーの面では利点ですが、場面によっては困ることもあります）。EXIF を残すには、ImageMagick などのデスクトップ用ツールを使ってください。\"}},{\"@type\":\"Question\",\"name\":\"円や角丸など、四角以外の形に切り抜けますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"切り抜けるのは四角だけです。円形のアバターには、先に正方形に切り抜き、表示するときに CSS の border-radius: 50% を使ってください。透明部分のある本当に丸い PNG には、画像編集ソフトが必要です。\"}},{\"@type\":\"Question\",\"name\":\"切り抜いた画像は、どの形式で保存すればよいですか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"写真には JPG（ファイルが小さい、非可逆）、文字やくっきりした輪郭のあるスクリーンショットや図には PNG（可逆）、最新のブラウザー向けにサイズと画質のバランスをとるなら WebP です。\"}},{\"@type\":\"Question\",\"name\":\"切り抜いた画像が、少し違って見えるのはなぜですか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"JPG と WebP は、保存するたびに少し劣化します。品質は 92% から始まり、「詳細設定」で上げられます。劣化のない PNG で保存することもできます。\"}}]}"}</script>
+</head>
+
+## 使いどころ
+
+### 写真を正方形のアバターに切り抜く
+
+ほとんどのサービスでは、正方形（1:1）のアバターが求められます。1:1 を選び、四角を顔の上に動かして、ダウンロードします。横長の写真をアップロードして、うまく中央に収まるよう祈るより確実です。
+
+### SNS 用に、合った縦横比の画像を用意する
+
+ストーリーズ、リール、TikTok には 9:16、正方形の投稿には 1:1、動画サムネイルには 16:9、縦長の投稿には 3:4 を使います。プリセットにないサイズが必要なら、「自由」のまま幅と高さを入力してください。たとえば 4:5 なら 1080 × 1350 です。
+
+### 商品写真の余白を切り落とす
+
+商品のまわりの背景が広すぎるときは、もっと狭く切り抜いて商品に目を向けさせましょう。その後「画像のサイズ変更」を使えば、すべてを同じ大きさにそろえられます。
+
+### 操作説明用に、スクリーンショットの一部を取り出す
+
+ページ全体のスクリーンショットを撮り、ヘルプに使う 800×400 の範囲を切り抜きます。一連のスクリーンショットに同じ X、Y、幅、高さを入力すれば、すべてがそろいます。
+
+## 仕組み
+
+1. <strong>画像をドラッグ＆ドロップするか、選択する</strong>：30 MB までの JPG、PNG、WebP、GIF に対応します。アニメーション GIF は静止画として保存されます。デバイスにある元のファイルは変わりません。
+2. <strong>縦横比を選ぶか、「自由」のままにする</strong>：「詳細設定」に、自由、1:1、4:3、3:2、16:9、9:16、3:4 があります。縦横比を選ぶと、大きさを変えても四角の形は変わりません。
+3. <strong>切り抜きの四角を動かし、大きさを変える</strong>：角か辺をドラッグすると大きさが変わり、内側をドラッグすると動きます。画像の上をドラッグすると、新しい四角を描けます。ピクセル数と縦横比は四角の上に表示されます。
+4. <strong>必要なら正確な値を入力する</strong>：X、Y、幅、高さの入力欄は「詳細設定」にあります。切り抜きの最小は 8 × 8 ピクセルです。
+5. <strong>「切り抜いた画像をダウンロード」を押す</strong>：ファイルは元の形式で保存されます（GIF は PNG になります）。JPG、PNG、WebP を自分で選ぶには、「元の形式に合わせる」をオフにします。8192 ピクセルを超える切り抜きは、その長さに縮小されます。
+
+## 例
+
+<p><strong>入力：</strong> <bdi lang="en" dir="ltr" translate="no">{"4032×3024 photo, 1:1 crop at full height"}</bdi></p>
+
+<p><strong>出力：</strong> <bdi lang="en" dir="ltr" translate="no">{"3024×3024 JPG when the photo is a JPG (square avatar)"}</bdi></p>
+
+---
+
+<p><strong>入力：</strong> <bdi lang="en" dir="ltr" translate="no">{"1920×1080 screenshot, free-form crop of (200, 100) to (1000, 600)"}</bdi></p>
+
+<p><strong>出力：</strong> <bdi lang="en" dir="ltr" translate="no">{"800×500 PNG when the screenshot is a PNG"}</bdi></p>
+
+## よくある質問
+
+<details>
+<summary><strong>画像はアップロードされますか？</strong></summary>
+
+いいえ。切り抜きはすべてブラウザー内の Canvas API で行います。ページは、デバイスにある画像をそのまま表示しています。
+
+</details>
+
+<details>
+<summary><strong>画像のサイズに上限はありますか？</strong></summary>
+
+1 ファイル 30 MB です。それより大きければ、先に画像圧縮かスマートフォンで小さくしてください。保存する切り抜きは、長いほうの辺が最大 8192 ピクセルです。
+
+</details>
+
+<details>
+<summary><strong>EXIF メタデータは残りますか？</strong></summary>
+
+いいえ。Canvas での処理では EXIF が取り除かれます（プライバシーの面では利点ですが、場面によっては困ることもあります）。EXIF を残すには、ImageMagick などのデスクトップ用ツールを使ってください。
+
+</details>
+
+<details>
+<summary><strong>円や角丸など、四角以外の形に切り抜けますか？</strong></summary>
+
+切り抜けるのは四角だけです。円形のアバターには、先に正方形に切り抜き、表示するときに CSS の `border-radius: 50%` を使ってください。透明部分のある本当に丸い PNG には、画像編集ソフトが必要です。
+
+</details>
+
+<details>
+<summary><strong>切り抜いた画像は、どの形式で保存すればよいですか？</strong></summary>
+
+写真には JPG（ファイルが小さい、非可逆）、文字やくっきりした輪郭のあるスクリーンショットや図には PNG（可逆）、最新のブラウザー向けにサイズと画質のバランスをとるなら WebP です。
+
+</details>
+
+<details>
+<summary><strong>切り抜いた画像が、少し違って見えるのはなぜですか？</strong></summary>
+
+JPG と WebP は、保存するたびに少し劣化します。品質は 92% から始まり、「詳細設定」で上げられます。劣化のない PNG で保存することもできます。
+
+</details>
+
+## ヒント
+
+- 掲載先が求める縦横比にぴったり合わせて切り抜きましょう。勝手に余白を付けられたり、中央だけ切り取られたりするのを防げます。
+- SNS 用には、同じ画像を縦横比ごとに 1 回ずつ切り抜きましょう。ファイルを読み込み直さなくても、プリセットを変えてもう一度ダウンロードできます。
+- 一連のスクリーンショットをそろえるには、座標を数値で指定しましょう。
+- 切り抜いた後にさらに縮小したいときは、「画像のサイズ変更」を組み合わせてください。
+
+## 今すぐ試す
+
+<strong>[https://ztools.zaions.com/ja/image-cropper](https://ztools.zaions.com/ja/image-cropper)</strong>で画像の切り抜きを開いて使います。
+
+[ツールを開く ↗](https://ztools.zaions.com/ja/image-cropper)
+
+---
+
+<small>最終更新：2026-12-26 · 執筆：ZTools チーム · [このページを GitHub で編集](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/ja/docusaurus-plugin-content-docs/current/tools/image/image-cropper.mdx)</small>

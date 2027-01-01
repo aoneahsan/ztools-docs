@@ -1,0 +1,125 @@
+---
+id: js-object-to-json
+title: "كائن JS إلى JSON: ضع المفاتيح والسلاسل بين علامات اقتباس"
+description: "حوّل كائن JavaScript إلى JSON صالح: يقتبس المفاتيح ويصلح العلامات المفردة ويزيل التعليقات والفواصل الختامية. يعمل مع الكائنات المتداخلة، وبالعكس."
+sidebar_label: "كائن JS إلى JSON"
+keywords:
+  - "javascript object to json"
+  - "js to json converter"
+  - "object to json online"
+  - "fix unquoted keys"
+  - "js literal to json"
+  - "free js json tool"
+last_update:
+  date: 2026-12-27
+  author: "فريق ZTools"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# كائن JS إلى JSON
+
+يأخذ محوّل كائن JavaScript إلى JSON كائنًا كما تكتبه في ملف `.js`، بمفاتيح بلا علامات اقتباس أو بعلامات مفردة أو تعليقات أو فواصل ختامية، ويُخرج JSON صارمًا تقبله المحللات. تقرأ أداة «كائن JS إلى JSON» من ZTools النص بمحلل رموز صغير ولا تشغّله ككود أبدًا. وتتعامل مع الكائنات والمصفوفات المتداخلة والسلاسل بين علامات الاقتباس المائلة (backtick) والأعداد الست عشرية والفواصل مثل 1_000، وتستبدل undefined وNaN وInfinity بـ null وتخبرك بذلك، وتذكر ما لا تستطيع تحويله بسطره وعموده. وتحوّل JSON أيضًا إلى كائن JavaScript.
+
+<ToolCTA href="https://ztools.zaions.com/js-object-to-json" toolName="كائن JS إلى JSON" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"لماذا كائن JavaScript لدي ليس JSON صالحًا؟\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"الأسباب الشائعة: 1) المفاتيح بلا علامات اقتباس (name: بدل \\\"name\\\":). ‏2) علامات مفردة حول السلاسل ('Alice' بدل \\\"Alice\\\"). ‏3) فواصل ختامية ({a:1,}). ‏4) تعليقات. ‏5) قيم خاصة بـ JS ‏(undefined وNaN والدوال). تعالج الأداة 1-4، وتحوّل undefined وNaN إلى null، أما الدوال فعليك إزالتها يدويًا.\"}},{\"@type\":\"Question\",\"name\":\"كيف تتعامل مع التواريخ؟\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"‏new Date(...) كود، فتتوقف الأداة هناك وتبيّن مكانه. ضع مكانه سلسلة تاريخ ISO مثل \\\"‎2026-05-05T00:00:00Z‎\\\"، وهذه يستطيع JSON حملها.\"}},{\"@type\":\"Question\",\"name\":\"ماذا لو كان في الكائن دوال؟\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"ليس في JSON طريقة لحمل دالة. تتوقف الأداة بخطأ عند الدالة، فأزلها أو ضع مكانها سلسلة بديلة فتظهر النتيجة.\"}},{\"@type\":\"Question\",\"name\":\"هل تتعامل مع الكائنات المتداخلة؟\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"نعم، على أي عمق. يُحوَّل كل مستوى بالتكرار، فتصبح كائنات JS المتداخلة كلها JSON صالحًا.\"}},{\"@type\":\"Question\",\"name\":\"كيف تتعامل مع BigInt؟\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"تصبح قيمة BigInt مثل 123n العدد العادي 123. وفوق 9007199254740991، حيث يفقد العدد في JSON بعض أرقامه، تصبح سلسلة بين علامتي اقتباس تحتفظ بكل رقم.\"}}]}"}</script>
+</head>
+
+## حالات الاستخدام
+
+### لصق كائن JS في ملف إعدادات JSON
+
+نسخت `const config = \{ ... \}` من ملف JavaScript. الصق الجزء من ‎\{‎ إلى ‎\}‎ فتحصل على JSON صالح لملف إعدادات `.json` دون إضافة علامات الاقتباس يدويًا.
+
+### مشاركة بيانات JS مع أدوات أخرى
+
+يقول المطور "here's the data" ويلصق كائن JS. حوّله إلى JSON لتستخدمه في Postman أو jq أو أي أداة لا تعرف JS.
+
+### بناء بيانات اختبار JSON من أمثلة JS
+
+يستخدم كود الاختبار لديك كائنات مضمّنة للإعداد. لحفظها في ملفات `.json` منفصلة حوّل كلًا منها ونزّله.
+
+### تنظيف "JSON" لصقته وليس JSON فعلًا
+
+يرسل إليك زميل إعدادات كتبها ويسميها JSON. وفيها فواصل ختامية ومفاتيح بلا علامات اقتباس، فهي في الحقيقة JavaScript. الصقها هنا وخذ JSON صالحًا.
+
+## طريقة العمل
+
+1. <strong>الصق كائن JS</strong> — الصق من ‎\{‎ أو ‎[‎ في البداية إلى قوس الإغلاق، بلا `const x =` قبله ولا فاصلة منقوطة بعده. وتُقبل الفواصل الختامية والمفاتيح بلا علامات اقتباس والعلامات المفردة والتعليقات كلها.
+2. <strong>يُقرأ النص ولا يُشغَّل</strong> — يمر محلل رموز صغير على الكائن. والدوال والمتغيرات و`new Date()` و‎$\{...\}‎ داخل علامات الاقتباس المائلة تعابير لا بيانات، فتوقف التحويل برسالة تذكر السطر والعمود.
+3. <strong>التحويل إلى JSON صارم</strong> — تحصل المفاتيح والسلاسل على علامات اقتباس مزدوجة، وتُزال الفواصل الختامية والتعليقات. وتصبح undefined وNaN وInfinity ‏null مع ملاحظة تحت النتيجة، وأوقف هذا الخيار لتحصل على خطأ بدلًا من ذلك.
+4. <strong>اختر التنسيق وانسخ</strong> — مسافة بادئة بمسافتين (الافتراضي) أو 4 مسافات أو علامة جدولة، أو اختر «تصغير (سطر واحد)». ويمكنك أيضًا ترتيب المفاتيح من A إلى Z. ثم انسخ JSON أو نزّل converted.json.
+
+## أمثلة
+
+<p><strong>الإدخال:</strong> <bdi lang="en" dir="ltr" translate="no">{"{name: 'Alice', age: 30,}"}</bdi></p>
+
+<p><strong>الناتج:</strong> <bdi lang="en" dir="ltr" translate="no">{"{\"name\":\"Alice\",\"age\":30} (with \"Minify\" chosen as the indentation)"}</bdi></p>
+
+---
+
+<p><strong>الإدخال:</strong> <bdi lang="en" dir="ltr" translate="no">{"{users:[{id:1, role:'admin'},{id:2, role:'user'}]}"}</bdi></p>
+
+<p><strong>الناتج:</strong> <bdi lang="en" dir="ltr" translate="no">{"{\"users\":[{\"id\":1,\"role\":\"admin\"},{\"id\":2,\"role\":\"user\"}]}"}</bdi></p>
+
+---
+
+<p><strong>الإدخال:</strong> <bdi lang="en" dir="ltr" translate="no">{"{date: new Date(), fn: () => {}}"}</bdi></p>
+
+<p><strong>الناتج:</strong> <bdi lang="en" dir="ltr" translate="no">{"Error at line 1, column 8: unexpected token \"new\". Only plain data can be converted; expressions, functions and variables can't."}</bdi></p>
+
+## الأسئلة الشائعة
+
+<details>
+<summary><strong>لماذا كائن JavaScript لدي ليس JSON صالحًا؟</strong></summary>
+
+الأسباب الشائعة: 1) المفاتيح بلا علامات اقتباس (`name:` بدل `"name":`). ‏2) علامات مفردة حول السلاسل (`'Alice'` بدل `"Alice"`). ‏3) فواصل ختامية (`\{a:1,\}`). ‏4) تعليقات. ‏5) قيم خاصة بـ JS ‏(undefined وNaN والدوال). تعالج الأداة 1-4، وتحوّل undefined وNaN إلى null، أما الدوال فعليك إزالتها يدويًا.
+
+</details>
+
+<details>
+<summary><strong>كيف تتعامل مع التواريخ؟</strong></summary>
+
+‏`new Date(...)` كود، فتتوقف الأداة هناك وتبيّن مكانه. ضع مكانه سلسلة تاريخ ISO مثل "‎2026-05-05T00:00:00Z‎"، وهذه يستطيع JSON حملها.
+
+</details>
+
+<details>
+<summary><strong>ماذا لو كان في الكائن دوال؟</strong></summary>
+
+ليس في JSON طريقة لحمل دالة. تتوقف الأداة بخطأ عند الدالة، فأزلها أو ضع مكانها سلسلة بديلة فتظهر النتيجة.
+
+</details>
+
+<details>
+<summary><strong>هل تتعامل مع الكائنات المتداخلة؟</strong></summary>
+
+نعم، على أي عمق. يُحوَّل كل مستوى بالتكرار، فتصبح كائنات JS المتداخلة كلها JSON صالحًا.
+
+</details>
+
+<details>
+<summary><strong>كيف تتعامل مع BigInt؟</strong></summary>
+
+تصبح قيمة BigInt مثل 123n العدد العادي 123. وفوق 9007199254740991، حيث يفقد العدد في JSON بعض أرقامه، تصبح سلسلة بين علامتي اقتباس تحتفظ بكل رقم.
+
+</details>
+
+## نصائح
+
+- للتواريخ استخدم سلاسل ISO مثل "‎2026-05-05T12:34:56Z‎"، فهي مقروءة في كل مكان وتناسب JSON.
+- تحتفظ المعرّفات الكبيرة جدًا بكل أرقامها في JSON، لكن البرنامج الذي يقرؤها بـ JSON.parse قد يقرّبها. ضع هذه المعرّفات بين علامتي اقتباس قبل التحويل.
+- عند لصق كود JS ضمّن القوسين المحيطين: الصق `\{...\}` لا `name: 'Alice'` وحدها.
+- تحتاج إلى العكس؟ اختر «JSON ← كائن JS» لتحصل على مفاتيح بلا علامات اقتباس وعلامات مفردة أو مزدوجة، بحسب أسلوب كودك.
+
+## جرّبها الآن
+
+افتح «كائن JS إلى JSON» على <strong>[https://ztools.zaions.com/ar/js-object-to-json](https://ztools.zaions.com/ar/js-object-to-json)</strong> لاستخدام الأداة.
+
+[فتح الأداة ↗](https://ztools.zaions.com/ar/js-object-to-json)
+
+---
+
+<small>آخر تحديث: 2026-12-27 · الكاتب: فريق ZTools · [تعديل هذه الصفحة على GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/ar/docusaurus-plugin-content-docs/current/tools/data/js-object-to-json.mdx)</small>

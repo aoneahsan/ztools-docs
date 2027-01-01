@@ -1,0 +1,121 @@
+---
+id: unicode-to-utf8
+title: "Unicode से UTF-8 कन्वर्टर — टेक्स्ट से बाइट और वापस, मुफ़्त"
+description: "Unicode टेक्स्ट को UTF-8 बाइट में बदलें (😀 बनता है F0 9F 98 80) और बाइट को वापस टेक्स्ट में, अपने ब्राउज़र में। hex, दशमलव, ऑक्टल या बाइनरी, कॉपी के लिए तैयार।"
+sidebar_label: "Unicode से UTF-8 कन्वर्टर"
+keywords:
+  - "unicode to utf-8 converter"
+  - "text to utf-8 bytes"
+  - "utf-8 encoder"
+  - "unicode hex bytes"
+  - "character encoding converter"
+last_update:
+  date: 2026-12-26
+  author: "ZTools टीम"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# Unicode से UTF-8 कन्वर्टर
+
+Unicode को UTF-8 में बदलने पर अक्षर (😀 = U+1F600) उन बाइट में बदलता है जिनसे UTF-8 उसे लिखता है (F0 9F 98 80)। UTF-8 में चौड़ाई बदलती रहती है: ASCII अक्षर (0x00-0x7F) 1 बाइट लेते हैं, बाकी 2 से 4। निचले स्तर पर स्ट्रिंग सँभालने, एनकोडिंग की गड़बड़ी ढूँढने और यह समझने में कि टेक्स्ट बाइट कैसे बनता है, यह काम आता है। ZTools का Unicode से UTF-8 कन्वर्टर सीधे टेक्स्ट लेता है, U+0041 जैसा कोड पॉइंट नहीं, और उसके बाइट hex, दशमलव, ऑक्टल या बाइनरी में लिखता है। बाइट को वापस टेक्स्ट बनाना हो, तो "डिकोड करें" चुनें।
+
+<ToolCTA href="https://ztools.zaions.com/unicode-to-utf8" toolName="Unicode से UTF-8 कन्वर्टर" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"é 2 बाइट का क्यों है और A 1 का?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"UTF-8 में चौड़ाई बदलती है। ASCII (U+0000 से U+007F) 1 बाइट में आता है (ASCII से मेल रखने के लिए)। उससे ऊपर हर कोड पॉइंट 2-4 बाइट लेता है। अंग्रेज़ी टेक्स्ट में जगह बचती है, दूसरी लिपियों में ज़्यादा लगती है।\"}},{\"@type\":\"Question\",\"name\":\"यह URL एनकोडिंग से कैसे अलग है?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"URL एनकोडिंग हर बाइट के आगे % लगाती है। यानी UTF-8 बाइट C3 A9, URL में %C3%A9 बनते हैं। बात वही, लिखने का ढंग अलग। यह टूल बाइट देता है; हमारा URL एनकोडर/डिकोडर URL वाला रूप।\"}},{\"@type\":\"Question\",\"name\":\"क्या जुड़ने वाले चिह्न (combining characters) चलते हैं?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"हाँ — जुड़ने वाली मात्राएँ (जैसे é को e + U+0301 लिखना) अलग कोड पॉइंट की तरह एनकोड होती हैं, हर एक अपने UTF-8 बाइट के साथ।\"}},{\"@type\":\"Question\",\"name\":\"निजता?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"सब ब्राउज़र में।\"}}]}"}</script>
+</head>
+
+## कहाँ काम आता है
+
+### स्ट्रिंग की एनकोडिंग वाली गड़बड़ी ढूँढना
+
+कोड को इमोजी के लिए 4 बाइट का UTF-8 चाहिए था, मिले 2 बाइट। कन्वर्टर मिलाने के लिए सही UTF-8 दिखाता है।
+
+### URL की percent-encoding बनाना
+
+😀 (U+1F600) → F0 9F 98 80। हर बाइट के आगे % लगाएँ और URL वाला रूप तैयार है, %F0%9F%98%80। हमारा URL एनकोडर/डिकोडर यह ख़ुद कर देता है।
+
+### कोड में टेक्स्ट को बाइट की तरह रखना
+
+सोर्स फ़ाइल में बाइट चाहिए। 0x प्रीफ़िक्स, कॉमा विभाजक और C ऐरे वाला रैपर चुनें, और "Hi" के लिए \{ 0x48, 0x69 \} मिलता है।
+
+### UTF-8 एनकोडिंग सिखाना
+
+दिखाएँ कि हर अक्षर बाइट में कैसे बदलता है — छात्र 1 से 4 बाइट वाला पैटर्न देख लेते हैं।
+
+## यह कैसे काम करता है
+
+1. <strong>टेक्स्ट पेस्ट करें</strong> — कोई भी अक्षर: मात्राओं वाले, चीनी, अरबी, इमोजी। U+1F600 या \\u00e9 जैसे कोड साधारण अक्षरों की तरह पढ़े जाते हैं, इसलिए अक्षर ख़ुद पेस्ट करें।
+2. <strong>एनकोड</strong> — बाइट लिखते-लिखते दिखते हैं: ASCII के लिए 1, U+07FF तक 2, U+FFFF तक 3, उससे ऊपर 4। बाइट से टेक्स्ट बनाना हो, तो "डिकोड करें" चुनें।
+3. <strong>फ़ॉर्मैट रखें</strong> — उन्नत सेटिंग में: संख्या का आधार, विभाजक, 0x या \\x प्रीफ़िक्स, ऐरे वाला रैपर और hex के अक्षर बड़े। फिर नतीजा कॉपी या डाउनलोड करें।
+
+## उदाहरण
+
+<p><strong>इनपुट:</strong> <bdi lang="en" dir="ltr" translate="no">{"A (U+0041)"}</bdi></p>
+
+<p><strong>आउटपुट:</strong> <bdi lang="en" dir="ltr" translate="no">{"1 byte: 41. ASCII range."}</bdi></p>
+
+---
+
+<p><strong>इनपुट:</strong> <bdi lang="en" dir="ltr" translate="no">{"é (U+00E9)"}</bdi></p>
+
+<p><strong>आउटपुट:</strong> <bdi lang="en" dir="ltr" translate="no">{"2 bytes: C3 A9."}</bdi></p>
+
+---
+
+<p><strong>इनपुट:</strong> <bdi lang="en" dir="ltr" translate="no">{"€ (U+20AC)"}</bdi></p>
+
+<p><strong>आउटपुट:</strong> <bdi lang="en" dir="ltr" translate="no">{"3 bytes: E2 82 AC."}</bdi></p>
+
+---
+
+<p><strong>इनपुट:</strong> <bdi lang="en" dir="ltr" translate="no">{"😀 (U+1F600)"}</bdi></p>
+
+<p><strong>आउटपुट:</strong> <bdi lang="en" dir="ltr" translate="no">{"4 bytes: F0 9F 98 80."}</bdi></p>
+
+## अक्सर पूछे जाने वाले सवाल
+
+<details>
+<summary><strong>é 2 बाइट का क्यों है और A 1 का?</strong></summary>
+
+UTF-8 में चौड़ाई बदलती है। ASCII (U+0000 से U+007F) 1 बाइट में आता है (ASCII से मेल रखने के लिए)। उससे ऊपर हर कोड पॉइंट 2-4 बाइट लेता है। अंग्रेज़ी टेक्स्ट में जगह बचती है, दूसरी लिपियों में ज़्यादा लगती है।
+
+</details>
+
+<details>
+<summary><strong>यह URL एनकोडिंग से कैसे अलग है?</strong></summary>
+
+URL एनकोडिंग हर बाइट के आगे % लगाती है। यानी UTF-8 बाइट C3 A9, URL में %C3%A9 बनते हैं। बात वही, लिखने का ढंग अलग। यह टूल बाइट देता है; हमारा URL एनकोडर/डिकोडर URL वाला रूप।
+
+</details>
+
+<details>
+<summary><strong>क्या जुड़ने वाले चिह्न (combining characters) चलते हैं?</strong></summary>
+
+हाँ — जुड़ने वाली मात्राएँ (जैसे é को e + U+0301 लिखना) अलग कोड पॉइंट की तरह एनकोड होती हैं, हर एक अपने UTF-8 बाइट के साथ।
+
+</details>
+
+<details>
+<summary><strong>निजता?</strong></summary>
+
+सब ब्राउज़र में।
+
+</details>
+
+## सुझाव
+
+- URL के लिए पहले UTF-8 बाइट बनाएँ, फिर उन पर % लगाएँ। कोड पॉइंट सीधे एनकोड न करें।
+- बाइनरी फ़ाइल में बाइट सीधे लिखें। उन्हें ऐसे स्ट्रिंग टाइप से न गुज़ारें जो फिर से एनकोड कर दे।
+- ज़्यादातर इमोजी 4 बाइट लेते हैं — वे U+FFFF से ऊपर हैं। कुछ ज़्यादा लेते हैं: झंडा दो कोड पॉइंट है, यानी 8 बाइट। ☺ (U+263A) जैसे कुछ पुराने 3 लेते हैं।
+
+## अभी आज़माएँ
+
+टूल इस्तेमाल करने के लिए "Unicode से UTF-8 कन्वर्टर" को <strong>[https://ztools.zaions.com/hi/unicode-to-utf8](https://ztools.zaions.com/hi/unicode-to-utf8)</strong> पर खोलें।
+
+[टूल खोलें ↗](https://ztools.zaions.com/hi/unicode-to-utf8)
+
+---
+
+<small>पिछला अपडेट: 2026-12-26 · लेखक: ZTools टीम · [इस पेज को GitHub पर बदलें](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/hi/docusaurus-plugin-content-docs/current/tools/encoding/unicode-to-utf8.mdx)</small>

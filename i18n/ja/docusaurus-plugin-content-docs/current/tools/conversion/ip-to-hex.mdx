@@ -1,0 +1,116 @@
+---
+id: ip-to-hex
+title: "IP を 16 進数に変換 — IPv4 と 16 進数を相互に、無料"
+description: "192.168.1.1 のような IPv4 アドレスを 8 桁の 16 進数（0xC0A80101）に変換。16 進数からドット区切りの表記にも戻せます。0x の接頭辞は、あってもなくてもかまいません。"
+sidebar_label: "IP を 16 進数に変換"
+keywords:
+  - "ip to hex converter"
+  - "ipv4 hex notation"
+  - "hex to ip address"
+  - "packed ip address"
+  - "ip address byte form"
+last_update:
+  date: 2026-12-26
+  author: "ZTools チーム"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# IP を 16 進数に変換
+
+IP アドレスを 16 進数に変換すると、同じアドレスを 16 進数で書き表せます。低レベルのネットワーク処理、パケットキャプチャ、IPv4 アドレスを 4 バイトの生データで保存する組み込みシステムで役立ちます。たとえば、ドット区切りの 192.168.1.1 は 0xC0A80101 になります。ZTools の「IP を 16 進数に変換」は IPv4 専用で、どちらの方向にも使えます。ドット区切りのアドレスは 0x の付いた 1 つの 16 進数に、8 桁の 16 進数はドット区切りのアドレスになります。
+
+<ToolCTA href="https://ztools.zaions.com/ip-to-hex" toolName="IP を 16 進数に変換" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"10 進数ではなく 16 進数を使うのはなぜですか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"16 進数の 1 桁は 4 ビットなので、ビットとぴったり対応するからです。ビットマスクの計算、ファイアウォールのルール、低レベルのパケット処理が楽になります。人がネットワークを見ていくときは、ドット区切りのほうが読みやすくなります。\"}},{\"@type\":\"Question\",\"name\":\"IPv6 も変換できますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"いいえ、IPv4 だけです。IPv6 アドレスはもともと 16 進数で書かれています。省略されたゼロを補ってからコロンを取り除けば、32 桁の 16 進数になります。\"}},{\"@type\":\"Question\",\"name\":\"CIDR に対応していますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"いいえ。/24 を外して、アドレスだけを変換してください。ネットマスクは、255.255.255.0 のように 2 つ目のアドレスとして変換します。\"}},{\"@type\":\"Question\",\"name\":\"プライバシーは守られますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"すべてブラウザー内で動作します。\"}}]}"}</script>
+</head>
+
+## 使いどころ
+
+### パケットキャプチャを読み解く
+
+tcpdump -x は、パケットを 16 進数のバイトで表示します。「16 進数から IP」に切り替え、送信元か宛先のアドレスに当たる 8 桁を貼り付けると、ドット区切りで読めます。
+
+### 組み込みシステムやファームウェアに書き込む
+
+ファームウェアでは、固定 IP を 4 つのバイトか、1 つの 32 ビット定数で持つことがよくあります。アドレスを変換して 0xC0A80101 をソースに貼り付けましょう。使う環境のバイト順も確認してください。
+
+### データベースに保存する
+
+MySQL の VARBINARY(4) や INT UNSIGNED の列には 16 進リテラルを渡せるので、0xC0A80101 をそのままクエリに書けます。
+
+### サブネットの計算を確かめる
+
+アドレスとネットマスクの AND は、ドット区切りの 10 進数より 16 進数のほうが追いやすくなります。255.255.255.0 は 0xFFFFFF00 なので、最後の 2 桁がホスト部です。
+
+## 仕組み
+
+1. <strong>方向を選ぶ</strong>：「IP から 16 進数」か「16 進数から IP」を選びます。「例」ボタンを押すと、選んだ方向に合うサンプルが入ります。
+2. <strong>値を入力する</strong>：0〜255 の 4 つの数で書いた、先頭にゼロのない IPv4 アドレスか、8 桁の 16 進数です。16 進数では、0x の接頭辞もスペースも省略できます。
+3. <strong>変換する</strong>：各オクテットが 2 桁の 16 進数になり、0x の付いた大文字の 1 つの値にまとまります。逆方向では、2 桁ごとに 1 つのオクテットになります。
+4. <strong>コピーするか、方向を切り替える</strong>：結果をコピーします。「切り替え」を押すと、結果を逆方向に変換して確かめられます。
+
+## 例
+
+<p><strong>入力：</strong> <bdi lang="en" dir="ltr" translate="no">{"192.168.1.1"}</bdi></p>
+
+<p><strong>出力：</strong> <bdi lang="en" dir="ltr" translate="no">{"0xC0A80101 (C0 = 192, A8 = 168, 01 = 1, 01 = 1)."}</bdi></p>
+
+---
+
+<p><strong>入力：</strong> <bdi lang="en" dir="ltr" translate="no">{"10.0.0.1"}</bdi></p>
+
+<p><strong>出力：</strong> <bdi lang="en" dir="ltr" translate="no">{"0x0A000001. Easy to spot the leading 10 (= 0x0A)."}</bdi></p>
+
+---
+
+<p><strong>入力：</strong> <bdi lang="en" dir="ltr" translate="no">{"Hex to IP: 7F 00 00 01"}</bdi></p>
+
+<p><strong>出力：</strong> <bdi lang="en" dir="ltr" translate="no">{"127.0.0.1, the localhost address."}</bdi></p>
+
+## よくある質問
+
+<details>
+<summary><strong>10 進数ではなく 16 進数を使うのはなぜですか？</strong></summary>
+
+16 進数の 1 桁は 4 ビットなので、ビットとぴったり対応するからです。ビットマスクの計算、ファイアウォールのルール、低レベルのパケット処理が楽になります。人がネットワークを見ていくときは、ドット区切りのほうが読みやすくなります。
+
+</details>
+
+<details>
+<summary><strong>IPv6 も変換できますか？</strong></summary>
+
+いいえ、IPv4 だけです。IPv6 アドレスはもともと 16 進数で書かれています。省略されたゼロを補ってからコロンを取り除けば、32 桁の 16 進数になります。
+
+</details>
+
+<details>
+<summary><strong>CIDR に対応していますか？</strong></summary>
+
+いいえ。/24 を外して、アドレスだけを変換してください。ネットマスクは、255.255.255.0 のように 2 つ目のアドレスとして変換します。
+
+</details>
+
+<details>
+<summary><strong>プライバシーは守られますか？</strong></summary>
+
+すべてブラウザー内で動作します。
+
+</details>
+
+## ヒント
+
+- ファイアウォールのルールを調べるときは、アドレスとネットマスクの両方を 16 進数に変換しましょう。ビット演算の結果がひと目でわかります。
+- 結果は必ず 0x で始まります。データベースやツールが 8 桁だけを求める場合は、この 2 文字を消しましょう。
+- 人が読むなら、ドット区切りにしましょう。16 進数は、コードとパケットキャプチャのためのものです。
+
+## 今すぐ試す
+
+<strong>[https://ztools.zaions.com/ja/ip-to-hex](https://ztools.zaions.com/ja/ip-to-hex)</strong>でIP を 16 進数に変換を開いて使います。
+
+[ツールを開く ↗](https://ztools.zaions.com/ja/ip-to-hex)
+
+---
+
+<small>最終更新：2026-12-26 · 執筆：ZTools チーム · [このページを GitHub で編集](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/ja/docusaurus-plugin-content-docs/current/tools/conversion/ip-to-hex.mdx)</small>

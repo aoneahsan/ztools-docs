@@ -1,0 +1,129 @@
+---
+id: url-encoder
+title: "URL エンコーダー/デコーダー — クエリ文字列のパーセントエンコード"
+description: "URL の特殊文字をエンコードし、パーセントエンコードされたクエリ文字列をデコードします。スペース、Unicode、予約文字に対応し、1 つの値でも一覧でもまとめて処理。登録不要です。"
+sidebar_label: "URL エンコーダー/デコーダー"
+keywords:
+  - "url encoder"
+  - "url decoder"
+  - "percent encoding"
+  - "urlencode online"
+  - "urldecode online"
+  - "query string encoder"
+  - "percent encode unicode"
+  - "encodeuricomponent online"
+last_update:
+  date: 2026-12-26
+  author: "ZTools チーム"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# URL エンコーダー/デコーダー
+
+URL エンコード（パーセントエンコード）は、URL で特別な意味を持つ文字（スペース、`&`、`=`、`?`、`#`、ASCII 以外の文字）を、`%XX` という並びに置き換える処理です。XX はバイトの 16 進数の値です。ZTools の URL エンコーダーは、エンコードにブラウザー標準の `encodeURIComponent`、逆方向に `decodeURIComponent` を使います。URL 全体、クエリの値 1 つ、フラグメントのどれも扱え、「1 つの値」と「URL 全体」を選べます。そのため、クエリ文字列だけをエンコードするつもりで、URL の `://` までエンコードしてしまうことがありません。
+
+<ToolCTA href="https://ztools.zaions.com/url-encoder" toolName="URL エンコーダー/デコーダー" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"encodeURIComponent と encodeURI は、どう使い分けますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"クエリパラメータの個々の値には encodeURIComponent を使います。区切りと読まれてしまう &、=、? もエンコードします。構造を残したまま URL 全体をエンコードするなら encodeURI です。このツールでは「1 つの値」と「URL 全体」と呼んでいます。\"}},{\"@type\":\"Question\",\"name\":\"エンコードされない文字があるのはなぜですか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"RFC 3986 は、エンコードの要らない「非予約」文字（A-Z a-z 0-9 - _ . ~）を定めています。ブラウザーの関数はこれらをそのままにし、RFC 3986 では予約文字の ! * ' ( ) もそのままにします。厳密なサーバーでは、この 5 つを手でエスケープする必要があるかもしれません：%21 %2A %27 %28 %29。\"}},{\"@type\":\"Question\",\"name\":\"二重エンコードとは何ですか？どうすれば避けられますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"すでにエンコードした文字列をもう一度エンコードすると起こり、%20 が %2520 になります。まずデコードして確かめ、必要ならエンコードし直してください。このツールは二重エンコードを自動では検出しません。%25 が正しい値のこともあるため、あえてそうしています。\"}},{\"@type\":\"Question\",\"name\":\"スペースが %20 になったり + になったりするのはなぜですか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"標準の URL エンコード（RFC 3986）では、スペースは %20 です。application/x-www-form-urlencoded（HTML フォームの送信）では + です。どちらも、それぞれの場面では正しい形です。エンコードでは「スペースの表し方」、デコードでは「+をスペースとして扱う」で切り替えます。\"}},{\"@type\":\"Question\",\"name\":\"Unicode に対応していますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"はい。ASCII 以外の文字は、まず UTF-8 のバイトに変え、それから 1 バイトずつパーセントエンコードします。é（U+00E9）→ UTF-8 のバイト C3 A9 → %C3%A9。現在ではこれだけが正しい動作で、Latin-1 を使う古い方式はもう使われません。\"}},{\"@type\":\"Question\",\"name\":\"URL のフラグメント（# の後）もエンコードできますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"はい。フラグメントのエンコードの規則は、クエリ文字列と同じです。フラグメントを「1 つの値」としてエンコードしてから組み立てます：https://example.com/page#section%20one。\"}}]}"}</script>
+</head>
+
+## 使いどころ
+
+### コードで使う安全なクエリ文字列を作る
+
+`?q=hello world&filter=size&gt;10` のような URL では、スペースと `&gt;` をエンコードする必要があります。値を 1 つずつエンコーダーに貼り付けて `hello%20world` と `size%3E10` を受け取り、URL を安全に組み立ててください。これを忘れると、ユーザーの入力に特殊文字が含まれたときに、API の不可解なエラーが起きやすくなります。
+
+### エンコードされた URL を含むログをデコードする
+
+サーバーのログやアクセス解析では、リクエストの URL がエンコードされたまま保存されていることがよくあります。`?q=caf%C3%A9` のようなログの行をデコーダーに貼り付けると、元の `?q=café` が得られます。ユーザーが実際に何を検索したかを知るのに役立ちます。
+
+### 古いシステムで Unicode を扱う
+
+古いシステムや多くの API は、ASCII だけの URL を求めます。ASCII 以外の文字は、UTF-8 のバイトをパーセントエンコードして書かなければなりません。たとえば `→` は `%E2%86%92` になります。このエンコーダーなら、Unicode のどの文字を貼り付けても、正しいパーセントエンコードが得られます。
+
+### OAuth や SSO のリダイレクト URL を作る
+
+OAuth の `state`、`redirect_uri`、`scope` の値は、正確にエンコードする必要があります。パーセントエンコードが 1 つ抜けるだけで、わかりにくい「invalid_request」エラーが出て、フロー全体が止まります。値を 1 つずつ貼り付けてエンコードし、最後に認可 URL を組み立ててください。
+
+## 仕組み
+
+1. <strong>「エンコード」か「デコード」を選ぶ</strong>：「エンコード」は予約文字を %XX に置き換え、「デコード」は元に戻します。「入れ替え」は方向を逆にし、出力を入力に移します。
+2. <strong>エンコードするものを選ぶ：「1 つの値」か「URL 全体」</strong>：「詳細設定」で選びます。「1 つの値」は、`:`、`/`、`?`、`#`、`&`、`=` もエスケープします。クエリの値やパスの一部に使うもので、標準はこちらです。「URL 全体」は、アドレスの構造が残るよう、これらをそのままにします。
+3. <strong>テキストを貼り付ける</strong>：結果は入力に合わせて更新されます。エンコードには `encodeURIComponent` か `encodeURI`、デコードにはいつも `decodeURIComponent` を使い、`%` の後に 16 進数が 2 桁続いていなければ知らせます。「一括処理モード」では、1 行を 1 つの値として扱います。
+4. <strong>出力をコピーする</strong>：エンコードした出力は、URL のどの位置にも安全に貼り付けられます。デコードした出力には、URL に戻すときにエンコードし直す必要のある文字が含まれることがあります。
+5. <strong>必要ならスペースを + で書く</strong>：application/x-www-form-urlencoded では、スペースに `%20` ではなく `+` を使います。フォームの値を 1 つエンコードするときは「スペースの表し方」を + にし、デコードするときは「+をスペースとして扱う」をオンにします。
+
+## 例
+
+<p><strong>入力：</strong> <bdi lang="en" dir="ltr" translate="no">{"hello world & friends"}</bdi></p>
+
+<p><strong>出力：</strong> <bdi lang="en" dir="ltr" translate="no">{"hello%20world%20%26%20friends"}</bdi></p>
+
+---
+
+<p><strong>入力：</strong> <bdi lang="en" dir="ltr" translate="no">{"https://example.com/search?q=café & friends"}</bdi></p>
+
+<p><strong>出力：</strong> <bdi lang="en" dir="ltr" translate="no">{"https://example.com/search?q=caf%C3%A9%20&%20friends"}</bdi></p>
+
+## よくある質問
+
+<details>
+<summary><strong>encodeURIComponent と encodeURI は、どう使い分けますか？</strong></summary>
+
+クエリパラメータの個々の値には encodeURIComponent を使います。区切りと読まれてしまう `&`、`=`、`?` もエンコードします。構造を残したまま URL 全体をエンコードするなら encodeURI です。このツールでは「1 つの値」と「URL 全体」と呼んでいます。
+
+</details>
+
+<details>
+<summary><strong>エンコードされない文字があるのはなぜですか？</strong></summary>
+
+RFC 3986 は、エンコードの要らない「非予約」文字（`A-Z a-z 0-9 - _ . ~`）を定めています。ブラウザーの関数はこれらをそのままにし、RFC 3986 では予約文字の `! * ' ( )` もそのままにします。厳密なサーバーでは、この 5 つを手でエスケープする必要があるかもしれません：%21 %2A %27 %28 %29。
+
+</details>
+
+<details>
+<summary><strong>二重エンコードとは何ですか？どうすれば避けられますか？</strong></summary>
+
+すでにエンコードした文字列をもう一度エンコードすると起こり、`%20` が `%2520` になります。まずデコードして確かめ、必要ならエンコードし直してください。このツールは二重エンコードを自動では検出しません。%25 が正しい値のこともあるため、あえてそうしています。
+
+</details>
+
+<details>
+<summary><strong>スペースが %20 になったり + になったりするのはなぜですか？</strong></summary>
+
+標準の URL エンコード（RFC 3986）では、スペースは %20 です。application/x-www-form-urlencoded（HTML フォームの送信）では `+` です。どちらも、それぞれの場面では正しい形です。エンコードでは「スペースの表し方」、デコードでは「+をスペースとして扱う」で切り替えます。
+
+</details>
+
+<details>
+<summary><strong>Unicode に対応していますか？</strong></summary>
+
+はい。ASCII 以外の文字は、まず UTF-8 のバイトに変え、それから 1 バイトずつパーセントエンコードします。`é`（U+00E9）→ UTF-8 のバイト C3 A9 → `%C3%A9`。現在ではこれだけが正しい動作で、Latin-1 を使う古い方式はもう使われません。
+
+</details>
+
+<details>
+<summary><strong>URL のフラグメント（# の後）もエンコードできますか？</strong></summary>
+
+はい。フラグメントのエンコードの規則は、クエリ文字列と同じです。フラグメントを「1 つの値」としてエンコードしてから組み立てます：`https://example.com/page#section%20one`。
+
+</details>
+
+## ヒント
+
+- クエリ文字列の値にはいつも「1 つの値」を、アドレス全体には「URL 全体」を使ってください。
+- API の不可解なエラーを調べるときは、まず URL をデコードして、サーバーが実際に受け取ったものを確かめましょう。
+- スペースを + で書くのは、HTML フォームのデータとクエリ文字列での決まりです。パスの中では + はプラス記号のままなので、%20 を使ってください。
+- ユーザーの入力は、URL に入れる前にエンコードしてください。紛れ込んだ `&` や `#` でパラメータが増えたり、アドレスが途中で切れたりするのを防げます。
+
+## 今すぐ試す
+
+<strong>[https://ztools.zaions.com/ja/url-encoder](https://ztools.zaions.com/ja/url-encoder)</strong>でURL エンコーダー/デコーダーを開いて使います。
+
+[ツールを開く ↗](https://ztools.zaions.com/ja/url-encoder)
+
+---
+
+<small>最終更新：2026-12-26 · 執筆：ZTools チーム · [このページを GitHub で編集](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/ja/docusaurus-plugin-content-docs/current/tools/conversion/url-encoder.mdx)</small>

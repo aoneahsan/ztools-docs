@@ -1,0 +1,116 @@
+---
+id: reverse-hex
+title: "Обратный порядок цифр hex: порядок байтов, endianness"
+description: "Переверните hex: порядок байтов, полубайты или всю строку. Перевод между little-endian и big-endian за одну вставку."
+sidebar_label: "Обратный порядок цифр hex"
+keywords:
+  - "reverse hex string"
+  - "endianness swap online"
+  - "byte order reverse"
+  - "little endian big endian converter"
+  - "hex byte swap"
+last_update:
+  date: 2026-12-27
+  author: "Команда ZTools"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# Обратный порядок цифр hex
+
+«Перевернуть hex» может значить три разные вещи: перевернуть всю строку ("ABCD" → "DCBA"), поменять порядок байтов ("12 34 56 78" → "78 56 34 12", то есть сменить endianness) или поменять полубайты внутри каждого байта ("AB" → "BA"). Каждое нужно для своего. В «Обратном порядке цифр hex» от ZTools есть все три режима. Чаще всего меняют порядок байтов, когда переводят между little-endian (Intel) и big-endian (сетевые протоколы).
+
+<ToolCTA href="https://ztools.zaions.com/reverse-hex" toolName="Обратный порядок цифр hex" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"Какой режим нужен для endianness?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"«Обратный порядок байтов». Меняется порядок байтов, а биты внутри каждого остаются на месте. Это обычный перевод little-endian ↔ big-endian.\"}},{\"@type\":\"Question\",\"name\":\"Когда нужно переворачивать всю строку?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Редко: математически это совсем другая операция. Чаще она нужна для головоломок и из любопытства.\"}},{\"@type\":\"Question\",\"name\":\"Какой длины может быть строка hex?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Заданного предела нет. В режимах порядка байтов и полубайтов таблица «до и после» показывает первые 500 байтов, а «Копировать» и «Скачать» отдают результат целиком.\"}},{\"@type\":\"Question\",\"name\":\"Что с конфиденциальностью?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Всё происходит в браузере.\"}}]}"}</script>
+</head>
+
+## Когда пригодится
+
+### Перевести между little-endian и big-endian
+
+Сетевые протоколы пользуются big-endian, x86/ARM — little-endian. 32-битное значение 0x12345678 лежит в памяти как 78 56 34 12, а передаётся как 12 34 56 78. Инструмент меняет порядок в любую сторону.
+
+### Сверить контрольную сумму или хеш
+
+Некоторые программы показывают байты CRC или хеша в обратном порядке. Переверните их, чтобы сравнить с общепринятой записью.
+
+### Найти ошибки из-за порядка байтов
+
+Структура C сериализовалась не так, как ждали. Переверните байты и проверьте, не в endianness ли дело.
+
+### Составить тестовые векторы с обратным порядком
+
+Проверьте, что ваш код справляется с обоими порядками байтов: дайте ему и ту и другую форму. Двойной переворот возвращает исходное.
+
+## Как это работает
+
+1. <strong>Вставьте hex</strong> — С пробелами или без. Символы, которые не цифры hex, не учитываются, и видно, сколько их. 0x впереди отбрасывается.
+2. <strong>Выберите режим</strong> — «Обратный порядок байтов», «Поменять полубайты» (две цифры внутри каждого байта) или «Перевернуть все символы». На каждой карточке маленький пример.
+3. <strong>Задайте вид</strong> — В дополнительных настройках оставьте буквы как введено или сделайте все прописными или строчными, а «С пробелами» поставит пробел между байтами.
+4. <strong>Скопируйте или скачайте</strong> — В результате нет пробелов, если не выбрать «С пробелами», как бы ни выглядели исходные данные. Для двух режимов на уровне байтов таблица показывает каждый до и после.
+
+## Примеры
+
+<p><strong>Исходные данные:</strong> <bdi lang="en" dir="ltr" translate="no">{"\"12 34 56 78\", Reverse byte order, Spaced"}</bdi></p>
+
+<p><strong>Результат:</strong> <bdi lang="en" dir="ltr" translate="no">{"\"78 56 34 12\" — little-endian → big-endian (or vice versa)."}</bdi></p>
+
+---
+
+<p><strong>Исходные данные:</strong> <bdi lang="en" dir="ltr" translate="no">{"Same input, Reverse all characters, Spaced"}</bdi></p>
+
+<p><strong>Результат:</strong> <bdi lang="en" dir="ltr" translate="no">{"\"87 65 43 21\" — full string reversal, also swaps nibbles within each byte."}</bdi></p>
+
+---
+
+<p><strong>Исходные данные:</strong> <bdi lang="en" dir="ltr" translate="no">{"\"AB CD\", Reverse nibbles, Spaced"}</bdi></p>
+
+<p><strong>Результат:</strong> <bdi lang="en" dir="ltr" translate="no">{"\"BA DC\" — within each byte the high and low nibbles flip."}</bdi></p>
+
+## Частые вопросы
+
+<details>
+<summary><strong>Какой режим нужен для endianness?</strong></summary>
+
+«Обратный порядок байтов». Меняется порядок байтов, а биты внутри каждого остаются на месте. Это обычный перевод little-endian ↔ big-endian.
+
+</details>
+
+<details>
+<summary><strong>Когда нужно переворачивать всю строку?</strong></summary>
+
+Редко: математически это совсем другая операция. Чаще она нужна для головоломок и из любопытства.
+
+</details>
+
+<details>
+<summary><strong>Какой длины может быть строка hex?</strong></summary>
+
+Заданного предела нет. В режимах порядка байтов и полубайтов таблица «до и после» показывает первые 500 байтов, а «Копировать» и «Скачать» отдают результат целиком.
+
+</details>
+
+<details>
+<summary><strong>Что с конфиденциальностью?</strong></summary>
+
+Всё происходит в браузере.
+
+</details>
+
+## Советы
+
+- Переводите по одному значению. Все введённые данные считаются одним числом, поэтому два 32-битных значения, вставленные вместе, ещё и поменяются местами.
+- В C такую перестановку для 32-битных значений делают htonl и ntohl на машине с little-endian, например x86.
+- Не путайте это с обратным порядком битов. Здесь переставляются цифры hex и байты, а биты внутри цифры не отражаются никогда.
+
+## Попробовать сейчас
+
+Откройте «Обратный порядок цифр hex» по адресу <strong>[https://ztools.zaions.com/ru/reverse-hex](https://ztools.zaions.com/ru/reverse-hex)</strong>, чтобы начать работу.
+
+[Открыть инструмент ↗](https://ztools.zaions.com/ru/reverse-hex)
+
+---
+
+<small>Последнее обновление: 2026-12-27 · Автор: Команда ZTools · [Редактировать эту страницу на GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/ru/docusaurus-plugin-content-docs/current/tools/data/reverse-hex.mdx)</small>

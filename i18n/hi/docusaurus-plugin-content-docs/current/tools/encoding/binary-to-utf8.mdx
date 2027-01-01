@@ -1,0 +1,105 @@
+---
+id: binary-to-utf8
+title: "बाइनरी से UTF-8 कन्वर्टर — मुफ़्त, ब्राउज़र में ही"
+description: "बाइनरी (0 और 1) को UTF-8 टेक्स्ट में बदलें। बिट के बीच स्पेस हो, कॉमा हो या कुछ न हो, सब चलता है। पूरे बाइट जाँचता है और मात्राओं वाले अक्षर और इमोजी भी डिकोड करता है।"
+sidebar_label: "बाइनरी से UTF-8 कन्वर्टर"
+keywords:
+  - "binary to utf-8 converter"
+  - "binary text decoder"
+  - "binary to text online"
+  - "decode binary characters"
+  - "binary string converter"
+last_update:
+  date: 2026-12-26
+  author: "ZTools टीम"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# बाइनरी से UTF-8 कन्वर्टर
+
+बाइनरी से UTF-8 में बदलने पर बिट की कड़ी ("01001000 01101001") बाइट में बँटती है और वे बाइट UTF-8 टेक्स्ट ("Hi") के रूप में डिकोड होते हैं। एनकोडिंग के निचले स्तर के काम, बाइनरी में लिखे संदेश पढ़ने, यह सीखने कि कंप्यूटर टेक्स्ट कैसे रखता है, और CTF या क्रिप्टोग्राफ़ी की पहेलियों में यह काम आता है। ZTools का बाइनरी से UTF-8 कन्वर्टर स्पेस, कॉमा, 0b प्रीफ़िक्स वाली या बिना विभाजक की बाइनरी लेता है, देखता है कि बाइट पूरे हैं (8 बिट के गुणज), और UTF-8 के नियमों से डिकोड करता है।
+
+<ToolCTA href="https://ztools.zaions.com/binary-to-utf8" toolName="बाइनरी से UTF-8 कन्वर्टर" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"यह कब नहीं चलेगा?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"जब 0 या 1 के सिवा कोई अक्षर हो, लंबाई 8 बिट का गुणज न हो, या बाइट सही UTF-8 न हों। पहली दो बातों पर हमेशा गड़बड़ी आती है; तीसरी पर \\\"सख़्त\\\" मोड में, जबकि \\\"लचीला\\\" मोड ख़राब बाइट की जगह � रखता है और यह बता भी देता है।\"}},{\"@type\":\"Question\",\"name\":\"शुद्ध ASCII या UTF-8?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"ASCII में हर अक्षर 1 बाइट का होता है। UTF-8 में लंबाई बदलती है (1-4 बाइट); ASCII वाला दायरा (0-127) उसमें भी 1 बाइट का है और ASCII जैसा ही है।\"}},{\"@type\":\"Question\",\"name\":\"निजता?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"सब आपके डिवाइस पर ही।\"}}]}"}</script>
+</head>
+
+## कहाँ काम आता है
+
+### बाइनरी में लिखा संदेश पढ़ना
+
+पहेली / CTF: "01001000 01101001" → "Hi"।
+
+### टेक्स्ट की एनकोडिंग जाँचना
+
+"UTF-8 से बाइनरी" टूल से टेक्स्ट को बाइनरी बनाएँ, यहाँ पेस्ट करें और देखें कि वही टेक्स्ट वापस मिलता है।
+
+### बाइनरी रूप पढ़ाना
+
+छात्रों को दिखाएँ कि हर अक्षर 8 बिट (ASCII) या 32 बिट तक (UTF-8 में कई बाइट) कैसे बनता है।
+
+## यह कैसे काम करता है
+
+1. <strong>बाइनरी पेस्ट करें</strong> — स्पेस, लाइन ब्रेक, कॉमा और 0b प्रीफ़िक्स पर ध्यान नहीं दिया जाता। कोई और अक्षर हो, तो गड़बड़ी में उसका नाम लिखा आता है।
+2. <strong>पूरे बाइट जाँचना</strong> — लंबाई 8 का गुणज होनी चाहिए। न हो, तो बिट की संख्या के साथ गड़बड़ी दिखती है।
+3. <strong>बाइट में बाँटना</strong> — हर 8 बिट → एक बाइट।
+4. <strong>UTF-8 में डिकोड करना</strong> — बाइट UTF-8 की तरह पढ़े जाते हैं। "लचीला" मोड में ख़राब बाइट की जगह � चिह्न आता है; "सख़्त" मोड वहीं गड़बड़ी बताकर रुक जाता है।
+
+## उदाहरण
+
+<p><strong>इनपुट:</strong> <bdi lang="en" dir="ltr" translate="no">{"\"01001000 01101001\""}</bdi></p>
+
+<p><strong>आउटपुट:</strong> <bdi lang="en" dir="ltr" translate="no">{"\"Hi\" (H = 0x48 = 01001000, i = 0x69 = 01101001)."}</bdi></p>
+
+---
+
+<p><strong>इनपुट:</strong> <bdi lang="en" dir="ltr" translate="no">{"\"11000011 10101001\""}</bdi></p>
+
+<p><strong>आउटपुट:</strong> <bdi lang="en" dir="ltr" translate="no">{"\"é\" — UTF-8 multi-byte sequence."}</bdi></p>
+
+---
+
+<p><strong>इनपुट:</strong> <bdi lang="en" dir="ltr" translate="no">{"Misaligned (15 bits)"}</bdi></p>
+
+<p><strong>आउटपुट:</strong> <bdi lang="en" dir="ltr" translate="no">{"Error: 15 bits is not a whole number of bytes. No text is shown until you fix it."}</bdi></p>
+
+## अक्सर पूछे जाने वाले सवाल
+
+<details>
+<summary><strong>यह कब नहीं चलेगा?</strong></summary>
+
+जब 0 या 1 के सिवा कोई अक्षर हो, लंबाई 8 बिट का गुणज न हो, या बाइट सही UTF-8 न हों। पहली दो बातों पर हमेशा गड़बड़ी आती है; तीसरी पर "सख़्त" मोड में, जबकि "लचीला" मोड ख़राब बाइट की जगह � रखता है और यह बता भी देता है।
+
+</details>
+
+<details>
+<summary><strong>शुद्ध ASCII या UTF-8?</strong></summary>
+
+ASCII में हर अक्षर 1 बाइट का होता है। UTF-8 में लंबाई बदलती है (1-4 बाइट); ASCII वाला दायरा (0-127) उसमें भी 1 बाइट का है और ASCII जैसा ही है।
+
+</details>
+
+<details>
+<summary><strong>निजता?</strong></summary>
+
+सब आपके डिवाइस पर ही।
+
+</details>
+
+## सुझाव
+
+- सिर्फ़ ASCII वाले टेक्स्ट में हर अक्षर ठीक 8 बिट का होता है। लंबाई / 8 = अक्षरों की गिनती।
+- जिन अक्षरों में कई बाइट लगते हैं (इमोजी, रोमन से अलग लिपियाँ), उनमें बिट बढ़ती हैं — ज़्यादातर इमोजी कम से कम 32 बिट लेते हैं, और कुछ उससे कई गुना।
+- आपकी बाइनरी सही है या नहीं, यह "UTF-8 से बाइनरी" टूल से आना-जाना करके जाँचें।
+
+## अभी आज़माएँ
+
+टूल इस्तेमाल करने के लिए "बाइनरी से UTF-8 कन्वर्टर" को <strong>[https://ztools.zaions.com/hi/binary-to-utf8](https://ztools.zaions.com/hi/binary-to-utf8)</strong> पर खोलें।
+
+[टूल खोलें ↗](https://ztools.zaions.com/hi/binary-to-utf8)
+
+---
+
+<small>पिछला अपडेट: 2026-12-26 · लेखक: ZTools टीम · [इस पेज को GitHub पर बदलें](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/hi/docusaurus-plugin-content-docs/current/tools/encoding/binary-to-utf8.mdx)</small>

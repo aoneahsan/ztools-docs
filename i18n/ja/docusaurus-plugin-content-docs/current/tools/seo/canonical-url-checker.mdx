@@ -1,0 +1,127 @@
+---
+id: canonical-url-checker
+title: "Canonical URL チェッカー：canonical の不足、重複、間違い"
+description: "ページの HTML の canonical タグを確認：不足、重複、相対、HTTP、body の中、クエリやハッシュ付き、og:url やページとの不一致。"
+sidebar_label: "Canonical URL チェッカー"
+keywords:
+  - "canonical url checker"
+  - "canonical tag checker"
+  - "rel canonical validator"
+  - "canonical tag test"
+  - "canonical seo"
+  - "free canonical tool"
+last_update:
+  date: 2026-12-26
+  author: "ZTools チーム"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# Canonical URL チェッカー
+
+canonical URL チェッカーは、ページの `&lt;link rel="canonical"&gt;` を読み、正しく設定されているかを知らせるツールです。ZTools の Canonical URL チェッカーは、貼り付けた HTML か、ログインしたうえで取得した公開 URL を調べます。canonical の不足や重複、空や相対のアドレス、HTTPS ではなく HTTP、body の中に置かれたタグ、クエリ文字列、ハッシュフラグメントを確認し、canonical を `og:url` とページ自身のアドレスと比べます。読むのは HTML だけで、canonical の先を開いたり、HTTP ヘッダーを見たりはしません。
+
+<ToolCTA href="https://ztools.zaions.com/canonical-url-checker" toolName="Canonical URL チェッカー" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"どのページにも、自分自身を指す canonical が必要ですか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"よい習慣です。重複のないページでも、自分自身を指す canonical をはっきり書いておくと、URL パラメーター付きの重複（?utm_source=...）が別のページとして扱われるのを防ぎやすくなります。\"}},{\"@type\":\"Question\",\"name\":\"「canonical の連鎖」とは何ですか？なぜよくないのですか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"ページ A の canonical が B を指し、B の canonical が C を指す状態です。検索エンジンへの指示が食い違い、Google が自分で canonical を選ぶことがあります。このツールは一度に 1 ページを読むので、連鎖をたどるには、A を確認してから、それが指すアドレスを確認してください。\"}},{\"@type\":\"Question\",\"name\":\"canonical は別のドメインを指せますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"はい。ドメインをまたぐ canonical は有効で、記事の配信で使われます（元のサイトは自分自身を、配信先のサイトは元のサイトを指します）。配信をしていないなら、おそらく不具合です。canonical がページと違うときは両方のアドレスを表示しますが、ドメインのよしあしは判断しません。\"}},{\"@type\":\"Question\",\"name\":\"Google が canonical を無視するのはなぜですか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"よくある理由は、リダイレクトや 404 を指している、canonical の連鎖（A→B→C）、合図の食い違い（canonical は X、サイトマップと内部リンクは Y）、品質の差（canonical の先のページが、元のページよりずっと弱い）です。\"}},{\"@type\":\"Question\",\"name\":\"canonical は絶対 URL と相対 URL のどちらにすべきですか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"必ず絶対 URL です。仕様上、Google はどちらも受け付けますが、絶対 URL を勧めています。相対パスは、ページがステージングのドメインや HTTP でも配信されると、すぐに間違ったものになるからです。\"}},{\"@type\":\"Question\",\"name\":\"canonical と `noindex` は、どう影響し合いますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"別々の合図です。canonical は「この内容を URL X として登録して」、noindex は「まったく登録しないで」という意味です。同じページで両方を使わないでください。矛盾するので、どちらか一方を選びます。\"}}]}"}</script>
+</head>
+
+## 使いどころ
+
+### SEO に力を入れる前に、サイトの canonical を点検する
+
+代表的なページを 10〜20 選び、それぞれに自分自身を指す canonical（または意図して正規のページを指す canonical）があるか確かめます。すべてのページに間違った canonical を書くフレームワークも見つかります。
+
+### ページがインデックスにない原因を調べる
+
+Google からページが消えたら、canonical を確認してください。別のページを指していて、Google がそちらを登録していることがよくあります。「自己参照」の項目に、違っているときの両方のアドレスが表示されます。
+
+### ページ分け、絞り込み、並べ替えの URL の canonical が正しいか確かめる
+
+並べ替えや絞り込みの URL（`?sort=newest`、`?color=red`）は、ふつうメインの URL を canonical にします。一方、ページ分けした一覧（`?page=2`）では、ページごとに独自の canonical を付けるよう Google は勧めています。いくつかチェッカーにかけて確かめましょう。
+
+### HTTPS への移行で、HTTP の canonical が残っていないか確かめる
+
+HTTPS に移行したら、すべての HTTP のページが HTTPS にリダイレクトし、すべての HTTPS のページの canonical も HTTPS の URL（HTTP ではなく）になっているべきです。canonical がまだ HTTP なら、必ず警告が出ます。
+
+## 仕組み
+
+1. <strong>HTML を貼り付けるか、URL を取得する</strong>：ページのソースを貼り付けるか、公開アドレスを入力します。取得は ZTools のサーバーを通り、無料のログインが必要です。
+2. <strong>貼り付けたなら、ページ自身のアドレスを加える</strong>：「詳細設定」にページの URL を入力すると、相対の canonical を解決し、自分のページを指しているかを確認できます。取得したページでは自動で入ります。
+3. <strong>canonical タグを確認する</strong>：ちょうど 1 つか、アドレスがあるか、絶対 URL か、HTTPS か、`&lt;head&gt;` の中か、クエリ文字列や `#` のフラグメントが付いていないかを調べます。
+4. <strong>og:url とページと比べる</strong>：`og:url` と違えば警告です。別のページを指す canonical は、意図的な場合もあるので情報として表示します。末尾のスラッシュの違いも報告します。
+5. <strong>説明を読み、レポートをコピーする</strong>：どの項目にも、何が問題で、どうすればよいかを書いた文が付きます。canonical がなくて `og:url` がある場合は、そのアドレスを出発点として提案します。
+
+## 例
+
+<p><strong>入力：</strong> <bdi lang="en" dir="ltr" translate="no">{"Fetched page https://example.com/blog/post with a canonical and og:url of the same address"}</bdi></p>
+
+<p><strong>出力：</strong> <bdi lang="en" dir="ltr" translate="no">{"8 passed, 0 failed, 0 warnings: one canonical, absolute, HTTPS, in the head, matches og:url, self-referencing, no query string."}</bdi></p>
+
+---
+
+<p><strong>入力：</strong> <bdi lang="en" dir="ltr" translate="no">{"Fetched page https://example.com/page?utm_source=email, canonical and og:url https://example.com/page"}</bdi></p>
+
+<p><strong>出力：</strong> <bdi lang="en" dir="ltr" translate="no">{"7 passed, 0 failed, 0 warnings. Self-referencing shows as information: the canonical points to a different URL than this page, which is right for a tracking link."}</bdi></p>
+
+## よくある質問
+
+<details>
+<summary><strong>どのページにも、自分自身を指す canonical が必要ですか？</strong></summary>
+
+よい習慣です。重複のないページでも、自分自身を指す canonical をはっきり書いておくと、URL パラメーター付きの重複（`?utm_source=...`）が別のページとして扱われるのを防ぎやすくなります。
+
+</details>
+
+<details>
+<summary><strong>「canonical の連鎖」とは何ですか？なぜよくないのですか？</strong></summary>
+
+ページ A の canonical が B を指し、B の canonical が C を指す状態です。検索エンジンへの指示が食い違い、Google が自分で canonical を選ぶことがあります。このツールは一度に 1 ページを読むので、連鎖をたどるには、A を確認してから、それが指すアドレスを確認してください。
+
+</details>
+
+<details>
+<summary><strong>canonical は別のドメインを指せますか？</strong></summary>
+
+はい。ドメインをまたぐ canonical は有効で、記事の配信で使われます（元のサイトは自分自身を、配信先のサイトは元のサイトを指します）。配信をしていないなら、おそらく不具合です。canonical がページと違うときは両方のアドレスを表示しますが、ドメインのよしあしは判断しません。
+
+</details>
+
+<details>
+<summary><strong>Google が canonical を無視するのはなぜですか？</strong></summary>
+
+よくある理由は、リダイレクトや 404 を指している、canonical の連鎖（A→B→C）、合図の食い違い（canonical は X、サイトマップと内部リンクは Y）、品質の差（canonical の先のページが、元のページよりずっと弱い）です。
+
+</details>
+
+<details>
+<summary><strong>canonical は絶対 URL と相対 URL のどちらにすべきですか？</strong></summary>
+
+必ず絶対 URL です。仕様上、Google はどちらも受け付けますが、絶対 URL を勧めています。相対パスは、ページがステージングのドメインや HTTP でも配信されると、すぐに間違ったものになるからです。
+
+</details>
+
+<details>
+<summary><strong>canonical と `noindex` は、どう影響し合いますか？</strong></summary>
+
+別々の合図です。`canonical` は「この内容を URL X として登録して」、`noindex` は「まったく登録しないで」という意味です。同じページで両方を使わないでください。矛盾するので、どちらか一方を選びます。
+
+</details>
+
+## ヒント
+
+- どのページでも、自分自身を指す絶対 URL の canonical を標準で出力しましょう。
+- URL パラメーターが付いたものは、すべてパラメーターのない URL を指すようにしましょう。
+- CMS のテンプレートを変えたら、10〜20 件の URL を選び、canonical がまだ正しく出力されているかを確かめましょう。
+- HTTPS への移行では、移行後の作業の 1 つとして canonical を点検しましょう。
+
+## 今すぐ試す
+
+<strong>[https://ztools.zaions.com/ja/canonical-url-checker](https://ztools.zaions.com/ja/canonical-url-checker)</strong>でCanonical URL チェッカーを開いて使います。
+
+[ツールを開く ↗](https://ztools.zaions.com/ja/canonical-url-checker)
+
+---
+
+<small>最終更新：2026-12-26 · 執筆：ZTools チーム · [このページを GitHub で編集](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/ja/docusaurus-plugin-content-docs/current/tools/seo/canonical-url-checker.mdx)</small>

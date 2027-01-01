@@ -1,7 +1,7 @@
 ---
 id: unix-timestamp
 title: "Unix Timestamp Converter — Epoch to Date and Back"
-description: "Convert Unix epoch timestamps to human dates and back. Supports seconds, milliseconds, microseconds, UTC and local time. Detects the unit from its size."
+description: "Convert Unix epoch timestamps to human dates and back. Tells seconds from milliseconds and shows local time, UTC, ISO 8601 and relative time."
 sidebar_label: "Unix Timestamp Converter"
 keywords:
   - "unix timestamp converter"
@@ -12,15 +12,15 @@ keywords:
   - "iso 8601"
   - "free epoch converter"
 last_update:
-  date: 2026-05-05
-  author: The ZTools team
+  date: 2026-12-27
+  author: "The ZTools team"
 ---
 
 import ToolCTA from '@site/src/components/ToolCTA';
 
 # Unix Timestamp Converter
 
-A Unix timestamp converter translates between Unix epoch (the integer number of seconds since 1970-01-01 00:00 UTC) and human-readable dates and times, supporting seconds, milliseconds (JavaScript convention), and microseconds (Python/database convention). The ZTools Unix Timestamp Converter shows both UTC and local time side-by-side, auto-detects whether you pasted seconds, milliseconds, or microseconds based on magnitude, supports any year from 1970 to 9999, and offers ISO 8601 output (the universal date-time string format) along with relative time ("3 hours ago", "in 2 days").
+A Unix timestamp converter translates between Unix epoch (the integer number of seconds since 1970-01-01 00:00 UTC) and human-readable dates and times, in seconds or in milliseconds (the JavaScript convention). The ZTools Unix Timestamp Converter shows both UTC and local time side-by-side, works out from the number of digits whether you pasted seconds, milliseconds, microseconds or nanoseconds, takes negative values for dates before 1970, and adds the ISO 8601 form and the relative time ("3 hours ago", "in 2 days"). A live clock at the top shows the current Unix time.
 
 <ToolCTA href="https://ztools.zaions.com/unix-timestamp" toolName="Unix Timestamp Converter" kind="browser" />
 
@@ -28,7 +28,7 @@ A Unix timestamp converter translates between Unix epoch (the integer number of 
 
 ### Debugging API responses with epoch timestamps
 
-API returns "createdAt: 1715000000". Convert to "2024-05-06 14:13:20 UTC" — instantly understandable instead of opaque integer.
+API returns "createdAt: 1715000000". Convert to "2024-05-06 12:53:20 UTC", which you can compare with your logs.
 
 ### Reading database log entries
 
@@ -36,71 +36,71 @@ Database stores timestamps as Unix epoch for portability. Convert any specific l
 
 ### Setting cron jobs and scheduled events
 
-"What's the epoch for next Monday at 9am UTC?" — convert from a date to find the timestamp value to schedule against.
+"What's the epoch for next Monday at 9am UTC?" — set the timezone to UTC in Advanced settings, pick the date and time, and copy the value in seconds.
 
 ### Verifying token expiration
 
-JWT and OAuth tokens often have expiration as Unix epoch. Quick conversion confirms whether a token is still valid or expired.
+JWT and OAuth tokens often have expiration as Unix epoch. Paste the "exp" value: if the Relative row says "ago", the token has expired.
 
 ## How it works
 
-1. **Pick the conversion direction** — Epoch → date, or date → epoch. Either input field works for the same conversion.
-2. **Enter the timestamp or date** — For epoch: integer (seconds), 13-digit (milliseconds), or 16-digit (microseconds) auto-detected. For date: ISO 8601, common formats (MM/DD/YYYY), or natural language ("tomorrow 3pm").
-3. **Read both UTC and local time** — Side-by-side. UTC for server-timestamp and database storage; local for understanding "what does this mean for me".
-4. **Optional: relative time** — For recent timestamps, see "3 hours ago" alongside the absolute time. Future times show "in 2 days".
+1. <strong>Pick the conversion direction</strong> — Epoch → date, or date → epoch. Each has its own box on the page, and both work at the same time.
+2. <strong>Enter the timestamp or date</strong> — For epoch: a whole number of up to 12 digits is read as seconds, 13 or 14 as milliseconds, 15 to 17 as microseconds, and more as nanoseconds. If the guess is wrong, set the unit in Advanced settings. For a date: use the date and time pickers, or press "Now".
+3. <strong>Read both UTC and local time</strong> — One above the other. UTC for server-timestamp and database storage; local for understanding "what does this mean for me".
+4. <strong>Use the other rows</strong> — ISO 8601, seconds, milliseconds and relative time each have a Copy button. In Advanced settings you can add a second timezone or your own output format, such as YYYY/MM/DD hh:mm A.
 
 ## Examples
 
-**Input:** 1714900000 (seconds)
+<strong>Input:</strong> 1714900000 (seconds)
 
-**Output:** 2024-05-05 09:46:40 UTC | Sunday, May 5, 2024 5:46:40 AM ET (local)
-
----
-
-**Input:** 2026-05-05T00:00:00Z
-
-**Output:** 1746403200 (seconds since epoch)
+<strong>Output:</strong> 2024-05-05 09:06:40 UTC | Sun, May 5, 2024 · 5:06:40 AM (local time in New York)
 
 ---
 
-**Input:** 0 (epoch)
+<strong>Input:</strong> 2026-05-05, 00:00:00, timezone set to UTC
 
-**Output:** 1970-01-01 00:00:00 UTC — the start of Unix time, also called "the epoch".
+<strong>Output:</strong> 1777939200 (seconds since epoch)
+
+---
+
+<strong>Input:</strong> 0 (epoch)
+
+<strong>Output:</strong> 1970-01-01 00:00:00 UTC — the start of Unix time, also called "the epoch".
 
 ## Frequently asked questions
 
 <details>
-<summary>**What is "Unix time" or "the epoch"?**</summary>
+<summary><strong>What is "Unix time" or "the epoch"?</strong></summary>
 
 Unix time is the count of seconds since 1970-01-01 00:00:00 UTC, ignoring leap seconds. It's the standard machine timestamp for Unix, Linux, macOS, and most server systems. The "epoch" is that 1970 starting point.
 
 </details>
 
 <details>
-<summary>**Why do some timestamps have 10 digits and others 13?**</summary>
+<summary><strong>Why do some timestamps have 10 digits and others 13?</strong></summary>
 
-10 digits = seconds (Unix convention, used by most languages). 13 digits = milliseconds (JavaScript Date.now() convention). 16 digits = microseconds (Python time.time_ns() / 1000). The converter auto-detects.
+10 digits = seconds (Unix convention, used by most languages). 13 digits = milliseconds (JavaScript Date.now() convention). 16 digits = microseconds (Python time.time_ns() / 1000). 19 digits = nanoseconds. The converter tells them apart by itself; for the last two it shows the date to the millisecond.
 
 </details>
 
 <details>
-<summary>**What's the "Year 2038 problem"?**</summary>
+<summary><strong>What's the "Year 2038 problem"?</strong></summary>
 
 32-bit signed integers max out at 2,147,483,647 seconds, which is 2038-01-19. Older systems storing Unix time in 32-bit ints will overflow then. Most modern systems use 64-bit ints, which won't overflow for ~292 billion years.
 
 </details>
 
 <details>
-<summary>**Does Unix time include leap seconds?**</summary>
+<summary><strong>Does Unix time include leap seconds?</strong></summary>
 
-No — by convention, Unix time ignores leap seconds and "smears" them. So Unix time is not a perfect count of SI seconds; it's a count of fictional 86400-second days. Doesn't matter for most applications.
+No. Every Unix day has exactly 86,400 seconds, so a leap second has no number of its own. So Unix time is not a perfect count of SI seconds; it is behind by the leap seconds added since 1972. That doesn't matter for most applications.
 
 </details>
 
 <details>
-<summary>**How do I convert in different time zones?**</summary>
+<summary><strong>How do I convert in different time zones?</strong></summary>
 
-Unix time is always UTC by definition. Convert to UTC first, then to your local time zone. The converter shows both side-by-side; you can also pick any IANA time zone (America/Los_Angeles, Asia/Tokyo, etc.).
+Unix time is always UTC by definition. The converter always shows your local time and UTC. In Advanced settings you can add one of 12 more zones, such as Los Angeles, London, Karachi or Tokyo, and the date pickers then use that zone too.
 
 </details>
 
@@ -113,10 +113,10 @@ Unix time is always UTC by definition. Convert to UTC first, then to your local 
 
 ## Try it now
 
-Open Unix Timestamp Converter at **[https://ztools.zaions.com/unix-timestamp](https://ztools.zaions.com/unix-timestamp)** to use the tool.
+Open Unix Timestamp Converter at <strong>[https://ztools.zaions.com/unix-timestamp](https://ztools.zaions.com/unix-timestamp)</strong> to use the tool.
 
 [Open the tool ↗](https://ztools.zaions.com/unix-timestamp)
 
 ---
 
-*Last updated: 2026-05-05 · Author: The ZTools team · [Edit this page on GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/docs/tools/conversion/unix-timestamp.mdx)*
+<small>Last updated: 2026-12-27 · Author: The ZTools team · [Edit this page on GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/docs/tools/conversion/unix-timestamp.mdx)</small>

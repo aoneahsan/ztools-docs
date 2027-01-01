@@ -1,0 +1,132 @@
+---
+id: css-flexbox-generator
+title: "CSS Flexbox 生成 — Flex レイアウトを目で見て組み立てる"
+description: "CSS の flexbox レイアウトを、目で見ながら作れます。1〜12 個の箱で、方向、揃え方、折り返し、間隔を決め、プレビューを見ながらコンテナの CSS をコピーできます。"
+sidebar_label: "CSS Flexbox 生成"
+keywords:
+  - "css flexbox generator"
+  - "flexbox builder"
+  - "flex layout generator"
+  - "css flex tool"
+  - "flexbox playground"
+  - "flex visual editor"
+  - "free flexbox tool"
+last_update:
+  date: 2026-12-26
+  author: "ZTools チーム"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# CSS Flexbox 生成
+
+CSS Flexbox 生成は、flex のプロパティを 1 つずつ選び、結果をその場で見ながら `display: flex` のコンテナを組み立てるツールです。ZTools の CSS Flexbox 生成は、コンテナのプロパティ（`flex-direction`、`justify-content`、`align-items`、`align-content`、`flex-wrap`、`gap`）を扱い、コンテナの CSS を書き出します。個々のアイテムのプロパティは設定しません。flexbox で何ができるかは知っていても、どのプロパティが何をするのかを忘れてしまう開発者に向いています。
+
+<ToolCTA href="https://ztools.zaions.com/css-flexbox-generator" toolName="CSS Flexbox 生成" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"flexbox と grid は、どう使い分けますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"flexbox は 1 次元のレイアウト（行か列のどちらか）、grid は 2 次元のレイアウト（行と列を同時に）に使います。同じページで両方を組み合わせても構いません。\"}},{\"@type\":\"Question\",\"name\":\"`justify-content: center` で縦の中央に揃わないのはなぜですか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"justify-content は主軸に働くからです（行のレイアウトでは横方向）。行で縦の中央に揃えるには align-items: center を使います。column に切り替えると、2 つの役割が入れ替わります。\"}},{\"@type\":\"Question\",\"name\":\"`flex: 1` とは何ですか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"flex: 1 1 0% の短縮形で、空いた場所を埋めるように伸び、必要なら縮み、幅 0 から始めるという意味です。すべての子に付けると、行を均等に分け合います。子に付けるものなので、自分で加えてください。\"}},{\"@type\":\"Question\",\"name\":\"子を次の行に折り返すには？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"コンテナに flex-wrap: wrap を設定します。そうしないと、子は 1 行に収まるように縮むか、はみ出します。プレビューの箱を増やすと、行が折り返す様子が見えます。\"}},{\"@type\":\"Question\",\"name\":\"`gap` と `margin` の違いは何ですか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"gap が空けるのは子の間だけで、コンテナの端には付きません。子の margin は内側にも端にも間隔を作るので、:last-child での打ち消しが必要になりがちです。\"}},{\"@type\":\"Question\",\"name\":\"生成した CSS は、本番で使えますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"ベンダー接頭辞のない標準の CSS で、現在のブラウザーはすべて対応しています。いちばん新しいのは flexbox の gap で、Safari はバージョン 14.1（2021 年）で対応しました。\"}}]}"}</script>
+</head>
+
+## 使いどころ
+
+### 左にロゴ、右にリンクを置いたナビゲーションバーを作る
+
+`justify-content` を `space-between`、`align-items` を `center` にし、プレビューの箱を 2、3 個に減らして、CSS をコピーします。それらしく見えるまで margin を少しずつ動かすより早く済みます。
+
+### 縦にも横にも中央に揃える
+
+「div を中央に置くには」という定番の問題です。親に `justify-content: center` と `align-items: center` を設定します。その組み合わせをプレビューで確かめられます。
+
+### カードの折り返し方を見る
+
+`flex-wrap: wrap`、間隔 16px、箱 10 個にします。箱の幅がばらばらなので、行がどう折り返し、`align-content` がそれをどう配置するかがわかります。その後、CSS を本物のカードで試してください。
+
+### 手探りせずに flexbox を学ぶ
+
+どのプロパティも、使える値の一覧から選べます。1 つずつ変えて、何が動くかを見てください。`align-content` は 1 行だけのときには何もしないので、箱が折り返せるようになるまで選べません。
+
+## 仕組み
+
+1. <strong>コンテナのプロパティを決める</strong>：`flex-direction`、`flex-wrap`、`justify-content`、`align-items`、`align-content` の値を選び、間隔を 0〜60 ピクセルで決めます。変更のたびにプレビューが変わります。
+2. <strong>表示する箱の数を選ぶ</strong>：「プレビューの箱」のスライダーは 1〜12 です。箱は見るためだけのもので、CSS には含まれません。
+3. <strong>プレビューを確かめる</strong>：`flex-start`、`center`、`space-between` の違いがわかるように、箱の大きさはわざとばらばらにしてあります。狭いレイアウトを見るには、ブラウザーのウィンドウを狭くしてください。
+4. <strong>出力の形式を選ぶ</strong>：「詳細設定」で、自分のルールに貼り付ける宣言だけか、入力したセレクター付きの CSS ルール全体かを選びます。
+5. <strong>生成した CSS をコピーする</strong>：コピーするか、`flexbox.css` としてダウンロードします。「リセット」ですべてが最初の状態に戻ります。
+
+## 例
+
+<p><strong>入力：</strong> <bdi lang="en" dir="ltr" translate="no">{"flex-direction: row, justify-content: space-between, align-items: center, gap 0, output as CSS rule"}</bdi></p>
+
+<strong>出力：</strong>
+
+<pre className="typedSample" lang="en" dir="ltr" translate="no">{".container {\n  display: flex;\n  flex-direction: row;\n  flex-wrap: nowrap;\n  justify-content: space-between;\n  align-items: center;\n}"}</pre>
+
+---
+
+<p><strong>入力：</strong> <bdi lang="en" dir="ltr" translate="no">{"flex-direction: column, gap 16px, align-items: stretch, output as CSS rule"}</bdi></p>
+
+<strong>出力：</strong>
+
+<pre className="typedSample" lang="en" dir="ltr" translate="no">{".container {\n  display: flex;\n  flex-direction: column;\n  flex-wrap: nowrap;\n  justify-content: flex-start;\n  align-items: stretch;\n  gap: 16px;\n}"}</pre>
+
+## よくある質問
+
+<details>
+<summary><strong>flexbox と grid は、どう使い分けますか？</strong></summary>
+
+flexbox は 1 次元のレイアウト（行か列のどちらか）、grid は 2 次元のレイアウト（行と列を同時に）に使います。同じページで両方を組み合わせても構いません。
+
+</details>
+
+<details>
+<summary><strong>`justify-content: center` で縦の中央に揃わないのはなぜですか？</strong></summary>
+
+`justify-content` は主軸に働くからです（行のレイアウトでは横方向）。行で縦の中央に揃えるには `align-items: center` を使います。`column` に切り替えると、2 つの役割が入れ替わります。
+
+</details>
+
+<details>
+<summary><strong>`flex: 1` とは何ですか？</strong></summary>
+
+`flex: 1 1 0%` の短縮形で、空いた場所を埋めるように伸び、必要なら縮み、幅 0 から始めるという意味です。すべての子に付けると、行を均等に分け合います。子に付けるものなので、自分で加えてください。
+
+</details>
+
+<details>
+<summary><strong>子を次の行に折り返すには？</strong></summary>
+
+コンテナに `flex-wrap: wrap` を設定します。そうしないと、子は 1 行に収まるように縮むか、はみ出します。プレビューの箱を増やすと、行が折り返す様子が見えます。
+
+</details>
+
+<details>
+<summary><strong>`gap` と `margin` の違いは何ですか？</strong></summary>
+
+`gap` が空けるのは子の間だけで、コンテナの端には付きません。子の `margin` は内側にも端にも間隔を作るので、`:last-child` での打ち消しが必要になりがちです。
+
+</details>
+
+<details>
+<summary><strong>生成した CSS は、本番で使えますか？</strong></summary>
+
+ベンダー接頭辞のない標準の CSS で、現在のブラウザーはすべて対応しています。いちばん新しいのは flexbox の `gap` で、Safari はバージョン 14.1（2021 年）で対応しました。
+
+</details>
+
+## ヒント
+
+- flex の子の間隔には、まず `gap` を使いましょう。`:not(:last-child) \{ margin-right \}` のような小細工は要りません。
+- 幅の等しい列には、固定の幅ではなく、すべての子に `flex: 1` を使いましょう。
+- 文字がはみ出しそうなときは、子に `min-width: 0` を加えましょう。「省略記号が効かない」というよくあるつまずきが解決します。
+- `align-content` を試すなら、先に `flex-wrap` を `wrap` にしてください。それまでは選べません。
+
+## 今すぐ試す
+
+<strong>[https://ztools.zaions.com/ja/css-flexbox-generator](https://ztools.zaions.com/ja/css-flexbox-generator)</strong>でCSS Flexbox 生成を開いて使います。
+
+[ツールを開く ↗](https://ztools.zaions.com/ja/css-flexbox-generator)
+
+---
+
+<small>最終更新：2026-12-26 · 執筆：ZTools チーム · [このページを GitHub で編集](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/ja/docusaurus-plugin-content-docs/current/tools/developer/css-flexbox-generator.mdx)</small>

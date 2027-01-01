@@ -1,0 +1,137 @@
+---
+id: sql-encoder
+title: "Escape de strings SQL: ache a aspa que quebra a consulta"
+description: "Ache uma aspa sem escape em uma string SQL de MySQL, PostgreSQL ou SQLite. Cole a consulta: uma string aberta gera um aviso, e o layout mostra onde."
+sidebar_label: "Verificador de escape de SQL"
+keywords:
+  - "sql escape"
+  - "sql unescaped quote"
+  - "sql unclosed string"
+  - "mysql escape"
+  - "postgresql escape"
+  - "sql literal escape"
+  - "sql query check"
+last_update:
+  date: 2026-12-27
+  author: "Equipe do ZTools"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# Verificador de escape de SQL
+
+Escapar uma string SQL é escrever uma aspa dentro dela sem que o banco ache que a string acabou: dobrada (`''`) em todos os bancos comuns ou com barra invertida (`\\'`) no MySQL. Esta página é o Formatador de SQL do ZTools. Ele não escapa valores por você, mas lê as aspas como o banco escolhido lê e avisa quando uma string nunca se fecha. Ele também organiza a consulta para o ponto quebrado saltar aos olhos. **Para valores que vêm de usuários, use sempre consultas parametrizadas: prepared statements com parâmetros vinculados são a principal defesa contra injeção de SQL.**
+
+<ToolCTA href="https://ztools.zaions.com/sql-formatter" toolName="Verificador de escape de SQL" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"Esta página escapa um valor para mim?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Não. Ela confere e formata uma consulta que você já tem. Em um script avulso, troque cada ' do valor por '' no seu editor. O código de produção precisa usar consultas parametrizadas (prepared statements com parâmetros vinculados); escapar à mão, mais cedo ou mais tarde, leva a injeção de SQL.\"}},{\"@type\":\"Question\",\"name\":\"Por que cada dialeto escapa de um jeito?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"O SQL padrão dobra a aspa (''), e PostgreSQL, SQLite, SQL Server e Oracle fazem o mesmo. O MySQL também aceita e acrescenta os escapes com barra invertida do C, então uma barra invertida em uma string MySQL também precisa ser dobrada.\"}},{\"@type\":\"Question\",\"name\":\"Ele trata bytes NUL?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Ele não procura por eles. O PostgreSQL não permite um byte NUL em texto; o MySQL escreve como \\\\0.\"}},{\"@type\":\"Question\",\"name\":\"E Unicode / emoji?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"A maioria dos bancos modernos guarda Unicode direto em UTF-8. Deixe como está; não precisa de escape, e o formatador não mexe.\"}},{\"@type\":\"Question\",\"name\":\"Como crio consultas parametrizadas?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Fora desta ferramenta — o driver de banco de dados da sua linguagem tem APIs de parâmetros vinculados (por exemplo, marcadores ? + uma lista de valores). O formatador reconhece marcadores como ?, $1, :name e @var e não mexe neles.\"}},{\"@type\":\"Question\",\"name\":\"Os argumentos de stored procedures são diferentes?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Seguem as mesmas regras de strings. Onde houver suporte, os parâmetros vinculados continuam sendo a melhor escolha.\"}}]}"}</script>
+</head>
+
+## Casos de uso
+
+### Migrações de dados avulsas
+
+Uma conversão única de CSV para SQL. Cole aqui alguns dos comandos INSERT antes de carregar o arquivo; um nome como O'Reilly com uma só aspa dispara um aviso.
+
+### Reproduzir um erro à mão
+
+Você quer reproduzir um problema com uma entrada que tem apóstrofos ou barras invertidas. Dobre a aspa, cole a consulta e veja se não aparece nenhum aviso antes de rodar.
+
+### Gerar scripts de dados iniciais
+
+Dados de teste em vários idiomas (apóstrofos, acentos, aspas curvas). Acentos e aspas curvas não precisam de escape; só a ' reta precisa. O formatador nunca muda o texto dentro de uma string.
+
+### Ferramentas de relatório que geram SQL
+
+Um relatório monta as consultas em código, e uma delas falha. Copie do log, cole aqui e veja onde uma string termina cedo demais.
+
+## Como funciona
+
+1. <strong>Escolha o dialeto</strong> — SQL padrão, MySQL, PostgreSQL, SQLite, MS SQL Server ou Oracle. O MySQL trata a barra invertida como escape; o PostgreSQL só faz isso em strings escritas como E'…'.
+2. <strong>Cole a consulta</strong> — O comando inteiro, com as strings já entre aspas. O resultado aparece enquanto você digita.
+3. <strong>Procure um aviso</strong> — O aviso de literal de texto não fechado quer dizer que o número de aspas não bate. A ferramenta também avisa quando os parênteses não combinam.
+4. <strong>Dobre a aspa</strong> — Escreva `''` para cada `'` que faz parte do texto. O aviso some quando a string se fecha no lugar certo.
+5. <strong>Copie ou baixe</strong> — Leve a consulta formatada ou minificada. Nunca monte SQL de produção com texto digitado por usuários.
+
+## Exemplos
+
+<p><strong>Entrada:</strong> <bdi lang="en" dir="ltr" translate="no">{"INSERT INTO authors (name) VALUES ('O'Reilly');"}</bdi></p>
+
+<p><strong>Saída:</strong> <bdi lang="en" dir="ltr" translate="no">{"Warning: an unclosed string literal. The string ends after O, and the last quote opens a new one."}</bdi></p>
+
+---
+
+<p><strong>Entrada:</strong> <bdi lang="en" dir="ltr" translate="no">{"SELECT * FROM authors WHERE name = 'O''Reilly'"}</bdi></p>
+
+<strong>Saída:</strong>
+
+<pre className="typedSample" lang="en" dir="ltr" translate="no">{"SELECT *\nFROM\n  authors\nWHERE\n  name = 'O''Reilly'"}</pre>
+
+---
+
+<p><strong>Entrada:</strong> <bdi lang="en" dir="ltr" translate="no">{"SELECT * FROM t WHERE name = 'It\\'s'"}</bdi></p>
+
+<p><strong>Saída:</strong> <bdi lang="en" dir="ltr" translate="no">{"No warning with MySQL. With PostgreSQL the string counts as unclosed, because a backslash is an ordinary character there."}</bdi></p>
+
+## Perguntas frequentes
+
+<details>
+<summary><strong>Esta página escapa um valor para mim?</strong></summary>
+
+Não. Ela confere e formata uma consulta que você já tem. Em um script avulso, troque cada ' do valor por '' no seu editor. O código de produção precisa usar consultas parametrizadas (prepared statements com parâmetros vinculados); escapar à mão, mais cedo ou mais tarde, leva a injeção de SQL.
+
+</details>
+
+<details>
+<summary><strong>Por que cada dialeto escapa de um jeito?</strong></summary>
+
+O SQL padrão dobra a aspa (`''`), e PostgreSQL, SQLite, SQL Server e Oracle fazem o mesmo. O MySQL também aceita e acrescenta os escapes com barra invertida do C, então uma barra invertida em uma string MySQL também precisa ser dobrada.
+
+</details>
+
+<details>
+<summary><strong>Ele trata bytes NUL?</strong></summary>
+
+Ele não procura por eles. O PostgreSQL não permite um byte NUL em texto; o MySQL escreve como `\\0`.
+
+</details>
+
+<details>
+<summary><strong>E Unicode / emoji?</strong></summary>
+
+A maioria dos bancos modernos guarda Unicode direto em UTF-8. Deixe como está; não precisa de escape, e o formatador não mexe.
+
+</details>
+
+<details>
+<summary><strong>Como crio consultas parametrizadas?</strong></summary>
+
+Fora desta ferramenta — o driver de banco de dados da sua linguagem tem APIs de parâmetros vinculados (por exemplo, marcadores `?` + uma lista de valores). O formatador reconhece marcadores como `?`, `$1`, `:name` e `@var` e não mexe neles.
+
+</details>
+
+<details>
+<summary><strong>Os argumentos de stored procedures são diferentes?</strong></summary>
+
+Seguem as mesmas regras de strings. Onde houver suporte, os parâmetros vinculados continuam sendo a melhor escolha.
+
+</details>
+
+## Dicas
+
+- Use consultas parametrizadas por padrão — escapar à mão é só para scripts avulsos.
+- Escolha o dialeto certo. Uma barra invertida antes da aspa está certa no MySQL e errada em strings padrão do PostgreSQL.
+- Em strings com várias linhas, use os escapes do dialeto (`\\n` no MySQL, `E'\\n'` no PostgreSQL) ou simplesmente quebre a linha dentro das aspas.
+- A falta de aviso aqui não prova que a consulta está certa: duas aspas perdidas se anulam. Teste em um banco de testes antes dos dados reais.
+- Documente com clareza todo SQL gerado — quem lê pode não perceber que os valores vieram de um modelo.
+
+## Testar agora
+
+Abra Verificador de escape de SQL em <strong>[https://ztools.zaions.com/pt-BR/sql-formatter](https://ztools.zaions.com/pt-BR/sql-formatter)</strong> para usar a ferramenta.
+
+[Abrir a ferramenta ↗](https://ztools.zaions.com/pt-BR/sql-formatter)
+
+---
+
+<small>Última atualização: 2026-12-27 · Autoria: Equipe do ZTools · [Editar esta página no GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/pt-BR/docusaurus-plugin-content-docs/current/tools/encoding/sql-encoder.mdx)</small>

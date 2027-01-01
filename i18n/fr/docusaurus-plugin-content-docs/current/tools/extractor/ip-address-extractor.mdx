@@ -1,0 +1,134 @@
+---
+id: ip-address-extractor
+title: "Extracteur d’adresses IP : IPv4 et IPv6 d’un journal ou texte"
+description: "Extrayez les adresses IPv4 et IPv6 de journaux, de texte ou de HTML. Octets vérifiés, sans doublons. Collez un journal, copiez la liste de qui s’est connecté."
+sidebar_label: "Extracteur d’adresses IP"
+keywords:
+  - "ip address extractor"
+  - "extract ip from logs"
+  - "ipv4 extractor"
+  - "ipv6 extractor"
+  - "free ip parser"
+  - "log ip extractor"
+last_update:
+  date: 2026-12-27
+  author: "L’équipe ZTools"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# Extracteur d’adresses IP
+
+Un extracteur d’adresses IP parcourt un texte (journal de serveur, rapport de pare-feu, capture de paquets, ticket d’assistance) et en sort les adresses IPv4 (ex. : 192.168.1.1) et IPv6 (ex. : 2001:db8:0:0:0:0:0:1) valides, vérifiées une à une et sans doublons. L’Extracteur d’adresses IP de ZTools tourne entièrement dans le navigateur. Il gère les deux versions du protocole, écarte les octets impossibles, indique pour chaque adresse si elle est publique, privée, de bouclage, etc., et exporte une liste propre pour un pare-feu, une liste d’autorisation ou de blocage, une géolocalisation d’IP ou la réponse à un incident.
+
+<ToolCTA href="https://ztools.zaions.com/ip-address-extractor" toolName="Extracteur d’adresses IP" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"Gère-t-il la notation IPv6 abrégée ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Oui. fe80::1ff:fe23:4567:890a et ::1 sont lues en entier et listées telles qu’elles sont écrites. La même adresse écrite une fois en entier et une fois en abrégé compte pour deux entrées ; vérifiez-le avant de compter.\"}},{\"@type\":\"Question\",\"name\":\"Et les blocs CIDR (10.0.0.0/24) ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Seule l’adresse est extraite : 10.0.0.0/24 donne 10.0.0.0, sans la longueur de préfixe.\"}},{\"@type\":\"Question\",\"name\":\"Pourquoi certaines IP « d’allure valide » sont-elles écartées ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"À cause de la validation des octets : chacun doit être compris entre 0 et 255. « 256.1.1.1 » est refusée. L’inverse arrive aussi : un numéro de version en quatre parties comme 1.2.3.4 ressemble à une adresse et figure dans la liste.\"}},{\"@type\":\"Question\",\"name\":\"Puis-je extraire des adresses MAC ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Non, le format est différent. Prenez une regex ou un outil fait pour les adresses MAC. (MAC = forme hexadécimale 00:1A:2B:3C:4D:5E.)\"}},{\"@type\":\"Question\",\"name\":\"Mon texte est-il envoyé ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Non, tout se passe dans votre navigateur. Un journal peut contenir des informations sensibles ; l’outil le traite localement.\"}},{\"@type\":\"Question\",\"name\":\"Puis-je me fier à la liste extraite ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Vérifiez toujours avant d’agir (bloquer, autoriser, facturer). Un journal peut contenir des IP usurpées ; une géolocalisation d’IP est plus fiable qu’une simple extraction.\"}}]}"}</script>
+</head>
+
+## Cas d’utilisation
+
+### Analyser un journal
+
+Chargez un journal d’accès nginx de 15 Mo au plus : l’extracteur en sort toutes les adresses IPv4. Passez la liste à une géolocalisation d’IP ou à des règles de limitation de débit.
+
+### Répondre à un incident
+
+Réunissez en une fois les IP suspectes des alertes d’intrusion, puis soumettez-les à une base de renseignement sur les menaces avant de bloquer.
+
+### Préparer des règles de pare-feu
+
+Des IP de confiance sont dispersées dans un document de configuration. Extrayez-les une fois, puis mettez-les au format des règles d’autorisation iptables ou Cloudflare.
+
+### Étudier l’origine du trafic
+
+Des journaux d’application contiennent des IP. Extrayez-les et triez-les par valeur numérique : les adresses d’un même sous-réseau se suivent, et les gros groupes ressortent.
+
+## Comment ça marche
+
+1. <strong>Collez le texte source</strong> : Journaux, configurations, exports JSON, collés ou chargés depuis un fichier texte de 15 Mo au plus.
+2. <strong>Recherche des IPv4</strong> : Quatre octets de 0 à 255 séparés par des points. Une validation stricte écarte « 999.999.999.999 » et ce qui y ressemble.
+3. <strong>Recherche des IPv6</strong> : Les adresses écrites en entier, 8 groupes hexadécimaux séparés par des deux-points, et les formes abrégées comme 2001:db8::1 et ::1 sont lues en entier.
+4. <strong>Doublons et tri</strong> : Les doublons exacts sont retirés ; un tri numérique facultatif place 10.0.0.2 avant 10.0.0.10. Vous pouvez aussi n’afficher que les IPv4, les IPv6, les adresses publiques ou les non publiques.
+5. <strong>Exportez</strong> : Liste simple, JSON, ou CSV avec la version, la portée (publique, privée, etc.) et la classe IPv4.
+
+## Exemples
+
+<p><strong>Saisie :</strong> <bdi lang="en" dir="ltr" translate="no">{"nginx log: \"192.168.1.1 - - [date] GET /…\""}</bdi></p>
+
+<p><strong>Résultat :</strong> <bdi lang="en" dir="ltr" translate="no">{"192.168.1.1"}</bdi></p>
+
+---
+
+<p><strong>Saisie :</strong> <bdi lang="en" dir="ltr" translate="no">{"Mixed: \"Client 10.0.0.1, server 2001:db8:0:0:0:0:0:1, fail 999.1.1.1\""}</bdi></p>
+
+<p><strong>Résultat :</strong> <bdi lang="en" dir="ltr" translate="no">{"10.0.0.1, 2001:db8:0:0:0:0:0:1 (the 999. address rejected by octet validation)"}</bdi></p>
+
+---
+
+<p><strong>Saisie :</strong> <bdi lang="en" dir="ltr" translate="no">{"10k log lines from a web server"}</bdi></p>
+
+<p><strong>Résultat :</strong> <bdi lang="en" dir="ltr" translate="no">{"Each address once, with badges counting IPv4, IPv6, public and non-public."}</bdi></p>
+
+## Questions fréquentes
+
+<details>
+<summary><strong>Gère-t-il la notation IPv6 abrégée ?</strong></summary>
+
+Oui. fe80::1ff:fe23:4567:890a et ::1 sont lues en entier et listées telles qu’elles sont écrites. La même adresse écrite une fois en entier et une fois en abrégé compte pour deux entrées ; vérifiez-le avant de compter.
+
+</details>
+
+<details>
+<summary><strong>Et les blocs CIDR (10.0.0.0/24) ?</strong></summary>
+
+Seule l’adresse est extraite : 10.0.0.0/24 donne 10.0.0.0, sans la longueur de préfixe.
+
+</details>
+
+<details>
+<summary><strong>Pourquoi certaines IP « d’allure valide » sont-elles écartées ?</strong></summary>
+
+À cause de la validation des octets : chacun doit être compris entre 0 et 255. « 256.1.1.1 » est refusée. L’inverse arrive aussi : un numéro de version en quatre parties comme 1.2.3.4 ressemble à une adresse et figure dans la liste.
+
+</details>
+
+<details>
+<summary><strong>Puis-je extraire des adresses MAC ?</strong></summary>
+
+Non, le format est différent. Prenez une regex ou un outil fait pour les adresses MAC. (MAC = forme hexadécimale 00:1A:2B:3C:4D:5E.)
+
+</details>
+
+<details>
+<summary><strong>Mon texte est-il envoyé ?</strong></summary>
+
+Non, tout se passe dans votre navigateur. Un journal peut contenir des informations sensibles ; l’outil le traite localement.
+
+</details>
+
+<details>
+<summary><strong>Puis-je me fier à la liste extraite ?</strong></summary>
+
+Vérifiez toujours avant d’agir (bloquer, autoriser, facturer). Un journal peut contenir des IP usurpées ; une géolocalisation d’IP est plus fiable qu’une simple extraction.
+
+</details>
+
+## Astuces
+
+- Triez par valeur numérique pour repérer les sous-réseaux (beaucoup d’adresses d’une même plage).
+- Contre les abus et la fraude, ajoutez une géolocalisation et une base de menaces ; une IP seule en dit peu.
+- Réglez le filtre de portée sur « Publiques » pour un journal de trafic externe : vous ne voyez que les vraies sources sur Internet.
+- Pour trouver les adresses les plus actives, désactivez « Supprimer les doublons », téléchargez le CSV et comptez les répétitions dans un tableur.
+- Prudence avant d’ajouter une IP à une liste de blocage : une erreur bloque des utilisateurs légitimes derrière un NAT ou un proxy partagé.
+
+## Essayer maintenant
+
+Ouvrez Extracteur d’adresses IP sur <strong>[https://ztools.zaions.com/fr/ip-address-extractor](https://ztools.zaions.com/fr/ip-address-extractor)</strong> pour utiliser l’outil.
+
+[Ouvrir l’outil ↗](https://ztools.zaions.com/fr/ip-address-extractor)
+
+---
+
+<small>Dernière mise à jour : 2026-12-27 · Auteur : L’équipe ZTools · [Modifier cette page sur GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/fr/docusaurus-plugin-content-docs/current/tools/extractor/ip-address-extractor.mdx)</small>

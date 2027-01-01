@@ -1,0 +1,133 @@
+---
+id: js-to-json
+title: "JS से JSON कन्वर्टर — JS ऑब्जेक्ट से सख़्त JSON"
+description: "JS ऑब्जेक्ट (इकहरे उद्धरण, आख़िरी कॉमा, टिप्पणियाँ) को सख़्त और सही JSON में बदलें, ब्राउज़र में, तुरंत। कॉन्फ़िग सीधे अपने कोड से पेस्ट करें।"
+sidebar_label: "JavaScript से JSON कन्वर्टर"
+keywords:
+  - "js to json"
+  - "javascript to json"
+  - "js object to json"
+  - "object literal to json"
+  - "js to json converter"
+last_update:
+  date: 2026-12-26
+  author: "ZTools टीम"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# JavaScript से JSON कन्वर्टर
+
+JS से JSON कन्वर्टर JavaScript में लिखे ऑब्जेक्ट को सख़्त JSON बनाता है: कुंजियों पर दोहरे उद्धरण चिह्न लगाता है, इकहरे उद्धरण को दोहरा करता है, आख़िरी कॉमा और टिप्पणियाँ हटाता है, और ख़ास अक्षर एस्केप करता है। JS का ऑब्जेक्ट काफ़ी छूट देता है, JSON के नियम कड़े हैं। कंसोल के आउटपुट, कोड के टुकड़ों या हाथ से लिखे कॉन्फ़िग से उठाया गया JS अक्सर JSON की तरह पढ़ा नहीं जाता। ZTools का यह कन्वर्टर बिना उद्धरण की कुंजियाँ, इकहरे उद्धरण, आख़िरी कॉमा, टिप्पणियाँ (// और /* */), undefined, NaN और Infinity (ये null बन जाते हैं), और हेक्साडेसिमल, बाइनरी और अंडरस्कोर वाली संख्याएँ सँभालता है। फ़ंक्शन, तारीख़ें और दूसरी चीज़ें, जो JSON में नहीं रखी जा सकतीं, बदलना रोक देती हैं, और गड़बड़ी की लाइन और कॉलम बताया जाता है।
+
+<ToolCTA href="https://ztools.zaions.com/js-to-json" toolName="JavaScript से JSON कन्वर्टर" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"जो मान JSON में नहीं आ सकते, उनका क्या होता है?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"undefined, NaN, Infinity और ऐरे की ख़ाली जगहें null बन जाती हैं, और नोट यह बता देता है। फ़ंक्शन, new वाले व्यंजक, वेरिएबल और ${...} वाली टेम्पलेट स्ट्रिंग पर गड़बड़ी आती है और बदलना रुक जाता है, इसलिए कुछ भी चुपचाप ग़ायब नहीं होता।\"}},{\"@type\":\"Question\",\"name\":\"क्या टिप्पणियाँ बची रहती हैं?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"नहीं — JSON के मानक में टिप्पणी है ही नहीं। टूल // और /* */ दोनों हटा देता है। \\\"टिप्पणियों वाला JSON\\\" चाहिए, तो JSONC लें (VS Code का कॉन्फ़िग इसी में है) — वह अलग फ़ॉर्मैट है।\"}},{\"@type\":\"Question\",\"name\":\"आख़िरी कॉमा?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"हटा दिए जाते हैं। JSON के मानक में इनकी इजाज़त नहीं है; JS में है।\"}},{\"@type\":\"Question\",\"name\":\"BigInt / Date / regex?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"नहीं लिए जाते। 10n, new Date() और /regex/, हर एक पर जगह के साथ गड़बड़ी बताई जाती है। इन्हें वैसे लिखें जैसे सहेजना है, जैसे तारीख़ ISO 8601 स्ट्रिंग में और BigInt उद्धरण चिह्नों में।\"}},{\"@type\":\"Question\",\"name\":\"क्या JSON → JS → JSON वापस वही बनता है?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"हाँ, सादे ऑब्जेक्ट में। JSON से JavaScript कन्वर्टर const data = और सेमीकोलन जोड़ता है, इसलिए उसका नतीजा यहाँ वापस पेस्ट करते समय इन्हें छोड़ दें।\"}},{\"@type\":\"Question\",\"name\":\"क्या JSON5 चलता है?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"ज़्यादातर JSON5 चलता है, क्योंकि उसके ढीले नियम यही हैं: टिप्पणियाँ, आख़िरी कॉमा, इकहरे उद्धरण, बिना उद्धरण की कुंजियाँ, hex संख्याएँ। आउटपुट हमेशा सख़्त JSON होता है।\"}}]}"}</script>
+</head>
+
+## कहाँ काम आता है
+
+### कंसोल का आउटपुट → API का पेलोड
+
+कंसोल से ऑब्जेक्ट कॉपी किया है और उसे curl से JSON में भेजना है। यहाँ पेस्ट करें और सख़्त रूप कॉपी करें।
+
+### हाथ से लिखे कॉन्फ़िग से JSON
+
+जल्दी में `\{name: "x", value: 42, // important\}` लिख दिया; अब किसी टूल को सख़्त JSON चाहिए।
+
+### JS कॉन्फ़िग से JSON पर जाना
+
+ऑब्जेक्ट export करने वाली `config.js` → `config.json`। सिर्फ़ `\{` से `\}` तक का हिस्सा पेस्ट करें; `export default` और आख़िरी सेमीकोलन छोड़ दें।
+
+### टेस्ट फ़िक्स्चर
+
+JS के टेस्ट में ऑब्जेक्ट सीधे लिखे होते हैं; दूसरी भाषाओं और बाहरी टूल को JSON चाहिए। फ़िक्स्चर बदलें और converted.json के रूप में डाउनलोड करें।
+
+## यह कैसे काम करता है
+
+1. <strong>JS ऑब्जेक्ट पेस्ट करें</strong> — ऑब्जेक्ट `\{...\}` या ऐरे `[...]`। आगे का `const x =` और अंत का सेमीकोलन छोड़ दें।
+2. <strong>बदलें</strong> — लिखते-लिखते पढ़ता है और नतीजा सख़्त JSON में लिखता है।
+3. <strong>फ़ॉर्मैट के विकल्प</strong> — उन्नत सेटिंग में: 2 स्पेस, 4 स्पेस या टैब, मिनिफ़ाई किया हुआ, और हर स्तर पर कुंजियाँ वर्णक्रम में।
+4. <strong>नोट पढ़ें</strong> — गड़बड़ी का संदेश लाइन और कॉलम बताता है। आउटपुट के नीचे का नोट बताता है कि क्या-क्या null बना।
+5. <strong>कॉपी या डाउनलोड करें</strong> — क्लिपबोर्ड, या converted.json नाम की फ़ाइल।
+
+## उदाहरण
+
+<p><strong>इनपुट:</strong> <bdi lang="en" dir="ltr" translate="no">{"`{name: 'Alice', age: 30, // age in years\\n active: true,}`"}</bdi></p>
+
+<p><strong>आउटपुट:</strong> <bdi lang="en" dir="ltr" translate="no">{"`{\"name\":\"Alice\",\"age\":30,\"active\":true}` — keys quoted, comments removed, trailing comma stripped (shown minified)."}</bdi></p>
+
+---
+
+<p><strong>इनपुट:</strong> <bdi lang="en" dir="ltr" translate="no">{"`{ undefined: undefined, fn: () => {} }`"}</bdi></p>
+
+<p><strong>आउटपुट:</strong> <bdi lang="en" dir="ltr" translate="no">{"Error at line 1, column 29: a function has no JSON form. Take `fn` out and you get `{\"undefined\": null}`."}</bdi></p>
+
+---
+
+<p><strong>इनपुट:</strong> <bdi lang="en" dir="ltr" translate="no">{"`{ color: 0xff, big: 1_000, rate: NaN }`"}</bdi></p>
+
+<p><strong>आउटपुट:</strong> <bdi lang="en" dir="ltr" translate="no">{"`{ \"color\": 255, \"big\": 1000, \"rate\": null }`, with a note that NaN became null."}</bdi></p>
+
+## अक्सर पूछे जाने वाले सवाल
+
+<details>
+<summary><strong>जो मान JSON में नहीं आ सकते, उनका क्या होता है?</strong></summary>
+
+`undefined`, `NaN`, `Infinity` और ऐरे की ख़ाली जगहें null बन जाती हैं, और नोट यह बता देता है। फ़ंक्शन, `new` वाले व्यंजक, वेरिएबल और `$\{...\}` वाली टेम्पलेट स्ट्रिंग पर गड़बड़ी आती है और बदलना रुक जाता है, इसलिए कुछ भी चुपचाप ग़ायब नहीं होता।
+
+</details>
+
+<details>
+<summary><strong>क्या टिप्पणियाँ बची रहती हैं?</strong></summary>
+
+नहीं — JSON के मानक में टिप्पणी है ही नहीं। टूल // और /* */ दोनों हटा देता है। "टिप्पणियों वाला JSON" चाहिए, तो JSONC लें (VS Code का कॉन्फ़िग इसी में है) — वह अलग फ़ॉर्मैट है।
+
+</details>
+
+<details>
+<summary><strong>आख़िरी कॉमा?</strong></summary>
+
+हटा दिए जाते हैं। JSON के मानक में इनकी इजाज़त नहीं है; JS में है।
+
+</details>
+
+<details>
+<summary><strong>BigInt / Date / regex?</strong></summary>
+
+नहीं लिए जाते। `10n`, `new Date()` और `/regex/`, हर एक पर जगह के साथ गड़बड़ी बताई जाती है। इन्हें वैसे लिखें जैसे सहेजना है, जैसे तारीख़ ISO 8601 स्ट्रिंग में और BigInt उद्धरण चिह्नों में।
+
+</details>
+
+<details>
+<summary><strong>क्या JSON → JS → JSON वापस वही बनता है?</strong></summary>
+
+हाँ, सादे ऑब्जेक्ट में। JSON से JavaScript कन्वर्टर `const data =` और सेमीकोलन जोड़ता है, इसलिए उसका नतीजा यहाँ वापस पेस्ट करते समय इन्हें छोड़ दें।
+
+</details>
+
+<details>
+<summary><strong>क्या JSON5 चलता है?</strong></summary>
+
+ज़्यादातर JSON5 चलता है, क्योंकि उसके ढीले नियम यही हैं: टिप्पणियाँ, आख़िरी कॉमा, इकहरे उद्धरण, बिना उद्धरण की कुंजियाँ, hex संख्याएँ। आउटपुट हमेशा सख़्त JSON होता है।
+
+</details>
+
+## सुझाव
+
+- सख़्त JSON: सिर्फ़ दोहरे उद्धरण, कोई टिप्पणी नहीं, कोई आख़िरी कॉमा नहीं, कोई फ़ंक्शन नहीं, कोई undefined नहीं।
+- जिस कॉन्फ़िग में टिप्पणियाँ चाहिए, उसके लिए JSON नहीं, JSONC (टिप्पणियों वाला JSON) या YAML लें।
+- जो JSON लोग हाथ से बदलते हैं, उसे हमेशा सँवारकर रखें; नेटवर्क पर भेजने या जगह बचाने के लिए मिनिफ़ाई करें।
+- दो ऑब्जेक्ट का diff देखने से पहले "कुंजियाँ क्रम में लगाएँ" चालू करें, ताकि सिर्फ़ असली फ़र्क़ दिखे।
+- तारीख़ों के लिए ISO 8601 स्ट्रिंग रखें — हर भाषा इन्हें पढ़ लेती है।
+
+## अभी आज़माएँ
+
+टूल इस्तेमाल करने के लिए "JavaScript से JSON कन्वर्टर" को <strong>[https://ztools.zaions.com/hi/js-to-json](https://ztools.zaions.com/hi/js-to-json)</strong> पर खोलें।
+
+[टूल खोलें ↗](https://ztools.zaions.com/hi/js-to-json)
+
+---
+
+<small>पिछला अपडेट: 2026-12-26 · लेखक: ZTools टीम · [इस पेज को GitHub पर बदलें](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/hi/docusaurus-plugin-content-docs/current/tools/conversion/js-to-json.mdx)</small>

@@ -1,0 +1,135 @@
+---
+id: quoted-printable-encoder
+title: "Quoted-Printable एनकोडर/डिकोडर — ईमेल के लिए सुरक्षित MIME"
+description: "quoted-printable (RFC 2045) एनकोड/डिकोड करें। ईमेल का कच्चा सोर्स पढ़ें, मात्राओं वाले अक्षर वापस और बनावटी लाइन ब्रेक हटे हुए। हमेशा UTF-8।"
+sidebar_label: "Quoted-Printable एनकोडर"
+keywords:
+  - "quoted printable encoder"
+  - "qp encoder"
+  - "qp decoder"
+  - "mime encoding"
+  - "rfc 2045"
+  - "email encoding"
+  - "free quoted printable tool"
+last_update:
+  date: 2026-12-26
+  author: "ZTools टीम"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# Quoted-Printable एनकोडर
+
+Quoted-printable (QP) MIME की एनकोडिंग है (RFC 2045), जो 8-bit डेटा को सिर्फ़ छपने वाले ASCII अक्षरों में लिखती है। ईमेल के रास्ते में कुछ सिस्टम अब भी 8-bit सामग्री ठीक से नहीं सँभालते, इसलिए इसकी ज़रूरत पड़ती है: ख़ास और न छपने वाले बाइट `=NN` बन जाते हैं (NN यानी बाइट का hex मान) और लंबी लाइनें टूट जाती हैं। ZTools का Quoted-Printable एनकोडर एनकोड और डिकोड, दोनों करता है। वह लाइन तोड़ने के नियम मानता है (लाइनें ≤ 76 अक्षर, आगे जारी रहने का निशान `=`) और UTF-8 के कई बाइट वाले अक्षर सही रखता है। ईमेल का कच्चा सोर्स देखना हो या ईमेल के लिए सुरक्षित सामग्री बनानी हो, दोनों में यही चाहिए।
+
+<ToolCTA href="https://ztools.zaions.com/tools/quoted-printable-encoder" toolName="Quoted-Printable एनकोडर" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"QP और base64 में क्या फ़र्क़ है?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"किसी भी तरह के बाइनरी के लिए base64 ज़्यादा सुरक्षित है, पर आकार 33% बढ़ता है और पढ़ने में नहीं आता। जहाँ ज़्यादातर ASCII हो और कहीं-कहीं दूसरे अक्षर, वहाँ QP हल्का पड़ता है (सिर्फ़ ख़ास बाइट बढ़ते हैं), और सामग्री का बड़ा हिस्सा सीधे पढ़ा जा सकता है।\"}},{\"@type\":\"Question\",\"name\":\"\\\"soft line break\\\" क्या है?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"=\\\\r\\\\n (CRLF में) या =\\\\n (LF में) पर ख़त्म होने वाली लाइन। डिकोडर इन्हें हटाकर एक लंबी लाइन बना देता है। इससे सामग्री को छेड़े बिना लाइन 76 अक्षरों में रहती है।\"}},{\"@type\":\"Question\",\"name\":\"क्या \\\"=\\\" को \\\"=3D\\\" लिखना चाहिए?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"हाँ, हमेशा। एनकोडर यह ख़ुद कर देता है।\"}},{\"@type\":\"Question\",\"name\":\"ख़ाली जगह का क्या?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"लाइन के अंत के स्पेस और टैब एनकोड होने चाहिए (=20 / =09), क्योंकि ईमेल आगे बढ़ाने वाले सर्वर कभी-कभी अंत की ख़ाली जगह हटा देते हैं। एनकोडर हर लाइन पर यह करता है।\"}},{\"@type\":\"Question\",\"name\":\"क्या UTF-8 सही रहता है?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"हाँ — UTF-8 के कई बाइट वाले अक्षर एक-एक बाइट करके एनकोड होते हैं (जैसे é = 0xC3 0xA9 → =C3=A9)।\"}},{\"@type\":\"Question\",\"name\":\"ईमेल डिकोड करने पर ग़लती क्यों आती है?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"या तो = के बाद hex के दो अंक या लाइन ब्रेक की जगह कुछ और है, और संदेश उसकी जगह बताता है, या बाइट UTF-8 नहीं हैं। charset ISO-8859-1 वाले पुराने ईमेल में é को =E9 लिखा जाता है, जो अकेले सही UTF-8 नहीं है।\"}}]}"}</script>
+</head>
+
+## कहाँ काम आता है
+
+### ईमेल का कच्चा सोर्स पढ़ना
+
+ईमेल ऐप "Content-Transfer-Encoding: quoted-printable" दिखाता है और टेक्स्ट में जगह-जगह =E2=82=AC बिखरा है। मूल Unicode संदेश पढ़ने के लिए डिकोड करें।
+
+### प्रोग्राम से ईमेल बनाना
+
+ईमेल भेजने की अपनी स्क्रिप्ट को ASCII से बाहर की सामग्री QP में देनी होती है। MIME संदेश जोड़ने से पहले उसका टेक्स्ट एनकोड करें।
+
+### ईमेल में बिगड़े हुए अक्षर
+
+पहुँचे हुए ईमेल में मात्राओं वाले अक्षर बिगड़े हैं। कच्चा टेक्स्ट यहाँ डिकोड करें: ठीक पढ़ा जाए, तो एनकोडिंग सही थी और charset ग़लत लिखा गया; UTF-8 की ग़लती आए, तो ईमेल किसी और charset में भेजा गया था।
+
+### ईमेल की फ़ोरेंसिक जाँच
+
+जाँच करने वाले कच्ची `.eml` फ़ाइलें पढ़ते हैं। QP डिकोड करने पर सामग्री पढ़ने लायक हो जाती है।
+
+## यह कैसे काम करता है
+
+1. <strong>तरीक़ा चुनें</strong> — एनकोड (सादा टेक्स्ट → QP) या डिकोड (QP → सादा टेक्स्ट)।
+2. <strong>सामग्री पेस्ट करें</strong> — एनकोड के लिए आम टेक्स्ट, या डिकोड के लिए ईमेल का quoted-printable हिस्सा। अक्षरों की एनकोडिंग हमेशा UTF-8 है।
+3. <strong>नतीजा पढ़ें</strong> — एनकोड: बाइट 33–60 और 62–126 वैसे ही रहते हैं, और लाइन के अंदर के स्पेस भी; बाकी `=NN` बन जाते हैं। लाइनें 76 अक्षरों पर `=` से टूटती हैं। डिकोड: इसका उलटा, जिसमें टूटी हुई लाइनें फिर जुड़ जाती हैं।
+4. <strong>लाइन टूटने का नियम बदलें</strong> — उन्नत सेटिंग में 76, 72 या 64 अक्षरों की लाइनें हैं या लाइन बिल्कुल न तोड़ना, और एक स्विच जो हर स्पेस और टैब एनकोड करता है।
+5. <strong>कॉपी या डाउनलोड करें</strong> — नतीजा कॉपी करें या .txt फ़ाइल में सहेजें। अदला-बदली वाला तीर उसे वापस इनपुट में लाता है, ताकि जाँच हो सके।
+
+## उदाहरण
+
+<p><strong>इनपुट:</strong> <bdi lang="en" dir="ltr" translate="no">{"Hello, world! → encode"}</bdi></p>
+
+<p><strong>आउटपुट:</strong> <bdi lang="en" dir="ltr" translate="no">{"Hello, world! (no special chars; passes through)"}</bdi></p>
+
+---
+
+<p><strong>इनपुट:</strong> <bdi lang="en" dir="ltr" translate="no">{"café → encode (UTF-8)"}</bdi></p>
+
+<p><strong>आउटपुट:</strong> <bdi lang="en" dir="ltr" translate="no">{"caf=C3=A9"}</bdi></p>
+
+---
+
+<p><strong>इनपुट:</strong> <bdi lang="en" dir="ltr" translate="no">{"caf=C3=A9 → decode"}</bdi></p>
+
+<p><strong>आउटपुट:</strong> <bdi lang="en" dir="ltr" translate="no">{"café"}</bdi></p>
+
+## अक्सर पूछे जाने वाले सवाल
+
+<details>
+<summary><strong>QP और base64 में क्या फ़र्क़ है?</strong></summary>
+
+किसी भी तरह के बाइनरी के लिए base64 ज़्यादा सुरक्षित है, पर आकार 33% बढ़ता है और पढ़ने में नहीं आता। जहाँ ज़्यादातर ASCII हो और कहीं-कहीं दूसरे अक्षर, वहाँ QP हल्का पड़ता है (सिर्फ़ ख़ास बाइट बढ़ते हैं), और सामग्री का बड़ा हिस्सा सीधे पढ़ा जा सकता है।
+
+</details>
+
+<details>
+<summary><strong>"soft line break" क्या है?</strong></summary>
+
+`=\\r\\n` (CRLF में) या `=\\n` (LF में) पर ख़त्म होने वाली लाइन। डिकोडर इन्हें हटाकर एक लंबी लाइन बना देता है। इससे सामग्री को छेड़े बिना लाइन 76 अक्षरों में रहती है।
+
+</details>
+
+<details>
+<summary><strong>क्या "=" को "=3D" लिखना चाहिए?</strong></summary>
+
+हाँ, हमेशा। एनकोडर यह ख़ुद कर देता है।
+
+</details>
+
+<details>
+<summary><strong>ख़ाली जगह का क्या?</strong></summary>
+
+लाइन के अंत के स्पेस और टैब एनकोड होने चाहिए (=20 / =09), क्योंकि ईमेल आगे बढ़ाने वाले सर्वर कभी-कभी अंत की ख़ाली जगह हटा देते हैं। एनकोडर हर लाइन पर यह करता है।
+
+</details>
+
+<details>
+<summary><strong>क्या UTF-8 सही रहता है?</strong></summary>
+
+हाँ — UTF-8 के कई बाइट वाले अक्षर एक-एक बाइट करके एनकोड होते हैं (जैसे `é` = 0xC3 0xA9 → `=C3=A9`)।
+
+</details>
+
+<details>
+<summary><strong>ईमेल डिकोड करने पर ग़लती क्यों आती है?</strong></summary>
+
+या तो = के बाद hex के दो अंक या लाइन ब्रेक की जगह कुछ और है, और संदेश उसकी जगह बताता है, या बाइट UTF-8 नहीं हैं। charset ISO-8859-1 वाले पुराने ईमेल में é को =E9 लिखा जाता है, जो अकेले सही UTF-8 नहीं है।
+
+</details>
+
+## सुझाव
+
+- प्रोग्राम से ईमेल भेजना हो, तो QP हाथ से न बनाएँ, अपनी भाषा की MIME लाइब्रेरी लें।
+- ईमेल के बिगड़े अक्षर ठीक करते समय पहले QP डिकोड करें, फिर charset जाँचें — क्रम मायने रखता है।
+- कच्चा सोर्स लाइन ब्रेक समेत कॉपी करें। डिकोडर Windows, Unix और पुराने Mac के लाइन ब्रेक लेता है, और टूटी लाइन के निशान के बाद आए स्पेस भी।
+- एनकोड करने के बाद वापस डिकोड करके देख लें कि कुछ खोया नहीं।
+- बाइनरी के लिए base64 बेहतर है — quoted-printable उस टेक्स्ट पर जँचता है जिसमें ज़्यादातर सादे अक्षर हों।
+
+## अभी आज़माएँ
+
+टूल इस्तेमाल करने के लिए "Quoted-Printable एनकोडर" को <strong>[https://ztools.zaions.com/hi/tools/quoted-printable-encoder](https://ztools.zaions.com/hi/tools/quoted-printable-encoder)</strong> पर खोलें।
+
+[टूल खोलें ↗](https://ztools.zaions.com/hi/tools/quoted-printable-encoder)
+
+---
+
+<small>पिछला अपडेट: 2026-12-26 · लेखक: ZTools टीम · [इस पेज को GitHub पर बदलें](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/hi/docusaurus-plugin-content-docs/current/tools/encoding/quoted-printable-encoder.mdx)</small>

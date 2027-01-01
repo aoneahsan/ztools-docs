@@ -1,0 +1,133 @@
+---
+id: csv-parser
+title: "CSV パーサー — CSV を表、JSON、配列として読む（無料）"
+description: "貼り付けた CSV を、表、JSON オブジェクト、配列に変換します。区切り文字の指定、見出し行、引用符付きフィールドに対応し、エラーも一覧表示。カンマ、タブ、セミコロン、パイプを見分けます。"
+sidebar_label: "CSV パーサー"
+keywords:
+  - "csv parser"
+  - "csv viewer"
+  - "parse csv online"
+  - "csv to table"
+  - "csv reader"
+  - "csv inspector"
+  - "free csv tool"
+last_update:
+  date: 2026-12-26
+  author: "ZTools チーム"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# CSV パーサー
+
+CSV パーサーは、カンマ区切りの値を読み取って行と列に変え、現実の CSV にありがちな問題（別の区切り文字、カンマを含む引用符付きフィールド、エスケープされた引用符、列が足りない行や多すぎる行）に対処します。ZTools の「CSV パーサー」は、貼り付けたテキストをブラウザー内で処理します。区切り文字（カンマ、タブ、セミコロン、パイプ）を自動で検出し、最初の行を見出しとして使い、幅の合わない行を数え、結果を表、JSON オブジェクト、または単純な配列で表示します。そのままコピーするか、JSON としてダウンロードできます。
+
+<ToolCTA href="https://ztools.zaions.com/csv-parser" toolName="CSV パーサー" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"フィールドが間違って分かれるのはなぜですか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"最も多いのは、フィールドに区切り文字が含まれているのに引用符で囲まれていない、または改行が含まれている場合です。RFC-4180 の CSV では、区切り文字、改行、引用符を含むフィールドを二重引用符で囲む必要があります。元のファイルがこの規則に従っているかを確かめてください。\"}},{\"@type\":\"Question\",\"name\":\"引用符付きフィールドの中の引用符は、どう扱われますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"RFC 4180 では、引用符付きフィールドの中の二重引用符そのものは、二重引用符 2 つで表します（\\\"\\\" → \\\"）。パーサーはこれに対応しています。元のデータがバックスラッシュのエスケープ（\\\\\\\"）を使っている場合は標準ではないため、正しく読み取れないことがあります。\"}},{\"@type\":\"Question\",\"name\":\"何百万行ものファイルを扱えますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"行数の上限はありませんが、すべてをブラウザーのメモリに置くので、とても大きなファイルでは遅くなります。速さを保つため、ページに表示するのは最初の 300 行だけです。何百万行ものファイルには、ストリーミング型のパーサーか、データベースの取り込みツールを使ってください。\"}},{\"@type\":\"Question\",\"name\":\"CSV が標準的でない区切り文字を使っている場合は？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"自動検出の代わりに、カンマ、タブ、セミコロン、パイプを選ぶか、「カスタム」で区切り文字を入力してください。1 文字の区切り文字ならきちんと扱えます。複数の文字の区切りは、先に置き換えておく必要があります。\"}},{\"@type\":\"Question\",\"name\":\"BOM（バイト順マーク）に対応していますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"はい。テキストの先頭にある UTF-8 の BOM は取り除きます。取り除かないと、最初の列名の中に見えない文字が残ってしまいます。\"}}]}"}</script>
+</head>
+
+## 使いどころ
+
+### Excel を開かずに CSV をざっと見る
+
+書き出したデータを貼り付けると、列、行数、最初の 300 行が表で表示されます。表計算ソフトを開く必要はなく、取り込むときに書式が変わることもありません。どの値も、テキストとしてそのまま残ります。
+
+### データベースに取り込む前に CSV を確かめる
+
+行数、列数、見出しの名前を確かめ、「列数の不ぞろい」のバッジを見ましょう。「取引先の CSV で、一部の行に列が 1 つ足りない」ことに、取り込みが途中で失敗する前に気付けます。
+
+### 珍しい区切り文字の CSV を調べる
+
+ヨーロッパでは小数点にカンマを使うので、書き出しデータの区切りはセミコロンが多くなります。CSV という名前なのに、タブを使うファイルもあります。パーサーはどちらも見分け、それ以外なら自分で文字を入力できます。
+
+### 自分のコードで生成した CSV を抜き取りで確かめる
+
+CSV を生成する関数を書いたら、出力の一部を貼り付けて、きちんと読み取れるかを見ましょう。エスケープされていない引用符や足りないフィールドが、利用者の目に触れる前にここで見つかります。
+
+## 仕組み
+
+1. <strong>CSV を貼り付ける</strong>：区切り文字はテキストから検出されます。検出が外れたら、カンマ、タブ、セミコロン、パイプ、または自分で決めた文字を選んでください。
+2. <strong>見出しがあるかどうかを決める</strong>：初期設定では、最初の行を見出しとして扱います。見出しのない CSV ならオフにすると、列の名前は Column 1、Column 2… になります。
+3. <strong>パーサーが引用符とエスケープを処理する</strong>：引用符付きフィールドには、RFC 4180 のとおり、区切り文字、改行、エスケープされた引用符（引用符付きフィールドの中の ""）を含められます。引用符の文字は、単一引用符やバッククォートにも変えられます。
+4. <strong>「表」「JSON」「配列」から選ぶ</strong>：「表」は行と列、「JSON」は 1 行につき 1 つのオブジェクト、「配列」は 1 行につき 1 つの配列を表示します。ページに表示するのは最初の 300 行で、「JSON をコピー」と「ダウンロード」にはすべての行が入ります。
+5. <strong>バッジを確かめる</strong>：行数と列数、見つかった区切り文字、幅の合わない行の数（「列数の不ぞろい」）、閉じていない引用符など、読み取りで見つかった問題の数が表示されます。
+
+## 例
+
+<strong>入力：</strong>
+
+<pre className="typedSample" lang="en" dir="ltr" translate="no">{"name,age\nAlice,30\nBob,25"}</pre>
+
+<p><strong>出力：</strong> <bdi lang="en" dir="ltr" translate="no">{"2 rows, 2 columns, comma. As JSON: [{\"name\":\"Alice\",\"age\":\"30\"},{\"name\":\"Bob\",\"age\":\"25\"}]"}</bdi></p>
+
+---
+
+<strong>入力：</strong>
+
+<pre className="typedSample" lang="en" dir="ltr" translate="no">{"name;city\n\"Smith, John\";\"Paris\""}</pre>
+
+<p><strong>出力：</strong> <bdi lang="en" dir="ltr" translate="no">{"Semicolon-delimited, quoted fields containing commas handled correctly. Parsed as: name=Smith, John | city=Paris."}</bdi></p>
+
+---
+
+<strong>入力：</strong>
+
+<pre className="typedSample" lang="en" dir="ltr" translate="no">{"a,b,c\n1,2\n3,4,5"}</pre>
+
+<p><strong>出力：</strong> <bdi lang="en" dir="ltr" translate="no">{"2 rows, 3 columns, 1 ragged: the row \"1,2\" has two values where the header has three."}</bdi></p>
+
+## よくある質問
+
+<details>
+<summary><strong>フィールドが間違って分かれるのはなぜですか？</strong></summary>
+
+最も多いのは、フィールドに区切り文字が含まれているのに引用符で囲まれていない、または改行が含まれている場合です。RFC-4180 の CSV では、区切り文字、改行、引用符を含むフィールドを二重引用符で囲む必要があります。元のファイルがこの規則に従っているかを確かめてください。
+
+</details>
+
+<details>
+<summary><strong>引用符付きフィールドの中の引用符は、どう扱われますか？</strong></summary>
+
+RFC 4180 では、引用符付きフィールドの中の二重引用符そのものは、二重引用符 2 つで表します（"" → "）。パーサーはこれに対応しています。元のデータがバックスラッシュのエスケープ（\\"）を使っている場合は標準ではないため、正しく読み取れないことがあります。
+
+</details>
+
+<details>
+<summary><strong>何百万行ものファイルを扱えますか？</strong></summary>
+
+行数の上限はありませんが、すべてをブラウザーのメモリに置くので、とても大きなファイルでは遅くなります。速さを保つため、ページに表示するのは最初の 300 行だけです。何百万行ものファイルには、ストリーミング型のパーサーか、データベースの取り込みツールを使ってください。
+
+</details>
+
+<details>
+<summary><strong>CSV が標準的でない区切り文字を使っている場合は？</strong></summary>
+
+自動検出の代わりに、カンマ、タブ、セミコロン、パイプを選ぶか、「カスタム」で区切り文字を入力してください。1 文字の区切り文字ならきちんと扱えます。複数の文字の区切りは、先に置き換えておく必要があります。
+
+</details>
+
+<details>
+<summary><strong>BOM（バイト順マーク）に対応していますか？</strong></summary>
+
+はい。テキストの先頭にある UTF-8 の BOM は取り除きます。取り除かないと、最初の列名の中に見えない文字が残ってしまいます。
+
+</details>
+
+## ヒント
+
+- 区切り文字、改行、二重引用符を含む可能性のあるフィールドは、必ず引用符で囲みましょう。これを省いて生成した CSV は、パーサーで正しく読めません。
+- ヨーロッパのデータでは、カンマよりセミコロンを想定しましょう。検出した区切り文字はバッジに表示されるので、ひと目で確かめられます。
+- CSV を生成するときは、受け取る側が特に求めていない限り、BOM なしの UTF-8 を使いましょう（Excel の利用者の中には BOM が必要な人もいます）。
+- 読み取った表がおかしいときは、最初の 5 行だけを貼り付けてみましょう。たいてい、少しのデータでも問題が見えます。
+
+## 今すぐ試す
+
+<strong>[https://ztools.zaions.com/ja/csv-parser](https://ztools.zaions.com/ja/csv-parser)</strong>でCSV パーサーを開いて使います。
+
+[ツールを開く ↗](https://ztools.zaions.com/ja/csv-parser)
+
+---
+
+<small>最終更新：2026-12-26 · 執筆：ZTools チーム · [このページを GitHub で編集](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/ja/docusaurus-plugin-content-docs/current/tools/data/csv-parser.mdx)</small>

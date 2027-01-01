@@ -1,0 +1,116 @@
+---
+id: hilbert-curve
+title: "Gerador de curva de Hilbert — fractal que preenche o espaço"
+description: "Gere curvas de Hilbert das ordens 1 a 7 e veja como uma linha preenche um quadrado. Defina cor e largura da linha, anime e exporte em SVG ou PNG."
+sidebar_label: "Gerador de curva de Hilbert"
+keywords:
+  - "hilbert curve generator"
+  - "space filling curve online"
+  - "hilbert fractal svg"
+  - "hilbert curve animation"
+  - "recursive curve fractal"
+last_update:
+  date: 2026-12-26
+  author: "Equipe do ZTools"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# Gerador de curva de Hilbert
+
+A curva de Hilbert é um fractal que preenche o espaço: ela leva uma linha de uma dimensão a um quadrado de duas e, repetida ao infinito, passa por todos os pontos. Cada ordem N dá uma curva que visita exatamente uma vez cada célula de uma grade de 2^N × 2^N, e os pontos próximos na linha continuam próximos no quadrado (preservação da localidade). Ela é usada no pontilhamento de imagens, em índices espaciais como a biblioteca S2 do Google e em computação gráfica, para percorrer dados aproveitando bem o cache. O Gerador de curva de Hilbert do ZTools desenha as ordens de 1 a 7 com a cor da linha, o fundo e a largura que você escolher e pode animar o caminho do começo ao fim.
+
+<ToolCTA href="https://ztools.zaions.com/hilbert-curve" toolName="Gerador de curva de Hilbert" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"Por que a localidade é preservada?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Cada passo na linha vai para a célula vizinha, então pontos próximos na linha estão sempre próximos no quadrado. O contrário vale quase sempre, mas não sempre: duas células que se tocam podem estar longe uma da outra na linha. Se você guarda os pixels de uma imagem na ordem de Hilbert, os vizinhos costumam ficar perto na memória, o que ajuda o cache.\"}},{\"@type\":\"Question\",\"name\":\"Hilbert ou Z-order (Morton)?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"As duas são curvas que preenchem o espaço. A Z-order é mais rápida de calcular (basta intercalar bits), mas a localidade é pior, com saltos longos nas divisas dos quadrantes. A de Hilbert tem localidade melhor, mas custa mais para calcular.\"}},{\"@type\":\"Question\",\"name\":\"Qual é a ordem máxima?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"7 nesta ferramenta (16.383 segmentos). Em uma área de 600 px, as linhas ficam a uns 4 px uma da outra, então ordens maiores virariam um bloco sólido.\"}},{\"@type\":\"Question\",\"name\":\"E a privacidade?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Tudo no navegador.\"}}]}"}</script>
+</head>
+
+## Casos de uso
+
+### Visualizar curvas que preenchem o espaço
+
+Para aulas de computação: como levar uma dimensão a duas sem perder a localidade? Mostre a curva de Hilbert em ordens cada vez maiores.
+
+### Explicar a indexação espacial
+
+A biblioteca S2 do Google numera as células do mapa ao longo de uma curva de Hilbert. O desenho mostra por que células com números próximos ficam próximas no mapa.
+
+### Arte generativa
+
+Uma curva de ordem alta em uma cor forte serve de pôster ou de fundo. Sortear cor sugere uma nova cor para a linha.
+
+### Ensinar recursão e indução estrutural
+
+Cada ordem é feita de 4 cópias da anterior, giradas e unidas por três linhas curtas.
+
+## Como funciona
+
+1. <strong>Escolha a ordem</strong> — De 1 (uma forma simples em U) a 7 (16.384 pontos unidos por 16.383 segmentos).
+2. <strong>Escolha o estilo</strong> — Em Configurações avançadas, defina a largura da linha (1 a 10 px), o tamanho da área, a cor da linha e o fundo, ou deixe o fundo transparente. A curva inteira tem uma cor só.
+3. <strong>Anime</strong> — Clique em Animar para ver a linha ser desenhada do primeiro ao último ponto. Um indicador de progresso mostra em que ponto ela está.
+4. <strong>Exporte</strong> — SVG com a curva em um só caminho, PNG no tamanho da área ou Copiar SVG para o código.
+
+## Exemplos
+
+<p><strong>Entrada:</strong> <bdi lang="en" dir="ltr" translate="no">{"order 1"}</bdi></p>
+
+<p><strong>Saída:</strong> <bdi lang="en" dir="ltr" translate="no">{"Simple U: 4 cells visited."}</bdi></p>
+
+---
+
+<p><strong>Entrada:</strong> <bdi lang="en" dir="ltr" translate="no">{"order 4"}</bdi></p>
+
+<p><strong>Saída:</strong> <bdi lang="en" dir="ltr" translate="no">{"256 cells joined by 255 segments. This is what the page opens with."}</bdi></p>
+
+---
+
+<p><strong>Entrada:</strong> <bdi lang="en" dir="ltr" translate="no">{"order 6, press Animate"}</bdi></p>
+
+<p><strong>Saída:</strong> <bdi lang="en" dir="ltr" translate="no">{"4,096 cells filled in about two and a half seconds, so you can follow which part of the square comes first and which comes last."}</bdi></p>
+
+## Perguntas frequentes
+
+<details>
+<summary><strong>Por que a localidade é preservada?</strong></summary>
+
+Cada passo na linha vai para a célula vizinha, então pontos próximos na linha estão sempre próximos no quadrado. O contrário vale quase sempre, mas não sempre: duas células que se tocam podem estar longe uma da outra na linha. Se você guarda os pixels de uma imagem na ordem de Hilbert, os vizinhos costumam ficar perto na memória, o que ajuda o cache.
+
+</details>
+
+<details>
+<summary><strong>Hilbert ou Z-order (Morton)?</strong></summary>
+
+As duas são curvas que preenchem o espaço. A Z-order é mais rápida de calcular (basta intercalar bits), mas a localidade é pior, com saltos longos nas divisas dos quadrantes. A de Hilbert tem localidade melhor, mas custa mais para calcular.
+
+</details>
+
+<details>
+<summary><strong>Qual é a ordem máxima?</strong></summary>
+
+7 nesta ferramenta (16.383 segmentos). Em uma área de 600 px, as linhas ficam a uns 4 px uma da outra, então ordens maiores virariam um bloco sólido.
+
+</details>
+
+<details>
+<summary><strong>E a privacidade?</strong></summary>
+
+Tudo no navegador.
+
+</details>
+
+## Dicas
+
+- Para ensinar a localidade, clique em Animar e repare: a linha preenche uma metade do quadrado antes de entrar na outra.
+- Na ordem 6 ou 7, use linha de 1 ou 2 px e a área de 1000 px. Linhas grossas se encostam.
+- Para indexação espacial de verdade, use uma biblioteca como a hilbertcurve, do Python. Esta página serve para ver como a curva funciona.
+
+## Testar agora
+
+Abra Gerador de curva de Hilbert em <strong>[https://ztools.zaions.com/pt-BR/hilbert-curve](https://ztools.zaions.com/pt-BR/hilbert-curve)</strong> para usar a ferramenta.
+
+[Abrir a ferramenta ↗](https://ztools.zaions.com/pt-BR/hilbert-curve)
+
+---
+
+<small>Última atualização: 2026-12-26 · Autoria: Equipe do ZTools · [Editar esta página no GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/pt-BR/docusaurus-plugin-content-docs/current/tools/generator/hilbert-curve.mdx)</small>

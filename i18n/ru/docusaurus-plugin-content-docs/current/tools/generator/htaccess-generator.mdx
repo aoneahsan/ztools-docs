@@ -1,0 +1,134 @@
+---
+id: htaccess-generator
+title: "Генератор .htaccess: редиректы, HTTPS, кеш, защита"
+description: "Файл .htaccess для Apache: HTTPS, www, редиректы, GZIP, кеш, заголовки безопасности, защита от хотлинка, страницы ошибок. Включите нужное и скопируйте."
+sidebar_label: "Генератор .htaccess"
+keywords:
+  - "htaccess generator"
+  - "apache redirect generator"
+  - "force https htaccess"
+  - "htaccess rules online"
+  - "apache config generator"
+last_update:
+  date: 2026-12-26
+  author: "Команда ZTools"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# Генератор .htaccess
+
+.htaccess — файл настроек Apache для отдельной папки. Он управляет редиректами, HTTPS, сроками кеша, сжатием, заголовками безопасности, защитой от хотлинка и страницами ошибок. Ошибок синтаксис не прощает: одно неверное слово, и сайт отвечает 500. В «Генераторе .htaccess» от ZTools для частых правил есть переключатели, а файл пишется, пока вы их меняете, с коротким комментарием над каждым блоком. Синтаксис — Apache 2.4. Проверить файл на вашем сервере инструмент не может, поэтому сохраните копию старого.
+
+<ToolCTA href="https://ztools.zaions.com/htaccess-generator" toolName="Генератор .htaccess" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"Подойдёт ли это для Nginx?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Нет: у Nginx совсем другой синтаксис настроек, а .htaccess есть только у Apache. Для Nginx напишите такие же правила в блоках location и server.\"}},{\"@type\":\"Question\",\"name\":\"Разрешает ли мой хостинг .htaccess?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Почти любой общий хостинг на Apache или LiteSpeed — да. Какие правила принимаются, решает настройка сервера AllowOverride, поэтому, если правило не действует, спросите у хостинга.\"}},{\"@type\":\"Question\",\"name\":\"Как вернуть всё назад, если что-то сломалось?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Верните сохранённую копию старого файла. Apache читает .htaccess при каждом запросе, так что всё заработает сразу.\"}},{\"@type\":\"Question\",\"name\":\"mod_rewrite есть всегда?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Обычно да. Правила здесь обёрнуты в проверку IfModule, поэтому на сервере без mod_rewrite они пропускаются без ошибки. Если редирект ничего не делает, спросите хостинг об этом модуле.\"}},{\"@type\":\"Question\",\"name\":\"Что с конфиденциальностью?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Да. Файл создаётся в вашем браузере, и введённое никуда не загружается. Данные для входа на хостинг не нужны.\"}}]}"}</script>
+</head>
+
+## Когда пригодится
+
+### Перевести весь сайт на HTTPS
+
+Один переключатель добавляет правило mod_rewrite, которое отправляет все адреса http на https с кодом 301. Когда HTTPS заработает всюду, сверху можно добавить HSTS.
+
+### Редирект со старого домена на новый
+
+Переносите сайт? Добавьте в файл старого редирект 301 с / на https://newdomain.com/. Остаток пути Apache сохранит, и /about откроется на newdomain.com/about.
+
+### Заголовки кеша браузера
+
+Выберите, сколько браузер может хранить HTML, CSS, JavaScript, изображения и шрифты: от 1 часа до 1 года. Те, кто возвращается, скачают меньше.
+
+### Закрыть служебные файлы
+
+«Защитить важные файлы» отказывает в запросах к .env, .htpasswd, .log, .sql и .bak. Список файлов папки выключен с самого начала.
+
+### Остановить хотлинк изображений
+
+Не дайте чужим сайтам показывать ваши картинки за счёт вашего трафика. Введите свой домен: загрузить их смогут только он и те, кто пришёл напрямую.
+
+## Как это работает
+
+1. <strong>Включите частые правила</strong> — HTTPS, GZIP, кеш браузера, без списка файлов папки, с www или без.
+2. <strong>Остальное — в дополнительных настройках</strong> — Сроки кеша для типов файлов, заголовки безопасности, защита файлов, защита от хотлинка, редиректы (301 или 302) и свои страницы для ошибок 403, 404 и 500.
+3. <strong>Скопируйте или скачайте файл</strong> — Файл перестраивается при каждом изменении, рядом видны число строк и размер. Вставьте его в свой .htaccess или скачайте новый.
+4. <strong>Проверьте до выкладки</strong> — Ошибка в .htaccess видна сразу: сайт отвечает 500. Сначала попробуйте на тестовом сайте или в отдельной папке.
+
+## Примеры
+
+<p><strong>Исходные данные:</strong> <bdi lang="en" dir="ltr" translate="no">{"Force HTTPS"}</bdi></p>
+
+<strong>Результат:</strong>
+
+<pre className="typedSample" lang="en" dir="ltr" translate="no">{"<IfModule mod_rewrite.c>\n  RewriteEngine On\n  RewriteCond %{HTTPS} off\n  RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]\n</IfModule>"}</pre>
+
+---
+
+<p><strong>Исходные данные:</strong> <bdi lang="en" dir="ltr" translate="no">{"Browser caching, CSS and JavaScript set to 1 year"}</bdi></p>
+
+<strong>Результат:</strong>
+
+<pre className="typedSample" lang="en" dir="ltr" translate="no">{"<IfModule mod_expires.c>\n  ExpiresActive On\n  ExpiresByType text/css \"access plus 31536000 seconds\"\n  ExpiresByType application/javascript \"access plus 31536000 seconds\"\n</IfModule>, with lines for HTML, images and fonts too"}</pre>
+
+---
+
+<p><strong>Исходные данные:</strong> <bdi lang="en" dir="ltr" translate="no">{"Image hotlinking blocked for example.com"}</bdi></p>
+
+<strong>Результат:</strong>
+
+<pre className="typedSample" lang="en" dir="ltr" translate="no">{"RewriteCond %{HTTP_REFERER} !^$\nRewriteCond %{HTTP_REFERER} !^https?://(www\\.)?example\\.com/ [NC]\nRewriteRule \\.(jpe?g|png|gif|webp|svg|bmp)$ - [F,NC,L]"}</pre>
+
+## Частые вопросы
+
+<details>
+<summary><strong>Подойдёт ли это для Nginx?</strong></summary>
+
+Нет: у Nginx совсем другой синтаксис настроек, а .htaccess есть только у Apache. Для Nginx напишите такие же правила в блоках location и server.
+
+</details>
+
+<details>
+<summary><strong>Разрешает ли мой хостинг .htaccess?</strong></summary>
+
+Почти любой общий хостинг на Apache или LiteSpeed — да. Какие правила принимаются, решает настройка сервера AllowOverride, поэтому, если правило не действует, спросите у хостинга.
+
+</details>
+
+<details>
+<summary><strong>Как вернуть всё назад, если что-то сломалось?</strong></summary>
+
+Верните сохранённую копию старого файла. Apache читает .htaccess при каждом запросе, так что всё заработает сразу.
+
+</details>
+
+<details>
+<summary><strong>mod_rewrite есть всегда?</strong></summary>
+
+Обычно да. Правила здесь обёрнуты в проверку IfModule, поэтому на сервере без mod_rewrite они пропускаются без ошибки. Если редирект ничего не делает, спросите хостинг об этом модуле.
+
+</details>
+
+<details>
+<summary><strong>Что с конфиденциальностью?</strong></summary>
+
+Да. Файл создаётся в вашем браузере, и введённое никуда не загружается. Данные для входа на хостинг не нужны.
+
+</details>
+
+## Советы
+
+- Сначала сохраните копию нынешнего .htaccess. WordPress держит в нём свои правила, поэтому дописывайте этот файл, а не заменяйте.
+- Навсегда переносите с кодом 301, временно — с 302. Браузеры долго помнят 301, поэтому проверяйте на 302.
+- Появилась ошибка 500? Первым делом выключите «Выключить список файлов папки». Некоторые хостинги не допускают строку Options, которая для этого нужна.
+- HSTS включайте последним. Браузеры помнят его год, для всех поддоменов, и отменить его трудно.
+
+## Попробовать сейчас
+
+Откройте «Генератор .htaccess» по адресу <strong>[https://ztools.zaions.com/ru/htaccess-generator](https://ztools.zaions.com/ru/htaccess-generator)</strong>, чтобы начать работу.
+
+[Открыть инструмент ↗](https://ztools.zaions.com/ru/htaccess-generator)
+
+---
+
+<small>Последнее обновление: 2026-12-26 · Автор: Команда ZTools · [Редактировать эту страницу на GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/ru/docusaurus-plugin-content-docs/current/tools/generator/htaccess-generator.mdx)</small>

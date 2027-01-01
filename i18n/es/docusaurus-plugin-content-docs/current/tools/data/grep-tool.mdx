@@ -1,0 +1,130 @@
+---
+id: grep-tool
+title: "Herramienta grep en línea: busca patrones y regex en texto"
+description: "Busca en cualquier texto las líneas que coinciden con una regex o un texto simple, como grep, pero en el navegador. Resalta y cuenta, sin instalar nada."
+sidebar_label: "Herramienta grep"
+keywords:
+  - "grep online"
+  - "browser grep tool"
+  - "regex search lines"
+  - "pattern match text online"
+  - "grep without terminal"
+last_update:
+  date: 2026-12-26
+  author: "El equipo de ZTools"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# Herramienta grep
+
+Grep es la herramienta clásica de Unix para buscar en texto: le das un patrón, literal o regex, y devuelve las líneas que coinciden. La Herramienta grep de ZTools lleva eso al navegador: pega un texto, escribe un patrón (un fragmento literal o una regex de JavaScript) y obtén las líneas coincidentes resaltadas, con el número de coincidencias. Es útil cuando no tienes una terminal, o cuando el texto está en tu portapapeles y no en un archivo. Puede ignorar mayúsculas, invertir la coincidencia (líneas que NO contienen el patrón), mostrar líneas de contexto (-A / -B), buscar palabras completas y numerar las líneas.
+
+<ToolCTA href="https://ztools.zaions.com/grep-tool" toolName="Herramienta grep" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"¿Es el grep de verdad o una imitación en JavaScript?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Es una versión en JavaScript de la misma idea. Las opciones habituales (-i, -v, -w, -n, -o, -A y -B) funcionan casi igual. Los patrones usan la sintaxis de regex de JavaScript, y busca en el texto que pegas, no en archivos ni carpetas.\"}},{\"@type\":\"Question\",\"name\":\"¿Regex PCRE o de JavaScript?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"De JavaScript. La búsqueda hacia atrás (look-behind) necesita un navegador moderno; los grupos con nombre funcionan. Para lo que solo tiene PCRE (patrones recursivos, condicionales), usa una herramienta de escritorio.\"}},{\"@type\":\"Question\",\"name\":\"¿Qué tamaño de texto admite?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Busca en las primeras 300,000 líneas. El cuadro del resultado muestra hasta 5,000, y Copiar y Descargar te dan todas las coincidentes. Para archivos más grandes, usa grep o ripgrep en la línea de comandos.\"}},{\"@type\":\"Question\",\"name\":\"¿Y la privacidad?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Lo que pegas nunca sale del navegador. No se sube ni se registra.\"}},{\"@type\":\"Question\",\"name\":\"¿Puede buscar en varios archivos?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Solo en un texto a la vez. Para buscar en varios archivos, usa ripgrep o la búsqueda de VS Code.\"}}]}"}</script>
+</head>
+
+## Casos de uso
+
+### Filtrar líneas de un registro pegado
+
+No tienes acceso a la shell, pero sí 5,000 líneas de registro que te pasó alguien del equipo. Busca ERROR y verás solo los fallos.
+
+### Encontrar usos en código pegado
+
+Pegaste un archivo de 1000 líneas de una sesión compartida. Busca “TODO” o el nombre de una función y lo encuentras al instante.
+
+### Filtrar filas de un CSV por patrón
+
+Necesitas las filas cuya columna de correo contiene “@gmail.com”. Buscar con una regex es más limpio que cargarlo en una hoja de cálculo.
+
+### Probar una regex
+
+Pega un texto de ejemplo, escribe el patrón y mira qué coincide. Es más rápido que ejecutar grep una y otra vez en una shell.
+
+## Cómo funciona
+
+1. <strong>Pega el texto</strong>: Pega el texto o el registro. Se busca en un máximo de 300,000 líneas, y no se sube nada.
+2. <strong>Escribe el patrón</strong>: De forma predeterminada es texto simple, así que caracteres como . y * coinciden consigo mismos. Activa “Usar regex” para una expresión regular de JavaScript. Las mayúsculas se ignoran, salvo que lo desactives.
+3. <strong>Ajusta el modo</strong>: En Configuración avanzada: invertir la coincidencia (-v), palabras completas (-w, solo con texto simple), solo el texto que coincide (-o) y líneas antes (-B) y después (-A) de cada coincidencia.
+4. <strong>Lee el resultado</strong>: Son las líneas coincidentes, con números de línea si los activas. Un cuadro debajo marca cada coincidencia en color, y el recuento aparece junto al patrón.
+
+## Ejemplos
+
+<p><strong>Entrada:</strong> <bdi lang="en" dir="ltr" translate="no">{"Pattern: ERROR; input: 1000 log lines"}</bdi></p>
+
+<p><strong>Resultado:</strong> <bdi lang="en" dir="ltr" translate="no">{"Only the lines that contain \"error\" in any case, with the count beside the pattern, for example 47 matching lines."}</bdi></p>
+
+---
+
+<p><strong>Entrada:</strong> <bdi lang="en" dir="ltr" translate="no">{"Regex: ^\\d{4}-\\d{2}-\\d{2}"}</bdi></p>
+
+<p><strong>Resultado:</strong> <bdi lang="en" dir="ltr" translate="no">{"Returns only lines starting with a YYYY-MM-DD date — useful for filtering log entries by date format."}</bdi></p>
+
+---
+
+<p><strong>Entrada:</strong> <bdi lang="en" dir="ltr" translate="no">{"Pattern DEBUG with \"Invert match (-v)\" on"}</bdi></p>
+
+<p><strong>Resultado:</strong> <bdi lang="en" dir="ltr" translate="no">{"Returns all lines that DON'T contain DEBUG — drop the noisy debug lines."}</bdi></p>
+
+---
+
+<p><strong>Entrada:</strong> <bdi lang="en" dir="ltr" translate="no">{"\"Lines before (-B)\" 2 and \"Lines after (-A)\" 2"}</bdi></p>
+
+<p><strong>Resultado:</strong> <bdi lang="en" dir="ltr" translate="no">{"Each match shows the 2 lines before and 2 lines after — better situational context for log triage."}</bdi></p>
+
+## Preguntas frecuentes
+
+<details>
+<summary><strong>¿Es el grep de verdad o una imitación en JavaScript?</strong></summary>
+
+Es una versión en JavaScript de la misma idea. Las opciones habituales (-i, -v, -w, -n, -o, -A y -B) funcionan casi igual. Los patrones usan la sintaxis de regex de JavaScript, y busca en el texto que pegas, no en archivos ni carpetas.
+
+</details>
+
+<details>
+<summary><strong>¿Regex PCRE o de JavaScript?</strong></summary>
+
+De JavaScript. La búsqueda hacia atrás (look-behind) necesita un navegador moderno; los grupos con nombre funcionan. Para lo que solo tiene PCRE (patrones recursivos, condicionales), usa una herramienta de escritorio.
+
+</details>
+
+<details>
+<summary><strong>¿Qué tamaño de texto admite?</strong></summary>
+
+Busca en las primeras 300,000 líneas. El cuadro del resultado muestra hasta 5,000, y Copiar y Descargar te dan todas las coincidentes. Para archivos más grandes, usa grep o ripgrep en la línea de comandos.
+
+</details>
+
+<details>
+<summary><strong>¿Y la privacidad?</strong></summary>
+
+Lo que pegas nunca sale del navegador. No se sube ni se registra.
+
+</details>
+
+<details>
+<summary><strong>¿Puede buscar en varios archivos?</strong></summary>
+
+Solo en un texto a la vez. Para buscar en varios archivos, usa ripgrep o la búsqueda de VS Code.
+
+</details>
+
+## Consejos
+
+- Usa palabras completas (-w) al buscar identificadores cortos: evita coincidencias dentro de palabras más largas.
+- Prueba antes la regex con unas pocas líneas de ejemplo: es mejor que pasar todo el archivo con un patrón equivocado.
+- Invertir la coincidencia (-v) es la forma más rápida de quitar el ruido (líneas DEBUG) y centrarse en lo importante (WARN/ERROR).
+- Con más de 300,000 líneas, usa ripgrep en la línea de comandos, que está hecho para archivos grandes.
+
+## Probar ahora
+
+Abre Herramienta grep en <strong>[https://ztools.zaions.com/es/grep-tool](https://ztools.zaions.com/es/grep-tool)</strong> para usar la herramienta.
+
+[Abrir la herramienta ↗](https://ztools.zaions.com/es/grep-tool)
+
+---
+
+<small>Última actualización: 2026-12-26 · Autor: El equipo de ZTools · [Editar esta página en GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/es/docusaurus-plugin-content-docs/current/tools/data/grep-tool.mdx)</small>

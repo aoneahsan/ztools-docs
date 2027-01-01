@@ -1,0 +1,129 @@
+---
+id: json-validator
+title: "Validador de JSON: revisa la sintaxis y encuentra errores por línea"
+description: "Pega tu JSON y sabrás al instante si es válido. Si no lo es, verás la línea, la columna y una marca en el error de sintaxis. En tu navegador, sin subir nada."
+sidebar_label: "Validador de JSON"
+keywords:
+  - "json validator"
+  - "validate json online"
+  - "check json syntax"
+  - "json syntax checker"
+  - "json error line number"
+  - "is my json valid"
+  - "json lint"
+  - "rfc 8259 validator"
+last_update:
+  date: 2026-12-27
+  author: "El equipo de ZTools"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# Validador de JSON
+
+Un validador de JSON comprueba si un texto es JSON bien formado y, cuando no lo es, te dice exactamente dónde y por qué falla. El Validador de JSON de ZTools lee tu texto con el `JSON.parse` nativo del navegador, así que aplica la especificación estricta (RFC 8259): sin comas finales, sin comentarios, sin comillas simples y sin claves sin comillas. Un JSON válido recibe una insignia verde, Válido. Si no lo es, ves el mensaje de error del navegador con la línea y la columna, la línea afectada con una marca bajo el carácter y una pista sencilla para los errores comunes. Funciona por completo en tu navegador y nunca sube tus datos. Un formateador de JSON hace legible un JSON válido; el validador responde la pregunta anterior: ¿este JSON es válido? Y si no, ¿qué corrijo?
+
+<ToolCTA href="https://ztools.zaions.com/json-formatter" toolName="Validador de JSON" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"¿En qué se diferencia del Formateador de JSON?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Son la misma página. Responde “¿es válido y dónde está el error?” y además embellece o minifica el JSON válido en el panel de salida, así que la validación es idéntica en los dos casos.\"}},{\"@type\":\"Question\",\"name\":\"¿Qué estándar de JSON aplica?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"La especificación estricta de JSON (RFC 8259), porque usa el JSON.parse nativo del navegador. Eso significa sin comas finales, sin comentarios, sin cadenas entre comillas simples y sin claves sin comillas: las mismas reglas que aplica un parser de JSON real en tu backend.\"}},{\"@type\":\"Question\",\"name\":\"¿Muestra dónde está el error?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Sí. Ves la línea y la columna del primer error de sintaxis y la línea afectada con una marca bajo el carácter, además de una pista para los errores comunes. Si el parser de tu navegador no da la posición, la herramienta la busca leyendo ella misma el texto, hasta 200,000 caracteres.\"}},{\"@type\":\"Question\",\"name\":\"¿Se envía mi JSON a un servidor?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"No. La validación se hace por completo en tu navegador y tu JSON no se sube, así que incluso los payloads delicados se quedan en tu equipo.\"}},{\"@type\":\"Question\",\"name\":\"¿Puede validar un JSON Schema y no solo la sintaxis?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"No, solo la sintaxis: si el texto es JSON bien formado. No comprueba un documento contra una definición de JSON Schema (tipos, campos obligatorios, patrones); esa es otra clase de validación.\"}},{\"@type\":\"Question\",\"name\":\"¿Puede con archivos JSON grandes?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"No hay un límite fijo, pero el texto entero se vuelve a leer con cada cambio, así que con archivos muy grandes todo depende de tu navegador y de la memoria. Por encima de 200,000 caracteres se omite la línea con la marca, y también la posición cuando tu navegador no la da.\"}}]}"}</script>
+</head>
+
+## Casos de uso
+
+### Encontrar el error de sintaxis en el payload de una API
+
+Cuando una API rechaza el cuerpo de tu solicitud con un vago “JSON no válido”, pégalo aquí para obtener la línea y la columna del problema. La marca y la pista convierten “está en algún lugar de este payload de 200 líneas” en “hay una coma final justo antes de la línea 47”.
+
+### Validar una configuración antes de publicarla
+
+Pega un `package.json` o cualquier configuración en JSON estricto para confirmar que se puede leer antes de hacer commit o desplegar. En los archivos que permiten comentarios, como `tsconfig.json`, se marca el primer comentario. Detectar en tu equipo un comentario perdido o una llave duplicada sale mucho más barato que una compilación fallida o un servicio que se niega a arrancar.
+
+### Revisar JSON copiado de un log o de un chat
+
+El JSON que se pega desde una terminal, una línea de log o un mensaje de chat suele llegar con comillas tipográficas o cortado a la mitad. El validador nombra el carácter en el que se detuvo, o avisa que el JSON parece incompleto, y puedes limpiarlo sin adivinar qué carácter lo rompió.
+
+### Enseñar o aprender la gramática de JSON
+
+Como aplica el RFC 8259 estricto y da una pista sencilla para comas finales, comentarios y comillas simples, el validador es una forma rápida de ver por qué se rechaza el JSON al estilo de JavaScript (comas finales, comentarios, claves sin comillas) y qué hay que cambiar.
+
+## Cómo funciona
+
+1. <strong>Pega tu JSON</strong>: La página se abre con un ejemplo pequeño; bórralo y pega tu propio texto. La validación se hace mientras escribes; no hay un botón aparte para validar.
+2. <strong>Lee el estado</strong>: Una insignia verde, Válido, significa que la entrada es JSON bien formado. Una roja, No válido, significa que hay un error de sintaxis que corregir.
+3. <strong>Ve directo al error</strong>: Si el JSON no es válido, la insignia da la línea y la columna del primer error de sintaxis, contadas desde 1, para que vayas directo a ese punto en tu archivo. Cuando el navegador informa un error sin posición, la herramienta la calcula por su cuenta.
+4. <strong>Mira la marca y la pista</strong>: La línea afectada se repite con una marca bajo el carácter exacto y una pista sencilla para las causas comunes: una coma final, un comentario, comillas simples o tipográficas, una clave sin comillas, o una llave, un corchete o unas comillas sin cerrar.
+5. <strong>Corrige y vuelve a comprobar</strong>: Corrige el texto de la entrada y la insignia se actualiza. Solo se informa el primer error, así que repite hasta que diga Válido.
+
+## Ejemplos
+
+<p><strong>Entrada:</strong> <bdi lang="en" dir="ltr" translate="no">{"{ \"name\": \"ztools\", \"tools\": 575, }"}</bdi></p>
+
+<p><strong>Resultado:</strong> <bdi lang="en" dir="ltr" translate="no">{"Invalid · line 1, col 35. The caret points at the closing brace, and the hint says to remove the extra comma before it."}</bdi></p>
+
+---
+
+<p><strong>Entrada:</strong> <bdi lang="en" dir="ltr" translate="no">{"{ \"enabled\": true, \"count\": 3 }"}</bdi></p>
+
+<p><strong>Resultado:</strong> <bdi lang="en" dir="ltr" translate="no">{"Green Valid badge, no errors."}</bdi></p>
+
+## Preguntas frecuentes
+
+<details>
+<summary><strong>¿En qué se diferencia del Formateador de JSON?</strong></summary>
+
+Son la misma página. Responde “¿es válido y dónde está el error?” y además embellece o minifica el JSON válido en el panel de salida, así que la validación es idéntica en los dos casos.
+
+</details>
+
+<details>
+<summary><strong>¿Qué estándar de JSON aplica?</strong></summary>
+
+La especificación estricta de JSON (RFC 8259), porque usa el `JSON.parse` nativo del navegador. Eso significa sin comas finales, sin comentarios, sin cadenas entre comillas simples y sin claves sin comillas: las mismas reglas que aplica un parser de JSON real en tu backend.
+
+</details>
+
+<details>
+<summary><strong>¿Muestra dónde está el error?</strong></summary>
+
+Sí. Ves la línea y la columna del primer error de sintaxis y la línea afectada con una marca bajo el carácter, además de una pista para los errores comunes. Si el parser de tu navegador no da la posición, la herramienta la busca leyendo ella misma el texto, hasta 200,000 caracteres.
+
+</details>
+
+<details>
+<summary><strong>¿Se envía mi JSON a un servidor?</strong></summary>
+
+No. La validación se hace por completo en tu navegador y tu JSON no se sube, así que incluso los payloads delicados se quedan en tu equipo.
+
+</details>
+
+<details>
+<summary><strong>¿Puede validar un JSON Schema y no solo la sintaxis?</strong></summary>
+
+No, solo la sintaxis: si el texto es JSON bien formado. No comprueba un documento contra una definición de JSON Schema (tipos, campos obligatorios, patrones); esa es otra clase de validación.
+
+</details>
+
+<details>
+<summary><strong>¿Puede con archivos JSON grandes?</strong></summary>
+
+No hay un límite fijo, pero el texto entero se vuelve a leer con cada cambio, así que con archivos muy grandes todo depende de tu navegador y de la memoria. Por encima de 200,000 caracteres se omite la línea con la marca, y también la posición cuando tu navegador no la da.
+
+</details>
+
+## Consejos
+
+- Si señala una línea que parece correcta, revisa la anterior: una coma, una llave o un corchete que falta suele notarse en el elemento siguiente.
+- Las comas finales y los comentarios `//` son motivos frecuentes por los que falla un JSON que parece válido; la pista nombra los dos.
+- Pega el JSON directamente del cuerpo de la solicitud que falla y encontrarás el carácter exacto que rechazó tu backend.
+- Cuando ya sea válido, copia la versión ordenada del panel de salida o cambia el modo a Minificar para dejarlo en una línea.
+
+## Probar ahora
+
+Abre Validador de JSON en <strong>[https://ztools.zaions.com/es/json-formatter](https://ztools.zaions.com/es/json-formatter)</strong> para usar la herramienta.
+
+[Abrir la herramienta ↗](https://ztools.zaions.com/es/json-formatter)
+
+---
+
+<small>Última actualización: 2026-12-27 · Autor: El equipo de ZTools · [Editar esta página en GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/es/docusaurus-plugin-content-docs/current/tools/data/json-validator.mdx)</small>

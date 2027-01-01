@@ -1,0 +1,131 @@
+---
+id: obfuscate-json
+title: "JSON 混淆：在线转义为 uXXXX 或压缩，免费"
+description: "让 JSON 一眼看上去难以读懂：字符变成 uXXXX 编码，文件解析后仍是同样的数据。也可以只压缩。这不是加密。"
+sidebar_label: "JSON 混淆"
+keywords:
+  - "obfuscate json"
+  - "json unicode escape"
+  - "escape json characters"
+  - "json obfuscator"
+  - "minify json"
+last_update:
+  date: 2026-12-27
+  author: "ZTools 团队"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# JSON 混淆
+
+混淆 JSON，就是让它难以阅读，但不改变内容。这个工具把键和值中的字符改写成 \\uXXXX 编码，于是“Ada”变成“\\u0041\\u0064\\u0061”。结果仍是有效的 JSON，任何解析器都能还原出同样的数据。这也意味着它保守不了任何秘密：它不是加密，也不会遮盖或移除个人数据。如果文件里有邮箱、令牌或姓名，分享前请先替换掉。ZTools JSON 混淆在浏览器中运行，有两种方法：“压缩”（没有空格和换行）和“混淆”（转义字符）。
+
+<ToolCTA href="https://ztools.zaions.com/obfuscate-json" toolName="JSON 混淆" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"这会让我的数据匿名吗？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"不会。姓名、邮箱和数字都还在，任何 JSON 解析器都能显示出来。要安全地分享文件，请先自己替换敏感的值。\"}},{\"@type\":\"Question\",\"name\":\"别人能还原混淆后的内容吗？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"能，而且只要几秒：JSON.parse 或任何 JSON 格式化工具都能还原出原来的文本。绝不要用它来隐藏密码、令牌或密钥。\"}},{\"@type\":\"Question\",\"name\":\"会影响架构验证吗？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"不会。解析后的数据完全相同，类型、格式和键名仍然匹配。\"}},{\"@type\":\"Question\",\"name\":\"能混淆数组里的值吗？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"能。字符串不论嵌套多深都会转义，包括数组和嵌套对象中的。数字、true、false 和 null 保持原样，因为 JSON 没有它们的转义形式。\"}},{\"@type\":\"Question\",\"name\":\"按隐私规定，转义后的 JSON 可以放心分享吗？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"转义在这方面不起任何作用：转义后的个人数据仍是个人数据。这个工具在你的浏览器中运行，不会上传你粘贴的内容。哪些内容可以分享，请咨询你所在组织中负责隐私的人。\"}},{\"@type\":\"Question\",\"name\":\"为什么输出比输入还大？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"每个转义字符占六个字节，而普通英文字母只占一个，所以“混淆”可能让文件变成原来的好几倍。“压缩”则会让它变小。\"}}]}"}</script>
+</head>
+
+## 适用场景
+
+### 防止测验或游戏数据被一眼看穿
+
+JSON 文件中的测验答案或关卡数据，在浏览器的开发者工具里很容易读到。转义之后就不那么显眼了，不过谁把文件解码，仍然能看到。
+
+### 通过只支持 ASCII 的系统传送 JSON
+
+旧的日志管道或配置字段会弄坏带重音的字母和表情符号。打开“仅转义非 ASCII 字符”，Zürich 就变成 Z\\u00fcrich，而普通英文仍然可读。
+
+### 把 JSON 放进网页
+
+script 标签里的 JSON，如果某个值含有 script 结束标签，页面就会出错。“脚本安全”选项把 / 写成 \\/，数据里的任何内容都不会让标签提前结束。
+
+### 减小载荷
+
+“压缩”会去掉字符串以外的所有空格和换行。结果上方的标记显示压缩前后的大小。
+
+## 工作原理
+
+1. <strong>粘贴 JSON</strong>：工具用 JSON.parse 检查。有注释、单引号或尾随逗号时会报错，并给出行和列。
+2. <strong>选择方法</strong>：“压缩”去掉空格和换行。“混淆”也会这样做，然后把引号里的字符写成 \\uXXXX 编码。
+3. <strong>设置细节</strong>：在“高级设置”中，可以让键名保持可读、只转义非 ASCII 字符、让输出脚本安全，或按 A 到 Z 对键排序。
+4. <strong>复制或下载</strong>：结果边输入边更新。可以复制，或下载为 .json 文件。
+
+## 示例
+
+<p><strong>输入：</strong> <bdi lang="en" dir="ltr" translate="no">{"{\"email\":\"a@b.co\"}, Obfuscate"}</bdi></p>
+
+<p><strong>输出：</strong> <bdi lang="en" dir="ltr" translate="no">{"{\"\\u0065\\u006d\\u0061\\u0069\\u006c\":\"\\u0061\\u0040\\u0062\\u002e\\u0063\\u006f\"}. Any JSON parser reads it back as the original."}</bdi></p>
+
+---
+
+<p><strong>输入：</strong> <bdi lang="en" dir="ltr" translate="no">{"{\"city\":\"Zürich\"}, Obfuscate with \"Escape non-ASCII only\""}</bdi></p>
+
+<p><strong>输出：</strong> <bdi lang="en" dir="ltr" translate="no">{"{\"city\":\"Z\\u00fcrich\"}. Only the ü changes."}</bdi></p>
+
+---
+
+<p><strong>输入：</strong> <bdi lang="en" dir="ltr" translate="no">{"{\"url\":\"a/b\"}, Minify with \"Script-safe\""}</bdi></p>
+
+<p><strong>输出：</strong> <bdi lang="en" dir="ltr" translate="no">{"{\"url\":\"a\\/b\"}. A parser reads it back as a/b."}</bdi></p>
+
+## 常见问题
+
+<details>
+<summary><strong>这会让我的数据匿名吗？</strong></summary>
+
+不会。姓名、邮箱和数字都还在，任何 JSON 解析器都能显示出来。要安全地分享文件，请先自己替换敏感的值。
+
+</details>
+
+<details>
+<summary><strong>别人能还原混淆后的内容吗？</strong></summary>
+
+能，而且只要几秒：JSON.parse 或任何 JSON 格式化工具都能还原出原来的文本。绝不要用它来隐藏密码、令牌或密钥。
+
+</details>
+
+<details>
+<summary><strong>会影响架构验证吗？</strong></summary>
+
+不会。解析后的数据完全相同，类型、格式和键名仍然匹配。
+
+</details>
+
+<details>
+<summary><strong>能混淆数组里的值吗？</strong></summary>
+
+能。字符串不论嵌套多深都会转义，包括数组和嵌套对象中的。数字、true、false 和 null 保持原样，因为 JSON 没有它们的转义形式。
+
+</details>
+
+<details>
+<summary><strong>按隐私规定，转义后的 JSON 可以放心分享吗？</strong></summary>
+
+转义在这方面不起任何作用：转义后的个人数据仍是个人数据。这个工具在你的浏览器中运行，不会上传你粘贴的内容。哪些内容可以分享，请咨询你所在组织中负责隐私的人。
+
+</details>
+
+<details>
+<summary><strong>为什么输出比输入还大？</strong></summary>
+
+每个转义字符占六个字节，而普通英文字母只占一个，所以“混淆”可能让文件变成原来的好几倍。“压缩”则会让它变小。
+
+</details>
+
+## 技巧
+
+- 如果还有人要按名称查找字段，请关闭“同时转义对象的键”。
+- 在当前的浏览器中，很长的 ID 数字在这里会保留每一位，但之后读取文件的 JavaScript 会把大于 9,007,199,254,740,991 的整数取整。稳妥起见，请给它们加上引号。
+- 想重新阅读混淆后的文件，把它粘贴到这里并选择“压缩”，或用 JSON 查看器打开。
+- 公开任何 JSON 之前，不论是否转义，都要检查有没有机密信息。堆栈跟踪里常有带用户名或 ID 的路径。
+
+## 立即试用
+
+前往 <strong>[https://ztools.zaions.com/zh-Hans/obfuscate-json](https://ztools.zaions.com/zh-Hans/obfuscate-json)</strong> 打开并使用“JSON 混淆”。
+
+[打开工具 ↗](https://ztools.zaions.com/zh-Hans/obfuscate-json)
+
+---
+
+<small>最近更新：2026-12-27 · 作者：ZTools 团队 · [在 GitHub 上编辑此页](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/zh-Hans/docusaurus-plugin-content-docs/current/tools/data/obfuscate-json.mdx)</small>

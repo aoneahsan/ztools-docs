@@ -1,7 +1,7 @@
 ---
 id: file-hash-calculator
 title: "File Hash Calculator — MD5, SHA-1, SHA-256, SHA-512 Free"
-description: "Calculate file hashes (MD5, SHA-1, SHA-256, SHA-512) in your browser to verify downloads and spot tampering, with no upload. Paste a published hash to compare."
+description: "Get the MD5, SHA-1, SHA-256 or SHA-512 hash of a file in your browser, with no upload. Paste a published checksum to see whether your download matches it."
 sidebar_label: "File Hash Calculator"
 keywords:
   - "file hash calculator"
@@ -11,120 +11,120 @@ keywords:
   - "file checksum"
   - "verify file hash"
 last_update:
-  date: 2026-05-06
-  author: The ZTools team
+  date: 2026-12-26
+  author: "The ZTools team"
 ---
 
 import ToolCTA from '@site/src/components/ToolCTA';
 
 # File Hash Calculator
 
-A file hash calculator produces a fixed-length cryptographic digest from a file's content — used to verify downloads (does the file match the publisher's published hash?), detect tampering, deduplicate files, and create unique fingerprints for indexing. The ZTools File Hash Calculator runs entirely in the browser using SubtleCrypto + the noble-hashes library for the algorithms Web Crypto lacks — files are read into memory, hashed locally, never uploaded. Supports MD5 (legacy, fast, broken for security), SHA-1 (legacy, deprecated), SHA-256 (modern standard), SHA-384, SHA-512. Multi-file batch with per-file hash output.
+A file hash is a fixed-length code worked out from everything inside a file. Change one bit and the code changes completely, so comparing hashes shows whether a download is exactly the file its publisher released. The ZTools File Hash Calculator reads the file in your browser and never uploads it. It supports MD5 and SHA-1 for older checksums, SHA-256, SHA-384 and SHA-512 for security, and Keccak-256 and Keccak-512, the versions Ethereum uses. It works on one file at a time.
 
 <ToolCTA href="https://ztools.zaions.com/tools/file-hash-calculator" toolName="File Hash Calculator" kind="browser" />
 
 ## Use cases
 
-### Verify ISO / installer downloads
+### Check a downloaded installer or ISO
 
-Linux distributions (Ubuntu, Debian, Fedora) publish SHA-256 hashes for ISOs. Compute and compare to verify download integrity. Catches truncated, tampered, or MITM'd downloads.
+Ubuntu, Debian and Fedora publish a SHA-256 checksum for every ISO. Compare it with your file before you install, and you catch a broken or altered download.
 
-### Software publisher hash verification
+### Check a software release
 
-Open-source projects publish SHA-256/SHA-512 hashes of releases on GitHub/sourceforge. Compute locally; if mismatch, the file is corrupted or compromised.
+Many open-source projects list SHA-256 or SHA-512 checksums next to their releases. If yours is different, delete the file and download it again.
 
-### Deduplication / inventory
+### Are two files the same?
 
-Find duplicate files in a backup or photo archive — same hash = identical content. Faster than per-byte comparison.
+Hash the first file, paste its hash into the checksum box, then choose the second file. A match means the contents are identical, whatever the names are.
 
-### Forensic / chain-of-custody
+### Prove a file hasn't changed
 
-Capture file hashes at evidence collection; later compute again to prove no tampering. Standard digital forensics practice.
+Note the hash of a contract, a log or a piece of evidence when you receive it. The same hash later shows that nothing in the file was touched.
 
 ## How it works
 
-1. **Drop file(s)** — Single or batch. Up to ~2 GB per file works in modern browsers; larger may exhaust memory.
-2. **Pick algorithm(s)** — MD5 / SHA-1 / SHA-256 (default) / SHA-384 / SHA-512. Multiple at once supported.
-3. **Compute** — File read in chunks, hashed via SubtleCrypto.digest() (or MD5 fallback). Progress shown for large files.
-4. **Compare** — Paste expected hash; tool flags match/mismatch. Hex case-insensitive.
-5. **Copy / export** — Per-file hashes shown in standard `&lt;algo&gt;: &lt;hex&gt;` format; batch export as CSV.
+1. <strong>Choose a file</strong> — Drop one file of any type on the box, or click to browse. The SHA-256 hash is worked out at once.
+2. <strong>Pick the algorithm</strong> — SHA-256 is the default. You can switch to MD5, SHA-1, SHA-384, SHA-512, Keccak-256 or Keccak-512, and the new hash is worked out straight away.
+3. <strong>Wait for a large file</strong> — A progress bar shows how much has been read, and you can cancel at any time.
+4. <strong>Compare</strong> — Paste the checksum from the download page. The tool switches to the algorithm that fits its length and tells you whether it matches.
+5. <strong>Copy or download</strong> — Copy the hash, or download a small text file with the hash and the file name, laid out the way `sha256sum` writes it.
 
 ## Examples
 
-**Input:** Ubuntu 24.04 ISO + SHA-256
+<strong>Input:</strong> A Linux ISO and the SHA-256 checksum from its download page
 
-**Output:** Computed hash matches Ubuntu's published `5e38b55d...` — download verified.
-
----
-
-**Input:** Photo archive batch + MD5
-
-**Output:** CSV listing every file + MD5; duplicates instantly visible by sorting on hash column.
+<strong>Output:</strong> "Match" in green: your copy is exactly the published file.
 
 ---
 
-**Input:** Suspect EXE + SHA-256
+<strong>Input:</strong> The same ISO, but the download stopped early
 
-**Output:** Compute hash, paste into VirusTotal — known-malicious or unique?
+<strong>Output:</strong> "No match" in red. Download it again before you use it.
+
+---
+
+<strong>Input:</strong> A program you don't trust, with SHA-256
+
+<strong>Output:</strong> Copy the hash and search for it on VirusTotal. You see what is known about the file without sending it to anyone.
 
 ## Frequently asked questions
 
 <details>
-<summary>**Why MD5 for security if it's broken?**</summary>
+<summary><strong>Why is MD5 here if it's broken?</strong></summary>
 
-MD5 has known collision attacks — different files can produce the same hash. Don't use MD5 for security verification. For non-adversarial integrity (download verification, deduplication), MD5 is fast and fine.
-
-</details>
-
-<details>
-<summary>**SHA-256 vs SHA-512 — which is better?**</summary>
-
-SHA-256 is industry standard, fast, ample security margin. SHA-512 is slightly more secure (longer digest) and surprisingly faster on 64-bit CPUs. Both are recommended over SHA-1.
+Because many older downloads still publish only an MD5 checksum. It is fine for spotting a damaged file, but someone can make two different files with the same MD5, so don't rely on it for security.
 
 </details>
 
 <details>
-<summary>**Can I hash a string instead of a file?**</summary>
+<summary><strong>SHA-256 or SHA-512?</strong></summary>
 
-Yes — paste text into the input. Useful for password hashing demos (don't actually use bare SHA-256 for passwords; use bcrypt/scrypt/argon2).
-
-</details>
-
-<details>
-<summary>**Is the file uploaded?**</summary>
-
-No — SubtleCrypto runs in-browser. The file content stays on your device.
+Use whichever the publisher lists. Both are secure. SHA-256 is the more common one, and SHA-512 gives a longer hash.
 
 </details>
 
 <details>
-<summary>**How big can a file be?**</summary>
+<summary><strong>Can I hash text instead of a file?</strong></summary>
 
-~2 GB on typical browsers (memory-limited). For larger files, use a desktop tool: `sha256sum` (Linux/macOS), `Get-FileHash` (PowerShell).
+Not here. Use the ZTools Hash Generator for text.
 
 </details>
 
 <details>
-<summary>**Why are my hashes uppercase / lowercase different?**</summary>
+<summary><strong>Is the file uploaded?</strong></summary>
 
-Hex digits are case-insensitive — `5E38B55D` ≡ `5e38b55d`. Compare case-insensitively.
+No. Your browser reads the file and works out the hash on your device. Nothing is sent.
+
+</details>
+
+<details>
+<summary><strong>How big can a file be?</strong></summary>
+
+MD5 and Keccak read the file in pieces, so size matters little. The SHA algorithms need the whole file in memory, so a file of several gigabytes may fail. In that case use `sha256sum` on Linux, `shasum -a 256` on macOS or `Get-FileHash` in PowerShell.
+
+</details>
+
+<details>
+<summary><strong>Does upper or lower case matter?</strong></summary>
+
+No. `5E38B55D` and `5e38b55d` are the same value, and the comparison ignores case. Switch on Uppercase output if you need capital letters.
 
 </details>
 
 ## Tips
 
-- Use SHA-256 as default — modern, secure, fast.
-- Never trust hashes published on the same compromised CDN as the file. Always check hashes from a separate channel (publisher's git repo, signed manifest).
-- For commands-line equivalents: `sha256sum file.iso` (Linux), `shasum -a 256 file.iso` (macOS), `Get-FileHash file.iso` (PowerShell).
-- Don't use bare SHA-256 for password storage — use bcrypt / scrypt / argon2 with salt.
-- For deduplication of media files, SHA-256 is overkill — MD5 is faster and the collision risk is negligible at scale.
+- Use SHA-256 unless the publisher gives you something else.
+- A checksum on the same page as the file proves little if that page was hacked. Look for it in a second place, such as the project's own repository or a signed file.
+- You can paste a whole line from a checksum file, name included. The tool picks out the hash.
+- Never store passwords as plain SHA-256. Use bcrypt, scrypt or Argon2.
+- SHA-256 and Keccak-256 hashes are the same length. If a 64-character checksum doesn't match, try the other one.
 
 ## Try it now
 
-Open File Hash Calculator at **[https://ztools.zaions.com/tools/file-hash-calculator](https://ztools.zaions.com/tools/file-hash-calculator)** to use the tool.
+Open File Hash Calculator at <strong>[https://ztools.zaions.com/tools/file-hash-calculator](https://ztools.zaions.com/tools/file-hash-calculator)</strong> to use the tool.
 
 [Open the tool ↗](https://ztools.zaions.com/tools/file-hash-calculator)
 
 ---
 
-*Last updated: 2026-05-06 · Author: The ZTools team · [Edit this page on GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/docs/tools/utility/file-hash-calculator.mdx)*
+<small>Last updated: 2026-12-26 · Author: The ZTools team · [Edit this page on GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/docs/tools/utility/file-hash-calculator.mdx)</small>

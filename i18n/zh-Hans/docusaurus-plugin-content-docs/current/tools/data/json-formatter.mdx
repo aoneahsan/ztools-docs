@@ -1,0 +1,132 @@
+---
+id: json-formatter
+title: "JSON 格式化与验证：美化、压缩、检查错误"
+description: "粘贴 JSON，立即美化、验证和压缩。边输入边显示语法错误所在的行和列，还能对键排序。"
+sidebar_label: "JSON 格式化"
+keywords:
+  - "json formatter"
+  - "json validator"
+  - "json beautifier"
+  - "json pretty printer"
+  - "json minifier"
+  - "json lint"
+  - "json parser online"
+  - "format json online"
+  - "json syntax checker"
+last_update:
+  date: 2026-12-26
+  author: "ZTools 团队"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# JSON 格式化
+
+JSON 格式化工具会解析原始 JSON 文本，再以统一的缩进重新输出，还可以对键排序；输入有问题时会报告语法错误。ZTools JSON 格式化使用浏览器自带的 `JSON.parse` 检查文本，用 `JSON.stringify` 写回，边输入边更新。它按严格的 JSON 规范（RFC 8259）验证：不允许尾随逗号、注释，也不允许 JS 式的无引号键，并给出语法错误的行号和列号，让你马上改正原文。适合调试 API、分析日志、清理配置文件，以及准备发给 Postman 或 curl 的数据。
+
+<ToolCTA href="https://ztools.zaions.com/json-formatter" toolName="JSON 格式化" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"JSON 和 JSON5 有什么区别？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"JSON5 允许尾随逗号、注释、无引号的键和单引号。这个工具按严格的 RFC 8259 JSON 验证，JSON5 输入只要用到其中任何一项，就会报错并指出要修改的位置。\"}},{\"@type\":\"Question\",\"name\":\"能处理很大的 JSON 文件吗？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"没有固定的上限，但每次修改都会重新解析全部文本，所以取决于你的浏览器和内存能承受多少。预览显示前 200,000 个字符。几百 MB 以上的日志，请在命令行用 jq，不要粘贴到浏览器里。\"}},{\"@type\":\"Question\",\"name\":\"工具会把我的 JSON 发送到别处吗？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"不会。整个工具就是在你浏览器中运行的 JavaScript，文本不会保存，也不会上传。你可以打开 DevTools → Network，边输入边核实。处理敏感数据（含个人身份信息的 API 响应、内部配置文件）时，这一点很重要。\"}},{\"@type\":\"Question\",\"name\":\"能处理带注释的 JSON（JSONC）吗？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"不能。严格的 JSON 不允许注释，所以 // 和 /* */ 会报错，并给出所在行和移除提示。像 VS Code 那样的设置文件，请先去掉注释再粘贴。\"}},{\"@type\":\"Question\",\"name\":\"为什么对键排序后的输出和原文看起来不一样？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"“对键排序”会逐层按字母顺序排列每个对象的键。这样差异对比的结果可以重现（内容相同的两个对象，只要数组顺序一致，输出就完全一样），但会改变原来的顺序。如果顺序有意义（例如 OpenAPI 规范习惯按固定顺序书写），请关闭“对键排序”。\"}},{\"@type\":\"Question\",\"name\":\"它怎样报告错误？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"JSON.parse 遇到第一个问题就会停下，并说明位置。工具把它换算成行和列，显示那一行，用插入符指着出错处，并对尾随逗号、注释、单引号和未闭合的括号给出提示。改好第一个错误后，如果还有下一个，就会显示出来。\"}}]}"}</script>
+</head>
+
+## 适用场景
+
+### 排查“看着不对劲”的 API 响应
+
+从浏览器 DevTools → Network → Response 标签页复制响应正文，粘贴到这里。工具会把嵌套对象排版清楚，指出缺少的逗号和多余的尾随逗号，结构一目了然，比在 DevTools 里横向滚动一整行压缩文本轻松得多。
+
+### 整理手动改过的配置文件
+
+手动修改 `package.json`、`tsconfig.json` 或 `.eslintrc.json` 时，常会留下多余的尾随逗号，或漏掉右括号。粘贴文件后，你会得到整洁的输出，或者一条带行号和列号的错误，附上出错的那一行，并用插入符 ^ 指着准确位置。尾随逗号、注释和单引号还会附上通俗的修改提示。
+
+### 为生产环境压缩 JSON
+
+把模式切换为“压缩”，工具会去掉 JSON 不需要的所有空格和换行。输出上方的标记会显示结果缩小了多少，让你看到每次请求能省下多少。
+
+### 按结构比较两段 JSON
+
+粘贴 A，格式化，复制输出。再粘贴 B，格式化，复制输出。然后用任意文本编辑器或我们的“差异对比”比较两份格式化结果。因为格式化的结果是固定的，结构差异很容易看出来，不用手动逐个键核对，就能确认内容是否相同。
+
+## 工作原理
+
+1. <strong>把 JSON 粘贴到输入框</strong>：页面打开时带有一小段示例。清除后粘贴你自己的内容，输出会随每次修改更新。
+2. <strong>选择“美化”或“压缩”</strong>：“美化”默认缩进 2 个空格。在“高级设置”中可以改为 4 个空格或制表符，按你项目的 linter 要求来选。
+3. <strong>查看状态标记</strong>：`JSON.parse` 会检查输入。能解析，标记就显示“有效”。不能解析，标记会给出行和列，出错的那一行显示在输入下方，并用插入符指着问题所在。
+4. <strong>复制或下载输出</strong>：结果显示在输出框中，可以复制或保存为 .json 文件。很长的输出在屏幕上只显示前 200,000 个字符，但复制和下载始终是全部内容。
+5. <strong>按需对键排序</strong>：“高级设置”中的“对键排序”会把每一层对象的键按字母顺序排列，数组保持不变。比较差异之前用它很方便。
+
+## 示例
+
+<p><strong>输入：</strong> <bdi lang="en" dir="ltr" translate="no">{"{\"name\":\"Ahsan\",\"tools\":519,\"categories\":[\"text\",\"image\",\"data\"]}"}</bdi></p>
+
+<strong>输出：</strong>
+
+<pre className="typedSample" lang="en" dir="ltr" translate="no">{"{\n  \"name\": \"Ahsan\",\n  \"tools\": 519,\n  \"categories\": [\n    \"text\",\n    \"image\",\n    \"data\"\n  ]\n}"}</pre>
+
+---
+
+<p><strong>输入：</strong> <bdi lang="en" dir="ltr" translate="no">{"{ \"a\": 1, \"b\": 2, }"}</bdi></p>
+
+<p><strong>输出：</strong> <bdi lang="en" dir="ltr" translate="no">{"Invalid JSON: Expected double-quoted property name (line 1, column 19). JSON does not allow a trailing comma before \"}\". Remove the extra comma."}</bdi></p>
+
+## 常见问题
+
+<details>
+<summary><strong>JSON 和 JSON5 有什么区别？</strong></summary>
+
+JSON5 允许尾随逗号、注释、无引号的键和单引号。这个工具按严格的 RFC 8259 JSON 验证，JSON5 输入只要用到其中任何一项，就会报错并指出要修改的位置。
+
+</details>
+
+<details>
+<summary><strong>能处理很大的 JSON 文件吗？</strong></summary>
+
+没有固定的上限，但每次修改都会重新解析全部文本，所以取决于你的浏览器和内存能承受多少。预览显示前 200,000 个字符。几百 MB 以上的日志，请在命令行用 `jq`，不要粘贴到浏览器里。
+
+</details>
+
+<details>
+<summary><strong>工具会把我的 JSON 发送到别处吗？</strong></summary>
+
+不会。整个工具就是在你浏览器中运行的 JavaScript，文本不会保存，也不会上传。你可以打开 DevTools → Network，边输入边核实。处理敏感数据（含个人身份信息的 API 响应、内部配置文件）时，这一点很重要。
+
+</details>
+
+<details>
+<summary><strong>能处理带注释的 JSON（JSONC）吗？</strong></summary>
+
+不能。严格的 JSON 不允许注释，所以 `//` 和 `/* */` 会报错，并给出所在行和移除提示。像 VS Code 那样的设置文件，请先去掉注释再粘贴。
+
+</details>
+
+<details>
+<summary><strong>为什么对键排序后的输出和原文看起来不一样？</strong></summary>
+
+“对键排序”会逐层按字母顺序排列每个对象的键。这样差异对比的结果可以重现（内容相同的两个对象，只要数组顺序一致，输出就完全一样），但会改变原来的顺序。如果顺序有意义（例如 OpenAPI 规范习惯按固定顺序书写），请关闭“对键排序”。
+
+</details>
+
+<details>
+<summary><strong>它怎样报告错误？</strong></summary>
+
+JSON.parse 遇到第一个问题就会停下，并说明位置。工具把它换算成行和列，显示那一行，用插入符指着出错处，并对尾随逗号、注释、单引号和未闭合的括号给出提示。改好第一个错误后，如果还有下一个，就会显示出来。
+
+</details>
+
+## 技巧
+
+- 把这个页面加入书签（Ctrl+D / Cmd+D），你用到它的次数会比想象的多。
+- 如果经常在命令行工作，请安装 `jq`，把 API 响应通过管道传给它：`curl ... | jq .`
+- 调试 API 响应时，粘贴到这里看结构，不用来回滚动。
+- 提交 JSON 配置文件之前先用“对键排序”，代码审查时就不会出现只是“键换了位置”的差异。
+
+## 立即试用
+
+前往 <strong>[https://ztools.zaions.com/zh-Hans/json-formatter](https://ztools.zaions.com/zh-Hans/json-formatter)</strong> 打开并使用“JSON 格式化”。
+
+[打开工具 ↗](https://ztools.zaions.com/zh-Hans/json-formatter)
+
+---
+
+<small>最近更新：2026-12-26 · 作者：ZTools 团队 · [在 GitHub 上编辑此页](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/zh-Hans/docusaurus-plugin-content-docs/current/tools/data/json-formatter.mdx)</small>

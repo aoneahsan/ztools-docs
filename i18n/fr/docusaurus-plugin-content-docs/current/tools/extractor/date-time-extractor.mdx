@@ -1,0 +1,134 @@
+---
+id: date-time-extractor
+title: "Extracteur de dates et d’heures : du texte au format ISO"
+description: "Extrayez dates et heures d’un texte en ISO 8601. Ordres américain et britannique, noms de mois et mots anglais comme yesterday ou 3 days ago."
+sidebar_label: "Extracteur de dates et d’heures"
+keywords:
+  - "date extractor"
+  - "extract dates from text"
+  - "time extractor"
+  - "iso 8601 normaliser"
+  - "date parser"
+  - "free date extractor"
+last_update:
+  date: 2026-12-26
+  author: "L’équipe ZTools"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# Extracteur de dates et d’heures
+
+Un extracteur de dates parcourt un texte libre et en sort chaque date qu’il reconnaît (« Jan 5, 2024 », « 5/1/2024 », « 2024-01-05 », « yesterday », « 3 days ago »), puis la convertit en ISO 8601 (2024-01-05) pour la trier, la filtrer ou la donner à un programme. L’Extracteur de dates et d’heures de ZTools tourne entièrement dans le navigateur. Il gère l’ordre américain (MM/JJ) et l’ordre britannique et européen (JJ/MM), les dates-heures ISO, les horodatages Unix et les dates relatives simples, signale les dates impossibles, et montre à la fois le texte d’origine et la forme ISO.
+
+<ToolCTA href="https://ztools.zaions.com/date-time-extractor" toolName="Extracteur de dates et d’heures" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"Que fait-il d’une date ambiguë ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Il suit l’ordre que vous avez choisi. « 5/1/2024 » = 1er mai (États-Unis) ou 5 janvier (Royaume-Uni / UE), et la ligne est marquée comme supposée. Si un texte mêle les deux, lancez-le deux fois avec des réglages différents et comparez.\"}},{\"@type\":\"Question\",\"name\":\"Et les fuseaux horaires ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Une date-heure ISO avec un décalage est convertie en UTC : 2024-01-05T15:00:00-05:00 devient 20:00 UTC. Sans décalage, l’heure reste telle qu’elle est écrite. Les noms de fuseaux comme « EST » ne sont pas lus.\"}},{\"@type\":\"Question\",\"name\":\"Sait-il lire « 3 days ago » ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Oui. Il lit today, yesterday, tomorrow, « N days ago » et « in N days » avec un nombre, à partir d’aujourd’hui. Les semaines, les mois et les noms de jours (« next Friday ») ne sont pas lus.\"}},{\"@type\":\"Question\",\"name\":\"Les dates incomplètes sont-elles extraites ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Non. Il faut un jour, un mois et une année à quatre chiffres ; « January 2024 » et « 5/1/24 » sont donc ignorés.\"}},{\"@type\":\"Question\",\"name\":\"Mon texte est-il envoyé ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Non, tout se passe dans votre navigateur.\"}},{\"@type\":\"Question\",\"name\":\"Quelles langues sont prises en charge ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Les noms de mois et les mots relatifs ne sont lus qu’en anglais. Les dates numériques et ISO marchent dans un texte de n’importe quelle langue.\"}}]}"}</script>
+</head>
+
+## Cas d’utilisation
+
+### Chronologie d’un échange d’e-mails ou d’un chat
+
+Collez un long échange qui contient des dates. L’extracteur les fait toutes ressortir, ce qui aide à reconstituer le fil des événements.
+
+### Suivre les versions d’un document
+
+Un vieux document cite plusieurs dates de révision. Les résultats sortent dans l’ordre des dates ; les révisions se rangent donc d’elles-mêmes.
+
+### Relire un contrat
+
+Collez le texte d’un contrat et listez toutes ses dates complètes : signature, début, renouvellement, fin. Une date impossible, comme le 30 février, est marquée non valide.
+
+### Horodatages d’un journal ou d’un export
+
+Un journal ou un export de données contient des horodatages Unix comme 1700000000. L’extracteur transforme chacun en date et heure UTC lisibles (2023-11-14 22:13:20).
+
+## Comment ça marche
+
+1. <strong>Collez le texte source</strong> : Texte libre en anglais, ou fichier texte de 15 Mo au plus. Plusieurs paragraphes sont acceptés.
+2. <strong>Choisissez l’ordre des dates</strong> : Mois d’abord (États-Unis) ou jour d’abord : ce choix décide de la lecture de 03/04/2024. Sur « Auto », une barre oblique veut dire mois d’abord ; un point ou un tiret, jour d’abord. Une valeur au-dessus de 12 tranche.
+3. <strong>Réglez les interrupteurs</strong> : Supprimer les doublons et trier par date sont activés par défaut. Vous pouvez exclure les dates relatives ; si vous les gardez, « yesterday » se compte à partir d’aujourd’hui.
+4. <strong>Extrayez</strong> : Les formes sont essayées l’une après l’autre : dates et heures ISO, dates numériques, dates avec nom de mois, horodatages Unix et mots relatifs. Quand deux se chevauchent, la plus longue l’emporte.
+5. <strong>Convertissez et exportez</strong> : Sortie en ISO 8601. CSV avec le texte d’origine, la valeur ISO, le jour de la semaine, l’heure et le format ; ou JSON, ou texte brut.
+
+## Exemples
+
+<p><strong>Saisie :</strong> <bdi lang="en" dir="ltr" translate="no">{"\"Meeting on Jan 5, 2024 at 3pm UK time\""}</bdi></p>
+
+<p><strong>Résultat :</strong> <bdi lang="en" dir="ltr" translate="no">{"2024-01-05, a Friday. The time \"3pm\" is not read: times are picked up only in ISO date-times such as 2024-01-05T15:00."}</bdi></p>
+
+---
+
+<p><strong>Saisie :</strong> <bdi lang="en" dir="ltr" translate="no">{"\"Shipped 3 days ago, invoice due in 5 days\""}</bdi></p>
+
+<p><strong>Résultat :</strong> <bdi lang="en" dir="ltr" translate="no">{"If today is 2026-05-05: 2026-05-02 and 2026-05-10."}</bdi></p>
+
+---
+
+<p><strong>Saisie :</strong> <bdi lang="en" dir="ltr" translate="no">{"\"5/1/2024\" read as month first, then as day first"}</bdi></p>
+
+<p><strong>Résultat :</strong> <bdi lang="en" dir="ltr" translate="no">{"2024-05-01 with month first, 2024-01-05 with day first. Both carry a \"guessed order\" label."}</bdi></p>
+
+## Questions fréquentes
+
+<details>
+<summary><strong>Que fait-il d’une date ambiguë ?</strong></summary>
+
+Il suit l’ordre que vous avez choisi. « 5/1/2024 » = 1er mai (États-Unis) ou 5 janvier (Royaume-Uni / UE), et la ligne est marquée comme supposée. Si un texte mêle les deux, lancez-le deux fois avec des réglages différents et comparez.
+
+</details>
+
+<details>
+<summary><strong>Et les fuseaux horaires ?</strong></summary>
+
+Une date-heure ISO avec un décalage est convertie en UTC : 2024-01-05T15:00:00-05:00 devient 20:00 UTC. Sans décalage, l’heure reste telle qu’elle est écrite. Les noms de fuseaux comme « EST » ne sont pas lus.
+
+</details>
+
+<details>
+<summary><strong>Sait-il lire « 3 days ago » ?</strong></summary>
+
+Oui. Il lit today, yesterday, tomorrow, « N days ago » et « in N days » avec un nombre, à partir d’aujourd’hui. Les semaines, les mois et les noms de jours (« next Friday ») ne sont pas lus.
+
+</details>
+
+<details>
+<summary><strong>Les dates incomplètes sont-elles extraites ?</strong></summary>
+
+Non. Il faut un jour, un mois et une année à quatre chiffres ; « January 2024 » et « 5/1/24 » sont donc ignorés.
+
+</details>
+
+<details>
+<summary><strong>Mon texte est-il envoyé ?</strong></summary>
+
+Non, tout se passe dans votre navigateur.
+
+</details>
+
+<details>
+<summary><strong>Quelles langues sont prises en charge ?</strong></summary>
+
+Les noms de mois et les mots relatifs ne sont lus qu’en anglais. Les dates numériques et ISO marchent dans un texte de n’importe quelle langue.
+
+</details>
+
+## Astuces
+
+- Réglez l’ordre des dates avant de vous fier à une date ambiguë ; le mauvais ordre donne une date fausse qui a l’air juste.
+- Pour un vieux document, activez « Exclure les dates relatives » : « yesterday » se compte à partir d’aujourd’hui, pas du jour où le texte a été écrit.
+- Pour un audit, gardez le texte d’origine à côté de la valeur ISO ; il montre ce que l’auteur avait écrit.
+- Regardez d’abord les lignes marquées « ordre supposé » ou non valides ; les autres demandent rarement un second regard.
+- Passez ensuite les dates extraites dans le Calculateur de dates si vous devez compter des jours.
+
+## Essayer maintenant
+
+Ouvrez Extracteur de dates et d’heures sur <strong>[https://ztools.zaions.com/fr/date-time-extractor](https://ztools.zaions.com/fr/date-time-extractor)</strong> pour utiliser l’outil.
+
+[Ouvrir l’outil ↗](https://ztools.zaions.com/fr/date-time-extractor)
+
+---
+
+<small>Dernière mise à jour : 2026-12-26 · Auteur : L’équipe ZTools · [Modifier cette page sur GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/fr/docusaurus-plugin-content-docs/current/tools/extractor/date-time-extractor.mdx)</small>

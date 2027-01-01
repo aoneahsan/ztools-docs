@@ -1,0 +1,135 @@
+---
+id: subnet-calculator
+title: "子网计算器：IPv4 CIDR、掩码和主机范围"
+description: "用地址和前缀计算任意 IPv4 子网：网络地址和广播地址、第一个和最后一个主机、可用主机数、子网掩码和通配符掩码。"
+sidebar_label: "子网计算器"
+keywords:
+  - "subnet calculator"
+  - "cidr calculator"
+  - "ip subnet calculator"
+  - "ipv4 subnetting"
+  - "subnet mask calculator"
+  - "wildcard mask calculator"
+  - "network calculator"
+last_update:
+  date: 2026-12-26
+  author: "ZTools 团队"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# 子网计算器
+
+子网计算器根据地址和前缀长度（例如 192.168.1.0/24）算出 IP 网络的详细信息。网络工程师用它规划地址、配置路由器和排查故障。ZTools 子网计算器支持从 /0 到 /32 的 IPv4，显示网络地址和广播地址、第一个和最后一个可用主机、主机数量、子网掩码和通配符掩码，还有地址类别，以及地址是私有还是公网。它也能用二进制显示同样的数值。
+
+<ToolCTA href="https://ztools.zaions.com/subnet-calculator" toolName="子网计算器" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"为什么 /24 有 254 个主机，而不是 256 个？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"第一个地址（.0）表示网络，最后一个（.255）是广播地址，都不能分配给设备，所以剩下 254 个。在 AWS 中剩下 251 个，因为它还要多保留三个。\"}},{\"@type\":\"Question\",\"name\":\"VLSM 是什么？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"可变长子网掩码，就是把一个范围切成大小不同的子网，例如把 /24 切成一个 /25 和两个 /26。这个工具一次显示一个子网，请逐段核对。\"}},{\"@type\":\"Question\",\"name\":\"/24 和 255.255.255.0 有什么区别？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"它们说的是同一件事。/24 表示掩码以 24 个 1 开头，而 255.255.255.0 的二进制是 11111111.11111111.11111111.00000000。\"}},{\"@type\":\"Question\",\"name\":\"支持 IPv6 吗？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"不支持，只支持 IPv4。IPv6 使用同样的斜杠写法，每个本地网络通常是 /64，但它没有广播地址，也不需要计算主机数。\"}},{\"@type\":\"Question\",\"name\":\"AWS 的子网不一样吗？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"不一样。AWS 在每个子网中保留五个地址：前四个和最后一个。请从地址总数中减去 5，而不是从可用主机数中减。\"}},{\"@type\":\"Question\",\"name\":\"/31 是做什么用的？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"用于两台路由器之间的链路。它只有两个地址，而且按 RFC 3021 的规定，两个都可以使用。工具对 /31 显示 2 个可用主机，对 /32 显示 1 个。\"}}]}"}</script>
+</head>
+
+## 适用场景
+
+### 网络设计/VLAN 规划
+
+为每个 VLAN、办公室或客户选定大小。/24 有 256 个地址，十台设备用不了这么多；/28 有 16 个。更改前缀，马上就能看到主机数量。
+
+### 云网络规划
+
+在 AWS、Azure 或 Google Cloud 中创建每个地址段之前，先核对首尾地址，避免与办公网络重叠。AWS 在每个子网中保留 5 个地址自用。
+
+### 防火墙规则和 ACL
+
+准确看到一条规则覆盖哪些地址：192.168.5.0/27 是 .0 到 .31。Cisco 访问列表要求的通配符掩码也可以直接复制。
+
+### CCNA/网络认证备考
+
+子网划分是 CCNA 和 CompTIA Network+ 的核心内容。先用手算，再到这里核对；算错了就打开二进制视图看看。
+
+## 工作原理
+
+1. <strong>输入 IP 地址</strong>：输入 IPv4 地址，或粘贴带前缀的地址，例如 192.168.1.10/24，一次填好两栏。
+2. <strong>选择前缀或掩码</strong>：从 /0 到 /32 中选择 CIDR 前缀，或从掩码列表中选择子网掩码。两者始终一致，所以 255.255.255.0 就是 /24。
+3. <strong>查看结果</strong>：网络地址、广播地址、第一个和最后一个可用主机、可用主机数、子网掩码、通配符掩码和地址总数。每一项都有自己的复制按钮。
+4. <strong>查看地址类型</strong>：标签会在类别旁边显示地址是公网、私有、环回、链路本地、共享（CGNAT）、组播还是保留。
+5. <strong>打开二进制视图</strong>：在“高级设置”中，“二进制明细”用位显示地址、掩码、网络和广播。
+
+## 示例
+
+<p><strong>输入：</strong> <bdi lang="en" dir="ltr" translate="no">{"192.168.1.0/24"}</bdi></p>
+
+<p><strong>输出：</strong> <bdi lang="en" dir="ltr" translate="no">{"Network 192.168.1.0, broadcast 192.168.1.255, hosts 192.168.1.1 to 192.168.1.254 (254 usable), mask 255.255.255.0."}</bdi></p>
+
+---
+
+<p><strong>输入：</strong> <bdi lang="en" dir="ltr" translate="no">{"10.0.64.0/18"}</bdi></p>
+
+<p><strong>输出：</strong> <bdi lang="en" dir="ltr" translate="no">{"Hosts 10.0.64.1 to 10.0.127.254, 16,382 usable. This is the second of the four /18 blocks inside 10.0.0.0/16."}</bdi></p>
+
+---
+
+<p><strong>输入：</strong> <bdi lang="en" dir="ltr" translate="no">{"172.16.5.130/27"}</bdi></p>
+
+<p><strong>输出：</strong> <bdi lang="en" dir="ltr" translate="no">{"Network 172.16.5.128, broadcast 172.16.5.159, 30 usable hosts, mask 255.255.255.224, wildcard 0.0.0.31."}</bdi></p>
+
+## 常见问题
+
+<details>
+<summary><strong>为什么 /24 有 254 个主机，而不是 256 个？</strong></summary>
+
+第一个地址（.0）表示网络，最后一个（.255）是广播地址，都不能分配给设备，所以剩下 254 个。在 AWS 中剩下 251 个，因为它还要多保留三个。
+
+</details>
+
+<details>
+<summary><strong>VLSM 是什么？</strong></summary>
+
+可变长子网掩码，就是把一个范围切成大小不同的子网，例如把 /24 切成一个 /25 和两个 /26。这个工具一次显示一个子网，请逐段核对。
+
+</details>
+
+<details>
+<summary><strong>/24 和 255.255.255.0 有什么区别？</strong></summary>
+
+它们说的是同一件事。/24 表示掩码以 24 个 1 开头，而 255.255.255.0 的二进制是 `11111111.11111111.11111111.00000000`。
+
+</details>
+
+<details>
+<summary><strong>支持 IPv6 吗？</strong></summary>
+
+不支持，只支持 IPv4。IPv6 使用同样的斜杠写法，每个本地网络通常是 /64，但它没有广播地址，也不需要计算主机数。
+
+</details>
+
+<details>
+<summary><strong>AWS 的子网不一样吗？</strong></summary>
+
+不一样。AWS 在每个子网中保留五个地址：前四个和最后一个。请从地址总数中减去 5，而不是从可用主机数中减。
+
+</details>
+
+<details>
+<summary><strong>/31 是做什么用的？</strong></summary>
+
+用于两台路由器之间的链路。它只有两个地址，而且按 RFC 3021 的规定，两个都可以使用。工具对 /31 显示 2 个可用主机，对 /32 显示 1 个。
+
+</details>
+
+## 技巧
+
+- 确定子网大小时，请留出增长空间。网络满了以后再重新编址，工作量要大得多。
+- 动手搭建之前，先把子网规划写进电子表格或 IP 地址管理工具。“复制结果”会把每一段作为文本给你。
+- 规划 AWS 子网时，要算上那 5 个不能使用的地址。
+- 在自己的网络内部，请使用私有地址范围：10.0.0.0/8、172.16.0.0/12 和 192.168.0.0/16。
+- 不要给设备分配 169.254.0.0/16（链路本地）或 224.0.0.0/4（组播）中的地址。
+
+## 立即试用
+
+前往 <strong>[https://ztools.zaions.com/zh-Hans/subnet-calculator](https://ztools.zaions.com/zh-Hans/subnet-calculator)</strong> 打开并使用“子网计算器”。
+
+[打开工具 ↗](https://ztools.zaions.com/zh-Hans/subnet-calculator)
+
+---
+
+<small>最近更新：2026-12-26 · 作者：ZTools 团队 · [在 GitHub 上编辑此页](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/zh-Hans/docusaurus-plugin-content-docs/current/tools/utility/subnet-calculator.mdx)</small>

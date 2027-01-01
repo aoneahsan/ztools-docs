@@ -1,0 +1,139 @@
+---
+id: text-to-speech
+title: "文字转语音：免费的浏览器朗读工具，支持多种语言"
+description: "通过浏览器的 Web Speech API，用设备上的语音朗读任何文字。可调整语速、音调和音量，并在屏幕上跟随每个词。"
+sidebar_label: "文字转语音"
+keywords:
+  - "text to speech"
+  - "tts free"
+  - "browser tts"
+  - "text to audio"
+  - "speak text online"
+  - "accessibility tts"
+  - "web speech api"
+last_update:
+  date: 2026-12-27
+  author: "ZTools 团队"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# 文字转语音
+
+文字转语音（TTS）工具用语音引擎把文字合成为语音，你可以用听代替看，给旁白计时，或靠耳朵校对草稿。ZTools 文字转语音使用浏览器中 Web Speech API 的 SpeechSynthesis 接口，列出浏览器和操作系统提供的每一种语音，并按语言分组。长文字会逐句朗读，读到哪里就突出显示哪个词。语速、音调和音量都可以调整。没有用量限制，也不用注册，因为合成器就是你设备自带的那一个。
+
+<ToolCTA href="https://ztools.zaions.com/text-to-speech" toolName="文字转语音" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"这和 ElevenLabs / Google Cloud TTS 一样吗？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"不一样。那些是付费的神经网络语音 API，能产生录音棚级的音质。ZTools 使用浏览器或操作系统内置的合成器，免费、即时，但听起来更机械。这是音质与费用之间的取舍。\"}},{\"@type\":\"Question\",\"name\":\"为什么缺少某些语音？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"可用的语音来自你的浏览器和操作系统，不是由我们提供。许多语言要先在系统设置中安装该语言或语音才会出现。Linux 上的 Chrome 列出的语音往往比 Windows 上的少。\"}},{\"@type\":\"Question\",\"name\":\"朗读需要联网吗？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"页面本身需要。系统中安装的语音在设备上朗读。在线语音（例如 Chrome 的“Google”语音）在该公司的服务器上生成，所以用它们朗读的文字会由浏览器发送到那里。\"}},{\"@type\":\"Question\",\"name\":\"可以下载音频吗？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"不可以。浏览器不会把朗读的声音交给网页，所以没有文件可保存。需要音频文件时，请使用可以导出音频的 TTS 服务，或用其他程序录制电脑的声音。\"}},{\"@type\":\"Question\",\"name\":\"为什么其他 TTS 页面读长文字时会半路停下？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"有些浏览器语音（主要是 Chrome 的在线语音）遇到一次性的长文字会没有声音。这个页面一段接一段地发送不超过 200 个字符的片段，所以能读到最后。\"}},{\"@type\":\"Question\",\"name\":\"可以加入 SSML（停顿、重音）吗？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"不可以。文字按纯文本朗读，标签会被读出来还是跳过，取决于语音。想要自然的停顿，请用逗号、句号和省略号。\"}}]}"}</script>
+</head>
+
+## 适用场景
+
+### 用耳朵校对
+
+默读自己写的东西，大脑会自动纠正别扭的措辞，让你看不出问题。听一遍，错字、过长的句子和节奏问题就会暴露出来，这些正是用眼睛校对容易漏掉的，而且比仔细重读更快。
+
+### 听，不用眯着眼看
+
+文档、邮件和文章只需要快速朗读，用不着完整的屏幕阅读器软件。粘贴，按“朗读”，跟着突出显示的词看，或者只听。
+
+### 学习外语发音
+
+听听一句话在目标语言里怎么说。切换语音可以比较地区口音（en-US 与 en-GB，es-ES 与 es-MX）。学生词时，放慢语速有帮助。
+
+### 旁白样稿
+
+找配音演员正式录制之前，先用粗略的旁白给视频草稿、演示或在线课程脚本计时。页面还会按你设置的语速估算朗读时长。
+
+### 边做事边听
+
+做饭或叠衣服时听一篇长文章。朗读时请保持页面打开，离开页面，声音就会停止。
+
+## 工作原理
+
+1. <strong>粘贴或输入文字</strong>：长度不限。文字在句末切分，超过 200 个字符的句子会在词与词之间再切分，所以长文字能一直读完，不会半路停下。
+2. <strong>选择语音</strong>：“语音”列表显示 SpeechSynthesis.getVoices() 返回的每一种语音，按语言分组，按名称排序。系统的默认语音已经选好。
+3. <strong>调整语速、音调和音量</strong>：在“高级设置”中：语速 0.5 到 2（默认 1），音调 0 到 2（默认 1），音量 0 到 100%。朗读过程中的更改，从下一句开始生效。
+4. <strong>按“朗读”</strong>：开始朗读后，按钮的位置会出现“暂停”“继续”和“停止”。在某些手机浏览器上，“暂停”可能不起作用。
+5. <strong>跟着读</strong>：进度条和“第 3/12 段”这样的计数显示读到了哪里。20,000 个字符以内，还会显示文字并标出当前的词；如果语音不报告词的位置，就标出整句。
+
+## 示例
+
+<p><strong>输入：</strong> <bdi lang="en" dir="ltr" translate="no">{"\"The quick brown fox jumps over the lazy dog.\" Voice: en-GB, rate 0.9."}</bdi></p>
+
+<p><strong>输出：</strong> <bdi lang="en" dir="ltr" translate="no">{"Slow, clearly enunciated British English audio — useful for dictation practice."}</bdi></p>
+
+---
+
+<p><strong>输入：</strong> <bdi lang="en" dir="ltr" translate="no">{"Long-form blog draft (~3000 words). Voice: en-US, rate 1.2."}</bdi></p>
+
+<p><strong>输出：</strong> <bdi lang="en" dir="ltr" translate="no">{"Read sentence by sentence without cutting off. The page estimates about 15 minutes 38 seconds, counting 160 words a minute at normal speed."}</bdi></p>
+
+---
+
+<p><strong>输入：</strong> <bdi lang="en" dir="ltr" translate="no">{"\"こんにちは、今日はいい天気ですね。\" Voice: ja-JP."}</bdi></p>
+
+<p><strong>输出：</strong> <bdi lang="en" dir="ltr" translate="no">{"Japanese pronunciation, if your device has a Japanese voice; useful for learners who can read kana but want to hear it spoken."}</bdi></p>
+
+## 常见问题
+
+<details>
+<summary><strong>这和 ElevenLabs / Google Cloud TTS 一样吗？</strong></summary>
+
+不一样。那些是付费的神经网络语音 API，能产生录音棚级的音质。ZTools 使用浏览器或操作系统内置的合成器，免费、即时，但听起来更机械。这是音质与费用之间的取舍。
+
+</details>
+
+<details>
+<summary><strong>为什么缺少某些语音？</strong></summary>
+
+可用的语音来自你的浏览器和操作系统，不是由我们提供。许多语言要先在系统设置中安装该语言或语音才会出现。Linux 上的 Chrome 列出的语音往往比 Windows 上的少。
+
+</details>
+
+<details>
+<summary><strong>朗读需要联网吗？</strong></summary>
+
+页面本身需要。系统中安装的语音在设备上朗读。在线语音（例如 Chrome 的“Google”语音）在该公司的服务器上生成，所以用它们朗读的文字会由浏览器发送到那里。
+
+</details>
+
+<details>
+<summary><strong>可以下载音频吗？</strong></summary>
+
+不可以。浏览器不会把朗读的声音交给网页，所以没有文件可保存。需要音频文件时，请使用可以导出音频的 TTS 服务，或用其他程序录制电脑的声音。
+
+</details>
+
+<details>
+<summary><strong>为什么其他 TTS 页面读长文字时会半路停下？</strong></summary>
+
+有些浏览器语音（主要是 Chrome 的在线语音）遇到一次性的长文字会没有声音。这个页面一段接一段地发送不超过 200 个字符的片段，所以能读到最后。
+
+</details>
+
+<details>
+<summary><strong>可以加入 SSML（停顿、重音）吗？</strong></summary>
+
+不可以。文字按纯文本朗读，标签会被读出来还是跳过，取决于语音。想要自然的停顿，请用逗号、句号和省略号。
+
+</details>
+
+## 技巧
+
+- 私密的文字，请选择系统中安装的语音。列表中标有“在线”的语音，会把文字发送到服务器来朗读。
+- 校对时放慢语速（0.8–0.9），会比默认语速发现更多问题。
+- 只处理某一章？那就只粘贴那一章。“朗读”总是从文字的开头开始。
+- 多试几个浏览器，Chrome、Edge、Safari 和 Firefox 提供的语音差别很大。
+- 正式的旁白，请只用它来做计时和节奏的样稿，再用付费的神经网络语音服务重新录制。
+
+## 立即试用
+
+前往 <strong>[https://ztools.zaions.com/zh-Hans/text-to-speech](https://ztools.zaions.com/zh-Hans/text-to-speech)</strong> 打开并使用“文字转语音”。
+
+[打开工具 ↗](https://ztools.zaions.com/zh-Hans/text-to-speech)
+
+---
+
+<small>最近更新：2026-12-27 · 作者：ZTools 团队 · [在 GitHub 上编辑此页](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/zh-Hans/docusaurus-plugin-content-docs/current/tools/text/text-to-speech.mdx)</small>

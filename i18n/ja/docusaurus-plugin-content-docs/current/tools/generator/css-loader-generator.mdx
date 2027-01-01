@@ -1,0 +1,133 @@
+---
+id: css-loader-generator
+title: "CSS ローダー生成 — スピナー、点、バー、鼓動（無料）"
+description: "CSS だけで動く、読み込み中のスピナー、点、バー、鼓動、波紋を生成。SVG も画像も使いません。色、大きさ、速度を決めて、CSS と HTML をコピーできます。"
+sidebar_label: "CSS ローダー生成"
+keywords:
+  - "css loader generator"
+  - "css spinner"
+  - "pure css loader"
+  - "css loading animation"
+  - "css dots loader"
+  - "css spinner generator"
+last_update:
+  date: 2026-12-27
+  author: "ZTools チーム"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# CSS ローダー生成
+
+CSS ローダー生成は、読み込み中を示すアニメーションを、キーフレーム、変形、枠線という CSS だけで作るツールです。SVG も GIF も画像ファイルも使いません。CSS だけのローダーは、スタイルシートの中の数百バイトで済み、どんな DPI でもくっきりしています。ZTools の CSS ローダー生成には、「スピナー」「点」「バー」「鼓動」「二重の輪」「波紋」の 6 種類のスタイルがあります。色、大きさ、速度を決め、明るい背景、暗い背景、市松模様で結果を確かめ、CSS とそれに合う HTML をコピーしてください。
+
+<ToolCTA href="https://ztools.zaions.com/css-loader-generator" toolName="CSS ローダー生成" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"SVG や GIF ではなく、CSS を使うのはなぜですか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"CSS のローダーは小さく（ファイルが不要）、どんな DPI でもくっきりしていて、HEX コードを currentColor に替えれば文字の色に合わせられるからです。SVG も良い方法で、より複雑な形に対応しています。GIF はいちばん不利です（ピクセルの画像で、大きさが決まっていて、色を変えられず、容量も大きい）。\"}},{\"@type\":\"Question\",\"name\":\"JavaScript なしでも動きますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"はい、CSS だけのアニメーションです。JavaScript の状態に関係なく、要素が DOM に入った瞬間に動き出します。\"}},{\"@type\":\"Question\",\"name\":\"表示と非表示は、どう切り替えますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"読み込みが始まったら要素を加え、終わったら取り除きます。または、親の aria-busy を正しく更新し、[aria-busy=\\\"false\\\"] .loader-spinner { display: none } でローダーを隠してください。\"}},{\"@type\":\"Question\",\"name\":\"アクセシビリティは大丈夫ですか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"コピーした HTML には、role=\\\"status\\\" と、画面には見えないスクリーンリーダー用の「Loading」という言葉が入っています。この言葉は、ページの言語に合わせて変えてください。\"}},{\"@type\":\"Question\",\"name\":\"キーフレームが、ほかのローダーとぶつかるのはなぜですか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"2 つのアニメーションが、同じ @keyframes の名前を使っているからです。このツールは spinner-rotate や dots-bounce のようにスタイルに合わせて名付けるので、違うスタイルならぶつかりません。1 つのスタイルを 2 つの大きさで使うときは、片方のクラスとキーフレームの名前を変えてください。\"}},{\"@type\":\"Question\",\"name\":\"動きを減らす設定に対応していますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"はい。コピーした CSS には、ローダーの動きを 5 倍遅くする @media (prefers-reduced-motion: reduce) のルールが入っています。まったく動かない形にするには、その中の長さの指定を animation: none に替えてください。\"}}]}"}</script>
+</head>
+
+## 使いどころ
+
+### アプリの起動時のローダー
+
+JavaScript が動き出す前に表示します。CSS だけのローダーは、JavaScript がまだ読み込まれていなくても動くので、SPA の外枠を読み込む間にぴったりです。
+
+### フォームの送信中の表示
+
+通信の間、ボタンの文字を小さなスピナーに替えます。クリックが届いたことが伝わり、二重送信を防げます。
+
+### データを待つカードやパネル
+
+ダッシュボードのカードの中央に、データを読み込む間、「鼓動」か「バー」を置きます。カードごとに進み具合を示すので、1 つの通信が遅くても、ページ全体を待たせません。
+
+### 空の状態のボタン
+
+データが古いときに、「今すぐ同期」のボタンに小さな「鼓動」を付けます。うるさくならずに、クリックを促せます。
+
+## 仕組み
+
+1. <strong>ローダーのスタイルを選ぶ</strong>：「スピナー」「点」「バー」「鼓動」「二重の輪」「波紋」です。選ぶ画面でどれも動いて見え、6 種類のプリセットなら設定まで済みます。
+2. <strong>大きさと色を決める</strong>：大きさは 20〜120 px で、主な色は 1 色です。「スピナー」には、輪の塗られていない部分のための「軌道の色」もあります。
+3. <strong>アニメーションの速度を決める</strong>：1 周 0.3〜3 秒です。速いと急いでいる感じに、遅いと「裏で作業中なので、ごゆっくり」という感じになります。
+4. <strong>CSS と HTML をコピーする</strong>：CSS には `.loader-spinner` のようなクラスと @keyframes のブロックが、HTML にはそれに合う要素が入っています。JavaScript は要りません。デモのページをダウンロードすることもできます。
+
+## 例
+
+<p><strong>入力：</strong> <bdi lang="en" dir="ltr" translate="no">{"Spinner, 32px, color #6366f1, 1s"}</bdi></p>
+
+<p><strong>出力：</strong> <bdi lang="en" dir="ltr" translate="no">{"`.loader-spinner { width: 32px; height: 32px; border: 3px solid #e5e7eb; border-top-color: #6366f1; border-radius: 50%; animation: spinner-rotate 1s linear infinite; }` plus its @keyframes and a reduced-motion rule."}</bdi></p>
+
+---
+
+<p><strong>入力：</strong> <bdi lang="en" dir="ltr" translate="no">{"Dots, 32px, color #3b82f6"}</bdi></p>
+
+<p><strong>出力：</strong> <bdi lang="en" dir="ltr" translate="no">{"Three 8px blue dots, 6px apart, that grow and shrink one after another, like a \"thinking\" indicator in a chat."}</bdi></p>
+
+---
+
+<p><strong>入力：</strong> <bdi lang="en" dir="ltr" translate="no">{"Bars, 40px, color #ec4899"}</bdi></p>
+
+<p><strong>出力：</strong> <bdi lang="en" dir="ltr" translate="no">{"Four pink bars, each 5px wide and 40px high, stretching in turn like an audio equalizer."}</bdi></p>
+
+## よくある質問
+
+<details>
+<summary><strong>SVG や GIF ではなく、CSS を使うのはなぜですか？</strong></summary>
+
+CSS のローダーは小さく（ファイルが不要）、どんな DPI でもくっきりしていて、HEX コードを `currentColor` に替えれば文字の色に合わせられるからです。SVG も良い方法で、より複雑な形に対応しています。GIF はいちばん不利です（ピクセルの画像で、大きさが決まっていて、色を変えられず、容量も大きい）。
+
+</details>
+
+<details>
+<summary><strong>JavaScript なしでも動きますか？</strong></summary>
+
+はい、CSS だけのアニメーションです。JavaScript の状態に関係なく、要素が DOM に入った瞬間に動き出します。
+
+</details>
+
+<details>
+<summary><strong>表示と非表示は、どう切り替えますか？</strong></summary>
+
+読み込みが始まったら要素を加え、終わったら取り除きます。または、親の `aria-busy` を正しく更新し、`[aria-busy="false"] .loader-spinner \{ display: none \}` でローダーを隠してください。
+
+</details>
+
+<details>
+<summary><strong>アクセシビリティは大丈夫ですか？</strong></summary>
+
+コピーした HTML には、`role="status"` と、画面には見えないスクリーンリーダー用の「Loading」という言葉が入っています。この言葉は、ページの言語に合わせて変えてください。
+
+</details>
+
+<details>
+<summary><strong>キーフレームが、ほかのローダーとぶつかるのはなぜですか？</strong></summary>
+
+2 つのアニメーションが、同じ @keyframes の名前を使っているからです。このツールは `spinner-rotate` や `dots-bounce` のようにスタイルに合わせて名付けるので、違うスタイルならぶつかりません。1 つのスタイルを 2 つの大きさで使うときは、片方のクラスとキーフレームの名前を変えてください。
+
+</details>
+
+<details>
+<summary><strong>動きを減らす設定に対応していますか？</strong></summary>
+
+はい。コピーした CSS には、ローダーの動きを 5 倍遅くする `@media (prefers-reduced-motion: reduce)` のルールが入っています。まったく動かない形にするには、その中の長さの指定を `animation: none` に替えてください。
+
+</details>
+
+## ヒント
+
+- コピーした CSS の HEX コードを `currentColor` に替えましょう。1 つの CSS クラスが、どのボタンの文字色にも合うようになります。
+- アニメーションの速度は、作業の急ぎ具合に合わせましょう。ボタンの中の送信なら 0.6 秒、ページ全体の読み込みなら 1.2 秒です。
+- ローダーを入れる要素には、あとで入る内容と同じ高さを付けましょう。レイアウトのずれを防げます。
+- コピーした CSS の最後にある `@media (prefers-reduced-motion: reduce)` のルールは、残しておきましょう。動きを減らしたい人のために、ローダーを遅くします。
+- ボタンの中では 24px 以下にし、64〜80px の大きなローダーは、ページ全体やモーダル全体に取っておきましょう。
+
+## 今すぐ試す
+
+<strong>[https://ztools.zaions.com/ja/css-loader-generator](https://ztools.zaions.com/ja/css-loader-generator)</strong>でCSS ローダー生成を開いて使います。
+
+[ツールを開く ↗](https://ztools.zaions.com/ja/css-loader-generator)
+
+---
+
+<small>最終更新：2026-12-27 · 執筆：ZTools チーム · [このページを GitHub で編集](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/ja/docusaurus-plugin-content-docs/current/tools/generator/css-loader-generator.mdx)</small>

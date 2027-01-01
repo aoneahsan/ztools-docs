@@ -1,0 +1,135 @@
+---
+id: credit-card-generator
+title: "Générateur de numéros de carte bancaire de test, valides Luhn"
+description: "Faux numéros Visa, Mastercard, Amex, Discover, JCB, Diners Club et UnionPay, valides selon Luhn, avec CVV et expiration. Pour les tests ; ils ne peuvent rien payer."
+sidebar_label: "Générateur de numéros de carte bancaire de test"
+keywords:
+  - "credit card generator"
+  - "luhn valid card number"
+  - "test credit card"
+  - "fake card number"
+  - "visa test number"
+  - "mastercard test number"
+  - "qa card numbers"
+last_update:
+  date: 2026-12-26
+  author: "L’équipe ZTools"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# Générateur de numéros de carte bancaire de test
+
+Ce sont de faux numéros de carte destinés aux tests : chacun passe le contrôle de Luhn et commence par un vrai préfixe d’émetteur, mais aucun compte bancaire n’existe derrière, il ne peut donc rien acheter. Un générateur de numéros de carte bancaire produit des numéros qui passent la somme de contrôle de Luhn et suivent les règles de préfixe des grands émetteurs (Visa, Mastercard, Amex, Discover, JCB, Diners Club, UnionPay), strictement pour le test de logiciels, la mise au point de règles antifraude et la validation de formulaires. Le Générateur de numéros de carte bancaire de test de ZTools donne des cartes avec préfixe, longueur et chiffre de contrôle de Luhn valides, un CVV plausible et une date d’expiration future ; les équipes QA peuvent ainsi éprouver leurs formulaires de paiement de bout en bout sans toucher à de vrais prestataires de paiement. Ces numéros ne sont liés à AUCUN compte réel, ne donneront JAMAIS lieu à un débit et n’existent que pour les tests.
+
+<ToolCTA href="https://ztools.zaions.com/credit-card-generator" toolName="Générateur de numéros de carte bancaire de test" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"Ces numéros sont-ils réels ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Non. Ils passent la somme de contrôle de Luhn et correspondent aux préfixes d’émetteurs, ce qui les rend utiles pour les tests, mais ils ne sont liés à aucun compte, aucun titulaire, aucun solde.\"}},{\"@type\":\"Question\",\"name\":\"Puis-je les utiliser chez un vrai prestataire de paiement ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Non. Les prestataires tiennent une liste enregistrée de « numéros de carte de test » (par exemple 4242 4242 4242 4242 chez Stripe, listé sur cette page). Les numéros inventés par ce générateur seront refusés par les vrais environnements de test.\"}},{\"@type\":\"Question\",\"name\":\"Est-il légal d’en générer ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Oui, un numéro valide selon Luhn n’est pas illégal en soi. S’en servir pour tenter une fraude est illégal. Ne les utilisez que pour le développement et les tests, dans des environnements que vous contrôlez.\"}},{\"@type\":\"Question\",\"name\":\"Pourquoi le CVV d’Amex a-t-il 4 chiffres ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"American Express utilise un CID à 4 chiffres imprimé au recto. Les autres marques utilisent un CVV2/CVC2 à 3 chiffres au verso.\"}},{\"@type\":\"Question\",\"name\":\"Mon système antifraude va-t-il les bloquer ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"C’est possible : beaucoup de systèmes antifraude signalent les préfixes de test connus. Pour la QA, c’est très bien : le but est de confirmer que le système arrête ce qu’il doit arrêter.\"}},{\"@type\":\"Question\",\"name\":\"Comment éviter qu’ils se glissent dans de vrais systèmes ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Marquez chaque enregistrement de test (par exemple avec TEST CARD comme nom de titulaire) et assurez-vous que vos environnements de développement et de préproduction ne pointent jamais vers les API de paiement de production.\"}}]}"}</script>
+</head>
+
+## Cas d’utilisation
+
+### Test de formulaires de paiement
+
+Les testeurs éprouvent le formulaire de paiement avec des numéros valides selon Luhn pour toutes les marques de carte. Les journaux du serveur montrent comment le validateur a lu chacun d’eux.
+
+### Mise au point de règles antifraude
+
+L’équipe antifraude écrit des règles sur les préfixes BIN. Générez des lots de 100 numéros au plus par émetteur pour éprouver la détection sur des saisies inventées mais plausibles.
+
+### Tutoriels front-end
+
+Un cours en vidéo montre la validation d’un formulaire de paiement. Utilisez des numéros inventés valides selon Luhn : la démo passe le validateur sans exposer de vraie carte.
+
+### Mode test de Stripe
+
+Une plateforme de paiement en mode test n’accepte que ses propres numéros publiés. Huit numéros courants, comme 4242 4242 4242 4242, sont listés sous « Génération par lot et numéros de test » avec un bouton de copie.
+
+## Comment ça marche
+
+1. <strong>Choisissez l’émetteur</strong> : Visa (4, 16 chiffres), Mastercard (51–55 et série 2, 16), Amex (34/37, 15), Discover (6011, 644–649, 65, 16), Diners Club (14), JCB (16) ou UnionPay (62, 16).
+2. <strong>Choisissez le nombre</strong> : Une carte s’affiche tout de suite. Pour en avoir plus, ouvrez « Génération par lot et numéros de test » et choisissez jusqu’à 100.
+3. <strong>Copiez les informations</strong> : L’expiration est tirée au hasard, d’une à cinq années civiles plus tard, et le CVV a 3 chiffres (4 pour Amex). Vous pouvez saisir le nom du titulaire.
+4. <strong>Calcul du chiffre de contrôle de Luhn</strong> : Algorithme standard modulo 10 ; le dernier chiffre est fixé pour que le numéro complet passe.
+5. <strong>Exportez</strong> : Téléchargez un lot en CSV (marque, numéro, CVV, mois et année d’expiration, titulaire) ou en JSON.
+
+## Exemples
+
+<p><strong>Saisie :</strong> <bdi lang="en" dir="ltr" translate="no">{"Visa, 1 number"}</bdi></p>
+
+<p><strong>Résultat :</strong> <bdi lang="en" dir="ltr" translate="no">{"4539 1488 0343 6467 (Luhn-valid; not a real account)"}</bdi></p>
+
+---
+
+<p><strong>Saisie :</strong> <bdi lang="en" dir="ltr" translate="no">{"Amex, 1 number"}</bdi></p>
+
+<p><strong>Résultat :</strong> <bdi lang="en" dir="ltr" translate="no">{"3782 822463 10005 (15-digit Amex format)"}</bdi></p>
+
+---
+
+<p><strong>Saisie :</strong> <bdi lang="en" dir="ltr" translate="no">{"Bulk 5 Mastercard, CSV"}</bdi></p>
+
+<p><strong>Résultat :</strong> <bdi lang="en" dir="ltr" translate="no">{"Brand,Card Number,CVV,Expiry Month,Expiry Year,Cardholder — then 5 rows"}</bdi></p>
+
+## Questions fréquentes
+
+<details>
+<summary><strong>Ces numéros sont-ils réels ?</strong></summary>
+
+Non. Ils passent la somme de contrôle de Luhn et correspondent aux préfixes d’émetteurs, ce qui les rend utiles pour les tests, mais ils ne sont liés à aucun compte, aucun titulaire, aucun solde.
+
+</details>
+
+<details>
+<summary><strong>Puis-je les utiliser chez un vrai prestataire de paiement ?</strong></summary>
+
+Non. Les prestataires tiennent une liste enregistrée de « numéros de carte de test » (par exemple 4242 4242 4242 4242 chez Stripe, listé sur cette page). Les numéros inventés par ce générateur seront refusés par les vrais environnements de test.
+
+</details>
+
+<details>
+<summary><strong>Est-il légal d’en générer ?</strong></summary>
+
+Oui, un numéro valide selon Luhn n’est pas illégal en soi. S’en servir pour tenter une fraude est illégal. Ne les utilisez que pour le développement et les tests, dans des environnements que vous contrôlez.
+
+</details>
+
+<details>
+<summary><strong>Pourquoi le CVV d’Amex a-t-il 4 chiffres ?</strong></summary>
+
+American Express utilise un CID à 4 chiffres imprimé au recto. Les autres marques utilisent un CVV2/CVC2 à 3 chiffres au verso.
+
+</details>
+
+<details>
+<summary><strong>Mon système antifraude va-t-il les bloquer ?</strong></summary>
+
+C’est possible : beaucoup de systèmes antifraude signalent les préfixes de test connus. Pour la QA, c’est très bien : le but est de confirmer que le système arrête ce qu’il doit arrêter.
+
+</details>
+
+<details>
+<summary><strong>Comment éviter qu’ils se glissent dans de vrais systèmes ?</strong></summary>
+
+Marquez chaque enregistrement de test (par exemple avec TEST CARD comme nom de titulaire) et assurez-vous que vos environnements de développement et de préproduction ne pointent jamais vers les API de paiement de production.
+
+</details>
+
+## Astuces
+
+- À n’utiliser que hors production. Les vrais prestataires de paiement refusent de toute façon les numéros inventés.
+- Pour des tests d’intégration Stripe ou Adyen, prenez *leurs* numéros de test documentés : ils déclenchent des parcours simulés précis (refus, vérification 3DS, etc.).
+- Renouvelez les numéros de test de vos fixtures : garder le même numéro valide pendant des années rend les régressions invisibles.
+- Étiquetez les numéros inventés dans votre base (par exemple avec un drapeau `is_test`) pour qu’ils n’apparaissent jamais par accident dans les rapports de production.
+- Les outils qui cherchent des fuites de données de carte signalent tout numéro valide selon Luhn ; un fichier de fixtures ou un ticket d’assistance qui en est rempli peut donc donner l’alerte. Étiquetez-les comme données de test.
+
+## Essayer maintenant
+
+Ouvrez Générateur de numéros de carte bancaire de test sur <strong>[https://ztools.zaions.com/fr/credit-card-generator](https://ztools.zaions.com/fr/credit-card-generator)</strong> pour utiliser l’outil.
+
+[Ouvrir l’outil ↗](https://ztools.zaions.com/fr/credit-card-generator)
+
+---
+
+<small>Dernière mise à jour : 2026-12-26 · Auteur : L’équipe ZTools · [Modifier cette page sur GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/fr/docusaurus-plugin-content-docs/current/tools/generator/credit-card-generator.mdx)</small>

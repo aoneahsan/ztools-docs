@@ -1,0 +1,128 @@
+---
+id: json-schema-generator
+title: "JSON Schema 生成器：从示例数据推断 schema"
+description: "用任意 JSON 示例生成 JSON Schema。推断类型、必填字段，以及邮箱和日期等格式。适用于 Draft 7、2020-12 和 Draft 4。"
+sidebar_label: "JSON Schema 生成器"
+keywords:
+  - "json schema generator"
+  - "infer json schema"
+  - "json to schema"
+  - "json schema draft 2020-12"
+  - "json schema from sample"
+  - "free json schema tool"
+  - "json to json schema"
+last_update:
+  date: 2026-12-27
+  author: "ZTools 团队"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# JSON Schema 生成器
+
+JSON Schema 生成器分析一段 JSON 示例，输出对应的 JSON Schema 文档，也就是对数据结构的正式规范，用于运行时验证、API 文档和代码生成。ZTools JSON Schema 生成器会推断类型、必填与可选字段（数组中某些对象缺少的键就是可选的），以及格式提示（从文本本身判断 `date-time`、`date`、`email`、`uuid`、`uri` 和 IP 地址）。输出可以标为 Draft 7（默认）、Draft 2020-12（最新）或 Draft 4（旧版）。
+
+<ToolCTA href="https://ztools.zaions.com/tools/json-schema-generator" toolName="JSON Schema 生成器" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"工具怎样决定哪些字段是必填？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"同一数组中每个对象都有的键就是必填。只有一个对象时，它的所有键都算必填，所以如果有些字段是可选的，请粘贴包含多条记录的数组。值为 null 的键仍算存在。\"}},{\"@type\":\"Question\",\"name\":\"JSON Schema 各草案有什么区别？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Draft 4 是旧版（2013 年）；Draft 7（2018 年）适用于包括 Ajv 在内的大多数验证器；Draft 2020-12 是当前版本，OpenAPI 3.1 用的就是它。这里生成的 schema 只用基本关键字，在三种草案中含义相同，所以选你的验证器要求的草案即可。\"}},{\"@type\":\"Question\",\"name\":\"生成的 schema 能用来验证吗？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"能。交给 Ajv（Node.js / 浏览器）、Python jsonschema、Go xeipuuv/gojsonschema 或任何其他 JSON Schema 验证器。在 Ajv 中，请加上 ajv-formats 包，这样才会检查 format。\"}},{\"@type\":\"Question\",\"name\":\"能处理嵌套对象和数组吗？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"能，逐层处理。嵌套对象生成嵌套的 properties 块；数组生成一个由所有元素合并而成的 items 定义。空数组得到 items: {}，允许任何内容。\"}},{\"@type\":\"Question\",\"name\":\"一个值有多种类型时怎么办？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"类型会一起列出。[1, \\\"a\\\", true] 得到 \\\"type\\\": [\\\"string\\\", \\\"integer\\\", \\\"boolean\\\"]，有时为 null 的字段得到 [\\\"integer\\\", \\\"null\\\"]。工具不会写 anyOf、oneOf 或 enum。\"}},{\"@type\":\"Question\",\"name\":\"schema 能发现所有运行时问题吗？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"它能发现结构和类型问题，但发现不了语义约束（例如“这个数字必须为正”“这个字符串不得超过 50 个字符”）。请在生成后手动添加。\"}}]}"}</script>
+</head>
+
+## 适用场景
+
+### 生成用于运行时验证 API 响应的 schema
+
+粘贴示例 API 响应，得到 JSON Schema，再接入 Ajv 之类的验证器。API 结构变化时，你会得到清楚的验证错误，而不是在后面第三个页面上冒出奇怪的 bug。
+
+### 为现有 API 建立 OpenAPI 规范
+
+OpenAPI 3.1 用 JSON Schema 2020-12 描述请求和响应的结构。用示例数据生成 schema，去掉 `$schema` 一行，放到 `components` 下。OpenAPI 3.0 有自己的方言，`["string", "null"]` 之类的类型列表在那里要改成 `nullable: true`。
+
+### 说明复杂的 JSON 文件格式
+
+命名得当的 JSON Schema 是对 JSON 文件格式最精确的说明。从真实例子生成，完善描述，作为规范发布，人和工具都能读。
+
+### 代码生成：任何语言的带类型客户端
+
+JSON Schema 是 `quicktype` 的输入格式（TypeScript、Go、Java、C#、Python、Rust 等）。在这里生成 schema，再运行 quicktype，就能得到团队所用各种语言的带类型客户端。
+
+## 工作原理
+
+1. <strong>粘贴一段 JSON 示例</strong>：一个 JSON 值。想给它几条记录，请放进数组，它就是这样判断哪些字段可选的。错误会显示行和列。
+2. <strong>选择草案</strong>：Draft 7（默认）、2020-12（最新）或 Draft 4（旧版）。这会改变 `$schema` 一行，关键字保持不变，只是 Draft 4 没有 `examples`，所以不会写入。
+3. <strong>设置选项</strong>：“高级设置”中可以：列出必填字段和识别字符串格式（两项默认开启），用 `additionalProperties: false` 封闭对象，把示例值加为 `examples`，或把 schema 写成一行。
+4. <strong>边输入边查看 schema</strong>：工具遍历 JSON，为每个值确定类型。整数变成 `integer`，其他数字变成 `number`。数组中的各项合并为一个 `items` schema。
+5. <strong>检查并完善</strong>：复制 schema，或下载为 `schema.json`。如果要给人看，请手动加上 `title` 和 `description`。
+
+## 示例
+
+<p><strong>输入：</strong> <bdi lang="en" dir="ltr" translate="no">{"{ \"id\": 1, \"name\": \"Ahsan\", \"email\": \"a@b.com\" }"}</bdi></p>
+
+<p><strong>输出：</strong> <bdi lang="en" dir="ltr" translate="no">{"{\"$schema\":\"http://json-schema.org/draft-07/schema#\",\"type\":\"object\",\"properties\":{\"id\":{\"type\":\"integer\"},\"name\":{\"type\":\"string\"},\"email\":{\"type\":\"string\",\"format\":\"email\"}},\"required\":[\"id\",\"name\",\"email\"]}"}</bdi></p>
+
+---
+
+<p><strong>输入：</strong> <bdi lang="en" dir="ltr" translate="no">{"[{\"x\":1,\"y\":2}, {\"x\":3}]"}</bdi></p>
+
+<p><strong>输出：</strong> <bdi lang="en" dir="ltr" translate="no">{"{\"$schema\":\"http://json-schema.org/draft-07/schema#\",\"type\":\"array\",\"items\":{\"type\":\"object\",\"properties\":{\"x\":{\"type\":\"integer\"},\"y\":{\"type\":\"integer\"}},\"required\":[\"x\"]}}"}</bdi></p>
+
+## 常见问题
+
+<details>
+<summary><strong>工具怎样决定哪些字段是必填？</strong></summary>
+
+同一数组中每个对象都有的键就是必填。只有一个对象时，它的所有键都算必填，所以如果有些字段是可选的，请粘贴包含多条记录的数组。值为 `null` 的键仍算存在。
+
+</details>
+
+<details>
+<summary><strong>JSON Schema 各草案有什么区别？</strong></summary>
+
+Draft 4 是旧版（2013 年）；Draft 7（2018 年）适用于包括 Ajv 在内的大多数验证器；Draft 2020-12 是当前版本，OpenAPI 3.1 用的就是它。这里生成的 schema 只用基本关键字，在三种草案中含义相同，所以选你的验证器要求的草案即可。
+
+</details>
+
+<details>
+<summary><strong>生成的 schema 能用来验证吗？</strong></summary>
+
+能。交给 Ajv（Node.js / 浏览器）、Python `jsonschema`、Go `xeipuuv/gojsonschema` 或任何其他 JSON Schema 验证器。在 Ajv 中，请加上 `ajv-formats` 包，这样才会检查 `format`。
+
+</details>
+
+<details>
+<summary><strong>能处理嵌套对象和数组吗？</strong></summary>
+
+能，逐层处理。嵌套对象生成嵌套的 `properties` 块；数组生成一个由所有元素合并而成的 `items` 定义。空数组得到 `items: \{\}`，允许任何内容。
+
+</details>
+
+<details>
+<summary><strong>一个值有多种类型时怎么办？</strong></summary>
+
+类型会一起列出。`[1, "a", true]` 得到 `"type": ["string", "integer", "boolean"]`，有时为 null 的字段得到 `["integer", "null"]`。工具不会写 `anyOf`、`oneOf` 或 `enum`。
+
+</details>
+
+<details>
+<summary><strong>schema 能发现所有运行时问题吗？</strong></summary>
+
+它能发现结构和类型问题，但发现不了语义约束（例如“这个数字必须为正”“这个字符串不得超过 50 个字符”）。请在生成后手动添加。
+
+</details>
+
+## 技巧
+
+- 把几条真实记录放进一个数组，工具才能分清必填字段和可选字段。
+- 生成之后，给每个字段加上 `title` 和 `description`，schema 就成了活的文档。
+- 在 JavaScript/TypeScript 项目中，配合 Ajv 做运行时验证。
+- 想要最严格的约定，请手写语义约束（minimum、maximum、pattern、enum），这些从示例中看不出来。
+
+## 立即试用
+
+前往 <strong>[https://ztools.zaions.com/zh-Hans/tools/json-schema-generator](https://ztools.zaions.com/zh-Hans/tools/json-schema-generator)</strong> 打开并使用“JSON Schema 生成器”。
+
+[打开工具 ↗](https://ztools.zaions.com/zh-Hans/tools/json-schema-generator)
+
+---
+
+<small>最近更新：2026-12-27 · 作者：ZTools 团队 · [在 GitHub 上编辑此页](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/zh-Hans/docusaurus-plugin-content-docs/current/tools/data/json-schema-generator.mdx)</small>

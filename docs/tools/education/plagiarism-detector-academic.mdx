@@ -1,7 +1,7 @@
 ---
 id: plagiarism-detector-academic
-title: "Plagiarism Detector — Heuristic Originality Check for Drafts"
-description: "Heuristic plagiarism check: highlights repeated phrases, shows duplicate-content patterns. Pre-Turnitin self-check. Reads only your text, not the web."
+title: "Plagiarism Detector — Compare a Draft With Your Sources"
+description: "Paste your draft and the sources you used. The tool marks the phrases they share word for word and gives an overlap score. It does not search the web."
 sidebar_label: "Plagiarism Detector (Academic)"
 keywords:
   - "plagiarism detector"
@@ -9,17 +9,16 @@ keywords:
   - "originality check"
   - "pre-turnitin check"
   - "duplicate content checker"
-  - "self plagiarism check"
 last_update:
-  date: 2026-05-05
-  author: The ZTools team
+  date: 2026-12-26
+  author: "The ZTools team"
 ---
 
 import ToolCTA from '@site/src/components/ToolCTA';
 
 # Plagiarism Detector (Academic)
 
-A plagiarism detector compares a piece of writing against a corpus of existing text and flags spans that closely resemble sources, helping students self-check originality before submitting and helping educators triage suspect work. The ZTools Plagiarism Detector is a heuristic, browser-only tool: it analyses internal duplication (repeated phrases, copy-paste patterns), surfaces common idiomatic shortcuts, and gives a structural originality score — useful as a pre-submission self-check, but not a substitute for institutional services like Turnitin or iThenticate which compare against private + published corpora a browser tool cannot access.
+A plagiarism detector compares a piece of writing against a corpus of existing text and flags spans that closely resemble sources, helping students self-check originality before submitting and helping educators triage suspect work. The ZTools Plagiarism Detector works on a small scale, in your browser: you paste your draft and the source texts you used, and it marks every run of matching words, shows which source it came from, gives an overlap percentage and drafts a citation for each source it found. It does not look anything up, so it is a self-check against your own reading, not a substitute for Turnitin or iThenticate, which compare against collections of papers and web pages.
 
 <ToolCTA href="https://ztools.zaions.com/tools/plagiarism-detector-academic" toolName="Plagiarism Detector (Academic)" kind="browser" />
 
@@ -27,104 +26,104 @@ A plagiarism detector compares a piece of writing against a corpus of existing t
 
 ### Pre-submission self-check
 
-Before turning in an essay, run it through the detector to catch unintentional copy-paste from notes (which originally came from sources). Cleans up forgotten quotation marks and missing citations.
+Before turning in an essay, paste it next to the articles you took notes from. Sentences that slipped in word for word are marked, so you can add quotation marks and a citation or rewrite them.
 
 ### Group writing review
 
-For collaboratively-written documents, identify sections that look mass-pasted from a single team member's sources rather than synthesised, suggesting edits before submission.
+For a document written together, paste the sources each member used. The matches show which passages were copied and from which source, so the group can fix them before submission.
 
-### Editing for voice consistency
+### Checking a paraphrase
 
-Flags abrupt changes in writing style or vocabulary, which often indicate either AI-pasted text or a switch in author. Helps polish a unified voice.
+Paste the original paragraph as a source and your version as the draft. If long runs are still marked, the wording is too close; lower the minimum phrase length to 3 words to see the smaller leftovers.
 
 ### Teacher triage tool
 
-For first-pass review on a stack of essays, the detector surfaces high-internal-repetition cases worth checking more carefully with institutional tools.
+When an essay reminds you of a particular article or of another student's paper, paste both and see exactly which sentences match, before you turn to your institution's service.
 
 ## How it works
 
-1. **Paste the document** — Text area accepts the full essay or paper. No upload, all client-side.
-2. **Tokenise to n-grams** — Splits into sliding 5-9 word phrases (n-grams), normalised (lowercase, punctuation removed).
-3. **Compute repetition profile** — Counts how often each n-gram repeats; high-frequency n-grams either repeat naturally (style) or signal copy-paste from a single source.
-4. **Detect common phrases** — Compares against a small embedded corpus of high-frequency English idioms — flags filler, not plagiarism.
-5. **Surface structural flags** — Heuristic originality score, list of suspicious spans, and recommendations: add citation, rewrite in own words, or accept (idiom).
+1. <strong>Paste the draft and the sources</strong> — One box for the draft, one for each source. "Add source" makes more boxes; title, author, year and URL are optional. Everything stays in the browser.
+2. <strong>Split into words</strong> — Both texts are split at spaces. Punctuation around a word and, unless you change it, capital letters are ignored.
+3. <strong>Find shared runs of words</strong> — Any run of 4 or more matching words in a row is a match, and it is extended as far as the words agree. You can set the minimum from 2 to 8 words.
+4. <strong>Work out the overlap</strong> — Matched characters ÷ all characters in the draft. Under 15% is shown as low, 15–29% as some, 30–49% as high and 50% or more as very high.
+5. <strong>Read the report</strong> — See the matches highlighted in the draft or as a list with their source, plus a suggested APA, MLA or Chicago citation for each matched source. Copy or download the report.
 
 ## Examples
 
-**Input:** Essay with 3 spans copy-pasted from notes
+<strong>Input:</strong> The built-in example: a 31-word draft and two short sources
 
-**Output:** Detector flags 3 spans as "high internal duplication"; recommends adding citation or rewording.
-
----
-
-**Input:** Original 1500-word essay
-
-**Output:** Originality score 92%; minor repeats are common idioms ("on the other hand", "in conclusion") — accepted.
+<strong>Output:</strong> 2 matches (10 and 12 words), one from each source. 22 of 31 words matched, overlap 74%, "Very high overlap".
 
 ---
 
-**Input:** Mostly-AI-generated draft
+<strong>Input:</strong> Draft: "The study found that caffeine improves short-term memory in tired adults, but the effect faded within two hours." Source: "Researchers reported that caffeine improves short-term memory in tired adults who had slept badly."
 
-**Output:** Detector cannot directly identify AI text — but flags unusually low style variance and repetitive sentence structure as signal.
+<strong>Output:</strong> One match of 8 words: "that caffeine improves short-term memory in tired adults". Overlap 51%.
+
+---
+
+<strong>Input:</strong> Any draft, with the source boxes left empty
+
+<strong>Output:</strong> 0% overlap. That means nothing was compared, not that the draft is original.
 
 ## Frequently asked questions
 
 <details>
-<summary>**Is this as accurate as Turnitin?**</summary>
+<summary><strong>Is this as accurate as Turnitin?</strong></summary>
 
-No. Turnitin compares against a private corpus of millions of student papers + published books + the web. A browser tool cannot replicate that. This is a self-check, not an audit.
-
-</details>
-
-<details>
-<summary>**Does it work for AI-generated text?**</summary>
-
-Indirectly — AI text often has uniform style and reduced vocabulary diversity. The detector surfaces structural cues but cannot confirm AI origin without specialised AI-detection models.
+No. Turnitin compares against a very large collection of student papers, publications and web pages. This tool sees only the texts you paste. It is a self-check, not an audit.
 
 </details>
 
 <details>
-<summary>**Will it false-positive on quotations?**</summary>
+<summary><strong>Does it detect AI-generated text?</strong></summary>
 
-Quoted material with proper quotation marks is downweighted. Unmarked quotations (forgot the quotes) get flagged — exactly the use case for self-checking.
-
-</details>
-
-<details>
-<summary>**What about paraphrasing?**</summary>
-
-Light paraphrasing (synonym swaps) often still leaves n-gram overlap; the detector flags it. Heavy paraphrasing (full rewrite of structure) typically passes.
+No. It only looks for words your draft shares with the sources you paste, and says nothing about who or what wrote them.
 
 </details>
 
 <details>
-<summary>**Is my text uploaded?**</summary>
+<summary><strong>Does it flag quotations?</strong></summary>
 
-No — entirely client-side. Privacy by design. The browser tab is the entire compute environment.
+Yes. A quotation is marked like any other match, with or without quotation marks, and counts towards the overlap. Check that each marked passage that is a quotation has its marks and its citation.
 
 </details>
 
 <details>
-<summary>**What is a "good" originality score?**</summary>
+<summary><strong>What about paraphrasing?</strong></summary>
 
-For self-check purposes, 85%+ is usually fine; below 70% warrants careful review. Institutional thresholds vary widely by department.
+Only the parts left unchanged are found. Swapping a synonym every few words breaks the runs and hides them, although the text may still need a citation. A low score on a paraphrase does not make it yours.
+
+</details>
+
+<details>
+<summary><strong>Is my text uploaded?</strong></summary>
+
+No — entirely client-side. The comparison runs in the browser tab.
+
+</details>
+
+<details>
+<summary><strong>What is a "good" overlap score?</strong></summary>
+
+Lower is better, and the tool calls anything under 15% low. The number matters less than what is marked: 5% made of one uncited paragraph is a problem, 20% made of properly cited quotations may not be. Institutions set their own limits.
 
 </details>
 
 ## Tips
 
-- Use this tool first; only escalate to Turnitin or instructor review if the self-check shows real concerns.
+- Add every source you had open while writing. A passage from a text you did not paste cannot be found.
 - Always cite sources for ideas you read — not just for quoted passages. Paraphrased thought still belongs to the original author.
 - When in doubt, cite. A paper with too many citations is corrected; a paper with too few risks academic-integrity action.
-- Run the detector on each section independently; problems often concentrate in one paragraph copy-pasted from notes.
-- For thesis-level work, submit to Turnitin via your institution before final submission — heuristic tools are not enough at that stakes level.
+- Set the minimum to 6 or more words to hide common phrases such as "on the other hand" and see only the real copying.
+- For thesis-level work, submit to Turnitin via your institution before final submission — a comparison with your own sources is not enough at that level.
 
 ## Try it now
 
-Open Plagiarism Detector (Academic) at **[https://ztools.zaions.com/tools/plagiarism-detector-academic](https://ztools.zaions.com/tools/plagiarism-detector-academic)** to use the tool.
+Open Plagiarism Detector (Academic) at <strong>[https://ztools.zaions.com/tools/plagiarism-detector-academic](https://ztools.zaions.com/tools/plagiarism-detector-academic)</strong> to use the tool.
 
 [Open the tool ↗](https://ztools.zaions.com/tools/plagiarism-detector-academic)
 
 ---
 
-*Last updated: 2026-05-05 · Author: The ZTools team · [Edit this page on GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/docs/tools/education/plagiarism-detector-academic.mdx)*
+<small>Last updated: 2026-12-26 · Author: The ZTools team · [Edit this page on GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/docs/tools/education/plagiarism-detector-academic.mdx)</small>

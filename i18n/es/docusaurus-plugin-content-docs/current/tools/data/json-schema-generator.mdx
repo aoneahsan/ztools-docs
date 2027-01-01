@@ -1,0 +1,128 @@
+---
+id: json-schema-generator
+title: "Generador de JSON Schema: deduce un esquema desde tus datos"
+description: "Genera un JSON Schema a partir de cualquier JSON. Deduce tipos, campos obligatorios y formatos como email y date. Para Draft 7, 2020-12 y Draft 4."
+sidebar_label: "Generador de JSON Schema"
+keywords:
+  - "json schema generator"
+  - "infer json schema"
+  - "json to schema"
+  - "json schema draft 2020-12"
+  - "json schema from sample"
+  - "free json schema tool"
+  - "json to json schema"
+last_update:
+  date: 2026-12-27
+  author: "El equipo de ZTools"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# Generador de JSON Schema
+
+Un generador de JSON Schema analiza un ejemplo de JSON y escribe el documento JSON Schema que le corresponde: una especificación formal de la forma de los datos, que se usa para validar en ejecución, documentar API y generar código. El Generador de JSON Schema de ZTools deduce los tipos, los campos obligatorios y opcionales (una clave que falta en algunos objetos de un arreglo es opcional) y pistas de formato (`date-time`, `date`, `email`, `uuid`, `uri` y direcciones IP, a partir del propio texto). El resultado puede marcarse como Draft 7 (el predeterminado), Draft 2020-12 (el más reciente) o Draft 4 (antiguo).
+
+<ToolCTA href="https://ztools.zaions.com/tools/json-schema-generator" toolName="Generador de JSON Schema" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"¿Cómo decide la herramienta qué campos son obligatorios?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Una clave es obligatoria cuando la tienen todos los objetos del mismo arreglo. En un objeto suelto eso significa todas sus claves, así que pega un arreglo de registros si algunos campos son opcionales. Una clave cuyo valor es null cuenta como presente.\"}},{\"@type\":\"Question\",\"name\":\"¿Qué diferencia hay entre los drafts de JSON Schema?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Draft 4 es antiguo (2013); Draft 7 (2018) funciona en la mayoría de los validadores, incluido Ajv; Draft 2020-12 es el actual y el que usa OpenAPI 3.1. Los esquemas de esta herramienta usan palabras clave básicas que significan lo mismo en los tres, así que elige el draft que espera tu validador.\"}},{\"@type\":\"Question\",\"name\":\"¿Puedo usar el esquema generado para validar?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Sí: pásaselo a Ajv (Node.js / navegador), a jsonschema de Python, a xeipuuv/gojsonschema de Go o a cualquier otro validador de JSON Schema. En Ajv, agrega el paquete ajv-formats para que se compruebe format.\"}},{\"@type\":\"Question\",\"name\":\"¿Admite objetos y arreglos anidados?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Sí, de forma recursiva. Los objetos anidados producen bloques properties anidados; los arreglos producen una definición items que combina todos sus elementos. Un arreglo vacío da items: {}, que permite cualquier cosa.\"}},{\"@type\":\"Question\",\"name\":\"¿Y si un valor tiene más de un tipo?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Los tipos se ponen juntos en una lista. [1, \\\"a\\\", true] da \\\"type\\\": [\\\"string\\\", \\\"integer\\\", \\\"boolean\\\"], y un campo que a veces es null da [\\\"integer\\\", \\\"null\\\"]. La herramienta no escribe anyOf, oneOf ni enum.\"}},{\"@type\":\"Question\",\"name\":\"¿El esquema detecta todos los problemas en ejecución?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Detecta problemas de forma y de tipo, pero no reglas de significado (p. ej., “este número debe ser positivo”, “este texto debe tener ≤ 50 caracteres”). Agrégalas a mano después de generar.\"}}]}"}</script>
+</head>
+
+## Casos de uso
+
+### Generar un esquema para validar respuestas de API en ejecución
+
+Pega una respuesta de API de ejemplo, obtén un JSON Schema y conéctalo a un validador como Ajv. Cuando la API cambie de forma, recibirás un error de validación claro en lugar de un fallo extraño tres pantallas después.
+
+### Crear una especificación OpenAPI para una API existente
+
+OpenAPI 3.1 usa JSON Schema 2020-12 para la forma de solicitudes y respuestas. Genera un esquema desde un payload de ejemplo, quita la línea `$schema` y ponlo en `components`. OpenAPI 3.0 tiene su propio dialecto, así que ahí una lista de tipos como `["string", "null"]` tiene que pasar a `nullable: true`.
+
+### Documentar un formato de archivo JSON complejo
+
+Un JSON Schema con buenos nombres es la documentación más precisa de un formato JSON. Genéralo desde un ejemplo real, mejora las descripciones y publícalo como tu especificación: lo pueden leer tanto personas como herramientas.
+
+### Generar código: clientes con tipos en cualquier lenguaje
+
+JSON Schema es uno de los formatos de entrada de `quicktype` (TypeScript, Go, Java, C#, Python, Rust...). Genera aquí el esquema y ejecuta quicktype para obtener clientes con tipos en todos los lenguajes que usa tu equipo.
+
+## Cómo funciona
+
+1. <strong>Pega un ejemplo de JSON</strong>: Un solo valor JSON. Para darle varios registros, ponlos en un arreglo: así aprende qué campos son opcionales. Los errores muestran la línea y la columna.
+2. <strong>Elige el draft</strong>: Draft 7 (el predeterminado), 2020-12 (el más reciente) o Draft 4 (antiguo). Esto cambia la línea `$schema`; las palabras clave son las mismas, salvo que Draft 4 no tiene `examples` y no las recibe.
+3. <strong>Define las opciones</strong>: En Configuración avanzada: indicar los campos obligatorios y detectar formatos de texto (los dos activados), cerrar los objetos con `additionalProperties: false`, agregar los valores del ejemplo como `examples` o escribir el esquema en una sola línea.
+4. <strong>Lee el esquema mientras escribes</strong>: La herramienta recorre el JSON y da un tipo a cada valor. Los números enteros pasan a `integer`, los demás a `number`. Los elementos de un arreglo se combinan en un solo esquema `items`.
+5. <strong>Revisa y mejora</strong>: Copia el esquema o descárgalo como `schema.json`, y después agrega a mano `title` y `description` si lo van a leer personas.
+
+## Ejemplos
+
+<p><strong>Entrada:</strong> <bdi lang="en" dir="ltr" translate="no">{"{ \"id\": 1, \"name\": \"Ahsan\", \"email\": \"a@b.com\" }"}</bdi></p>
+
+<p><strong>Resultado:</strong> <bdi lang="en" dir="ltr" translate="no">{"{\"$schema\":\"http://json-schema.org/draft-07/schema#\",\"type\":\"object\",\"properties\":{\"id\":{\"type\":\"integer\"},\"name\":{\"type\":\"string\"},\"email\":{\"type\":\"string\",\"format\":\"email\"}},\"required\":[\"id\",\"name\",\"email\"]}"}</bdi></p>
+
+---
+
+<p><strong>Entrada:</strong> <bdi lang="en" dir="ltr" translate="no">{"[{\"x\":1,\"y\":2}, {\"x\":3}]"}</bdi></p>
+
+<p><strong>Resultado:</strong> <bdi lang="en" dir="ltr" translate="no">{"{\"$schema\":\"http://json-schema.org/draft-07/schema#\",\"type\":\"array\",\"items\":{\"type\":\"object\",\"properties\":{\"x\":{\"type\":\"integer\"},\"y\":{\"type\":\"integer\"}},\"required\":[\"x\"]}}"}</bdi></p>
+
+## Preguntas frecuentes
+
+<details>
+<summary><strong>¿Cómo decide la herramienta qué campos son obligatorios?</strong></summary>
+
+Una clave es obligatoria cuando la tienen todos los objetos del mismo arreglo. En un objeto suelto eso significa todas sus claves, así que pega un arreglo de registros si algunos campos son opcionales. Una clave cuyo valor es `null` cuenta como presente.
+
+</details>
+
+<details>
+<summary><strong>¿Qué diferencia hay entre los drafts de JSON Schema?</strong></summary>
+
+Draft 4 es antiguo (2013); Draft 7 (2018) funciona en la mayoría de los validadores, incluido Ajv; Draft 2020-12 es el actual y el que usa OpenAPI 3.1. Los esquemas de esta herramienta usan palabras clave básicas que significan lo mismo en los tres, así que elige el draft que espera tu validador.
+
+</details>
+
+<details>
+<summary><strong>¿Puedo usar el esquema generado para validar?</strong></summary>
+
+Sí: pásaselo a Ajv (Node.js / navegador), a `jsonschema` de Python, a `xeipuuv/gojsonschema` de Go o a cualquier otro validador de JSON Schema. En Ajv, agrega el paquete `ajv-formats` para que se compruebe `format`.
+
+</details>
+
+<details>
+<summary><strong>¿Admite objetos y arreglos anidados?</strong></summary>
+
+Sí, de forma recursiva. Los objetos anidados producen bloques `properties` anidados; los arreglos producen una definición `items` que combina todos sus elementos. Un arreglo vacío da `items: \{\}`, que permite cualquier cosa.
+
+</details>
+
+<details>
+<summary><strong>¿Y si un valor tiene más de un tipo?</strong></summary>
+
+Los tipos se ponen juntos en una lista. `[1, "a", true]` da `"type": ["string", "integer", "boolean"]`, y un campo que a veces es null da `["integer", "null"]`. La herramienta no escribe `anyOf`, `oneOf` ni `enum`.
+
+</details>
+
+<details>
+<summary><strong>¿El esquema detecta todos los problemas en ejecución?</strong></summary>
+
+Detecta problemas de forma y de tipo, pero no reglas de significado (p. ej., “este número debe ser positivo”, “este texto debe tener ≤ 50 caracteres”). Agrégalas a mano después de generar.
+
+</details>
+
+## Consejos
+
+- Pon varios registros reales en un arreglo, para que la herramienta distinga los campos obligatorios de los opcionales.
+- Después de generar, agrega `title` y `description` a cada campo: convierten el esquema en documentación viva.
+- Combínalo con Ajv para validar en ejecución en proyectos de JavaScript o TypeScript.
+- Para el contrato más estricto, escribe a mano las reglas de significado (minimum, maximum, pattern, enum). Un ejemplo no puede mostrarlas.
+
+## Probar ahora
+
+Abre Generador de JSON Schema en <strong>[https://ztools.zaions.com/es/tools/json-schema-generator](https://ztools.zaions.com/es/tools/json-schema-generator)</strong> para usar la herramienta.
+
+[Abrir la herramienta ↗](https://ztools.zaions.com/es/tools/json-schema-generator)
+
+---
+
+<small>Última actualización: 2026-12-27 · Autor: El equipo de ZTools · [Editar esta página en GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/es/docusaurus-plugin-content-docs/current/tools/data/json-schema-generator.mdx)</small>

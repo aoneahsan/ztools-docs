@@ -1,28 +1,27 @@
 ---
 id: color-picker
-title: "Color Picker — HEX, RGB, HSL, OKLCH (Visual & Eyedropper)"
-description: "Pick colors visually, get HEX, RGB, HSL, OKLCH, CMYK values. Eyedropper, palette saving, contrast checker. Picks colours off the screen in Chrome and Edge."
+title: "Color Picker — Get HEX, RGB & HSL From Any Image"
+description: "Pick a color from an image or by hand and copy it as HEX, RGB, HSL, HSV or CMYK. Shows contrast against white and black text. Nothing is uploaded."
 sidebar_label: "Color Picker"
 keywords:
   - "color picker"
   - "hex color picker"
   - "rgb color picker"
   - "hsl picker"
-  - "oklch picker"
   - "color converter"
   - "eyedropper online"
   - "wcag contrast checker"
   - "color palette tool"
 last_update:
-  date: 2026-05-05
-  author: The ZTools team
+  date: 2026-12-26
+  author: "The ZTools team"
 ---
 
 import ToolCTA from '@site/src/components/ToolCTA';
 
 # Color Picker
 
-A color picker lets you select a color visually and read its values in any standard color space — HEX (`#3B82F6`), RGB (`rgb(59, 130, 246)`), HSL (`hsl(217, 91%, 60%)`), OKLCH (the perceptually uniform space CSS introduced in 2023), and CMYK (for print). The ZTools Color Picker uses a 2D HSL canvas plus a hue strip, supports the browser's native `EyeDropper` API on Chrome/Edge for picking colors anywhere on screen, and shows simultaneous output in all formats so you can copy whichever your codebase uses. Includes a WCAG 2.1 contrast checker against any background you provide.
+A color picker lets you select a color visually and read its values in any standard color space — HEX (`#3B82F6`), RGB (`rgb(59, 130, 246)`), HSL (`hsl(217, 91%, 60%)`), HSV, and CMYK (for print). In the ZTools Color Picker you can open an image and click the exact pixel you want, use your browser's own color dialog, or type a hex code. All five formats update together, each with a copy button. It also shows the WCAG contrast of white and black text on the color, with an AA or fail label.
 
 <ToolCTA href="https://ztools.zaions.com/color-picker" toolName="Color Picker" kind="browser" />
 
@@ -30,97 +29,97 @@ A color picker lets you select a color visually and read its values in any stand
 
 ### Matching a brand color from a screenshot
 
-Open the screenshot in any image viewer. Click the eyedropper button in our color picker (Chrome/Edge), hover over the brand color, click. The HEX, RGB, HSL, and OKLCH values populate instantly. Copy the format your CSS uses and paste into your stylesheet.
+Drop the screenshot into the image box and move the mouse over it: the hex under the pointer shows as you go. Click the brand color and every format fills in. Copy the one your CSS uses and paste it into your stylesheet.
 
-### Building an accessible color palette
+### Checking text on a colored button
 
-Start from your primary color, adjust HSL Lightness in 10% increments to produce a 50/100/200/.../900 scale (the Tailwind / Material Design pattern). Run each step through the contrast checker against white and black backgrounds to confirm WCAG AA (4.5:1 for body text, 3:1 for UI).
+Enter the button color and open Advanced settings. You see the contrast ratio for white text and for black text, each marked AA (4.5:1 or more), AA Large (3:1 or more) or Fail. If both numbers are close, take the higher one.
 
-### Converting between color spaces for print
+### Getting a rough CMYK value for print
 
-Designers handing off to print need CMYK values. Pick the screen color, copy the CMYK output. Note that CMYK is a print-only space — the conversion is approximate (it depends on the printer's ink profile) but our values use the standard SWOP/FOGRA39 mapping that print shops recognize.
+Designers handing off to print need CMYK values. Pick the screen color and copy the CMYK value under Advanced settings. It comes from the plain RGB formula, without an ink profile such as SWOP or FOGRA39, so treat it as a starting point and let the print shop convert the final file.
 
-### Generating CSS color tokens for a design system
+### Finding a hover, border or accent shade
 
-OKLCH is the modern way to define color tokens because lightness changes are perceptually uniform across hues — `oklch(60% 0.15 250)` and `oklch(60% 0.15 30)` look equally bright, which HSL does not guarantee. Pick your base color, copy the OKLCH output, and use it directly in your CSS custom properties.
+Under Variations you get a lighter version (30% toward white), a darker one (30% toward black) and the complement. Click any of them to make it the current color, copy its values, and click again to go another step.
 
 ## How it works
 
-1. **Choose a color visually** — Click anywhere on the 2D saturation/lightness canvas, drag the hue slider. The selected color shows large in the preview pane with all formats updating live.
-2. **Or use the EyeDropper API** — In Chrome/Edge, click the eyedropper icon. The browser permits a pixel-perfect pick from anywhere on screen — including videos, other apps via screen-share, and other tabs.
-3. **Read values in any format** — HEX, HEX with alpha, rgb()/rgba(), hsl()/hsla(), hwb(), lab(), lch(), oklch(), CMYK. Each has a copy button.
-4. **Check contrast** — Enter a background color (default white). The tool computes WCAG 2.1 contrast ratio and labels the result Pass AA / Pass AAA / Fail for both normal and large text.
-5. **Save to palette** — Click Save to add the color to your local palette (stored in browser, persists across visits). Export the palette as JSON, CSS variables, or SCSS map when you're done.
+1. <strong>Pick a color directly</strong> — Click the color box to open your browser's color dialog, or type a hex code such as #6366F1 or #abc. The large swatch and every value update at once.
+2. <strong>Or pick it from an image</strong> — Drop an image up to 25 MB (PNG, JPG, GIF, WebP) or click to upload it, then click or tap the spot you want. The tool reads that one pixel. The image stays in your browser.
+3. <strong>Read values in any format</strong> — HEX, RGB and HSL sit next to the swatch. HSV and CMYK are under Advanced settings. Each has a copy button.
+4. <strong>Check contrast</strong> — Advanced settings shows white text and black text on your color, with the WCAG ratio of each and the label AA, AA Large or Fail.
+5. <strong>Go back to a recent color</strong> — Your last 12 colors stay on the page under Recent colours until you reload or press Reset. Download swatch saves the current color as a 512×512 PNG.
 
 ## Examples
 
-**Input:** Visual pick at Hue 217°, Saturation 91%, Lightness 60%
+<strong>Input:</strong> Hex code #3B82F6 typed into the color box
 
-**Output:** HEX: #3B82F6 — RGB: 59, 130, 246 — HSL: 217°, 91%, 60% — OKLCH: 64.5% 0.18 250
+<strong>Output:</strong> #3b82f6 — rgb(59, 130, 246) — hsl(217, 91%, 60%) — hsv(217, 76%, 96%) — cmyk(76%, 47%, 0%, 4%)
 
 ---
 
-**Input:** EyeDropper pick from a logo
+<strong>Input:</strong> Click on the orange part of an uploaded logo
 
-**Output:** HEX: #FF6B35
+<strong>Output:</strong> #ff6b35 — rgb(255, 107, 53) — hsl(16, 100%, 60%)
 
 ## Frequently asked questions
 
 <details>
-<summary>**What color format should I use in CSS?**</summary>
+<summary><strong>What color format should I use in CSS?</strong></summary>
 
-For new projects, prefer OKLCH — it produces perceptually uniform palettes and ships in every modern browser since 2023. For existing projects, match what is already there: most use HEX or HSL. RGB is fine but more verbose.
-
-</details>
-
-<details>
-<summary>**Why does the EyeDropper button not work?**</summary>
-
-The Window EyeDropper API is currently Chromium-only (Chrome, Edge, Brave, Opera). Firefox and Safari do not implement it. As a fallback, take a screenshot and pick from the image, or enter the hex value manually if you can read it.
+Match what the project already uses; most use HEX or HSL, and RGB gives the same color with more typing. For a new color system, OKLCH keeps lightness steps even and all current browsers support it. This tool does not output OKLCH, but it gives you the hex to start from.
 
 </details>
 
 <details>
-<summary>**How do I know if a color combination passes WCAG?**</summary>
+<summary><strong>Can I pick a color from anywhere on my screen?</strong></summary>
 
-Our contrast checker computes the ratio. WCAG 2.1 AA requires 4.5:1 for body text, 3:1 for large text (18pt+ or 14pt+ bold). AAA requires 7:1 and 4.5:1 respectively. Pass values are highlighted green; failures red.
-
-</details>
-
-<details>
-<summary>**What is the difference between HSL and OKLCH?**</summary>
-
-HSL's "lightness" is a math construct that does not match perceived brightness — yellow at 50% lightness looks much brighter than blue at 50% lightness. OKLCH uses the OKLab perceptual model, so equal lightness values look equally bright across hues. This makes OKLCH the right choice for color systems with consistent steps.
+In desktop Chrome and Edge, yes: click the color box and use the eyedropper inside the browser's color dialog. Other browsers may not have one there. Taking a screenshot and dropping it into the image box works everywhere.
 
 </details>
 
 <details>
-<summary>**Can I import a color palette?**</summary>
+<summary><strong>How do I know if a color combination passes WCAG?</strong></summary>
 
-Yes — paste any list of hex codes (one per line, or comma-separated) into the import box. The palette manager deduplicates and adds them. Exports support JSON, CSS variables, SCSS, and the Adobe ASE format.
+Advanced settings shows the ratio of white and of black text on your color. WCAG 2.1 AA requires 4.5:1 for body text, 3:1 for large text (18pt+ or 14pt+ bold). AAA requires 7:1 and 4.5:1 respectively. To test two colors of your own against each other, use our Color Contrast Checker.
 
 </details>
 
 <details>
-<summary>**Are colors stored on a server?**</summary>
+<summary><strong>What is the difference between HSL and HSV?</strong></summary>
 
-No. Your saved palette lives in your browser's localStorage. To sync across devices, export to JSON, save in your password manager or notes app, and import on the other device.
+Both use the same hue angle. In HSL, 100% lightness is always white and the pure color sits at 50%. In HSV, 100% value is the brightest form of the color, and you get white by lowering the saturation. CSS understands HSL; HSV is what the color square in most design apps shows.
+
+</details>
+
+<details>
+<summary><strong>Does it keep a palette?</strong></summary>
+
+No. It remembers the last 12 colors you picked, and only until you reload the page. Copy the values you want to keep into your stylesheet or design file, or use our Color Palette tool to build a set.
+
+</details>
+
+<details>
+<summary><strong>Are colors stored on a server?</strong></summary>
+
+No. The image is read in your browser and never uploaded, and neither the image nor the recent colors are kept after you leave the page.
 
 </details>
 
 ## Tips
 
 - Always check contrast against the actual background you will use, not assumed white.
-- Build palettes in OKLCH for predictable lightness steps; convert to HEX only at output time.
-- For brand-color matching from photos, take a high-res screenshot first — image compression destroys color fidelity.
-- Save 5–8 brand colors to your palette and export as CSS variables — paste into your `:root \{\}` and you have a typed token system in 30 seconds.
+- Zoom in on the screenshot before you crop it. A bigger flat area of color is easier to hit with a finger or mouse.
+- For brand-color matching from photos, start from a PNG or the original file if you can. JPEG compression shifts colors slightly, most of all near edges.
+- On a photo, sample a few nearby spots and compare them under Recent colours. One pixel can be noise.
 
 ## Try it now
 
-Open Color Picker at **[https://ztools.zaions.com/color-picker](https://ztools.zaions.com/color-picker)** to use the tool.
+Open Color Picker at <strong>[https://ztools.zaions.com/color-picker](https://ztools.zaions.com/color-picker)</strong> to use the tool.
 
 [Open the tool ↗](https://ztools.zaions.com/color-picker)
 
 ---
 
-*Last updated: 2026-05-05 · Author: The ZTools team · [Edit this page on GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/docs/tools/image/color-picker.mdx)*
+<small>Last updated: 2026-12-26 · Author: The ZTools team · [Edit this page on GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/docs/tools/image/color-picker.mdx)</small>

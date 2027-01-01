@@ -1,0 +1,128 @@
+---
+id: json-schema-generator
+title: "منشئ JSON Schema: استنتج المخطط من بيانات نموذجية"
+description: "أنشئ JSON Schema من أي عيّنة JSON. يستنتج الأنواع والحقول المطلوبة والصيغ مثل البريد والتاريخ. لـ Draft 7 و2020-12 وDraft 4."
+sidebar_label: "منشئ JSON Schema"
+keywords:
+  - "json schema generator"
+  - "infer json schema"
+  - "json to schema"
+  - "json schema draft 2020-12"
+  - "json schema from sample"
+  - "free json schema tool"
+  - "json to json schema"
+last_update:
+  date: 2026-12-27
+  author: "فريق ZTools"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# منشئ JSON Schema
+
+يحلل منشئ JSON Schema عيّنة JSON وينتج مستند JSON Schema مطابقًا، وهو مواصفة رسمية لشكل البيانات تُستخدم للتحقق وقت التشغيل وتوثيق API وتوليد الكود. يستنتج منشئ JSON Schema من ZTools الأنواع، والحقول المطلوبة والاختيارية (المفتاح الغائب عن بعض كائنات المصفوفة اختياري)، وتلميحات الصيغة (`date-time` و`date` و`email` و`uuid` و`uri` وعناوين IP، من النص نفسه). ويمكن وسم الناتج بأنه Draft 7 (الافتراضي) أو Draft 2020-12 (الأحدث) أو Draft 4 (القديم).
+
+<ToolCTA href="https://ztools.zaions.com/tools/json-schema-generator" toolName="منشئ JSON Schema" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"كيف تقرر الأداة الحقول المطلوبة؟\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"يكون المفتاح مطلوبًا حين يوجد في كل كائنات المصفوفة الواحدة. وللكائن المفرد يعني ذلك كل مفاتيحه، فالصق مصفوفة سجلات إذا كانت بعض الحقول اختيارية. ويُحسب المفتاح الذي قيمته null موجودًا.\"}},{\"@type\":\"Question\",\"name\":\"ما الفرق بين مسودات JSON Schema؟\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"‏Draft 4 قديم (2013)، وDraft 7 ‏(2018) يعمل في معظم المدققات ومنها Ajv، وDraft 2020-12 هو الحالي وما يستخدمه OpenAPI 3.1. تستخدم المخططات المنشأة هنا كلمات مفتاحية أساسية لها المعنى نفسه في الثلاثة، فاختر المسودة التي يتوقعها مدققك.\"}},{\"@type\":\"Question\",\"name\":\"هل يمكنني استخدام المخطط المُنشأ للتحقق؟\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"نعم، مرره إلى Ajv ‏(Node.js أو المتصفح)، أو jsonschema في Python، أو xeipuuv/gojsonschema في Go، أو أي مدقق JSON Schema آخر. وفي Ajv أضف حزمة ajv-formats ليُفحص format.\"}},{\"@type\":\"Question\",\"name\":\"هل يتعامل مع الكائنات والمصفوفات المتداخلة؟\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"نعم، تعاوديًا. تنتج الكائنات المتداخلة كتل properties متداخلة، وتنتج المصفوفات تعريف items واحدًا مدمجًا من كل عناصرها. وتعطي المصفوفة الفارغة items: {} الذي يسمح بأي شيء.\"}},{\"@type\":\"Question\",\"name\":\"ماذا لو كان للقيمة أكثر من نوع؟\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"تُذكر الأنواع معًا. يعطي [1, \\\"a\\\", true] ‏\\\"type\\\": [\\\"string\\\", \\\"integer\\\", \\\"boolean\\\"]، ويعطي الحقل الذي يكون null أحيانًا [\\\"integer\\\", \\\"null\\\"]. ولا تكتب الأداة anyOf أو oneOf أو enum.\"}},{\"@type\":\"Question\",\"name\":\"هل يكشف المخطط كل مشكلة وقت التشغيل؟\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"يكشف مشكلات الشكل والنوع لا القيود الدلالية (مثل «يجب أن يكون هذا العدد موجبًا» أو «يجب ألا تزيد هذه السلسلة على 50 حرفًا»). أضفها يدويًا بعد الإنشاء.\"}}]}"}</script>
+</head>
+
+## حالات الاستخدام
+
+### إنشاء مخطط للتحقق من ردود API وقت التشغيل
+
+الصق رد API نموذجيًا، وخذ JSON Schema، وضعه في مدقق مثل Ajv. وحين يتغير شكل API تحصل على خطأ تحقق واضح بدل خلل غريب بعد ثلاث شاشات.
+
+### بناء مواصفة OpenAPI لواجهة موجودة
+
+يستخدم OpenAPI 3.1 ‏JSON Schema 2020-12 لأشكال الطلبات والردود. أنشئ مخططًا من حمولة نموذجية، واحذف سطر `$schema`، وضعه تحت `components`. أما OpenAPI 3.0 فله لهجته الخاصة، فيجب أن تصبح قائمة أنواع مثل `["string", "null"]` هناك `nullable: true`.
+
+### توثيق صيغة ملف JSON معقدة
+
+مخطط JSON Schema بأسماء جيدة هو أدق توثيق لصيغة ملف JSON. أنشئه من مثال حقيقي، وحسّن الأوصاف، وانشره مواصفة لك، يقرؤها الناس والأدوات معًا.
+
+### توليد الكود: عملاء محددو الأنواع بأي لغة
+
+‏JSON Schema هو صيغة الإدخال لـ `quicktype` (TypeScript وGo وJava وC#‎ وPython وRust وغيرها). أنشئ المخطط هنا، وشغّل quicktype لتحصل على عملاء محددي الأنواع بكل لغة يستخدمها فريقك.
+
+## طريقة العمل
+
+1. <strong>الصق عيّنة JSON واحدة</strong> — قيمة JSON واحدة. لإعطائه عدة سجلات ضعها في مصفوفة، فهكذا يعرف الحقول الاختيارية. وتعرض الأخطاء السطر والعمود.
+2. <strong>اختر إصدار المسودة</strong> — ‏Draft 7 (الافتراضي) أو 2020-12 (الأحدث) أو Draft 4 (القديم). يغيّر هذا سطر `$schema`، وتبقى الكلمات المفتاحية نفسها، إلا أن Draft 4 ليس فيه `examples` فلا تُضاف إليه.
+3. <strong>اضبط الخيارات</strong> — في «إعدادات متقدمة»: ذكر الحقول المطلوبة واكتشاف صيغ السلاسل (كلاهما مفعّل)، وإغلاق الكائنات بـ `additionalProperties: false`، وإضافة قيم العيّنة كـ `examples`، وكتابة المخطط في سطر واحد.
+4. <strong>اقرأ المخطط أثناء الكتابة</strong> — تمر الأداة على JSON وتعطي كل قيمة نوعًا. تصبح الأعداد الصحيحة `integer`، وغيرها `number`. وتُدمج عناصر المصفوفة في مخطط `items` واحد.
+5. <strong>راجع وحسّن</strong> — انسخ المخطط أو نزّله باسم `schema.json`، ثم أضف `title` و`description` يدويًا إذا كان الناس سيقرؤونه.
+
+## أمثلة
+
+<p><strong>الإدخال:</strong> <bdi lang="en" dir="ltr" translate="no">{"{ \"id\": 1, \"name\": \"Ahsan\", \"email\": \"a@b.com\" }"}</bdi></p>
+
+<p><strong>الناتج:</strong> <bdi lang="en" dir="ltr" translate="no">{"{\"$schema\":\"http://json-schema.org/draft-07/schema#\",\"type\":\"object\",\"properties\":{\"id\":{\"type\":\"integer\"},\"name\":{\"type\":\"string\"},\"email\":{\"type\":\"string\",\"format\":\"email\"}},\"required\":[\"id\",\"name\",\"email\"]}"}</bdi></p>
+
+---
+
+<p><strong>الإدخال:</strong> <bdi lang="en" dir="ltr" translate="no">{"[{\"x\":1,\"y\":2}, {\"x\":3}]"}</bdi></p>
+
+<p><strong>الناتج:</strong> <bdi lang="en" dir="ltr" translate="no">{"{\"$schema\":\"http://json-schema.org/draft-07/schema#\",\"type\":\"array\",\"items\":{\"type\":\"object\",\"properties\":{\"x\":{\"type\":\"integer\"},\"y\":{\"type\":\"integer\"}},\"required\":[\"x\"]}}"}</bdi></p>
+
+## الأسئلة الشائعة
+
+<details>
+<summary><strong>كيف تقرر الأداة الحقول المطلوبة؟</strong></summary>
+
+يكون المفتاح مطلوبًا حين يوجد في كل كائنات المصفوفة الواحدة. وللكائن المفرد يعني ذلك كل مفاتيحه، فالصق مصفوفة سجلات إذا كانت بعض الحقول اختيارية. ويُحسب المفتاح الذي قيمته `null` موجودًا.
+
+</details>
+
+<details>
+<summary><strong>ما الفرق بين مسودات JSON Schema؟</strong></summary>
+
+‏Draft 4 قديم (2013)، وDraft 7 ‏(2018) يعمل في معظم المدققات ومنها Ajv، وDraft 2020-12 هو الحالي وما يستخدمه OpenAPI 3.1. تستخدم المخططات المنشأة هنا كلمات مفتاحية أساسية لها المعنى نفسه في الثلاثة، فاختر المسودة التي يتوقعها مدققك.
+
+</details>
+
+<details>
+<summary><strong>هل يمكنني استخدام المخطط المُنشأ للتحقق؟</strong></summary>
+
+نعم، مرره إلى Ajv ‏(Node.js أو المتصفح)، أو `jsonschema` في Python، أو `xeipuuv/gojsonschema` في Go، أو أي مدقق JSON Schema آخر. وفي Ajv أضف حزمة `ajv-formats` ليُفحص `format`.
+
+</details>
+
+<details>
+<summary><strong>هل يتعامل مع الكائنات والمصفوفات المتداخلة؟</strong></summary>
+
+نعم، تعاوديًا. تنتج الكائنات المتداخلة كتل `properties` متداخلة، وتنتج المصفوفات تعريف `items` واحدًا مدمجًا من كل عناصرها. وتعطي المصفوفة الفارغة `items: \{\}` الذي يسمح بأي شيء.
+
+</details>
+
+<details>
+<summary><strong>ماذا لو كان للقيمة أكثر من نوع؟</strong></summary>
+
+تُذكر الأنواع معًا. يعطي `[1, "a", true]` ‏`"type": ["string", "integer", "boolean"]`، ويعطي الحقل الذي يكون null أحيانًا `["integer", "null"]`. ولا تكتب الأداة `anyOf` أو `oneOf` أو `enum`.
+
+</details>
+
+<details>
+<summary><strong>هل يكشف المخطط كل مشكلة وقت التشغيل؟</strong></summary>
+
+يكشف مشكلات الشكل والنوع لا القيود الدلالية (مثل «يجب أن يكون هذا العدد موجبًا» أو «يجب ألا تزيد هذه السلسلة على 50 حرفًا»). أضفها يدويًا بعد الإنشاء.
+
+</details>
+
+## نصائح
+
+- ضع عدة سجلات حقيقية في مصفوفة واحدة لتميّز الأداة الحقول المطلوبة من الاختيارية.
+- بعد الإنشاء أضف `title` و`description` لكل حقل، فيصبح المخطط توثيقًا حيًا.
+- استخدمه مع Ajv للتحقق وقت التشغيل في مشاريع JavaScript وTypeScript.
+- لأقوى عقد اكتب القيود الدلالية يدويًا (minimum وmaximum وpattern وenum). فالعيّنة لا تستطيع إظهارها.
+
+## جرّبها الآن
+
+افتح «منشئ JSON Schema» على <strong>[https://ztools.zaions.com/ar/tools/json-schema-generator](https://ztools.zaions.com/ar/tools/json-schema-generator)</strong> لاستخدام الأداة.
+
+[فتح الأداة ↗](https://ztools.zaions.com/ar/tools/json-schema-generator)
+
+---
+
+<small>آخر تحديث: 2026-12-27 · الكاتب: فريق ZTools · [تعديل هذه الصفحة على GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/ar/docusaurus-plugin-content-docs/current/tools/data/json-schema-generator.mdx)</small>

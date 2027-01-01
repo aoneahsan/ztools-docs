@@ -1,7 +1,7 @@
 ---
 id: analyze-json
-title: "JSON Analyzer — Structure, Key Counts and Value Types"
-description: "Analyze JSON for structure stats: depth, key count, array sizes, type distribution, longest paths, common patterns. Free. Finds keys whose type changes."
+title: "JSON Analyzer — Validity, Structure and Value Types"
+description: "Check JSON and see its structure in numbers: size, depth, total keys, and counts of objects, arrays, strings, numbers, booleans and nulls. Finds duplicate keys."
 sidebar_label: "Analyze JSON"
 keywords:
   - "analyze json"
@@ -11,112 +11,112 @@ keywords:
   - "json type analyzer"
   - "free json analyzer"
 last_update:
-  date: 2026-05-05
-  author: The ZTools team
+  date: 2026-12-26
+  author: "The ZTools team"
 ---
 
 import ToolCTA from '@site/src/components/ToolCTA';
 
 # Analyze JSON
 
-A JSON analyzer profiles the shape of a JSON document — total nodes, max depth, key frequency, array sizes, type distribution per key, and longest paths — giving developers a quantitative summary of unfamiliar JSON before they write parsing code or design a schema. The ZTools JSON Analyzer runs entirely in your browser, handles megabytes of JSON, lists every distinct path with the type(s) of value found at it, flags inconsistencies (e.g., a key sometimes string, sometimes number), and shows histograms for array sizes — useful when ingesting third-party data of unknown shape.
+A JSON analyzer tells you whether a document is valid and what it is made of, before you write code that depends on it. The ZTools JSON Analyzer checks the JSON as you type with the browser's own parser. For valid input it shows the size, the total number of keys and nodes, the maximum depth, and how many objects, arrays, strings, numbers, booleans and nulls there are, and it warns about keys that appear twice in the same object. For invalid input it shows the error, where it is, and hints for fixing it. It runs in your browser.
 
 <ToolCTA href="https://ztools.zaions.com/analyze-json" toolName="Analyze JSON" kind="browser" />
 
 ## Use cases
 
-### Profiling an unfamiliar API response
+### Sizing up an unfamiliar API response
 
-You're integrating with a new vendor's API. Before writing parsers, get the shape: how deep does it go, what are the keys, are types consistent? Saves writing fragile code that breaks on the third payload.
+You're integrating with a new vendor's API. Paste a response and see how deep it goes, how many keys it has and how many values are null before you write the parser.
 
-### Debugging type inconsistency in data
+### Finding duplicate keys
 
-Sometimes a field is a string, sometimes a number. The analyzer flags every key with mixed types — a common cause of "this works most of the time" parser bugs.
+A key written twice in one object is not a syntax error, and JavaScript quietly keeps only the last value. The analyzer lists each repeat with its line and column.
 
-### Writing a schema (JSON Schema, TypeScript types)
+### Fixing JSON that will not parse
 
-The analyzer's key-list and type-distribution drives schema generation. Don't guess at types; let the data tell you what they are.
+A trailing comma, single quotes, a comment, a missing bracket: you get the message, the line and column, the line itself with a marker under the spot, and suggestions for the fix.
 
 ### Capacity planning and sizing estimates
 
-Need to know how much storage 1M of these documents will use? The analyzer reports per-document size and pattern, helping size the database.
+Need to know how much storage a million of these documents will use? Paste a typical one, read its size in bytes, and multiply.
 
 ## How it works
 
-1. **Paste your JSON document** — Single document or array of documents. The analyzer profiles each and aggregates results.
-2. **Walks every node** — Recursively visits every key/value pair, recording path, type, and (for primitives) value sample.
-3. **Aggregates per-path statistics** — For each unique path: count of occurrences, types observed, sample values, presence ratio (always-present vs sometimes).
-4. **Detects patterns and anomalies** — Mixed types per key, high-cardinality enumerations, very long arrays or deeply nested objects, common idioms (timestamps, UUIDs, emails).
-5. **Read the report** — Summary stats up top (depth, total keys, most common types). Detailed per-path table below. Histograms for array sizes and string lengths.
+1. <strong>Paste your JSON document</strong> — Any valid JSON value works: an object, an array, or a single value. "Sample" loads a small configuration document.
+2. <strong>Read the verdict</strong> — A badge says Valid JSON or Invalid JSON while you type. There is no button to press.
+3. <strong>If it is invalid, go to the error</strong> — The parser's message, the line, column and position, and a marker under the exact character. Below that, suggestions such as removing a trailing comma.
+4. <strong>If it is valid, read the statistics</strong> — Overview: size, total keys, total nodes, max depth. Type breakdown: objects, arrays, strings, numbers, booleans, nulls. Duplicate keys are listed above them.
+5. <strong>Copy or download</strong> — Copy the JSON formatted or minified, or download it as validated.json. The settings let you choose 2 spaces, 4 spaces or a tab, and turn off the duplicate check or the statistics.
 
 ## Examples
 
-**Input:** Single small JSON
+<strong>Input:</strong> \{"id":7,"tags":["a","b"],"ok":true,"x":null\}
 
-**Output:** 12 nodes | depth 3 | 8 unique paths | 5 strings, 3 numbers, 1 array, 1 object.
-
----
-
-**Input:** Array of 1,000 user objects
-
-**Output:** All objects have keys [id, name, email, created_at]. id always number, email always string. 12% of objects also have an "phone" key (sometimes string, sometimes null).
+<strong>Output:</strong> Valid. 44 bytes, 4 keys, 7 nodes, depth 2. 1 object, 1 array, 2 strings, 1 number, 1 boolean, 1 null.
 
 ---
 
-**Input:** Inconsistent nested data
+<strong>Input:</strong> \{"id":7,"id":8\}
 
-**Output:** WARNING: $.user.age is sometimes number (87% of cases), sometimes string ("30"), sometimes null (2%). Likely a data-quality issue.
+<strong>Output:</strong> Valid, with a warning: "id" is repeated at line 1, column 9. Only the value 8 would be kept.
+
+---
+
+<strong>Input:</strong> \{"a":1,\}
+
+<strong>Output:</strong> Invalid, line 1, column 8. Suggestion: remove the trailing comma before the closing \}.
 
 ## Frequently asked questions
 
 <details>
-<summary>**Why does this matter — JSON is just JSON?**</summary>
+<summary><strong>Why look at the numbers before writing code?</strong></summary>
 
-Real-world JSON is messy. APIs return null when they mean missing, change types between versions, omit keys conditionally. Profiling first lets you write robust parsers and accurate schemas instead of discovering issues at runtime.
-
-</details>
-
-<details>
-<summary>**How does it handle deeply nested or recursive structures?**</summary>
-
-Recursive descent works for any depth. The analyzer caps at 1,000 levels deep to prevent stack overflow on pathological inputs; that's deeper than any practical JSON.
+They show surprises early. Many nulls mean your code has to cope with missing values, a large depth means nested loops or recursion, and a duplicate key means data is being lost somewhere upstream.
 
 </details>
 
 <details>
-<summary>**Can it generate a JSON Schema or TypeScript types?**</summary>
+<summary><strong>How is depth counted?</strong></summary>
 
-Not directly — for that, use a dedicated JSON-to-Schema or JSON-to-TypeScript tool. The analyzer's output is the data those tools need: per-path types and presence ratios.
-
-</details>
-
-<details>
-<summary>**How does it detect "common idioms" like timestamps?**</summary>
-
-Pattern matching on string values: ISO dates, UUIDs, emails, URLs. These are noted but not treated as separate types — useful as documentation hints.
+Each object or array inside another adds one level. \{"a":1\} has depth 1, \{"a":\{"b":[1]\}\} has depth 3, and a single number or string has depth 0.
 
 </details>
 
 <details>
-<summary>**Does it work on huge JSON?**</summary>
+<summary><strong>Can it generate a JSON Schema or TypeScript types?</strong></summary>
 
-Up to ~50MB in modern browsers. Beyond that, browser memory limits hit. For huge data, sample (analyze a representative subset) instead of trying to load the whole thing.
+No. ZTools has separate tools for that: JSON to TypeScript and the JSON Schema Generator. Check here first that the sample is valid and has no duplicate keys.
+
+</details>
+
+<details>
+<summary><strong>Does it list the type of every key?</strong></summary>
+
+No. It counts types across the whole document, not per key. To see the values under one key, run a path like $..price in the JSON Path Finder.
+
+</details>
+
+<details>
+<summary><strong>Does it work on huge JSON?</strong></summary>
+
+There is no fixed limit, but the whole text is parsed again after each change, so a file of many megabytes gets slow. For huge data, paste a representative part, cut so that it is still valid JSON.
 
 </details>
 
 ## Tips
 
-- Always profile JSON before writing a parser — saves rewriting when the data has surprises.
-- Mixed-type keys almost always indicate a data quality problem; dig into them before treating them as normal.
-- Use the analyzer's output as the spec for downstream schema generation — empirical types beat speculative ones.
-- For arrays of objects, profile the array as a whole to see which keys are universal vs optional.
+- If the marked spot looks fine, look a few characters earlier; the parser often notices a missing comma or quote only at the next character.
+- Treat a duplicate key as a bug in whatever produced the file, even though the JSON counts as valid.
+- Copying re-writes the parsed data, so of two duplicate keys only the last is in the copy.
+- Compare the key and node counts of two exports: different numbers mean different data, however alike they look.
 
 ## Try it now
 
-Open Analyze JSON at **[https://ztools.zaions.com/analyze-json](https://ztools.zaions.com/analyze-json)** to use the tool.
+Open Analyze JSON at <strong>[https://ztools.zaions.com/analyze-json](https://ztools.zaions.com/analyze-json)</strong> to use the tool.
 
 [Open the tool ↗](https://ztools.zaions.com/analyze-json)
 
 ---
 
-*Last updated: 2026-05-05 · Author: The ZTools team · [Edit this page on GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/docs/tools/data/analyze-json.mdx)*
+<small>Last updated: 2026-12-26 · Author: The ZTools team · [Edit this page on GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/docs/tools/data/analyze-json.mdx)</small>

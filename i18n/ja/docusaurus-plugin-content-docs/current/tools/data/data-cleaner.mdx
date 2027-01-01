@@ -1,0 +1,130 @@
+---
+id: data-cleaner
+title: "データ整理 — 行の空白、書式、重複を整える"
+description: "乱れた一覧を行ごとに整えます：前後の空白を削除、重複と空行を削除、大文字・小文字の変換、記号の除去。各処理で何行減ったかもわかります。"
+sidebar_label: "データ整理"
+keywords:
+  - "data cleaner"
+  - "clean csv data"
+  - "data normalization"
+  - "fix data quality"
+  - "remove duplicates"
+  - "data scrubbing"
+  - "free data cleaning tool"
+last_update:
+  date: 2026-12-27
+  author: "ZTools チーム"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# データ整理
+
+データ整理ツールは、名前、メールアドレス、商品コード、表計算ソフトからコピーした列などの乱れた一覧に、よく使う規則をいくつか適用し、取り込み、並べ替え、集計ができる状態にします。ZTools の「データ整理」は、1 行を 1 項目として扱います。初めから、前後のスペースを整え、空行を取り除き、重複を削除します。連続するスペースを詰める、大文字・小文字を変える、記号を取り除くこともできます。結果は入力に合わせてテキストの横に表示され、削除した重複と空行の数も出ます。ブラウザー内で動作します。
+
+<ToolCTA href="https://ztools.zaions.com/tools/data-cleaner" toolName="データ整理" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"大文字・小文字の変換では、何が行われますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"すべての行の大文字・小文字をそろえます。「小文字」（メールアドレス向き）、「大文字」（コード向き）、「単語の先頭を大文字」（名前向き）があります。「単語の先頭を大文字」では、O'Neil、Smith-Jones、McDonald のような名前の 2 つ目の大文字も保たれますが、「MacArthur」は「Macarthur」になります。そうした名前は確かめてください。\"}},{\"@type\":\"Question\",\"name\":\"「cafÃ©」のような文字化けを直せますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"いいえ。UTF-8 のテキストを Latin-1 や Windows-1252 として開いたときに起こるもので、このツールはそのまま残します。元のファイルに戻り、UTF-8 として開くか取り込んでください。\"}},{\"@type\":\"Question\",\"name\":\"複数の列がある CSV に使えますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"それぞれの行を、1 行のテキストとして扱います。完全に同じ行や空の行の削除はできますが、スペースを整えるのは行の両端だけで、「特殊文字を削除」ではカンマも消えてしまいます。代わりに、1 列ずつ整理してください。\"}},{\"@type\":\"Question\",\"name\":\"2 つの行は、どんなときに重複とみなされますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"ほかの規則を適用した後で、まったく同じになったときです。最初のものが、元の位置に残ります。「大文字と小文字を区別せずに重複を除く」をオンにすると、書き方を変えずに「Apple」と「apple」を同じものとして扱います。\"}},{\"@type\":\"Question\",\"name\":\"元のファイルが変更されますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"いいえ。テキストを貼り付けて使い、整理したものは、その横にある別の写しです。使う前に目を通してください。記号を取り除いた後は特に大切です。\"}}]}"}</script>
+</head>
+
+## 使いどころ
+
+### 取り込みの前に 1 つの列を整える
+
+顧客名や SKU を表計算ソフトからコピーしてここに貼り付けると、余計なスペース、空の行、繰り返しのない一覧になります。元の場所に貼り付けるか、テキストファイルとして保存してください。
+
+### メールアドレスの一覧の重複を取り除き、書式をそろえる
+
+「Alice@Example.com」と「alice@example.com 」は同じアドレスですが、CRM では 2 行になっています。大文字・小文字の変換を小文字にしましょう。前後の空白と重複の削除は初めからオンなので、1 行だけが残ります。
+
+### PDF やウェブページからコピーしたテキストを直す
+
+コピーしたテキストには、思わぬところに、続いたスペース、タブ、空行があるものです。「途中の空白を詰める」をオンにすると、続いた空白はそれぞれスペース 1 つになり、空行もなくなります。
+
+### 自由記述の回答を、集計の前に整える
+
+人は「Red」「 red」「RED!」と入力します。小文字への変換と「特殊文字を削除」で同じ単語になるので、重複がまとまり、異なる回答だけが見えます。
+
+## 仕組み
+
+1. <strong>データを貼り付ける</strong>：1 行に 1 項目です。一覧でも、表計算ソフトの 1 列でも構いません。「サンプル」と 3 つの例のボタンで、試すためのデータが入ります。
+2. <strong>主なスイッチを決める</strong>：「重複した行を削除」「前後の空白を削除」「空行を削除」は、初めからオンです。要らないものはオフにしてください。
+3. <strong>必要なら規則を加える</strong>：設定には、大文字・小文字の変換（大文字、小文字、単語の先頭を大文字）、「途中の空白を詰める」「大文字と小文字を区別せずに重複を除く」「特殊文字を削除」「ASCII のみ」があります。
+4. <strong>数を確かめてコピーする</strong>：統計に、元の行数、整理後の行数、削除した重複、削除した空行が表示されます。結果をコピーするか、cleaned-data.txt をダウンロードしてください。元のテキストは左に残ります。
+
+## 例
+
+<strong>入力：</strong>
+
+<pre className="typedSample" lang="en" dir="ltr" translate="no">{"Alice@Example.com\nalice@example.com "}</pre>
+
+<p><strong>出力：</strong> <bdi lang="en" dir="ltr" translate="no">{"alice@example.com (lowercase, trim and duplicate removal: 1 line left out of 2)"}</bdi></p>
+
+---
+
+<p><strong>入力：</strong> <bdi lang="en" dir="ltr" translate="no">{"café #1!"}</bdi></p>
+
+<p><strong>出力：</strong> <bdi lang="en" dir="ltr" translate="no">{"café 1 with \"Remove special characters\" on. With \"ASCII only\" as well: caf 1"}</bdi></p>
+
+---
+
+<strong>入力：</strong>
+
+<pre className="typedSample" lang="en" dir="ltr" translate="no">{"Red   Shirt      XL"}</pre>
+
+<p><strong>出力：</strong> <bdi lang="en" dir="ltr" translate="no">{"Red Shirt XL (with \"Collapse inner whitespace\" on)"}</bdi></p>
+
+## よくある質問
+
+<details>
+<summary><strong>大文字・小文字の変換では、何が行われますか？</strong></summary>
+
+すべての行の大文字・小文字をそろえます。「小文字」（メールアドレス向き）、「大文字」（コード向き）、「単語の先頭を大文字」（名前向き）があります。「単語の先頭を大文字」では、O'Neil、Smith-Jones、McDonald のような名前の 2 つ目の大文字も保たれますが、「MacArthur」は「Macarthur」になります。そうした名前は確かめてください。
+
+</details>
+
+<details>
+<summary><strong>「cafÃ©」のような文字化けを直せますか？</strong></summary>
+
+いいえ。UTF-8 のテキストを Latin-1 や Windows-1252 として開いたときに起こるもので、このツールはそのまま残します。元のファイルに戻り、UTF-8 として開くか取り込んでください。
+
+</details>
+
+<details>
+<summary><strong>複数の列がある CSV に使えますか？</strong></summary>
+
+それぞれの行を、1 行のテキストとして扱います。完全に同じ行や空の行の削除はできますが、スペースを整えるのは行の両端だけで、「特殊文字を削除」ではカンマも消えてしまいます。代わりに、1 列ずつ整理してください。
+
+</details>
+
+<details>
+<summary><strong>2 つの行は、どんなときに重複とみなされますか？</strong></summary>
+
+ほかの規則を適用した後で、まったく同じになったときです。最初のものが、元の位置に残ります。「大文字と小文字を区別せずに重複を除く」をオンにすると、書き方を変えずに「Apple」と「apple」を同じものとして扱います。
+
+</details>
+
+<details>
+<summary><strong>元のファイルが変更されますか？</strong></summary>
+
+いいえ。テキストを貼り付けて使い、整理したものは、その横にある別の写しです。使う前に目を通してください。記号を取り除いた後は特に大切です。
+
+</details>
+
+## ヒント
+
+- メールアドレス、ウェブアドレス、小数には「特殊文字を削除」を使わないでください。@、ドット、スラッシュも消えてしまいます。
+- メールアドレスの一覧は、ここで小文字にし、前後の空白と重複を取り除いてから、「メールアドレスの検証」で確かめましょう。
+- 名前には「ASCII のみ」をオフのままにしましょう。アクセント付きの文字もラテン文字以外の文字も、置き換えずに削除してしまいます。
+- 整理は、後の分析の後ではなく前に行いましょう。入力が整っていれば、誤りが積み重なるのを防げます。
+
+## 今すぐ試す
+
+<strong>[https://ztools.zaions.com/ja/tools/data-cleaner](https://ztools.zaions.com/ja/tools/data-cleaner)</strong>でデータ整理を開いて使います。
+
+[ツールを開く ↗](https://ztools.zaions.com/ja/tools/data-cleaner)
+
+---
+
+<small>最終更新：2026-12-27 · 執筆：ZTools チーム · [このページを GitHub で編集](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/ja/docusaurus-plugin-content-docs/current/tools/data/data-cleaner.mdx)</small>

@@ -1,0 +1,127 @@
+---
+id: open-graph-debugger
+title: "Open Graph 调试器：检查 og 标签并预览卡片"
+description: "调试粘贴的 HTML 或网址中的 Open Graph 标签：缺少 og:image、相对链接、用了 name= 而不是 property=、图片尺寸，并可预览分享卡片。"
+sidebar_label: "Open Graph 调试器"
+keywords:
+  - "open graph debugger"
+  - "og tag tester"
+  - "facebook preview debugger"
+  - "linkedin preview tester"
+  - "og image checker"
+  - "free open graph tool"
+last_update:
+  date: 2026-12-26
+  author: "ZTools 团队"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# Open Graph 调试器
+
+Open Graph 调试器读取页面的 `og:*` meta 标签，显示分享链接将由哪些内容构成。ZTools Open Graph 调试器检查四个必需标签（og:title、og:type、og:image、og:url）、推荐标签（og:description、og:site_name、og:locale），以及声明的图片宽度、高度和 alt 文本，然后给出满分 100 的分数。它会列出找到的每个相关标签，包括 article: 和 product: 开头的，并绘制一张类似 Facebook 和 LinkedIn 上的分享卡片。粘贴 HTML，或登录后抓取公开网址。
+
+<ToolCTA href="https://ztools.zaions.com/open-graph-debugger" toolName="Open Graph 调试器" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"推荐的 og:image 尺寸是多少？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"1200×630（宽高比 1.91:1）是通用的推荐尺寸，适用于 Facebook、LinkedIn、Slack、Discord 和 Twitter（配合 twitter:card summary_large_image）。更大没问题；更小可能会被裁剪或留边。\"}},{\"@type\":\"Question\",\"name\":\"为什么我的 Slack/Facebook 预览显示错误的图片？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"缓存。平台在第一次分享后会保存链接的预览。对 Facebook，打开 Sharing Debugger，点击“Scrape Again”；LinkedIn 的 Post Inspector 会刷新 LinkedIn 的副本。Slack 没有公开的刷新按钮，但它的副本会自行过期。\"}},{\"@type\":\"Question\",\"name\":\"Open Graph 和 Twitter 卡片两者都需要吗？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"OG 覆盖 Facebook、LinkedIn、Slack、Discord、WhatsApp、iMessage，以及 Twitter（作为后备）。只有想要 Twitter 专用的样式（summary_large_image、app 卡片、player 卡片）时，才加 twitter:card。\"}},{\"@type\":\"Question\",\"name\":\"每个页面可以有不同的 OG 图片吗？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"可以，而且应该这样做。展示文章主题或作者的图片，比每个链接都用同一张全站横幅传达的信息更多。\"}},{\"@type\":\"Question\",\"name\":\"og:image 需要用 HTTPS 吗？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"强烈建议。http:// 图片在安全页面的预览中可能不显示，调试器会对此警告。请始终通过 HTTPS 提供 OG 图片。\"}},{\"@type\":\"Question\",\"name\":\"怎样批量生成 og:image？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"使用 Vercel OG、Cloudinary 或自托管的基于 Satori 的生成器，用页面标题和元数据按模板为每个页面生成图片。\"}}]}"}</script>
+</head>
+
+## 适用场景
+
+### 公布新页面前确认社交预览
+
+分享新文章之前，先抓取它的网址。查看分享卡片将使用的图片、标题和描述，有问题就在公布之前改好，而不是之后。
+
+### 排查 Slack 分享为什么显示错误的图片
+
+与其他应用一样，Slack 会把链接的预览保存一段时间。调试器显示页面上此刻的标签：如果这里是正确的，旧图片就来自缓存；如果不对，你就找到 bug 了。
+
+### 检查声明的 og:image 尺寸
+
+通常推荐 1200×630，Facebook 至少需要 200×200。调试器读取 `og:image:width` 和 `og:image:height`，显示比例，缺失或太小时会警告。它不测量图片文件本身。
+
+### 检查一批页面的 OG 覆盖情况
+
+逐个检查几个网址，找出哪些页面缺少 OG 或做得不好。往往是某个 CMS 模板漏了 og:image，改一次，所有页面都会改善。
+
+## 工作原理
+
+1. <strong>粘贴 HTML 或抓取网址</strong>：粘贴页面源代码，或输入公开地址。抓取通过我们的服务器进行，需要免费登录。不运行 JavaScript。
+2. <strong>提取所有 OG 及相关标签</strong>：每个 `og:`、`article:`、`product:`、`fb:`、`book:`、`profile:`、`music:` 和 `video:` 标签都会连同值显示在表格中，用 `name=` 而不是 `property=` 写的标签会标出来。
+3. <strong>检查必需标签和推荐标签</strong>：缺失或为空的标签、重复项、相对地址或 http:// 地址、超过 90 个字符的标题或超过 200 个字符的描述，以及写错的 locale，都会报告。
+4. <strong>绘制分享卡片</strong>：一张 Facebook 和 LinkedIn 风格的卡片，使用你真实的 og:image。如果图片无法载入，卡片会说明。Slack、Discord 和 WhatsApp 读取同样的标签，但各有自己的排版。
+5. <strong>复制或下载报告</strong>：“仅显示问题”会隐藏已通过的项。报告是文本文件，包含分数、每项检查和找到的每个标签。
+
+## 示例
+
+<p><strong>输入：</strong> <bdi lang="en" dir="ltr" translate="no">{"A page with only og:title, og:description and an https og:image"}</bdi></p>
+
+<p><strong>输出：</strong> <bdi lang="en" dir="ltr" translate="no">{"Score 56/100 — 3 present, 4 warnings, 2 missing: og:type and og:url are missing; og:site_name, og:locale, image size and image alt are not set."}</bdi></p>
+
+---
+
+<p><strong>输入：</strong> <bdi lang="en" dir="ltr" translate="no">{"All tags set, but og:image:width and og:image:height are both 180"}</bdi></p>
+
+<p><strong>输出：</strong> <bdi lang="en" dir="ltr" translate="no">{"Score 94/100 — 1 warning: 180×180 (1.00:1) — Facebook needs at least 200×200; 1200×630 is recommended."}</bdi></p>
+
+## 常见问题
+
+<details>
+<summary><strong>推荐的 og:image 尺寸是多少？</strong></summary>
+
+1200×630（宽高比 1.91:1）是通用的推荐尺寸，适用于 Facebook、LinkedIn、Slack、Discord 和 Twitter（配合 twitter:card summary_large_image）。更大没问题；更小可能会被裁剪或留边。
+
+</details>
+
+<details>
+<summary><strong>为什么我的 Slack/Facebook 预览显示错误的图片？</strong></summary>
+
+缓存。平台在第一次分享后会保存链接的预览。对 Facebook，打开 Sharing Debugger，点击“Scrape Again”；LinkedIn 的 Post Inspector 会刷新 LinkedIn 的副本。Slack 没有公开的刷新按钮，但它的副本会自行过期。
+
+</details>
+
+<details>
+<summary><strong>Open Graph 和 Twitter 卡片两者都需要吗？</strong></summary>
+
+OG 覆盖 Facebook、LinkedIn、Slack、Discord、WhatsApp、iMessage，以及 Twitter（作为后备）。只有想要 Twitter 专用的样式（summary_large_image、app 卡片、player 卡片）时，才加 twitter:card。
+
+</details>
+
+<details>
+<summary><strong>每个页面可以有不同的 OG 图片吗？</strong></summary>
+
+可以，而且应该这样做。展示文章主题或作者的图片，比每个链接都用同一张全站横幅传达的信息更多。
+
+</details>
+
+<details>
+<summary><strong>og:image 需要用 HTTPS 吗？</strong></summary>
+
+强烈建议。http:// 图片在安全页面的预览中可能不显示，调试器会对此警告。请始终通过 HTTPS 提供 OG 图片。
+
+</details>
+
+<details>
+<summary><strong>怎样批量生成 og:image？</strong></summary>
+
+使用 Vercel OG、Cloudinary 或自托管的基于 Satori 的生成器，用页面标题和元数据按模板为每个页面生成图片。
+
+</details>
+
+## 技巧
+
+- 默认使用 1200×630 的 og:image，它适合 Facebook、LinkedIn 和 X 的大图卡片。
+- 始终设置绝对的 og:url，相对 URL 会让 LinkedIn 预览失效。
+- 每次部署后检查重要页面，再用 Facebook 和 LinkedIn 自己的调试工具刷新预览。
+- 在构建时用模板渲染（Vercel OG / Satori）为每个页面生成 og:image。
+
+## 立即试用
+
+前往 <strong>[https://ztools.zaions.com/zh-Hans/open-graph-debugger](https://ztools.zaions.com/zh-Hans/open-graph-debugger)</strong> 打开并使用“Open Graph 调试器”。
+
+[打开工具 ↗](https://ztools.zaions.com/zh-Hans/open-graph-debugger)
+
+---
+
+<small>最近更新：2026-12-26 · 作者：ZTools 团队 · [在 GitHub 上编辑此页](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/zh-Hans/docusaurus-plugin-content-docs/current/tools/seo/open-graph-debugger.mdx)</small>

@@ -1,7 +1,7 @@
 ---
 id: code-minifier
-title: "Code Minifier — Compress HTML, CSS, JS, JSON Free"
-description: "Minify HTML, CSS, JavaScript, JSON by stripping whitespace, comments, optional renames. Reduce file size 30–80% for production. Paste code in and copy it out."
+title: "Code Minifier — Shrink HTML, CSS, JavaScript and JSON"
+description: "Minify JavaScript, CSS, HTML or JSON by removing comments and extra spaces. See the size before and after, then copy the result or download it."
 sidebar_label: "Code Minifier"
 keywords:
   - "code minifier"
@@ -11,120 +11,124 @@ keywords:
   - "json minifier"
   - "compress code online"
 last_update:
-  date: 2026-05-06
-  author: The ZTools team
+  date: 2026-12-27
+  author: "The ZTools team"
 ---
 
 import ToolCTA from '@site/src/components/ToolCTA';
 
 # Code Minifier
 
-A code minifier removes unnecessary characters from source code — whitespace, line breaks, comments, optionally short variable names — without changing functionality. Production sites ship minified JS/CSS/HTML to cut file size by 30–80%, reducing bandwidth + improving page-load speed. The ZTools Code Minifier supports HTML, CSS, JavaScript (with optional Terser-grade renames), and JSON. Browser-only — paste in, copy out, no server. For automated production builds, use Webpack / Vite / esbuild minification; this tool is for ad-hoc minification of one-off snippets.
+A code minifier makes a file smaller by taking out what the browser doesn't need: comments, indentation, blank lines and extra spaces. The ZTools Code Minifier does this for JavaScript, CSS, HTML and JSON as you type, and shows how many bytes you saved. It does not rename variables or rewrite your code. It works in your browser, so nothing is uploaded. For a whole website, use the minifier in your build tool, such as Vite or esbuild; this page is for single files and snippets.
 
 <ToolCTA href="https://ztools.zaions.com/code-minifier" toolName="Code Minifier" kind="browser" />
 
 ## Use cases
 
-### Quick production snippet prep
+### A snippet without a build step
 
-Need to ship a small bookmarklet / Chrome-extension content script / inline JS? Minify reduces 5KB to 1KB without setting up a build pipeline.
+You have one small script or stylesheet to put on a page and no build tool. Paste it, copy the smaller version and you are done.
 
-### Embedded SVG inline minification
+### Comments in HTML and SVG
 
-SVGs in HTML often carry editor metadata + comments. Strip for smaller files; can save 30–50% on icon SVGs.
+Choose HTML to strip comments and extra spaces from a page or an inline SVG. To shrink an SVG file itself, use the ZTools SVG Optimizer.
 
-### JSON payload size
+### Smaller JSON
 
-API responses with pretty-printed JSON waste ~30% bandwidth on whitespace. Minify before transmission (or configure server to do it).
+Indented JSON carries a lot of spaces. Put it on one line before you store it, send it or paste it into a setting. Invalid JSON gives you an error message.
 
 ### Bookmarklets
 
-Bookmarks have URL length limits (~2000 chars). Minified JavaScript fits much more functionality in a single bookmarklet.
+A bookmarklet has to fit into a bookmark's address. Removing comments and indentation helps, but line breaks stay in, so end every statement with a semicolon.
 
 ## How it works
 
-1. **Paste code** — Auto-detect language or pick manually.
-2. **Set options** — Strip comments (yes/no), strip whitespace (yes), rename vars (JS only — risky for inline event handlers), preserve license headers.
-3. **Minify** — Tool emits compact single-line output (or near-single-line for HTML).
-4. **Compare sizes** — Before/after byte count + percentage reduction shown.
-5. **Copy / download** — Clipboard or .min.&lt;ext&gt; file download.
+1. <strong>Choose the language</strong> — Press JS, CSS, HTML or JSON, or paste your code first and press Auto-detect.
+2. <strong>Paste your code</strong> — The smaller version appears beside it as you type.
+3. <strong>Set the options</strong> — Remove comments is on. For JavaScript and CSS, Keep /*! license */ comments is on too. For HTML, you can also collapse the spaces between tags.
+4. <strong>Compare the sizes</strong> — You see the original size, the minified size, the bytes saved and the reduction in percent.
+5. <strong>Copy or download</strong> — Copy the result, or download it as minified.min.js, .css, .html or .json.
 
 ## Examples
 
-**Input:** Pretty JS (~5KB) → minified
+<strong>Input:</strong>
 
-**Output:** ~1.5KB (70% reduction). Whitespace + comments removed; vars unchanged for safety.
+<pre className="typedSample">{"`function add(a, b) {\\n    return a + b;\\n}`"}</pre>
 
----
-
-**Input:** Pretty CSS → minified
-
-**Output:** 50–60% reduction. Removes comments, whitespace, optimises shorthand (margin: 5px 5px 5px 5px → 5px).
+<strong>Output:</strong> `function add(a, b) \{\\nreturn a + b;\\n\}`. The indentation is gone. Line breaks and names stay.
 
 ---
 
-**Input:** Pretty JSON 10KB → minified
+<strong>Input:</strong>
 
-**Output:** ~7KB (30% reduction). Pure whitespace removal; semantics identical.
+<pre className="typedSample">{"`.card {\\n  color: #ffffff;\\n  margin: 0 auto;\\n}`"}</pre>
+
+<strong>Output:</strong> `.card\{color:#ffffff;margin:0 auto\}`
+
+---
+
+<strong>Input:</strong> `\{ "name": "Ada", "tags": ["a", "b"] \}`
+
+<strong>Output:</strong> `\{"name":"Ada","tags":["a","b"]\}`
 
 ## Frequently asked questions
 
 <details>
-<summary>**Will minification break my code?**</summary>
+<summary><strong>Can minifying break my code?</strong></summary>
 
-Whitespace + comment removal is safe. Variable renames (in JS) can break code that uses string-keyed access (e.g. `obj["functionName"]`). The tool defaults to safe mode.
-
-</details>
-
-<details>
-<summary>**Should I minify in production?**</summary>
-
-Yes — every byte saved on the wire matters for first-paint and Core Web Vitals. Use a production build pipeline (Vite / Webpack / esbuild) for app code; this tool for ad-hoc snippets.
+It is rare here, because names, strings and line breaks in JavaScript are left alone. Unusual code can still trip it up, such as a quote mark inside a regular expression, so test the result before you publish it.
 
 </details>
 
 <details>
-<summary>**Does gzip / brotli compression replace minification?**</summary>
+<summary><strong>Should I minify a live website?</strong></summary>
 
-No — they're complementary. Minification removes redundant characters; gzip/brotli compress the result. Combined: ~85–95% reduction vs original.
-
-</details>
-
-<details>
-<summary>**Is the source map preserved?**</summary>
-
-Not in this tool — for source-map-aware minification, use Terser CLI or your build tool.
+Yes, smaller files load sooner. For your own app, let the build tool do it on every release. This page suits the odd script or stylesheet that has no build.
 
 </details>
 
 <details>
-<summary>**How much smaller does it get?**</summary>
+<summary><strong>Do I still need it with gzip or Brotli?</strong></summary>
 
-JS: 30–60%. CSS: 30–60%. HTML: 10–30%. JSON: 25–35%. Bigger savings if the source has heavy comments/whitespace.
+Yes, they work together. Minifying removes comments and spaces, then the server compresses what is left. Compression alone still has to carry your comments.
 
 </details>
 
 <details>
-<summary>**Can it un-minify (the inverse)?**</summary>
+<summary><strong>Does it make a source map?</strong></summary>
 
-Yes — use the Code Beautifier tool. Output won't restore variable names if they were renamed; just whitespace + indentation.
+No. If you need one, use Terser, esbuild or your build tool.
+
+</details>
+
+<details>
+<summary><strong>How much smaller does it get?</strong></summary>
+
+It depends on how much of the file is comments and spaces. Well-commented code shrinks a lot, and code that is already tight hardly changes. The exact figure is shown for your file.
+
+</details>
+
+<details>
+<summary><strong>Can I turn minified code back?</strong></summary>
+
+The ZTools Code Beautifier puts the line breaks and indentation back. Removed comments are gone, so keep your original file.
 
 </details>
 
 ## Tips
 
-- Always test minified output in a staging environment before production — variable renames especially can break edge cases.
-- Preserve license-header comments — many open-source licenses require attribution to remain.
-- For app code, use your build tool (Vite/esbuild/Webpack) — this is for ad-hoc snippets.
-- Combine minification + gzip + tree-shaking + code-splitting for max bundle savings.
-- Don't minify human-readable config files (you might re-edit them); minify only what's shipped.
+- Try the minified file on a test page before you put it live.
+- Start a licence comment with /*! and it is kept. Many open-source licences ask you to keep the notice.
+- Want the smallest JavaScript possible? Terser and esbuild also shorten names and join lines, which this tool doesn't do.
+- In HTML, collapsing the spaces between tags can glue words together, for example two links side by side. It is off by default for that reason.
+- Don't minify files you still edit by hand, such as settings. Minify only the copy you publish.
 
 ## Try it now
 
-Open Code Minifier at **[https://ztools.zaions.com/code-minifier](https://ztools.zaions.com/code-minifier)** to use the tool.
+Open Code Minifier at <strong>[https://ztools.zaions.com/code-minifier](https://ztools.zaions.com/code-minifier)</strong> to use the tool.
 
 [Open the tool ↗](https://ztools.zaions.com/code-minifier)
 
 ---
 
-*Last updated: 2026-05-06 · Author: The ZTools team · [Edit this page on GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/docs/tools/utility/code-minifier.mdx)*
+<small>Last updated: 2026-12-27 · Author: The ZTools team · [Edit this page on GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/docs/tools/utility/code-minifier.mdx)</small>

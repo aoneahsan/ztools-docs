@@ -1,0 +1,134 @@
+---
+id: sql-formatter
+title: "منسّق SQL: رتّب استعلامات PostgreSQL وMySQL وT-SQL"
+description: "حوّل SQL الفوضوي إلى استعلامات نظيفة ومقروءة بمسافات بادئة. لـ PostgreSQL وMySQL وSQL Server وSQLite وOracle. ويمكنه أيضًا تصغير الاستعلام إلى سطر واحد."
+sidebar_label: "منسّق SQL"
+keywords:
+  - "sql formatter"
+  - "sql beautifier"
+  - "pretty print sql"
+  - "format sql online"
+  - "postgresql formatter"
+  - "mysql formatter"
+  - "tsql formatter"
+  - "sql indent"
+  - "free sql tool"
+last_update:
+  date: 2026-12-27
+  author: "فريق ZTools"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# منسّق SQL
+
+يأخذ منسّق SQL استعلامًا ويعيد كتابته بمسافات بادئة وحالة كلمات مفتاحية وفواصل أسطر منتظمة. يدعم منسّق SQL من ZTools عدة لهجات: PostgreSQL وMySQL وT-SQL ‏(SQL Server) وSQLite وOracle وSQL القياسية. تحدد اللهجة أي الكلمات تُحسب مفتاحية وكيف تُقرأ علامات الاقتباس والتعليقات. يفيد في تنظيف الاستعلامات المنسوخة من السجلات، وتنسيق شروط WHERE متعددة الأسطر لمراجعة الكود، وتجهيز الاستعلامات قبل لصقها في الإجراءات المخزنة أو ملفات الترحيل.
+
+<ToolCTA href="https://ztools.zaions.com/sql-formatter" toolName="منسّق SQL" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"هل يغيّر المنسّق معنى SQL؟\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"لا يغيّر «تنسيق» إلا المسافات وفواصل الأسطر وحالة أحرف الكلمات المفتاحية. ولا تُمس الأسماء المقتبسة ولا النصوص أبدًا. ويتغير أيضًا عمود غير مقتبس اسمه ككلمة مفتاحية، مثل date، فاختر «كما كُتبت» إذا كان ذلك مهمًا. ويزيل التصغير التعليقات أيضًا، ومنها تلميحات المحسِّن المكتوبة هكذا /*+ ... */.\"}},{\"@type\":\"Question\",\"name\":\"ما اللهجات المدعومة؟\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"‏SQL القياسية وMySQL وPostgreSQL وSQLite وSQL Server ‏(T-SQL) وOracle. ولغيرها اختر الأقرب: MySQL لـ MariaDB، وPostgreSQL لـ Redshift، وSQL القياسية للباقي.\"}},{\"@type\":\"Question\",\"name\":\"هل ينسّق SQL ديناميكيًا فيه عناصر نائبة؟\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"نعم، تُعرف العناصر النائبة ? و$1 و:name و@var و?N وتُترك كما هي.\"}},{\"@type\":\"Question\",\"name\":\"كيف يتعامل مع التعليقات؟\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"تبقى تعليقات -- single line و/* block */ بين الكلمات نفسها عند التنسيق. ويزيلها التصغير.\"}},{\"@type\":\"Question\",\"name\":\"هل سيُرفع استعلام SQL؟\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"لا. يعمل التنسيق بالكامل في متصفحك بـ JavaScript، ولا يُرسل استعلامك إلى أي مكان.\"}},{\"@type\":\"Question\",\"name\":\"لماذا يبدو استعلامي المنسّق غريبًا؟\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"ابحث أولًا عن تنبيه بشأن علامات الاقتباس أو الأقواس. ثم راجع اللهجة: تحتاج تعليقات # إلى MySQL، وتحتاج [names] إلى SQL Server.\"}}]}"}</script>
+</head>
+
+## حالات الاستخدام
+
+### تنظيف استعلام منسوخ من سجلات التطبيق
+
+كثيرًا ما يكون SQL الذي تولّده مكتبات ORM سطرًا واحدًا من 500 حرف بلا فراغات. الصقه في المنسّق فتحصل على نسخة بمسافات بادئة، كل جملة وعمود وربط فيها على سطر.
+
+### تجهيز استعلام لمراجعة الكود أو طلب دمج
+
+تستحق الاستعلامات الطويلة داخل الكود (Python أو Java أو Go) العناية التي يلقاها الكود حولها. نسّق الاستعلام هنا ثم أعد لصقه كسلسلة متعددة الأسطر، فيلاحظ المراجعون أخطاء المنطق دون تمرير أفقي.
+
+### توحيد أسلوب SQL في الفريق
+
+اختاروا لهجة واحدة وإعدادًا واحدًا للمسافة البادئة في المنسّق، ومرروا الاستعلامات فيه قبل إيداعها. فينتهي جدال "SELECT" أم "select".
+
+### تنسيق ملف ترحيل مولّد
+
+قد تنتج مولّدات ترحيل ORM ‏(Alembic وKnex وPrisma migrate) أسطر SQL طويلة. يفيد التنسيق أكثر مع الاستعلامات بداخلها: SELECT وINSERT وUPDATE. أما جملة CREATE TABLE فتبقى هنا في سطر واحد، فقسّم أعمدتها يدويًا.
+
+## طريقة العمل
+
+1. <strong>الصق SQL في خانة الإدخال</strong> — جملة واحدة أو عدة جمل تفصلها فواصل منقوطة. ويملأ «تحميل عيّنة» الخانة بمثال.
+2. <strong>اختر لهجة SQL</strong> — اختر SQL القياسية أو MySQL أو PostgreSQL أو SQLite أو MS SQL Server أو Oracle. تضيف كل منها كلماتها المفتاحية، مثل `TOP` في SQL Server أو `ILIKE` في PostgreSQL.
+3. <strong>اضبط المسافة البادئة وحالة الكلمات المفتاحية</strong> — تتيح «إعدادات متقدمة» مسافة بادئة من 2 أو 4 أو 8 مسافات أو علامة جدولة، وكلمات مفتاحية بأحرف كبيرة أو صغيرة أو كما كتبتها. وتبقى الفواصل في نهاية السطر.
+4. <strong>اختر التنسيق أو التصغير</strong> — تظهر النتيجة أثناء الكتابة. تقسم الأداة الاستعلام إلى كلمات وسلاسل ورموز وتعيد ترتيبها. ولا تفحص القواعد، لكنها تنبّه إلى الأقواس غير المتوازنة وعلامات الاقتباس أو التعليقات التي لا تُغلق.
+5. <strong>راجع وانسخ</strong> — يعرض الأصل والناتج المنسّق جنبًا إلى جنب. انسخ بنقرة واحدة أو نزّل باسم `formatted.sql`، ويبقى الأصل متاحًا لإعادة تنسيقه بإعدادات مختلفة.
+
+## أمثلة
+
+<p><strong>الإدخال:</strong> <bdi lang="en" dir="ltr" translate="no">{"select id,name,email from users where active=true and created_at > '2024-01-01' order by created_at desc limit 10;"}</bdi></p>
+
+<strong>الناتج:</strong>
+
+<pre className="typedSample" lang="en" dir="ltr" translate="no">{"SELECT\n  id,\n  name,\n  email\nFROM\n  users\nWHERE\n  active = true\n  AND created_at > '2024-01-01'\nORDER BY\n  created_at DESC\nLIMIT 10;"}</pre>
+
+---
+
+<p><strong>الإدخال:</strong> <bdi lang="en" dir="ltr" translate="no">{"WITH active_users AS (SELECT id FROM users WHERE active=true) SELECT count(*) FROM orders o JOIN active_users a ON o.user_id=a.id;"}</bdi></p>
+
+<strong>الناتج:</strong>
+
+<pre className="typedSample" lang="en" dir="ltr" translate="no">{"WITH active_users AS (\n  SELECT\n    id\n  FROM\n    users\n  WHERE\n    active = true\n)\nSELECT\n  COUNT(*)\nFROM\n  orders o\n  JOIN active_users a ON o.user_id = a.id;"}</pre>
+
+## الأسئلة الشائعة
+
+<details>
+<summary><strong>هل يغيّر المنسّق معنى SQL؟</strong></summary>
+
+لا يغيّر «تنسيق» إلا المسافات وفواصل الأسطر وحالة أحرف الكلمات المفتاحية. ولا تُمس الأسماء المقتبسة ولا النصوص أبدًا. ويتغير أيضًا عمود غير مقتبس اسمه ككلمة مفتاحية، مثل date، فاختر «كما كُتبت» إذا كان ذلك مهمًا. ويزيل التصغير التعليقات أيضًا، ومنها تلميحات المحسِّن المكتوبة هكذا `/*+ ... */`.
+
+</details>
+
+<details>
+<summary><strong>ما اللهجات المدعومة؟</strong></summary>
+
+‏SQL القياسية وMySQL وPostgreSQL وSQLite وSQL Server ‏(T-SQL) وOracle. ولغيرها اختر الأقرب: MySQL لـ MariaDB، وPostgreSQL لـ Redshift، وSQL القياسية للباقي.
+
+</details>
+
+<details>
+<summary><strong>هل ينسّق SQL ديناميكيًا فيه عناصر نائبة؟</strong></summary>
+
+نعم، تُعرف العناصر النائبة `?` و`$1` و`:name` و`@var` و`?N` وتُترك كما هي.
+
+</details>
+
+<details>
+<summary><strong>كيف يتعامل مع التعليقات؟</strong></summary>
+
+تبقى تعليقات `-- single line` و`/* block */` بين الكلمات نفسها عند التنسيق. ويزيلها التصغير.
+
+</details>
+
+<details>
+<summary><strong>هل سيُرفع استعلام SQL؟</strong></summary>
+
+لا. يعمل التنسيق بالكامل في متصفحك بـ JavaScript، ولا يُرسل استعلامك إلى أي مكان.
+
+</details>
+
+<details>
+<summary><strong>لماذا يبدو استعلامي المنسّق غريبًا؟</strong></summary>
+
+ابحث أولًا عن تنبيه بشأن علامات الاقتباس أو الأقواس. ثم راجع اللهجة: تحتاج تعليقات `#` إلى MySQL، وتحتاج `[names]` إلى SQL Server.
+
+</details>
+
+## نصائح
+
+- اختاروا لهجة واحدة وأسلوبًا واحدًا لفريقكم والتزموا به، فالاتساق أهم من الأذواق الفردية.
+- نسّق SQL قبل إيداع ملفات الترحيل ليستطيع المراجعون قراءتها في الفروق.
+- قسّم الاستعلامات الطويلة جدًا إلى CTE، فهي أسهل قراءة وغالبًا أسهل تحسينًا.
+- استخدم معه مدققًا مثل sqlfluff لفرض الأسلوب بصرامة أكبر في CI.
+
+## جرّبها الآن
+
+افتح «منسّق SQL» على <strong>[https://ztools.zaions.com/ar/sql-formatter](https://ztools.zaions.com/ar/sql-formatter)</strong> لاستخدام الأداة.
+
+[فتح الأداة ↗](https://ztools.zaions.com/ar/sql-formatter)
+
+---
+
+<small>آخر تحديث: 2026-12-27 · الكاتب: فريق ZTools · [تعديل هذه الصفحة على GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/ar/docusaurus-plugin-content-docs/current/tools/data/sql-formatter.mdx)</small>

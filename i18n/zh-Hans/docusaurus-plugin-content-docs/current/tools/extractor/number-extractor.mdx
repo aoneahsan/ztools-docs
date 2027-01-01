@@ -1,0 +1,134 @@
+---
+id: number-extractor
+title: "数字提取：取出整数、小数和价格"
+description: "从文本中提取整数、小数、百分比、货币和分数。能读取 $1,234.56 和 1.5e6，并说明每个数字属于哪一类。可导出 CSV。"
+sidebar_label: "数字提取"
+keywords:
+  - "number extractor"
+  - "extract numbers from text"
+  - "currency extractor"
+  - "percentage extractor"
+  - "free number parser"
+  - "numeric extraction tool"
+last_update:
+  date: 2026-12-26
+  author: "ZTools 团队"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# 数字提取
+
+数字提取工具扫描文本中的数值，包括整数、小数、百分比、货币金额、分数和科学记数法，并输出整理好的列表。ZTools 数字提取完全在浏览器中运行，按美国的习惯读数（逗号分隔千位，点表示小数），为每个匹配项分类（整数、小数、百分比、货币、分数、科学记数法）。导出的列表可以去重、按数值排序，并限定范围。
+
+<ToolCTA href="https://ztools.zaions.com/number-extractor" toolName="数字提取" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"会跳过日期和电话号码吗？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"不会，它们会被拆成几段：5/1/24 得到 5、1 和 24，555-1234 得到 555 和 1234。请先从文本中删掉它们，或者用最小值、最大值和类型开关缩小范围。\"}},{\"@type\":\"Question\",\"name\":\"科学记数法怎么处理？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"“1.5e6”和“6.02E23”会读作一个数。“1.5×10^6”不会，它会变成 1.5、10 和 6。\"}},{\"@type\":\"Question\",\"name\":\"货币：能识别哪些币种？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"$、€、£、¥、₹、₨、₩、₽、Rs、A$、C$、R$、CHF、kr 和 zł，前提是写在数字前面。写在数字后面，或写成 USD 这样的代码时，数字会保留，但不标币种。\"}},{\"@type\":\"Question\",\"name\":\"千位分隔符怎么处理？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"逗号始终是千位分隔符，点始终是小数点：1,234.56 得到 1234.56。1.234,56 这样的欧洲写法会拆错，请先把两种分隔符对调。\"}},{\"@type\":\"Question\",\"name\":\"输入会上传吗？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"不会，在你的设备上处理。\"}},{\"@type\":\"Question\",\"name\":\"为什么少了一些数字？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"除非关闭“去除重复项”，否则相同的数字只列一次。紧贴字母的数字（v2、A4）会有意跳过，已关闭的类型也不会显示。\"}}]}"}</script>
+</head>
+
+## 适用场景
+
+### 提取发票/收据总额
+
+粘贴 OCR 识别出的收据，工具会取出所有货币金额，很快就能把小计 + 税额与预期核对。
+
+### 提取科学论文数据
+
+把研究方法部分的每个数值（统计量、p 值、样本量）提取到 CSV，用于荟萃分析。
+
+### 批量整理数字
+
+客户反馈问卷中，数字评分埋在文字里。关闭“去除重复项”，让重复的评分都计入，再看列表上方的平均值。
+
+### 提取产品规格
+
+粘贴产品描述，提取尺寸、重量、容量，列成表格对比。单位不会保存，请把原文放在列表旁边。
+
+## 工作原理
+
+1. <strong>粘贴文本</strong>：随意书写的文本、粘贴的文档，或最大 15 MB 的文本文件。
+2. <strong>按数字模式匹配</strong>：整数、小数、科学记数法（1e6）、货币（$1,234.56）、百分比（45%）、分数（3/4）。
+3. <strong>为每个匹配项分类</strong>：整数、小数、百分比、货币、分数或科学记数法；遇到 $、€、₹ 等符号时，还会给出货币代码。
+4. <strong>筛选</strong>：打开或关闭任一类型，设置最小值和最大值，去掉负数，按数值排序。
+5. <strong>导出</strong>：纯列表、JSON，或包含原文、数值、类型和货币的 CSV。
+
+## 示例
+
+<p><strong>输入：</strong> <bdi lang="en" dir="ltr" translate="no">{"\"$1,234.56 invoice with 8.5% tax = $1,339.50\""}</bdi></p>
+
+<p><strong>输出：</strong> <bdi lang="en" dir="ltr" translate="no">{"1234.56 (currency, USD), 8.5 (percentage), 1339.5 (currency, USD)."}</bdi></p>
+
+---
+
+<p><strong>输入：</strong> <bdi lang="en" dir="ltr" translate="no">{"\"Sample n=42, p<0.001, age 24.3 ± 3.1 years\""}</bdi></p>
+
+<p><strong>输出：</strong> <bdi lang="en" dir="ltr" translate="no">{"42, 0.001, 24.3, 3.1."}</bdi></p>
+
+---
+
+<p><strong>输入：</strong> <bdi lang="en" dir="ltr" translate="no">{"\"Released v1.2.3 in 2024 with 10000 users\""}</bdi></p>
+
+<p><strong>输出：</strong> <bdi lang="en" dir="ltr" translate="no">{"2024 and 10000. \"v1.2.3\" is skipped because a letter touches it; the year is kept, since it is a number too."}</bdi></p>
+
+## 常见问题
+
+<details>
+<summary><strong>会跳过日期和电话号码吗？</strong></summary>
+
+不会，它们会被拆成几段：5/1/24 得到 5、1 和 24，555-1234 得到 555 和 1234。请先从文本中删掉它们，或者用最小值、最大值和类型开关缩小范围。
+
+</details>
+
+<details>
+<summary><strong>科学记数法怎么处理？</strong></summary>
+
+“1.5e6”和“6.02E23”会读作一个数。“1.5×10^6”不会，它会变成 1.5、10 和 6。
+
+</details>
+
+<details>
+<summary><strong>货币：能识别哪些币种？</strong></summary>
+
+$、€、£、¥、₹、₨、₩、₽、Rs、A$、C$、R$、CHF、kr 和 zł，前提是写在数字前面。写在数字后面，或写成 USD 这样的代码时，数字会保留，但不标币种。
+
+</details>
+
+<details>
+<summary><strong>千位分隔符怎么处理？</strong></summary>
+
+逗号始终是千位分隔符，点始终是小数点：1,234.56 得到 1234.56。1.234,56 这样的欧洲写法会拆错，请先把两种分隔符对调。
+
+</details>
+
+<details>
+<summary><strong>输入会上传吗？</strong></summary>
+
+不会，在你的设备上处理。
+
+</details>
+
+<details>
+<summary><strong>为什么少了一些数字？</strong></summary>
+
+除非关闭“去除重复项”，否则相同的数字只列一次。紧贴字母的数字（v2、A4）会有意跳过，已关闭的类型也不会显示。
+
+</details>
+
+## 技巧
+
+- 提取前先看清来源怎么写小数。如果是 1.234,56，必须先把逗号和点对调。
+- 重要的数据，请用 CSV 中的原文一列对照来源核实。
+- 处理财务数据时，把合计与预期总额对比。漏掉或重复一个数字，总额就错了。
+- 只打开一种类型（货币、百分比），后续分析更省事。
+- 计算平均值和总和前，先关闭“去除重复项”，否则相同的金额只算一次。
+
+## 立即试用
+
+前往 <strong>[https://ztools.zaions.com/zh-Hans/number-extractor](https://ztools.zaions.com/zh-Hans/number-extractor)</strong> 打开并使用“数字提取”。
+
+[打开工具 ↗](https://ztools.zaions.com/zh-Hans/number-extractor)
+
+---
+
+<small>最近更新：2026-12-26 · 作者：ZTools 团队 · [在 GitHub 上编辑此页](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/zh-Hans/docusaurus-plugin-content-docs/current/tools/extractor/number-extractor.mdx)</small>

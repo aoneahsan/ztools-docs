@@ -1,0 +1,135 @@
+---
+id: hex-to-utf8
+title: "Convertisseur hex en UTF-8 : décodez des octets hexa en texte"
+description: "Convertissez une suite d’octets hexa en texte UTF-8. Accepte séparateurs et préfixes. En mode souple, un octet cassé devient un marqueur, pas une erreur."
+sidebar_label: "Convertisseur hex en UTF-8"
+keywords:
+  - "hex to utf-8"
+  - "hex to text"
+  - "decode hex utf8"
+  - "unicode hex decoder"
+  - "free hex decoder"
+  - "byte stream to text"
+  - "utf8 hex round-trip"
+last_update:
+  date: 2026-12-26
+  author: "L’équipe ZTools"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# Convertisseur hex en UTF-8
+
+Un convertisseur hex en UTF-8 lit une suite d’octets hexadécimaux et les décode en texte UTF-8, l’inverse d’UTF-8 en hex. C’est utile quand vous copiez des octets depuis un éditeur hexa, une capture réseau, une ligne de journal ou une trace d’appels et que vous voulez voir la chaîne d’origine. Le Convertisseur hex en UTF-8 de ZTools est tolérant sur la forme de l’entrée (espaces, virgules, préfixes 0x, sauts de ligne, tout passe) et place par défaut U+FFFD (le caractère de remplacement) là où les octets ne sont pas de l’UTF-8 valide : vous voyez quand même la partie lisible. Un réglage strict donne une erreur à la place.
+
+<ToolCTA href="https://ztools.zaions.com/hex-to-utf8" toolName="Convertisseur hex en UTF-8" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"Mon hexa se décode en charabia\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Les octets ne sont sans doute pas en UTF-8. Les vieux fichiers Windows utilisent souvent Windows-1252, où é est le seul octet e9. Cet outil ne décode que l’UTF-8 ; prenez un convertisseur pour cet encodage.\"}},{\"@type\":\"Question\",\"name\":\"Que veut dire « U+FFFD » dans le résultat ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"C’est le caractère de remplacement d’Unicode : le décodeur le place là où les octets ne sont pas de l’UTF-8 valide. Le texte de part et d’autre vous dit à peu près où chercher dans l’hexa.\"}},{\"@type\":\"Question\",\"name\":\"Puis-je décoder de l’hexa en casse mixte ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Oui, majuscules, minuscules, mélange : tout est accepté.\"}},{\"@type\":\"Question\",\"name\":\"Et si mon entrée a des préfixes 0x ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Ils sont retirés automatiquement. 0x48 0x65 0x6c se décode correctement.\"}},{\"@type\":\"Question\",\"name\":\"Pourquoi la longueur décodée diffère-t-elle du nombre d’octets ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"L’UTF-8 encode certains caractères sur plusieurs octets. 6 octets peuvent être 2 caractères chinois (3 octets chacun) ou 6 lettres sans accent.\"}},{\"@type\":\"Question\",\"name\":\"Est-ce utile pour des données binaires ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Seulement si le binaire contient du texte UTF-8. Du binaire pur (images, exécutables) se décode en charabia ; prenez une visionneuse hexa pour des données qui ne sont pas du texte.\"}}]}"}</script>
+</head>
+
+## Cas d’utilisation
+
+### Lire de l’hexa dans des journaux
+
+Les journaux contiennent parfois un bloc hexa (« 48 65 6c 6c 6f »). Décodez-le en « Hello » pour confirmer ce que le système a réellement vu.
+
+### Explorer avec un éditeur hexa
+
+Ouvrez un fichier binaire dans un éditeur hexa ; copiez une zone qui ressemble à du texte ; décodez-la pour voir ce qu’elle dit.
+
+### Analyser des paquets réseau
+
+Wireshark montre les octets de la charge utile. Décodez-les pour voir s’il s’agit de JSON, d’une enveloppe SOAP ou de texte lisible.
+
+### Vérifier un aller-retour
+
+L’aller-retour texte → hexa → texte doit être sans perte. Un écart révèle un bug d’encodage.
+
+## Comment ça marche
+
+1. <strong>Collez l’hexa</strong> : Au choix : séparé par des espaces, sans séparateur, avec préfixe 0x, séparé par des virgules ou un par ligne. Les espaces, les préfixes 0x et \\x et les signes , ; : | . _ - sont ignorés.
+2. <strong>Corrigez ce que nomme le message</strong> : Chaque octet demande deux chiffres. Un nombre impair de chiffres, ou une lettre hors de A à F, donne un message qui dit ce qui ne va pas.
+3. <strong>Décodage UTF-8</strong> : Le texte apparaît pendant la saisie. Les octets qui ne sont pas de l’UTF-8 valide deviennent �, sauf si vous activez « UTF-8 strict », qui affiche une erreur à la place.
+4. <strong>Changez le marqueur</strong> : Dans les paramètres avancés, vous pouvez remplacer � par un texte de 8 caractères au plus, ou laisser le champ vide pour retirer les octets cassés.
+5. <strong>Copiez ou téléchargez</strong> : Copiez le texte ou téléchargez-le en fichier .txt.
+
+## Exemples
+
+<p><strong>Saisie :</strong> <bdi lang="en" dir="ltr" translate="no">{"48 65 6c 6c 6f"}</bdi></p>
+
+<p><strong>Résultat :</strong> <bdi lang="en" dir="ltr" translate="no">{"Hello"}</bdi></p>
+
+---
+
+<p><strong>Saisie :</strong> <bdi lang="en" dir="ltr" translate="no">{"e2 82 ac"}</bdi></p>
+
+<p><strong>Résultat :</strong> <bdi lang="en" dir="ltr" translate="no">{"€"}</bdi></p>
+
+---
+
+<p><strong>Saisie :</strong> <bdi lang="en" dir="ltr" translate="no">{"f0 9f 9a 80"}</bdi></p>
+
+<p><strong>Résultat :</strong> <bdi lang="en" dir="ltr" translate="no">{"🚀"}</bdi></p>
+
+## Questions fréquentes
+
+<details>
+<summary><strong>Mon hexa se décode en charabia</strong></summary>
+
+Les octets ne sont sans doute pas en UTF-8. Les vieux fichiers Windows utilisent souvent Windows-1252, où é est le seul octet e9. Cet outil ne décode que l’UTF-8 ; prenez un convertisseur pour cet encodage.
+
+</details>
+
+<details>
+<summary><strong>Que veut dire « U+FFFD » dans le résultat ?</strong></summary>
+
+C’est le caractère de remplacement d’Unicode : le décodeur le place là où les octets ne sont pas de l’UTF-8 valide. Le texte de part et d’autre vous dit à peu près où chercher dans l’hexa.
+
+</details>
+
+<details>
+<summary><strong>Puis-je décoder de l’hexa en casse mixte ?</strong></summary>
+
+Oui, majuscules, minuscules, mélange : tout est accepté.
+
+</details>
+
+<details>
+<summary><strong>Et si mon entrée a des préfixes 0x ?</strong></summary>
+
+Ils sont retirés automatiquement. `0x48 0x65 0x6c` se décode correctement.
+
+</details>
+
+<details>
+<summary><strong>Pourquoi la longueur décodée diffère-t-elle du nombre d’octets ?</strong></summary>
+
+L’UTF-8 encode certains caractères sur plusieurs octets. 6 octets peuvent être 2 caractères chinois (3 octets chacun) ou 6 lettres sans accent.
+
+</details>
+
+<details>
+<summary><strong>Est-ce utile pour des données binaires ?</strong></summary>
+
+Seulement si le binaire contient du texte UTF-8. Du binaire pur (images, exécutables) se décode en charabia ; prenez une visionneuse hexa pour des données qui ne sont pas du texte.
+
+</details>
+
+## Astuces
+
+- Si le texte est illisible, la source est peut-être en Windows-1252, en Latin-1 ou en UTF-16. Un 00 après chaque lettre est un signe d’UTF-16.
+- Pour vérifier un aller-retour, encodez le texte dans le Convertisseur UTF-8 en hex, collez le résultat ici et comparez.
+- Quand un seul octet bizarre apparaît au milieu d’un texte, le � montre où le texte a cassé.
+- Activez « UTF-8 strict » quand vous voulez seulement savoir si une série d’octets est propre.
+- Une marque d’ordre des octets (ef bb bf) au début est retirée du texte ; ne soyez donc pas surpris si trois octets semblent manquer.
+
+## Essayer maintenant
+
+Ouvrez Convertisseur hex en UTF-8 sur <strong>[https://ztools.zaions.com/fr/hex-to-utf8](https://ztools.zaions.com/fr/hex-to-utf8)</strong> pour utiliser l’outil.
+
+[Ouvrir l’outil ↗](https://ztools.zaions.com/fr/hex-to-utf8)
+
+---
+
+<small>Dernière mise à jour : 2026-12-26 · Auteur : L’équipe ZTools · [Modifier cette page sur GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/fr/docusaurus-plugin-content-docs/current/tools/encoding/hex-to-utf8.mdx)</small>

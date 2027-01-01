@@ -1,0 +1,136 @@
+---
+id: image-steganography
+title: "画像ステガノグラフィー — PNG の中に秘密のテキストを隠す"
+description: "LSB ステガノグラフィーで、PNG 画像の中に秘密のメッセージを隠したり、読み取ったりできます。ブラウザー内で動作し、何もアップロードされません。パスフレーズによる難読化も選べます。"
+sidebar_label: "画像ステガノグラフィー"
+keywords:
+  - "image steganography"
+  - "hide text in image"
+  - "lsb steganography"
+  - "hide message in png"
+  - "steganography online"
+  - "reveal hidden message image"
+  - "secret message image"
+  - "png steganography tool"
+last_update:
+  date: 2026-12-27
+  author: "ZTools チーム"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# 画像ステガノグラフィー
+
+画像ステガノグラフィーとは、ごくふつうに見える画像の中に秘密のメッセージを隠し、メッセージがあること自体を気づかれないようにする技術です。このツールは、カバー画像の赤、緑、青のチャネルの最下位ビット（LSB）に、UTF-8 のテキストを隠します。変化はとても小さく、目には見えません。できあがるのは、ふつうに見える PNG です。逆に、このツールで隠したメッセージを読み取ることもできます。すべて Canvas API を使ってブラウザー内で動作し、画像もメッセージもアップロードされません。出力は常に PNG です。PNG は可逆圧縮ですが、JPEG はピクセルを圧縮し直し、隠したビットを壊してしまうからです。必要なら、パスフレーズで軽い XOR の難読化をかけられます。ただし、これは本当の暗号化ではありません。秘密を守ることが大切なら、テキストを別に暗号化してください。
+
+<ToolCTA href="https://ztools.zaions.com/image-steganography" toolName="画像ステガノグラフィー" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"画像やメッセージはアップロードされますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"いいえ。画像もテキストも、Canvas API を使って、すべてブラウザー内で処理します。サーバーには何も送りません。\"}},{\"@type\":\"Question\",\"name\":\"出力が PNG でなければならないのはなぜですか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"このステガノグラフィーは、ピクセルの正確なビットに頼っています。PNG は可逆圧縮なので、隠したビットが残ります。JPEG などの非可逆の形式は、画像を圧縮し直してメッセージを壊してしまいます。そのため、このツールは PNG だけを出力します。\"}},{\"@type\":\"Question\",\"name\":\"パスフレーズは本当の暗号化ですか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"いいえ。正直に言うと、鍵を繰り返す軽い XOR で、バイトを読みにくくしているだけです。少しは見破られにくくなりますが、安全ではありません。本当に秘密にしたいなら、先に専用のツールでテキストを暗号化し、その暗号文を隠してください。\"}},{\"@type\":\"Question\",\"name\":\"どのくらいのテキストを隠せますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"およそ 幅 × 高さ × 3 ÷ 8 バイトです（先頭の小さな情報の分は減ります）。容量のメーターが、選んだ画像の正確な上限をその場で示し、入りきらないメッセージは受け付けません。\"}},{\"@type\":\"Question\",\"name\":\"編集しても、隠したデータは残りますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"残るのは、PNG を書き出したまま変えない場合だけです。サイズの変更、フィルター、JPEG での保存、上や左右の切り抜きをすると、メッセージは壊れます。左上の角から書き込んでいるためです。元の PNG を変えずに、共有、保存してください。\"}},{\"@type\":\"Question\",\"name\":\"メッセージが隠れていることは、人にわかりますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"目ではわかりません。LSB の変化は見えないからです。ただし、ステガノグラフィーの解析ツールなら、統計的な不自然さを見つけることがあります。これは目立たなくするもので、見つからないことを保証するものではありません。\"}}]}"}</script>
+</head>
+
+## 使いどころ
+
+### 所有者を示す、見えない透かしを入れる
+
+公開する画像の中に、自分の名前、連絡先、ライセンスの注記を見えない形で埋め込みましょう。見える透かしと違って画像を損なわず、後でその PNG そのものから読み取って、出どころを示せます。ただし、ファイルが圧縮し直されていないことが条件です。
+
+### 目立たないメモを送る
+
+ただのテキストファイルでは人目を引いてしまうときに、短いメッセージを共有できます。相手は、同じツールで読み取ります。チャットアプリは画像を圧縮し直すことが多いので、PNG は「ファイル」として送ってください。画像はごくふつうに見えるため、メッセージがあること自体が隠れます。これがステガノグラフィーの基本の考え方です。
+
+### LSB ステガノグラフィーの仕組みを教える、学ぶ
+
+学生や趣味で学ぶ人は、容量のメーターを見ながらメッセージを隠し、それを読み取ることで、ビットがピクセルのチャネルにどう収まるのか、非可逆の形式ではなぜうまくいかないのかを、しっかり理解できます。セキュリティの講座を、手を動かして補えます。
+
+### パズル、ARG、宝探しの手がかり
+
+ゲームやパズルの作り手は、画像素材の中に次の手がかりを隠せます。探し方を知っているプレイヤーだけが取り出せ、ほかの人にはふつうの絵として見えます。
+
+## 仕組み
+
+1. <strong>隠すか読み取るかを選ぶ</strong>：「メッセージを隠す」と「メッセージを読み取る」を、1 つの切り替えで選びます。切り替えると、画像と結果は消えます。
+2. <strong>隠す：カバー画像を選び、メッセージを入力する</strong>：30 MB までの PNG、JPG、WebP をドロップし、秘密のテキストを入力します。容量のメーターが、その画像に何バイト入るか（およそ 幅 × 高さ × 3 ÷ 8）をその場で示し、メッセージが長すぎれば警告します。
+3. <strong>LSB にビットを埋め込む</strong>：メッセージを UTF-8 でエンコードし、先頭に長さの情報を付けて、RGB の各チャネルの最下位ビットに書き込みます（アルファには触れません）。できあがる画像は、元とほとんど同じです。
+4. <strong>PNG をダウンロードする</strong>：結果は、可逆圧縮の PNG で書き出します。その後どこかでサイズを変えたり、JPEG で圧縮し直したりすると、隠したデータは壊れます。PNG はそのまま保管してください。
+5. <strong>読み取る：メッセージ入りの PNG をアップロードする</strong>：「メッセージを読み取る」では、LSB から長さの情報を読み、ちょうどその分のバイトを取り出して、テキストにデコードします。有効なデータが見つからなければ、そのことをわかりやすく伝えます。
+
+## 例
+
+<p><strong>入力：</strong> <bdi lang="en" dir="ltr" translate="no">{"Cover: a 1920×1080 photo · Message: \"Meet at 6\" (9 bytes)"}</bdi></p>
+
+<p><strong>出力：</strong> <bdi lang="en" dir="ltr" translate="no">{"A visually-identical PNG. Capacity meter: 9 / 777596 bytes."}</bdi></p>
+
+---
+
+<p><strong>入力：</strong> <bdi lang="en" dir="ltr" translate="no">{"Reveal mode: the exported PNG above"}</bdi></p>
+
+<p><strong>出力：</strong> <bdi lang="en" dir="ltr" translate="no">{"Hidden message: \"Meet at 6\"."}</bdi></p>
+
+---
+
+<p><strong>入力：</strong> <bdi lang="en" dir="ltr" translate="no">{"Reveal mode: an ordinary PNG with no hidden data"}</bdi></p>
+
+<p><strong>出力：</strong> <bdi lang="en" dir="ltr" translate="no">{"\"No hidden message was found — this does not look like a stego image.\""}</bdi></p>
+
+## よくある質問
+
+<details>
+<summary><strong>画像やメッセージはアップロードされますか？</strong></summary>
+
+いいえ。画像もテキストも、Canvas API を使って、すべてブラウザー内で処理します。サーバーには何も送りません。
+
+</details>
+
+<details>
+<summary><strong>出力が PNG でなければならないのはなぜですか？</strong></summary>
+
+このステガノグラフィーは、ピクセルの正確なビットに頼っています。PNG は可逆圧縮なので、隠したビットが残ります。JPEG などの非可逆の形式は、画像を圧縮し直してメッセージを壊してしまいます。そのため、このツールは PNG だけを出力します。
+
+</details>
+
+<details>
+<summary><strong>パスフレーズは本当の暗号化ですか？</strong></summary>
+
+いいえ。正直に言うと、鍵を繰り返す軽い XOR で、バイトを読みにくくしているだけです。少しは見破られにくくなりますが、安全ではありません。本当に秘密にしたいなら、先に専用のツールでテキストを暗号化し、その暗号文を隠してください。
+
+</details>
+
+<details>
+<summary><strong>どのくらいのテキストを隠せますか？</strong></summary>
+
+およそ 幅 × 高さ × 3 ÷ 8 バイトです（先頭の小さな情報の分は減ります）。容量のメーターが、選んだ画像の正確な上限をその場で示し、入りきらないメッセージは受け付けません。
+
+</details>
+
+<details>
+<summary><strong>編集しても、隠したデータは残りますか？</strong></summary>
+
+残るのは、PNG を書き出したまま変えない場合だけです。サイズの変更、フィルター、JPEG での保存、上や左右の切り抜きをすると、メッセージは壊れます。左上の角から書き込んでいるためです。元の PNG を変えずに、共有、保存してください。
+
+</details>
+
+<details>
+<summary><strong>メッセージが隠れていることは、人にわかりますか？</strong></summary>
+
+目ではわかりません。LSB の変化は見えないからです。ただし、ステガノグラフィーの解析ツールなら、統計的な不自然さを見つけることがあります。これは目立たなくするもので、見つからないことを保証するものではありません。
+
+</details>
+
+## ヒント
+
+- 書き出した PNG は、そのまま変えずに保管しましょう。どこかで圧縮し直したりサイズを変えたりすると、隠したメッセージは消えます。
+- 長いメッセージには、大きくて細部の多いカバー画像を使いましょう。使えるバイト数は、容量のメーターで正確にわかります。
+- 本当に秘密を守りたいなら、先に専用のツールでテキストを暗号化し、その暗号文をここで隠しましょう。
+- 読み取れるのは、互換性のある LSB の方式で作った PNG だけです。ふつうの PNG ではメッセージなしと表示され、JPG は受け付けないので、渡す形式に気をつけましょう。
+- 透明な部分のないカバー画像を選びましょう。透けているピクセルにはメッセージを確実に保存できず、壊れるおそれがあるときは、ツールが警告を出して止まります。
+
+## 今すぐ試す
+
+<strong>[https://ztools.zaions.com/ja/image-steganography](https://ztools.zaions.com/ja/image-steganography)</strong>で画像ステガノグラフィーを開いて使います。
+
+[ツールを開く ↗](https://ztools.zaions.com/ja/image-steganography)
+
+---
+
+<small>最終更新：2026-12-27 · 執筆：ZTools チーム · [このページを GitHub で編集](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/ja/docusaurus-plugin-content-docs/current/tools/image/image-steganography.mdx)</small>

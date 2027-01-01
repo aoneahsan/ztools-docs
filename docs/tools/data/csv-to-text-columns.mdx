@@ -1,7 +1,7 @@
 ---
 id: csv-to-text-columns
 title: "CSV to Text Columns Online — Aligned, Padded, Free"
-description: "Convert CSV to fixed-width text columns. Aligned, padded, readable in any monospace viewer. Align left, right or centre, with spaces or pipes between columns."
+description: "Convert CSV to fixed-width text columns that line up in any monospace font. Align left, right or center, or send numbers right, and set the gap between columns."
 sidebar_label: "Convert CSV to Text Columns"
 keywords:
   - "csv to text columns"
@@ -10,15 +10,15 @@ keywords:
   - "monospace csv viewer"
   - "csv pretty print"
 last_update:
-  date: 2026-05-06
-  author: The ZTools team
+  date: 2026-12-26
+  author: "The ZTools team"
 ---
 
 import ToolCTA from '@site/src/components/ToolCTA';
 
 # Convert CSV to Text Columns
 
-Converting CSV to text columns produces a fixed-width, monospace-aligned output where each column has the same width regardless of value length. Useful for sending readable data over email, posting in chat, or putting into a markdown code block. Unlike a Markdown table (which renders only after rendering), text columns are readable as-is. The ZTools CSV to Text Columns tool computes per-column max width, pads each cell, supports left/right/centre alignment, and offers separator styles (spaces only, pipe + spaces, or full ASCII box).
+Converting CSV to text columns produces a fixed-width, monospace-aligned output where each column has the same width regardless of value length. Useful for sending readable data over email, posting in chat, or putting into a markdown code block. Unlike a Markdown table, which looks right only once it is rendered, text columns are readable as-is. The ZTools CSV to Text Columns tool finds the widest value in each column, pads the other cells to match, and aligns them left, right or center. An Auto setting puts number columns on the right. The columns are separated by 1 to 8 spaces, and a header row can be underlined with dashes.
 
 <ToolCTA href="https://ztools.zaions.com/csv-to-text-columns" toolName="Convert CSV to Text Columns" kind="browser" />
 
@@ -26,11 +26,11 @@ Converting CSV to text columns produces a fixed-width, monospace-aligned output 
 
 ### Share data over email or chat
 
-A CSV is hard to read inline. Text columns turn 5 rows of 4 columns into a clean aligned block any client renders correctly.
+A CSV is hard to read inline. Text columns turn 5 rows of 4 columns into a clean aligned block, as long as the reader sees it in a monospace font.
 
 ### Embed in Slack / Discord
 
-Markdown tables render in some places, not others. Triple-backtick monospace with text columns renders everywhere.
+Markdown tables render in some places, not others. Text columns inside triple backticks keep their alignment in both.
 
 ### Generate a quick console-style report
 
@@ -38,65 +38,71 @@ CLI tools output aligned text. Reproduce that look from a CSV without writing fo
 
 ### Print-friendly output
 
-Tables in HTML print weirdly. Plain monospace text always prints predictably.
+Wide HTML tables can break awkwardly on paper. Plain text in a monospace font prints the way it looks on screen.
 
 ## How it works
 
-1. **Paste CSV** — Tool parses (RFC 4180). First row optionally treated as header.
-2. **Compute widths** — For each column, max(value length across all rows). Header included if present.
-3. **Pick alignment + style** — Left, right, or centre per column. Separator: spaces, pipe (`|`), or ASCII box (`+--+`).
-4. **Render and copy** — Output is a monospace block. Copy and paste anywhere monospace renders.
+1. <strong>Paste CSV</strong> — Tool parses (RFC 4180). First row optionally treated as header.
+2. <strong>Compute widths</strong> — For each column, max(value length across all rows). Header included if present.
+3. <strong>Pick alignment and gap</strong> — Left, right, center, or Auto, which right-aligns the columns that hold only numbers. The choice applies to the whole table. The gap can be 1 to 8 spaces.
+4. <strong>Render and copy</strong> — Output is a monospace block. Copy and paste anywhere monospace renders.
 
 ## Examples
 
-**Input:** name,age\\nAlice,30\\nBob,5
+<strong>Input:</strong> name,age\\nAlice,30\\nBob,5
 
-**Output:** Spaces:\\nname  age\\nAlice 30\\nBob   5\\n\\nWith pipes:\\n| name  | age |\\n| Alice | 30  |\\n| Bob   | 5   |
+<strong>Output:</strong>
 
----
-
-**Input:** Right-align numbers
-
-**Output:** Numeric columns right-align so digits line up — easier to scan.
+<pre className="typedSample">{"name   age\\nAlice  30\\nBob    5"}</pre>
 
 ---
 
-**Input:** ASCII box
+<strong>Input:</strong> Same CSV, with "First row is a header" on and alignment set to Auto
 
-**Output:** +-------+-----+\\n| name  | age |\\n+-------+-----+\\n| Alice | 30  |\\n| Bob   | 5   |\\n+-------+-----+
+<strong>Output:</strong>
+
+<pre className="typedSample">{"name   age\\n-----  ---\\nAlice   30\\nBob      5"}</pre>
+
+---
+
+<strong>Input:</strong> "Smith, John",40\\nBob,5
+
+<strong>Output:</strong>
+
+<pre className="typedSample">{"Smith, John  40\\nBob          5\\n\\nThe comma inside the quotes stays part of the name."}</pre>
 
 ## Frequently asked questions
 
 <details>
-<summary>**Why not just use Markdown tables?**</summary>
+<summary><strong>Why not just use Markdown tables?</strong></summary>
 
 Markdown renders only in Markdown-aware contexts. Text columns render in any monospace block — email, chat, terminal, log files.
 
 </details>
 
 <details>
-<summary>**Does it handle multi-line cell values?**</summary>
+<summary><strong>Does it handle multi-line cell values?</strong></summary>
 
-Limited — cells with newlines wrap awkwardly. Strip newlines from the source CSV first for cleanest output.
-
-</details>
-
-<details>
-<summary>**How does it handle Unicode width?**</summary>
-
-Wide-width characters (CJK, emoji) take 2 monospace cells. Toggle "wide-char aware width" to align them properly; otherwise the right edge looks ragged.
+Yes. A line break inside a cell becomes a single space, and a note under the result tells you it happened.
 
 </details>
 
 <details>
-<summary>**Max columns / rows?**</summary>
+<summary><strong>How does it handle Unicode width?</strong></summary>
 
-No hard limit. Browser memory is the ceiling — 10,000 rows × 50 columns renders comfortably.
+Chinese, Japanese and Korean characters and most emoji are counted as two positions wide, so the columns stay aligned. Some fonts draw emoji a little wider or narrower, which can shift a line.
 
 </details>
 
 <details>
-<summary>**Can I export to PDF?**</summary>
+<summary><strong>Max columns / rows?</strong></summary>
+
+No set limit. Your device's memory is the ceiling, and a very long table makes the page slower.
+
+</details>
+
+<details>
+<summary><strong>Can I export to PDF?</strong></summary>
 
 Copy the result, paste into any text or PDF tool. The monospace alignment survives as long as the destination uses a monospace font.
 
@@ -111,10 +117,10 @@ Copy the result, paste into any text or PDF tool. The monospace alignment surviv
 
 ## Try it now
 
-Open Convert CSV to Text Columns at **[https://ztools.zaions.com/csv-to-text-columns](https://ztools.zaions.com/csv-to-text-columns)** to use the tool.
+Open Convert CSV to Text Columns at <strong>[https://ztools.zaions.com/csv-to-text-columns](https://ztools.zaions.com/csv-to-text-columns)</strong> to use the tool.
 
 [Open the tool ↗](https://ztools.zaions.com/csv-to-text-columns)
 
 ---
 
-*Last updated: 2026-05-06 · Author: The ZTools team · [Edit this page on GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/docs/tools/data/csv-to-text-columns.mdx)*
+<small>Last updated: 2026-12-26 · Author: The ZTools team · [Edit this page on GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/docs/tools/data/csv-to-text-columns.mdx)</small>

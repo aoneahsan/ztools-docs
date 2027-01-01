@@ -1,0 +1,126 @@
+---
+id: gcd-lcm
+title: "最大公約数/最小公倍数の計算：GCD と LCM"
+description: "2 つ以上の整数の最大公約数（GCD）と最小公倍数（LCM）を、ユークリッドの互除法で求めます。途中の計算と素因数分解も表示。一度に 2〜10 個まで。"
+sidebar_label: "最大公約数/最小公倍数の計算"
+keywords:
+  - "gcd calculator"
+  - "lcm calculator"
+  - "greatest common divisor"
+  - "least common multiple"
+  - "euclidean algorithm"
+  - "gcd lcm tool"
+  - "free math tool"
+last_update:
+  date: 2026-12-26
+  author: "ZTools チーム"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# 最大公約数/最小公倍数の計算
+
+この計算ツールは、2 つ以上の整数について、最大公約数（GCD、すべての入力を余りなく割り切る最大の整数）と最小公倍数（LCM、すべての入力で割り切れる最小の整数）を、速いユークリッドの互除法で求めます。ZTools の最大公約数/最小公倍数の計算は、どんな大きさの数でも 2〜10 個まで扱い、互除法を 1 段階ずつ示すので、割り算を 1 つずつ確かめられます。10¹¹ までの入力では素因数分解も表示し、2 つの数の場合には GCD(a,b) × LCM(a,b) = a × b の関係も使います。
+
+<ToolCTA href="https://ztools.zaions.com/gcd-lcm" toolName="最大公約数/最小公倍数の計算" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"ユークリッドの互除法と素因数分解は、どう違いますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"どちらも GCD を求められます。素因数分解は、それぞれの数を分解し、共通の素数を掛けます。互除法は、ゼロになるまで余りを取り続けます。大きな数では互除法がはるかに速く、O(log min(a,b)) で済むのに対し、素因数分解は指数的になることがあります。\"}},{\"@type\":\"Question\",\"name\":\"GCD と LCM には、どんな関係がありますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"2 つの正の整数では、GCD(a,b) × LCM(a,b) = a × b です。一方がわかれば、もう一方も計算できます。3 つ以上の数には当てはまりません。\"}},{\"@type\":\"Question\",\"name\":\"GCD(0, n) が n と定義されるのはなぜですか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"n は 0 と n の両方を割り切り、それより大きい整数は n を割り切らないからです。互除法はここで終わります。最後の段階が GCD(n, 0) = n です。このツールはいつも LCM も示すので、ゼロ以外の数を入力してください。\"}},{\"@type\":\"Question\",\"name\":\"大きな数の GCD を手で求めるには？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"余りを残しながら割り算を繰り返します：GCD(a,b) = GCD(b, a mod b)。例：GCD(252, 105) = GCD(105, 42) = GCD(42, 21) = GCD(21, 0) = 21。どの段階もすぐに計算できます。\"}},{\"@type\":\"Question\",\"name\":\"GCD が 1 になるのは、どんなときですか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"互いに素、つまり 1 以外に共通の因数がないときです。例：GCD(8, 9) = 1。互いに素であることは、暗号（RSA の合同算術）で重要です。\"}}]}"}</script>
+</head>
+
+## 使いどころ
+
+### 分数を約分する
+
+84/120 を約分するなら、GCD(84,120) = 12 なので、84/120 = 7/10 です。このツールが 12 と途中の計算を示し、分子と分母はそれで割ります。
+
+### 分母の違う分数を足す
+
+1/6 + 1/8 なら、LCM(6,8) = 24 を求めます。1/6 = 4/24、1/8 = 3/24 で、和は 7/24 です。LCM は入力に合わせて表示されます。
+
+### 繰り返す予定を合わせる
+
+バス A は 12 分ごと、バス B は 15 分ごと。同時に出発すると、LCM(12,15) = 60 分ごとに重なります。cron の予定や定例会議にも使えます。
+
+### 数論と抽象代数
+
+ベズー係数、ディオファントス方程式、合同算術は、どれも GCD に支えられています。ここに示す割り算の段階を逆にたどれば、ベズー係数を手で求められます。
+
+## 仕組み
+
+1. <strong>2 つ以上の整数を入力する</strong>：1 つの欄に 1 つずつ、10 個までです。「数を追加」で欄が増えます。負の数も使えます（絶対値で計算します）。ゼロは、意味のある LCM がないので受け付けません。
+2. <strong>ユークリッドの互除法で GCD を求める</strong>：GCD(a, b) = GCD(b, a mod b) を、b = 0 になるまで繰り返します。3 つ以上なら順に計算します：GCD(a,b,c) = GCD(GCD(a,b), c)。
+3. <strong>GCD から LCM を求める</strong>：LCM(a, b) = |a × b| ÷ GCD(a, b)。3 つ以上なら、1 つずつ順に：LCM(a,b,c) = LCM(LCM(a,b), c)。
+4. <strong>結果と途中の計算を読む</strong>：上に GCD と LCM が、下の 3 つのタブに、互除法の段階、素因数分解、公式が表示されます。すべてをコピーするか、テキストファイルとしてダウンロードできます。
+
+## 例
+
+<p><strong>入力：</strong> <bdi lang="en" dir="ltr" translate="no">{"48 and 60"}</bdi></p>
+
+<p><strong>出力：</strong> <bdi lang="en" dir="ltr" translate="no">{"GCD: 12 | LCM: 240"}</bdi></p>
+
+---
+
+<p><strong>入力：</strong> <bdi lang="en" dir="ltr" translate="no">{"12, 15 and 20"}</bdi></p>
+
+<p><strong>出力：</strong> <bdi lang="en" dir="ltr" translate="no">{"GCD: 1 | LCM: 60"}</bdi></p>
+
+---
+
+<p><strong>入力：</strong> <bdi lang="en" dir="ltr" translate="no">{"84 and 120"}</bdi></p>
+
+<p><strong>出力：</strong> <bdi lang="en" dir="ltr" translate="no">{"GCD: 12 | LCM: 840. Prime factorization: 84 = 2^2 × 3 × 7, 120 = 2^3 × 3 × 5; the GCD takes 2^2 × 3."}</bdi></p>
+
+## よくある質問
+
+<details>
+<summary><strong>ユークリッドの互除法と素因数分解は、どう違いますか？</strong></summary>
+
+どちらも GCD を求められます。素因数分解は、それぞれの数を分解し、共通の素数を掛けます。互除法は、ゼロになるまで余りを取り続けます。大きな数では互除法がはるかに速く、O(log min(a,b)) で済むのに対し、素因数分解は指数的になることがあります。
+
+</details>
+
+<details>
+<summary><strong>GCD と LCM には、どんな関係がありますか？</strong></summary>
+
+2 つの正の整数では、GCD(a,b) × LCM(a,b) = a × b です。一方がわかれば、もう一方も計算できます。3 つ以上の数には当てはまりません。
+
+</details>
+
+<details>
+<summary><strong>GCD(0, n) が n と定義されるのはなぜですか？</strong></summary>
+
+n は 0 と n の両方を割り切り、それより大きい整数は n を割り切らないからです。互除法はここで終わります。最後の段階が GCD(n, 0) = n です。このツールはいつも LCM も示すので、ゼロ以外の数を入力してください。
+
+</details>
+
+<details>
+<summary><strong>大きな数の GCD を手で求めるには？</strong></summary>
+
+余りを残しながら割り算を繰り返します：GCD(a,b) = GCD(b, a mod b)。例：GCD(252, 105) = GCD(105, 42) = GCD(42, 21) = GCD(21, 0) = 21。どの段階もすぐに計算できます。
+
+</details>
+
+<details>
+<summary><strong>GCD が 1 になるのは、どんなときですか？</strong></summary>
+
+互いに素、つまり 1 以外に共通の因数がないときです。例：GCD(8, 9) = 1。互いに素であることは、暗号（RSA の合同算術）で重要です。
+
+</details>
+
+## ヒント
+
+- GCD では、共通の因数を外に出せます：GCD(ka, kb) = k × GCD(a, b)。複雑な式を簡単にするのに便利です。
+- 3 つ以上の数では、2 つずつ計算してからまとめるのが標準の方法です。
+- 2 つの正の数では、互いに素 ↔ GCD = 1 ↔ LCM = a × b。同じことの 3 通りの言い方です。
+- 拡張ユークリッドの互除法では、ベズー係数（ax + by = GCD となる x と y）も求まり、合同算術の逆元に使われます。このツールが示すのは、普通の互除法だけです。
+
+## 今すぐ試す
+
+<strong>[https://ztools.zaions.com/ja/gcd-lcm](https://ztools.zaions.com/ja/gcd-lcm)</strong>で最大公約数/最小公倍数の計算を開いて使います。
+
+[ツールを開く ↗](https://ztools.zaions.com/ja/gcd-lcm)
+
+---
+
+<small>最終更新：2026-12-26 · 執筆：ZTools チーム · [このページを GitHub で編集](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/ja/docusaurus-plugin-content-docs/current/tools/math/gcd-lcm.mdx)</small>

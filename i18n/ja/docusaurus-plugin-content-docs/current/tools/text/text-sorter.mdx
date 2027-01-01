@@ -1,0 +1,138 @@
+---
+id: text-sorter
+title: "テキストの並べ替え — アルファベット順、数値順、長さ順、シャッフル"
+description: "行の一覧を、アルファベット順、数値順、長さ順に並べ替え、またはシャッフルします。自然順なら file2 が file10 より前に。重複と空行も取り除けます。"
+sidebar_label: "テキストの並べ替え"
+keywords:
+  - "sort lines"
+  - "text sorter"
+  - "alphabetical sort"
+  - "numeric sort"
+  - "natural sort"
+  - "line sorter"
+  - "free text sort tool"
+last_update:
+  date: 2026-12-27
+  author: "ZTools チーム"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# テキストの並べ替え
+
+テキストの並べ替えツールは、入力した行を、決まった順序（アルファベット順、その逆、数値順、長さ順、自然順）に並べ替えます。ZTools の「テキストの並べ替え」には、「file2」が「file10」の後ろではなく前に来る自然順、各行で最初に見つかった数値で並べる数値順、最も長い項目や短い項目を探せる長さ順、ランダムなシャッフルがあります。あわせて、行の前後の整理、空行の除去、重複の削除もできます。同じと判定された行は、元の順序を保ちます。
+
+<ToolCTA href="https://ztools.zaions.com/text-sorter" toolName="テキストの並べ替え" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"アルファベット順と自然順は、どう違いますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"アルファベット順は 1 文字ずつ比べます。文字の順では「1」\\u003c「2」なので、「file10」が「file2」より前に来ます。自然順は中の数値を見分け、2 \\u003c 10 なので「file2」が「file10」より前に来ます。ファイル名やバージョンの文字列なら、ほとんどの場合は自然順が合っています。\"}},{\"@type\":\"Question\",\"name\":\"大文字と小文字は、並べ替えにどう影響しますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"すべての大文字がすべての小文字より前に来る ASCII から想像するものとは違います。ここでは、どちらの設定でも「apple」が「Zebra」より前です。「大文字と小文字を区別」が決めるのは、「apple」と「Apple」を同じとみなすかどうかだけです。オフなら元の順序を保ち、オンなら「apple」が先になります。\"}},{\"@type\":\"Question\",\"name\":\"数の一覧がおかしな順になるのはなぜですか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"アルファベット順は各行を文字として扱います。1 文字ずつ比べると「1」\\u003c「2」なので、「100」が「20」より前に来ます。「数値順」に切り替えてください。各行の最初の数値を、マイナス記号、小数、桁区切りのカンマも含めて読むので、「1,200」は 1200 になります。\"}},{\"@type\":\"Question\",\"name\":\"並べ替えても、元の行の内容は変わりませんか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"はい、行そのものは書き換えません。大文字と小文字を区別しない場合も「Apple」は「Apple」のままで、比べるときに無視するだけです。例外は自分で選ぶオプションです。「行の前後を整理」は前後のスペースを取り除き、「重複を削除」と「空行を無視」（初めはオン）は行を減らします。\"}},{\"@type\":\"Question\",\"name\":\"英語以外のテキストも扱えますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"はい。サイトの表示言語に合わせて、ブラウザーに組み込まれた並べ替えの規則を使います。英語なら é は e と同じところに並びます。並べ替えだけの言語設定はありません。\"}}]}"}</script>
+</head>
+
+## 使いどころ
+
+### 名前や連絡先の一覧をアルファベット順にする
+
+貼り付けた参加者、商品、ファイルの一覧が、すぐに A → Z の順になります。名札も、印刷する名簿も、書類の整理も、そうした一覧から始まります。
+
+### ファイル名を自然な順に並べる
+
+自然順なら「file1, file2, file10, file20」はその順（1、2、10、20）のままです。単純なアルファベット順では 1、10、2、20 になります。
+
+### 最も長い項目、短い項目を見つける
+
+行の長さ順の降順で並べると、最初の行が最も長いものです。いちばん長い URL、いちばん短いタイトル、言葉の多すぎる行を探すのに便利です。
+
+### 2 つの一覧を比べる
+
+2 つの書き出しデータの中身は同じでも、順序が違うと、差分ではすべての行に印が付いてしまいます。先に両方を同じ方法で並べ替えれば、本当の違いだけが残ります。
+
+## 仕組み
+
+1. <strong>行を入力欄に貼り付ける</strong>：1 行に 1 項目です。「空行を無視」をオフにしない限り空行は取り除かれ、「行の前後を整理」は各行の前後のスペースを取り除きます。
+2. <strong>並べ替えの方法を選ぶ</strong>：「アルファベット順」「自然順（文字＋数値）」「数値順」（各行の最初の数値。昇順では、数値のない行は最後）「行の長さ順」「ランダムにシャッフル」から選びます。
+3. <strong>オプションを設定する</strong>：並べ替えの向き（昇順か降順）、「大文字と小文字を区別」「重複を削除」「行の前後を整理」「空行を無視」「出力を逆順に」があります。アクセント付きの文字は、サイトの表示言語の順序に従います。
+4. <strong>結果を読んでコピーする</strong>：並べ替えた出力がすぐに表示されます。コピーするか、sorted.txt としてダウンロードしてください。入力は専用の欄に残るので、別の方法で並べ直せます。
+
+## 例
+
+<strong>入力：</strong>
+
+<pre className="typedSample" lang="en" dir="ltr" translate="no">{"banana\napple\ncherry"}</pre>
+
+<strong>出力：</strong>
+
+<pre className="typedSample" lang="en" dir="ltr" translate="no">{"apple\nbanana\ncherry"}</pre>
+
+---
+
+<strong>入力：</strong>
+
+<pre className="typedSample" lang="en" dir="ltr" translate="no">{"file10\nfile2\nfile1"}</pre>
+
+<strong>出力：</strong>
+
+<pre className="typedSample" lang="en" dir="ltr" translate="no">{"file1\nfile10\nfile2 (lex sort) — but with natural sort: file1\nfile2\nfile10"}</pre>
+
+---
+
+<strong>入力：</strong>
+
+<pre className="typedSample" lang="en" dir="ltr" translate="no">{"100\n20\n3"}</pre>
+
+<strong>出力：</strong>
+
+<pre className="typedSample" lang="en" dir="ltr" translate="no">{"100\n20\n3 (lex) | 3\n20\n100 (numeric ascending)"}</pre>
+
+## よくある質問
+
+<details>
+<summary><strong>アルファベット順と自然順は、どう違いますか？</strong></summary>
+
+アルファベット順は 1 文字ずつ比べます。文字の順では「1」&lt;「2」なので、「file10」が「file2」より前に来ます。自然順は中の数値を見分け、2 &lt; 10 なので「file2」が「file10」より前に来ます。ファイル名やバージョンの文字列なら、ほとんどの場合は自然順が合っています。
+
+</details>
+
+<details>
+<summary><strong>大文字と小文字は、並べ替えにどう影響しますか？</strong></summary>
+
+すべての大文字がすべての小文字より前に来る ASCII から想像するものとは違います。ここでは、どちらの設定でも「apple」が「Zebra」より前です。「大文字と小文字を区別」が決めるのは、「apple」と「Apple」を同じとみなすかどうかだけです。オフなら元の順序を保ち、オンなら「apple」が先になります。
+
+</details>
+
+<details>
+<summary><strong>数の一覧がおかしな順になるのはなぜですか？</strong></summary>
+
+アルファベット順は各行を文字として扱います。1 文字ずつ比べると「1」&lt;「2」なので、「100」が「20」より前に来ます。「数値順」に切り替えてください。各行の最初の数値を、マイナス記号、小数、桁区切りのカンマも含めて読むので、「1,200」は 1200 になります。
+
+</details>
+
+<details>
+<summary><strong>並べ替えても、元の行の内容は変わりませんか？</strong></summary>
+
+はい、行そのものは書き換えません。大文字と小文字を区別しない場合も「Apple」は「Apple」のままで、比べるときに無視するだけです。例外は自分で選ぶオプションです。「行の前後を整理」は前後のスペースを取り除き、「重複を削除」と「空行を無視」（初めはオン）は行を減らします。
+
+</details>
+
+<details>
+<summary><strong>英語以外のテキストも扱えますか？</strong></summary>
+
+はい。サイトの表示言語に合わせて、ブラウザーに組み込まれた並べ替えの規則を使います。英語なら é は e と同じところに並びます。並べ替えだけの言語設定はありません。
+
+</details>
+
+## ヒント
+
+- 数と文字が混ざった一覧では、自然順がほぼいつも、いちばん自然な結果になります。
+- 行全体を並べ替えるので、CSV では基準にしたい列を先頭に置くか、「CSV データの並べ替え」で列を指定して並べ替えましょう。
+- 同じと判定された行は元の順序を保つので、2 つの基準で順に並べられます。先にアルファベット順、次に長さ順です。
+- 「ランダムにシャッフル」では、「シャッフル」をもう一度押すと新しい順になります。発表の順番決めには十分ですが、公平さを証明する必要のある抽選には向きません。
+
+## 今すぐ試す
+
+<strong>[https://ztools.zaions.com/ja/text-sorter](https://ztools.zaions.com/ja/text-sorter)</strong>でテキストの並べ替えを開いて使います。
+
+[ツールを開く ↗](https://ztools.zaions.com/ja/text-sorter)
+
+---
+
+<small>最終更新：2026-12-27 · 執筆：ZTools チーム · [このページを GitHub で編集](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/ja/docusaurus-plugin-content-docs/current/tools/text/text-sorter.mdx)</small>

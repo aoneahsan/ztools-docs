@@ -1,0 +1,133 @@
+---
+id: js-to-json
+title: "Конвертер JavaScript в JSON: из литерала в строгий JSON"
+description: "Перевод литерала объекта JS (одинарные кавычки, запятые в конце, комментарии) в строгий корректный JSON прямо в браузере. Вставьте конфигурацию из кода."
+sidebar_label: "Конвертер JavaScript в JSON"
+keywords:
+  - "js to json"
+  - "javascript to json"
+  - "js object to json"
+  - "object literal to json"
+  - "js to json converter"
+last_update:
+  date: 2026-12-26
+  author: "Команда ZTools"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# Конвертер JavaScript в JSON
+
+Конвертер JavaScript в JSON превращает литерал объекта JavaScript в строгий JSON: берёт ключи в двойные кавычки, меняет одинарные кавычки на двойные, убирает запятые в конце и комментарии, экранирует специальные символы. Литералы JS прощают ГОРАЗДО больше, чем JSON с его жёсткими правилами, поэтому скопированное из консоли, из кода или из написанной вручную конфигурации часто не разбирается как JSON. «Конвертер JavaScript в JSON» от ZTools понимает ключи без кавычек, одинарные кавычки, запятые в конце, комментарии (// и /* */), undefined, NaN и Infinity (они становятся null), а также числа в шестнадцатеричной и двоичной записи и с подчёркиваниями. На функциях, датах и всём прочем, чего в JSON быть не может, перевод останавливается, а вы видите строку и столбец.
+
+<ToolCTA href="https://ztools.zaions.com/js-to-json" toolName="Конвертер JavaScript в JSON" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"Что будет со значениями, которых в JSON не бывает?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"undefined, NaN, Infinity и пустые места массива становятся null, и об этом сказано под результатом. Функции, выражения с new, переменные и шаблонные строки с ${...} останавливают перевод ошибкой, так что молча ничего не пропадёт.\"}},{\"@type\":\"Question\",\"name\":\"Комментарии сохраняются?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Нет: в JSON комментариев не бывает. Инструмент убирает и //, и /* */. Если нужен «JSON с комментариями», берите JSONC (в нём хранит настройки VS Code), но это другой формат.\"}},{\"@type\":\"Question\",\"name\":\"А запятые в конце?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Убираются. Стандарт JSON их не допускает, а JS допускает.\"}},{\"@type\":\"Question\",\"name\":\"BigInt, даты, регулярные выражения?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Не принимаются. 10n, new Date() и /regex/ вызывают ошибку с указанием места. Запишите их так, как хотите хранить: дату строкой ISO 8601, а BigInt в кавычках.\"}},{\"@type\":\"Question\",\"name\":\"Можно ли пройти круг JSON → JS → JSON?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Да, для обычных объектов. «Конвертер JSON в JavaScript» добавляет const data = и точку с запятой, так что, возвращая его результат сюда, их не вставляйте.\"}},{\"@type\":\"Question\",\"name\":\"А JSON5?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Почти весь JSON5 подходит, потому что правила у него такие же мягкие: комментарии, запятые в конце, одинарные кавычки, ключи без кавычек, шестнадцатеричные числа. На выходе всегда строгий JSON.\"}}]}"}</script>
+</head>
+
+## Когда пригодится
+
+### Из консоли в запрос API
+
+Скопировали объект из консоли, а отправить через curl нужно JSON. Вставьте сюда и возьмите строгий вариант.
+
+### Конфигурация, написанная вручную
+
+Вы набросали `\{name: "x", value: 42, // important\}`, а программе нужен строгий JSON.
+
+### Перейти с конфигурации JS на JSON
+
+`config.js` с экспортом объекта → `config.json`. Вставляйте только часть от `\{` до `\}`; `export default` и точку с запятой в конце оставьте.
+
+### Тестовые данные
+
+Тесты на JS берут литералы объектов, а другие языки и внешние программы ждут JSON. Переведите данные и скачайте как converted.json.
+
+## Как это работает
+
+1. <strong>Вставьте литерал объекта JS</strong> — Объект `\{...\}` или массив `[...]`. Без `const x =` в начале и точки с запятой в конце.
+2. <strong>Переведите</strong> — Разбирает при вводе и записывает результат строгим JSON.
+3. <strong>Настройте формат</strong> — В дополнительных настройках: 2 пробела, 4 пробела или табуляция, минификация и сортировка ключей по алфавиту на всех уровнях.
+4. <strong>Прочитайте замечания</strong> — В ошибке названы строка и столбец. Под результатом перечислено, что заменено на null.
+5. <strong>Скопируйте или скачайте</strong> — В буфер обмена или файлом converted.json.
+
+## Примеры
+
+<p><strong>Исходные данные:</strong> <bdi lang="en" dir="ltr" translate="no">{"`{name: 'Alice', age: 30, // age in years\\n active: true,}`"}</bdi></p>
+
+<p><strong>Результат:</strong> <bdi lang="en" dir="ltr" translate="no">{"`{\"name\":\"Alice\",\"age\":30,\"active\":true}` — keys quoted, comments removed, trailing comma stripped (shown minified)."}</bdi></p>
+
+---
+
+<p><strong>Исходные данные:</strong> <bdi lang="en" dir="ltr" translate="no">{"`{ undefined: undefined, fn: () => {} }`"}</bdi></p>
+
+<p><strong>Результат:</strong> <bdi lang="en" dir="ltr" translate="no">{"Error at line 1, column 29: a function has no JSON form. Take `fn` out and you get `{\"undefined\": null}`."}</bdi></p>
+
+---
+
+<p><strong>Исходные данные:</strong> <bdi lang="en" dir="ltr" translate="no">{"`{ color: 0xff, big: 1_000, rate: NaN }`"}</bdi></p>
+
+<p><strong>Результат:</strong> <bdi lang="en" dir="ltr" translate="no">{"`{ \"color\": 255, \"big\": 1000, \"rate\": null }`, with a note that NaN became null."}</bdi></p>
+
+## Частые вопросы
+
+<details>
+<summary><strong>Что будет со значениями, которых в JSON не бывает?</strong></summary>
+
+`undefined`, `NaN`, `Infinity` и пустые места массива становятся null, и об этом сказано под результатом. Функции, выражения с `new`, переменные и шаблонные строки с `$\{...\}` останавливают перевод ошибкой, так что молча ничего не пропадёт.
+
+</details>
+
+<details>
+<summary><strong>Комментарии сохраняются?</strong></summary>
+
+Нет: в JSON комментариев не бывает. Инструмент убирает и //, и /* */. Если нужен «JSON с комментариями», берите JSONC (в нём хранит настройки VS Code), но это другой формат.
+
+</details>
+
+<details>
+<summary><strong>А запятые в конце?</strong></summary>
+
+Убираются. Стандарт JSON их не допускает, а JS допускает.
+
+</details>
+
+<details>
+<summary><strong>BigInt, даты, регулярные выражения?</strong></summary>
+
+Не принимаются. `10n`, `new Date()` и `/regex/` вызывают ошибку с указанием места. Запишите их так, как хотите хранить: дату строкой ISO 8601, а BigInt в кавычках.
+
+</details>
+
+<details>
+<summary><strong>Можно ли пройти круг JSON → JS → JSON?</strong></summary>
+
+Да, для обычных объектов. «Конвертер JSON в JavaScript» добавляет `const data =` и точку с запятой, так что, возвращая его результат сюда, их не вставляйте.
+
+</details>
+
+<details>
+<summary><strong>А JSON5?</strong></summary>
+
+Почти весь JSON5 подходит, потому что правила у него такие же мягкие: комментарии, запятые в конце, одинарные кавычки, ключи без кавычек, шестнадцатеричные числа. На выходе всегда строгий JSON.
+
+</details>
+
+## Советы
+
+- Строгий JSON: только двойные кавычки, без комментариев, запятых в конце, функций и undefined.
+- Если в конфигурации нужны комментарии, берите JSONC (JSON с комментариями) или YAML, а не JSON.
+- JSON, который правят люди, выводите с отступами, а тот, что идёт по сети, минифицируйте.
+- Прежде чем сравнивать два объекта, включите «Сортировать ключи»: останутся только настоящие различия.
+- Даты пишите строками ISO 8601: их прочитает любой язык.
+
+## Попробовать сейчас
+
+Откройте «Конвертер JavaScript в JSON» по адресу <strong>[https://ztools.zaions.com/ru/js-to-json](https://ztools.zaions.com/ru/js-to-json)</strong>, чтобы начать работу.
+
+[Открыть инструмент ↗](https://ztools.zaions.com/ru/js-to-json)
+
+---
+
+<small>Последнее обновление: 2026-12-26 · Автор: Команда ZTools · [Редактировать эту страницу на GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/ru/docusaurus-plugin-content-docs/current/tools/conversion/js-to-json.mdx)</small>

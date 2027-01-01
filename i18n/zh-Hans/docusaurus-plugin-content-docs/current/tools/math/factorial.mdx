@@ -1,0 +1,142 @@
+---
+id: factorial
+title: "阶乘计算器：n!、双阶乘、错位排列数"
+description: "计算阶乘 n!、双阶乘 n!!、错位排列数 !n 和素数阶乘 n#，并显示计算步骤。每一位数字都准确，最大到 170!。"
+sidebar_label: "阶乘计算器"
+keywords:
+  - "factorial calculator"
+  - "n factorial"
+  - "double factorial calculator"
+  - "subfactorial derangement"
+  - "primorial calculator"
+  - "factorial step by step"
+  - "large factorial calculator"
+  - "10 factorial"
+last_update:
+  date: 2026-12-27
+  author: "ZTools 团队"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# 阶乘计算器
+
+阶乘计算器计算 n!，也就是从 1 到 n 所有整数的乘积，以及组合数学中常和它一起出现的相关函数。ZTools 的阶乘计算器可以计算四种：阶乘 n!；双阶乘 n!!（从 n 往下，每隔一个数相乘）；错位排列数 !n（没有任何元素留在原位的排列）；以及素数阶乘 n#（不超过 n 的所有素数的乘积）。四种都用整数运算，所以每一位数字都准确，n 最大为 170，素数阶乘最大为 100。它还会逐步展开，让你看懂计算过程，而不只是抄一个答案。
+
+<ToolCTA href="https://ztools.zaions.com/factorial" toolName="阶乘计算器" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"为什么 0! 等于 1？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"什么都没有时，安排方式正好有一种，就是空排列。定义 0! = 1，还能让恒等式 n! = n × (n−1)! 在 n = 1 时成立，组合公式在边界上也正确，不需要特殊处理。\"}},{\"@type\":\"Question\",\"name\":\"什么是双阶乘？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"n!! 从 n 往下，每隔一个数相乘：9!! 是 9 × 7 × 5 × 3 × 1。它不是连续做两次阶乘，这是常见的误解：(3!)! 是 720，而 3!! 是 3。\"}},{\"@type\":\"Question\",\"name\":\"错位排列数数的是什么？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"是错位排列，也就是没有任何元素留在原位的排列。!4 = 9 表示，四个物品的 24 种排列中，有 9 种让每一个都换了位置。“没有人抽到自己的礼物”这种交换礼物的问题，答案就是它。\"}},{\"@type\":\"Question\",\"name\":\"什么是素数阶乘？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"n# 是不超过 n 的所有素数的乘积，所以 10# 是 2 × 3 × 5 × 7 = 210。它对素数的作用，类似阶乘对全部整数的作用，出现在数论和某些密码学构造中。\"}},{\"@type\":\"Question\",\"name\":\"最大能算多大的数？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"n 最大为 170，素数阶乘最大为 100。四种函数的结果每一位都准确，170! 有 307 位。只有科学记数法会取近似值，保留四位小数。\"}},{\"@type\":\"Question\",\"name\":\"为什么我的代码算 21! 得到不同的答案？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"很可能是整数溢出。20! 是 64 位整数能装下的最大阶乘，所以 21! 会绕回成一个错误的数字，往往还不报错。请使用大整数类型，例如 JavaScript 的 BigInt 或 Java 的 BigInteger。\"}},{\"@type\":\"Question\",\"name\":\"负数或小数有阶乘吗？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"这个工具不支持。通过伽马函数，阶乘可以推广到非整数，但对负整数没有定义。这个计算器只处理非负整数。\"}}]}"}</script>
+</head>
+
+## 适用场景
+
+### 解组合数学题
+
+数安排方式、排列和组合，最后都归结为阶乘。看到展开的乘积，而不只是最后的数字，更容易检查题目有没有列对。
+
+### 用错位排列数计算错位排列
+
+经典的“没有人抽到自己的名字”问题，就是数错位排列，写作 !n。直接计算，就不会犯常见的错误：先算 n!，再减去错误的东西。得到的数字还可以和熟悉的近似值 n!/e 核对。
+
+### 用精确运算核对程序的输出
+
+阶乘很快就会溢出：64 位整数装不下大于 20! 的数，双精度数从 23! 起就不再精确，171! 则完全超出双精度数的范围。把程序的答案和这里精确到最后一位的结果比较，马上就知道是碰到了精度限制，还是真的有逻辑错误。
+
+### 讲解阶乘增长有多快
+
+阶乘增长比指数增长还快，逐步展开比单独一个大数字更能说明这一点。“比较”标签页列出从比 n 小五到比 n 大五的各个值，相邻两个之间的跳跃一看便知。
+
+## 工作原理
+
+1. <strong>选择函数</strong>：在下拉菜单中选择阶乘（n!）、双阶乘（n!!）、错位排列数（!n）或素数阶乘（n#）。
+2. <strong>输入非负整数</strong>：输入 n 的值，或选一个预设。上限是 170，素数阶乘是 100。不接受负数，小数点后面的部分会被去掉。
+3. <strong>计算</strong>：点击“计算”。你会看到包含每一位数字的完整结果、位数，结果达到 100 亿或以上时，还有科学记数法的简短写法。
+4. <strong>查看计算步骤</strong>：结果下方的“步骤”显示所选函数的展开式。大于 10! 的阶乘会显示缩短的乘积。
+5. <strong>再次使用之前的结果</strong>：最近 10 次计算会留在历史记录中，直到你离开页面。点击其中一条，就能重新调出。
+
+## 示例
+
+<p><strong>输入：</strong> <bdi lang="en" dir="ltr" translate="no">{"Factorial · n = 10"}</bdi></p>
+
+<p><strong>输出：</strong> <bdi lang="en" dir="ltr" translate="no">{"3628800"}</bdi></p>
+
+---
+
+<p><strong>输入：</strong> <bdi lang="en" dir="ltr" translate="no">{"Double factorial · n = 9"}</bdi></p>
+
+<p><strong>输出：</strong> <bdi lang="en" dir="ltr" translate="no">{"945"}</bdi></p>
+
+---
+
+<p><strong>输入：</strong> <bdi lang="en" dir="ltr" translate="no">{"Subfactorial · n = 4"}</bdi></p>
+
+<p><strong>输出：</strong> <bdi lang="en" dir="ltr" translate="no">{"9"}</bdi></p>
+
+## 常见问题
+
+<details>
+<summary><strong>为什么 0! 等于 1？</strong></summary>
+
+什么都没有时，安排方式正好有一种，就是空排列。定义 0! = 1，还能让恒等式 n! = n × (n−1)! 在 n = 1 时成立，组合公式在边界上也正确，不需要特殊处理。
+
+</details>
+
+<details>
+<summary><strong>什么是双阶乘？</strong></summary>
+
+n!! 从 n 往下，每隔一个数相乘：9!! 是 9 × 7 × 5 × 3 × 1。它不是连续做两次阶乘，这是常见的误解：(3!)! 是 720，而 3!! 是 3。
+
+</details>
+
+<details>
+<summary><strong>错位排列数数的是什么？</strong></summary>
+
+是错位排列，也就是没有任何元素留在原位的排列。!4 = 9 表示，四个物品的 24 种排列中，有 9 种让每一个都换了位置。“没有人抽到自己的礼物”这种交换礼物的问题，答案就是它。
+
+</details>
+
+<details>
+<summary><strong>什么是素数阶乘？</strong></summary>
+
+n# 是不超过 n 的所有素数的乘积，所以 10# 是 2 × 3 × 5 × 7 = 210。它对素数的作用，类似阶乘对全部整数的作用，出现在数论和某些密码学构造中。
+
+</details>
+
+<details>
+<summary><strong>最大能算多大的数？</strong></summary>
+
+n 最大为 170，素数阶乘最大为 100。四种函数的结果每一位都准确，170! 有 307 位。只有科学记数法会取近似值，保留四位小数。
+
+</details>
+
+<details>
+<summary><strong>为什么我的代码算 21! 得到不同的答案？</strong></summary>
+
+很可能是整数溢出。20! 是 64 位整数能装下的最大阶乘，所以 21! 会绕回成一个错误的数字，往往还不报错。请使用大整数类型，例如 JavaScript 的 BigInt 或 Java 的 BigInteger。
+
+</details>
+
+<details>
+<summary><strong>负数或小数有阶乘吗？</strong></summary>
+
+这个工具不支持。通过伽马函数，阶乘可以推广到非整数，但对负整数没有定义。这个计算器只处理非负整数。
+
+</details>
+
+## 技巧
+
+- 组合题的答案看起来不对时，看看逐步展开，就知道题目有没有按你的意思列出来。
+- 把 !n 和四舍五入到最接近整数的 n!/e 比较：只要 n ≥ 1，两者就一致，可以快速核对错位排列数。
+- 如果程序在 n = 13（32 位整数）、21（64 位整数）或 23（双精度数）时出错，那是数字大小的限制，不是循环写错了。
+- 双阶乘和“阶乘的阶乘”是两回事：n!! 每次减二往下乘，不是连续做两次阶乘。
+
+## 立即试用
+
+前往 <strong>[https://ztools.zaions.com/zh-Hans/factorial](https://ztools.zaions.com/zh-Hans/factorial)</strong> 打开并使用“阶乘计算器”。
+
+[打开工具 ↗](https://ztools.zaions.com/zh-Hans/factorial)
+
+---
+
+<small>最近更新：2026-12-27 · 作者：ZTools 团队 · [在 GitHub 上编辑此页](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/zh-Hans/docusaurus-plugin-content-docs/current/tools/math/factorial.mdx)</small>

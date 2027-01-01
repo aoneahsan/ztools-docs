@@ -1,0 +1,128 @@
+---
+id: hash-generator
+title: "Generador de hash: MD5, SHA-1, SHA-256 y SHA-512 en línea"
+description: "Escribe texto y obtén MD5, SHA-1, SHA-256, SHA-384 y SHA-512 a la vez, además de SHA-224, Keccak, RIPEMD-160 y HMAC. Hex o Base64, en tu navegador."
+sidebar_label: "Generador de hash"
+keywords:
+  - "hash generator"
+  - "sha256 generator"
+  - "md5 generator"
+  - "sha1 generator"
+  - "sha512 hash"
+  - "hash calculator"
+  - "webcrypto hash"
+last_update:
+  date: 2026-12-26
+  author: "El equipo de ZTools"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# Generador de hash
+
+Una función hash convierte datos de cualquier tamaño en una cadena de bytes de longitud fija, de modo que la misma entrada siempre da el mismo resultado, pero la entrada no se puede recuperar a partir de él. El Generador de hash de ZTools calcula el hash de tu texto con varios algoritmos a la vez: MD5, SHA-1, SHA-256, SHA-384 y SHA-512 al empezar, y SHA-224, Keccak-256, Keccak-512 y RIPEMD-160 si los seleccionas. SHA-1, SHA-256, SHA-384 y SHA-512 usan la Web Crypto API del navegador; el resto usa la biblioteca noble-hashes, porque Web Crypto no los ofrece. El resultado sale en hexadecimal en minúsculas o mayúsculas, o en Base64, y una clave secreta convierte cada hash en un HMAC.
+
+<ToolCTA href="https://ztools.zaions.com/hash-generator" toolName="Generador de hash" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"¿Debo usar MD5?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Solo para comprobaciones de integridad ajenas a la seguridad (sumas de verificación de archivos, claves para eliminar duplicados). MD5 está roto criptográficamente desde 2004: se pueden generar colisiones en segundos. Nunca lo uses para contraseñas, firmas ni nada donde un atacante pueda aprovechar una colisión.\"}},{\"@type\":\"Question\",\"name\":\"¿SHA-256 es seguro para guardar contraseñas?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"No. SHA-256 a secas es demasiado rápido: un atacante puede calcular miles de millones por segundo en una GPU. Para contraseñas, usa bcrypt, scrypt o argon2, todos lentos a propósito y con sal. SHA-256 es correcto para la integridad de archivos, no para almacenar contraseñas.\"}},{\"@type\":\"Question\",\"name\":\"¿Qué diferencia hay entre SHA-256 y SHA-512?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Los dos son de la familia SHA-2. SHA-256 produce 256 bits (32 bytes) y SHA-512 produce 512 bits (64 bytes). SHA-512 es más rápido en hardware de 64 bits (trabaja de forma nativa con palabras de 64 bits). Para la mayoría de los usos basta SHA-256, que además es compatible con más sistemas. Algunos procesadores tienen instrucciones para SHA-256, y en ellos puede ser el más rápido.\"}},{\"@type\":\"Question\",\"name\":\"¿Puedo revertir un hash para obtener la entrada original?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"No, está diseñado así. Los hashes son funciones de una sola dirección. La única forma de “revertirlos” es por fuerza bruta o con tablas arcoíris, algo viable solo cuando hay pocas entradas posibles y no llevan sal (por eso importa la sal en las contraseñas).\"}},{\"@type\":\"Question\",\"name\":\"¿Por qué mis hashes son distintos de los de otra herramienta?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Casi siempre porque los bytes son distintos aunque el texto se vea igual. Nosotros codificamos el texto en UTF-8 antes de calcular el hash. Algunas herramientas usan UTF-16 o Latin-1 en Windows. La otra causa habitual es un salto de línea oculto al final: echo hello | sha256sum incluye el salto de línea en el hash, y printf hello | sha256sum no.\"}},{\"@type\":\"Question\",\"name\":\"¿Mi texto o mi clave secreta se envían a algún lugar?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"No. Los dos se procesan en tu navegador y ninguno se guarda. Abre DevTools → Network mientras escribes para comprobarlo.\"}}]}"}</script>
+</head>
+
+## Casos de uso
+
+### Comprobar la firma de un webhook
+
+Muchos servicios firman sus webhooks con HMAC-SHA256 del cuerpo de la solicitud sin procesar. Activa HMAC en Configuración avanzada, escribe el secreto de firma, pega el cuerpo exactamente como llegó y compara la fila de SHA-256 con el encabezado de la firma. Un solo espacio o salto de línea de más cambia el resultado, así que esto también revela si tu código alteró el cuerpo.
+
+### Generar ETags para la caché HTTP
+
+El SHA-256 del cuerpo de una respuesta es un buen ETag fuerte: los clientes pueden guardarla en caché y enviar `If-None-Match` para no descargarla otra vez si no cambió. Pega aquí el cuerpo de una respuesta para comprobar el valor que envía tu servidor.
+
+### Direccionar por contenido en bases de datos o sistemas de archivos
+
+En vez de guardar archivos duplicados, calcula el SHA-256 de cada uno y usa el hash como clave de almacenamiento. Los archivos idénticos comparten espacio. Git, IPFS y las capas de las imágenes de Docker funcionan con esta idea.
+
+### Detectar cambios en textos grandes
+
+Calcular el hash de dos archivos de configuración grandes y compararlos es más rápido que leer un diff cuando solo te importa si son distintos. Sirve en flujos de CI donde la pregunta es “¿cambió algo?”.
+
+## Cómo funciona
+
+1. <strong>Elige los algoritmos</strong>: Al principio hay cinco activos: MD5 y SHA-1 (los dos rotos, solo para sumas de verificación) y SHA-256, SHA-384 y SHA-512 (estándares actuales). Puedes seleccionar cuatro más en Configuración avanzada. Cada tarjeta lleva una etiqueta como Inseguro o Recomendado.
+2. <strong>Escribe o pega tu texto</strong>: El texto se convierte en bytes UTF-8 antes de calcular el hash. Los espacios y los saltos de línea cuentan. Para un archivo, usa nuestra Calculadora de hash de archivos.
+3. <strong>Lee los hashes</strong>: No hay ningún botón que pulsar. Cada algoritmo seleccionado tiene su propia fila con su tamaño en bits, y las filas cambian mientras escribes.
+4. <strong>Copia en el formato que prefieras</strong>: Hexadecimal en minúsculas (lo más común en sumas de verificación), en mayúsculas o Base64 (común en encabezados). Copia una fila o todas juntas.
+5. <strong>Si quieres, agrega una clave secreta</strong>: Activa HMAC y escribe una clave para obtener hashes con clave que autentican mensajes. Las dos opciones Keccak no tienen HMAC aquí y se omiten.
+
+## Ejemplos
+
+<p><strong>Entrada:</strong> <bdi lang="en" dir="ltr" translate="no">{"Algorithm: SHA-256. Input: \"hello\""}</bdi></p>
+
+<p><strong>Resultado:</strong> <bdi lang="en" dir="ltr" translate="no">{"2cf24dba5fb0a30e26e83b2ac5b9e29e1b161e5c1fa7425e73043362938b9824"}</bdi></p>
+
+---
+
+<p><strong>Entrada:</strong> <bdi lang="en" dir="ltr" translate="no">{"Algorithm: MD5. Input: \"hello\""}</bdi></p>
+
+<p><strong>Resultado:</strong> <bdi lang="en" dir="ltr" translate="no">{"5d41402abc4b2a76b9719d911017c592"}</bdi></p>
+
+## Preguntas frecuentes
+
+<details>
+<summary><strong>¿Debo usar MD5?</strong></summary>
+
+Solo para comprobaciones de integridad ajenas a la seguridad (sumas de verificación de archivos, claves para eliminar duplicados). MD5 está roto criptográficamente desde 2004: se pueden generar colisiones en segundos. Nunca lo uses para contraseñas, firmas ni nada donde un atacante pueda aprovechar una colisión.
+
+</details>
+
+<details>
+<summary><strong>¿SHA-256 es seguro para guardar contraseñas?</strong></summary>
+
+No. SHA-256 a secas es demasiado rápido: un atacante puede calcular miles de millones por segundo en una GPU. Para contraseñas, usa bcrypt, scrypt o argon2, todos lentos a propósito y con sal. SHA-256 es correcto para la integridad de archivos, no para almacenar contraseñas.
+
+</details>
+
+<details>
+<summary><strong>¿Qué diferencia hay entre SHA-256 y SHA-512?</strong></summary>
+
+Los dos son de la familia SHA-2. SHA-256 produce 256 bits (32 bytes) y SHA-512 produce 512 bits (64 bytes). SHA-512 es más rápido en hardware de 64 bits (trabaja de forma nativa con palabras de 64 bits). Para la mayoría de los usos basta SHA-256, que además es compatible con más sistemas. Algunos procesadores tienen instrucciones para SHA-256, y en ellos puede ser el más rápido.
+
+</details>
+
+<details>
+<summary><strong>¿Puedo revertir un hash para obtener la entrada original?</strong></summary>
+
+No, está diseñado así. Los hashes son funciones de una sola dirección. La única forma de “revertirlos” es por fuerza bruta o con tablas arcoíris, algo viable solo cuando hay pocas entradas posibles y no llevan sal (por eso importa la sal en las contraseñas).
+
+</details>
+
+<details>
+<summary><strong>¿Por qué mis hashes son distintos de los de otra herramienta?</strong></summary>
+
+Casi siempre porque los bytes son distintos aunque el texto se vea igual. Nosotros codificamos el texto en UTF-8 antes de calcular el hash. Algunas herramientas usan UTF-16 o Latin-1 en Windows. La otra causa habitual es un salto de línea oculto al final: `echo hello | sha256sum` incluye el salto de línea en el hash, y `printf hello | sha256sum` no.
+
+</details>
+
+<details>
+<summary><strong>¿Mi texto o mi clave secreta se envían a algún lugar?</strong></summary>
+
+No. Los dos se procesan en tu navegador y ninguno se guarda. Abre DevTools → Network mientras escribes para comprobarlo.
+
+</details>
+
+## Consejos
+
+- Para cualquier uso nuevo, elige SHA-256. Es rápido, seguro y funciona en todas partes.
+- Si publicas sumas de verificación, publica también una firma GPG del archivo que las contiene: el hash solo no demuestra nada si alguien manipuló la propia página.
+- Usa el MD5 en hexadecimal como generador de identificadores deterministas (las colisiones accidentales son muy improbables, pero cualquiera puede fabricar una a propósito).
+- Para contraseñas, nunca uses esta herramienta. Usa bcrypt o argon2 en el código de tu aplicación.
+
+## Probar ahora
+
+Abre Generador de hash en <strong>[https://ztools.zaions.com/es/hash-generator](https://ztools.zaions.com/es/hash-generator)</strong> para usar la herramienta.
+
+[Abrir la herramienta ↗](https://ztools.zaions.com/es/hash-generator)
+
+---
+
+<small>Última actualización: 2026-12-26 · Autor: El equipo de ZTools · [Editar esta página en GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/es/docusaurus-plugin-content-docs/current/tools/encoding/hash-generator.mdx)</small>

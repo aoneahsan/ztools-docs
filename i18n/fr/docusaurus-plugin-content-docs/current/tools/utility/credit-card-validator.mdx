@@ -1,0 +1,134 @@
+---
+id: credit-card-validator
+title: "Validateur de carte bancaire : contrôle de Luhn et marque"
+description: "Vérifiez un numéro de carte : somme de contrôle de Luhn, longueur et marque (Visa, Mastercard, Amex et quatre autres). Contrôle le format, pas si la carte est active."
+sidebar_label: "Validateur de carte bancaire"
+keywords:
+  - "credit card validator"
+  - "luhn check online"
+  - "card number validator"
+  - "card brand checker"
+  - "visa mastercard validator"
+  - "free card validator"
+last_update:
+  date: 2026-12-27
+  author: "L’équipe ZTools"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# Validateur de carte bancaire
+
+Un validateur de carte bancaire applique la somme de contrôle de Luhn à un numéro de carte, reconnaît l’émetteur (Visa, Mastercard, Amex, Discover, JCB, Diners Club, UnionPay) à ses premiers chiffres et vérifie que la longueur convient à cette marque. Le Validateur de carte bancaire de ZTools tourne entièrement dans le navigateur, contrôle un numéro pendant la saisie, montre ses 6 et ses 8 premiers chiffres et propose un numéro de test par marque. Il est fait pour tester des formulaires ; il n’interroge pas la banque et ne peut pas dire si une carte existe.
+
+<ToolCTA href="https://ztools.zaions.com/credit-card-validator" toolName="Validateur de carte bancaire" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"La validation de Luhn prouve-t-elle que la carte est réelle ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Non, Luhn prouve seulement que les chiffres vont ensemble. Un numéro valide selon Luhn peut être non attribué, expiré, bloqué ou volé. L’autorisation demande un appel au prestataire de paiement.\"}},{\"@type\":\"Question\",\"name\":\"Dois-je conserver les numéros de carte complets ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Non, pas dans vos propres systèmes. Laissez le formulaire de votre prestataire de paiement recueillir la carte : le numéro n’atteint alors jamais vos serveurs.\"}},{\"@type\":\"Question\",\"name\":\"Peut-il me dire quelle est la banque ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Non. Il montre les six et les huit premiers chiffres, qui identifient la banque, mais il n’a pas de liste des banques où les chercher.\"}},{\"@type\":\"Question\",\"name\":\"Les cartes Visa à 19 chiffres sont-elles acceptées ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Oui, Visa autorise 13, 16 ou 19 chiffres. Les trois longueurs passent le contrôle ici.\"}},{\"@type\":\"Question\",\"name\":\"Les données sont-elles envoyées ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Non. Le contrôle se fait dans votre navigateur ; le numéro n’est ni envoyé ni enregistré. Utilisez tout de même ici des numéros de test, pas votre propre carte.\"}},{\"@type\":\"Question\",\"name\":\"Quelle différence avec un vrai contrôle d’autorisation ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"L’autorisation est un appel au réseau de cartes qui confirme que le compte existe, qu’il est approvisionné et qu’il n’est pas bloqué. Le validateur ne fait que des contrôles statiques ; l’autorisation passe par votre prestataire de paiement (PSP).\"}}]}"}</script>
+</head>
+
+## Cas d’utilisation
+
+### Validation d’un formulaire
+
+Vous créez un formulaire de paiement ? Comparez ses réponses avec cette page : un seul chiffre faux doit échouer avant l’envoi du paiement.
+
+### Écriture de règles antifraude
+
+L’équipe antifraude écrit des règles sur les préfixes BIN. Saisissez un préfixe de test pour voir à quelle marque il appartient et combien de chiffres elle attend.
+
+### QA et jeux de tests inventés
+
+Associez-le au Générateur de numéros de carte bancaire de test : générez des numéros valides selon Luhn et passez-les dans le validateur pour confirmer que votre formulaire les lit bien.
+
+### Trouver un chiffre mal tapé
+
+Vous recopiez un long numéro de test à la main ? La somme de contrôle attrape tout chiffre isolé faux et la plupart des inversions de voisins.
+
+## Comment ça marche
+
+1. <strong>Saisissez ou collez le numéro</strong> : Un numéro, 19 chiffres au plus. Espaces et tirets ne gênent pas. « Exemple » charge un numéro de test.
+2. <strong>Somme de contrôle de Luhn</strong> : Algorithme standard modulo 10. Il vérifie que le dernier chiffre correspond aux autres.
+3. <strong>Reconnaissance de la marque</strong> : D’après les premiers chiffres : Visa 4 ; Mastercard 51–55 ou 2221–2720 ; Amex 34/37 ; Discover 6011, 644–649 ou 65 ; Diners 300–305, 36, 38 ou 39 ; JCB 3528–3589 ; UnionPay 62.
+4. <strong>Regardez les contrôles</strong> : Ouvrez « Contrôles et cartes de test » pour voir un à un le contrôle de Luhn et celui de la longueur. Le grand « Valide » demande les deux : un numéro au bon chiffre de contrôle mais de mauvaise longueur pour sa marque n’est pas dit valide.
+5. <strong>Essayez une carte de test</strong> : Il y a un numéro d’exemple public pour chacune des sept marques. « Copier le numéro » copie le numéro avec les espaces propres à sa marque.
+
+## Exemples
+
+<p><strong>Saisie :</strong> <bdi lang="en" dir="ltr" translate="no">{"4242 4242 4242 4242"}</bdi></p>
+
+<p><strong>Résultat :</strong> <bdi lang="en" dir="ltr" translate="no">{"Valid, Visa, 16 digits, first eight 42424242"}</bdi></p>
+
+---
+
+<p><strong>Saisie :</strong> <bdi lang="en" dir="ltr" translate="no">{"5555 5555 5555 4444"}</bdi></p>
+
+<p><strong>Résultat :</strong> <bdi lang="en" dir="ltr" translate="no">{"Valid, Mastercard, 16 digits"}</bdi></p>
+
+---
+
+<p><strong>Saisie :</strong> <bdi lang="en" dir="ltr" translate="no">{"4242 4242 4242 4243"}</bdi></p>
+
+<p><strong>Résultat :</strong> <bdi lang="en" dir="ltr" translate="no">{"Invalid: fails the Luhn checksum"}</bdi></p>
+
+## Questions fréquentes
+
+<details>
+<summary><strong>La validation de Luhn prouve-t-elle que la carte est réelle ?</strong></summary>
+
+Non, Luhn prouve seulement que les chiffres vont ensemble. Un numéro valide selon Luhn peut être non attribué, expiré, bloqué ou volé. L’autorisation demande un appel au prestataire de paiement.
+
+</details>
+
+<details>
+<summary><strong>Dois-je conserver les numéros de carte complets ?</strong></summary>
+
+Non, pas dans vos propres systèmes. Laissez le formulaire de votre prestataire de paiement recueillir la carte : le numéro n’atteint alors jamais vos serveurs.
+
+</details>
+
+<details>
+<summary><strong>Peut-il me dire quelle est la banque ?</strong></summary>
+
+Non. Il montre les six et les huit premiers chiffres, qui identifient la banque, mais il n’a pas de liste des banques où les chercher.
+
+</details>
+
+<details>
+<summary><strong>Les cartes Visa à 19 chiffres sont-elles acceptées ?</strong></summary>
+
+Oui, Visa autorise 13, 16 ou 19 chiffres. Les trois longueurs passent le contrôle ici.
+
+</details>
+
+<details>
+<summary><strong>Les données sont-elles envoyées ?</strong></summary>
+
+Non. Le contrôle se fait dans votre navigateur ; le numéro n’est ni envoyé ni enregistré. Utilisez tout de même ici des numéros de test, pas votre propre carte.
+
+</details>
+
+<details>
+<summary><strong>Quelle différence avec un vrai contrôle d’autorisation ?</strong></summary>
+
+L’autorisation est un appel au réseau de cartes qui confirme que le compte existe, qu’il est approvisionné et qu’il n’est pas bloqué. Le validateur ne fait que des contrôles statiques ; l’autorisation passe par votre prestataire de paiement (PSP).
+
+</details>
+
+## Astuces
+
+- Utilisez ce validateur côté front-end pour attraper tôt les fautes de frappe ; n’inscrivez jamais un PAN complet dans un journal.
+- Pour réduire votre périmètre PCI-DSS, envoyez les données de carte directement du navigateur de l’utilisateur au tokenizer de votre PSP : vos serveurs ne doivent jamais voir que des jetons.
+- Les marques de carte réservent désormais huit chiffres à la banque, et non six ; testez donc vos propres règles avec les deux.
+- La sortie du validateur n’est qu’une métadonnée ; attendez toujours l’autorisation du PSP avant d’honorer la commande.
+- Pour vos fixtures de QA, préférez les numéros de test documentés par votre PSP aux numéros générés valides selon Luhn : ils déclenchent des parcours simulés précis.
+
+## Essayer maintenant
+
+Ouvrez Validateur de carte bancaire sur <strong>[https://ztools.zaions.com/fr/credit-card-validator](https://ztools.zaions.com/fr/credit-card-validator)</strong> pour utiliser l’outil.
+
+[Ouvrir l’outil ↗](https://ztools.zaions.com/fr/credit-card-validator)
+
+---
+
+<small>Dernière mise à jour : 2026-12-27 · Auteur : L’équipe ZTools · [Modifier cette page sur GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/fr/docusaurus-plugin-content-docs/current/tools/utility/credit-card-validator.mdx)</small>

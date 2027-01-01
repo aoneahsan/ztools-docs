@@ -1,0 +1,136 @@
+---
+id: xml-encoder
+title: "فاحص تهريب XML: اعثر على الرموز الخاصة التي نسيت تهريبها"
+description: "افحص XML بحثًا عن رموز خاصة (& < > \" ') لم تُكتب بصيغة &amp; أو &lt;. يبيّن المحلل السطر والعمود، ثم ينسّق الملف أو يصغّره."
+sidebar_label: "فاحص تهريب XML"
+keywords:
+  - "xml escape"
+  - "xml special characters"
+  - "unescaped ampersand xml"
+  - "xml syntax check"
+  - "rss xml check"
+  - "sitemap xml check"
+last_update:
+  date: 2026-12-27
+  author: "فريق ZTools"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# فاحص تهريب XML
+
+يعطي XML خمسة رموز معنى خاصًا، وهي & &lt; &gt; " '، ويكتبها &amp; &lt; &gt; &quot; &apos; حين تُقصد كنص عادي. ونسيان واحد منها، والأغلب & وحدها، يعطل المستند كله. هذه الصفحة هي «أداة تنسيق XML» من ZTools: تقرأ XML أثناء الكتابة، وتشير إلى السطر والعمود حيث يعطله رمز غير مهرَّب، وتعرض نسخة منسّقة بمسافات بادئة أو مصغّرة حين يصبح سليم التكوين. وهي لا تستبدل الرموز عنك؛ يفعل ذلك «مرمّز كيانات HTML» في هذا الموقع، ونطاقه الافتراضي «الأحرف الخاصة فقط» يغطي هذه الخمسة بالضبط.
+
+<ToolCTA href="https://ztools.zaions.com/xml-formatter" toolName="فاحص تهريب XML" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"لماذا 5 كيانات مسمّاة لا أكثر؟\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"لا تعرّف مواصفة XML إلا 5 (& \\u003c > \\\" '). وتعرّف HTML المئات. وإذا احتجت إلى المزيد فاستخدم المراجع الرقمية (&#NNNN;) التي تصلح لأي نقطة ترميز في Unicode.\"}},{\"@type\":\"Question\",\"name\":\"متى أحتاج إلى ترميز \\\" و'؟\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"فقط داخل قيمة سمة محاطة بعلامة الاقتباس نفسها. وداخل محتوى العنصر (بين الوسوم) ليس لهما معنى خاص.\"}},{\"@type\":\"Question\",\"name\":\"وماذا عن أقسام CDATA؟\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"تهرّب كتل CDATA ‏(\\u003c![CDATA[ ... ]]>) الرموز الحرفية بتغليفها لا بترميزها. وتُبقي هذه الصفحة كتل CDATA كما هي تمامًا ولا تضيفها.\"}},{\"@type\":\"Question\",\"name\":\"هل كيانات HTML المسمّاة (مثل &nbsp;) مسموحة في XML؟\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"لا، المعرّف مسبقًا في XML هو &amp; و&lt; و&gt; و&quot; و&apos; فقط. واستخدم المرجع الرقمي (&#160;) للمسافة غير الفاصلة أو لأي رمز Unicode آخر.\"}},{\"@type\":\"Question\",\"name\":\"لماذا يتعطل XML عندي بسبب «علامة اقتباس منحنية»؟\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"علامات الاقتباس المنحنية ليست من ASCII. إما أن تصرّح بالترميز في مقدمة XML ‏(\\u003c?xml version=\\\"1.0\\\" encoding=\\\"UTF-8\\\"?>) وتكتبها مباشرة، وإما أن تحوّلها إلى مراجع رقمية.\"}},{\"@type\":\"Question\",\"name\":\"بم يختلف ترميز XML عن ترميز الروابط؟\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"ينتج ترميز XML كيانات مسمّاة (&amp;)، وينتج ترميز الروابط رموزًا مئوية (‎%26). سياقان مختلفان وجدولان مختلفان.\"}}]}"}</script>
+</head>
+
+## حالات الاستخدام
+
+### بناء خلاصات RSS وAtom
+
+في عناصر الخلاصة عناوين كتبها مستخدمون فيها «&» و«&lt;». الصق الخلاصة هنا قبل نشرها، فيُبلّغ عن كل & لم تُكتب &amp; مع سطرها.
+
+### إنشاء sitemap.xml
+
+كثيرًا ما تحتوي الروابط ذات سلاسل الاستعلام على «&»، ويجب أن تكون كل منها &amp;. الصق خريطة الموقع فيتوقف الفحص عند أول عنوان خاطئ.
+
+### حمولات SOAP وواجهات XML
+
+تستخدم واجهات SOAP القديمة XML خامًا. وقد يعطل إدخال المستخدم في حقول مثل &lt;name&gt; أو &lt;comment&gt; المغلّف. الصق الطلب الفاشل لترى أين يتوقف عن كونه XML صالحًا.
+
+### إنشاء ملفات الإعدادات
+
+تستخدم أدوات كثيرة (Maven وSpring) إعدادات XML. حين يكتب سكربت الملف افحص هنا نتيجة واحدة، فالقيمة التي فيها &lt; أو & تظهر فورًا.
+
+## طريقة العمل
+
+1. <strong>الصق XML</strong> — المستند كله أو عنصرًا واحدًا بكل ما فيه. ويملأ «تحميل عيّنة» مستندًا صغيرًا لمكتبة.
+2. <strong>اقرأ الحالة</strong> — تقول الشارة «صالح» أو «غير صالح» أثناء الكتابة. ولا زر تضغطه.
+3. <strong>أصلح الرمز</strong> — تذكر رسالة الخطأ السطر والعمود والسبب. اكتب & بصيغة &amp; و&lt; بصيغة &lt; في ذلك الموضع. وعندها يظهر الخطأ التالي إن وُجد.
+4. <strong>نسّق أو صغّر</strong> — يستخدم «تنسيق» مسافتين أو 4 مسافات أو علامة جدولة للإزاحة. ويزيل التصغير الفراغات بين العناصر، لكنه يُبقي مسافة واحدة حيث تفصل بين كلمات الجملة. وتبقى الكيانات مثل &amp; كما كتبتها تمامًا.
+5. <strong>انسخ أو نزّل</strong> — انسخ النتيجة، أو نزّلها باسم formatted.xml أو minified.xml.
+
+## أمثلة
+
+<p><strong>الإدخال:</strong> <bdi lang="en" dir="ltr" translate="no">{"<shop>AT&T</shop>"}</bdi></p>
+
+<p><strong>الناتج:</strong> <bdi lang="en" dir="ltr" translate="no">{"Invalid: the & on line 1 has to be written as &amp;"}</bdi></p>
+
+---
+
+<p><strong>الإدخال:</strong> <bdi lang="en" dir="ltr" translate="no">{"<shop>AT&amp;T</shop>"}</bdi></p>
+
+<p><strong>الناتج:</strong> <bdi lang="en" dir="ltr" translate="no">{"Valid: <shop>AT&amp;T</shop>, with 1 element, 0 attributes and depth 1"}</bdi></p>
+
+---
+
+<p><strong>الإدخال:</strong> <bdi lang="en" dir="ltr" translate="no">{"<a><b>1 &lt; 2</b></a>"}</bdi></p>
+
+<strong>الناتج:</strong>
+
+<pre className="typedSample" lang="en" dir="ltr" translate="no">{"<a>\n  <b>1 &lt; 2</b>\n</a>"}</pre>
+
+## الأسئلة الشائعة
+
+<details>
+<summary><strong>لماذا 5 كيانات مسمّاة لا أكثر؟</strong></summary>
+
+لا تعرّف مواصفة XML إلا 5 (& &lt; &gt; " '). وتعرّف HTML المئات. وإذا احتجت إلى المزيد فاستخدم المراجع الرقمية (&#NNNN;) التي تصلح لأي نقطة ترميز في Unicode.
+
+</details>
+
+<details>
+<summary><strong>متى أحتاج إلى ترميز " و'؟</strong></summary>
+
+فقط داخل قيمة سمة محاطة بعلامة الاقتباس نفسها. وداخل محتوى العنصر (بين الوسوم) ليس لهما معنى خاص.
+
+</details>
+
+<details>
+<summary><strong>وماذا عن أقسام CDATA؟</strong></summary>
+
+تهرّب كتل CDATA ‏(`&lt;\![CDATA[ ... ]]&gt;`) الرموز الحرفية بتغليفها لا بترميزها. وتُبقي هذه الصفحة كتل CDATA كما هي تمامًا ولا تضيفها.
+
+</details>
+
+<details>
+<summary><strong>هل كيانات HTML المسمّاة (مثل &nbsp;) مسموحة في XML؟</strong></summary>
+
+لا، المعرّف مسبقًا في XML هو &amp; و&lt; و&gt; و&quot; و&apos; فقط. واستخدم المرجع الرقمي (&#160;) للمسافة غير الفاصلة أو لأي رمز Unicode آخر.
+
+</details>
+
+<details>
+<summary><strong>لماذا يتعطل XML عندي بسبب «علامة اقتباس منحنية»؟</strong></summary>
+
+علامات الاقتباس المنحنية ليست من ASCII. إما أن تصرّح بالترميز في مقدمة XML ‏(`&lt;?xml version="1.0" encoding="UTF-8"?&gt;`) وتكتبها مباشرة، وإما أن تحوّلها إلى مراجع رقمية.
+
+</details>
+
+<details>
+<summary><strong>بم يختلف ترميز XML عن ترميز الروابط؟</strong></summary>
+
+ينتج ترميز XML كيانات مسمّاة (&amp;)، وينتج ترميز الروابط رموزًا مئوية (‎%26). سياقان مختلفان وجدولان مختلفان.
+
+</details>
+
+## نصائح
+
+- رمّز دائمًا ما يكتبه المستخدمون قبل وضعه في XML، فحتى النصوص التي تبدو آمنة قد تحتوي على «&».
+- داخل السمة هرّب & و&lt; وعلامة الاقتباس المحيطة بالقيمة. وبين الوسوم تكفي & و&lt; في كل الحالات تقريبًا.
+- التغليف بـ CDATA بديل نظيف حين تكثر الرموز الخاصة في المحتوى، فالغلاف يغطيها كلها مرة واحدة. ولا يجوز أن يظهر داخله ]]&gt;‎ فقط.
+- عند تتبع نص مشوّه في XML افحص البايتات الخام، فالتصريح بترميز خاطئ سبب شائع.
+- تحقق دائمًا من XML الناتج بمحلل صارم، فالرمز الذي نسيت تهريبه يبقى مخفيًا حتى يحاول شيء قراءة الملف.
+
+## جرّبها الآن
+
+افتح «فاحص تهريب XML» على <strong>[https://ztools.zaions.com/ar/xml-formatter](https://ztools.zaions.com/ar/xml-formatter)</strong> لاستخدام الأداة.
+
+[فتح الأداة ↗](https://ztools.zaions.com/ar/xml-formatter)
+
+---
+
+<small>آخر تحديث: 2026-12-27 · الكاتب: فريق ZTools · [تعديل هذه الصفحة على GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/ar/docusaurus-plugin-content-docs/current/tools/encoding/xml-encoder.mdx)</small>

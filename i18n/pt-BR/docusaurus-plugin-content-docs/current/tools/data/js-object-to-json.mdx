@@ -1,0 +1,125 @@
+---
+id: js-object-to-json
+title: "Objeto JavaScript para JSON — aspas em chaves e textos"
+description: "Converta um objeto JavaScript em JSON válido: põe aspas nas chaves, troca aspas simples, tira comentários e vírgulas finais. Aceita aninhados e faz o inverso."
+sidebar_label: "Objeto JS para JSON"
+keywords:
+  - "javascript object to json"
+  - "js to json converter"
+  - "object to json online"
+  - "fix unquoted keys"
+  - "js literal to json"
+  - "free js json tool"
+last_update:
+  date: 2026-12-27
+  author: "Equipe do ZTools"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# Objeto JS para JSON
+
+Um conversor de objeto JavaScript para JSON recebe um objeto literal JavaScript, do tipo que você digitaria em um arquivo `.js`, com chaves sem aspas, aspas simples, comentários ou vírgulas finais, e devolve um JSON rigoroso que os parsers aceitam. O conversor Objeto JS para JSON do ZTools lê o texto com um pequeno tokenizador e nunca o executa como código. Ele trata objetos e arrays aninhados, textos entre crases, números hexadecimais e separadores como 1_000, troca undefined, NaN e Infinity por null e avisa que fez isso, e informa com linha e coluna o que não consegue converter. Também transforma JSON de volta em um objeto JavaScript.
+
+<ToolCTA href="https://ztools.zaions.com/js-object-to-json" toolName="Objeto JS para JSON" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"Por que meu objeto JavaScript não é JSON válido?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Motivos comuns: 1) as chaves não têm aspas (name: em vez de \\\"name\\\":). 2) Aspas simples em volta dos textos ('Alice' em vez de \\\"Alice\\\"). 3) Vírgulas finais ({a:1,}). 4) Comentários. 5) Valores que só existem no JS (undefined, NaN, funções). O conversor resolve de 1 a 4 e transforma undefined e NaN em null; funções precisam ser removidas à mão.\"}},{\"@type\":\"Question\",\"name\":\"Como ele trata datas?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"new Date(...) é código, então o conversor para ali e mostra onde está. Troque por um texto de data ISO como \\\"2026-05-05T00:00:00Z\\\", que o JSON consegue guardar.\"}},{\"@type\":\"Question\",\"name\":\"E se o meu objeto tem métodos ou funções?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"O JSON não tem como guardar uma função. O conversor para com um erro no método; remova-o ou ponha um texto provisório no lugar, e o resultado aparece.\"}},{\"@type\":\"Question\",\"name\":\"Ele trata objetos aninhados?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Sim — em qualquer profundidade. Cada nível é convertido recursivamente, então objetos literais JS aninhados viram todos JSON válido.\"}},{\"@type\":\"Question\",\"name\":\"Como ele trata BigInt?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Um literal BigInt como 123n vira o número comum 123. Acima de 9007199254740991, em que um número JSON perderia dígitos, ele vira um texto entre aspas com todos os dígitos.\"}}]}"}</script>
+</head>
+
+## Casos de uso
+
+### Colar um objeto literal JS em um arquivo de configuração JSON
+
+Você copiou `const config = \{ ... \}` de um arquivo JavaScript. Cole a parte de \{ a \} e receba um JSON válido para uma configuração `.json`, sem pôr aspas à mão.
+
+### Compartilhar dados JS com ferramentas que não são JS
+
+Alguém da equipe diz “aqui estão os dados” e cola um objeto JS. Converta em JSON para usar no Postman, no jq ou em qualquer ferramenta fora do JS.
+
+### Montar fixtures de teste JSON a partir de exemplos JS
+
+Seu código de teste usa objetos embutidos na preparação. Para guardá-los como fixtures `.json` separadas, converta cada um e baixe.
+
+### Limpar um “JSON” que na verdade não é JSON
+
+Um colega manda uma configuração que escreveu e chama de JSON. Ela tem vírgulas finais e chaves sem aspas, então na verdade é JavaScript. Cole aqui e saia com um JSON válido.
+
+## Como funciona
+
+1. <strong>Cole o objeto literal JS</strong> — Cole do \{ ou [ de abertura até o fechamento correspondente, sem `const x =` na frente nem ponto e vírgula depois. Vírgulas finais, chaves sem aspas, aspas simples e comentários são aceitos.
+2. <strong>O texto é lido, não executado</strong> — Um pequeno tokenizador percorre o literal. Funções, variáveis, `new Date()` e $\{...\} dentro de crases são expressões, não dados, então interrompem a conversão com uma mensagem que diz a linha e a coluna.
+3. <strong>Conversão para JSON rigoroso</strong> — Chaves e textos recebem aspas duplas; vírgulas finais e comentários saem. undefined, NaN e Infinity viram null, com uma nota embaixo do resultado; desative essa opção para receber um erro em vez disso.
+4. <strong>Escolha o formato e copie</strong> — Recue com 2 espaços (padrão), 4 espaços ou tabulação, ou escolha “Minificar” para uma única linha. Você também pode ordenar as chaves de A a Z. Depois, copie o JSON ou baixe converted.json.
+
+## Exemplos
+
+<p><strong>Entrada:</strong> <bdi lang="en" dir="ltr" translate="no">{"{name: 'Alice', age: 30,}"}</bdi></p>
+
+<p><strong>Saída:</strong> <bdi lang="en" dir="ltr" translate="no">{"{\"name\":\"Alice\",\"age\":30} (with \"Minify\" chosen as the indentation)"}</bdi></p>
+
+---
+
+<p><strong>Entrada:</strong> <bdi lang="en" dir="ltr" translate="no">{"{users:[{id:1, role:'admin'},{id:2, role:'user'}]}"}</bdi></p>
+
+<p><strong>Saída:</strong> <bdi lang="en" dir="ltr" translate="no">{"{\"users\":[{\"id\":1,\"role\":\"admin\"},{\"id\":2,\"role\":\"user\"}]}"}</bdi></p>
+
+---
+
+<p><strong>Entrada:</strong> <bdi lang="en" dir="ltr" translate="no">{"{date: new Date(), fn: () => {}}"}</bdi></p>
+
+<p><strong>Saída:</strong> <bdi lang="en" dir="ltr" translate="no">{"Error at line 1, column 8: unexpected token \"new\". Only plain data can be converted; expressions, functions and variables can't."}</bdi></p>
+
+## Perguntas frequentes
+
+<details>
+<summary><strong>Por que meu objeto JavaScript não é JSON válido?</strong></summary>
+
+Motivos comuns: 1) as chaves não têm aspas (`name:` em vez de `"name":`). 2) Aspas simples em volta dos textos (`'Alice'` em vez de `"Alice"`). 3) Vírgulas finais (`\{a:1,\}`). 4) Comentários. 5) Valores que só existem no JS (undefined, NaN, funções). O conversor resolve de 1 a 4 e transforma undefined e NaN em null; funções precisam ser removidas à mão.
+
+</details>
+
+<details>
+<summary><strong>Como ele trata datas?</strong></summary>
+
+`new Date(...)` é código, então o conversor para ali e mostra onde está. Troque por um texto de data ISO como "2026-05-05T00:00:00Z", que o JSON consegue guardar.
+
+</details>
+
+<details>
+<summary><strong>E se o meu objeto tem métodos ou funções?</strong></summary>
+
+O JSON não tem como guardar uma função. O conversor para com um erro no método; remova-o ou ponha um texto provisório no lugar, e o resultado aparece.
+
+</details>
+
+<details>
+<summary><strong>Ele trata objetos aninhados?</strong></summary>
+
+Sim — em qualquer profundidade. Cada nível é convertido recursivamente, então objetos literais JS aninhados viram todos JSON válido.
+
+</details>
+
+<details>
+<summary><strong>Como ele trata BigInt?</strong></summary>
+
+Um literal BigInt como 123n vira o número comum 123. Acima de 9007199254740991, em que um número JSON perderia dígitos, ele vira um texto entre aspas com todos os dígitos.
+
+</details>
+
+## Dicas
+
+- Para datas, use textos ISO como "2026-05-05T12:34:56Z" — lidos em toda parte e adequados ao JSON.
+- IDs muito grandes mantêm todos os dígitos no JSON, mas um programa que o lê com JSON.parse pode arredondá-los. Ponha esses IDs entre aspas antes de converter.
+- Ao colar código JS, inclua as chaves em volta — cole `\{...\}`, não só `name: 'Alice'`.
+- Precisa do inverso? Escolha “JSON → Objeto JS” para ter chaves sem aspas e aspas simples ou duplas, conforme o estilo do seu código.
+
+## Testar agora
+
+Abra Objeto JS para JSON em <strong>[https://ztools.zaions.com/pt-BR/js-object-to-json](https://ztools.zaions.com/pt-BR/js-object-to-json)</strong> para usar a ferramenta.
+
+[Abrir a ferramenta ↗](https://ztools.zaions.com/pt-BR/js-object-to-json)
+
+---
+
+<small>Última atualização: 2026-12-27 · Autoria: Equipe do ZTools · [Editar esta página no GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/pt-BR/docusaurus-plugin-content-docs/current/tools/data/js-object-to-json.mdx)</small>

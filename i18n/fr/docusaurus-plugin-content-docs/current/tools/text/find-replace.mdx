@@ -1,0 +1,128 @@
+---
+id: find-replace
+title: "Rechercher et remplacer : modifiez un texte en masse, regex"
+description: "Recherchez et remplacez du texte : casse, mots entiers, regex. Les correspondances sont comptées en direct et marquées dans le texte source pendant la saisie."
+sidebar_label: "Rechercher et remplacer"
+keywords:
+  - "find and replace"
+  - "bulk text replace"
+  - "regex replace"
+  - "replace text online"
+  - "text editor find replace"
+  - "free find replace tool"
+last_update:
+  date: 2026-12-26
+  author: "L’équipe ZTools"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# Rechercher et remplacer
+
+Un outil de recherche et remplacement cherche dans un texte une chaîne ou un motif précis et y substitue un autre texte, avec respect de la casse, mots entiers et expressions régulières pour les motifs plus avancés. L’outil Rechercher et remplacer de ZTools met le résultat à jour pendant la saisie, indique le nombre de correspondances, les marque dans une copie de votre texte source et, en mode regex, accepte les références arrière ($1, $2) : vous pouvez réorganiser ce qui a été trouvé au lieu de simplement échanger des chaînes fixes. Utile pour renommer des variables, corriger une mise en forme incohérente et nettoyer des exports de données.
+
+<ToolCTA href="https://ztools.zaions.com/find-replace" toolName="Rechercher et remplacer" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"Quelle est la différence entre la recherche en texte simple et en regex ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Le texte simple cherche la chaîne exacte que vous tapez. La regex traite la saisie comme un motif, où des caractères comme . * ? + [ ] ^ $ ont un sens particulier. La regex est plus puissante, mais demande d’en connaître la syntaxe.\"}},{\"@type\":\"Question\",\"name\":\"Comment chercher un caractère spécial tel quel avec une regex ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Échappez-le avec une barre oblique inverse : \\\\. trouve un vrai point, \\\\* un vrai astérisque, \\\\\\\\ une vraie barre oblique inverse. Si vous ne cherchez que du texte littéral, laissez « Utiliser une regex » désactivé et tapez les caractères tels quels.\"}},{\"@type\":\"Question\",\"name\":\"Pourquoi mon remplacement ne marche-t-il pas ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Causes courantes : « Sensible à la casse » est activé et les majuscules diffèrent, « Mot entier » écarte les correspondances partielles, ou la regex a une erreur de syntaxe (la page dit alors laquelle). $1 ne vaut comme groupe qu’avec « Utiliser une regex » ; en texte simple, il est inséré tel quel. Si le nombre de correspondances est zéro, le problème vient du texte cherché.\"}},{\"@type\":\"Question\",\"name\":\"Puis-je faire plusieurs remplacements à la fois ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Pas d’un seul coup : il y a une recherche et un remplacement à la fois. Recopiez le résultat dans le champ source et lancez la paire suivante. L’ordre compte (remplacer « AB » puis « B » ne donne pas la même chose que « B » puis « AB »). Pour plusieurs mots fixes avec le même remplacement, une seule regex suffit : (client|acheteur).\"}},{\"@type\":\"Question\",\"name\":\"L’outil envoie-t-il mon texte à un serveur ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Non. La recherche et le remplacement se font dans votre navigateur et le texte n’est envoyé nulle part ; cela compte pour des documents sensibles, du code source et des données confidentielles.\"}}]}"}</script>
+</head>
+
+## Cas d’utilisation
+
+### Renommer une variable dans du code collé
+
+Collez une fonction d’un projet, cherchez chaque `userId` et remplacez par `accountId`. Activez « Mot entier » pour laisser `userIdValue` tranquille, et « Sensible à la casse » pour laisser aussi `userID`.
+
+### Corriger une terminologie incohérente dans un document
+
+Un brouillon emploie « client », « acheteur » et « utilisateur » l’un pour l’autre. Remplacez un terme à la fois pour n’en garder qu’un. Le remplacement est inséré exactement comme vous l’avez tapé ; avec « Sensible à la casse », traitez donc « Acheteur » et « acheteur » en deux passages.
+
+### Nettoyer un export CSV aux mauvais délimiteurs
+
+Un fournisseur exporte des CSV avec des points-virgules au lieu de virgules, des espaces doubles entre les colonnes et des espaces en fin de ligne. Trois courts passages suffisent : `;` en `,`, puis ` \{2,\}` en une seule espace, puis `\\s+$` avec Multiligne activé, remplacé par rien. Vérifiez d’abord qu’aucune valeur ne contient déjà une virgule.
+
+### Mettre à jour des dates ou des numéros de version en masse
+
+Faites passer une documentation de « v2.3 » à « v2.4 » dans des centaines de références. La regex \\bv2\\.3\\.(\\d+)\\b avec le remplacement v2.4.$1 traite de « v2.3.0 » à « v2.3.99 » en un seul passage.
+
+## Comment ça marche
+
+1. <strong>Collez votre texte source</strong> : La page s’ouvre sur un court exemple ; pressez Effacer ou collez par-dessus. Le texte reste dans votre navigateur, la seule limite de taille est donc sa mémoire. Au-delà de 20 000 caractères, le marquage des correspondances se coupe pour que le remplacement reste rapide.
+2. <strong>Saisissez ce que vous cherchez</strong> : Du texte simple par défaut. Activez « Utiliser une regex » pour un motif avec des métacaractères comme \\d, \\w, ^, $, [...] et des groupes de capture (...).
+3. <strong>Réglez les options de recherche</strong> : « Sensible à la casse » (désactivé par défaut), « Mot entier » (texte simple seulement), « Tout remplacer » (désactivé, il ne change que la première correspondance) et deux options de regex : « Multiligne », où ^ et $ correspondent à chaque ligne, et « Le point inclut le saut de ligne ».
+4. <strong>Saisissez le remplacement</strong> : Du texte simple ou, avec la regex activée, des références arrière comme $1, $2 pour reconstruire les groupes trouvés. Un remplacement vide supprime les correspondances.
+5. <strong>Vérifiez et copiez</strong> : Le résultat se met à jour pendant la saisie, avec le nombre de correspondances à côté du champ Rechercher et chaque correspondance marquée dans une copie de votre source. Copiez le résultat ou téléchargez-le sous le nom find-replace-result.txt.
+
+## Exemples
+
+<p><strong>Saisie :</strong> <bdi lang="en" dir="ltr" translate="no">{"\"color, Color, colorful\" · Find: color → Replace: colour (Case sensitive on)"}</bdi></p>
+
+<p><strong>Résultat :</strong> <bdi lang="en" dir="ltr" translate="no">{"\"colour, Color, colourful\". 2 matches replaced; \"Color\" stays, and Whole word would have spared \"colorful\" too."}</bdi></p>
+
+---
+
+<p><strong>Saisie :</strong> <bdi lang="en" dir="ltr" translate="no">{"Regex find: \\b(\\d{3})-(\\d{4})\\b → Replace: $1.$2"}</bdi></p>
+
+<p><strong>Résultat :</strong> <bdi lang="en" dir="ltr" translate="no">{"Phone numbers like \"555-1234\" become \"555.1234\". Whole-word boundary prevents matching inside longer numbers."}</bdi></p>
+
+---
+
+<p><strong>Saisie :</strong> <bdi lang="en" dir="ltr" translate="no">{"Regex find: \" {2,}\" (two or more spaces) → Replace: \" \" (one space)"}</bdi></p>
+
+<strong>Résultat :</strong>
+
+<pre className="typedSample" lang="en" dir="ltr" translate="no">{"\"a    b  c\" becomes \"a b c\". Useful for cleaning copy-pasted text."}</pre>
+
+## Questions fréquentes
+
+<details>
+<summary><strong>Quelle est la différence entre la recherche en texte simple et en regex ?</strong></summary>
+
+Le texte simple cherche la chaîne exacte que vous tapez. La regex traite la saisie comme un motif, où des caractères comme . * ? + [ ] ^ $ ont un sens particulier. La regex est plus puissante, mais demande d’en connaître la syntaxe.
+
+</details>
+
+<details>
+<summary><strong>Comment chercher un caractère spécial tel quel avec une regex ?</strong></summary>
+
+Échappez-le avec une barre oblique inverse : \\. trouve un vrai point, \\* un vrai astérisque, \\\\ une vraie barre oblique inverse. Si vous ne cherchez que du texte littéral, laissez « Utiliser une regex » désactivé et tapez les caractères tels quels.
+
+</details>
+
+<details>
+<summary><strong>Pourquoi mon remplacement ne marche-t-il pas ?</strong></summary>
+
+Causes courantes : « Sensible à la casse » est activé et les majuscules diffèrent, « Mot entier » écarte les correspondances partielles, ou la regex a une erreur de syntaxe (la page dit alors laquelle). $1 ne vaut comme groupe qu’avec « Utiliser une regex » ; en texte simple, il est inséré tel quel. Si le nombre de correspondances est zéro, le problème vient du texte cherché.
+
+</details>
+
+<details>
+<summary><strong>Puis-je faire plusieurs remplacements à la fois ?</strong></summary>
+
+Pas d’un seul coup : il y a une recherche et un remplacement à la fois. Recopiez le résultat dans le champ source et lancez la paire suivante. L’ordre compte (remplacer « AB » puis « B » ne donne pas la même chose que « B » puis « AB »). Pour plusieurs mots fixes avec le même remplacement, une seule regex suffit : (client|acheteur).
+
+</details>
+
+<details>
+<summary><strong>L’outil envoie-t-il mon texte à un serveur ?</strong></summary>
+
+Non. La recherche et le remplacement se font dans votre navigateur et le texte n’est envoyé nulle part ; cela compte pour des documents sensibles, du code source et des données confidentielles.
+
+</details>
+
+## Astuces
+
+- Regardez le nombre de correspondances avant de copier : un nombre surprenant veut dire en général que le motif trouve plus que prévu.
+- Utilisez les limites de mot (\\b en regex, l’option « Mot entier » en texte simple) pour éviter le désastre des correspondances partielles.
+- Pour des motifs ligne par ligne, activez Multiligne : ^ et $ correspondent alors à chaque ligne, pas seulement au début et à la fin du texte.
+- Gardez dans une note à vous les regex que vous réutilisez ; la page les oublie quand vous la quittez.
+
+## Essayer maintenant
+
+Ouvrez Rechercher et remplacer sur <strong>[https://ztools.zaions.com/fr/find-replace](https://ztools.zaions.com/fr/find-replace)</strong> pour utiliser l’outil.
+
+[Ouvrir l’outil ↗](https://ztools.zaions.com/fr/find-replace)
+
+---
+
+<small>Dernière mise à jour : 2026-12-26 · Auteur : L’équipe ZTools · [Modifier cette page sur GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/fr/docusaurus-plugin-content-docs/current/tools/text/find-replace.mdx)</small>

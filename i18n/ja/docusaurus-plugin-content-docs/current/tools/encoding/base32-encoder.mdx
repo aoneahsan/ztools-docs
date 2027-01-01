@@ -1,0 +1,128 @@
+---
+id: base32-encoder
+title: "Base32 エンコーダー/デコーダー — RFC 4648 と Base32hex"
+description: "テキストを Base32（RFC 4648）にエンコードし、元に戻します。大文字と小文字を区別せず、読み間違えやすい 0、1、8、9 は使いません。認証アプリのキーにも使われる形式です。Base32hex にも対応。"
+sidebar_label: "Base32 エンコーダー/デコーダー"
+keywords:
+  - "base32 encoder"
+  - "base32 decoder"
+  - "rfc 4648 base32"
+  - "base32 decode online"
+  - "base32hex"
+  - "base32 to text"
+  - "free base32 tool"
+last_update:
+  date: 2026-12-26
+  author: "ZTools チーム"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# Base32 エンコーダー/デコーダー
+
+Base32 は、32 種類の文字（A-Z と 2-7）を使い、5 バイトを 8 文字で表すエンコード方式です。ZTools の Base32 エンコーダー / デコーダーは RFC 4648 に従い、標準の Base32（A-Z、2-7）と Base32hex（0-9、A-V）に対応します。Base32 は、TOTP の認証アプリ（セットアップキーが Base32 の文字列）、Tor の onion アドレスなど、人が読んだり入力したりする識別子に使われます。大文字と小文字を気にする必要がなく、数字の 0 と 1 を使わないので、O や I と間違えることもありません。
+
+<ToolCTA href="https://ztools.zaions.com/base32-encoder" toolName="Base32 エンコーダー/デコーダー" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"Base32 と Base64 はどう違いますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Base64 は 64 文字（A-Z、a-z、0-9、+、/）を使い、3 バイトを 4 文字で表します。Base32 は 32 文字（A-Z、2-7）を使い、5 バイトを 8 文字で表します。Base32 の出力は約 20% 長くなりますが、大文字と小文字を区別せず、+ も / も使いません。\"}},{\"@type\":\"Question\",\"name\":\"Base32 が 0、1、8、9 を使わないのはなぜですか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"必要なのは 32 文字だけで、英字 26 個と数字 6 個で足ります。RFC 4648 は、O、I、l に似ている 0 と 1 を外しました。2 から 7 を使うので、8 と 9 は要りません。8 は B にも似ています。\"}},{\"@type\":\"Question\",\"name\":\"`=` のパディングは必要ですか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"RFC 4648 は、Base32 を使う形式が別に定めていない限り必要としていますが、多くのデコーダーはどちらも受け付けます。このツールは標準で付け、なくても読み取ります。\"}},{\"@type\":\"Question\",\"name\":\"Base32hex とは何ですか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"A-Z + 2-7 の代わりに 0-9 + A-V を使う種類です。元のバイナリと順序が一致するので、Base32hex の文字列を並べ替えると、デコードしたバイトと同じ順になります。並べ替えできる識別子に便利です。\"}},{\"@type\":\"Question\",\"name\":\"TOTP のシークレットに Base32 が使われるのはなぜですか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"QR コードを読み取れないとき、人はスマートフォンのキーボードでキーを入力します。Base32 なら大文字と小文字を気にせずに済み、文字と間違えやすい 0 や 1 もありません。\"}},{\"@type\":\"Question\",\"name\":\"テキストはアップロードされますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"いいえ。このツールはすべてブラウザー内で動作し、入力をアップロードすることはありません。\"}}]}"}</script>
+</head>
+
+## 使いどころ
+
+### 認証アプリのセットアップキーを確かめる
+
+アカウントを手動で追加するとき、サイトには Base32 のキーが表示されます。「デコード」にしてここに貼り付けると、0 や 1 などの間違った文字があれば、メッセージで示されます。キーはランダムなバイトなので、デコードしたテキストは意味をなしません。キーはパスワードと同じように扱ってください。
+
+### 声に出して読めるコードを作る
+
+Base32 の文字列は、大文字と小文字を気にせずに読み上げたり入力したりできるので、引き換えコードや照会番号に向いています。小文字にしたいときは「小文字で出力」をオンにします。
+
+### DNS の名前やファイル名にデータを入れる
+
+DNS の名前は大文字と小文字を区別せず、多くのファイルシステムも同じなので、Base64 では壊れることがあります。Base32 なら大丈夫です。`=` はホスト名に使えないので、先に `=` を付ける設定をオフにしてください。
+
+### Base32 と Base32hex を比べる
+
+RFC 4648 の 2 つの文字の並びは似ていますが、混ぜて使うことはできません。同じテキストをそれぞれでエンコードすると、違いがわかります。デコードできない文字列は、もう一方で試してください。Crockford の Base32 と z-base-32 は含まれていません。
+
+## 仕組み
+
+1. <strong>「エンコード」か「デコード」を選び、貼り付ける</strong>：エンコードするのは、どんなテキストでも構いません。UTF-8 として読みます。デコードするのは Base32 の文字列で、大文字か小文字か、スペース、改行、「=」の不足は問いません。
+2. <strong>種類を選ぶ</strong>：標準の Base32（RFC 4648、A-Z + 2-7）か、Base32hex（RFC 4648、0-9 + A-V）です。「詳細設定」で選びます。
+3. <strong>入力しながら結果を読む</strong>：エンコードでは、5 バイトごとに Base32 の 8 文字になります（端数には「=」を補います）。デコードでは、8 文字が 5 バイトになります（`=` は無視します）。
+4. <strong>出力の形式を決める</strong>：エンコードしたテキストでは、「=」を付けない、小文字にする、64、76、80 文字で折り返す、といった設定ができます。
+5. <strong>コピーまたはダウンロード</strong>：出力をコピーするか、テキストファイルとして保存します。「入れ替え」を押すと、出力を逆の処理にかけられます。
+
+## 例
+
+<p><strong>入力：</strong> <bdi lang="en" dir="ltr" translate="no">{"Encode: \"Hello\""}</bdi></p>
+
+<p><strong>出力：</strong> <bdi lang="en" dir="ltr" translate="no">{"JBSWY3DP"}</bdi></p>
+
+---
+
+<p><strong>入力：</strong> <bdi lang="en" dir="ltr" translate="no">{"Decode: jbsw y3dp"}</bdi></p>
+
+<p><strong>出力：</strong> <bdi lang="en" dir="ltr" translate="no">{"Hello"}</bdi></p>
+
+## よくある質問
+
+<details>
+<summary><strong>Base32 と Base64 はどう違いますか？</strong></summary>
+
+Base64 は 64 文字（A-Z、a-z、0-9、`+`、`/`）を使い、3 バイトを 4 文字で表します。Base32 は 32 文字（A-Z、2-7）を使い、5 バイトを 8 文字で表します。Base32 の出力は約 20% 長くなりますが、大文字と小文字を区別せず、`+` も `/` も使いません。
+
+</details>
+
+<details>
+<summary><strong>Base32 が 0、1、8、9 を使わないのはなぜですか？</strong></summary>
+
+必要なのは 32 文字だけで、英字 26 個と数字 6 個で足ります。RFC 4648 は、O、I、l に似ている 0 と 1 を外しました。2 から 7 を使うので、8 と 9 は要りません。8 は B にも似ています。
+
+</details>
+
+<details>
+<summary><strong>`=` のパディングは必要ですか？</strong></summary>
+
+RFC 4648 は、Base32 を使う形式が別に定めていない限り必要としていますが、多くのデコーダーはどちらも受け付けます。このツールは標準で付け、なくても読み取ります。
+
+</details>
+
+<details>
+<summary><strong>Base32hex とは何ですか？</strong></summary>
+
+A-Z + 2-7 の代わりに 0-9 + A-V を使う種類です。元のバイナリと順序が一致するので、Base32hex の文字列を並べ替えると、デコードしたバイトと同じ順になります。並べ替えできる識別子に便利です。
+
+</details>
+
+<details>
+<summary><strong>TOTP のシークレットに Base32 が使われるのはなぜですか？</strong></summary>
+
+QR コードを読み取れないとき、人はスマートフォンのキーボードでキーを入力します。Base32 なら大文字と小文字を気にせずに済み、文字と間違えやすい 0 や 1 もありません。
+
+</details>
+
+<details>
+<summary><strong>テキストはアップロードされますか？</strong></summary>
+
+いいえ。このツールはすべてブラウザー内で動作し、入力をアップロードすることはありません。
+
+</details>
+
+## ヒント
+
+- TOTP には必ず標準の Base32 を使ってください。認証アプリのセットアップキーは、この形式を前提としています。
+- 並べ替えたい識別子には、デコードしたバイトと同じ順に並ぶ Base32hex を選びましょう。
+- 0、1、8、9 でデコードに失敗するなら、おそらく Base32hex の文字列か、O、I、B の読み間違いです。
+- 「=」は多くのデコーダーで省略できますが、相手が不要だとわかっていない限り、付けたままにしておきましょう。
+
+## 今すぐ試す
+
+<strong>[https://ztools.zaions.com/ja/base32-encoder](https://ztools.zaions.com/ja/base32-encoder)</strong>でBase32 エンコーダー/デコーダーを開いて使います。
+
+[ツールを開く ↗](https://ztools.zaions.com/ja/base32-encoder)
+
+---
+
+<small>最終更新：2026-12-26 · 執筆：ZTools チーム · [このページを GitHub で編集](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/ja/docusaurus-plugin-content-docs/current/tools/encoding/base32-encoder.mdx)</small>

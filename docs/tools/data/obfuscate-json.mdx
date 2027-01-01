@@ -1,127 +1,127 @@
 ---
 id: obfuscate-json
-title: "Obfuscate JSON Online — Hide PII, Mask Keys, Free"
-description: "Mask sensitive values in JSON (emails, phones, IDs) for sharing. Replace with hashes or fixed tokens. Browser-only — your data stays local. Pick a rule per key."
+title: "Obfuscate JSON Online — Escape to uXXXX or Minify, Free"
+description: "Make JSON hard to read at a glance: characters become uXXXX codes, and the file still parses to the same data. Or just minify it. This is not encryption."
 sidebar_label: "Obfuscate JSON"
 keywords:
   - "obfuscate json"
-  - "mask json data"
-  - "redact json pii"
-  - "anonymise json"
-  - "json data masking"
+  - "json unicode escape"
+  - "escape json characters"
+  - "json obfuscator"
+  - "minify json"
 last_update:
-  date: 2026-05-06
-  author: The ZTools team
+  date: 2026-12-27
+  author: "The ZTools team"
 ---
 
 import ToolCTA from '@site/src/components/ToolCTA';
 
 # Obfuscate JSON
 
-Obfuscating JSON means replacing sensitive values — names, emails, phone numbers, account IDs — with placeholders so the structure stays inspectable but the data is no longer identifiable. Useful for sharing API responses with vendors, posting bug reports on GitHub, or scrubbing fixtures before checking them into a public repo. The ZTools Obfuscate JSON tool runs in the browser, supports per-key strategies (hash, mask, fixed value, regex replace), preserves data types (string stays string, number stays number), and skips structural keys (arrays, IDs you mark as safe).
+Obfuscating JSON means making it hard to read without changing what it says. This tool rewrites the characters in keys and values as \\uXXXX codes, so "Ada" becomes "\\u0041\\u0064\\u0061". The result is still valid JSON, and any parser turns it back into the same data. That also means it keeps nothing secret: it is not encryption, and it does not mask or remove personal data. If a file holds emails, tokens or names, replace them before you share it. The ZTools Obfuscate JSON tool runs in the browser and has two methods: Minify (no spaces or line breaks) and Obfuscate (escaped characters).
 
 <ToolCTA href="https://ztools.zaions.com/obfuscate-json" toolName="Obfuscate JSON" kind="browser" />
 
 ## Use cases
 
-### Share an API response in a bug report
+### Keep quiz or game data from being skimmed
 
-A production response triggers a vendor SDK bug. You need the vendor to see the structure, but customer emails and tokens must not leak. Obfuscate before pasting.
+Quiz answers or level data in a JSON file are easy to read in the browser's developer tools. Escaped, they no longer jump out, though anyone who decodes the file can still read them.
 
-### Post a debug payload on Stack Overflow
+### Send JSON through an ASCII-only system
 
-Public help requires a reproducible example. Strip user IDs and tokens; keep the schema and the broken field intact.
+An old log pipeline or config field breaks accented letters and emoji. Turn on "Escape non-ASCII only" and Zürich becomes Z\\u00fcrich, while plain English text stays readable.
 
-### Generate test fixtures from prod data
+### Put JSON inside a web page
 
-Production data is the most realistic test data. Obfuscate names/emails/IDs before checking into a Git repo or sharing with QA.
+JSON inside a script tag breaks the page if a value contains a closing script tag. The "Script-safe" option writes / as \\/ so nothing in your data can close it early.
 
-### Comply with data-sharing policies
+### Shrink a payload
 
-GDPR, HIPAA, and most enterprise policies forbid sharing raw PII. An obfuscation step turns "no" into "yes" for legitimate engineering needs.
+Minify strips every space and line break outside the strings. The badges above the result show the size before and after.
 
 ## How it works
 
-1. **Paste JSON** — Drag a file or paste text. Tool parses with JSON.parse and walks the tree.
-2. **Pick keys to obfuscate** — Default rules cover common PII fields (email, name, phone, ssn, token). Add or remove key names to match your schema.
-3. **Choose strategy** — Mask (***), hash (deterministic SHA-256 first 8 chars), fixed token ("REDACTED"), or regex replace (e.g. keep domain, strip user part of emails).
-4. **Preview and copy** — See before/after side by side. Copy the obfuscated JSON or download as .json.
+1. <strong>Paste JSON</strong> — The tool checks it with JSON.parse. Comments, single quotes and trailing commas get an error with the line and column.
+2. <strong>Pick a method</strong> — Minify removes spaces and line breaks. Obfuscate does the same, then writes the characters inside the quotes as \\uXXXX codes.
+3. <strong>Set the details</strong> — Under Advanced settings, you can leave the key names readable, escape only non-ASCII characters, make the output script-safe, or sort the keys A to Z.
+4. <strong>Copy or download</strong> — The result updates as you type. Copy it, or download it as a .json file.
 
 ## Examples
 
-**Input:** \{"email":"alice@company.com","name":"Alice","phone":"+1-555-0100"\}
+<strong>Input:</strong> \{"email":"a@b.co"\}, Obfuscate
 
-**Output:** Mask: \{"email":"***","name":"***","phone":"***"\}. Hash: \{"email":"a3f9e2b1","name":"7c0d8d12","phone":"e4f1a022"\}. Same input always hashes the same way (deterministic).
-
----
-
-**Input:** Email regex: keep domain
-
-**Output:** alice@company.com → REDACTED@company.com. Useful when downstream code checks domain but you don't want the username.
+<strong>Output:</strong> \{"\\u0065\\u006d\\u0061\\u0069\\u006c":"\\u0061\\u0040\\u0062\\u002e\\u0063\\u006f"\}. Any JSON parser reads it back as the original.
 
 ---
 
-**Input:** Nested: \{"user":\{"id":42,"email":"x@y.com"\}\}
+<strong>Input:</strong> \{"city":"Zürich"\}, Obfuscate with "Escape non-ASCII only"
 
-**Output:** Walks recursively. Can target user.email specifically (path-aware) or all keys named "email" anywhere in the tree.
+<strong>Output:</strong> \{"city":"Z\\u00fcrich"\}. Only the ü changes.
+
+---
+
+<strong>Input:</strong> \{"url":"a/b"\}, Minify with "Script-safe"
+
+<strong>Output:</strong> \{"url":"a\\/b"\}. A parser reads it back as a/b.
 
 ## Frequently asked questions
 
 <details>
-<summary>**Is this true anonymisation?**</summary>
+<summary><strong>Does this anonymize my data?</strong></summary>
 
-It's pseudonymisation — same input produces same hash, so an attacker with the original could re-identify. For irreversible anonymisation, use random replacement and discard the mapping.
-
-</details>
-
-<details>
-<summary>**Does the hash leak the original?**</summary>
-
-SHA-256 is one-way. But if the value space is small (e.g. a US ZIP code), brute-force lookup is trivial. Hash is fine for free-text fields, weak for low-entropy values.
+No. The names, emails and numbers are all still there, and any JSON parser shows them. To share a file safely, replace the sensitive values yourself first.
 
 </details>
 
 <details>
-<summary>**Will it break my schema validation?**</summary>
+<summary><strong>Can someone undo the obfuscation?</strong></summary>
 
-Strings stay strings, numbers stay numbers — but masked emails fail email-format validators. Use regex-replace mode if you need format validity.
-
-</details>
-
-<details>
-<summary>**Can I obfuscate values inside arrays?**</summary>
-
-Yes — the walk descends into arrays and processes each element by its key path. Array indices are not key names so they're ignored.
+Yes, in seconds: JSON.parse or any JSON formatter gives the original text back. Never use it to hide passwords, tokens or keys.
 
 </details>
 
 <details>
-<summary>**Is the tool GDPR-compliant?**</summary>
+<summary><strong>Will it break my schema validation?</strong></summary>
 
-The tool itself never sends data anywhere — that part is GDPR-friendly. Whether the obfuscated output is "anonymised data" under GDPR depends on your re-identifiability risk; consult counsel for production workflows.
+No. The data is the same after parsing, so types, formats and key names still match.
 
 </details>
 
 <details>
-<summary>**Can I save my key-list as a config?**</summary>
+<summary><strong>Can I obfuscate values inside arrays?</strong></summary>
 
-Yes — export rules to JSON for re-use across files. Stored locally; never uploaded.
+Yes. Strings are escaped at any depth, inside arrays and nested objects. Numbers, true, false and null stay as they are, because JSON has no escaped form for them.
+
+</details>
+
+<details>
+<summary><strong>Is escaped JSON safe to share under privacy rules?</strong></summary>
+
+Escaping changes nothing there: personal data that is escaped is still personal data. The tool works in your browser and doesn't upload what you paste. For what you may share, ask whoever handles privacy in your organization.
+
+</details>
+
+<details>
+<summary><strong>Why is the output bigger than the input?</strong></summary>
+
+Each escaped character takes six bytes where a plain letter takes one, so Obfuscate can make a file several times larger. Minify makes it smaller.
 
 </details>
 
 ## Tips
 
-- Default rules cover ~80% of PII. Always review the output before sharing — schemas vary.
-- Use deterministic hashing if you need to JOIN obfuscated fixtures across files.
-- For free-text comments / user-generated content, replace the entire value with "***" — partial masking can leak content.
-- Add a final pass to scrub stack traces — they often embed paths with usernames or IDs.
+- Turn off "Escape object keys too" if people still need to find a field by its name.
+- Long ID numbers keep all their digits here in current browsers, but JavaScript that reads the file later rounds whole numbers beyond 9,007,199,254,740,991. Put them in quotes to be safe.
+- To read an obfuscated file again, paste it here and choose Minify, or open it in the JSON Viewer.
+- Look for secrets before you publish any JSON, escaped or not. Stack traces often contain paths with usernames or IDs.
 
 ## Try it now
 
-Open Obfuscate JSON at **[https://ztools.zaions.com/obfuscate-json](https://ztools.zaions.com/obfuscate-json)** to use the tool.
+Open Obfuscate JSON at <strong>[https://ztools.zaions.com/obfuscate-json](https://ztools.zaions.com/obfuscate-json)</strong> to use the tool.
 
 [Open the tool ↗](https://ztools.zaions.com/obfuscate-json)
 
 ---
 
-*Last updated: 2026-05-06 · Author: The ZTools team · [Edit this page on GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/docs/tools/data/obfuscate-json.mdx)*
+<small>Last updated: 2026-12-27 · Author: The ZTools team · [Edit this page on GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/docs/tools/data/obfuscate-json.mdx)</small>

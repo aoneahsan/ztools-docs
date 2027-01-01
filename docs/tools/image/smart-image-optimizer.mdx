@@ -1,25 +1,25 @@
 ---
 id: smart-image-optimizer
-title: "Smart Image Optimizer — Auto Format + Size for Web (Free)"
-description: "Auto-pick best format (AVIF/WebP/JPG), dimensions, and quality for web use. Drop image, get optimized output. Browser-only, free. Override any choice it makes."
+title: "Smart Image Optimizer — Auto Format + Quality for Web (Free)"
+description: "Drop images and get the smaller of WebP, JPEG or PNG for each one, at the quality or file size you choose. Reads HEIC too. In your browser, saved as a ZIP."
 sidebar_label: "Smart Image Optimizer"
 keywords:
   - "smart image optimizer"
   - "auto image optimizer"
   - "web image optimizer"
-  - "avif optimizer"
+  - "heic to webp"
   - "webp optimizer"
   - "image performance optimizer"
 last_update:
-  date: 2026-05-06
-  author: The ZTools team
+  date: 2026-12-27
+  author: "The ZTools team"
 ---
 
 import ToolCTA from '@site/src/components/ToolCTA';
 
 # Smart Image Optimizer
 
-A smart image optimizer applies a one-click "best practice" recipe — auto-pick output format (AVIF for max compression, WebP for fallback, JPG for legacy), auto-resize to sensible web dimensions (1920px max for retina), auto-strip EXIF, auto-balance quality (75–85% range giving 90%+ size reduction with imperceptible quality loss). The ZTools Smart Image Optimizer wraps these decisions into a single drop-zone interface. Beneath the simple UX are explicit rules you can override; defaults are tuned for typical SaaS / blog / e-commerce use cases.
+A smart image optimizer makes the format and quality choices for you. The ZTools Smart Image Optimizer encodes each picture as WebP and as JPEG (or PNG when it has transparency), then keeps the smaller file. You choose the goal: Smallest, Balanced, Best quality, or a target size in KB. If the result would be bigger than a web-ready original, you get your original back. Camera and GPS data are removed on the way, because the picture is re-encoded. You can force one format, change the quality or limit the dimensions.
 
 <ToolCTA href="https://ztools.zaions.com/smart-image-optimizer" toolName="Smart Image Optimizer" kind="browser" />
 
@@ -27,105 +27,105 @@ A smart image optimizer applies a one-click "best practice" recipe — auto-pick
 
 ### Day-one-launch image cleanup
 
-Designer hands you 50 photos at 4K from Figma. Drop them all in, get optimized versions ready for web upload — no per-file decisions.
+Someone hands you 50 photos at 4K. Drop them all in, press one button and get a ZIP of web-ready versions — no per-file decisions. Turn on Resize if the page doesn't need 4K.
 
 ### CMS upload preprocessing
 
-Before uploading to WordPress / Webflow / Sanity, run images through the optimizer. Saves CDN bandwidth, improves Core Web Vitals.
+Run images through the optimizer before uploading them to WordPress, Webflow or Sanity. Smaller files load faster and take less storage.
 
-### CDN cost reduction
+### Lighter image folders
 
-Existing site has 10 GB of unoptimized images. Batch through optimizer → ~1–2 GB. CDN bill drops 80%+.
+An older site often carries years of photos saved at full quality. Work through them in batches; the page shows the total before, the total after and the percentage saved.
 
 ### Performance audit fixes
 
-Lighthouse / PageSpeed flags large images. Optimizer applies the fix recipe in one pass.
+PageSpeed Insights flags large images and older formats. Re-encode them with Balanced and a maximum width, then replace the files.
 
 ## How it works
 
-1. **Drop images** — Single or batch (50+ files). JPG, PNG, WebP, AVIF, GIF accepted.
-2. **Auto-resize** — Max width 1920 px (configurable). Photos beyond resize down; photos under are preserved.
-3. **Auto-format** — AVIF for browsers that support; WebP for older. Output as `&lt;picture&gt;` HTML snippet with format fallbacks.
-4. **Auto-quality** — AVIF q70, WebP q80, JPG q82. Tuned to give imperceptible quality drop.
-5. **Strip EXIF** — Default ON for privacy + smaller files. Toggle OFF to preserve.
-6. **Export ZIP** — Optimized files + auto-generated `&lt;picture&gt;` HTML snippets.
+1. <strong>Drop images</strong> — One or many files, up to 100 MB each: PNG, JPEG, WebP, GIF, BMP, SVG and HEIC (iPhone photos). TIFF files are not accepted.
+2. <strong>Choose what to optimize for</strong> — Smallest uses quality 55, Balanced 75, Best quality 92. Target size searches for the highest quality that fits the KB you type; a PNG loses colours until it fits, down to 16.
+3. <strong>Format is picked per image</strong> — Photos are tried as WebP and JPEG, pictures with transparency as WebP and PNG. The smaller file wins and the list shows which one it was.
+4. <strong>Optional: resize</strong> — Off by default. Turn it on under Advanced settings and type a maximum width and height. Images are never enlarged.
+5. <strong>Metadata is removed</strong> — Re-encoding drops EXIF, GPS and colour profiles. There is no switch for it. A file marked "kept original" is returned unchanged, metadata included.
+6. <strong>Download</strong> — One file on its own, or optimized_images.zip for several. Names start with optimized_.
 
 ## Examples
 
-**Input:** 4032×3024 iPhone JPG (3.2 MB)
+<strong>Input:</strong> 4032×3024 iPhone photo + Balanced + Resize with a 1920 maximum width and height
 
-**Output:** 1920×1440 AVIF q70 (~190 KB) + WebP q80 (~280 KB) + JPG q82 fallback (~340 KB). 88% reduction worst-case.
-
----
-
-**Input:** 20-photo product gallery
-
-**Output:** Total weight 60 MB → 7 MB. ZIP with HTML `&lt;picture&gt;` snippets for each.
+<strong>Output:</strong> One 1920×1440 file, WebP or JPEG, whichever is smaller. The list shows the new size and the percentage saved.
 
 ---
 
-**Input:** Logo PNG (512×512, 50 KB)
+<strong>Input:</strong> 20 product photos + Target size 200 KB
 
-**Output:** Optimizer detects illustration content, keeps PNG-8 / SVG, no lossy re-encoding. ~30 KB.
+<strong>Output:</strong> Each photo at the highest quality that stays under 200 KB, all in one ZIP. If a photo can't get that small, you get the smallest version found, with a note beside it.
+
+---
+
+<strong>Input:</strong> Logo PNG (512×512, 50 KB)
+
+<strong>Output:</strong> Tried as WebP and as a PNG with fewer colours. If neither beats 50 KB, you get your own file back, marked "kept original".
 
 ## Frequently asked questions
 
 <details>
-<summary>**How does it pick format?**</summary>
+<summary><strong>How does it pick format?</strong></summary>
 
-Photos with continuous gradients → AVIF + WebP + JPG. Logos / icons / illustrations with sharp edges → PNG-8 (or SVG if available, but SVG isn't generated from raster). Screenshots with text → WebP-lossless or PNG-24.
-
-</details>
-
-<details>
-<summary>**Can I override the auto decisions?**</summary>
-
-Yes — every default is tunable. Lock format, force specific quality, disable resize, preserve EXIF.
+It checks for transparency, then encodes the image twice: WebP and PNG if there is transparency, WebP and JPEG if there isn't. The smaller file is kept. If your browser can't create WebP, you get JPEG or PNG. AVIF files can be opened but not created.
 
 </details>
 
 <details>
-<summary>**Why are my screenshots quality-reduced?**</summary>
+<summary><strong>Can I override the auto decisions?</strong></summary>
 
-Screenshots with text suffer most from lossy compression. Toggle "treat as graphic" or "lossless mode" for screenshots — produces larger file but readable text.
-
-</details>
-
-<details>
-<summary>**What's the output `&lt;picture&gt;` snippet?**</summary>
-
-`&lt;picture&gt;&lt;source srcset="image.avif" type="image/avif"&gt;&lt;source srcset="image.webp" type="image/webp"&gt;&lt;img src="image.jpg" alt=""&gt;&lt;/picture&gt;` — browsers pick the first format they support.
+Yes. Under Advanced settings you can force WebP, JPEG or PNG, set the quality from 10 to 100%, and turn on resizing. Metadata is always removed when a file is re-encoded.
 
 </details>
 
 <details>
-<summary>**Does it preserve aspect ratio?**</summary>
+<summary><strong>Why does the text in my screenshot look soft?</strong></summary>
 
-Yes — resize maintains original aspect ratio. Crop is a separate tool.
+JPEG and low-quality WebP blur sharp edges. For a screenshot, force PNG and choose Best quality: that keeps every pixel, though the file is larger. With Balanced or Smallest a PNG is reduced to 256 or 128 colours, and with a target size to as few as 16.
 
 </details>
 
 <details>
-<summary>**Is anything uploaded?**</summary>
+<summary><strong>Does it write the `&lt;picture&gt;` HTML for me?</strong></summary>
 
-No — Canvas + WebP/AVIF encoders run client-side. Your photos stay on your device.
+No, you get one file per image. If you want a fallback for old browsers, run the image twice, once as WebP and once as JPEG, and write: `&lt;picture&gt;&lt;source srcset="image.webp" type="image/webp"&gt;&lt;img src="image.jpg" alt=""&gt;&lt;/picture&gt;`
+
+</details>
+
+<details>
+<summary><strong>Does it preserve aspect ratio?</strong></summary>
+
+Yes, unless you turn off Maintain aspect ratio in the resize settings. The tool doesn't crop.
+
+</details>
+
+<details>
+<summary><strong>Is anything uploaded?</strong></summary>
+
+No. The images are decoded and encoded in your browser and stay on your device.
 
 </details>
 
 ## Tips
 
-- Default settings are tuned for typical SaaS / blog use — override only when you have a reason.
-- Use `&lt;picture&gt;` HTML snippet (provided in output) — browsers serve the smallest format they support.
-- For above-the-fold hero images, AVIF saves the most LCP time.
-- Strip EXIF for public sharing (privacy + smaller). Preserve for personal archives.
-- Run optimizer on every image before CMS upload — automating the recipe beats per-image decisions.
+- Balanced is the starting point and suits most web pages. Change it only when you have a reason.
+- Leave the format on Auto unless your site needs a particular one: it always keeps the smaller file.
+- For a large hero image, resizing to the width it is really shown at usually saves more than lowering the quality.
+- A file that was "kept original" still has its EXIF data. Use the Image Metadata Viewer & Remover on ZTools if you need it gone.
+- Keep your originals. Optimized copies are for the web, and quality that has been removed can't be put back.
 
 ## Try it now
 
-Open Smart Image Optimizer at **[https://ztools.zaions.com/smart-image-optimizer](https://ztools.zaions.com/smart-image-optimizer)** to use the tool.
+Open Smart Image Optimizer at <strong>[https://ztools.zaions.com/smart-image-optimizer](https://ztools.zaions.com/smart-image-optimizer)</strong> to use the tool.
 
 [Open the tool ↗](https://ztools.zaions.com/smart-image-optimizer)
 
 ---
 
-*Last updated: 2026-05-06 · Author: The ZTools team · [Edit this page on GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/docs/tools/image/smart-image-optimizer.mdx)*
+<small>Last updated: 2026-12-27 · Author: The ZTools team · [Edit this page on GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/docs/tools/image/smart-image-optimizer.mdx)</small>

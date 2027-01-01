@@ -1,7 +1,7 @@
 ---
 id: regex-builder
 title: "Regex Builder — Visually Compose Regular Expressions"
-description: "Build regular expressions visually: pick patterns from a palette, preview matches live, export to JS, Python or PHP. Name groups and reorder blocks as you go."
+description: "Build regular expressions visually: tap blocks for classes, anchors and groups, start from a preset, see matches live, try a replacement and copy the pattern."
 sidebar_label: "Regex Builder & Tester"
 keywords:
   - "regex builder"
@@ -11,15 +11,15 @@ keywords:
   - "regex tester builder"
   - "free regex tool"
 last_update:
-  date: 2026-05-05
-  author: The ZTools team
+  date: 2026-12-27
+  author: "The ZTools team"
 ---
 
 import ToolCTA from '@site/src/components/ToolCTA';
 
 # Regex Builder & Tester
 
-A regex builder lets you assemble a regular expression from a palette of common patterns — character classes, quantifiers, anchors, lookarounds, named groups — without memorising the syntax, while showing live matches against your test text and exporting the final regex in JavaScript, Python, PHP, Java, or .NET flavour. The ZTools Regex Builder is interactive: drop blocks, drag to reorder, name capture groups, and the canonical regex string updates as you build. It runs entirely in the browser, supports the modern Unicode-aware flavours, and includes 50+ ready-made templates (email, URL, IPv4, ISO date, credit card, postal codes) you can drop in and tweak.
+A regex builder lets you assemble a regular expression from a palette of common patterns — character classes, quantifiers, anchors, sets, named groups — without memorising the syntax, while showing live matches against your test text. The ZTools Regex Builder inserts each block where your cursor is, tells you when the pattern is invalid, highlights every match, lists the capture groups and previews a replacement. It uses your browser's own JavaScript regex engine and has nine ready patterns: email, URL, US phone, IPv4, date, time, hex colour, ZIP code and a named ISO date.
 
 <ToolCTA href="https://ztools.zaions.com/regex-builder" toolName="Regex Builder & Tester" kind="browser" />
 
@@ -27,104 +27,104 @@ A regex builder lets you assemble a regular expression from a palette of common 
 
 ### Validating user input
 
-Build an email or phone-number regex without recall. Drop the email template; tweak the TLD list; export as `/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/i`.
+Build an email or phone-number regex without recall. Tap the Email preset, add ^ at the start and $ at the end so the whole input must match, and copy the pattern.
 
 ### Log parsing
 
-Capture timestamp + level + message from a log line. Drop ISO date block, whitespace, level enum, message group. Live preview confirms matches before deployment.
+Capture timestamp + level + message from a log line. Start from the "Named date" preset, then add \\s, a group for the level and a group for the message. Live preview confirms matches before deployment.
 
 ### Search-and-replace in editors
 
-Visual builder beats trial-and-error in Sublime / VS Code. Build the pattern; copy; paste into the editor's find-replace.
+Turn on Replace, type the replacement with $1 or $&lt;name&gt;, and read the result before you run the same pattern in VS Code.
 
 ### Data cleaning
 
-Strip control characters, normalise whitespace, extract specific tokens. Visual builder makes the intent self-documenting.
+Strip control characters, normalise whitespace, extract specific tokens. Copy matches gives you every hit, one per line.
 
 ## How it works
 
-1. **Pick a starting template (optional)** — 50+ ready-made patterns: email, URL, phone, IP, date, credit card, postal codes by country, hex colour, etc.
-2. **Add or modify blocks** — Character classes (digit, word, whitespace, custom set), quantifiers (?, *, +, \{n,m\}), groups, anchors, alternations, lookarounds.
-3. **Test against sample text** — Paste your sample; matches highlight in real time with capture-group annotations.
-4. **Tune flags** — Case-insensitive (i), global (g), multiline (m), Unicode (u), dotAll (s).
-5. **Export to language** — JavaScript, Python, PHP, Java, .NET, Go, Ruby. Each language's syntax differences are handled (escape rules, named-group syntax).
+1. <strong>Pick a preset pattern (optional)</strong> — Nine of them: Email, URL, Phone (US), IPv4, Date (MM/DD/YYYY), Time, Hex colour, ZIP code and Named date. A preset replaces what is in the box.
+2. <strong>Insert building blocks</strong> — Character classes, anchors, quantifiers (?, *, +, \{n,m\}), groups, sets and alternation go in at the cursor. You can also type in the box: lookarounds have no button but work.
+3. <strong>Test against sample text</strong> — Paste your sample and the matches light up as you type. "Replace & match details" lists each match with its position and groups.
+4. <strong>Tune flags</strong> — Case-insensitive (i), global (g), multiline (m), dotAll (s), Unicode (u), sticky (y).
+5. <strong>Copy the regex</strong> — You get it in JavaScript form, /pattern/flags. For another language, take the part between the slashes and adjust the syntax by hand.
 
 ## Examples
 
-**Input:** Build: digit\{4\}-digit\{2\}-digit\{2\}
+<strong>Input:</strong> Blocks: (\\d\{4\})-(\\d\{2\})-(\\d\{2\}), no flags
 
-**Output:** /(\\d\{4\})-(\\d\{2\})-(\\d\{2\})/
-
----
-
-**Input:** Email template, case-insensitive
-
-**Output:** /^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/i
+<strong>Output:</strong> /(\\d\{4\})-(\\d\{2\})-(\\d\{2\})/
 
 ---
 
-**Input:** Phone US: (\\d\{3\}) \\d\{3\}-\\d\{4\}
+<strong>Input:</strong> Email preset, flags g and i
 
-**Output:** /\\((\\d\{3\})\\) (\\d\{3\})-(\\d\{4\})/
+<strong>Output:</strong> /[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]\{2,\}/gi
+
+---
+
+<strong>Input:</strong> Phone (US) preset, flag g
+
+<strong>Output:</strong> /\\(?([0-9]\{3\})\\)?[-. ]?([0-9]\{3\})[-. ]?([0-9]\{4\})/g
 
 ## Frequently asked questions
 
 <details>
-<summary>**Will the generated regex work in my language?**</summary>
+<summary><strong>Will the generated regex work in my language?</strong></summary>
 
-Yes — pick the target language during export. The builder handles flavour differences (e.g. PCRE lookbehinds vs JS lookbehinds, named-group syntax `(?&lt;name&gt;...)` vs `(?P&lt;name&gt;...)`).
-
-</details>
-
-<details>
-<summary>**Can I test against a list of inputs?**</summary>
-
-Yes — paste one input per line; matches show line-by-line with the captured groups.
+In JavaScript and TypeScript, exactly as shown. Simple patterns carry over almost anywhere, but check the differences: Python writes named groups as `(?P&lt;name&gt;...)`, and Go has no lookarounds.
 
 </details>
 
 <details>
-<summary>**Does it support lookbehinds?**</summary>
+<summary><strong>Can I test against a list of inputs?</strong></summary>
 
-Yes (where the target language supports them; modern JS, Python, PCRE, .NET all do).
-
-</details>
-
-<details>
-<summary>**How do I make the regex faster?**</summary>
-
-Avoid catastrophic backtracking: don't nest quantifiers (e.g. `(a+)+`). Prefer atomic groups or possessive quantifiers when available. The builder warns when a pattern is potentially slow.
+Yes. Paste one input per line and turn on the m flag so ^ and $ apply to each line. The details table lists the first 300 matches with their groups.
 
 </details>
 
 <details>
-<summary>**Why doesn't it match my text?**</summary>
+<summary><strong>Does it support lookbehinds?</strong></summary>
+
+Yes, if you type them: `(?&lt;=...)` and `(?&lt;!...)` run in every current browser. There is no button for them.
+
+</details>
+
+<details>
+<summary><strong>How do I make the regex faster?</strong></summary>
+
+Avoid catastrophic backtracking: don't nest quantifiers (e.g. `(a+)+`). Be specific, for example `[^"]*` instead of `.*`. The builder stops a pattern that takes longer than 1.5 seconds on your text and tells you so.
+
+</details>
+
+<details>
+<summary><strong>Why doesn't it match my text?</strong></summary>
 
 Common gotchas: case-sensitivity (use the i flag), missing anchors (^ / $), forgotten escape on `.` or `(`. The live preview makes these obvious quickly.
 
 </details>
 
 <details>
-<summary>**Can I share the built regex with a teammate?**</summary>
+<summary><strong>Can I share the built regex with a teammate?</strong></summary>
 
-Yes — export a "regex link" that encodes your pattern + flags + sample text in the URL.
+Yes. Save it as a pattern at the top of the page, then use its copy-link button. The link holds the pattern, flags, test text and replacement, and opens in the Regex Tester. Leave private text out.
 
 </details>
 
 ## Tips
 
-- Start from a template — don't build email or URL regex from scratch; the templates are battle-tested.
+- Start from a preset for email or URL, then trim it to what your form should accept.
 - Anchor with ^ and $ when validating — without them, the regex matches substrings.
 - Name your capture groups for readability: `(?&lt;year&gt;\\d\{4\})` beats `(\\d\{4\})` when others read your code.
-- Test edge cases: empty strings, unicode, long inputs. The live preview catches catastrophic backtracking early.
+- Test edge cases: empty strings, unicode, long inputs. Add length bit by bit; if the builder stops the pattern after 1.5 seconds, it is backtracking too much.
 - Keep regex small — for complex parsing, two regexes plus glue code beat one giant regex.
 
 ## Try it now
 
-Open Regex Builder & Tester at **[https://ztools.zaions.com/regex-builder](https://ztools.zaions.com/regex-builder)** to use the tool.
+Open Regex Builder & Tester at <strong>[https://ztools.zaions.com/regex-builder](https://ztools.zaions.com/regex-builder)</strong> to use the tool.
 
 [Open the tool ↗](https://ztools.zaions.com/regex-builder)
 
 ---
 
-*Last updated: 2026-05-05 · Author: The ZTools team · [Edit this page on GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/docs/tools/generator/regex-builder.mdx)*
+<small>Last updated: 2026-12-27 · Author: The ZTools team · [Edit this page on GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/docs/tools/generator/regex-builder.mdx)</small>

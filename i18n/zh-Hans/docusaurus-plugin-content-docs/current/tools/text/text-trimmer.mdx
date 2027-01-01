@@ -1,0 +1,130 @@
+---
+id: text-trimmer
+title: "文本修整：去除首尾空白"
+description: "去除文本每一行首尾的空格、制表符，以及空行。需要时还能合并重复空格、合并各行，或去掉所有空白。"
+sidebar_label: "文本修整"
+keywords:
+  - "text trimmer"
+  - "trim whitespace"
+  - "remove leading spaces"
+  - "remove trailing spaces"
+  - "text cleanup tool"
+  - "trim lines online"
+  - "free text trim tool"
+last_update:
+  date: 2026-12-26
+  author: "ZTools 团队"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# 文本修整
+
+文本修整工具去除每一行首尾的空白，包括空格、制表符和换行，也能去掉空行。ZTools 文本修整有四种清理方式（常规清理、仅去除行首尾空白、合并为一行、移除所有空白），背后是八个开关，所以行内的空格动不动由你决定。它能修正那些看不见的空白问题：表单验证失败，“Apple”和“Apple ”被当作不同的条目，日志分析受到干扰。
+
+<ToolCTA href="https://ztools.zaions.com/remove-whitespace" toolName="文本修整" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"“常规清理”和“仅去除行首尾空白”有什么区别？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"两者都修整每一行的开头和结尾。“仅去除行首尾空白”到此为止。“常规清理”是页面打开时的默认方式，它还会把制表符和重复空格变成一个空格，并移除空行。\"}},{\"@type\":\"Question\",\"name\":\"修整时也会去除制表符和换行吗？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"制表符会。行首尾的不换行空格也会。换行会保留，除非你移除它们；空行只有在“常规清理”中或打开“移除空行”时才会去掉。\"}},{\"@type\":\"Question\",\"name\":\"会改动行内的空白吗？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"在“常规清理”中会：“hello   world”变成“hello world”。选择“仅去除行首尾空白”，行内的间距就完全保持原样。\"}},{\"@type\":\"Question\",\"name\":\"为什么有些“空格”没有去掉？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"它们可能是零宽字符（U+200B），不算空格；也可能是行内的不换行空格（U+00A0）。打开“规范特殊空格”：它会把后者变成普通空格，并删除前者。\"}},{\"@type\":\"Question\",\"name\":\"应该在去重之前还是之后修整？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"始终在之前。修整会统一比较的内容，去重时“Apple ”和“Apple”才会被视为相同。\"}}]}"}</script>
+</head>
+
+## 适用场景
+
+### 提交前清理复制粘贴的内容
+
+表单会把“user@example.com ”（末尾有空格）当作无效邮箱拒绝。提交前先修整，省得来回修改。
+
+### 去重前的准备
+
+在许多工具中，“Apple\\n”和“Apple \\n”算不同的条目。先修整每一行，再去重，顺序很重要。
+
+### 去掉列表或引文的缩进
+
+从邮件、PDF 或嵌套列表复制的文本，每行缩进都不同。“仅去除行首尾空白”会让它们全部靠左对齐。不要用在 Python 或 YAML 上，那里的缩进有含义。
+
+### 清理翻译文件和配置导出
+
+译者有时会在行尾留下空格。关闭“去除行尾空白”以外的所有开关，文件在进入版本控制之前就只会去掉这些空格，别的都不动。
+
+## 工作原理
+
+1. <strong>粘贴文本</strong>：打开时带有一段杂乱的示例，点击“清除”或直接粘贴覆盖。清理后的文本在输入旁边，边输入边更新。
+2. <strong>选择清理方式</strong>：“常规清理”修整每一行，合并重复的空格，去掉空行。“仅去除行首尾空白”不动行内的内容。“合并为一行”把所有内容连在一起。“移除所有空白”删除每个空格、制表符和换行。
+3. <strong>在“高级设置”中微调</strong>：八个开关：去除行首空白，去除行尾空白，合并空格，制表符转空格，移除空行，移除换行，规范特殊空格，以及移除所有空白。
+4. <strong>复制输出</strong>：页面会告诉你去掉了多少字符和多少行。复制结果，或下载为 cleaned-text.txt。
+
+## 示例
+
+<strong>输入：</strong>
+
+<pre className="typedSample" lang="en" dir="ltr" translate="no">{"\" hello \\n  world  \\n\""}</pre>
+
+<p><strong>输出：</strong> <bdi lang="en" dir="ltr" translate="no">{"\"hello\\nworld\" (General clean-up)"}</bdi></p>
+
+---
+
+<strong>输入：</strong>
+
+<pre className="typedSample" lang="en" dir="ltr" translate="no">{"\"Apple \\nBanana\\n  Cherry\""}</pre>
+
+<p><strong>输出：</strong> <bdi lang="en" dir="ltr" translate="no">{"\"Apple\\nBanana\\nCherry\" (Trim lines only)"}</bdi></p>
+
+---
+
+<p><strong>输入：</strong> <bdi lang="en" dir="ltr" translate="no">{"\"\\n\\n\\nReal content\\n\\n\""}</bdi></p>
+
+<p><strong>输出：</strong> <bdi lang="en" dir="ltr" translate="no">{"\"Real content\" (General clean-up)"}</bdi></p>
+
+## 常见问题
+
+<details>
+<summary><strong>“常规清理”和“仅去除行首尾空白”有什么区别？</strong></summary>
+
+两者都修整每一行的开头和结尾。“仅去除行首尾空白”到此为止。“常规清理”是页面打开时的默认方式，它还会把制表符和重复空格变成一个空格，并移除空行。
+
+</details>
+
+<details>
+<summary><strong>修整时也会去除制表符和换行吗？</strong></summary>
+
+制表符会。行首尾的不换行空格也会。换行会保留，除非你移除它们；空行只有在“常规清理”中或打开“移除空行”时才会去掉。
+
+</details>
+
+<details>
+<summary><strong>会改动行内的空白吗？</strong></summary>
+
+在“常规清理”中会：“hello   world”变成“hello world”。选择“仅去除行首尾空白”，行内的间距就完全保持原样。
+
+</details>
+
+<details>
+<summary><strong>为什么有些“空格”没有去掉？</strong></summary>
+
+它们可能是零宽字符（U+200B），不算空格；也可能是行内的不换行空格（U+00A0）。打开“规范特殊空格”：它会把后者变成普通空格，并删除前者。
+
+</details>
+
+<details>
+<summary><strong>应该在去重之前还是之后修整？</strong></summary>
+
+始终在之前。修整会统一比较的内容，去重时“Apple ”和“Apple”才会被视为相同。
+
+</details>
+
+## 技巧
+
+- 在验证、比较或存储用户输入之前先修整；行尾空格在屏幕上看不见，却会让两个值不同。
+- 它修整的是行，不是 CSV 单元格：“Ann , 42”中的空格会保留。请用电子表格或 CSV 工具清理单元格。
+- 处理源代码时，除“去除行尾空白”外全部关闭（大多数编辑器保存时也会这样做），因为修整行首会破坏缩进。
+- “常规清理”已经移除空行，所以输出每行一项，可以直接用于排序或去重。
+
+## 立即试用
+
+前往 <strong>[https://ztools.zaions.com/zh-Hans/remove-whitespace](https://ztools.zaions.com/zh-Hans/remove-whitespace)</strong> 打开并使用“文本修整”。
+
+[打开工具 ↗](https://ztools.zaions.com/zh-Hans/remove-whitespace)
+
+---
+
+<small>最近更新：2026-12-26 · 作者：ZTools 团队 · [在 GitHub 上编辑此页](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/zh-Hans/docusaurus-plugin-content-docs/current/tools/text/text-trimmer.mdx)</small>

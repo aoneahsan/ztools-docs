@@ -1,0 +1,126 @@
+---
+id: xlsx-to-csv
+title: "XLSX→CSV 変換 — Excel をシートごとに CSV へ"
+description: "Excel の .xlsx ファイルを、アップロードせずブラウザー内で CSV に変換。シート、区切り文字、改行コードを選び、プレビューで確かめてから保存できます。"
+sidebar_label: "XLSX→CSV"
+keywords:
+  - "xlsx to csv"
+  - "excel to csv"
+  - "convert xlsx to csv online"
+  - "multi sheet xlsx converter"
+  - "excel csv export"
+  - "free xlsx converter"
+last_update:
+  date: 2026-12-27
+  author: "ZTools チーム"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# XLSX→CSV
+
+XLSX→CSV は、Microsoft Excel の .xlsx ファイルを読み取り、ワークシートを CSV（カンマ区切り）ファイルとして書き出すツールです。書式、数式、複数のシートを持つ表計算ファイルを、データベース、スクリプト言語、BI ツールで読み込める、軽くてどこでも開けるプレーンテキストに変えます。ZTools の XLSX→CSV は、アップロードなしで、すべてブラウザー内で動作します。シートを 1 つずつ選び、保存する前に CSV を確認し、区切り文字と改行コードを選べます。数式は計算結果、日付は 2026-05-05 の形で出力されます。ファイルは UTF-8 で、Excel がアクセント付きの文字を正しく読めるように BOM を付けることもできます。
+
+<ToolCTA href="https://ztools.zaions.com/tools/xlsx-to-csv" toolName="XLSX→CSV" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"データはサーバーにアップロードされますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"いいえ。変換は ExcelJS ライブラリーを使い、すべてブラウザー内で行われます。ファイルがデバイスの外に出ることはありません。機密の財務資料、人事データ、社外秘の表計算ファイルでは大切な点です。\"}},{\"@type\":\"Question\",\"name\":\"日付はどう扱われますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Excel は日付をシリアル値（1900-01-01 からの日数）で保存しています。このツールは日付の書式のセルを見分けて 2026-05-05 と書き、時刻があれば 2026-05-05 14:30:00 と書きます。Excel で選んだ日付の書式は引き継がれません。\"}},{\"@type\":\"Question\",\"name\":\"シートが複数あるブックはどうなりますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"1 シートずつ変換します。「シート」の一覧で選び、CSV をコピーまたはダウンロードして、次のシートを選びます。ファイルの読み取りは 1 回だけなので、切り替えはすぐです。\"}},{\"@type\":\"Question\",\"name\":\"結合セル、書式、グラフ、画像はどうなりますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"結合セルは、Excel 自身の CSV と同じく、値が結合範囲の先頭のセルに入り、ほかは空のままです。書式（色、太字、通貨記号）は失われます。CSV はプレーンテキストだからです。グラフと画像は、CSV には存在しないので省かれます。\"}},{\"@type\":\"Question\",\"name\":\"UTF-8 の特殊文字は保たれますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"はい。標準の文字コードは UTF-8 で、すべての Unicode 文字を扱えます。CSV を Excel で開くなら、「詳細設定」の「UTF-8 の BOM を付ける」をオンにすると、Excel が文字コードを正しく認識します。\"}}]}"}</script>
+</head>
+
+## 使いどころ
+
+### Excel のデータをデータベースに取り込む
+
+Postgres、MySQL、BigQuery は、CSV なら簡単に取り込めますが、XLSX は苦手です。先に変換してから、1 行の COPY や LOAD を実行しましょう。
+
+### Excel を使わない人とデータを共有する
+
+Mac の Numbers、Linux の LibreOffice、Pandas を使うスクリプト。どれも CSV なら問題なく読めますが、XLSX では手間がかかります。
+
+### バージョン管理に向いた保存
+
+XLSX は ZIP で固めたパッケージなので、Git では差分がうまく取れません。CSV はテキストなので、差分がきれいに出ます。データファイルは、変換してからコミットしましょう。
+
+### スクリプトやパイプラインにデータを渡す
+
+Python、Node、R、Bash は、どれも 1 行で CSV を読めます。XLSX にはもっと重いライブラリーが必要です。CSV はどこでも通じるデータ交換の形式です。
+
+## 仕組み
+
+1. <strong>.xlsx ファイルをドロップするか選ぶ</strong>：.xlsx ファイルを 1 つ、50 MB まで選べます。ファイルはブラウザーの外に出ません。古い .xls や .ods は、先に .xlsx で保存してください。
+2. <strong>シートを選ぶ</strong>：複数のシートがあるブックは、最初のシートが開き、一覧から切り替えられます。CSV はシートごとに 1 つです。
+3. <strong>CSV の設定を決める</strong>：区切り文字（カンマ、タブ、セミコロン、パイプ）、改行コード（LF / CRLF）、UTF-8 の BOM の有無を選べます。空の行を飛ばす、非表示の行と列を飛ばす、すべての項目を引用符で囲む、という設定もあります。
+4. <strong>数式は結果が出力される</strong>：数式のセルは、数式の文字ではなく計算結果が出力されます。Excel がファイルに保存した値をそのまま使い、計算し直すことはありません。
+5. <strong>コピーまたはダウンロードする</strong>：CSV が 1 つできます。シートが複数あるブックでは、ファイル名にシート名が付きます。元の XLSX は変更されません。
+
+## 例
+
+<p><strong>入力：</strong> <bdi lang="en" dir="ltr" translate="no">{"Single-sheet XLSX with a header and 1,000 rows"}</bdi></p>
+
+<p><strong>出力：</strong> <bdi lang="en" dir="ltr" translate="no">{"CSV with 1,001 lines, one for each row, ready for database import."}</bdi></p>
+
+---
+
+<p><strong>入力：</strong> <bdi lang="en" dir="ltr" translate="no">{"Workbook with 5 sheets"}</bdi></p>
+
+<p><strong>出力：</strong> <bdi lang="en" dir="ltr" translate="no">{"Pick a sheet and download it, five times for all five: report-Sales.csv, report-Costs.csv and so on."}</bdi></p>
+
+---
+
+<p><strong>入力：</strong> <bdi lang="en" dir="ltr" translate="no">{"Sheet with formulas (=A1+B1)"}</bdi></p>
+
+<p><strong>出力：</strong> <bdi lang="en" dir="ltr" translate="no">{"CSV exports the computed result (e.g., 30), not the formula text."}</bdi></p>
+
+## よくある質問
+
+<details>
+<summary><strong>データはサーバーにアップロードされますか？</strong></summary>
+
+いいえ。変換は ExcelJS ライブラリーを使い、すべてブラウザー内で行われます。ファイルがデバイスの外に出ることはありません。機密の財務資料、人事データ、社外秘の表計算ファイルでは大切な点です。
+
+</details>
+
+<details>
+<summary><strong>日付はどう扱われますか？</strong></summary>
+
+Excel は日付をシリアル値（1900-01-01 からの日数）で保存しています。このツールは日付の書式のセルを見分けて 2026-05-05 と書き、時刻があれば 2026-05-05 14:30:00 と書きます。Excel で選んだ日付の書式は引き継がれません。
+
+</details>
+
+<details>
+<summary><strong>シートが複数あるブックはどうなりますか？</strong></summary>
+
+1 シートずつ変換します。「シート」の一覧で選び、CSV をコピーまたはダウンロードして、次のシートを選びます。ファイルの読み取りは 1 回だけなので、切り替えはすぐです。
+
+</details>
+
+<details>
+<summary><strong>結合セル、書式、グラフ、画像はどうなりますか？</strong></summary>
+
+結合セルは、Excel 自身の CSV と同じく、値が結合範囲の先頭のセルに入り、ほかは空のままです。書式（色、太字、通貨記号）は失われます。CSV はプレーンテキストだからです。グラフと画像は、CSV には存在しないので省かれます。
+
+</details>
+
+<details>
+<summary><strong>UTF-8 の特殊文字は保たれますか？</strong></summary>
+
+はい。標準の文字コードは UTF-8 で、すべての Unicode 文字を扱えます。CSV を Excel で開くなら、「詳細設定」の「UTF-8 の BOM を付ける」をオンにすると、Excel が文字コードを正しく認識します。
+
+</details>
+
+## ヒント
+
+- CSV を Excel で開く人に渡すなら、UTF-8 の BOM を付けましょう。付けないと、アクセント付きの文字が文字化けします。
+- 住所や説明文のようにカンマを含むデータでは、区切り文字をセミコロンかタブにしましょう。引用符だらけにならずに済みます。
+- ダウンロードする前にプレビューを読みましょう。最初の 60 行が表示されるので、シートや区切り文字の間違いに気づけます。
+- 大きなブックが 50 MB を超えるときは、コピーを作って不要なシートを削除し、それを変換しましょう。
+
+## 今すぐ試す
+
+<strong>[https://ztools.zaions.com/ja/tools/xlsx-to-csv](https://ztools.zaions.com/ja/tools/xlsx-to-csv)</strong>でXLSX→CSVを開いて使います。
+
+[ツールを開く ↗](https://ztools.zaions.com/ja/tools/xlsx-to-csv)
+
+---
+
+<small>最終更新：2026-12-27 · 執筆：ZTools チーム · [このページを GitHub で編集](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/ja/docusaurus-plugin-content-docs/current/tools/conversion/xlsx-to-csv.mdx)</small>

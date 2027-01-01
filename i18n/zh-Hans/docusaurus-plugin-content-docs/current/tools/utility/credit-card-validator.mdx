@@ -1,0 +1,134 @@
+---
+id: credit-card-validator
+title: "信用卡验证：Luhn 校验和卡品牌"
+description: "检查卡号：Luhn 校验和、长度和品牌（Visa、Mastercard、Amex 和另外四种）。只检查格式，不检查卡是否有效可用。"
+sidebar_label: "信用卡验证"
+keywords:
+  - "credit card validator"
+  - "luhn check online"
+  - "card number validator"
+  - "card brand checker"
+  - "visa mastercard validator"
+  - "free card validator"
+last_update:
+  date: 2026-12-27
+  author: "ZTools 团队"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# 信用卡验证
+
+信用卡验证对卡号做 Luhn 校验，根据开头几位识别发卡组织（Visa、Mastercard、Amex、Discover、JCB、Diners Club、UnionPay），并检查长度是否符合该品牌。ZTools 信用卡验证完全在你的浏览器中运行，边输入边检查一个卡号，显示它的前 6 位和前 8 位，并为每个品牌备有一个测试卡号。它是为测试表单而做的，不会查询银行，也无法判断卡是否存在。
+
+<ToolCTA href="https://ztools.zaions.com/credit-card-validator" toolName="信用卡验证" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"通过 Luhn 校验就证明卡是真的吗？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"不能。Luhn 只证明这些数字相互吻合。能通过 Luhn 校验的卡号仍可能未分配、已过期、已冻结或被盗。授权需要向支付服务商发出请求。\"}},{\"@type\":\"Question\",\"name\":\"应该保存完整卡号吗？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"不应该，不要存在自己的系统中。让支付服务商的表单收集卡片信息，卡号就不会到达你的服务器。\"}},{\"@type\":\"Question\",\"name\":\"能告诉我是哪家银行吗？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"不能。它显示用来识别银行的前六位和前八位，但没有可供查询的银行列表。\"}},{\"@type\":\"Question\",\"name\":\"支持 19 位的 Visa 卡吗？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"支持。Visa 允许 13、16 或 19 位，三种长度在这里都能通过长度检查。\"}},{\"@type\":\"Question\",\"name\":\"数据会上传吗？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"不会。检查在你的浏览器中运行，卡号不会发送或保存。即便如此，这里也请使用测试卡号，不要用自己的卡。\"}},{\"@type\":\"Question\",\"name\":\"这与真正的授权检查有什么区别？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"授权是向卡组织发出的请求，确认账户存在、有余额且未被冻结。验证工具只做静态检查，授权需要通过你的支付服务商（PSP）。\"}}]}"}</script>
+</head>
+
+## 适用场景
+
+### 前端表单验证
+
+在做结账表单？把它的判断与本页对照：错一位数字，就应该在发送付款之前拦下。
+
+### 开发欺诈规则
+
+反欺诈团队编写 BIN 前缀规则。输入一个测试前缀，看看它属于哪个品牌，该品牌应有多少位数字。
+
+### QA 和合成测试数据
+
+配合“信用卡测试卡号生成器”使用：生成能通过 Luhn 校验的测试卡号，放到这里验证，确认你的表单解析正确。
+
+### 找出输错的数字
+
+手抄一长串测试卡号？校验和能发现任何一位数字的错误，以及大多数相邻数字的对调。
+
+## 工作原理
+
+1. <strong>输入或粘贴号码</strong>：一个卡号，最多 19 位。空格和连字符都没关系。“示例”会载入一个测试卡号。
+2. <strong>Luhn 校验和</strong>：标准的 mod-10 算法，验证最后一位与其余数字是否相符。
+3. <strong>识别品牌</strong>：根据开头几位：Visa 4；Mastercard 51–55 或 2221–2720；Amex 34/37；Discover 6011、644–649 或 65；Diners 300–305、36、38 或 39；JCB 3528–3589；UnionPay 62。
+4. <strong>查看各项检查</strong>：打开“检查和测试卡”，逐项查看 Luhn 和长度检查。大号的“有效”要求两项都通过，所以校验位正确但长度不符合品牌的卡号，不会判为有效。
+5. <strong>试用测试卡</strong>：七个品牌各有一个公开的示例卡号。“复制卡号”会按该品牌的分组方式复制。
+
+## 示例
+
+<p><strong>输入：</strong> <bdi lang="en" dir="ltr" translate="no">{"4242 4242 4242 4242"}</bdi></p>
+
+<p><strong>输出：</strong> <bdi lang="en" dir="ltr" translate="no">{"Valid, Visa, 16 digits, first eight 42424242"}</bdi></p>
+
+---
+
+<p><strong>输入：</strong> <bdi lang="en" dir="ltr" translate="no">{"5555 5555 5555 4444"}</bdi></p>
+
+<p><strong>输出：</strong> <bdi lang="en" dir="ltr" translate="no">{"Valid, Mastercard, 16 digits"}</bdi></p>
+
+---
+
+<p><strong>输入：</strong> <bdi lang="en" dir="ltr" translate="no">{"4242 4242 4242 4243"}</bdi></p>
+
+<p><strong>输出：</strong> <bdi lang="en" dir="ltr" translate="no">{"Invalid: fails the Luhn checksum"}</bdi></p>
+
+## 常见问题
+
+<details>
+<summary><strong>通过 Luhn 校验就证明卡是真的吗？</strong></summary>
+
+不能。Luhn 只证明这些数字相互吻合。能通过 Luhn 校验的卡号仍可能未分配、已过期、已冻结或被盗。授权需要向支付服务商发出请求。
+
+</details>
+
+<details>
+<summary><strong>应该保存完整卡号吗？</strong></summary>
+
+不应该，不要存在自己的系统中。让支付服务商的表单收集卡片信息，卡号就不会到达你的服务器。
+
+</details>
+
+<details>
+<summary><strong>能告诉我是哪家银行吗？</strong></summary>
+
+不能。它显示用来识别银行的前六位和前八位，但没有可供查询的银行列表。
+
+</details>
+
+<details>
+<summary><strong>支持 19 位的 Visa 卡吗？</strong></summary>
+
+支持。Visa 允许 13、16 或 19 位，三种长度在这里都能通过长度检查。
+
+</details>
+
+<details>
+<summary><strong>数据会上传吗？</strong></summary>
+
+不会。检查在你的浏览器中运行，卡号不会发送或保存。即便如此，这里也请使用测试卡号，不要用自己的卡。
+
+</details>
+
+<details>
+<summary><strong>这与真正的授权检查有什么区别？</strong></summary>
+
+授权是向卡组织发出的请求，确认账户存在、有余额且未被冻结。验证工具只做静态检查，授权需要通过你的支付服务商（PSP）。
+
+</details>
+
+## 技巧
+
+- 在前端使用这类验证，尽早发现输入错误；绝不要把完整卡号（PAN）写进日志。
+- 要缩小 PCI-DSS 的适用范围，让用户的浏览器把卡片数据直接发送到 PSP 的令牌化服务，你的服务器只应看到令牌。
+- 卡组织现在用八位数字标识银行，而不是六位，所以请用两种长度测试你的规则。
+- 验证结果只是参考信息，履行订单之前一定要等 PSP 授权。
+- 做 QA 测试数据时，优先使用 PSP 文档中的测试卡号，而不是生成的卡号，它们会触发特定的模拟流程。
+
+## 立即试用
+
+前往 <strong>[https://ztools.zaions.com/zh-Hans/credit-card-validator](https://ztools.zaions.com/zh-Hans/credit-card-validator)</strong> 打开并使用“信用卡验证”。
+
+[打开工具 ↗](https://ztools.zaions.com/zh-Hans/credit-card-validator)
+
+---
+
+<small>最近更新：2026-12-27 · 作者：ZTools 团队 · [在 GitHub 上编辑此页](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/zh-Hans/docusaurus-plugin-content-docs/current/tools/utility/credit-card-validator.mdx)</small>

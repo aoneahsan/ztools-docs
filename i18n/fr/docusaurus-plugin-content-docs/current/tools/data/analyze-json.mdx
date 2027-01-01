@@ -1,0 +1,126 @@
+---
+id: analyze-json
+title: "Analyser du JSON : validité, structure et types de valeurs"
+description: "Vérifiez un JSON et voyez sa structure en chiffres : taille, profondeur, clés, objets, tableaux, chaînes, nombres, booléens, null. Clés en double signalées."
+sidebar_label: "Analyser du JSON"
+keywords:
+  - "analyze json"
+  - "json structure analyzer"
+  - "json profiler"
+  - "json statistics"
+  - "json type analyzer"
+  - "free json analyzer"
+last_update:
+  date: 2026-12-26
+  author: "L’équipe ZTools"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# Analyser du JSON
+
+Un analyseur JSON vous dit si un document est valide et de quoi il est fait, avant que vous n’écriviez du code qui en dépend. L’outil Analyser du JSON de ZTools vérifie le JSON pendant la saisie avec l’analyseur du navigateur. Pour un JSON valide, il montre la taille, le total des clés et des nœuds, la profondeur maximale et le nombre d’objets, de tableaux, de chaînes, de nombres, de booléens et de null, et il signale les clés qui apparaissent deux fois dans le même objet. Pour un JSON non valide, il montre l’erreur, son emplacement et des pistes pour la corriger. Il fonctionne dans votre navigateur.
+
+<ToolCTA href="https://ztools.zaions.com/analyze-json" toolName="Analyser du JSON" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"Pourquoi regarder les chiffres avant d’écrire du code ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Ils montrent tôt les surprises. Beaucoup de null : votre code doit composer avec des valeurs manquantes. Une grande profondeur : des boucles imbriquées ou de la récursion. Une clé en double : des données se perdent quelque part en amont.\"}},{\"@type\":\"Question\",\"name\":\"Comment la profondeur est-elle comptée ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Chaque objet ou tableau à l’intérieur d’un autre ajoute un niveau. {\\\"a\\\":1} a une profondeur de 1, {\\\"a\\\":{\\\"b\\\":[1]}} une profondeur de 3, et un nombre ou une chaîne seuls une profondeur de 0.\"}},{\"@type\":\"Question\",\"name\":\"Peut-il générer un JSON Schema ou des types TypeScript ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Non. ZTools a des outils distincts pour cela : JSON en TypeScript et le Générateur de JSON Schema. Vérifiez d’abord ici que l’échantillon est valide et n’a pas de clés en double.\"}},{\"@type\":\"Question\",\"name\":\"Donne-t-il le type de chaque clé ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Non. Il compte les types dans tout le document, pas par clé. Pour voir les valeurs sous une clé, lancez un chemin comme $..price dans l’Explorateur de chemins JSON.\"}},{\"@type\":\"Question\",\"name\":\"Fonctionne-t-il sur un énorme JSON ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Il n’y a pas de limite fixe, mais le texte entier est analysé de nouveau après chaque modification ; un fichier de plusieurs mégaoctets devient donc lent. Pour d’énormes données, collez une partie représentative, coupée de façon à rester un JSON valide.\"}}]}"}</script>
+</head>
+
+## Cas d’utilisation
+
+### Prendre la mesure d’une réponse d’API inconnue
+
+Vous intégrez l’API d’un nouveau fournisseur. Collez une réponse et voyez jusqu’où elle descend, combien de clés elle a et combien de valeurs sont null avant d’écrire le code qui la lit.
+
+### Trouver des clés en double
+
+Une clé écrite deux fois dans un objet n’est pas une erreur de syntaxe, et JavaScript ne garde que la dernière valeur sans rien dire. L’analyseur liste chaque répétition avec sa ligne et sa colonne.
+
+### Réparer un JSON qui ne s’analyse pas
+
+Une virgule finale, des guillemets simples, un commentaire, un crochet manquant : vous obtenez le message, la ligne et la colonne, la ligne elle-même avec un repère sous l’endroit, et des suggestions de correction.
+
+### Prévoir la capacité et estimer les tailles
+
+Vous devez savoir combien d’espace prendront un million de ces documents ? Collez-en un typique, lisez sa taille en octets et multipliez.
+
+## Comment ça marche
+
+1. <strong>Collez votre document JSON</strong> : Toute valeur JSON valide convient : un objet, un tableau ou une valeur seule. « Exemple » charge un petit document de configuration.
+2. <strong>Lisez le verdict</strong> : Un badge dit « JSON valide » ou « JSON non valide » pendant la saisie. Aucun bouton à presser.
+3. <strong>S’il n’est pas valide, allez à l’erreur</strong> : Le message de l’analyseur, la ligne, la colonne et la position, et un repère sous le caractère exact. En dessous, des suggestions comme retirer une virgule finale.
+4. <strong>S’il est valide, lisez les statistiques</strong> : Vue d’ensemble : taille, total des clés, total des nœuds, profondeur max. Répartition par type : objets, tableaux, chaînes, nombres, booléens, valeurs null. Les clés en double sont listées au-dessus.
+5. <strong>Copiez ou téléchargez</strong> : Copiez le JSON mis en forme ou minifié, ou téléchargez-le sous le nom validated.json. Les paramètres permettent de choisir 2 espaces, 4 espaces ou une tabulation, et de désactiver la recherche de doublons ou les statistiques.
+
+## Exemples
+
+<p><strong>Saisie :</strong> <bdi lang="en" dir="ltr" translate="no">{"{\"id\":7,\"tags\":[\"a\",\"b\"],\"ok\":true,\"x\":null}"}</bdi></p>
+
+<p><strong>Résultat :</strong> <bdi lang="en" dir="ltr" translate="no">{"Valid. 44 bytes, 4 keys, 7 nodes, depth 2. 1 object, 1 array, 2 strings, 1 number, 1 boolean, 1 null."}</bdi></p>
+
+---
+
+<p><strong>Saisie :</strong> <bdi lang="en" dir="ltr" translate="no">{"{\"id\":7,\"id\":8}"}</bdi></p>
+
+<p><strong>Résultat :</strong> <bdi lang="en" dir="ltr" translate="no">{"Valid, with a warning: \"id\" is repeated at line 1, column 9. Only the value 8 would be kept."}</bdi></p>
+
+---
+
+<p><strong>Saisie :</strong> <bdi lang="en" dir="ltr" translate="no">{"{\"a\":1,}"}</bdi></p>
+
+<p><strong>Résultat :</strong> <bdi lang="en" dir="ltr" translate="no">{"Invalid, line 1, column 8. Suggestion: remove the trailing comma before the closing }."}</bdi></p>
+
+## Questions fréquentes
+
+<details>
+<summary><strong>Pourquoi regarder les chiffres avant d’écrire du code ?</strong></summary>
+
+Ils montrent tôt les surprises. Beaucoup de null : votre code doit composer avec des valeurs manquantes. Une grande profondeur : des boucles imbriquées ou de la récursion. Une clé en double : des données se perdent quelque part en amont.
+
+</details>
+
+<details>
+<summary><strong>Comment la profondeur est-elle comptée ?</strong></summary>
+
+Chaque objet ou tableau à l’intérieur d’un autre ajoute un niveau. \{"a":1\} a une profondeur de 1, \{"a":\{"b":[1]\}\} une profondeur de 3, et un nombre ou une chaîne seuls une profondeur de 0.
+
+</details>
+
+<details>
+<summary><strong>Peut-il générer un JSON Schema ou des types TypeScript ?</strong></summary>
+
+Non. ZTools a des outils distincts pour cela : JSON en TypeScript et le Générateur de JSON Schema. Vérifiez d’abord ici que l’échantillon est valide et n’a pas de clés en double.
+
+</details>
+
+<details>
+<summary><strong>Donne-t-il le type de chaque clé ?</strong></summary>
+
+Non. Il compte les types dans tout le document, pas par clé. Pour voir les valeurs sous une clé, lancez un chemin comme $..price dans l’Explorateur de chemins JSON.
+
+</details>
+
+<details>
+<summary><strong>Fonctionne-t-il sur un énorme JSON ?</strong></summary>
+
+Il n’y a pas de limite fixe, mais le texte entier est analysé de nouveau après chaque modification ; un fichier de plusieurs mégaoctets devient donc lent. Pour d’énormes données, collez une partie représentative, coupée de façon à rester un JSON valide.
+
+</details>
+
+## Astuces
+
+- Si l’endroit marqué semble correct, regardez quelques caractères plus tôt ; l’analyseur ne remarque souvent une virgule ou un guillemet manquant qu’au caractère suivant.
+- Traitez une clé en double comme un bug de ce qui a produit le fichier, même si le JSON compte comme valide.
+- La copie réécrit les données analysées ; de deux clés en double, seule la dernière s’y trouve.
+- Comparez le nombre de clés et de nœuds de deux exports : des nombres différents veulent dire des données différentes, même si elles se ressemblent.
+
+## Essayer maintenant
+
+Ouvrez Analyser du JSON sur <strong>[https://ztools.zaions.com/fr/analyze-json](https://ztools.zaions.com/fr/analyze-json)</strong> pour utiliser l’outil.
+
+[Ouvrir l’outil ↗](https://ztools.zaions.com/fr/analyze-json)
+
+---
+
+<small>Dernière mise à jour : 2026-12-26 · Auteur : L’équipe ZTools · [Modifier cette page sur GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/fr/docusaurus-plugin-content-docs/current/tools/data/analyze-json.mdx)</small>

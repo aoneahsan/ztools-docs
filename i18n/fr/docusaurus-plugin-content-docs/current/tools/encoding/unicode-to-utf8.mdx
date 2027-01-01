@@ -1,0 +1,121 @@
+---
+id: unicode-to-utf8
+title: "Convertisseur Unicode en UTF-8 : du texte aux octets et retour"
+description: "Convertissez du texte Unicode en octets UTF-8 (😀 devient F0 9F 98 80) et des octets en texte, dans votre navigateur. Hex, décimal, octal ou binaire, à copier."
+sidebar_label: "Convertisseur Unicode en UTF-8"
+keywords:
+  - "unicode to utf-8 converter"
+  - "text to utf-8 bytes"
+  - "utf-8 encoder"
+  - "unicode hex bytes"
+  - "character encoding converter"
+last_update:
+  date: 2026-12-26
+  author: "L’équipe ZTools"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# Convertisseur Unicode en UTF-8
+
+Convertir de l’Unicode en UTF-8 change des caractères (😀 = U+1F600) en la suite d’octets qui les représente (F0 9F 98 80). UTF-8 est de largeur variable : les caractères ASCII (0x00-0x7F) tiennent sur 1 octet, les autres en prennent 2 à 4. Cela sert à manipuler des chaînes à bas niveau, à déboguer des erreurs d’encodage et à comprendre comment un texte devient des octets. Le Convertisseur Unicode en UTF-8 de ZTools prend le texte lui-même, pas une notation de point de code comme U+0041, et écrit ses octets en hex, décimal, octal ou binaire. Passez à « Décoder » pour ramener des octets au texte.
+
+<ToolCTA href="https://ztools.zaions.com/unicode-to-utf8" toolName="Convertisseur Unicode en UTF-8" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"Pourquoi é prend-il 2 octets et A un seul ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"UTF-8 est de largeur variable. L’ASCII (U+0000 à U+007F) tient sur 1 octet, par compatibilité. Au-delà, chaque point de code prend 2 à 4 octets. Cela économise de la place pour l’anglais et coûte plus pour les écritures non latines.\"}},{\"@type\":\"Question\",\"name\":\"Quelle différence avec l’encodage d’URL ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"L’encodage d’URL écrit un % devant chaque octet. Les octets UTF-8 C3 A9 deviennent donc %C3%A9 dans une URL. Même contenu, autre présentation. Cet outil donne les octets ; notre Encodeur/décodeur d’URL donne la forme URL.\"}},{\"@type\":\"Question\",\"name\":\"Gère-t-il les caractères combinants ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Oui, les accents combinants (par exemple é écrit e + accent aigu combinant U+0301) sont encodés comme des points de code à part, chacun avec sa propre suite UTF-8.\"}},{\"@type\":\"Question\",\"name\":\"Et la confidentialité ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Tout se fait dans le navigateur.\"}}]}"}</script>
+</head>
+
+## Cas d’utilisation
+
+### Déboguer un problème d’encodage
+
+Le code attend 4 octets UTF-8 pour un emoji et n’en reçoit que 2. Le convertisseur montre l’UTF-8 correct, pour comparer.
+
+### Construire un encodage d’URL en pourcentages
+
+😀 (U+1F600) → F0 9F 98 80. Placez un % devant chaque octet et vous avez la forme URL, %F0%9F%98%80. Notre Encodeur/décodeur d’URL le fait pour vous.
+
+### Placer du texte sous forme d’octets dans du code
+
+Il vous faut les octets dans un fichier source ? Choisissez le préfixe 0x, le séparateur virgule et le tableau C pour obtenir \{ 0x48, 0x69 \} à partir de « Hi ».
+
+### Enseigner l’encodage UTF-8
+
+Montrez comment chaque caractère devient des octets : les élèves voient la largeur variable (de 1 à 4 octets).
+
+## Comment ça marche
+
+1. <strong>Collez du texte</strong> : N’importe quels caractères : accents, chinois, arabe, emoji. Des codes comme U+1F600 ou \\u00e9 sont lus comme de simples lettres : collez donc le caractère lui-même.
+2. <strong>Encodez</strong> : Les octets apparaissent pendant la frappe : 1 pour l’ASCII, 2 jusqu’à U+07FF, 3 jusqu’à U+FFFF, 4 au-delà. Pour passer des octets au texte, choisissez « Décoder ».
+3. <strong>Réglez le format</strong> : Dans « Paramètres avancés » : base numérique, séparateur, préfixe 0x ou \\x, tableau et hex en majuscules. Copiez ou téléchargez ensuite le résultat.
+
+## Exemples
+
+<p><strong>Saisie :</strong> <bdi lang="en" dir="ltr" translate="no">{"A (U+0041)"}</bdi></p>
+
+<p><strong>Résultat :</strong> <bdi lang="en" dir="ltr" translate="no">{"1 byte: 41. ASCII range."}</bdi></p>
+
+---
+
+<p><strong>Saisie :</strong> <bdi lang="en" dir="ltr" translate="no">{"é (U+00E9)"}</bdi></p>
+
+<p><strong>Résultat :</strong> <bdi lang="en" dir="ltr" translate="no">{"2 bytes: C3 A9."}</bdi></p>
+
+---
+
+<p><strong>Saisie :</strong> <bdi lang="en" dir="ltr" translate="no">{"€ (U+20AC)"}</bdi></p>
+
+<p><strong>Résultat :</strong> <bdi lang="en" dir="ltr" translate="no">{"3 bytes: E2 82 AC."}</bdi></p>
+
+---
+
+<p><strong>Saisie :</strong> <bdi lang="en" dir="ltr" translate="no">{"😀 (U+1F600)"}</bdi></p>
+
+<p><strong>Résultat :</strong> <bdi lang="en" dir="ltr" translate="no">{"4 bytes: F0 9F 98 80."}</bdi></p>
+
+## Questions fréquentes
+
+<details>
+<summary><strong>Pourquoi é prend-il 2 octets et A un seul ?</strong></summary>
+
+UTF-8 est de largeur variable. L’ASCII (U+0000 à U+007F) tient sur 1 octet, par compatibilité. Au-delà, chaque point de code prend 2 à 4 octets. Cela économise de la place pour l’anglais et coûte plus pour les écritures non latines.
+
+</details>
+
+<details>
+<summary><strong>Quelle différence avec l’encodage d’URL ?</strong></summary>
+
+L’encodage d’URL écrit un % devant chaque octet. Les octets UTF-8 C3 A9 deviennent donc %C3%A9 dans une URL. Même contenu, autre présentation. Cet outil donne les octets ; notre Encodeur/décodeur d’URL donne la forme URL.
+
+</details>
+
+<details>
+<summary><strong>Gère-t-il les caractères combinants ?</strong></summary>
+
+Oui, les accents combinants (par exemple é écrit e + accent aigu combinant U+0301) sont encodés comme des points de code à part, chacun avec sa propre suite UTF-8.
+
+</details>
+
+<details>
+<summary><strong>Et la confidentialité ?</strong></summary>
+
+Tout se fait dans le navigateur.
+
+</details>
+
+## Astuces
+
+- Pour encoder une URL, convertissez d’abord en octets UTF-8, puis échappez avec des %. N’encodez pas directement les points de code.
+- Pour un fichier binaire, écrivez directement la suite d’octets. Ne passez pas par des types chaîne qui pourraient la réencoder.
+- Comptez 4 octets pour la plupart des emoji : ils sont au-delà de U+FFFF. Certains en prennent plus : un drapeau est fait de deux points de code, donc 8 octets. Quelques anciens, comme ☺ (U+263A), en prennent 3.
+
+## Essayer maintenant
+
+Ouvrez Convertisseur Unicode en UTF-8 sur <strong>[https://ztools.zaions.com/fr/unicode-to-utf8](https://ztools.zaions.com/fr/unicode-to-utf8)</strong> pour utiliser l’outil.
+
+[Ouvrir l’outil ↗](https://ztools.zaions.com/fr/unicode-to-utf8)
+
+---
+
+<small>Dernière mise à jour : 2026-12-26 · Auteur : L’équipe ZTools · [Modifier cette page sur GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/fr/docusaurus-plugin-content-docs/current/tools/encoding/unicode-to-utf8.mdx)</small>

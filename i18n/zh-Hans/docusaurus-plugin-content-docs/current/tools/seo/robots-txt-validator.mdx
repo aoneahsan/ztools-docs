@@ -1,0 +1,128 @@
+---
+id: robots-txt-validator
+title: "robots.txt 验证：检查语法并测试 URL"
+description: "验证 robots.txt 语法，测试特定 URL 对各个 user-agent 是否允许，并发现灾难性的错误（Disallow: /）。免费，在浏览器中运行。上线前先测试。"
+sidebar_label: "Robots.txt 验证"
+keywords:
+  - "robots.txt validator"
+  - "robots txt checker"
+  - "robots.txt tester"
+  - "crawl rules tester"
+  - "ai bot access tester"
+  - "gptbot robots"
+  - "free robots.txt tool"
+last_update:
+  date: 2026-12-27
+  author: "ZTools 团队"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# Robots.txt 验证
+
+robots.txt 验证工具解析 robots.txt 文件，报告语法错误，然后让你用规则测试 URL，看某个 user-agent（Googlebot、Bingbot、GPTBot、ClaudeBot、PerplexityBot）能不能抓取。ZTools Robots.txt 验证会标出拼错的指令（并建议正确写法）、缺少的冒号、写在任何 User-agent 之前的规则、开头没有斜杠的路径，以及相对的 Sitemap 地址；如果从预发布环境带来的 `Disallow: /` 屏蔽了所有爬虫，也会警告。URL 测试则能看出语法有效的文件仍可能造成的损害，例如屏蔽了 CSS 或 JS，或把你希望引用你的 AI 爬虫挡在门外。
+
+<ToolCTA href="https://ztools.zaions.com/robots-txt-validator" toolName="Robots.txt 验证" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"robots.txt 和 meta robots 有什么区别？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"robots.txt 阻止抓取（爬虫不读取该 URL）。meta robots 的 noindex 阻止索引（爬虫读取，但不加入索引）。完全不想被抓取的路径用 robots.txt；希望被抓取但不被索引的页面用 meta noindex。不要两者并用，因为读不到页面的爬虫永远看不到 noindex。\"}},{\"@type\":\"Question\",\"name\":\"应该屏蔽 GPTBot 和 ClaudeBot 之类的 AI 爬虫吗？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"需要权衡。训练和搜索往往是不同的爬虫：屏蔽 GPTBot 可以让你的页面不进入 OpenAI 的训练，而 OAI-SearchBot 决定 ChatGPT 搜索能否显示它们。请阅读各公司的爬虫说明页面，逐个决定，再在这里测试每个名称。\"}},{\"@type\":\"Question\",\"name\":\"robots.txt 能保护敏感数据吗？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"不能。它是礼貌的请求，不是安全机制。任何人（包括不怀好意的人）都能读取 robots.txt，得知你想隐藏的 URL。必须保密的内容，请设置登录。\"}},{\"@type\":\"Question\",\"name\":\"Google 怎样处理不同 user-agent 之间互相冲突的规则？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"最具体的 user-agent 块优先。如果 User-agent: Googlebot 有规则，Googlebot 就完全忽略 User-agent: *。请分别测试每个爬虫，以为规则会继承，是 robots.txt 最常见的 bug。\"}},{\"@type\":\"Question\",\"name\":\"为什么我的 Sitemap: 指令被忽略？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"常见原因：地址是相对的（必须是绝对地址），所指的文件无法载入，或 robots.txt 本身无法访问。验证工具能发现第一种；另外两种请在浏览器中打开两个地址检查。\"}},{\"@type\":\"Question\",\"name\":\"可以有多个 Sitemap: 指令吗？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"可以，每个单独一行。适合拆分的 sitemap（例如博客、产品、文档各有一份）。\"}}]}"}</script>
+</head>
+
+## 适用场景
+
+### robots.txt 上线前的检查
+
+部署 robots.txt 更改之前，粘贴新内容，用 Googlebot 测试最重要的 URL。在 Google 看到之前，就能发现“忘了删掉预发布环境的 Disallow”这种错误。
+
+### 确认 AI 爬虫能访问你的内容
+
+用 GPTBot、PerplexityBot、ClaudeBot 或你输入的任何名称测试你的 URL。例如，OpenAI 用 OAI-SearchBot 做 ChatGPT 搜索，用 GPTBot 做训练，所以屏蔽其中一个并不等于屏蔽另一个。
+
+### 排查 URL 为什么没有被抓取
+
+Search Console 说页面被屏蔽，或搜索结果没有了描述？粘贴你的 robots.txt，测试那个确切的 URL。原因往往是 Disallow 规则过宽（`Disallow: /pdf/` 会屏蔽 `/pdf/important-doc`）。
+
+### 分析竞争对手的爬虫策略
+
+竞争对手的 robots.txt 会透露他们隐藏了哪些路径（后台、站内搜索），屏蔽哪些 AI 爬虫，又允许哪些。对内容策略很有参考价值。
+
+## 工作原理
+
+1. <strong>粘贴你的 robots.txt</strong>：在你的域名下打开 `/robots.txt`，把文字复制到输入框。工具不会替你抓取。“载入示例”会显示一个带拼写错误的文件。
+2. <strong>立即验证语法</strong>：每一行都会检查：有没有冒号、指令是否认识、路径是否合理、Crawl-delay 是不是数字、Sitemap 是不是绝对地址。问题按错误、警告或信息列出，并附行号。
+3. <strong>用规则测试 URL</strong>：输入 URL 或路径，选择 user-agent。工具采用匹配最长的规则，长度相同时以 Allow 为准，显示“禁止”或“允许”，以及起决定作用的规则。
+4. <strong>换成 AI 爬虫</strong>：快捷按钮可填入 *、Googlebot、Bingbot、GPTBot、ClaudeBot 和 PerplexityBot。其他爬虫请直接输入名称，例如 OAI-SearchBot 或 Google-Extended。
+5. <strong>查看解析出的组并保存报告</strong>：以爬虫的方式查看每个 user-agent 组及其 Allow 和 Disallow 路径，然后复制报告，或下载为文本文件。
+
+## 示例
+
+<p><strong>输入：</strong> <bdi lang="en" dir="ltr" translate="no">{"User-agent: *\\nDisallow: /admin\\nSitemap: https://example.com/sitemap.xml"}</bdi></p>
+
+<p><strong>输出：</strong> <bdi lang="en" dir="ltr" translate="no">{"Valid, no issues found. Test /admin as GPTBot: BLOCKED (Disallow: /admin). Test /blog as GPTBot: ALLOWED."}</bdi></p>
+
+---
+
+<p><strong>输入：</strong> <bdi lang="en" dir="ltr" translate="no">{"User-agent: *\\nDisallow: /"}</bdi></p>
+
+<p><strong>输出：</strong> <bdi lang="en" dir="ltr" translate="no">{"Two warnings: every bot is blocked from the whole site, and no Sitemap directive found. In the URL test, every path you try is BLOCKED by `Disallow: /`."}</bdi></p>
+
+## 常见问题
+
+<details>
+<summary><strong>robots.txt 和 meta robots 有什么区别？</strong></summary>
+
+robots.txt 阻止抓取（爬虫不读取该 URL）。meta robots 的 `noindex` 阻止索引（爬虫读取，但不加入索引）。完全不想被抓取的路径用 robots.txt；希望被抓取但不被索引的页面用 meta noindex。不要两者并用，因为读不到页面的爬虫永远看不到 noindex。
+
+</details>
+
+<details>
+<summary><strong>应该屏蔽 GPTBot 和 ClaudeBot 之类的 AI 爬虫吗？</strong></summary>
+
+需要权衡。训练和搜索往往是不同的爬虫：屏蔽 GPTBot 可以让你的页面不进入 OpenAI 的训练，而 OAI-SearchBot 决定 ChatGPT 搜索能否显示它们。请阅读各公司的爬虫说明页面，逐个决定，再在这里测试每个名称。
+
+</details>
+
+<details>
+<summary><strong>robots.txt 能保护敏感数据吗？</strong></summary>
+
+不能。它是礼貌的请求，不是安全机制。任何人（包括不怀好意的人）都能读取 robots.txt，得知你想隐藏的 URL。必须保密的内容，请设置登录。
+
+</details>
+
+<details>
+<summary><strong>Google 怎样处理不同 user-agent 之间互相冲突的规则？</strong></summary>
+
+最具体的 user-agent 块优先。如果 `User-agent: Googlebot` 有规则，Googlebot 就完全忽略 `User-agent: *`。请分别测试每个爬虫，以为规则会继承，是 robots.txt 最常见的 bug。
+
+</details>
+
+<details>
+<summary><strong>为什么我的 Sitemap: 指令被忽略？</strong></summary>
+
+常见原因：地址是相对的（必须是绝对地址），所指的文件无法载入，或 robots.txt 本身无法访问。验证工具能发现第一种；另外两种请在浏览器中打开两个地址检查。
+
+</details>
+
+<details>
+<summary><strong>可以有多个 Sitemap: 指令吗？</strong></summary>
+
+可以，每个单独一行。适合拆分的 sitemap（例如博客、产品、文档各有一份）。
+
+</details>
+
+## 技巧
+
+- 以各个 AI 爬虫的身份测试重要页面；一条陈旧的“屏蔽所有爬虫”规则，可能让网站无意中屏蔽了 GPTBot。
+- 在 robots.txt 中始终包含使用绝对地址的 Sitemap: 一行。
+- 绝不要屏蔽 CSS 或 JS 文件，Google 需要它们才能正确渲染和排名你的页面。
+- 每次部署 robots.txt 后都重新验证，灾难往往发生在没人重新测试的时候。
+
+## 立即试用
+
+前往 <strong>[https://ztools.zaions.com/zh-Hans/robots-txt-validator](https://ztools.zaions.com/zh-Hans/robots-txt-validator)</strong> 打开并使用“Robots.txt 验证”。
+
+[打开工具 ↗](https://ztools.zaions.com/zh-Hans/robots-txt-validator)
+
+---
+
+<small>最近更新：2026-12-27 · 作者：ZTools 团队 · [在 GitHub 上编辑此页](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/zh-Hans/docusaurus-plugin-content-docs/current/tools/seo/robots-txt-validator.mdx)</small>

@@ -1,0 +1,134 @@
+---
+id: email-extractor
+title: "Extrator de e-mails — tire endereços de e-mail de um texto"
+description: "Extraia todos os e-mails de um texto colado, de HTML ou de um arquivo de texto. Passa para minúsculas, tira duplicatas e confere o formato. Copie a lista ou salve em CSV."
+sidebar_label: "Extrator de e-mails"
+keywords:
+  - "email extractor"
+  - "extract emails from text"
+  - "email scraper"
+  - "free email extractor"
+  - "pull emails from text"
+  - "email harvester"
+last_update:
+  date: 2026-12-26
+  author: "Equipe do ZTools"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# Extrator de e-mails
+
+Um extrator de e-mails percorre um bloco de texto (um documento, o HTML de uma página, um log, uma lista de contatos) e separa todos os endereços válidos que encontra. Eles saem sem duplicatas e padronizados, prontos para uma mala direta, a importação em um CRM ou um backup de contatos. O Extrator de e-mails do ZTools roda inteiro no navegador. Ele procura o padrão usual nome@domínio.tld, tira duplicatas sem diferenciar maiúsculas de minúsculas e descarta os candidatos com formato inválido. Você copia a lista limpa ou baixa em CSV, JSON ou texto simples, sem nenhum envio.
+
+<ToolCTA href="https://ztools.zaions.com/email-extractor" toolName="Extrator de e-mails" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"Quão precisa é a regex?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Ela acha as formas comuns, inclusive com +tag e subdomínios. Formas raras (parte local entre aspas, domínio em endereço IP, endereços com acentos ou letras não latinas) podem escapar. A gramática completa da RFC 5322 é complexa; este padrão cobre os casos realistas.\"}},{\"@type\":\"Question\",\"name\":\"Ele acha e-mails disfarçados (foo [at] bar [dot] com)?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Não. Ele só reconhece endereços de verdade, com @ e ponto. Antes, troque [at] por @ e [dot] por . em um editor de texto e cole o resultado.\"}},{\"@type\":\"Question\",\"name\":\"O texto é enviado?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Não, tudo acontece no seu dispositivo. O texto colado nunca sai do navegador. A privacidade faz parte do projeto.\"}},{\"@type\":\"Question\",\"name\":\"Posso usar isto para mandar e-mail a quem não me conhece?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Tecnicamente, sim; legalmente, depende. CAN-SPAM (EUA), CASL (Canadá), GDPR (UE), PIPEDA e outras leis impõem regras de consentimento. Extrair e-mails ≠ ter consentimento para escrever. Verifique o que a lei permite na sua jurisdição.\"}},{\"@type\":\"Question\",\"name\":\"Posso filtrar a lista?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Sim. Nas configurações avançadas, você pode manter só certos domínios, excluir domínios descartáveis comuns e excluir endereços de função, como info@ e support@. A frase em volta do endereço não é salva.\"}},{\"@type\":\"Question\",\"name\":\"Por que alguns e-mails ficam de fora?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Sem terminação de domínio (“foo@bar”) não há correspondência, e a validação de formato tira endereços com pontos duplicados ou fora do lugar. Desative “Validar formato” se precisar de uma busca mais folgada.\"}}]}"}</script>
+</head>
+
+## Casos de uso
+
+### Contato com participantes de um evento
+
+Cole a lista pública de participantes (em geral um bloco longo e misturado) e o extrator tira todos os e-mails. Use só com consentimento explícito e conforme as leis de opt-in aplicáveis (CAN-SPAM, GDPR).
+
+### Limpeza de dados de CRM
+
+Uma exportação antiga com e-mails enterrados nos campos de observações. O extrator reúne tudo em uma só lista para importar de novo ou comparar com os registros atuais.
+
+### Backup de contatos pessoais
+
+Uma conversa encaminhada tem 30 respostas. O extrator tira o endereço de cada remetente e ajuda a refazer a lista de contatos depois de perder o celular ou a agenda.
+
+### Extrair de uma página baixada
+
+Uma página HTML salva, com texto e marcação misturados. O extrator lê o HTML e acha os e-mails, estejam em mailto: ou em texto simples.
+
+## Como funciona
+
+1. <strong>Cole o texto de origem</strong> — Texto simples, HTML, JSON e logs, colados ou carregados de um arquivo de até 15 MB. Conteúdo misturado não é problema: o padrão acha os e-mails, seja qual for a marcação em volta.
+2. <strong>O padrão é aplicado</strong> — O padrão é parte local + @ + domínio.tld. Endereços com +tag, pontos, hífens e subdomínios são reconhecidos.
+3. <strong>Valide o formato</strong> — “Validar formato” já vem ativado. Ele descarta endereços com dois pontos seguidos ou com ponto no começo ou no fim do nome. Um texto sem terminação de domínio nem chega a ser encontrado.
+4. <strong>Tire as duplicatas</strong> — A comparação não diferencia maiúsculas de minúsculas (Email@Example.com = email@example.com), e a lista sai em minúsculas, a menos que você ative “Diferenciar maiúsculas de minúsculas”.
+5. <strong>Exporte</strong> — Copie tudo ou baixe em CSV (e-mail, parte local, domínio, TLD), JSON ou texto simples (um por linha). Também dá para obter só os domínios ou só as partes locais.
+
+## Exemplos
+
+<p><strong>Entrada:</strong> <bdi lang="en" dir="ltr" translate="no">{"\"Contact alice@example.com or bob@test.org for details\""}</bdi></p>
+
+<p><strong>Saída:</strong> <bdi lang="en" dir="ltr" translate="no">{"alice@example.com, bob@test.org"}</bdi></p>
+
+---
+
+<p><strong>Entrada:</strong> <bdi lang="en" dir="ltr" translate="no">{"HTML: <a href=\"mailto:hi@site.com\">hi</a>; text: \"fallback: hi@site.com\""}</bdi></p>
+
+<p><strong>Saída:</strong> <bdi lang="en" dir="ltr" translate="no">{"hi@site.com (deduplicated)"}</bdi></p>
+
+---
+
+<p><strong>Entrada:</strong> <bdi lang="en" dir="ltr" translate="no">{"Long thread with 50 emails (some duplicate)"}</bdi></p>
+
+<p><strong>Saída:</strong> <bdi lang="en" dir="ltr" translate="no">{"~30 unique emails after dedupe"}</bdi></p>
+
+## Perguntas frequentes
+
+<details>
+<summary><strong>Quão precisa é a regex?</strong></summary>
+
+Ela acha as formas comuns, inclusive com +tag e subdomínios. Formas raras (parte local entre aspas, domínio em endereço IP, endereços com acentos ou letras não latinas) podem escapar. A gramática completa da RFC 5322 é complexa; este padrão cobre os casos realistas.
+
+</details>
+
+<details>
+<summary><strong>Ele acha e-mails disfarçados (foo [at] bar [dot] com)?</strong></summary>
+
+Não. Ele só reconhece endereços de verdade, com @ e ponto. Antes, troque [at] por @ e [dot] por . em um editor de texto e cole o resultado.
+
+</details>
+
+<details>
+<summary><strong>O texto é enviado?</strong></summary>
+
+Não, tudo acontece no seu dispositivo. O texto colado nunca sai do navegador. A privacidade faz parte do projeto.
+
+</details>
+
+<details>
+<summary><strong>Posso usar isto para mandar e-mail a quem não me conhece?</strong></summary>
+
+Tecnicamente, sim; legalmente, depende. CAN-SPAM (EUA), CASL (Canadá), GDPR (UE), PIPEDA e outras leis impõem regras de consentimento. Extrair e-mails ≠ ter consentimento para escrever. Verifique o que a lei permite na sua jurisdição.
+
+</details>
+
+<details>
+<summary><strong>Posso filtrar a lista?</strong></summary>
+
+Sim. Nas configurações avançadas, você pode manter só certos domínios, excluir domínios descartáveis comuns e excluir endereços de função, como info@ e support@. A frase em volta do endereço não é salva.
+
+</details>
+
+<details>
+<summary><strong>Por que alguns e-mails ficam de fora?</strong></summary>
+
+Sem terminação de domínio (“foo@bar”) não há correspondência, e a validação de formato tira endereços com pontos duplicados ou fora do lugar. Desative “Validar formato” se precisar de uma busca mais folgada.
+
+</details>
+
+## Dicas
+
+- Verifique antes de enviar: e-mails extraídos podem ser antigos, de função (info@, support@) ou de quem cancelou a inscrição.
+- Para mala direta, sempre passe a lista extraída por filtros de opt-in e de supressão antes de enviar.
+- Ative “Excluir de função” quando quiser pessoas, e não caixas compartilhadas como info@ ou support@.
+- Use o filtro de domínio para ficar com um só quando precisar dos contatos de uma única empresa.
+- Respeite GDPR / CAN-SPAM / CASL: extrair é só coletar dados, não é ter consentimento.
+
+## Testar agora
+
+Abra Extrator de e-mails em <strong>[https://ztools.zaions.com/pt-BR/email-extractor](https://ztools.zaions.com/pt-BR/email-extractor)</strong> para usar a ferramenta.
+
+[Abrir a ferramenta ↗](https://ztools.zaions.com/pt-BR/email-extractor)
+
+---
+
+<small>Última atualização: 2026-12-26 · Autoria: Equipe do ZTools · [Editar esta página no GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/pt-BR/docusaurus-plugin-content-docs/current/tools/extractor/email-extractor.mdx)</small>

@@ -1,0 +1,126 @@
+---
+id: unix-timestamp
+title: "Convertisseur de timestamps Unix : de l’epoch à la date et retour"
+description: "Convertissez des timestamps Unix en dates lisibles et inversement. Distingue secondes et millisecondes ; affiche heure locale, UTC, ISO 8601 et temps relatif."
+sidebar_label: "Convertisseur de timestamps Unix"
+keywords:
+  - "unix timestamp converter"
+  - "epoch converter"
+  - "unix time"
+  - "epoch to date"
+  - "date to epoch"
+  - "iso 8601"
+  - "free epoch converter"
+last_update:
+  date: 2026-12-27
+  author: "L’équipe ZTools"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# Convertisseur de timestamps Unix
+
+Un convertisseur de timestamps Unix passe de l’epoch Unix (le nombre entier de secondes depuis le 1970-01-01 00:00 UTC) aux dates et heures lisibles, et inversement, en secondes ou en millisecondes (la convention de JavaScript). Le Convertisseur de timestamps Unix de ZTools affiche côte à côte l’heure UTC et l’heure locale, déduit du nombre de chiffres si vous avez collé des secondes, des millisecondes, des microsecondes ou des nanosecondes, accepte les valeurs négatives pour les dates antérieures à 1970, et ajoute la forme ISO 8601 et le temps relatif (« il y a 3 heures », « dans 2 jours »). En haut, une horloge en direct indique l’heure Unix actuelle.
+
+<ToolCTA href="https://ztools.zaions.com/unix-timestamp" toolName="Convertisseur de timestamps Unix" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"Qu’est-ce que l’« heure Unix » ou l’« epoch » ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"L’heure Unix est le nombre de secondes écoulées depuis le 1970-01-01 00:00:00 UTC, sans compter les secondes intercalaires. C’est le timestamp machine standard d’Unix, de Linux, de macOS et de la plupart des systèmes serveurs. L’« epoch » (l’époque Unix) est ce point de départ de 1970.\"}},{\"@type\":\"Question\",\"name\":\"Pourquoi certains timestamps ont-ils 10 chiffres et d’autres 13 ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"10 chiffres = secondes (convention Unix, celle de la plupart des langages). 13 chiffres = millisecondes (convention de Date.now() en JavaScript). 16 chiffres = microsecondes (time.time_ns() / 1000 en Python). 19 chiffres = nanosecondes. Le convertisseur les distingue tout seul ; pour les deux derniers, il affiche la date à la milliseconde.\"}},{\"@type\":\"Question\",\"name\":\"Qu’est-ce que le « problème de l’an 2038 » ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Un entier signé de 32 bits plafonne à 2 147 483 647 secondes, soit le 2038-01-19. Les anciens systèmes qui stockent l’heure Unix sur 32 bits déborderont alors. La plupart des systèmes modernes utilisent des entiers de 64 bits, qui ne déborderont pas avant ~292 milliards d’années.\"}},{\"@type\":\"Question\",\"name\":\"L’heure Unix compte-t-elle les secondes intercalaires ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Non. Chaque jour Unix a exactement 86 400 secondes ; une seconde intercalaire n’a donc pas de numéro à elle. L’heure Unix n’est pas un décompte parfait des secondes SI : elle est en retard du nombre de secondes intercalaires ajoutées depuis 1972. Pour la plupart des applications, cela n’a pas d’importance.\"}},{\"@type\":\"Question\",\"name\":\"Comment convertir dans d’autres fuseaux horaires ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"L’heure Unix est toujours en UTC, par définition. Le convertisseur affiche toujours votre heure locale et l’UTC. Dans les paramètres avancés, vous pouvez ajouter un fuseau parmi 12 autres, comme Los Angeles, Londres, Karachi ou Tokyo ; les sélecteurs de date utilisent alors aussi ce fuseau.\"}}]}"}</script>
+</head>
+
+## Cas d’utilisation
+
+### Déboguer des réponses d’API avec des timestamps epoch
+
+L’API renvoie « createdAt: 1715000000 ». Convertissez en « 2024-05-06 12:53:20 UTC », que vous pouvez comparer avec vos journaux.
+
+### Lire les entrées d’un journal de base de données
+
+La base de données enregistre les timestamps en epoch Unix pour rester portable. Convertissez l’entrée voulue en heure locale quand vous enquêtez sur un incident.
+
+### Régler des tâches cron et des événements planifiés
+
+« Quel est l’epoch de lundi prochain à 9 h UTC ? » Réglez le fuseau horaire sur UTC dans les paramètres avancés, choisissez la date et l’heure, puis copiez la valeur en secondes.
+
+### Vérifier l’expiration d’un jeton
+
+Les jetons JWT et OAuth donnent souvent leur expiration en epoch Unix. Collez la valeur « exp » : si la ligne Relatif indique « il y a », le jeton a expiré.
+
+## Comment ça marche
+
+1. <strong>Choisissez le sens de la conversion</strong> : Epoch → date, ou date → epoch. Chaque sens a son propre cadre sur la page, et les deux fonctionnent en même temps.
+2. <strong>Saisissez le timestamp ou la date</strong> : Pour un epoch : un nombre entier de 12 chiffres au plus est lu en secondes, 13 ou 14 en millisecondes, 15 à 17 en microsecondes, et au-delà en nanosecondes. Si la déduction est fausse, fixez l’unité dans les paramètres avancés. Pour une date : utilisez les sélecteurs de date et d’heure, ou pressez « Maintenant ».
+3. <strong>Lisez l’heure UTC et l’heure locale</strong> : L’une au-dessus de l’autre. UTC pour les timestamps de serveur et le stockage en base ; l’heure locale pour savoir ce que cela donne chez vous.
+4. <strong>Utilisez les autres lignes</strong> : ISO 8601, secondes, millisecondes et temps relatif ont chacun un bouton Copier. Dans les paramètres avancés, vous pouvez ajouter un second fuseau horaire ou votre propre format de sortie, comme YYYY/MM/DD hh:mm A.
+
+## Exemples
+
+<p><strong>Saisie :</strong> <bdi lang="en" dir="ltr" translate="no">{"1714900000 (seconds)"}</bdi></p>
+
+<p><strong>Résultat :</strong> <bdi lang="en" dir="ltr" translate="no">{"2024-05-05 09:06:40 UTC | Sun, May 5, 2024 · 5:06:40 AM (local time in New York)"}</bdi></p>
+
+---
+
+<p><strong>Saisie :</strong> <bdi lang="en" dir="ltr" translate="no">{"2026-05-05, 00:00:00, timezone set to UTC"}</bdi></p>
+
+<p><strong>Résultat :</strong> <bdi lang="en" dir="ltr" translate="no">{"1777939200 (seconds since epoch)"}</bdi></p>
+
+---
+
+<p><strong>Saisie :</strong> <bdi lang="en" dir="ltr" translate="no">{"0 (epoch)"}</bdi></p>
+
+<p><strong>Résultat :</strong> <bdi lang="en" dir="ltr" translate="no">{"1970-01-01 00:00:00 UTC — the start of Unix time, also called \"the epoch\"."}</bdi></p>
+
+## Questions fréquentes
+
+<details>
+<summary><strong>Qu’est-ce que l’« heure Unix » ou l’« epoch » ?</strong></summary>
+
+L’heure Unix est le nombre de secondes écoulées depuis le 1970-01-01 00:00:00 UTC, sans compter les secondes intercalaires. C’est le timestamp machine standard d’Unix, de Linux, de macOS et de la plupart des systèmes serveurs. L’« epoch » (l’époque Unix) est ce point de départ de 1970.
+
+</details>
+
+<details>
+<summary><strong>Pourquoi certains timestamps ont-ils 10 chiffres et d’autres 13 ?</strong></summary>
+
+10 chiffres = secondes (convention Unix, celle de la plupart des langages). 13 chiffres = millisecondes (convention de Date.now() en JavaScript). 16 chiffres = microsecondes (time.time_ns() / 1000 en Python). 19 chiffres = nanosecondes. Le convertisseur les distingue tout seul ; pour les deux derniers, il affiche la date à la milliseconde.
+
+</details>
+
+<details>
+<summary><strong>Qu’est-ce que le « problème de l’an 2038 » ?</strong></summary>
+
+Un entier signé de 32 bits plafonne à 2 147 483 647 secondes, soit le 2038-01-19. Les anciens systèmes qui stockent l’heure Unix sur 32 bits déborderont alors. La plupart des systèmes modernes utilisent des entiers de 64 bits, qui ne déborderont pas avant ~292 milliards d’années.
+
+</details>
+
+<details>
+<summary><strong>L’heure Unix compte-t-elle les secondes intercalaires ?</strong></summary>
+
+Non. Chaque jour Unix a exactement 86 400 secondes ; une seconde intercalaire n’a donc pas de numéro à elle. L’heure Unix n’est pas un décompte parfait des secondes SI : elle est en retard du nombre de secondes intercalaires ajoutées depuis 1972. Pour la plupart des applications, cela n’a pas d’importance.
+
+</details>
+
+<details>
+<summary><strong>Comment convertir dans d’autres fuseaux horaires ?</strong></summary>
+
+L’heure Unix est toujours en UTC, par définition. Le convertisseur affiche toujours votre heure locale et l’UTC. Dans les paramètres avancés, vous pouvez ajouter un fuseau parmi 12 autres, comme Los Angeles, Londres, Karachi ou Tokyo ; les sélecteurs de date utilisent alors aussi ce fuseau.
+
+</details>
+
+## Astuces
+
+- Stockez et échangez toujours l’heure Unix en UTC ; ne passez à l’heure locale qu’à l’affichage.
+- En base de données, préférez l’epoch Unix (ou ISO 8601) aux dates écrites selon les usages d’un pays.
+- Beaucoup d’API renvoient des millisecondes (convention de JavaScript) ; divisez par 1000 si votre bibliothèque attend des secondes.
+- Pour un affichage lisible, ISO 8601 (« 2026-05-05T12:34:56Z ») est le format que tout le monde sait lire.
+
+## Essayer maintenant
+
+Ouvrez Convertisseur de timestamps Unix sur <strong>[https://ztools.zaions.com/fr/unix-timestamp](https://ztools.zaions.com/fr/unix-timestamp)</strong> pour utiliser l’outil.
+
+[Ouvrir l’outil ↗](https://ztools.zaions.com/fr/unix-timestamp)
+
+---
+
+<small>Dernière mise à jour : 2026-12-27 · Auteur : L’équipe ZTools · [Modifier cette page sur GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/fr/docusaurus-plugin-content-docs/current/tools/conversion/unix-timestamp.mdx)</small>

@@ -1,7 +1,7 @@
 ---
 id: dns-lookup-tool
 title: "DNS Lookup — Query A, AAAA, MX, TXT, NS, CNAME Records"
-description: "Look up DNS records for any domain — A, AAAA, MX, TXT, NS, CNAME, SOA. See TTLs and authoritative responses. Check a change before you blame it."
+description: "Look up DNS records for any domain — A, AAAA, MX, TXT, NS, CNAME, SOA. See each record's TTL, and compare the answers of Google and Cloudflare."
 sidebar_label: "DNS Lookup Tool"
 keywords:
   - "dns lookup"
@@ -14,15 +14,15 @@ keywords:
   - "dns propagation check"
   - "free dns tool"
 last_update:
-  date: 2026-05-05
-  author: The ZTools team
+  date: 2026-12-26
+  author: "The ZTools team"
 ---
 
 import ToolCTA from '@site/src/components/ToolCTA';
 
 # DNS Lookup Tool
 
-A DNS lookup tool queries the global Domain Name System for records associated with a given domain — A (IPv4 address), AAAA (IPv6 address), MX (mail exchanger), TXT (arbitrary text records like SPF/DKIM), NS (name servers), CNAME (canonical name aliases), and SOA (start of authority). The ZTools DNS Lookup tool uses Google's public DNS-over-HTTPS resolver (dns.google) to return authoritative answers with TTL values, so you can debug DNS propagation, verify SPF/DKIM email-auth setup, audit name-server delegation, or check whether a domain points where you think it does.
+A DNS lookup tool queries the global Domain Name System for records associated with a given domain — A (IPv4 address), AAAA (IPv6 address), MX (mail exchanger), TXT (arbitrary text records like SPF/DKIM), NS (name servers), CNAME (canonical name aliases), and SOA (start of authority). The ZTools DNS Lookup tool asks a public DNS-over-HTTPS resolver, Google or Cloudflare, and shows each record with its TTL, so you can follow a DNS change, verify SPF/DKIM email-auth setup, audit name-server delegation, or check whether a domain points where you think it does.
 
 <ToolCTA href="https://ztools.zaions.com/tools/dns-lookup-tool" toolName="DNS Lookup Tool" kind="browser" />
 
@@ -38,77 +38,77 @@ Look up TXT records for your sending domain to see your SPF policy ("v=spf1 ..."
 
 ### Auditing name-server delegation after a registrar change
 
-When migrating between registrars or DNS providers, the NS records must be updated at both the registrar and the parent zone. Use the tool to confirm the live NS records match your new provider before disabling the old one.
+When migrating between registrars or DNS providers, the NS records must be changed at the registrar, which passes them to the parent zone. Use the tool to confirm the live NS records match your new provider before disabling the old one.
 
 ### Confirming DNS propagation after a record change
 
-After updating an A record, run a lookup every few minutes to watch the change propagate. The TTL value tells you the longest a stale cached response could persist.
+After updating an A record, run a lookup every few minutes to see when the new value arrives. The TTL shows how many more seconds the resolver may keep its saved answer. Switch between Google and Cloudflare to check a second one.
 
 ## How it works
 
-1. **Enter a domain name** — Bare domain (`example.com`) or fully-qualified subdomain (`mail.example.com`). The tool normalizes the input automatically.
-2. **Choose the record type** — A (IPv4), AAAA (IPv6), MX (mail), TXT (text), NS (name servers), CNAME (alias), SOA (zone authority), CAA (certificate authority authorization). Or "All" to query the most common types.
-3. **Click Lookup** — The tool queries Google's DNS-over-HTTPS resolver at https://dns.google/resolve over HTTPS — no sensitive headers, no tracking.
-4. **Read the results** — Each record shows value, TTL (seconds until cache expires), and authoritative status. MX records include priority. TXT records show the full string content.
-5. **Compare with expected configuration** — Mismatch between live and expected records is the smoking gun for most DNS-related outages.
+1. <strong>Enter a domain name</strong> — Bare domain (`example.com`) or fully-qualified subdomain (`mail.example.com`). You can paste a full web address; the tool keeps only the host name. Names in other scripts work too.
+2. <strong>Choose the record type</strong> — A (IPv4), AAAA (IPv6), MX (mail), TXT (text), NS (name servers), CNAME (alias), SOA (zone authority). Or "All common records" to ask for all seven at once.
+3. <strong>Click Look up records</strong> — Your browser sends the domain straight to Google's resolver at https://dns.google/resolve, or to Cloudflare's if you pick it under Resolver. That company sees the domain and your IP address. The last lookups are kept in your browser until you clear them.
+4. <strong>Read the results</strong> — Each record shows its value and TTL (seconds until the saved copy expires). MX records include the preference number, and TXT records show the full text. A badge tells you whether the answer was checked with DNSSEC. Copy the list or download it.
+5. <strong>Compare with expected configuration</strong> — If the live records differ from what you set, you have found the place to look.
 
 ## Examples
 
-**Input:** example.com, type A
+<strong>Input:</strong> dns.google, type A
 
-**Output:** 93.184.216.34 (TTL 86400)
+<strong>Output:</strong>
+
+<pre className="typedSample">{"8.8.8.8\n8.8.4.4"}</pre>
 
 ---
 
-**Input:** gmail.com, type MX
+<strong>Input:</strong> gmail.com, type MX
 
-**Output:** 5 gmail-smtp-in.l.google.com.
-10 alt1.gmail-smtp-in.l.google.com.
-20 alt2.gmail-smtp-in.l.google.com.
-30 alt3.gmail-smtp-in.l.google.com.
-40 alt4.gmail-smtp-in.l.google.com.
+<strong>Output:</strong>
+
+<pre className="typedSample">{"5 gmail-smtp-in.l.google.com.\n10 alt1.gmail-smtp-in.l.google.com.\n20 alt2.gmail-smtp-in.l.google.com.\n30 alt3.gmail-smtp-in.l.google.com.\n40 alt4.gmail-smtp-in.l.google.com."}</pre>
 
 ## Frequently asked questions
 
 <details>
-<summary>**Why does my DNS change not appear immediately?**</summary>
+<summary><strong>Why does my DNS change not appear immediately?</strong></summary>
 
-DNS records are cached at every layer — your browser, your OS, your ISP's recursive resolver, and Google's public resolver. The TTL on the old record sets the maximum cache lifetime. Lower TTLs (e.g. 300 seconds) before planned changes for faster propagation.
+DNS records are cached at every layer — your browser, your OS, your ISP's recursive resolver, and public resolvers such as Google's. The TTL on the old record sets the maximum cache lifetime. Lower TTLs (e.g. 300 seconds) before planned changes for faster propagation.
 
 </details>
 
 <details>
-<summary>**What's the difference between A and AAAA records?**</summary>
+<summary><strong>What's the difference between A and AAAA records?</strong></summary>
 
 A maps a hostname to an IPv4 address (32-bit, e.g., 93.184.216.34). AAAA maps to IPv6 (128-bit). Modern sites should publish both for dual-stack reachability.
 
 </details>
 
 <details>
-<summary>**Why are MX records prefixed with a number?**</summary>
+<summary><strong>Why are MX records prefixed with a number?</strong></summary>
 
-The number is the priority. Mail senders try the lowest-priority MX first; on failure, they fall back to higher-priority alternatives. Equal priorities are tried round-robin.
+The number is the preference. Mail senders try the lowest number first and move to the next one if it fails. Servers with the same number share the mail between them.
 
 </details>
 
 <details>
-<summary>**What does TTL mean?**</summary>
+<summary><strong>What does TTL mean?</strong></summary>
 
 Time To Live, in seconds — the maximum time a DNS resolver may cache the record before re-querying. Common values: 300 (5 min, fast updates), 3600 (1 hour), 86400 (24 hours).
 
 </details>
 
 <details>
-<summary>**Can I look up records for any domain, including subdomains?**</summary>
+<summary><strong>Can I look up records for any domain, including subdomains?</strong></summary>
 
 Yes — any public domain. Internal/private DNS records (e.g., 10.0.0.1 hosts on a corporate network) are not queryable from the public internet.
 
 </details>
 
 <details>
-<summary>**Why use this instead of `dig` or `nslookup`?**</summary>
+<summary><strong>Why use this instead of `dig` or `nslookup`?</strong></summary>
 
-Quick, no terminal needed, no flags to remember, plus a friendly tabular display. For scripting and detailed query control, `dig` is better — they complement each other.
+Quick, no terminal needed, no flags to remember, and the answers come in a table you can copy. For scripting and detailed query control, `dig` is better — they complement each other.
 
 </details>
 
@@ -117,14 +117,14 @@ Quick, no terminal needed, no flags to remember, plus a friendly tabular display
 - Lower the TTL on records you plan to change at least one TTL period before the change.
 - Always include both A and AAAA records for IPv6 reachability.
 - For email deliverability, configure SPF, DKIM, and DMARC and verify all three with this tool.
-- For redundancy, host name servers across at least two providers (or two AZs of the same provider).
+- For redundancy, host name servers across at least two providers (or at least on separate networks).
 
 ## Try it now
 
-Open DNS Lookup Tool at **[https://ztools.zaions.com/tools/dns-lookup-tool](https://ztools.zaions.com/tools/dns-lookup-tool)** to use the tool.
+Open DNS Lookup Tool at <strong>[https://ztools.zaions.com/tools/dns-lookup-tool](https://ztools.zaions.com/tools/dns-lookup-tool)</strong> to use the tool.
 
 [Open the tool ↗](https://ztools.zaions.com/tools/dns-lookup-tool)
 
 ---
 
-*Last updated: 2026-05-05 · Author: The ZTools team · [Edit this page on GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/docs/tools/utility/dns-lookup-tool.mdx)*
+<small>Last updated: 2026-12-26 · Author: The ZTools team · [Edit this page on GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/docs/tools/utility/dns-lookup-tool.mdx)</small>

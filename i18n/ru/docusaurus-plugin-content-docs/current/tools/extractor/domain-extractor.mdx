@@ -1,0 +1,133 @@
+---
+id: domain-extractor
+title: "Извлечение доменов из URL, email и текста"
+description: "Вставьте URL, email или логи и получите домены: https://blog.example.com/post даст blog.example.com, а без поддоменов — example.com. Без повторов."
+sidebar_label: "Извлечение доменов"
+keywords:
+  - "domain extractor"
+  - "extract domain from url"
+  - "subdomain extractor"
+  - "free domain parser"
+  - "url to domain"
+last_update:
+  date: 2026-12-26
+  author: "Команда ZTools"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# Извлечение доменов
+
+Вставьте список URL, адресов email или строк лога, и «Извлечение доменов» вернёт домен из каждой: https://blog.example.com/post?id=1 даёт blog.example.com, а ana@shop.bbc.co.uk — shop.bbc.co.uk. Уберите поддомены, и останутся только корневые домены (example.com, bbc.co.uk). Двойные зоны вроде .co.uk учитываются, имена файлов вроде photo.jpg пропускаются, если они не из URL, повторы можно убрать, а список отсортировать. Это удобно для проверки ссылок, записей об инцидентах и длинных списков источников. Всё работает в вашем браузере. Инструмент сверяется со встроенным списком стран и распространённых общих TLD, а не с полным Public Suffix List, поэтому для редкой зоны может понадобиться выключить фильтр известных TLD.
+
+<ToolCTA href="https://ztools.zaions.com/domain-extractor" toolName="Извлечение доменов" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"Что такое Public Suffix List?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Список «действующих доменов верхнего уровня», который ведёт сообщество (publicsuffix.org), вместе с составными зонами вроде co.uk, com.au, github.io. Браузеры по нему решают, где действует cookie. Этот инструмент использует свой, более короткий список распространённых двойных зон.\"}},{\"@type\":\"Question\",\"name\":\"Чем отличаются поддомен, домен и TLD?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Для «blog.example.co.uk»: TLD = .uk, публичный суффикс = co.uk, регистрируемый домен = example.co.uk, поддомен = blog. Если просто делить по точкам, составные зоны разбираются неверно, а со списком — верно.\"}},{\"@type\":\"Question\",\"name\":\"Почему не взять просто две последние части?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Для «sub.foo.co.uk» получится co.uk, а это зона, а не домен. Встроенный список знает co.uk, com.au, com.br и ещё около 75, поэтому вы получите foo.co.uk. Зона, которой в нём нет, например github.io, считается обычным доменом.\"}},{\"@type\":\"Question\",\"name\":\"Что с URL, где вместо домена IP-адрес?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Они пропускаются: у IP-адреса домена нет. Для них есть «Извлечение IP-адресов».\"}},{\"@type\":\"Question\",\"name\":\"Мой текст загружается на сервер?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Нет, всё происходит на вашей стороне. Список зон встроен в страницу, поэтому запросов никуда нет.\"}},{\"@type\":\"Question\",\"name\":\"Можно ли извлечь путь или запрос?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Нет, только имя хоста. Полные ссылки с путями и запросами показывает «Извлечение URL».\"}}]}"}</script>
+</head>
+
+## Когда пригодится
+
+### Исходящие ссылки для SEO
+
+Вставьте URL из своих статей и уберите поддомены. Останется каждый сайт, на который вы ссылаетесь, по одному разу: проверьте, не хотите ли от какого-то отказаться.
+
+### Откуда ссылаются на вас
+
+Список обратных ссылок из Ahrefs или SEMrush сведите к корневым доменам. Метка над списком покажет, сколько у вас уникальных ссылающихся доменов (это важный показатель SEO).
+
+### Домены в логах безопасности
+
+Извлеките домены из подозрительных URL в логе фишинга и отсортируйте CSV по корневому домену: видно, какие письма из одной кампании.
+
+### Перечень поддоменов
+
+Есть список URL одного корневого домена — получите все поддомены, которые в нём встречаются, для проверки безопасности или содержимого.
+
+## Как это работает
+
+1. <strong>Вставьте список URL или текст</strong> — По одному URL в строке, свободный текст, адреса email или текстовый файл до 15 МБ.
+2. <strong>Разбор каждого URL</strong> — Остаётся только хост: схема (http://), имя пользователя, порт (:80), путь (/foo) и запрос (?bar) отбрасываются.
+3. <strong>Поиск корневого домена</strong> — Корневой домен находится по встроенному списку двойных зон. Для «blog.example.co.uk» в списке есть co.uk, поэтому корневой домен — example.co.uk.
+4. <strong>Посмотрите на столбцы</strong> — В каждой строке стоят домен, его корневой домен (example.co.uk) и поддомен (blog). «Убирать поддомены» сводит каждую запись к корневому домену.
+5. <strong>Отсортируйте и выгрузите</strong> — Отсортируйте от A до Z, при желании оставьте только нужные TLD, а потом скопируйте список или скачайте CSV, JSON или обычный текст.
+
+## Примеры
+
+<p><strong>Исходные данные:</strong> <bdi lang="en" dir="ltr" translate="no">{"URLs: https://blog.example.com/a, https://shop.example.com/b, https://other.org/c (subdomains stripped)"}</bdi></p>
+
+<p><strong>Результат:</strong> <bdi lang="en" dir="ltr" translate="no">{"example.com and other.org."}</bdi></p>
+
+---
+
+<p><strong>Исходные данные:</strong> <bdi lang="en" dir="ltr" translate="no">{"URL: https://api.user.example.co.uk"}</bdi></p>
+
+<p><strong>Результат:</strong> <bdi lang="en" dir="ltr" translate="no">{"Root domain: example.co.uk; Subdomain: api.user"}</bdi></p>
+
+---
+
+<p><strong>Исходные данные:</strong> <bdi lang="en" dir="ltr" translate="no">{"500 URLs across many domains"}</bdi></p>
+
+<p><strong>Результат:</strong> <bdi lang="en" dir="ltr" translate="no">{"Each domain once, with the number of unique root domains and of entries that have a subdomain."}</bdi></p>
+
+## Частые вопросы
+
+<details>
+<summary><strong>Что такое Public Suffix List?</strong></summary>
+
+Список «действующих доменов верхнего уровня», который ведёт сообщество (publicsuffix.org), вместе с составными зонами вроде co.uk, com.au, github.io. Браузеры по нему решают, где действует cookie. Этот инструмент использует свой, более короткий список распространённых двойных зон.
+
+</details>
+
+<details>
+<summary><strong>Чем отличаются поддомен, домен и TLD?</strong></summary>
+
+Для «blog.example.co.uk»: TLD = .uk, публичный суффикс = co.uk, регистрируемый домен = example.co.uk, поддомен = blog. Если просто делить по точкам, составные зоны разбираются неверно, а со списком — верно.
+
+</details>
+
+<details>
+<summary><strong>Почему не взять просто две последние части?</strong></summary>
+
+Для «sub.foo.co.uk» получится co.uk, а это зона, а не домен. Встроенный список знает co.uk, com.au, com.br и ещё около 75, поэтому вы получите foo.co.uk. Зона, которой в нём нет, например github.io, считается обычным доменом.
+
+</details>
+
+<details>
+<summary><strong>Что с URL, где вместо домена IP-адрес?</strong></summary>
+
+Они пропускаются: у IP-адреса домена нет. Для них есть «Извлечение IP-адресов».
+
+</details>
+
+<details>
+<summary><strong>Мой текст загружается на сервер?</strong></summary>
+
+Нет, всё происходит на вашей стороне. Список зон встроен в страницу, поэтому запросов никуда нет.
+
+</details>
+
+<details>
+<summary><strong>Можно ли извлечь путь или запрос?</strong></summary>
+
+Нет, только имя хоста. Полные ссылки с путями и запросами показывает «Извлечение URL».
+
+</details>
+
+## Советы
+
+- Когда разбираете обратные ссылки, считайте уникальные корневые домены, а не URL: один сайт может ссылаться на вас сто раз.
+- Каждый домен выводится один раз, без счёта. Чтобы посчитать ссылки на каждый сайт, возьмите CSV из «Извлечения URL» и посчитайте по столбцу с доменом.
+- Здесь видны только поддомены из вашего текста. Чтобы найти другие, возьмите пассивный DNS или сканер, но только для доменов, которые вам разрешено проверять.
+- Перед анализом конкурентов уберите свои домены: внутренние ссылки завышают счёт.
+- Если в результатах не хватает редкой зоны, выключите «Только известные TLD» и извлеките снова.
+
+## Попробовать сейчас
+
+Откройте «Извлечение доменов» по адресу <strong>[https://ztools.zaions.com/ru/domain-extractor](https://ztools.zaions.com/ru/domain-extractor)</strong>, чтобы начать работу.
+
+[Открыть инструмент ↗](https://ztools.zaions.com/ru/domain-extractor)
+
+---
+
+<small>Последнее обновление: 2026-12-26 · Автор: Команда ZTools · [Редактировать эту страницу на GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/ru/docusaurus-plugin-content-docs/current/tools/extractor/domain-extractor.mdx)</small>

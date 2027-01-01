@@ -1,0 +1,134 @@
+---
+id: sql-formatter
+title: "Formateador de SQL: ordena PostgreSQL, MySQL y T-SQL"
+description: "Convierte SQL desordenado en consultas limpias, con sangría y fáciles de leer. Para PostgreSQL, MySQL, SQL Server, SQLite y Oracle. También minifica en una línea."
+sidebar_label: "Formateador de SQL"
+keywords:
+  - "sql formatter"
+  - "sql beautifier"
+  - "pretty print sql"
+  - "format sql online"
+  - "postgresql formatter"
+  - "mysql formatter"
+  - "tsql formatter"
+  - "sql indent"
+  - "free sql tool"
+last_update:
+  date: 2026-12-27
+  author: "El equipo de ZTools"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# Formateador de SQL
+
+Un formateador de SQL toma una consulta y la vuelve a escribir con sangría, mayúsculas y saltos de línea uniformes. El Formateador de SQL de ZTools admite varios dialectos: PostgreSQL, MySQL, T-SQL (SQL Server), SQLite, Oracle y SQL estándar. El dialecto decide qué palabras cuentan como palabras clave y cómo se leen las comillas y los comentarios. Sirve para limpiar consultas copiadas de logs, dar formato a cláusulas WHERE de varias líneas para una revisión de código y preparar consultas antes de pegarlas en procedimientos almacenados o migraciones.
+
+<ToolCTA href="https://ztools.zaions.com/sql-formatter" toolName="Formateador de SQL" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"¿El formateador cambia el significado de mi SQL?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Embellecer solo cambia espacios, saltos de línea y las mayúsculas de las palabras clave. Los nombres y textos entre comillas nunca se tocan. Una columna sin comillas que se llama como una palabra clave, por ejemplo date, también cambia, así que elige “Conservar como se escribió” si eso importa. Minificar además quita los comentarios, incluidas las indicaciones al optimizador escritas como /*+ ... */.\"}},{\"@type\":\"Question\",\"name\":\"¿Qué dialectos admite?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"SQL estándar, MySQL, PostgreSQL, SQLite, SQL Server (T-SQL) y Oracle. Para otros, elige el más cercano: MySQL para MariaDB, PostgreSQL para Redshift, SQL estándar para el resto.\"}},{\"@type\":\"Question\",\"name\":\"¿Puede dar formato a SQL dinámico con marcadores de posición?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Sí: reconoce los marcadores ?, $1, :name, @var y ?N, y los deja como están.\"}},{\"@type\":\"Question\",\"name\":\"¿Qué hace con los comentarios?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Al embellecer, los comentarios -- single line y /* block */ se quedan entre las mismas palabras. Minificar los quita.\"}},{\"@type\":\"Question\",\"name\":\"¿Mi SQL se sube?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"No. El formato se aplica por completo en tu navegador, en JavaScript, y tu consulta no se envía a ninguna parte.\"}},{\"@type\":\"Question\",\"name\":\"¿Por qué mi consulta se ve rara con el formato?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Busca primero un aviso sobre comillas o paréntesis. Después revisa el dialecto: los comentarios con # necesitan MySQL, y los [names] necesitan SQL Server.\"}}]}"}</script>
+</head>
+
+## Casos de uso
+
+### Limpiar una consulta copiada de los logs de una aplicación
+
+El SQL que genera un ORM suele ser una sola línea de 500 caracteres sin espacios. Pégalo en el formateador y obtén una versión con sangría, con cada cláusula, columna y join en su propia línea.
+
+### Preparar una consulta para una revisión de código o un pull request
+
+Las consultas largas dentro del código (Python, Java, Go) merecen el mismo cuidado que el resto. Da formato a la consulta fuera y pégala de nuevo como cadena de varias líneas: quien revisa puede encontrar errores de lógica sin desplazarse en horizontal.
+
+### Unificar el estilo de SQL en un equipo
+
+Elijan un dialecto y una sangría en el formateador, y pasen por él las consultas antes de hacer commit. Se acaba el debate entre “SELECT” y “select”.
+
+### Dar formato a un archivo de migración generado
+
+Los generadores de migraciones de un ORM (Alembic, Knex, Prisma migrate) pueden producir líneas de SQL muy largas. El formato ayuda sobre todo a las consultas que hay dentro: SELECT, INSERT y UPDATE. Una instrucción CREATE TABLE queda aquí en una sola línea, así que separa sus columnas a mano.
+
+## Cómo funciona
+
+1. <strong>Pega el SQL en el panel de entrada</strong>: Una sola instrucción o varias separadas por punto y coma. Cargar ejemplo llena el recuadro con una muestra.
+2. <strong>Elige el dialecto SQL</strong>: Escoge SQL estándar, MySQL, PostgreSQL, SQLite, MS SQL Server u Oracle. Cada uno agrega sus propias palabras clave, como `TOP` en SQL Server o `ILIKE` en PostgreSQL.
+3. <strong>Define la sangría y las mayúsculas de las palabras clave</strong>: Configuración avanzada ofrece una sangría de 2, 4 u 8 espacios o una tabulación, y palabras clave en MAYÚSCULAS, en minúsculas o como las escribiste. Las comas se quedan al final de la línea.
+4. <strong>Elige Embellecer o Minificar</strong>: El resultado aparece mientras escribes. La herramienta separa la consulta en palabras, cadenas y símbolos, y los vuelve a acomodar. No comprueba la gramática, pero avisa si hay paréntesis desequilibrados o comillas y comentarios que nunca se cierran.
+5. <strong>Revisa y copia</strong>: Una vista lado a lado muestra el original y el resultado. Copia con un clic o descarga como `formatted.sql`; el original sigue disponible para probar otros ajustes.
+
+## Ejemplos
+
+<p><strong>Entrada:</strong> <bdi lang="en" dir="ltr" translate="no">{"select id,name,email from users where active=true and created_at > '2024-01-01' order by created_at desc limit 10;"}</bdi></p>
+
+<strong>Resultado:</strong>
+
+<pre className="typedSample" lang="en" dir="ltr" translate="no">{"SELECT\n  id,\n  name,\n  email\nFROM\n  users\nWHERE\n  active = true\n  AND created_at > '2024-01-01'\nORDER BY\n  created_at DESC\nLIMIT 10;"}</pre>
+
+---
+
+<p><strong>Entrada:</strong> <bdi lang="en" dir="ltr" translate="no">{"WITH active_users AS (SELECT id FROM users WHERE active=true) SELECT count(*) FROM orders o JOIN active_users a ON o.user_id=a.id;"}</bdi></p>
+
+<strong>Resultado:</strong>
+
+<pre className="typedSample" lang="en" dir="ltr" translate="no">{"WITH active_users AS (\n  SELECT\n    id\n  FROM\n    users\n  WHERE\n    active = true\n)\nSELECT\n  COUNT(*)\nFROM\n  orders o\n  JOIN active_users a ON o.user_id = a.id;"}</pre>
+
+## Preguntas frecuentes
+
+<details>
+<summary><strong>¿El formateador cambia el significado de mi SQL?</strong></summary>
+
+Embellecer solo cambia espacios, saltos de línea y las mayúsculas de las palabras clave. Los nombres y textos entre comillas nunca se tocan. Una columna sin comillas que se llama como una palabra clave, por ejemplo date, también cambia, así que elige “Conservar como se escribió” si eso importa. Minificar además quita los comentarios, incluidas las indicaciones al optimizador escritas como `/*+ ... */`.
+
+</details>
+
+<details>
+<summary><strong>¿Qué dialectos admite?</strong></summary>
+
+SQL estándar, MySQL, PostgreSQL, SQLite, SQL Server (T-SQL) y Oracle. Para otros, elige el más cercano: MySQL para MariaDB, PostgreSQL para Redshift, SQL estándar para el resto.
+
+</details>
+
+<details>
+<summary><strong>¿Puede dar formato a SQL dinámico con marcadores de posición?</strong></summary>
+
+Sí: reconoce los marcadores `?`, `$1`, `:name`, `@var` y `?N`, y los deja como están.
+
+</details>
+
+<details>
+<summary><strong>¿Qué hace con los comentarios?</strong></summary>
+
+Al embellecer, los comentarios `-- single line` y `/* block */` se quedan entre las mismas palabras. Minificar los quita.
+
+</details>
+
+<details>
+<summary><strong>¿Mi SQL se sube?</strong></summary>
+
+No. El formato se aplica por completo en tu navegador, en JavaScript, y tu consulta no se envía a ninguna parte.
+
+</details>
+
+<details>
+<summary><strong>¿Por qué mi consulta se ve rara con el formato?</strong></summary>
+
+Busca primero un aviso sobre comillas o paréntesis. Después revisa el dialecto: los comentarios con `#` necesitan MySQL, y los `[names]` necesitan SQL Server.
+
+</details>
+
+## Consejos
+
+- Elijan un dialecto y un estilo para el equipo y no los cambien: la uniformidad vale más que las preferencias personales.
+- Da formato al SQL antes de hacer commit de las migraciones para que se puedan leer en el diff.
+- Divide las consultas muy largas en CTE: son más fáciles de leer y a menudo más fáciles de optimizar.
+- Combínalo con un linter como sqlfluff si quieres exigir un estilo más estricto en CI.
+
+## Probar ahora
+
+Abre Formateador de SQL en <strong>[https://ztools.zaions.com/es/sql-formatter](https://ztools.zaions.com/es/sql-formatter)</strong> para usar la herramienta.
+
+[Abrir la herramienta ↗](https://ztools.zaions.com/es/sql-formatter)
+
+---
+
+<small>Última actualización: 2026-12-27 · Autor: El equipo de ZTools · [Editar esta página en GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/es/docusaurus-plugin-content-docs/current/tools/data/sql-formatter.mdx)</small>

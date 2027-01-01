@@ -1,0 +1,136 @@
+---
+id: markdown-html
+title: "Markdown 转 HTML：GFM、表格、实时预览"
+description: "把 Markdown 转换为整洁的 HTML，也能把 HTML 转回 Markdown。支持 GitHub 风格的表格、任务列表、代码块和链接，在你的浏览器中实时预览。"
+sidebar_label: "Markdown 转 HTML"
+keywords:
+  - "markdown to html"
+  - "md to html converter"
+  - "markdown converter"
+  - "markdown parser"
+  - "gfm to html"
+  - "github markdown converter"
+  - "markdown preview online"
+last_update:
+  date: 2026-12-26
+  author: "ZTools 团队"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# Markdown 转 HTML
+
+Markdown 是一种轻量级文本格式语言，以纯文本就能阅读，转换为 HTML 也很容易。ZTools Markdown 转 HTML 工具读取 GitHub Flavored Markdown（GFM），包括表格、围栏代码块、任务列表、自动链接和删除线，并输出整洁、语义化的 HTML。它也能反过来把 HTML 转为 Markdown。输出会经过净化，去掉危险标签（`&lt;script&gt;`、`&lt;iframe&gt;` 等），所以可以放心粘贴用户提交的 Markdown。结果边输入边更新。切换到“代码”可以把 HTML 复制到 CMS 或静态网站生成器，切换到“预览”可以查看显示效果。
+
+<ToolCTA href="https://ztools.zaions.com/markdown-html" toolName="Markdown 转 HTML" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"支持哪种 Markdown？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"GitHub Flavored Markdown（GFM）：常用的 Markdown 语法，加上表格、带语言标注的围栏代码块、任务列表（- [x]）、删除线（~~）和自动链接。有一项默认设置与 GitHub 的 README 文件不同：单个换行会变成 \\u003cbr>。你可以在选项中关闭它，也可以关闭 GFM。\"}},{\"@type\":\"Question\",\"name\":\"我的 Markdown 会发送到别处吗？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"不会。解析、渲染和净化都在你的浏览器中运行。打开 DevTools → Network，就能确认你输入的内容没有发送出去。处理保密草稿或内部文档时，这一点很重要。\"}},{\"@type\":\"Question\",\"name\":\"为什么输出的 HTML 缺少一些我以为会有的标签？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"净化会去除可能有危险的标签（\\u003cscript>、\\u003ciframe>、\\u003cembed>、\\u003cobject>）和内联事件处理程序。如果确实需要 \\u003ciframe>（例如嵌入 YouTube 视频），对自己写的文本可以关闭“净化 HTML 输出”，或之后在 CMS 中再加上这个标签。\"}},{\"@type\":\"Question\",\"name\":\"支持脚注吗？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"不支持。脚注语法（[^1]）不会转换为注释，输出会出错。请把注释写成文末的普通列表，或转换后在 CMS 中添加。\"}},{\"@type\":\"Question\",\"name\":\"能给代码块加语法高亮吗？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"不能上色，但会为此做好准备。带语言标注的围栏代码块（ javascript）会输出为 \\u003cpre>\\u003ccode class=\\\"language-javascript\\\">。在目标页面中配合 Prism.js 或 Highlight.js 使用，才会真正显示颜色（转换器只负责加上类名）。\"}},{\"@type\":\"Question\",\"name\":\"能渲染 LaTeX 或数学公式吗？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"不能。$..$ 或 $$..$$ 之间的简单公式会原样留在 HTML 中，这样你自己页面上的 MathJax 或 KaTeX 就能绘制。含有 *、_ 或反斜杠的公式，转换后请检查一下，因为 Markdown 可能把它们当成格式。\"}}]}"}</script>
+</head>
+
+## 适用场景
+
+### 用 Markdown 写博客文章，再粘贴到 CMS
+
+用 Markdown 写文章（比富文本编辑器快，还能用 Git 管理版本），一次转换为 HTML，再粘贴到 WordPress、Ghost 或其他 CMS 的 HTML 视图。这样每篇文章都从同样简洁的标记开始。
+
+### 从 Markdown 源文件生成邮件 HTML
+
+把通讯内容作为 Markdown 文件保存在 Git 仓库中。每一期转换为 HTML，再放进邮件服务的“原始 HTML”模式。审阅时看的是易读的 Markdown 源文件；HTML 只是生成结果，不是你要编辑的文件。
+
+### 提交前预览 README 文件
+
+粘贴正在写的 README.md，推送前先检查嵌套列表、代码块、表格和任务列表。请先关闭“把换行转换为 &lt;br&gt;”，因为 GitHub 会忽略 README 文件中的单个换行。颜色和 GitHub 自己的样式不会在这里显示。
+
+### 编写构建脚本之前先试一个页面
+
+先在这里试一个页面，然后在自己的构建脚本中运行 `marked`（这个工具使用的开源库），把 HTML 放进文档模板。Docusaurus、MkDocs 和其他文档生成器也是同样的思路，只是用各自的解析器。
+
+## 工作原理
+
+1. <strong>把 Markdown 粘贴到输入框</strong>：结果边输入边更新。“交换”会让工具反过来，输入 HTML，输出 Markdown。
+2. <strong>解析器把 Markdown 拆成标记</strong>：打开 GFM 的 `marked` 库会把文本拆成标题、段落、列表、代码块等。
+3. <strong>每一部分变成 HTML</strong>：每一部分对应到语义相同的 HTML：`#` → `&lt;h1&gt;`，列表项 → `&lt;ul&gt;`/`&lt;ol&gt;` 中的 `&lt;li&gt;`，围栏代码 → `&lt;pre&gt;&lt;code class="language-X"&gt;`，等等。
+4. <strong>净化 HTML</strong>：内嵌的 `&lt;script&gt;`、`&lt;iframe&gt;`、`&lt;object&gt;` 和内联事件处理程序（`onclick=` 等）会由 DOMPurify 去除。对要复制的代码，你可以关闭净化，但预览始终是净化过的。
+5. <strong>在“代码”和“预览”之间切换</strong>：“代码”显示 HTML 文本，有按钮可以复制，或下载为 converted.html。“预览”显示渲染后的页面。
+
+## 示例
+
+<strong>输入：</strong>
+
+<pre className="typedSample" lang="en" dir="ltr" translate="no">{"# Title\n\nA paragraph with **bold** and `code`.\n\n- item 1\n- item 2"}</pre>
+
+<strong>输出：</strong>
+
+<pre className="typedSample" lang="en" dir="ltr" translate="no">{"<h1>Title</h1>\n<p>A paragraph with <strong>bold</strong> and <code>code</code>.</p>\n<ul>\n<li>item 1</li>\n<li>item 2</li>\n</ul>"}</pre>
+
+---
+
+<strong>输入：</strong>
+
+<pre className="typedSample" lang="en" dir="ltr" translate="no">{"| col1 | col2 |\n|---|---|\n| a | b |"}</pre>
+
+<strong>输出：</strong>
+
+<pre className="typedSample" lang="en" dir="ltr" translate="no">{"<table>\n<thead>\n<tr>\n<th>col1</th>\n<th>col2</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>a</td>\n<td>b</td>\n</tr>\n</tbody></table>"}</pre>
+
+## 常见问题
+
+<details>
+<summary><strong>支持哪种 Markdown？</strong></summary>
+
+GitHub Flavored Markdown（GFM）：常用的 Markdown 语法，加上表格、带语言标注的围栏代码块、任务列表（`- [x]`）、删除线（`~~`）和自动链接。有一项默认设置与 GitHub 的 README 文件不同：单个换行会变成 `&lt;br&gt;`。你可以在选项中关闭它，也可以关闭 GFM。
+
+</details>
+
+<details>
+<summary><strong>我的 Markdown 会发送到别处吗？</strong></summary>
+
+不会。解析、渲染和净化都在你的浏览器中运行。打开 DevTools → Network，就能确认你输入的内容没有发送出去。处理保密草稿或内部文档时，这一点很重要。
+
+</details>
+
+<details>
+<summary><strong>为什么输出的 HTML 缺少一些我以为会有的标签？</strong></summary>
+
+净化会去除可能有危险的标签（`&lt;script&gt;`、`&lt;iframe&gt;`、`&lt;embed&gt;`、`&lt;object&gt;`）和内联事件处理程序。如果确实需要 `&lt;iframe&gt;`（例如嵌入 YouTube 视频），对自己写的文本可以关闭“净化 HTML 输出”，或之后在 CMS 中再加上这个标签。
+
+</details>
+
+<details>
+<summary><strong>支持脚注吗？</strong></summary>
+
+不支持。脚注语法（`[^1]`）不会转换为注释，输出会出错。请把注释写成文末的普通列表，或转换后在 CMS 中添加。
+
+</details>
+
+<details>
+<summary><strong>能给代码块加语法高亮吗？</strong></summary>
+
+不能上色，但会为此做好准备。带语言标注的围栏代码块（` ```javascript`）会输出为 `&lt;pre&gt;&lt;code class="language-javascript"&gt;`。在目标页面中配合 Prism.js 或 Highlight.js 使用，才会真正显示颜色（转换器只负责加上类名）。
+
+</details>
+
+<details>
+<summary><strong>能渲染 LaTeX 或数学公式吗？</strong></summary>
+
+不能。`$..$` 或 `$$..$$` 之间的简单公式会原样留在 HTML 中，这样你自己页面上的 MathJax 或 KaTeX 就能绘制。含有 `*`、`_` 或反斜杠的公式，转换后请检查一下，因为 Markdown 可能把它们当成格式。
+
+</details>
+
+## 技巧
+
+- 请使用带语言标注的围栏代码块（` ``` `），不要用缩进代码块。前者更易读，还支持语法高亮。
+- 插入图片时，优先用 `\![alt\]\(url)` 语法，而不是原始 `&lt;img&gt;` 标签。更容易维护，替代文本也能照顾无障碍访问。
+- 不识别 front-matter（文件顶部的 YAML `--- ... ---`），它会变成一条横线和一个标题。请在转换前去掉。
+- 复杂的表格先用 Markdown 表格格式编写，再用这个转换器处理。以后修改时，Markdown 表格比原始 HTML 容易得多。
+
+## 立即试用
+
+前往 <strong>[https://ztools.zaions.com/zh-Hans/markdown-html](https://ztools.zaions.com/zh-Hans/markdown-html)</strong> 打开并使用“Markdown 转 HTML”。
+
+[打开工具 ↗](https://ztools.zaions.com/zh-Hans/markdown-html)
+
+---
+
+<small>最近更新：2026-12-26 · 作者：ZTools 团队 · [在 GitHub 上编辑此页](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/zh-Hans/docusaurus-plugin-content-docs/current/tools/conversion/markdown-html.mdx)</small>

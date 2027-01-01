@@ -1,0 +1,133 @@
+---
+id: js-to-json
+title: "JavaScript 转 JSON 转换器：把 JS 对象字面量变成严格 JSON"
+description: "在浏览器中立即把 JS 对象字面量（单引号、尾随逗号、注释）转换为严格有效的 JSON。直接从代码中粘贴配置即可。"
+sidebar_label: "JavaScript 转 JSON 转换器"
+keywords:
+  - "js to json"
+  - "javascript to json"
+  - "js object to json"
+  - "object literal to json"
+  - "js to json converter"
+last_update:
+  date: 2026-12-26
+  author: "ZTools 团队"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# JavaScript 转 JSON 转换器
+
+JavaScript 转 JSON 转换器把 JavaScript 对象字面量变成严格的 JSON：给键加上双引号，把单引号换成双引号，去掉尾随逗号和注释，转义特殊字符。JS 对象字面量比 JSON 宽松得多，JSON 则有严格的规则。从控制台输出、代码片段或手写配置中粘贴来的 JS，常常无法当作 JSON 解析。ZTools JavaScript 转 JSON 转换器能处理不带引号的键、单引号、尾随逗号、注释（// 和 /* */）、undefined、NaN 和 Infinity（它们变成 null），以及十六进制、二进制和带下划线的数字。遇到函数、日期等 JSON 无法表示的内容，转换会停下来，并告诉你问题在第几行第几列。
+
+<ToolCTA href="https://ztools.zaions.com/js-to-json" toolName="JavaScript 转 JSON 转换器" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"JSON 无法表示的值会怎样？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"undefined、NaN、Infinity 和数组中的空位变成 null，并有说明提示。函数、new 表达式、变量和带 ${...} 的模板字符串会让转换报错并停止，所以不会有内容悄悄消失。\"}},{\"@type\":\"Question\",\"name\":\"会保留注释吗？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"不会，JSON 规范里没有注释。// 和 /* */ 两种注释都会去掉。想要“带注释的 JSON”，请用 JSONC（VS Code 配置就用它），那是另一种格式。\"}},{\"@type\":\"Question\",\"name\":\"尾随逗号呢？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"会去掉。JSON 规范不允许，JS 允许。\"}},{\"@type\":\"Question\",\"name\":\"BigInt、Date 和正则呢？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"不接受。10n、new Date() 和 /regex/ 都会报错，并指出位置。请写成你想存储的形式，例如日期写成 ISO 8601 字符串，BigInt 加上引号。\"}},{\"@type\":\"Question\",\"name\":\"JSON → JS → JSON 能来回转换吗？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"普通对象可以。JSON 转 JavaScript 转换器会加上 const data = 和分号，把它的结果粘贴回这里时，请去掉这两处。\"}},{\"@type\":\"Question\",\"name\":\"支持 JSON5 吗？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"大多数 JSON5 都可以，因为它用的也是这些宽松规则：注释、尾随逗号、单引号、不带引号的键、十六进制数字。输出始终是严格的 JSON。\"}}]}"}</script>
+</head>
+
+## 适用场景
+
+### 控制台输出 → API 载荷
+
+从控制台复制了一个对象，要用 curl 以 JSON 发送。粘贴到这里，再复制严格版本。
+
+### 手写配置转为 JSON
+
+随手写了 `\{name: "x", value: 42, // important\}`，而某个工具要求严格的 JSON。
+
+### 从 JS 配置迁移到 JSON
+
+`config.js` 导出一个对象 → `config.json`。只粘贴从 `\{` 到 `\}` 的部分，`export default` 和结尾的分号要留下。
+
+### 测试 fixture
+
+JS 测试使用对象字面量，其他语言和外部工具需要 JSON。转换 fixture，下载为 converted.json。
+
+## 工作原理
+
+1. <strong>粘贴 JS 对象字面量</strong>：对象 `\{...\}` 或数组 `[...]`。不要带前面的 `const x =` 和末尾的分号。
+2. <strong>转换</strong>：边输入边解析，结果写成严格的 JSON。
+3. <strong>格式选项</strong>：在“高级设置”中：2 个空格、4 个空格或制表符，压缩，以及在每一层按字母顺序对键排序。
+4. <strong>查看说明</strong>：错误会指出行和列。输出下方的说明列出哪些内容改成了 null。
+5. <strong>复制或下载</strong>：复制到剪贴板，或下载名为 converted.json 的文件。
+
+## 示例
+
+<p><strong>输入：</strong> <bdi lang="en" dir="ltr" translate="no">{"`{name: 'Alice', age: 30, // age in years\\n active: true,}`"}</bdi></p>
+
+<p><strong>输出：</strong> <bdi lang="en" dir="ltr" translate="no">{"`{\"name\":\"Alice\",\"age\":30,\"active\":true}` — keys quoted, comments removed, trailing comma stripped (shown minified)."}</bdi></p>
+
+---
+
+<p><strong>输入：</strong> <bdi lang="en" dir="ltr" translate="no">{"`{ undefined: undefined, fn: () => {} }`"}</bdi></p>
+
+<p><strong>输出：</strong> <bdi lang="en" dir="ltr" translate="no">{"Error at line 1, column 29: a function has no JSON form. Take `fn` out and you get `{\"undefined\": null}`."}</bdi></p>
+
+---
+
+<p><strong>输入：</strong> <bdi lang="en" dir="ltr" translate="no">{"`{ color: 0xff, big: 1_000, rate: NaN }`"}</bdi></p>
+
+<p><strong>输出：</strong> <bdi lang="en" dir="ltr" translate="no">{"`{ \"color\": 255, \"big\": 1000, \"rate\": null }`, with a note that NaN became null."}</bdi></p>
+
+## 常见问题
+
+<details>
+<summary><strong>JSON 无法表示的值会怎样？</strong></summary>
+
+`undefined`、`NaN`、`Infinity` 和数组中的空位变成 null，并有说明提示。函数、`new` 表达式、变量和带 `$\{...\}` 的模板字符串会让转换报错并停止，所以不会有内容悄悄消失。
+
+</details>
+
+<details>
+<summary><strong>会保留注释吗？</strong></summary>
+
+不会，JSON 规范里没有注释。// 和 /* */ 两种注释都会去掉。想要“带注释的 JSON”，请用 JSONC（VS Code 配置就用它），那是另一种格式。
+
+</details>
+
+<details>
+<summary><strong>尾随逗号呢？</strong></summary>
+
+会去掉。JSON 规范不允许，JS 允许。
+
+</details>
+
+<details>
+<summary><strong>BigInt、Date 和正则呢？</strong></summary>
+
+不接受。`10n`、`new Date()` 和 `/regex/` 都会报错，并指出位置。请写成你想存储的形式，例如日期写成 ISO 8601 字符串，BigInt 加上引号。
+
+</details>
+
+<details>
+<summary><strong>JSON → JS → JSON 能来回转换吗？</strong></summary>
+
+普通对象可以。JSON 转 JavaScript 转换器会加上 `const data =` 和分号，把它的结果粘贴回这里时，请去掉这两处。
+
+</details>
+
+<details>
+<summary><strong>支持 JSON5 吗？</strong></summary>
+
+大多数 JSON5 都可以，因为它用的也是这些宽松规则：注释、尾随逗号、单引号、不带引号的键、十六进制数字。输出始终是严格的 JSON。
+
+</details>
+
+## 技巧
+
+- 严格的 JSON：只用双引号，没有注释，没有尾随逗号，没有函数，没有 undefined。
+- 需要注释的配置，请用 JSONC（带注释的 JSON）或 YAML，不要用 JSON。
+- 需要人工编辑的 JSON 一定要美化；用于传输或想减小体积时再压缩。
+- 用 diff 比较两个对象之前，先打开“对键排序”，这样只会显示真正的差异。
+- 日期请使用 ISO 8601 字符串，各种语言都能解析。
+
+## 立即试用
+
+前往 <strong>[https://ztools.zaions.com/zh-Hans/js-to-json](https://ztools.zaions.com/zh-Hans/js-to-json)</strong> 打开并使用“JavaScript 转 JSON 转换器”。
+
+[打开工具 ↗](https://ztools.zaions.com/zh-Hans/js-to-json)
+
+---
+
+<small>最近更新：2026-12-26 · 作者：ZTools 团队 · [在 GitHub 上编辑此页](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/zh-Hans/docusaurus-plugin-content-docs/current/tools/conversion/js-to-json.mdx)</small>

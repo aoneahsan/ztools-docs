@@ -1,0 +1,135 @@
+---
+id: utf8-to-hex
+title: "UTF-8→16 進数変換 — 文字コードをバイト単位で調べる（無料）"
+description: "UTF-8 のテキストを、バイトを表す 16 進数に変換。区切りは選べます。絵文字やアジアの文字にも対応し、バイトの間にスペースやカンマ、0x を入れられます。"
+sidebar_label: "UTF-8→16 進数変換"
+keywords:
+  - "utf-8 to hex"
+  - "text to hex"
+  - "utf8 hex converter"
+  - "unicode to hex"
+  - "byte-level encoding viewer"
+  - "free hex encoder"
+  - "unicode debug"
+last_update:
+  date: 2026-12-26
+  author: "ZTools チーム"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# UTF-8→16 進数変換
+
+UTF-8→16 進数変換は、テキストを UTF-8 で表したときのバイトの並びを、16 進数で書き出すツールです。ASCII 以外の文字を 1 バイトずつ見る、文字コードの食い違いを調べる、16 進数の値を受け付ける場所（Wireshark のフィルター、16 進エディターで編集するバイナリファイル、低レベルのネットワークパケット）に生のバイトを入れる、といった場面で役立ちます。ZTools の UTF-8→16 進数変換は、Unicode のすべて（BMP と、絵文字や CJK 拡張のある追加面）に対応し、区切り（スペース、カンマ、コロン、改行、なし）と 0x の接頭辞を選べ、同じページで 16 進数をテキストに戻すこともできます。
+
+<ToolCTA href="https://ztools.zaions.com/utf8-to-hex" toolName="UTF-8→16 進数変換" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"\\\"Hello\\\" は 5 バイトなのに、\\\"héllo\\\" が 6 バイトなのはなぜですか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"ASCII の文字は 1 文字 1 バイトです。\\\"é\\\"（U+00E9）は UTF-8 で 2 バイト（c3 a9）必要なので、\\\"héllo\\\" は 6 バイトになります。\"}},{\"@type\":\"Question\",\"name\":\"絵文字は何バイトになりますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"🚀（U+1F680）のような 1 つの絵文字は 4 バイトです。☕ のように古いものには 3 バイトのものもあり、旗や家族のように複数の部分でできた絵文字は 8 バイト以上になります。\"}},{\"@type\":\"Question\",\"name\":\"UTF-16 の 16 進数に直接変換できますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"いいえ。バイトは常に UTF-8 です。UTF-16 には、別の変換ツールが必要です。\"}},{\"@type\":\"Question\",\"name\":\"テキストに BOM があるとどうなりますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"先頭の BOM（UTF-8 では EF BB BF）は、16 進数の出力に現れます。外すスイッチはないので、要らなければ最初の 3 バイトを削除してください。\"}},{\"@type\":\"Question\",\"name\":\"16 進数は大文字ですか、小文字ですか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"「詳細設定」の「大文字の 16 進数」をオンにしなければ、小文字です。どちらも同じバイトを表します。\"}},{\"@type\":\"Question\",\"name\":\"無効な UTF-8 を扱えますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"入力したテキストは、常に有効な UTF-8 になります。このページでのデコードは厳密で、壊れたバイトがあるとエラーになります。「16 進数から UTF-8 に変換」には、エラーの代わりに印を付ける寛容モードがあります。\"}}]}"}</script>
+</head>
+
+## 使いどころ
+
+### 文字コードの不具合の調査
+
+曲がったアポストロフィが "â€™" と表示されるとき。本物の ’ を変換すると、e2 80 99 になります。保存されているバイトが同じなら、データは正しく、読む側のプログラムが間違った文字コードを使っています。
+
+### Wireshark とネットワークの解析
+
+フィルターには、バイト単位のパターン（例：`tcp contains 48:65:6c:6c:6f`）が必要です。区切りをコロンにすると、"Hello" がその形で出ます。
+
+### コードにバイトを埋め込む
+
+テストデータで、決まった文字列をバイトで使いたいとき。0x の接頭辞とカンマの区切りにすれば、`0x48, 0x65, 0x6c, 0x6c, 0x6f` のように、配列にそのまま入れられます。
+
+### 授業での実演
+
+"€" が UTF-8 で 3 バイト（E2 82 AC）だと見せましょう。バイトを目で見ると、抽象的な話が具体的になります。
+
+## 仕組み
+
+1. <strong>テキストを貼り付ける</strong>：どんな Unicode でもかまいません。ラテン文字、中国語、日本語、韓国語、絵文字などです。
+2. <strong>UTF-8 にエンコードする</strong>：コードポイントごとに、UTF-8 の規則で 1〜4 バイトになります。
+3. <strong>16 進数の書式を決める</strong>：1 バイト → 2 桁の 16 進数です。「詳細設定」で区切りを選びます。スペース（`48 65 6c`）、カンマ（`48, 65, 6c`）、コロン（`48:65:6c`）、改行、なしがあります。0x を付ける、大文字にする、2、4、8、16 バイトごとに改行する、という設定もできます。
+4. <strong>コピーまたはダウンロードする</strong>：16 進数をコピーするか、.txt ファイルで保存します。バッジに、文字数とバイト数が表示されます。
+5. <strong>元に戻す</strong>：「入れ替え」を押すと、16 進数が入力に移ってテキストに戻るので、何も失われていないことを確かめられます。
+
+## 例
+
+<p><strong>入力：</strong> <bdi lang="en" dir="ltr" translate="no">{"Hello (UTF-8 → hex, space-separated)"}</bdi></p>
+
+<p><strong>出力：</strong> <bdi lang="en" dir="ltr" translate="no">{"48 65 6c 6c 6f"}</bdi></p>
+
+---
+
+<p><strong>入力：</strong> <bdi lang="en" dir="ltr" translate="no">{"€ (UTF-8)"}</bdi></p>
+
+<p><strong>出力：</strong> <bdi lang="en" dir="ltr" translate="no">{"e2 82 ac"}</bdi></p>
+
+---
+
+<p><strong>入力：</strong> <bdi lang="en" dir="ltr" translate="no">{"🚀 (UTF-8, 4 bytes)"}</bdi></p>
+
+<p><strong>出力：</strong> <bdi lang="en" dir="ltr" translate="no">{"f0 9f 9a 80"}</bdi></p>
+
+## よくある質問
+
+<details>
+<summary><strong>"Hello" は 5 バイトなのに、"héllo" が 6 バイトなのはなぜですか？</strong></summary>
+
+ASCII の文字は 1 文字 1 バイトです。"é"（U+00E9）は UTF-8 で 2 バイト（c3 a9）必要なので、"héllo" は 6 バイトになります。
+
+</details>
+
+<details>
+<summary><strong>絵文字は何バイトになりますか？</strong></summary>
+
+🚀（U+1F680）のような 1 つの絵文字は 4 バイトです。☕ のように古いものには 3 バイトのものもあり、旗や家族のように複数の部分でできた絵文字は 8 バイト以上になります。
+
+</details>
+
+<details>
+<summary><strong>UTF-16 の 16 進数に直接変換できますか？</strong></summary>
+
+いいえ。バイトは常に UTF-8 です。UTF-16 には、別の変換ツールが必要です。
+
+</details>
+
+<details>
+<summary><strong>テキストに BOM があるとどうなりますか？</strong></summary>
+
+先頭の BOM（UTF-8 では EF BB BF）は、16 進数の出力に現れます。外すスイッチはないので、要らなければ最初の 3 バイトを削除してください。
+
+</details>
+
+<details>
+<summary><strong>16 進数は大文字ですか、小文字ですか？</strong></summary>
+
+「詳細設定」の「大文字の 16 進数」をオンにしなければ、小文字です。どちらも同じバイトを表します。
+
+</details>
+
+<details>
+<summary><strong>無効な UTF-8 を扱えますか？</strong></summary>
+
+入力したテキストは、常に有効な UTF-8 になります。このページでのデコードは厳密で、壊れたバイトがあるとエラーになります。「16 進数から UTF-8 に変換」には、エラーの代わりに印を付ける寛容モードがあります。
+
+</details>
+
+## ヒント
+
+- Wireshark のフィルターでは、コロンの区切りを使いましょう（`48:65:6c:6c:6f`）。
+- コードに埋め込むなら、0x の接頭辞をオンにしましょう。`\\x48` の形にするには、エディターで 0x を \\x に置き換えます。
+- 大切な場所でバイトを使う前に、「入れ替え」を押して、もう一度テキストを読みましょう。
+- 文字化けを調べるときは、システムが「持っているつもり」のバイトも書き出しましょう。2 つを比べると、どこで間違って読み取られたかがわかります。
+- 見た目が同じでもバイトが違う文字は、別の文字です。ラテン文字の a は 61、キリル文字の а は d0 b0 です。
+
+## 今すぐ試す
+
+<strong>[https://ztools.zaions.com/ja/utf8-to-hex](https://ztools.zaions.com/ja/utf8-to-hex)</strong>でUTF-8→16 進数変換を開いて使います。
+
+[ツールを開く ↗](https://ztools.zaions.com/ja/utf8-to-hex)
+
+---
+
+<small>最終更新：2026-12-26 · 執筆：ZTools チーム · [このページを GitHub で編集](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/ja/docusaurus-plugin-content-docs/current/tools/encoding/utf8-to-hex.mdx)</small>

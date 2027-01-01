@@ -1,0 +1,133 @@
+---
+id: json-to-js
+title: "Convertisseur JSON en JavaScript : objet littéral prêt à coller"
+description: "Convertissez du JSON en objet littéral JavaScript plus léger : clés sans guillemets, guillemets simples, préfixe const au choix. Collez une réponse d’API, posez-la dans le code."
+sidebar_label: "Convertisseur JSON en JavaScript"
+keywords:
+  - "json to js"
+  - "json to javascript"
+  - "json to object literal"
+  - "json to js object"
+  - "json to js converter"
+last_update:
+  date: 2026-12-26
+  author: "L’équipe ZTools"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# Convertisseur JSON en JavaScript
+
+Un convertisseur JSON en JavaScript transforme du JSON strict en objet littéral JavaScript : clés sans guillemets (quand l’identifiant est valide), guillemets simples (plus naturels en JS), déclaration `const`, `export const` ou `module.exports`, indentation au choix. Il sert à coller une config JSON dans un fichier JS avec une syntaxe plus nette, à fabriquer des fixtures à partir de réponses d’API, ou à rendre un JSON plus lisible sous forme de JS. Le Convertisseur JSON en JavaScript de ZTools échappe les sauts de ligne et les caractères de contrôle dans les chaînes, met entre guillemets toute clé qui n’est pas un identifiant simple, et vous avertit quand un nombre entier est trop grand pour que JavaScript le garde exactement.
+
+<ToolCTA href="https://ztools.zaions.com/json-to-js" toolName="Convertisseur JSON en JavaScript" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"Quand une clé garde-t-elle ses guillemets ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Quand elle commence par un chiffre, contient un trait d’union ou une espace, est un mot réservé, ou a des lettres hors de l’alphabet anglais de base. JavaScript en admet certaines sans guillemets, mais les guillemets ne posent jamais problème.\"}},{\"@type\":\"Question\",\"name\":\"Guillemets simples ou doubles ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Les deux sont valides en JS. Beaucoup de projets JS et TS ont choisi les simples, et Prettier met des doubles par défaut. L’outil part des simples ; vous pouvez changer.\"}},{\"@type\":\"Question\",\"name\":\"Le résultat passera-t-il ESLint ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Cela dépend de vos règles. Le résultat a des points-virgules, pas de virgules finales, et des clés sans guillemets quand c’est possible. Lancez eslint --fix ou Prettier après le collage pour l’aligner sur votre projet.\"}},{\"@type\":\"Question\",\"name\":\"Peut-on relire ce JS comme des données ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Oui, le résultat est du JS valide et redonne les mêmes données à l’exécution. Pour revenir au JSON, collez la partie qui va de { à } dans le Convertisseur JavaScript en JSON.\"}},{\"@type\":\"Question\",\"name\":\"Les dates ISO deviennent-elles des objets Date ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Non. Le JSON n’a pas de type date : une date est une chaîne et le reste. Appelez new Date(data.created) dans votre code quand il vous faut l’objet.\"}},{\"@type\":\"Question\",\"name\":\"Et les très grands nombres ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"JavaScript ne garde pas exactement les nombres entiers au-delà de 9 007 199 254 740 991 : ils sont arrondis, et l’outil vous avertit. Dans le JSON, gardez les longs identifiants sous forme de chaînes.\"}}]}"}</script>
+</head>
+
+## Cas d’utilisation
+
+### D’une config JSON à un module JS
+
+Une config `.json` devient un module `.js` pour accueillir des commentaires et des valeurs calculées : choisissez « Export ES6 », nommez-la config, et vous obtenez `export const config = \{...\};`.
+
+### D’une réponse d’API à une fixture
+
+Vous avez capturé une réponse JSON et voulez une fixture en JS pour vos tests. Collez-la, copiez le résultat et ajoutez vos commentaires.
+
+### D’un bloc de JSON à du JS lisible
+
+Une config JSON de 200 lignes se lit mal. Un objet littéral JS, clés sans guillemets et guillemets simples, passe mieux.
+
+### Migrer du JSON vers un module CommonJS
+
+Choisissez `module.exports` : le JSON devient un fichier CommonJS que vous pouvez charger avec `require`, commenter et compléter.
+
+## Comment ça marche
+
+1. <strong>Collez le JSON</strong> : Du JSON strict et valide, ou pressez « Charger un exemple ». Un JSON non valide affiche le message d’erreur de l’analyseur.
+2. <strong>Choisissez le style de sortie</strong> : `const`, `module.exports` ou « Export ES6 ». Pour le premier et le dernier, tapez un nom de variable (data par défaut).
+3. <strong>Réglez guillemets et clés (facultatif)</strong> : Sous « Paramètres avancés » : guillemets simples ou doubles, clés avec ou sans guillemets, et 2 espaces, 4 espaces ou tabulation.
+4. <strong>Lisez le résultat</strong> : Il se met à jour pendant la frappe. Un avertissement apparaît si un très grand nombre entier a été arrondi.
+5. <strong>Copiez ou téléchargez</strong> : Dans le presse-papiers, ou dans un fichier nommé converted.js.
+
+## Exemples
+
+<p><strong>Saisie :</strong> <bdi lang="en" dir="ltr" translate="no">{"`{\"name\":\"Alice\",\"age\":30,\"active\":true}`"}</bdi></p>
+
+<p><strong>Résultat :</strong> <bdi lang="en" dir="ltr" translate="no">{"`const data = { name: 'Alice', age: 30, active: true };` with one property per line — keys unquoted, single quotes, idiomatic JS."}</bdi></p>
+
+---
+
+<p><strong>Saisie :</strong> <bdi lang="en" dir="ltr" translate="no">{"`{\"created\":\"2026-05-06T10:00:00Z\"}`"}</bdi></p>
+
+<p><strong>Résultat :</strong> <bdi lang="en" dir="ltr" translate="no">{"`const data = { created: '2026-05-06T10:00:00Z' };` — dates stay strings. Wrap one in `new Date(...)` yourself where you need it."}</bdi></p>
+
+---
+
+<p><strong>Saisie :</strong> <bdi lang="en" dir="ltr" translate="no">{"JSON with `\"2nd-key\": ...`"}</bdi></p>
+
+<p><strong>Résultat :</strong> <bdi lang="en" dir="ltr" translate="no">{"`'2nd-key'` stays quoted (not a valid JS identifier)."}</bdi></p>
+
+## Questions fréquentes
+
+<details>
+<summary><strong>Quand une clé garde-t-elle ses guillemets ?</strong></summary>
+
+Quand elle commence par un chiffre, contient un trait d’union ou une espace, est un mot réservé, ou a des lettres hors de l’alphabet anglais de base. JavaScript en admet certaines sans guillemets, mais les guillemets ne posent jamais problème.
+
+</details>
+
+<details>
+<summary><strong>Guillemets simples ou doubles ?</strong></summary>
+
+Les deux sont valides en JS. Beaucoup de projets JS et TS ont choisi les simples, et Prettier met des doubles par défaut. L’outil part des simples ; vous pouvez changer.
+
+</details>
+
+<details>
+<summary><strong>Le résultat passera-t-il ESLint ?</strong></summary>
+
+Cela dépend de vos règles. Le résultat a des points-virgules, pas de virgules finales, et des clés sans guillemets quand c’est possible. Lancez `eslint --fix` ou Prettier après le collage pour l’aligner sur votre projet.
+
+</details>
+
+<details>
+<summary><strong>Peut-on relire ce JS comme des données ?</strong></summary>
+
+Oui, le résultat est du JS valide et redonne les mêmes données à l’exécution. Pour revenir au JSON, collez la partie qui va de `\{` à `\}` dans le Convertisseur JavaScript en JSON.
+
+</details>
+
+<details>
+<summary><strong>Les dates ISO deviennent-elles des objets Date ?</strong></summary>
+
+Non. Le JSON n’a pas de type date : une date est une chaîne et le reste. Appelez `new Date(data.created)` dans votre code quand il vous faut l’objet.
+
+</details>
+
+<details>
+<summary><strong>Et les très grands nombres ?</strong></summary>
+
+JavaScript ne garde pas exactement les nombres entiers au-delà de 9 007 199 254 740 991 : ils sont arrondis, et l’outil vous avertit. Dans le JSON, gardez les longs identifiants sous forme de chaînes.
+
+</details>
+
+## Astuces
+
+- Guillemets simples + clés sans guillemets + indentation de 2 espaces = le JS moderne tel qu’on l’écrit.
+- Donnez son nom à la variable avant de copier ; l’outil vous dit si c’est un mot réservé ou s’il commence par un chiffre.
+- Pour TypeScript, prenez l’outil JSON en TypeScript pour les types, et celui-ci pour les données.
+- Pour un très gros JSON (plus de 10 000 lignes), gardez-le plutôt en JSON et écrivez `import json from "./data.json"`.
+- Pour un objet aux clés dynamiques, le résultat peut garder beaucoup de guillemets : c’est normal, JS l’exige.
+
+## Essayer maintenant
+
+Ouvrez Convertisseur JSON en JavaScript sur <strong>[https://ztools.zaions.com/fr/json-to-js](https://ztools.zaions.com/fr/json-to-js)</strong> pour utiliser l’outil.
+
+[Ouvrir l’outil ↗](https://ztools.zaions.com/fr/json-to-js)
+
+---
+
+<small>Dernière mise à jour : 2026-12-26 · Auteur : L’équipe ZTools · [Modifier cette page sur GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/fr/docusaurus-plugin-content-docs/current/tools/conversion/json-to-js.mdx)</small>

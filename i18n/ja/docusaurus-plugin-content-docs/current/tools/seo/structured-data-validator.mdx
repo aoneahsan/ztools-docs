@@ -1,0 +1,128 @@
+---
+id: structured-data-validator
+title: "構造化データ検証ツール — JSON-LD と Schema.org を確認"
+description: "JSON-LD を貼り付けると、入力しながら確認します。有効な JSON か、@context、@type、Schema.org の 16 種類の必須と推奨の項目。無料、ブラウザー内で動作。"
+sidebar_label: "構造化データ検証ツール"
+keywords:
+  - "structured data validator"
+  - "json-ld validator"
+  - "schema.org validator"
+  - "rich results test"
+  - "json-ld syntax checker"
+  - "free schema tester"
+  - "json ld checker"
+last_update:
+  date: 2026-12-27
+  author: "ZTools チーム"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# 構造化データ検証ツール
+
+構造化データ検証ツールは、機械が読むためのページの説明を、検索エンジンより先に確かめます。ZTools の構造化データ検証ツールは、Google が推奨する JSON-LD を扱います。コードか `&lt;script&gt;` タグ全体を貼り付けると、JSON の構文、`@context`、`@type`、入れ子のオブジェクト、空の値を調べます。よく使う 16 種類（Article、NewsArticle、BlogPosting、Product、Offer、Organization、LocalBusiness、Person、WebSite、WebPage、FAQPage、BreadcrumbList、Event、Recipe、VideoObject、SoftwareApplication）では、足りない必須と推奨の項目も並べます。Microdata と RDFa は読みません。
+
+<ToolCTA href="https://ztools.zaions.com/structured-data-validator" toolName="構造化データ検証ツール" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"JSON-LD、Microdata、RDFa のどれを使うべきですか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"JSON-LD は Google が推奨する形式で、いちばん保守しやすくなっています（\\u003chead> の中の 1 つの \\u003cscript> ブロックに収まる）。Microdata と RDFa は属性が HTML に入り混じり、扱いにくくなります。新しいサイトには JSON-LD を使い、古い Microdata は改修のときに変換しましょう。\"}},{\"@type\":\"Question\",\"name\":\"リッチリザルトの対象になることと、実際に表示されることは同じですか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"いいえ。対象になることは必要ですが、それだけでは足りません。Google は、ほかの品質の要素（E-E-A-T、内容の深さ、サイトの評判）も見て、いつ表示するかを決めます。100% 有効なページでも、リッチリザルトが一度も出ないことがあります。\"}},{\"@type\":\"Question\",\"name\":\"1 ページに複数の JSON-LD ブロックを入れてもよいですか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"はい。ページが本当に複数のエンティティを表すなら、入れるべきです（BreadcrumbList を伴う記事、Organization を伴う商品ページなど）。ここではすべての script タグを一度に貼り付けられ、エンティティごとに報告が出ます。\"}},{\"@type\":\"Question\",\"name\":\"Google のリッチリザルトテストとは何が違いますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"このツールはブラウザー内で動作し、入力に合わせて更新され、Person や WebSite など、リッチリザルトのない種類も確認します。Google のテストは公開中のページを取得でき、Google の最新のルールをすべて適用します。コードを書いている間はこのツール、公開する前は Google のものを使ってください。\"}},{\"@type\":\"Question\",\"name\":\"FAQPage の乱用は？今もインデックスに登録されますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Google は 2023年8月に、FAQ のリッチリザルトを、よく知られた政府と医療のサイトに限定しました。ほかのサイトも FAQPage のマークアップを公開でき、ページの説明としては今も有効ですが、検索結果に開閉できる質問が出ることは期待しないでください。\"}},{\"@type\":\"Question\",\"name\":\"重複したスキーマや食い違うスキーマを見つけられますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"いいえ。エンティティごとに別々に確認するので、@id が同じ 2 つのブロックも、同じ商品に違う価格を付けたものも、どちらも合格します。レポートで、自分の目で比べてください。\"}}]}"}</script>
+</head>
+
+## 使いどころ
+
+### 新しい JSON-LD を公開前に確認する
+
+ブログのテンプレートに Article のスキーマを加えたら、貼り付けてください。見出し、著者、日付があるか、画像や発行元など、どの推奨項目がまだ足りないかがすぐにわかります。
+
+### GSC がスキーマのエラーを報告する原因を調べる
+
+GSC に項目が足りないと出たら、ページのソースから JSON-LD のブロックをコピーして貼り付けます。エンティティと足りない項目の名前が示されるので、警告が消えるまで入力欄の中でコードを直せます。
+
+### Microdata から JSON-LD に移行する
+
+古い Microdata の JSON-LD 版を書き、入れ替える前にここで検証します。このツールが読むのは新しい JSON-LD だけなので、古いマークアップとの比較は自分で行ってください。
+
+### 公開前に Product と Offer のマークアップを確認する
+
+Product では名前が必須で、画像、ブランド、offers、sku、評価を推奨します。Offer だけを貼り付けると、price と priceCurrency が必須になります。Google 自身の販売者向けの一覧はもっと長いので、最後にリッチリザルトテストで確かめてください。
+
+## 仕組み
+
+1. <strong>JSON-LD を貼り付ける</strong>：JSON だけでも、`&lt;script type="application/ld+json"&gt;` タグごとでも構いません。複数の script タグを貼り付けると、すべての JSON-LD ブロックをまとめて読んで確認します。URL の欄はありません。
+2. <strong>@type でエンティティを見分ける</strong>：1 つのオブジェクト、配列、`@graph` のどれでもよく、中のエンティティごとに報告が出ます。16 種類以外の型には警告が付き、一般的な確認だけを行います。
+3. <strong>内蔵の一覧と照らし合わせる</strong>：対応する種類ごとに、必須と推奨の項目があります。項目があり、空でないことを確かめますが、日付や価格がもっともらしいかどうかは確かめません。
+4. <strong>合格、不合格、警告を読む</strong>：不合格：壊れた JSON、`@context` や `@type` の不足、必須項目の不足。警告：推奨項目の不足、型のない入れ子のオブジェクト、空の文字列。「合格した項目を隠す」にすると、問題だけが残ります。
+5. <strong>レポートをコピーまたはダウンロードする</strong>：レポートは、すべてのエンティティのすべての確認結果を並べたプレーンテキストのファイルです。
+
+## 例
+
+<p><strong>入力：</strong> <bdi lang="en" dir="ltr" translate="no">{"JSON-LD Article with @context, @type, headline, author, datePublished"}</bdi></p>
+
+<p><strong>出力：</strong> <bdi lang="en" dir="ltr" translate="no">{"0 failed, 5 warnings: recommended fields image, dateModified, publisher, description and mainEntityOfPage are missing."}</bdi></p>
+
+---
+
+<p><strong>入力：</strong> <bdi lang="en" dir="ltr" translate="no">{"JSON-LD FAQPage with 3 questions"}</bdi></p>
+
+<p><strong>出力：</strong> <bdi lang="en" dir="ltr" translate="no">{"0 failed, 0 warnings. mainEntity is present, and the nested Question and Answer objects are noted as typed. Whether each answer has text is not checked."}</bdi></p>
+
+## よくある質問
+
+<details>
+<summary><strong>JSON-LD、Microdata、RDFa のどれを使うべきですか？</strong></summary>
+
+JSON-LD は Google が推奨する形式で、いちばん保守しやすくなっています（`&lt;head&gt;` の中の 1 つの `&lt;script&gt;` ブロックに収まる）。Microdata と RDFa は属性が HTML に入り混じり、扱いにくくなります。新しいサイトには JSON-LD を使い、古い Microdata は改修のときに変換しましょう。
+
+</details>
+
+<details>
+<summary><strong>リッチリザルトの対象になることと、実際に表示されることは同じですか？</strong></summary>
+
+いいえ。対象になることは必要ですが、それだけでは足りません。Google は、ほかの品質の要素（E-E-A-T、内容の深さ、サイトの評判）も見て、いつ表示するかを決めます。100% 有効なページでも、リッチリザルトが一度も出ないことがあります。
+
+</details>
+
+<details>
+<summary><strong>1 ページに複数の JSON-LD ブロックを入れてもよいですか？</strong></summary>
+
+はい。ページが本当に複数のエンティティを表すなら、入れるべきです（BreadcrumbList を伴う記事、Organization を伴う商品ページなど）。ここではすべての script タグを一度に貼り付けられ、エンティティごとに報告が出ます。
+
+</details>
+
+<details>
+<summary><strong>Google のリッチリザルトテストとは何が違いますか？</strong></summary>
+
+このツールはブラウザー内で動作し、入力に合わせて更新され、Person や WebSite など、リッチリザルトのない種類も確認します。Google のテストは公開中のページを取得でき、Google の最新のルールをすべて適用します。コードを書いている間はこのツール、公開する前は Google のものを使ってください。
+
+</details>
+
+<details>
+<summary><strong>FAQPage の乱用は？今もインデックスに登録されますか？</strong></summary>
+
+Google は 2023年8月に、FAQ のリッチリザルトを、よく知られた政府と医療のサイトに限定しました。ほかのサイトも FAQPage のマークアップを公開でき、ページの説明としては今も有効ですが、検索結果に開閉できる質問が出ることは期待しないでください。
+
+</details>
+
+<details>
+<summary><strong>重複したスキーマや食い違うスキーマを見つけられますか？</strong></summary>
+
+いいえ。エンティティごとに別々に確認するので、`@id` が同じ 2 つのブロックも、同じ商品に違う価格を付けたものも、どちらも合格します。レポートで、自分の目で比べてください。
+
+</details>
+
+## ヒント
+
+- JSON-LD に統一し、改修のたびに Microdata をなくしていきましょう。
+- Article と BlogPosting には、必ず `datePublished` と `dateModified` の両方を入れましょう。`dateModified` が新しさを示します。
+- Product のスキーマでは、最初から offers に price と priceCurrency を入れましょう。これがない商品は、検索で価格を表示できません。
+- CMS のテンプレートを変えるたびに検証し直しましょう。テンプレートの不具合 1 つが、それを使うすべてのページで繰り返されます。
+
+## 今すぐ試す
+
+<strong>[https://ztools.zaions.com/ja/structured-data-validator](https://ztools.zaions.com/ja/structured-data-validator)</strong>で構造化データ検証ツールを開いて使います。
+
+[ツールを開く ↗](https://ztools.zaions.com/ja/structured-data-validator)
+
+---
+
+<small>最終更新：2026-12-27 · 執筆：ZTools チーム · [このページを GitHub で編集](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/ja/docusaurus-plugin-content-docs/current/tools/seo/structured-data-validator.mdx)</small>

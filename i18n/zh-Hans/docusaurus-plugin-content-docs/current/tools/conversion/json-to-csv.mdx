@@ -1,0 +1,133 @@
+---
+id: json-to-csv
+title: "JSON 转 CSV：把对象展开为电子表格"
+description: "把 JSON 数组转换为 CSV，自动识别表头，正确加引号，并展开嵌套对象。粘贴 JSON，即可在 Excel 或 Sheets 中打开文件。"
+sidebar_label: "JSON 转 CSV"
+keywords:
+  - "json to csv"
+  - "convert json to csv"
+  - "json to spreadsheet"
+  - "json to excel"
+  - "flatten json to csv"
+  - "json csv converter online"
+  - "free json csv tool"
+  - "json array to csv"
+last_update:
+  date: 2026-12-26
+  author: "ZTools 团队"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# JSON 转 CSV
+
+JSON 转 CSV 工具接收 JSON 对象数组，生成每个对象占一行的 CSV 文件，并以所有对象的键合起来作为表头。ZTools JSON 转 CSV 工具按 RFC 4180 加引号（含有逗号、引号或换行的字段用双引号包裹，字段内的引号写成两个），支持用点号连接的键展开嵌套对象，缺少的键会留成空单元格。文件可以在 Excel、Google Sheets、Apple Numbers 和 LibreOffice Calc 中打开，也能用 `COPY FROM` 或 `LOAD DATA` 载入数据库。
+
+<ToolCTA href="https://ztools.zaions.com/tools/json-to-csv" toolName="JSON 转 CSV" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"如果数组中各对象的键不同，会怎样？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"表头是所有对象的键的总和。某一行缺少的键会留成空单元格，不会丢掉任何一列。\"}},{\"@type\":\"Question\",\"name\":\"支持嵌套数组吗？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"嵌套数组会以 JSON 字符串写进 CSV 单元格，例如 tags 显示为 [\\\"a\\\",\\\"b\\\"]。如果需要每一项占一行，请在转换前调整 JSON 的结构。\"}},{\"@type\":\"Question\",\"name\":\"是每个字段都加引号，还是只在需要时加？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"只在需要时加（RFC 4180 的最少引号规则）：含有分隔符、引号或换行的字段。这样 CSV 最小，又符合规范。\"}},{\"@type\":\"Question\",\"name\":\"可以把分隔符改为分号或制表符吗？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"可以，分隔符选项支持逗号、分号、制表符和竖线。如果你所在地区的 Excel 默认用分号（欧洲大陆大多数国家），这很有用。\"}},{\"@type\":\"Question\",\"name\":\"null 和 undefined 怎样处理？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"null，或某个对象中缺少的键，都会变成空单元格。JSON 本身没有 undefined。\"}},{\"@type\":\"Question\",\"name\":\"再次转换同一段 JSON，输出会一样吗？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"会。列的顺序由键首次出现的顺序决定，同样的输入结果固定，再次转换得到的输出每个字节都相同。\"}}]}"}</script>
+</head>
+
+## 适用场景
+
+### 把 API 响应导出为电子表格给相关人员
+
+产品经理、市场人员和财务团队整天和电子表格打交道。把 `/users.json`、`/orders.json` 或分析导出文件转换为 CSV，放进 Sheets，他们就能做透视表、筛选和图表，完全不用碰 JSON。
+
+### 把 JSON 数据批量导入关系型数据库
+
+Postgres 的 `\\copy table FROM 'file.csv' CSV HEADER` 能一次载入整个文件。先把 JSON 转换为 CSV，再批量载入，比每行执行一条 INSERT 语句快得多。
+
+### 为自己的应用规划 CSV 导出
+
+用户在你的应用中点击“下载 CSV”时，前端可以从 API 获取 JSON，在客户端转换。先把一个真实响应粘贴到这里，看看用户会得到哪些列，哪些嵌套字段需要更好的名称。
+
+### 与非技术同事共享结构化数据
+
+把 JSON 文件发给同事，他会问“这怎么打开？”。把同样的数据以 CSV 发过去，双击就能看。在工程领域之外，CSV 是表格数据通用的交换格式。
+
+## 工作原理
+
+1. <strong>把 JSON 数组粘贴到输入框</strong>：使用对象数组：`[\{...\}, \{...\}]`。单个对象会变成一行。单独的数字或文本会报错，并说明需要什么。
+2. <strong>设置展开方式</strong>：嵌套对象会变成以点号命名的列（`address.city`）。关闭“展开嵌套对象”，每个嵌套对象就会以 JSON 形式保留在一列中。
+3. <strong>CSV 边输入边显示</strong>：工具会遍历每个对象，把所有键合起来作为表头，再为每个对象输出一行 CSV，并按 RFC 4180 正确加引号。
+4. <strong>检查输出</strong>：检查表头行是否包含你需要的每一列。超过 200,000 个字符时，框中只显示开头部分，“复制”和“下载”仍会给你全部内容。
+5. <strong>下载或复制</strong>：保存为 `converted.csv`，用电子表格打开。如果 Excel 中带重音的字母或中文显示不正常，请打开“UTF-8 BOM”再下载一次。
+
+## 示例
+
+<p><strong>输入：</strong> <bdi lang="en" dir="ltr" translate="no">{"[{\"name\":\"Ahsan\",\"city\":\"Lahore\"},{\"name\":\"Fatima\",\"city\":\"Karachi\"}]"}</bdi></p>
+
+<strong>输出：</strong>
+
+<pre className="typedSample" lang="en" dir="ltr" translate="no">{"name,city\nAhsan,Lahore\nFatima,Karachi"}</pre>
+
+---
+
+<p><strong>输入：</strong> <bdi lang="en" dir="ltr" translate="no">{"[{\"id\":1,\"meta\":{\"tag\":\"a\",\"score\":3}}]"}</bdi></p>
+
+<strong>输出：</strong>
+
+<pre className="typedSample" lang="en" dir="ltr" translate="no">{"id,meta.tag,meta.score\n1,a,3"}</pre>
+
+## 常见问题
+
+<details>
+<summary><strong>如果数组中各对象的键不同，会怎样？</strong></summary>
+
+表头是所有对象的键的总和。某一行缺少的键会留成空单元格，不会丢掉任何一列。
+
+</details>
+
+<details>
+<summary><strong>支持嵌套数组吗？</strong></summary>
+
+嵌套数组会以 JSON 字符串写进 CSV 单元格，例如 tags 显示为 ["a","b"]。如果需要每一项占一行，请在转换前调整 JSON 的结构。
+
+</details>
+
+<details>
+<summary><strong>是每个字段都加引号，还是只在需要时加？</strong></summary>
+
+只在需要时加（RFC 4180 的最少引号规则）：含有分隔符、引号或换行的字段。这样 CSV 最小，又符合规范。
+
+</details>
+
+<details>
+<summary><strong>可以把分隔符改为分号或制表符吗？</strong></summary>
+
+可以，分隔符选项支持逗号、分号、制表符和竖线。如果你所在地区的 Excel 默认用分号（欧洲大陆大多数国家），这很有用。
+
+</details>
+
+<details>
+<summary><strong>null 和 undefined 怎样处理？</strong></summary>
+
+null，或某个对象中缺少的键，都会变成空单元格。JSON 本身没有 undefined。
+
+</details>
+
+<details>
+<summary><strong>再次转换同一段 JSON，输出会一样吗？</strong></summary>
+
+会。列的顺序由键首次出现的顺序决定，同样的输入结果固定，再次转换得到的输出每个字节都相同。
+
+</details>
+
+## 技巧
+
+- 每次都看看输出的前 3 行，确认表头符合预期。
+- 数组很大时，先粘贴几百行检查各列，因为每次改动页面都会重新转换。
+- 如果 Excel 把所有内容都放进 A 列，请把分隔符设为分号，再下载一次。Excel 会使用你所在地区的列表分隔符。
+- 在 Google Sheets 中，把 CSV 粘贴到 A1，然后选择“数据 → 将文本拆分为列”。
+
+## 立即试用
+
+前往 <strong>[https://ztools.zaions.com/zh-Hans/tools/json-to-csv](https://ztools.zaions.com/zh-Hans/tools/json-to-csv)</strong> 打开并使用“JSON 转 CSV”。
+
+[打开工具 ↗](https://ztools.zaions.com/zh-Hans/tools/json-to-csv)
+
+---
+
+<small>最近更新：2026-12-26 · 作者：ZTools 团队 · [在 GitHub 上编辑此页](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/zh-Hans/docusaurus-plugin-content-docs/current/tools/conversion/json-to-csv.mdx)</small>

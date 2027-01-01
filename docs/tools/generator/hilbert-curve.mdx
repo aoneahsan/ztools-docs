@@ -1,24 +1,24 @@
 ---
 id: hilbert-curve
 title: "Hilbert Curve Generator — Space-Filling Fractal, Free"
-description: "Generate Hilbert space-filling curves at any order to see how 1D maps to 2D. Orders 1 to 7, with your own colours and line width, exported as a clean SVG."
+description: "Generate Hilbert space-filling curves at orders 1 to 7 and see how a line fills a square. Set the colour and line width, animate it, export SVG or PNG."
 sidebar_label: "Hilbert Curve Generator"
 keywords:
   - "hilbert curve generator"
   - "space filling curve online"
   - "hilbert fractal svg"
-  - "morton hilbert visualization"
+  - "hilbert curve animation"
   - "recursive curve fractal"
 last_update:
-  date: 2026-05-06
-  author: The ZTools team
+  date: 2026-12-26
+  author: "The ZTools team"
 ---
 
 import ToolCTA from '@site/src/components/ToolCTA';
 
 # Hilbert Curve Generator
 
-The Hilbert curve is a space-filling fractal that maps a 1D line onto a 2D square — and at infinite iteration, fills every point. Each order N produces a curve that visits every cell of a 2^N × 2^N grid exactly once, with the property that nearby points on the line stay nearby in the square (locality preservation). Used in image compression, database indexing (BigTable, HBase), spatial-hash algorithms, and computer graphics for cache-friendly traversal. The ZTools Hilbert Curve Generator draws orders 1-7 in SVG with configurable colours and stroke styles.
+The Hilbert curve is a space-filling fractal that maps a 1D line onto a 2D square, and at infinite iteration fills every point. Each order N produces a curve that visits every cell of a 2^N × 2^N grid exactly once, and points that are near each other on the line stay near each other in the square (locality preservation). It is used in image dithering, in spatial indexes such as Google's S2 library, and in computer graphics for cache-friendly traversal. The ZTools Hilbert Curve Generator draws orders 1 to 7 with your own line colour, background and line width, and can animate the path from start to end.
 
 <ToolCTA href="https://ztools.zaions.com/hilbert-curve" toolName="Hilbert Curve Generator" kind="browser" />
 
@@ -28,68 +28,68 @@ The Hilbert curve is a space-filling fractal that maps a 1D line onto a 2D squar
 
 Computer-science teaching: how do you map 1D to 2D while preserving locality? Show the Hilbert curve at increasing orders.
 
-### Database indexing intuition
+### Spatial indexing explained
 
-BigTable / HBase use Hilbert ordering for row keys. The curve shows why nearby keys land in nearby disk pages.
+Google's S2 library numbers map cells along a Hilbert curve. The drawing shows why cells with close numbers are close on the map.
 
 ### Generative art
 
-High-order Hilbert curves are visually striking — repetitive yet organic.
+A high-order curve in one bold colour works as a poster or a background pattern. Shuffle color suggests a new line colour.
 
 ### Teach recursion + structural induction
 
-Each order is built from 4 copies of the previous order rotated and connected. Beautiful recursive construction.
+Each order is built from 4 copies of the previous order, turned and joined by three short lines.
 
 ## How it works
 
-1. **Pick order** — 1 (simple U-shape) to 7 (16,384 segments).
-2. **Pick style** — Single colour or rainbow (colour by position along the curve, illustrating "this is the 50% point").
-3. **Render** — Recursive construction — each cell at order N contains an order-(N-1) curve, rotated as needed to maintain continuity.
-4. **Export** — SVG with the curve as a single polyline.
+1. <strong>Pick order</strong> — 1 (a simple U shape) to 7 (16,384 points joined by 16,383 segments).
+2. <strong>Pick style</strong> — In the advanced settings, set the line width (1 to 10 px), canvas size, line colour and background, or make the background transparent. The whole curve is one colour.
+3. <strong>Animate</strong> — Press Animate to see the line drawn from its first point to its last. A progress figure shows how far along it is.
+4. <strong>Export</strong> — SVG with the curve as a single path, PNG at the canvas size, or Copy SVG for the code.
 
 ## Examples
 
-**Input:** order 1
+<strong>Input:</strong> order 1
 
-**Output:** Simple U: 4 cells visited.
-
----
-
-**Input:** order 4
-
-**Output:** 256 cells, 256-segment curve. Pattern recognisable.
+<strong>Output:</strong> Simple U: 4 cells visited.
 
 ---
 
-**Input:** order 6 with rainbow colouring
+<strong>Input:</strong> order 4
 
-**Output:** 4096-cell curve, gradient from red (start) to violet (end). Visualises "where am I along the curve" intuitively.
+<strong>Output:</strong> 256 cells joined by 255 segments. This is what the page opens with.
+
+---
+
+<strong>Input:</strong> order 6, press Animate
+
+<strong>Output:</strong> 4,096 cells filled in about two and a half seconds, so you can follow which part of the square comes first and which comes last.
 
 ## Frequently asked questions
 
 <details>
-<summary>**Why is locality preserved?**</summary>
+<summary><strong>Why is locality preserved?</strong></summary>
 
-Adjacent line segments stay in adjacent grid cells. So if you store image pixels in Hilbert order, neighbouring pixels (which are likely similar) sit close in memory — better cache performance.
+Each step along the line moves to the cell next door, so points close on the line are always close in the square. The reverse is mostly true, but not always: two touching cells can be far apart on the line. If you store image pixels in Hilbert order, neighbouring pixels usually sit close in memory, which helps the cache.
 
 </details>
 
 <details>
-<summary>**Hilbert vs Z-order (Morton)?**</summary>
+<summary><strong>Hilbert vs Z-order (Morton)?</strong></summary>
 
 Both are space-filling curves. Z-order is faster to compute (just bit-interleaving) but has worse locality (long jumps at quadrant boundaries). Hilbert has better locality but more expensive to compute.
 
 </details>
 
 <details>
-<summary>**Order limit?**</summary>
+<summary><strong>Order limit?</strong></summary>
 
-7 in this tool (16,384 segments). Beyond, SVG path count slows rendering. For order 10+ visualisation, use canvas or WebGL.
+7 in this tool (16,383 segments). On a 600 px canvas the lines are then about 4 px apart, so higher orders would run into a solid block.
 
 </details>
 
 <details>
-<summary>**Privacy?**</summary>
+<summary><strong>Privacy?</strong></summary>
 
 All in browser.
 
@@ -97,16 +97,16 @@ All in browser.
 
 ## Tips
 
-- For teaching locality, place dots at evenly-spaced points along the curve and observe their grid neighbours.
-- Rainbow colouring is the most pedagogically useful — students see "the curve goes here, then here, then here".
-- For real spatial indexing, use a Hilbert library (numpy-hilbertcurve, mortonlib in Rust) — visualisation is just intuition.
+- For teaching locality, press Animate and watch closely: the line fills one half of the square before it enters the other.
+- At order 6 or 7, use a line width of 1 or 2 px and the 1000 px canvas. Thick lines touch each other.
+- For real spatial indexing, use a library such as hilbertcurve for Python. This page is for seeing how the curve works.
 
 ## Try it now
 
-Open Hilbert Curve Generator at **[https://ztools.zaions.com/hilbert-curve](https://ztools.zaions.com/hilbert-curve)** to use the tool.
+Open Hilbert Curve Generator at <strong>[https://ztools.zaions.com/hilbert-curve](https://ztools.zaions.com/hilbert-curve)</strong> to use the tool.
 
 [Open the tool ↗](https://ztools.zaions.com/hilbert-curve)
 
 ---
 
-*Last updated: 2026-05-06 · Author: The ZTools team · [Edit this page on GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/docs/tools/generator/hilbert-curve.mdx)*
+<small>Last updated: 2026-12-26 · Author: The ZTools team · [Edit this page on GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/docs/tools/generator/hilbert-curve.mdx)</small>

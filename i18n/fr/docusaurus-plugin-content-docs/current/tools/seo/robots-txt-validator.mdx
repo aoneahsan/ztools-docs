@@ -1,0 +1,128 @@
+---
+id: robots-txt-validator
+title: "Validateur de robots.txt : vérifiez la syntaxe, testez des URL"
+description: "Validez la syntaxe d’un robots.txt, testez si une URL est autorisée pour chaque user-agent et repérez les désastres (Disallow: /). Gratuit, dans le navigateur."
+sidebar_label: "Validateur de robots.txt"
+keywords:
+  - "robots.txt validator"
+  - "robots txt checker"
+  - "robots.txt tester"
+  - "crawl rules tester"
+  - "ai bot access tester"
+  - "gptbot robots"
+  - "free robots.txt tool"
+last_update:
+  date: 2026-12-27
+  author: "L’équipe ZTools"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# Validateur de robots.txt
+
+Un validateur de robots.txt analyse un fichier robots.txt et signale ses erreurs de syntaxe, puis vous laisse tester des URL avec les règles pour voir si un user-agent (Googlebot, Bingbot, GPTBot, ClaudeBot, PerplexityBot) peut les explorer. Le Validateur de robots.txt de ZTools signale les directives mal orthographiées (et propose la bonne), les deux-points manquants, les règles placées avant tout User-agent, les chemins sans barre oblique initiale et les adresses de Sitemap relatives, et avertit quand un `Disallow: /` oublié après une mise en préproduction bloque tous les robots. Le test d’URL montre les dégâts qu’un fichier valide peut encore causer, comme du CSS ou du JS bloqué, ou une règle qui écarte un robot d’IA par lequel vous voulez être cité.
+
+<ToolCTA href="https://ztools.zaions.com/robots-txt-validator" toolName="Validateur de robots.txt" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"Quelle est la différence entre robots.txt et meta robots ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"robots.txt bloque l’exploration (le robot ne récupère pas l’URL). Meta robots noindex bloque l’indexation (le robot récupère la page mais ne l’ajoute pas à l’index). Prenez robots.txt pour les chemins à ne pas explorer du tout, et meta noindex pour les pages à explorer mais pas à indexer ; ne combinez pas les deux, car un robot qui ne peut pas récupérer la page ne voit jamais le noindex.\"}},{\"@type\":\"Question\",\"name\":\"Faut-il bloquer les robots d’IA comme GPTBot et ClaudeBot ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"C’est un compromis. Entraînement et recherche passent souvent par des robots différents : bloquer GPTBot tient vos pages hors de l’entraînement d’OpenAI, alors qu’OAI-SearchBot décide si la recherche de ChatGPT peut les montrer. Lisez la page de chaque entreprise sur ses robots, décidez au cas par cas, puis testez chaque nom ici.\"}},{\"@type\":\"Question\",\"name\":\"robots.txt protège-t-il des données sensibles ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Non : c’est une demande polie, pas un mécanisme de sécurité. N’importe qui, y compris de mauvaise foi, peut lire robots.txt et y découvrir les URL que vous vouliez cacher. Protégez par une connexion tout ce qui doit rester privé.\"}},{\"@type\":\"Question\",\"name\":\"Comment Google traite-t-il des règles contradictoires selon les user-agents ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Le bloc d’user-agent le plus précis l’emporte. Si User-agent: Googlebot a des règles, Googlebot ignore entièrement User-agent: *. Testez chaque robot séparément : croire qu’un robot hérite des règles d’un autre est l’erreur de robots.txt la plus courante.\"}},{\"@type\":\"Question\",\"name\":\"Pourquoi ma directive Sitemap: est-elle ignorée ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Causes fréquentes : l’adresse est relative (elle doit être absolue), le fichier visé ne se charge pas, ou robots.txt lui-même est inaccessible. Le validateur repère la première ; ouvrez les deux adresses dans votre navigateur pour vérifier les autres.\"}},{\"@type\":\"Question\",\"name\":\"Puis-je avoir plusieurs directives Sitemap: ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Oui, chacune sur sa propre ligne. Utile pour des sitemaps séparés (par ex. blog, produits, documentation).\"}}]}"}</script>
+</head>
+
+## Cas d’utilisation
+
+### Contrôle avant de mettre un robots.txt en production
+
+Avant de déployer un robots.txt modifié, collez le nouveau contenu et testez vos URL les plus importantes avec Googlebot. Vous repérez le « j’ai oublié d’enlever le Disallow de préproduction » avant Google.
+
+### Vérifier que les robots d’IA ont accès à votre contenu
+
+Testez GPTBot, PerplexityBot, ClaudeBot ou tout autre nom que vous tapez avec vos URL. OpenAI, par exemple, utilise OAI-SearchBot pour la recherche de ChatGPT et GPTBot pour l’entraînement ; bloquer l’un ne bloque donc pas l’autre.
+
+### Comprendre pourquoi une URL n’est pas explorée
+
+Search Console dit qu’une page est bloquée, ou son résultat a perdu sa description ? Collez votre robots.txt et testez cette URL exacte : la cause est souvent une règle Disallow trop large (`Disallow: /pdf/` bloque `/pdf/important-doc`).
+
+### Étudier la stratégie d’un concurrent envers les robots
+
+Le robots.txt d’un concurrent montre quels chemins il cache (administration, recherche interne), quels robots d’IA il bloque et lesquels il autorise. Utile pour votre stratégie de contenu.
+
+## Comment ça marche
+
+1. <strong>Collez votre robots.txt</strong> : Ouvrez `/robots.txt` sur votre domaine et copiez son texte dans le champ. L’outil ne le récupère pas pour vous. « Charger un exemple » montre un fichier qui contient une faute.
+2. <strong>La validation de la syntaxe est immédiate</strong> : Chaque ligne est contrôlée : deux-points, directive connue, chemin sensé, Crawl-delay numérique, adresse de Sitemap absolue. Les problèmes sont listés en erreurs, avertissements ou infos, avec leur numéro de ligne.
+3. <strong>Testez une URL avec les règles</strong> : Saisissez une URL ou un chemin et choisissez un user-agent. L’outil applique la règle correspondante la plus longue (à égalité, Allow l’emporte) et affiche BLOQUÉ ou AUTORISÉ, avec la règle qui a tranché.
+4. <strong>Passez aux robots d’IA</strong> : Des boutons rapides remplissent *, Googlebot, Bingbot, GPTBot, ClaudeBot et PerplexityBot. Pour un autre robot, tapez son nom, par exemple OAI-SearchBot ou Google-Extended.
+5. <strong>Relisez les groupes analysés et enregistrez le rapport</strong> : Vous voyez chaque groupe d’user-agent avec ses chemins Allow et Disallow, comme un robot les lit ; copiez ensuite le rapport ou téléchargez-le en fichier texte.
+
+## Exemples
+
+<p><strong>Saisie :</strong> <bdi lang="en" dir="ltr" translate="no">{"User-agent: *\\nDisallow: /admin\\nSitemap: https://example.com/sitemap.xml"}</bdi></p>
+
+<p><strong>Résultat :</strong> <bdi lang="en" dir="ltr" translate="no">{"Valid, no issues found. Test /admin as GPTBot: BLOCKED (Disallow: /admin). Test /blog as GPTBot: ALLOWED."}</bdi></p>
+
+---
+
+<p><strong>Saisie :</strong> <bdi lang="en" dir="ltr" translate="no">{"User-agent: *\\nDisallow: /"}</bdi></p>
+
+<p><strong>Résultat :</strong> <bdi lang="en" dir="ltr" translate="no">{"Two warnings: every bot is blocked from the whole site, and no Sitemap directive found. In the URL test, every path you try is BLOCKED by `Disallow: /`."}</bdi></p>
+
+## Questions fréquentes
+
+<details>
+<summary><strong>Quelle est la différence entre robots.txt et meta robots ?</strong></summary>
+
+robots.txt bloque l’exploration (le robot ne récupère pas l’URL). Meta robots `noindex` bloque l’indexation (le robot récupère la page mais ne l’ajoute pas à l’index). Prenez robots.txt pour les chemins à ne pas explorer du tout, et meta noindex pour les pages à explorer mais pas à indexer ; ne combinez pas les deux, car un robot qui ne peut pas récupérer la page ne voit jamais le noindex.
+
+</details>
+
+<details>
+<summary><strong>Faut-il bloquer les robots d’IA comme GPTBot et ClaudeBot ?</strong></summary>
+
+C’est un compromis. Entraînement et recherche passent souvent par des robots différents : bloquer GPTBot tient vos pages hors de l’entraînement d’OpenAI, alors qu’OAI-SearchBot décide si la recherche de ChatGPT peut les montrer. Lisez la page de chaque entreprise sur ses robots, décidez au cas par cas, puis testez chaque nom ici.
+
+</details>
+
+<details>
+<summary><strong>robots.txt protège-t-il des données sensibles ?</strong></summary>
+
+Non : c’est une demande polie, pas un mécanisme de sécurité. N’importe qui, y compris de mauvaise foi, peut lire robots.txt et y découvrir les URL que vous vouliez cacher. Protégez par une connexion tout ce qui doit rester privé.
+
+</details>
+
+<details>
+<summary><strong>Comment Google traite-t-il des règles contradictoires selon les user-agents ?</strong></summary>
+
+Le bloc d’user-agent le plus précis l’emporte. Si `User-agent: Googlebot` a des règles, Googlebot ignore entièrement `User-agent: *`. Testez chaque robot séparément : croire qu’un robot hérite des règles d’un autre est l’erreur de robots.txt la plus courante.
+
+</details>
+
+<details>
+<summary><strong>Pourquoi ma directive Sitemap: est-elle ignorée ?</strong></summary>
+
+Causes fréquentes : l’adresse est relative (elle doit être absolue), le fichier visé ne se charge pas, ou robots.txt lui-même est inaccessible. Le validateur repère la première ; ouvrez les deux adresses dans votre navigateur pour vérifier les autres.
+
+</details>
+
+<details>
+<summary><strong>Puis-je avoir plusieurs directives Sitemap: ?</strong></summary>
+
+Oui, chacune sur sa propre ligne. Utile pour des sitemaps séparés (par ex. blog, produits, documentation).
+
+</details>
+
+## Astuces
+
+- Testez vos pages clés avec chaque robot d’IA : un site peut bloquer GPTBot par accident à cause d’une vieille règle « bloquer tous les robots ».
+- Mettez toujours une ligne Sitemap: absolue dans robots.txt.
+- Ne bloquez jamais les fichiers CSS ou JS : Google en a besoin pour afficher et classer correctement votre page.
+- Relancez le validateur après chaque déploiement de robots.txt ; les désastres arrivent quand personne ne refait le test.
+
+## Essayer maintenant
+
+Ouvrez Validateur de robots.txt sur <strong>[https://ztools.zaions.com/fr/robots-txt-validator](https://ztools.zaions.com/fr/robots-txt-validator)</strong> pour utiliser l’outil.
+
+[Ouvrir l’outil ↗](https://ztools.zaions.com/fr/robots-txt-validator)
+
+---
+
+<small>Dernière mise à jour : 2026-12-27 · Auteur : L’équipe ZTools · [Modifier cette page sur GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/fr/docusaurus-plugin-content-docs/current/tools/seo/robots-txt-validator.mdx)</small>

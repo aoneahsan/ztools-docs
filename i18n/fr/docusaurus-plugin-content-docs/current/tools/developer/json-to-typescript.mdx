@@ -1,0 +1,132 @@
+---
+id: json-to-typescript
+title: "JSON en TypeScript : générez des interfaces en un clic"
+description: "Générez des interfaces TypeScript à partir de n’importe quel objet JSON. Détecte types imbriqués, champs facultatifs, tableaux et unions. Collez une réponse d’API."
+sidebar_label: "JSON en TypeScript"
+keywords:
+  - "json to typescript"
+  - "typescript interface generator"
+  - "json to ts"
+  - "generate typescript from json"
+  - "ts type generator"
+  - "json types"
+  - "free typescript generator"
+last_update:
+  date: 2026-12-26
+  author: "L’équipe ZTools"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# JSON en TypeScript
+
+Un convertisseur de JSON en TypeScript analyse un échantillon JSON (en général une réponse d’API) et écrit les définitions `interface` correspondantes, en déduisant les types des valeurs simples, des tableaux et des objets imbriqués, et les unions quand des éléments voisins diffèrent. L’outil de ZTools gère les structures très imbriquées, les champs facultatifs (quand une clé figure dans certains objets d’un tableau et pas dans d’autres) et les types union (quand une valeur est tantôt une chaîne, tantôt un nombre). Le résultat peut aller tel quel dans un fichier `.ts`.
+
+<ToolCTA href="https://ztools.zaions.com/json-to-typescript" toolName="JSON en TypeScript" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"Que fait l’outil des valeurs null ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Un champ parfois null donne T | null. Un champ toujours null donne seulement null ; prenez donc un échantillon où il a une valeur.\"}},{\"@type\":\"Question\",\"name\":\"Et les types union dans les tableaux ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Les objets d’un même tableau sont fondus en un seul type. [{type: \\\"a\\\", x: 1}, {type: \\\"b\\\", y: 2}] donne type: string avec x et y facultatifs, pas une union discriminée ; écrivez-la à la main s’il vous en faut une. Des valeurs simples mélangées deviennent bien une union : [1, \\\"a\\\"] donne (number | string)[].\"}},{\"@type\":\"Question\",\"name\":\"Puis-je générer des types directement à partir d’un JSON Schema ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Cet outil déduit les types de données d’exemple. Pour partir d’un JSON Schema, utilisez le paquet npm json-schema-to-typescript.\"}},{\"@type\":\"Question\",\"name\":\"Les dates sont-elles détectées ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"JSON n’a pas de type date ; les dates y sont des chaînes. L’outil met donc string. JSON.parse vous rend aussi une chaîne ; n’utilisez Date que si votre code convertit d’abord la valeur.\"}},{\"@type\":\"Question\",\"name\":\"Le résultat utilise-t-il `interface` ou `type` ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"interface par défaut (mieux adapté aux objets, et compatible avec la fusion de déclarations). Passez Style de sortie sur Alias de type si vous préférez type. Une racine qui est un tableau donne toujours un type.\"}},{\"@type\":\"Question\",\"name\":\"Les types générés repèrent-ils toutes les erreurs à l’exécution ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Ils sont déduits d’un seul échantillon ; ce qui n’y figure pas (autres formes, null inattendus) ne sera pas repéré. En production, validez toujours à l’entrée avec zod ou io-ts.\"}}]}"}</script>
+</head>
+
+## Cas d’utilisation
+
+### Typer l’intégration d’une API tierce
+
+Vous appelez une API REST sans SDK TypeScript. Collez une réponse type, générez les interfaces, et le compilateur comme votre éditeur connaissent les champs. Fini les `response: any`.
+
+### Générer des types à partir d’un fichier JSON de test
+
+Vos fixtures de test sont des fichiers JSON. Convertissez-les en interfaces TypeScript, puis importez les mêmes types dans vos tests et dans votre code de production.
+
+### Migrer un projet JavaScript vers TypeScript
+
+Pendant une migration progressive, changez des données d’exemple en interfaces TypeScript et servez-vous-en pour typer le code JavaScript qui ne l’était pas.
+
+### Documenter une structure de données pour les nouveaux arrivants
+
+Une interface TypeScript est la documentation la plus précise d’une forme de données. Générez-la à partir d’un échantillon, placez-la dans votre documentation ou votre module de types, et un nouveau développeur voit toute la structure d’un coup d’œil.
+
+## Comment ça marche
+
+1. <strong>Collez un échantillon JSON dans la zone d’entrée</strong> : Un objet, un tableau ou même une seule valeur. Le JSON doit être valide ; sinon, vous voyez le message de l’analyseur. L’outil parcourt toute la structure pour déduire les types imbriqués.
+2. <strong>Réglez les noms</strong> : Fixez le nom du type racine (`Root` par défaut). Les types imbriqués prennent le nom de leur clé (`address` → `Address`), et les éléments d’une liste prennent le singulier (`projects` → `Project`).
+3. <strong>Choisissez Interface ou Alias de type</strong> : Le résultat se met à jour pendant la saisie. Paramètres avancés permet de retirer le mot-clé `export` ou de rendre toutes les propriétés facultatives ou readonly. Les types imbriqués sont écrits avant ceux qui les utilisent.
+4. <strong>Vérifiez le résultat</strong> : Les types apparaissent à droite. Les champs absents de certains éléments sont marqués par `?` ; les valeurs mixtes donnent `string | number`.
+5. <strong>Copiez ou téléchargez</strong> : Collez-les dans votre projet ou téléchargez-les sous `types.ts`.
+
+## Exemples
+
+<p><strong>Saisie :</strong> <bdi lang="en" dir="ltr" translate="no">{"{ \"name\": \"Ahsan\", \"age\": 32, \"tags\": [\"admin\", \"user\"] }"}</bdi></p>
+
+<strong>Résultat :</strong>
+
+<pre className="typedSample" lang="en" dir="ltr" translate="no">{"export interface Root {\n  name: string;\n  age: number;\n  tags: string[];\n}"}</pre>
+
+---
+
+<p><strong>Saisie :</strong> <bdi lang="en" dir="ltr" translate="no">{"[{ \"id\": 1, \"label\": \"a\" }, { \"id\": 2, \"label\": \"b\", \"extra\": true }]"}</bdi></p>
+
+<strong>Résultat :</strong>
+
+<pre className="typedSample" lang="en" dir="ltr" translate="no">{"export interface RootItem {\n  id: number;\n  label: string;\n  extra?: boolean;\n}\n\nexport type Root = RootItem[];"}</pre>
+
+## Questions fréquentes
+
+<details>
+<summary><strong>Que fait l’outil des valeurs null ?</strong></summary>
+
+Un champ parfois null donne `T | null`. Un champ toujours null donne seulement `null` ; prenez donc un échantillon où il a une valeur.
+
+</details>
+
+<details>
+<summary><strong>Et les types union dans les tableaux ?</strong></summary>
+
+Les objets d’un même tableau sont fondus en un seul type. `[\{type: "a", x: 1\}, \{type: "b", y: 2\}]` donne `type: string` avec `x` et `y` facultatifs, pas une union discriminée ; écrivez-la à la main s’il vous en faut une. Des valeurs simples mélangées deviennent bien une union : `[1, "a"]` donne `(number | string)[]`.
+
+</details>
+
+<details>
+<summary><strong>Puis-je générer des types directement à partir d’un JSON Schema ?</strong></summary>
+
+Cet outil déduit les types de données d’exemple. Pour partir d’un JSON Schema, utilisez le paquet npm `json-schema-to-typescript`.
+
+</details>
+
+<details>
+<summary><strong>Les dates sont-elles détectées ?</strong></summary>
+
+JSON n’a pas de type date ; les dates y sont des chaînes. L’outil met donc `string`. `JSON.parse` vous rend aussi une chaîne ; n’utilisez `Date` que si votre code convertit d’abord la valeur.
+
+</details>
+
+<details>
+<summary><strong>Le résultat utilise-t-il `interface` ou `type` ?</strong></summary>
+
+`interface` par défaut (mieux adapté aux objets, et compatible avec la fusion de déclarations). Passez Style de sortie sur Alias de type si vous préférez `type`. Une racine qui est un tableau donne toujours un `type`.
+
+</details>
+
+<details>
+<summary><strong>Les types générés repèrent-ils toutes les erreurs à l’exécution ?</strong></summary>
+
+Ils sont déduits d’un seul échantillon ; ce qui n’y figure pas (autres formes, null inattendus) ne sera pas repéré. En production, validez toujours à l’entrée avec `zod` ou `io-ts`.
+
+</details>
+
+## Astuces
+
+- Donnez un échantillon représentatif ; un tableau avec quelques enregistrements différents est l’idéal, car les champs absents de certains ressortent facultatifs.
+- Après la génération, remplacez `string` par des types marqués ou des unions de littéraux là où le `string` du JSON représente un type plus riche.
+- Pour valider à l’exécution, associez les types générés à un schéma `zod` ; les types seuls ne protègent pas d’une entrée mal formée.
+- Régénérez quand l’API change ; comparez le nouveau résultat à l’ancien pour repérer les ruptures.
+
+## Essayer maintenant
+
+Ouvrez JSON en TypeScript sur <strong>[https://ztools.zaions.com/fr/json-to-typescript](https://ztools.zaions.com/fr/json-to-typescript)</strong> pour utiliser l’outil.
+
+[Ouvrir l’outil ↗](https://ztools.zaions.com/fr/json-to-typescript)
+
+---
+
+<small>Dernière mise à jour : 2026-12-26 · Auteur : L’équipe ZTools · [Modifier cette page sur GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/fr/docusaurus-plugin-content-docs/current/tools/developer/json-to-typescript.mdx)</small>

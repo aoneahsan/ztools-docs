@@ -1,0 +1,134 @@
+---
+id: email-extractor
+title: "Extractor de correos: saca las direcciones de un texto"
+description: "Extrae todas las direcciones de correo de un texto, HTML o archivo de texto. Pasa a minúsculas, quita duplicados y revisa el formato. Copia la lista o guárdala en CSV."
+sidebar_label: "Extractor de correos"
+keywords:
+  - "email extractor"
+  - "extract emails from text"
+  - "email scraper"
+  - "free email extractor"
+  - "pull emails from text"
+  - "email harvester"
+last_update:
+  date: 2026-12-26
+  author: "El equipo de ZTools"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# Extractor de correos
+
+Un extractor de correos recorre un texto, ya sea un documento, el HTML de una página, un registro o una lista de contactos, y saca todas las direcciones de correo válidas que contiene. Las deja sin duplicados y con el mismo formato, en una lista lista para combinar correspondencia, importar a un CRM o guardar tus contactos. El Extractor de correos de ZTools funciona por completo en el navegador: busca el patrón habitual nombre@dominio.tld, quita duplicados sin distinguir mayúsculas, descarta lo que tiene un formato no válido y te da la lista limpia para copiarla o descargarla como CSV, JSON o texto simple. No se sube nada.
+
+<ToolCTA href="https://ztools.zaions.com/email-extractor" toolName="Extractor de correos" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"¿Qué tan precisa es la expresión regular?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Encuentra las formas comunes que usa la gente, incluidas las etiquetas con + y los subdominios. Puede pasar por alto formas raras (partes locales entre comillas, direcciones IP como dominio, direcciones con letras acentuadas o de otros alfabetos). La gramática completa de RFC 5322 es compleja; este patrón cubre los casos reales.\"}},{\"@type\":\"Question\",\"name\":\"¿Encuentra correos disfrazados (foo [at] bar [dot] com)?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"No. Solo reconoce direcciones reales, con @ y punto. Cambia antes [at] por @ y [dot] por . en un editor de texto, y pega el resultado.\"}},{\"@type\":\"Question\",\"name\":\"¿Se sube lo que pego?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"No, todo ocurre en tu navegador. El texto pegado nunca sale de él: así se diseñó la herramienta.\"}},{\"@type\":\"Question\",\"name\":\"¿Puedo usarlo para enviar correos en frío?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Técnicamente sí; legalmente, depende. CAN-SPAM (EE. UU.), CASL (Canadá), el RGPD (UE), PIPEDA y otras normas exigen consentimiento. Extraer correos ≠ consentimiento para escribirles. Comprueba qué es legal en tu jurisdicción.\"}},{\"@type\":\"Question\",\"name\":\"¿Puedo filtrar la lista?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Sí. En la configuración avanzada puedes conservar solo ciertos dominios, excluir los dominios desechables más comunes y excluir direcciones genéricas como info@ y support@. La oración que rodea a cada correo no se guarda.\"}},{\"@type\":\"Question\",\"name\":\"¿Por qué faltan algunos correos?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Sin terminación de dominio no hay coincidencia (“foo@bar”), y la validación de formato quita las direcciones con puntos dobles o mal puestos. Desactiva “Validar formato” si necesitas una búsqueda menos estricta.\"}}]}"}</script>
+</head>
+
+## Casos de uso
+
+### Dar seguimiento a los asistentes de una conferencia
+
+Pega la lista pública de asistentes (que suele ser un bloque de texto revuelto) y el extractor saca todas las direcciones. Úsalas solo con consentimiento explícito y según las leyes de aceptación previa que correspondan (CAN-SPAM, RGPD).
+
+### Limpiar los datos de un CRM
+
+Una exportación antigua con correos perdidos en los campos de notas. El extractor los reúne en una sola lista para volver a importarlos o compararlos con los registros que ya tienes.
+
+### Guardar tus contactos personales
+
+Un hilo reenviado contiene 30 respuestas. El extractor saca la dirección de cada remitente y te ayuda a rehacer tu lista de contactos si perdiste el teléfono o la agenda.
+
+### Extraer de una página descargada
+
+Una página HTML guardada, con texto y etiquetas mezclados. El extractor lee el HTML y encuentra los correos, estén en un mailto: o como texto simple.
+
+## Cómo funciona
+
+1. <strong>Pega el texto</strong>: Texto simple, HTML, JSON o registros, pegados o cargados desde un archivo de hasta 15 MB. Puede venir todo mezclado: el patrón encuentra los correos sin importar las etiquetas que los rodeen.
+2. <strong>Se aplica el patrón</strong>: El patrón es parte local + @ + dominio.tld. Reconoce etiquetas con +, puntos, guiones y subdominios.
+3. <strong>Se valida el formato</strong>: “Validar formato” viene activado. Descarta las coincidencias con un punto doble o con un punto al principio o al final del nombre. Un texto sin terminación de dominio nunca llega a coincidir.
+4. <strong>Se quitan los duplicados</strong>: Se quitan sin distinguir mayúsculas (Email@Example.com = email@example.com), y la lista pasa a minúsculas salvo que actives “Distinguir mayúsculas y minúsculas”.
+5. <strong>Exporta</strong>: Cópialo todo, o descarga CSV (correo, parte local, dominio, TLD), JSON o texto simple (uno por línea). También puedes sacar solo los dominios o solo las partes locales.
+
+## Ejemplos
+
+<p><strong>Entrada:</strong> <bdi lang="en" dir="ltr" translate="no">{"\"Contact alice@example.com or bob@test.org for details\""}</bdi></p>
+
+<p><strong>Resultado:</strong> <bdi lang="en" dir="ltr" translate="no">{"alice@example.com, bob@test.org"}</bdi></p>
+
+---
+
+<p><strong>Entrada:</strong> <bdi lang="en" dir="ltr" translate="no">{"HTML: <a href=\"mailto:hi@site.com\">hi</a>; text: \"fallback: hi@site.com\""}</bdi></p>
+
+<p><strong>Resultado:</strong> <bdi lang="en" dir="ltr" translate="no">{"hi@site.com (deduplicated)"}</bdi></p>
+
+---
+
+<p><strong>Entrada:</strong> <bdi lang="en" dir="ltr" translate="no">{"Long thread with 50 emails (some duplicate)"}</bdi></p>
+
+<p><strong>Resultado:</strong> <bdi lang="en" dir="ltr" translate="no">{"~30 unique emails after dedupe"}</bdi></p>
+
+## Preguntas frecuentes
+
+<details>
+<summary><strong>¿Qué tan precisa es la expresión regular?</strong></summary>
+
+Encuentra las formas comunes que usa la gente, incluidas las etiquetas con + y los subdominios. Puede pasar por alto formas raras (partes locales entre comillas, direcciones IP como dominio, direcciones con letras acentuadas o de otros alfabetos). La gramática completa de RFC 5322 es compleja; este patrón cubre los casos reales.
+
+</details>
+
+<details>
+<summary><strong>¿Encuentra correos disfrazados (foo [at] bar [dot] com)?</strong></summary>
+
+No. Solo reconoce direcciones reales, con @ y punto. Cambia antes [at] por @ y [dot] por . en un editor de texto, y pega el resultado.
+
+</details>
+
+<details>
+<summary><strong>¿Se sube lo que pego?</strong></summary>
+
+No, todo ocurre en tu navegador. El texto pegado nunca sale de él: así se diseñó la herramienta.
+
+</details>
+
+<details>
+<summary><strong>¿Puedo usarlo para enviar correos en frío?</strong></summary>
+
+Técnicamente sí; legalmente, depende. CAN-SPAM (EE. UU.), CASL (Canadá), el RGPD (UE), PIPEDA y otras normas exigen consentimiento. Extraer correos ≠ consentimiento para escribirles. Comprueba qué es legal en tu jurisdicción.
+
+</details>
+
+<details>
+<summary><strong>¿Puedo filtrar la lista?</strong></summary>
+
+Sí. En la configuración avanzada puedes conservar solo ciertos dominios, excluir los dominios desechables más comunes y excluir direcciones genéricas como info@ y support@. La oración que rodea a cada correo no se guarda.
+
+</details>
+
+<details>
+<summary><strong>¿Por qué faltan algunos correos?</strong></summary>
+
+Sin terminación de dominio no hay coincidencia (“foo@bar”), y la validación de formato quita las direcciones con puntos dobles o mal puestos. Desactiva “Validar formato” si necesitas una búsqueda menos estricta.
+
+</details>
+
+## Consejos
+
+- Verifica antes de enviar: los correos extraídos pueden estar en desuso, ser genéricos (info@, support@) o incluir a personas que cancelaron su suscripción.
+- Si vas a combinar correspondencia, pasa siempre la lista por tus filtros de aceptación y de exclusión antes de enviar.
+- Activa “Excluir genéricos (info@, soporte@)” cuando busques personas y no buzones compartidos como info@ o support@.
+- Deja un solo dominio con el filtro de dominios cuando necesites los contactos de una empresa concreta.
+- Respeta el RGPD / CAN-SPAM / CASL: extraer es solo recopilar datos, no obtener consentimiento.
+
+## Probar ahora
+
+Abre Extractor de correos en <strong>[https://ztools.zaions.com/es/email-extractor](https://ztools.zaions.com/es/email-extractor)</strong> para usar la herramienta.
+
+[Abrir la herramienta ↗](https://ztools.zaions.com/es/email-extractor)
+
+---
+
+<small>Última actualización: 2026-12-26 · Autor: El equipo de ZTools · [Editar esta página en GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/es/docusaurus-plugin-content-docs/current/tools/extractor/email-extractor.mdx)</small>

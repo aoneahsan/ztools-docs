@@ -1,0 +1,133 @@
+---
+id: js-to-json
+title: "Convertisseur JavaScript en JSON : d’un objet littéral au JSON strict"
+description: "Convertissez un objet littéral JS (guillemets simples, virgules finales, commentaires) en JSON strict et valide, dans votre navigateur. Collez une config prise dans votre code."
+sidebar_label: "Convertisseur JavaScript en JSON"
+keywords:
+  - "js to json"
+  - "javascript to json"
+  - "js object to json"
+  - "object literal to json"
+  - "js to json converter"
+last_update:
+  date: 2026-12-26
+  author: "L’équipe ZTools"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# Convertisseur JavaScript en JSON
+
+Un convertisseur JavaScript en JSON transforme un objet littéral JavaScript en JSON strict : il met les clés entre guillemets doubles, remplace les guillemets simples, retire les virgules finales et les commentaires, échappe les caractères spéciaux. Les objets JS sont PLUS souples que le JSON, qui a des règles strictes. Le JS que l’on colle vient souvent d’une console, d’un extrait de code ou d’une config écrite à la main, et un analyseur JSON le refuse. Le Convertisseur JavaScript en JSON de ZTools gère les clés sans guillemets, les guillemets simples, les virgules finales, les commentaires (// et /* */), undefined, NaN et Infinity (qui deviennent null), ainsi que les nombres hexadécimaux, binaires ou séparés par des tirets bas. Les fonctions, les dates et tout ce que le JSON ne peut pas contenir arrêtent la conversion, avec la ligne et la colonne du problème.
+
+<ToolCTA href="https://ztools.zaions.com/js-to-json" toolName="Convertisseur JavaScript en JSON" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"Que deviennent les valeurs que le JSON ne peut pas contenir ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"undefined, NaN, Infinity et les cases vides d’un tableau deviennent null, et une note le dit. Les fonctions, les expressions new, les variables et les gabarits de chaîne avec ${...} arrêtent la conversion par une erreur : rien ne disparaît en silence.\"}},{\"@type\":\"Question\",\"name\":\"Les commentaires sont-ils conservés ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Non, la spécification JSON n’en prévoit pas. L’outil retire les commentaires // et /* */. Pour du « JSON avec commentaires », prenez JSONC (celui de la config de VS Code), qui est un autre format.\"}},{\"@type\":\"Question\",\"name\":\"Et les virgules finales ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Retirées. La spécification JSON ne les admet pas ; JS, si.\"}},{\"@type\":\"Question\",\"name\":\"BigInt, Date, regex ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Pas acceptés. 10n, new Date() et /regex/ donnent chacun une erreur avec sa position. Écrivez-les comme vous voulez les stocker : la date en chaîne ISO 8601, par exemple, et le BigInt entre guillemets.\"}},{\"@type\":\"Question\",\"name\":\"Puis-je faire l’aller-retour JSON → JS → JSON ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Oui, pour des objets simples. Le Convertisseur JSON en JavaScript ajoute const data = et un point-virgule ; ne les recopiez pas quand vous collez son résultat ici.\"}},{\"@type\":\"Question\",\"name\":\"JSON5 est-il pris en charge ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"En grande partie, car il suit les mêmes règles souples : commentaires, virgules finales, guillemets simples, clés sans guillemets, nombres hex. La sortie est toujours du JSON strict.\"}}]}"}</script>
+</head>
+
+## Cas d’utilisation
+
+### De la console à la charge utile d’une API
+
+Vous avez copié un objet depuis la console et devez l’envoyer en JSON avec curl. Collez-le ici et copiez la version stricte.
+
+### D’une config écrite à la main au JSON
+
+Vous avez écrit `\{name: "x", value: 42, // important\}` sans façon, et un outil exige du JSON strict.
+
+### Passer d’une config JS à une config JSON
+
+`config.js` qui exporte un objet → `config.json`. Ne collez que la partie qui va de `\{` à `\}` ; `export default` et le point-virgule final restent dehors.
+
+### Fixtures de test
+
+Les tests JS utilisent des objets littéraux ; les autres langages et les outils externes veulent du JSON. Convertissez la fixture et téléchargez-la sous le nom converted.json.
+
+## Comment ça marche
+
+1. <strong>Collez l’objet littéral JS</strong> : Un objet `\{...\}` ou un tableau `[...]`. Laissez de côté le `const x =` du début et le point-virgule de la fin.
+2. <strong>Convertissez</strong> : Il analyse pendant la frappe et écrit le résultat en JSON strict.
+3. <strong>Options de format</strong> : Sous « Paramètres avancés » : 2 espaces, 4 espaces ou tabulation, minifié, et clés triées par ordre alphabétique à tous les niveaux.
+4. <strong>Lisez les notes</strong> : Une erreur donne la ligne et la colonne. Une note sous le résultat liste ce qui est devenu null.
+5. <strong>Copiez ou téléchargez</strong> : Dans le presse-papiers, ou dans un fichier nommé converted.json.
+
+## Exemples
+
+<p><strong>Saisie :</strong> <bdi lang="en" dir="ltr" translate="no">{"`{name: 'Alice', age: 30, // age in years\\n active: true,}`"}</bdi></p>
+
+<p><strong>Résultat :</strong> <bdi lang="en" dir="ltr" translate="no">{"`{\"name\":\"Alice\",\"age\":30,\"active\":true}` — keys quoted, comments removed, trailing comma stripped (shown minified)."}</bdi></p>
+
+---
+
+<p><strong>Saisie :</strong> <bdi lang="en" dir="ltr" translate="no">{"`{ undefined: undefined, fn: () => {} }`"}</bdi></p>
+
+<p><strong>Résultat :</strong> <bdi lang="en" dir="ltr" translate="no">{"Error at line 1, column 29: a function has no JSON form. Take `fn` out and you get `{\"undefined\": null}`."}</bdi></p>
+
+---
+
+<p><strong>Saisie :</strong> <bdi lang="en" dir="ltr" translate="no">{"`{ color: 0xff, big: 1_000, rate: NaN }`"}</bdi></p>
+
+<p><strong>Résultat :</strong> <bdi lang="en" dir="ltr" translate="no">{"`{ \"color\": 255, \"big\": 1000, \"rate\": null }`, with a note that NaN became null."}</bdi></p>
+
+## Questions fréquentes
+
+<details>
+<summary><strong>Que deviennent les valeurs que le JSON ne peut pas contenir ?</strong></summary>
+
+`undefined`, `NaN`, `Infinity` et les cases vides d’un tableau deviennent null, et une note le dit. Les fonctions, les expressions `new`, les variables et les gabarits de chaîne avec `$\{...\}` arrêtent la conversion par une erreur : rien ne disparaît en silence.
+
+</details>
+
+<details>
+<summary><strong>Les commentaires sont-ils conservés ?</strong></summary>
+
+Non, la spécification JSON n’en prévoit pas. L’outil retire les commentaires // et /* */. Pour du « JSON avec commentaires », prenez JSONC (celui de la config de VS Code), qui est un autre format.
+
+</details>
+
+<details>
+<summary><strong>Et les virgules finales ?</strong></summary>
+
+Retirées. La spécification JSON ne les admet pas ; JS, si.
+
+</details>
+
+<details>
+<summary><strong>BigInt, Date, regex ?</strong></summary>
+
+Pas acceptés. `10n`, `new Date()` et `/regex/` donnent chacun une erreur avec sa position. Écrivez-les comme vous voulez les stocker : la date en chaîne ISO 8601, par exemple, et le BigInt entre guillemets.
+
+</details>
+
+<details>
+<summary><strong>Puis-je faire l’aller-retour JSON → JS → JSON ?</strong></summary>
+
+Oui, pour des objets simples. Le Convertisseur JSON en JavaScript ajoute `const data =` et un point-virgule ; ne les recopiez pas quand vous collez son résultat ici.
+
+</details>
+
+<details>
+<summary><strong>JSON5 est-il pris en charge ?</strong></summary>
+
+En grande partie, car il suit les mêmes règles souples : commentaires, virgules finales, guillemets simples, clés sans guillemets, nombres hex. La sortie est toujours du JSON strict.
+
+</details>
+
+## Astuces
+
+- JSON strict : guillemets doubles seulement, ni commentaires, ni virgules finales, ni fonctions, ni undefined.
+- Une config a besoin de commentaires ? Prenez JSONC (JSON avec commentaires) ou YAML, pas JSON.
+- Mettez toujours en forme un JSON relu par des humains ; minifiez celui qui voyage sur le réseau ou dont la taille compte.
+- Activez « Trier les clés » avant de comparer deux objets dans un diff : seules les vraies différences ressortent.
+- Pour les dates, prenez des chaînes ISO 8601 : tous les langages savent les lire.
+
+## Essayer maintenant
+
+Ouvrez Convertisseur JavaScript en JSON sur <strong>[https://ztools.zaions.com/fr/js-to-json](https://ztools.zaions.com/fr/js-to-json)</strong> pour utiliser l’outil.
+
+[Ouvrir l’outil ↗](https://ztools.zaions.com/fr/js-to-json)
+
+---
+
+<small>Dernière mise à jour : 2026-12-26 · Auteur : L’équipe ZTools · [Modifier cette page sur GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/fr/docusaurus-plugin-content-docs/current/tools/conversion/js-to-json.mdx)</small>

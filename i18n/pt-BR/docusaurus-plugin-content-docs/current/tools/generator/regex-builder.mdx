@@ -1,0 +1,134 @@
+---
+id: regex-builder
+title: "Criador de regex — monte expressões regulares com blocos"
+description: "Monte expressões regulares com blocos de classes, âncoras e grupos, parta de um padrão pronto, veja as ocorrências ao vivo, teste a substituição e copie."
+sidebar_label: "Criador e testador de regex"
+keywords:
+  - "regex builder"
+  - "regex generator"
+  - "regular expression builder"
+  - "visual regex"
+  - "regex tester builder"
+  - "free regex tool"
+last_update:
+  date: 2026-12-27
+  author: "Equipe do ZTools"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# Criador e testador de regex
+
+Um criador de regex deixa você montar uma expressão regular com peças prontas (classes de caracteres, quantificadores, âncoras, conjuntos, grupos nomeados) sem decorar a sintaxe, e mostra ao vivo o que ela encontra no seu texto de teste. O Criador e testador de regex do ZTools insere cada bloco onde está o cursor, avisa quando o padrão é inválido, destaca todas as ocorrências, lista os grupos de captura e mostra a prévia de uma substituição. Ele usa o motor de regex JavaScript do próprio navegador e traz nove padrões prontos: e-mail, URL, telefone dos EUA, IPv4, data, hora, cor hex, código ZIP e uma data ISO com nomes.
+
+<ToolCTA href="https://ztools.zaions.com/regex-builder" toolName="Criador e testador de regex" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"A regex gerada funciona na minha linguagem?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Em JavaScript e TypeScript, exatamente como aparece. Padrões simples funcionam em quase toda parte, mas confira as diferenças: o Python escreve grupos nomeados como (?P\\u003cname>...), e o Go não tem lookarounds.\"}},{\"@type\":\"Question\",\"name\":\"Posso testar com uma lista de entradas?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Sim. Cole uma entrada por linha e ative a flag m, para ^ e $ valerem em cada linha. A tabela de detalhes lista as primeiras 300 ocorrências com seus grupos.\"}},{\"@type\":\"Question\",\"name\":\"Aceita lookbehinds?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Sim, se você digitar: (?\\u003c=...) e (?\\u003c!...) funcionam em todos os navegadores atuais. Não há botão para eles.\"}},{\"@type\":\"Question\",\"name\":\"Como deixo a regex mais rápida?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Evite o backtracking catastrófico: não aninhe quantificadores (por exemplo, (a+)+). Seja específico, com [^\\\"]* em vez de .*, por exemplo. O criador interrompe um padrão que leva mais de 1,5 segundo no seu texto e avisa.\"}},{\"@type\":\"Question\",\"name\":\"Por que ela não encontra nada no meu texto?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Os tropeços mais comuns: maiúsculas e minúsculas (use a flag i), falta de âncoras (^ / $), . ou ( sem escape. A prévia ao vivo deixa isso claro bem rápido.\"}},{\"@type\":\"Question\",\"name\":\"Posso compartilhar a regex com alguém da equipe?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Sim. Salve como padrão no topo da página e use o botão de copiar o link. O link leva o padrão, as flags, o texto de teste e a substituição e abre no Testador de regex. Deixe textos particulares de fora.\"}}]}"}</script>
+</head>
+
+## Casos de uso
+
+### Validar o que o usuário digita
+
+Monte uma regex de e-mail ou telefone sem saber de cor. Toque no padrão E-mail, ponha ^ no começo e $ no fim para a entrada inteira ter de corresponder e copie o padrão.
+
+### Interpretar logs
+
+Capture data e hora + nível + mensagem de uma linha de log. Comece pelo padrão “Data nomeada” e acrescente \\s, um grupo para o nível e outro para a mensagem. A prévia ao vivo confirma as ocorrências antes de você pôr em produção.
+
+### Localizar e substituir em editores
+
+Ative Substituir, digite a substituição com $1 ou $&lt;name&gt; e leia o resultado antes de usar o mesmo padrão no VS Code.
+
+### Limpeza de dados
+
+Tire caracteres de controle, padronize os espaços, extraia só o que interessa. Copiar ocorrências entrega tudo que foi encontrado, um por linha.
+
+## Como funciona
+
+1. <strong>Escolha um padrão pronto (opcional)</strong> — São nove: E-mail, URL, Telefone (EUA), IPv4, Data (MM/DD/YYYY), Hora, Cor hex, Código ZIP e Data nomeada. Um padrão pronto substitui o que está na caixa.
+2. <strong>Insira blocos</strong> — Classes de caracteres, âncoras, quantificadores (?, *, +, \{n,m\}), grupos, conjuntos e alternância entram onde está o cursor. Você também pode digitar na caixa: os lookarounds não têm botão, mas funcionam.
+3. <strong>Teste em um texto de exemplo</strong> — Cole seu exemplo e as ocorrências se acendem enquanto você digita. “Substituição e detalhes das ocorrências” lista cada uma com a posição e os grupos.
+4. <strong>Ajuste as flags</strong> — Sem diferenciar maiúsculas (i), global (g), multilinha (m), dotAll (s), Unicode (u), sticky (y).
+5. <strong>Copie a regex</strong> — Ela vem na forma do JavaScript, /pattern/flags. Para outra linguagem, pegue a parte entre as barras e adapte a sintaxe à mão.
+
+## Exemplos
+
+<p><strong>Entrada:</strong> <bdi lang="en" dir="ltr" translate="no">{"Blocks: (\\d{4})-(\\d{2})-(\\d{2}), no flags"}</bdi></p>
+
+<p><strong>Saída:</strong> <bdi lang="en" dir="ltr" translate="no">{"/(\\d{4})-(\\d{2})-(\\d{2})/"}</bdi></p>
+
+---
+
+<p><strong>Entrada:</strong> <bdi lang="en" dir="ltr" translate="no">{"Email preset, flags g and i"}</bdi></p>
+
+<p><strong>Saída:</strong> <bdi lang="en" dir="ltr" translate="no">{"/[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}/gi"}</bdi></p>
+
+---
+
+<p><strong>Entrada:</strong> <bdi lang="en" dir="ltr" translate="no">{"Phone (US) preset, flag g"}</bdi></p>
+
+<p><strong>Saída:</strong> <bdi lang="en" dir="ltr" translate="no">{"/\\(?([0-9]{3})\\)?[-. ]?([0-9]{3})[-. ]?([0-9]{4})/g"}</bdi></p>
+
+## Perguntas frequentes
+
+<details>
+<summary><strong>A regex gerada funciona na minha linguagem?</strong></summary>
+
+Em JavaScript e TypeScript, exatamente como aparece. Padrões simples funcionam em quase toda parte, mas confira as diferenças: o Python escreve grupos nomeados como `(?P&lt;name&gt;...)`, e o Go não tem lookarounds.
+
+</details>
+
+<details>
+<summary><strong>Posso testar com uma lista de entradas?</strong></summary>
+
+Sim. Cole uma entrada por linha e ative a flag m, para ^ e $ valerem em cada linha. A tabela de detalhes lista as primeiras 300 ocorrências com seus grupos.
+
+</details>
+
+<details>
+<summary><strong>Aceita lookbehinds?</strong></summary>
+
+Sim, se você digitar: `(?&lt;=...)` e `(?&lt;!...)` funcionam em todos os navegadores atuais. Não há botão para eles.
+
+</details>
+
+<details>
+<summary><strong>Como deixo a regex mais rápida?</strong></summary>
+
+Evite o backtracking catastrófico: não aninhe quantificadores (por exemplo, `(a+)+`). Seja específico, com `[^"]*` em vez de `.*`, por exemplo. O criador interrompe um padrão que leva mais de 1,5 segundo no seu texto e avisa.
+
+</details>
+
+<details>
+<summary><strong>Por que ela não encontra nada no meu texto?</strong></summary>
+
+Os tropeços mais comuns: maiúsculas e minúsculas (use a flag i), falta de âncoras (^ / $), `.` ou `(` sem escape. A prévia ao vivo deixa isso claro bem rápido.
+
+</details>
+
+<details>
+<summary><strong>Posso compartilhar a regex com alguém da equipe?</strong></summary>
+
+Sim. Salve como padrão no topo da página e use o botão de copiar o link. O link leva o padrão, as flags, o texto de teste e a substituição e abre no Testador de regex. Deixe textos particulares de fora.
+
+</details>
+
+## Dicas
+
+- Comece por um padrão de e-mail ou URL e vá cortando até sobrar o que o seu formulário deve aceitar.
+- Ao validar, ancore com ^ e $ — sem eles, a regex aceita só um pedaço do texto.
+- Dê nomes aos grupos de captura para facilitar a leitura: `(?&lt;year&gt;\\d\{4\})` é melhor que `(\\d\{4\})` quando outras pessoas leem seu código.
+- Teste os casos extremos: texto vazio, Unicode, entradas longas. Aumente o tamanho aos poucos; se o criador interromper o padrão depois de 1,5 segundo, há backtracking demais.
+- Mantenha a regex pequena — em leituras complexas, duas regexes e um pouco de código ganham de uma regex gigante.
+
+## Testar agora
+
+Abra Criador e testador de regex em <strong>[https://ztools.zaions.com/pt-BR/regex-builder](https://ztools.zaions.com/pt-BR/regex-builder)</strong> para usar a ferramenta.
+
+[Abrir a ferramenta ↗](https://ztools.zaions.com/pt-BR/regex-builder)
+
+---
+
+<small>Última atualização: 2026-12-27 · Autoria: Equipe do ZTools · [Editar esta página no GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/pt-BR/docusaurus-plugin-content-docs/current/tools/generator/regex-builder.mdx)</small>

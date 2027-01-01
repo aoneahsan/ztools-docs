@@ -1,26 +1,26 @@
 ---
 id: subnet-calculator
-title: "Subnet Calculator — IPv4 / IPv6 CIDR Subnetting Tool Free"
-description: "Calculate IPv4/IPv6 subnets, CIDR ranges, network/broadcast addresses, host counts, subnet masks. Plan networks of different sizes with VLSM."
+title: "Subnet Calculator — IPv4 CIDR, Mask and Host Range"
+description: "Calculate any IPv4 subnet from an address and prefix: network and broadcast addresses, first and last host, usable hosts, subnet mask and wildcard mask."
 sidebar_label: "Subnet Calculator"
 keywords:
   - "subnet calculator"
   - "cidr calculator"
   - "ip subnet calculator"
   - "ipv4 subnetting"
-  - "ipv6 subnet"
-  - "vlsm calculator"
+  - "subnet mask calculator"
+  - "wildcard mask calculator"
   - "network calculator"
 last_update:
-  date: 2026-05-06
-  author: The ZTools team
+  date: 2026-12-26
+  author: "The ZTools team"
 ---
 
 import ToolCTA from '@site/src/components/ToolCTA';
 
 # Subnet Calculator
 
-A subnet calculator computes IP-network properties from CIDR notation (e.g. 192.168.1.0/24) — the network address, broadcast address, usable host range, total host count, subnet mask in dotted-decimal, and binary representation. Network engineers and sysadmins use it daily for planning IP allocation, configuring routers, and troubleshooting network issues. The ZTools Subnet Calculator handles both IPv4 (32-bit) and IPv6 (128-bit) addressing, supports VLSM (variable-length subnet mask) calculations, and provides a hosts-per-subnet table for splitting a /24 into smaller subnets.
+A subnet calculator works out the details of an IP network from an address and a prefix length, such as 192.168.1.0/24. Network engineers use it to plan addresses, set up routers and trace faults. The ZTools Subnet Calculator handles IPv4 from /0 to /32. It shows the network and broadcast addresses, first and last usable host, number of hosts, subnet mask and wildcard mask, along with the address class and whether the address is private or public. It can also show the same values in binary.
 
 <ToolCTA href="https://ztools.zaions.com/subnet-calculator" toolName="Subnet Calculator" kind="browser" />
 
@@ -28,104 +28,104 @@ A subnet calculator computes IP-network properties from CIDR notation (e.g. 192.
 
 ### Network design / VLAN planning
 
-Allocating IP ranges across VLANs, departments, or customers. /24 (256 addresses) is too big for a small office; /28 (16 addresses) is right-sized.
+Pick a size for each VLAN, office or customer. A /24 has 256 addresses, which is a lot for ten devices; a /28 has 16. Change the prefix and see the host count straight away.
 
-### Cloud VPC subnet planning
+### Cloud network planning
 
-AWS / GCP / Azure VPCs need subnet CIDR planning. Avoid overlap with on-prem ranges, account for future growth, leave room for AWS reserved addresses (5 per subnet).
+Check the first and last address of each block before you create it in AWS, Azure or Google Cloud, so that it doesn't overlap your office network. AWS keeps 5 addresses in every subnet for itself.
 
-### Firewall rules / ACLs
+### Firewall rules and ACLs
 
-Allow source 10.0.0.0/16 → expand to range; deny 192.168.5.0/27 → calculate exact addresses covered.
+See exactly which addresses a rule covers: 192.168.5.0/27 is .0 to .31. The wildcard mask that Cisco access lists ask for is there to copy.
 
 ### CCNA / network certification study
 
-Subnetting is a core skill on networking certs (CCNA, CompTIA Network+). Calculator validates manual answers during practice.
+Subnetting is a core topic in CCNA and CompTIA Network+. Work the answer out by hand, then check it here, with the binary view if you got it wrong.
 
 ## How it works
 
-1. **Enter IP/CIDR** — `192.168.1.100/24` or `2001:db8::/32`. Both notations supported.
-2. **Or pick mask** — Mask in dotted-decimal (255.255.255.0) auto-converts to /24.
-3. **View results** — Network, broadcast, first host, last host, total hosts, mask in multiple notations, binary, hex.
-4. **Subnet division (VLSM)** — Split a /24 into N smaller subnets; calculator generates the table of resulting CIDR blocks.
-5. **IP-in-subnet check** — Test if a specific IP falls within a subnet. Useful for ACL verification.
+1. <strong>Enter an IP address</strong> — Type an IPv4 address, or paste one with its prefix, such as 192.168.1.10/24, to fill both fields at once.
+2. <strong>Choose the prefix or mask</strong> — Pick a CIDR prefix from /0 to /32, or the subnet mask from its own list. The two always match, so 255.255.255.0 sets /24.
+3. <strong>Read the results</strong> — Network, broadcast, first and last usable host, usable hosts, subnet mask, wildcard mask and total addresses. Each one has its own copy button.
+4. <strong>Check the address type</strong> — A label shows whether the address is public, private, loopback, link-local, shared (CGNAT), multicast or reserved, next to its class.
+5. <strong>Turn on the binary view</strong> — Under Advanced settings, Binary breakdown shows the address, mask, network and broadcast as bits.
 
 ## Examples
 
-**Input:** 192.168.1.0/24
+<strong>Input:</strong> 192.168.1.0/24
 
-**Output:** Network: 192.168.1.0; Broadcast: 192.168.1.255; Hosts: 254; Mask: 255.255.255.0.
-
----
-
-**Input:** 10.0.0.0/16 split into 4 equal subnets
-
-**Output:** 10.0.0.0/18, 10.0.64.0/18, 10.0.128.0/18, 10.0.192.0/18 — 16,382 hosts each.
+<strong>Output:</strong> Network 192.168.1.0, broadcast 192.168.1.255, hosts 192.168.1.1 to 192.168.1.254 (254 usable), mask 255.255.255.0.
 
 ---
 
-**Input:** 2001:db8::/64
+<strong>Input:</strong> 10.0.64.0/18
 
-**Output:** IPv6 /64 = 2^64 addresses (~18 quintillion). Host range covers entire /64; first host 2001:db8::1.
+<strong>Output:</strong> Hosts 10.0.64.1 to 10.0.127.254, 16,382 usable. This is the second of the four /18 blocks inside 10.0.0.0/16.
+
+---
+
+<strong>Input:</strong> 172.16.5.130/27
+
+<strong>Output:</strong> Network 172.16.5.128, broadcast 172.16.5.159, 30 usable hosts, mask 255.255.255.224, wildcard 0.0.0.31.
 
 ## Frequently asked questions
 
 <details>
-<summary>**Why does a /24 have 254 hosts and not 256?**</summary>
+<summary><strong>Why does a /24 have 254 hosts and not 256?</strong></summary>
 
-Network address (.0) and broadcast address (.255) are reserved. 256 total addresses minus 2 = 254 usable hosts. AWS reserves an additional 3 (so 251 usable in AWS VPCs).
-
-</details>
-
-<details>
-<summary>**What's VLSM?**</summary>
-
-Variable-Length Subnet Masking — splitting an IP range into subnets of different sizes. Example: a /24 into a /25 (128 addresses) plus 2 /26s (64 each). Allows efficient address allocation.
+The first address (.0) names the network and the last (.255) is the broadcast address, so neither can be given to a device. That leaves 254. In AWS, 251 are left, because it keeps three more.
 
 </details>
 
 <details>
-<summary>**Difference between /24 and 255.255.255.0?**</summary>
+<summary><strong>What's VLSM?</strong></summary>
 
-Same thing in different notation. /24 means "24 ones in the mask"; 255.255.255.0 in binary is `11111111.11111111.11111111.00000000` = 24 ones.
-
-</details>
-
-<details>
-<summary>**Can I subnet IPv6?**</summary>
-
-Yes — IPv6 uses identical CIDR notation. Common practice: allocate /48 to organisations, /64 per LAN.
+Variable-length subnet masking means cutting one range into subnets of different sizes, such as a /24 into one /25 and two /26s. This tool shows one subnet at a time, so check each block separately.
 
 </details>
 
 <details>
-<summary>**How does AWS subnet differ?**</summary>
+<summary><strong>Difference between /24 and 255.255.255.0?</strong></summary>
 
-AWS reserves 5 addresses per subnet (.0, .1, .2, .3, .last). Subtract 5 from total host count for usable AWS VPC subnet capacity.
+They say the same thing. /24 means the mask starts with 24 ones, and 255.255.255.0 in binary is `11111111.11111111.11111111.00000000`.
 
 </details>
 
 <details>
-<summary>**What's a /31 subnet?**</summary>
+<summary><strong>Does it work with IPv6?</strong></summary>
 
-Used for point-to-point links (RFC 3021). Only 2 addresses, both usable as hosts (no broadcast). Common between routers.
+No, IPv4 only. IPv6 uses the same slash notation, usually with a /64 for each local network, but it has no broadcast address and no need to count hosts.
+
+</details>
+
+<details>
+<summary><strong>Are AWS subnets different?</strong></summary>
+
+Yes. AWS keeps five addresses in every subnet: the first four and the last. Take 5 off the total addresses, not off the usable hosts.
+
+</details>
+
+<details>
+<summary><strong>What is a /31 for?</strong></summary>
+
+A link between two routers. It has only two addresses and both can be used, as RFC 3021 allows. The tool shows 2 usable hosts for a /31 and 1 for a /32.
 
 </details>
 
 ## Tips
 
-- Always reserve 20–30% growth headroom in subnet sizing — bigger now is cheaper than re-numbering later.
-- Document your subnet plan (spreadsheet or IPAM tool) before deploying — drift is brutal to fix.
-- For AWS VPC, account for the 5 reserved addresses per subnet.
-- Use private RFC1918 ranges (10/8, 172.16/12, 192.168/16) for internal — never public space without ownership.
-- Avoid 169.254/16 (link-local, used by APIPA) and 224/4 (multicast) for production subnets.
+- Leave room to grow when you size a subnet. Renumbering a full network later is far more work.
+- Write your subnet plan down before you build it, in a spreadsheet or an IP address management tool. Copy results gives you each block as text.
+- For an AWS subnet, plan for the 5 addresses you can't use.
+- Inside your own network, use the private ranges: 10.0.0.0/8, 172.16.0.0/12 and 192.168.0.0/16.
+- Don't give devices addresses from 169.254.0.0/16, which is link-local, or 224.0.0.0/4, which is multicast.
 
 ## Try it now
 
-Open Subnet Calculator at **[https://ztools.zaions.com/subnet-calculator](https://ztools.zaions.com/subnet-calculator)** to use the tool.
+Open Subnet Calculator at <strong>[https://ztools.zaions.com/subnet-calculator](https://ztools.zaions.com/subnet-calculator)</strong> to use the tool.
 
 [Open the tool ↗](https://ztools.zaions.com/subnet-calculator)
 
 ---
 
-*Last updated: 2026-05-06 · Author: The ZTools team · [Edit this page on GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/docs/tools/utility/subnet-calculator.mdx)*
+<small>Last updated: 2026-12-26 · Author: The ZTools team · [Edit this page on GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/docs/tools/utility/subnet-calculator.mdx)</small>

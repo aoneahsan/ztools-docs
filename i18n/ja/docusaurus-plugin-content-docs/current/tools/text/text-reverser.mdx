@@ -1,0 +1,130 @@
+---
+id: text-reverser
+title: "テキストの逆順変換 — 文字、単語、文、行を逆にする"
+description: "テキストを文字、単語、文、行のどれかの単位で逆順にします。Unicode に対応し、絵文字やアクセント付きの文字も崩れません。文字列を貼り付けて、逆さに読んでみましょう。"
+sidebar_label: "テキストの逆順変換"
+keywords:
+  - "text reverser"
+  - "reverse text online"
+  - "reverse string"
+  - "reverse words"
+  - "palindrome checker"
+  - "mirror text"
+  - "backwards text"
+  - "unicode reverser"
+  - "free text reverser"
+last_update:
+  date: 2026-12-27
+  author: "ZTools チーム"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# テキストの逆順変換
+
+このツールは、文字列の中の文字、単語、文、行の順番を逆にします。ZTools のテキストの逆順変換は Unicode に対応し（`Intl.Segmenter` を使うので、絵文字や結合したアクセントも 1 つにまとまったまま）、4 つのモードがあり、すべてブラウザー内で動作します。パズルを解く、回文を確かめる、デザインのモックアップに逆さの文字を入れる、Unicode の書記素クラスターのしくみを見る、といった用途に使えます。
+
+<ToolCTA href="https://ztools.zaions.com/text-reverser" toolName="テキストの逆順変換" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"逆順にすると、絵文字は壊れますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"いいえ。Intl.Segmenter で書記素クラスターを見分けます。👨‍👩‍👧‍👦 のような組み合わせた絵文字も、ひとまとまりのまま動きます。\"}},{\"@type\":\"Question\",\"name\":\"アクセント付きの文字を正しく扱えますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"はい。結合したアクセントを持つ文字（e ＋ 結合アキュートの é など）は、逆順にしても元の文字とくっついたままです。書記素クラスターを考えない単純な反転では、アクセントが別の文字に付いてしまいます。\"}},{\"@type\":\"Question\",\"name\":\"アラビア語のような、右から左に書く文字はどうなりますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"右から左に書く文字には、見た目とは別に、本来の論理的な順番があります。逆順にするとこの順番が変わるため、アラビア語では文字のつながり方も変わり、読める文章にはなりません。\"}},{\"@type\":\"Question\",\"name\":\"逆順にしても、情報は失われませんか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"「文字」「単語」「行」のモードでは、2 回逆にすると元のテキストに戻ります（「行」モードの改行はすべて \\\\n になります）。「文」モードでは、文の間のスペースが元の位置に残るので、One. Two. は Two. One. になり、同じように元に戻ります。\"}},{\"@type\":\"Question\",\"name\":\"とても長いテキストも逆順にできますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"はい。決まった上限はありません。処理はブラウザー内で行うので、とても大きなテキストではデバイスのメモリ次第です。\"}},{\"@type\":\"Question\",\"name\":\"テキストはどこかに送信されますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"いいえ。逆順の処理はブラウザー内で行います。入力しながら DevTools → Network を開くと、どのリクエストにもテキストが含まれていないことがわかります。\"}}]}"}</script>
+</head>
+
+## 使いどころ
+
+### 言葉が回文かどうかを確かめる
+
+候補（「racecar」「A man a plan a canal Panama」など）を入力して逆順にし、大文字と小文字の違いとスペースを無視して元と比べます。「文字」モードで、比べるための逆順の文字列が得られます。
+
+### デザインのモックアップ用に、飾りの逆さ文字を作る
+
+ポスター、T シャツ、パズルに使う逆さの文字です。「STRENGTH」は「HTGNERTS」になります。逆になるのは文字の順番で、文字の形は反転しません。本当の鏡文字にするには、デザインツールでテキストを反転してください。
+
+### 自分のコードが絵文字やアクセントをどう扱うかを試す
+
+国旗、家族の絵文字、結合したアクセントを含む文字列を「文字」モードにかけ、自分で書いた反転の関数と比べます。自分の関数で絵文字が壊れるなら、書記素ではなくコードユニットで分けています。
+
+### パズルや創作のために、単語の順番を逆にする
+
+モードを「単語」にすると、「The quick brown fox」は「fox brown quick The」になります。「行」モードは一覧を上下逆にするので、新しい項目がいちばん下にあるログや変更履歴に便利です。
+
+## 仕組み
+
+1. <strong>入力欄にテキストを貼り付ける</strong>：長さは自由です。段落、複数行のテキスト、絵文字やアクセントを含む Unicode の文字列も使えます。
+2. <strong>逆順のモードを選ぶ</strong>：文字（abc → cba）、単語（one two → two one）、文（最後の文が最初に）、行（上と下が入れ替わる）。
+3. <strong>入力しながら結果を読む</strong>：`Intl.Segmenter` を使い、Unicode の規則に従ってテキストを書記素クラスターと文に分けます。そのため、👨‍👩‍👧 のような絵文字も、サロゲートの半分ずつに割れることなく、そのまま残ります。
+4. <strong>行の扱い方を決める</strong>：「文字」と「単語」は、標準では行ごとに処理します。「詳細設定」で、テキスト全体を 1 つとして扱うようにもでき、改行は固定するか、テキストと一緒に動かすかを選べます。
+5. <strong>コピーまたはダウンロード</strong>：結果をコピーするか、`reversed-text.txt` として保存します。入力は残るので、別のモードも試せます。
+
+## 例
+
+<p><strong>入力：</strong> <bdi lang="en" dir="ltr" translate="no">{"Hello, World! 👋"}</bdi></p>
+
+<p><strong>出力：</strong> <bdi lang="en" dir="ltr" translate="no">{"👋 !dlroW ,olleH"}</bdi></p>
+
+---
+
+<p><strong>入力：</strong> <bdi lang="en" dir="ltr" translate="no">{"The quick brown fox jumps"}</bdi></p>
+
+<p><strong>出力：</strong> <bdi lang="en" dir="ltr" translate="no">{"jumps fox brown quick The"}</bdi></p>
+
+## よくある質問
+
+<details>
+<summary><strong>逆順にすると、絵文字は壊れますか？</strong></summary>
+
+いいえ。`Intl.Segmenter` で書記素クラスターを見分けます。👨‍👩‍👧‍👦 のような組み合わせた絵文字も、ひとまとまりのまま動きます。
+
+</details>
+
+<details>
+<summary><strong>アクセント付きの文字を正しく扱えますか？</strong></summary>
+
+はい。結合したアクセントを持つ文字（`e` ＋ 結合アキュートの `é` など）は、逆順にしても元の文字とくっついたままです。書記素クラスターを考えない単純な反転では、アクセントが別の文字に付いてしまいます。
+
+</details>
+
+<details>
+<summary><strong>アラビア語のような、右から左に書く文字はどうなりますか？</strong></summary>
+
+右から左に書く文字には、見た目とは別に、本来の論理的な順番があります。逆順にするとこの順番が変わるため、アラビア語では文字のつながり方も変わり、読める文章にはなりません。
+
+</details>
+
+<details>
+<summary><strong>逆順にしても、情報は失われませんか？</strong></summary>
+
+「文字」「単語」「行」のモードでは、2 回逆にすると元のテキストに戻ります（「行」モードの改行はすべて `\\n` になります）。「文」モードでは、文の間のスペースが元の位置に残るので、`One. Two.` は `Two. One.` になり、同じように元に戻ります。
+
+</details>
+
+<details>
+<summary><strong>とても長いテキストも逆順にできますか？</strong></summary>
+
+はい。決まった上限はありません。処理はブラウザー内で行うので、とても大きなテキストではデバイスのメモリ次第です。
+
+</details>
+
+<details>
+<summary><strong>テキストはどこかに送信されますか？</strong></summary>
+
+いいえ。逆順の処理はブラウザー内で行います。入力しながら DevTools → Network を開くと、どのリクエストにもテキストが含まれていないことがわかります。
+
+</details>
+
+## ヒント
+
+- 回文を確かめるときや、見た目どおりに逆にするときは、「文字」モードを使いましょう。
+- 言葉のパズルには「単語」モード、一覧を上下逆にするには「行」モードを使いましょう。
+- デザインで鏡に映したような反転が必要なら、テキストはそのままにして、CSS の `transform: scaleX(-1)` を使ってください。
+- 右から左に書く言語に対応するときは、文字列を逆にせず `dir="rtl"` を使ってください。
+
+## 今すぐ試す
+
+<strong>[https://ztools.zaions.com/ja/text-reverser](https://ztools.zaions.com/ja/text-reverser)</strong>でテキストの逆順変換を開いて使います。
+
+[ツールを開く ↗](https://ztools.zaions.com/ja/text-reverser)
+
+---
+
+<small>最終更新：2026-12-27 · 執筆：ZTools チーム · [このページを GitHub で編集](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/ja/docusaurus-plugin-content-docs/current/tools/text/text-reverser.mdx)</small>

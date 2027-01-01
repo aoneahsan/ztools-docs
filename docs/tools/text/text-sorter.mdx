@@ -1,7 +1,7 @@
 ---
 id: text-sorter
-title: "Sort Lines of Text — Alphabetical, Numeric, Length, Reverse"
-description: "Sort any list of lines alphabetically, numerically, by length, or reverse. Case options, natural sort for filenames. Free, instant. Puts file2 before file10."
+title: "Sort Lines of Text — Alphabetical, Numeric, Length, Shuffle"
+description: "Sort any list of lines alphabetically, by number, by length, or shuffle it. Natural sort puts file2 before file10. Remove duplicates and blank lines too."
 sidebar_label: "Text Sorter"
 keywords:
   - "sort lines"
@@ -12,15 +12,15 @@ keywords:
   - "line sorter"
   - "free text sort tool"
 last_update:
-  date: 2026-05-05
-  author: The ZTools team
+  date: 2026-12-27
+  author: "The ZTools team"
 ---
 
 import ToolCTA from '@site/src/components/ToolCTA';
 
 # Text Sorter
 
-A text sorter rearranges lines of input into a defined order — alphabetical, reverse alphabetical, numeric, length, or natural — supporting case-sensitive options and stable sort behavior so equal-key lines preserve their relative order. The ZTools Text Sorter handles lists of any size, offers natural-sort mode (so "file2" sorts before "file10" instead of after), supports numeric sort for lists of numbers, length-based sort for finding the longest or shortest entries, and shuffle/randomize as a complementary mode for randomized ordering.
+A text sorter rearranges lines of input into a defined order — alphabetical, reverse alphabetical, numeric, length, or natural. The ZTools Text Sorter has a natural mode (so "file2" sorts before "file10" instead of after), a numeric mode that sorts by the first number it finds in each line, a length mode for finding the longest or shortest entries, and a random shuffle. Along the way it can trim lines, drop blank ones and remove duplicates. Lines that compare as equal keep their original order.
 
 <ToolCTA href="https://ztools.zaions.com/text-sorter" toolName="Text Sorter" kind="browser" />
 
@@ -28,111 +28,107 @@ A text sorter rearranges lines of input into a defined order — alphabetical, r
 
 ### Alphabetizing a name or contact list
 
-A pasted list of attendees, products, or files. One click sorts A→Z. Name-tag printing, alphabetical directories, and filing all benefit.
+A pasted list of attendees, products, or files comes out A → Z right away. Name tags, printed directories, and filing all start from a list like that.
 
 ### Sorting filenames naturally
 
-"file1, file2, file10, file20" sorts naturally (1, 2, 10, 20) rather than lexicographically (1, 10, 2, 20). Critical when filenames contain numbers.
+With natural sort, "file1, file2, file10, file20" stays in that order (1, 2, 10, 20). Plain alphabetical sort gives 1, 10, 2, 20.
 
 ### Finding the longest or shortest entry
 
-Sort by length descending — the first line is the longest. Useful for finding the longest URL, the shortest title, or the wordiest sentence.
+Sort by line length, descending — the first line is the longest. Useful for finding the longest URL, the shortest title, or the wordiest line.
 
-### Preparing data for CSV imports
+### Comparing two lists
 
-Many database imports require pre-sorted data for indexing efficiency. Sort the column, paste into the spreadsheet, and import.
+Two exports hold the same items in a different order, so a diff marks every line. Sort both the same way first, and only the real differences are left.
 
 ## How it works
 
-1. **Paste lines into the input** — One item per line. Empty lines and whitespace are preserved or trimmed per your option.
-2. **Pick a sort method** — Alphabetical (A→Z), reverse (Z→A), numeric (treats lines as numbers), length (shortest or longest first), natural (handles embedded numbers correctly), shuffle (random order).
-3. **Configure options** — Case-sensitive: "Apple" and "apple" sort separately. Locale: en-US, de-DE, fr-FR, etc. — affects accented character ordering.
-4. **Read and copy the result** — Sorted output appears immediately. One-click copy or download. Original input is preserved if you want to re-sort with different options.
+1. <strong>Paste lines into the input</strong> — One item per line. Blank lines are dropped unless you turn off "Ignore empty lines", and "Trim lines" strips the spaces around each one.
+2. <strong>Pick a sort method</strong> — Alphabetical, Natural (text + numbers), Numeric value (the first number in each line; lines without a number go last when ascending), Line length, or Random shuffle.
+3. <strong>Configure options</strong> — Direction (ascending or descending), Case sensitive, Remove duplicates, Trim lines, Ignore empty lines, and Reverse output. Accented letters follow the order of the language the site is set to.
+4. <strong>Read and copy the result</strong> — Sorted output appears immediately. Copy it or download it as sorted.txt. Your input stays in its own box, so you can sort it again another way.
 
 ## Examples
 
-**Input:** banana
-apple
-cherry
+<strong>Input:</strong>
 
-**Output:** apple
-banana
-cherry
+<pre className="typedSample">{"banana\napple\ncherry"}</pre>
 
----
+<strong>Output:</strong>
 
-**Input:** file10
-file2
-file1
-
-**Output:** file1
-file10
-file2 (lex sort) — but with natural sort: file1
-file2
-file10
+<pre className="typedSample">{"apple\nbanana\ncherry"}</pre>
 
 ---
 
-**Input:** 100
-20
-3
+<strong>Input:</strong>
 
-**Output:** 100
-20
-3 (lex) | 3
-20
-100 (numeric ascending)
+<pre className="typedSample">{"file10\nfile2\nfile1"}</pre>
+
+<strong>Output:</strong>
+
+<pre className="typedSample">{"file1\nfile10\nfile2 (lex sort) — but with natural sort: file1\nfile2\nfile10"}</pre>
+
+---
+
+<strong>Input:</strong>
+
+<pre className="typedSample">{"100\n20\n3"}</pre>
+
+<strong>Output:</strong>
+
+<pre className="typedSample">{"100\n20\n3 (lex) | 3\n20\n100 (numeric ascending)"}</pre>
 
 ## Frequently asked questions
 
 <details>
-<summary>**What's the difference between alphabetical and natural sort?**</summary>
+<summary><strong>What's the difference between alphabetical and natural sort?</strong></summary>
 
 Alphabetical sorts character by character — "file10" comes before "file2" because "1" &lt; "2" in character order. Natural sort recognizes embedded numbers — "file2" comes before "file10" because 2 &lt; 10. For filenames and version strings, natural is almost always what you want.
 
 </details>
 
 <details>
-<summary>**How do uppercase and lowercase affect sorting?**</summary>
+<summary><strong>How do uppercase and lowercase affect sorting?</strong></summary>
 
-In default ASCII order, uppercase letters (A-Z = 65-90) come before lowercase (a-z = 97-122), so "Zebra" sorts before "apple". Toggle case-insensitive to sort them together.
-
-</details>
-
-<details>
-<summary>**Why does my numeric list sort weirdly?**</summary>
-
-Default sort treats each line as text, so "100" comes before "20" because "1" &lt; "2" character-by-character. Switch to numeric mode for lines that are pure numbers.
+Not the way you may expect from ASCII, where every capital comes before every small letter. Here "apple" sorts before "Zebra" in both settings. Case sensitive only decides whether "apple" and "Apple" count as equal: off, they keep their original order; on, "apple" goes first.
 
 </details>
 
 <details>
-<summary>**Does sorting preserve original line content?**</summary>
+<summary><strong>Why does my numeric list sort weirdly?</strong></summary>
 
-Yes — the tool only reorders lines; it doesn't modify them. With case-insensitive sort, "Apple" stays "Apple" — only the comparison ignores case.
+Alphabetical sort treats each line as text, so "100" comes before "20" because "1" &lt; "2" character by character. Switch to "Numeric value". It reads the first number in each line, minus signs, decimals and thousands commas included, so "1,200" is read as 1200.
 
 </details>
 
 <details>
-<summary>**Can it handle non-English text?**</summary>
+<summary><strong>Does sorting preserve original line content?</strong></summary>
 
-Yes — pick the appropriate locale to handle accented characters and non-Latin scripts correctly. German uses umlaut equivalencies, French handles accents, etc.
+Yes, the lines themselves are not rewritten. With case ignored, "Apple" stays "Apple" — only the comparison ignores it. The exceptions are the options you choose: Trim lines removes outer spaces, and Remove duplicates and Ignore empty lines (on by default) drop lines.
+
+</details>
+
+<details>
+<summary><strong>Can it handle non-English text?</strong></summary>
+
+Yes. It uses the sorting rules built into your browser for the language the site is set to, so é sorts with e in English. There is no separate locale setting for the sort.
 
 </details>
 
 ## Tips
 
 - For mixed lists with numbers and text, natural sort almost always gives the most intuitive result.
-- When sorting CSV columns, sort by the column you care about most — numerical IDs, alphabetical names, or chronological dates.
-- Stable sort means equal-key lines keep their original relative order; useful when sorting by multiple criteria sequentially.
-- For very long lists, consider sorting in chunks if your browser slows down — though the tool handles 1M+ lines natively.
+- It sorts whole lines, so for a CSV put the column you care about first, or use the Sort CSV Data tool to sort by a column.
+- Equal lines keep their original order, so you can sort by one thing and then another: alphabetically first, then by length.
+- In Random shuffle, press Shuffle again for a new order. It is fine for a running order, not for a prize draw that has to be provably fair.
 
 ## Try it now
 
-Open Text Sorter at **[https://ztools.zaions.com/text-sorter](https://ztools.zaions.com/text-sorter)** to use the tool.
+Open Text Sorter at <strong>[https://ztools.zaions.com/text-sorter](https://ztools.zaions.com/text-sorter)</strong> to use the tool.
 
 [Open the tool ↗](https://ztools.zaions.com/text-sorter)
 
 ---
 
-*Last updated: 2026-05-05 · Author: The ZTools team · [Edit this page on GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/docs/tools/text/text-sorter.mdx)*
+<small>Last updated: 2026-12-27 · Author: The ZTools team · [Edit this page on GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/docs/tools/text/text-sorter.mdx)</small>

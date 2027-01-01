@@ -1,0 +1,132 @@
+---
+id: json-to-typescript
+title: "JSON से TypeScript — एक क्लिक में इंटरफ़ेस बनाएँ"
+description: "किसी भी JSON ऑब्जेक्ट से TypeScript इंटरफ़ेस बनाएँ। अंदर के प्रकार, वैकल्पिक फ़ील्ड, ऐरे और union पहचानता है। API का जवाब पेस्ट करें।"
+sidebar_label: "JSON से TypeScript"
+keywords:
+  - "json to typescript"
+  - "typescript interface generator"
+  - "json to ts"
+  - "generate typescript from json"
+  - "ts type generator"
+  - "json types"
+  - "free typescript generator"
+last_update:
+  date: 2026-12-26
+  author: "ZTools टीम"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# JSON से TypeScript
+
+JSON से TypeScript कन्वर्टर JSON का नमूना (अक्सर API का जवाब) पढ़कर उससे मेल खाते TypeScript के `interface` लिखता है, और सादे मानों, ऐरे, अंदर के ऑब्जेक्ट और साथ के उदाहरणों से union प्रकार ख़ुद पहचानता है। ZTools का "JSON से TypeScript" टूल कई परतों वाली बनावट, वैकल्पिक फ़ील्ड (जब ऐरे के कुछ ऑब्जेक्ट में कुंजी हो और कुछ में न हो) और union प्रकार (जब मान कभी स्ट्रिंग हो और कभी संख्या) सँभालता है। नतीजा सीधे `.ts` फ़ाइल में रखा जा सकता है।
+
+<ToolCTA href="https://ztools.zaions.com/json-to-typescript" toolName="JSON से TypeScript" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"टूल null मानों का क्या करता है?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"जो फ़ील्ड कभी-कभी null हो, उससे T | null बनता है। जो हमेशा null हो, उससे सिर्फ़ null, इसलिए ऐसा नमूना लें जिसमें उसका मान हो।\"}},{\"@type\":\"Question\",\"name\":\"ऐरे में union प्रकारों का क्या?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"एक ही ऐरे के ऑब्जेक्ट मिलाकर एक प्रकार बनता है। [{type: \\\"a\\\", x: 1}, {type: \\\"b\\\", y: 2}] से type: string मिलता है और x और y वैकल्पिक, discriminated union नहीं; चाहिए हो, तो वह हाथ से लिखें। मिले-जुले सादे मानों से union बनता है, इसलिए [1, \\\"a\\\"] से (number | string)[] मिलता है।\"}},{\"@type\":\"Question\",\"name\":\"क्या सीधे JSON Schema से प्रकार बन सकते हैं?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"यह टूल नमूना डेटा से प्रकार पहचानता है। JSON Schema इनपुट के लिए npm पैकेज json-schema-to-typescript लें।\"}},{\"@type\":\"Question\",\"name\":\"क्या तारीख़ें अपने-आप पहचानी जाती हैं?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"JSON में तारीख़ का अपना प्रकार नहीं है — तारीख़ें स्ट्रिंग में आती हैं। टूल डिफ़ॉल्ट रूप से string लिखता है। JSON.parse से भी स्ट्रिंग ही मिलती है, इसलिए Date तभी लिखें जब आपका कोड मान को पहले बदलता हो।\"}},{\"@type\":\"Question\",\"name\":\"आउटपुट में `interface` होता है या `type`?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"डिफ़ॉल्ट interface है (ऑब्जेक्ट के लिए बेहतर, और declaration merging चलती है)। type पसंद हो, तो \\\"आउटपुट की शैली\\\" को \\\"Type alias\\\" करें। जिसकी सबसे ऊपरी परत ऐरे हो, वह हमेशा type बनता है।\"}},{\"@type\":\"Question\",\"name\":\"क्या बने हुए प्रकार चलते समय का हर बेमेल पकड़ेंगे?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"वे एक नमूने से पहचाने गए हैं, इसलिए जो मामले नमूने में नहीं हैं (अलग बनावट, अचानक null), वे पकड़ में नहीं आएँगे। प्रोडक्शन कोड में बाहर से आते डेटा को हमेशा zod या io-ts से जाँचें।\"}}]}"}</script>
+</head>
+
+## कहाँ काम आता है
+
+### किसी और की API के साथ प्रकारों की सुरक्षा जोड़ना
+
+आप ऐसी REST API बुला रहे हैं जिसका TypeScript SDK नहीं है। एक नमूना जवाब पेस्ट करें, इंटरफ़ेस बनाएँ, और कंपाइलर और एडिटर दोनों फ़ील्ड जान जाते हैं — `response: any` की ज़रूरत नहीं रहती।
+
+### JSON के नमूना डेटा से प्रकार बनाना
+
+आपके टेस्ट का डेटा JSON फ़ाइलों में है। उसे TypeScript इंटरफ़ेस में बदलें, फिर वही प्रकार टेस्ट और प्रोडक्शन कोड, दोनों में import करें।
+
+### JavaScript के कोड को TypeScript में ले जाना
+
+धीरे-धीरे बदलते समय डेटा के नमूनों को TypeScript इंटरफ़ेस में बदलें और उनसे उस JS कोड को प्रकार दें जिसमें अब तक नहीं थे।
+
+### टीम के नए लोगों के लिए डेटा की बनावट समझाना
+
+डेटा की बनावट का सबसे सटीक दस्तावेज़ TypeScript इंटरफ़ेस है। नमूने से बनाएँ, अपने दस्तावेज़ या types मॉड्यूल में रखें, और नए डेवलपर पूरी बनावट एक नज़र में देख लेते हैं।
+
+## यह कैसे काम करता है
+
+1. <strong>इनपुट वाले हिस्से में JSON का नमूना पेस्ट करें</strong> — ऑब्जेक्ट, ऐरे या अकेला मान भी। JSON सही होना चाहिए; न हो, तो पार्सर का संदेश दिखता है। टूल हर परत में उतरकर अंदर के सारे प्रकार पहचानता है।
+2. <strong>नाम तय करें</strong> — सबसे ऊपर के प्रकार का नाम रखें (डिफ़ॉल्ट `Root`)। अंदर के प्रकारों का नाम उनकी कुंजी से बनता है (`address` → `Address`), और सूची के आइटम को एकवचन मिलता है (`projects` → `Project`)।
+3. <strong>Interface या Type alias चुनें</strong> — आउटपुट लिखते-लिखते बदलता है। उन्नत सेटिंग में `export` हटाया जा सकता है, या हर प्रॉपर्टी वैकल्पिक या readonly की जा सकती है। अंदर के प्रकार उन प्रकारों से पहले लिखे जाते हैं जो उन्हें इस्तेमाल करते हैं।
+4. <strong>आउटपुट देखें</strong> — प्रकार दाईं ओर दिखते हैं। जो फ़ील्ड कुछ आइटम में नहीं हैं उन पर `?` लगता है; मिले-जुले मान `string | number` बनकर आते हैं।
+5. <strong>कॉपी या डाउनलोड करें</strong> — उसे अपने प्रोजेक्ट में पेस्ट करें या `types.ts` के नाम से डाउनलोड करें।
+
+## उदाहरण
+
+<p><strong>इनपुट:</strong> <bdi lang="en" dir="ltr" translate="no">{"{ \"name\": \"Ahsan\", \"age\": 32, \"tags\": [\"admin\", \"user\"] }"}</bdi></p>
+
+<strong>आउटपुट:</strong>
+
+<pre className="typedSample" lang="en" dir="ltr" translate="no">{"export interface Root {\n  name: string;\n  age: number;\n  tags: string[];\n}"}</pre>
+
+---
+
+<p><strong>इनपुट:</strong> <bdi lang="en" dir="ltr" translate="no">{"[{ \"id\": 1, \"label\": \"a\" }, { \"id\": 2, \"label\": \"b\", \"extra\": true }]"}</bdi></p>
+
+<strong>आउटपुट:</strong>
+
+<pre className="typedSample" lang="en" dir="ltr" translate="no">{"export interface RootItem {\n  id: number;\n  label: string;\n  extra?: boolean;\n}\n\nexport type Root = RootItem[];"}</pre>
+
+## अक्सर पूछे जाने वाले सवाल
+
+<details>
+<summary><strong>टूल null मानों का क्या करता है?</strong></summary>
+
+जो फ़ील्ड कभी-कभी null हो, उससे `T | null` बनता है। जो हमेशा null हो, उससे सिर्फ़ `null`, इसलिए ऐसा नमूना लें जिसमें उसका मान हो।
+
+</details>
+
+<details>
+<summary><strong>ऐरे में union प्रकारों का क्या?</strong></summary>
+
+एक ही ऐरे के ऑब्जेक्ट मिलाकर एक प्रकार बनता है। `[\{type: "a", x: 1\}, \{type: "b", y: 2\}]` से `type: string` मिलता है और `x` और `y` वैकल्पिक, discriminated union नहीं; चाहिए हो, तो वह हाथ से लिखें। मिले-जुले सादे मानों से union बनता है, इसलिए `[1, "a"]` से `(number | string)[]` मिलता है।
+
+</details>
+
+<details>
+<summary><strong>क्या सीधे JSON Schema से प्रकार बन सकते हैं?</strong></summary>
+
+यह टूल नमूना डेटा से प्रकार पहचानता है। JSON Schema इनपुट के लिए npm पैकेज `json-schema-to-typescript` लें।
+
+</details>
+
+<details>
+<summary><strong>क्या तारीख़ें अपने-आप पहचानी जाती हैं?</strong></summary>
+
+JSON में तारीख़ का अपना प्रकार नहीं है — तारीख़ें स्ट्रिंग में आती हैं। टूल डिफ़ॉल्ट रूप से `string` लिखता है। `JSON.parse` से भी स्ट्रिंग ही मिलती है, इसलिए `Date` तभी लिखें जब आपका कोड मान को पहले बदलता हो।
+
+</details>
+
+<details>
+<summary><strong>आउटपुट में `interface` होता है या `type`?</strong></summary>
+
+डिफ़ॉल्ट `interface` है (ऑब्जेक्ट के लिए बेहतर, और declaration merging चलती है)। `type` पसंद हो, तो "आउटपुट की शैली" को "Type alias" करें। जिसकी सबसे ऊपरी परत ऐरे हो, वह हमेशा `type` बनता है।
+
+</details>
+
+<details>
+<summary><strong>क्या बने हुए प्रकार चलते समय का हर बेमेल पकड़ेंगे?</strong></summary>
+
+वे एक नमूने से पहचाने गए हैं, इसलिए जो मामले नमूने में नहीं हैं (अलग बनावट, अचानक null), वे पकड़ में नहीं आएँगे। प्रोडक्शन कोड में बाहर से आते डेटा को हमेशा `zod` या `io-ts` से जाँचें।
+
+</details>
+
+## सुझाव
+
+- अच्छा नमूना दें — कुछ अलग-अलग रिकॉर्ड वाला ऐरे सबसे ठीक है, क्योंकि जो फ़ील्ड कुछ में नहीं हैं वे वैकल्पिक बनकर निकलते हैं।
+- बनाने के बाद `string` की जगह branded types या literal unions रखें, जहाँ JSON की `string` असल में किसी ख़ास प्रकार की हो।
+- चलते समय की जाँच के लिए बने हुए प्रकारों के साथ `zod` का स्कीमा रखें — अकेले प्रकार बिगड़े इनपुट से नहीं बचाते।
+- API बदले, तो फिर से बनाएँ; नए आउटपुट को पुराने से मिलाएँ और देखें कि क्या टूटेगा।
+
+## अभी आज़माएँ
+
+टूल इस्तेमाल करने के लिए "JSON से TypeScript" को <strong>[https://ztools.zaions.com/hi/json-to-typescript](https://ztools.zaions.com/hi/json-to-typescript)</strong> पर खोलें।
+
+[टूल खोलें ↗](https://ztools.zaions.com/hi/json-to-typescript)
+
+---
+
+<small>पिछला अपडेट: 2026-12-26 · लेखक: ZTools टीम · [इस पेज को GitHub पर बदलें](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/hi/docusaurus-plugin-content-docs/current/tools/developer/json-to-typescript.mdx)</small>

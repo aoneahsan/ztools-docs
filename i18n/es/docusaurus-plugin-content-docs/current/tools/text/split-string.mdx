@@ -1,0 +1,138 @@
+---
+id: split-string
+title: "Dividir cadena: separa un texto en líneas (gratis)"
+description: "Divide una cadena por cualquier separador (coma, barra vertical, regex o longitud fija) en líneas, lista numerada, arreglo JSON o fila CSV. Recorta y quita vacías."
+sidebar_label: "Dividir cadena"
+keywords:
+  - "split string"
+  - "string splitter"
+  - "split by separator"
+  - "csv split tool"
+  - "text splitter"
+  - "split by delimiter"
+last_update:
+  date: 2026-12-27
+  author: "El equipo de ZTools"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# Dividir cadena
+
+Dividir cadena hace lo contrario de Unir cadenas: toma una sola cadena y la parte en una lista. Puede cortar por un separador (un carácter, varios o un patrón regex), por longitud fija o carácter por carácter. Sirve para convertir en lista los valores de configuración separados por comas, partir una URL larga en sus parámetros, separar los destinatarios de un correo y procesar líneas de un registro. La herramienta de ZTools admite separadores literales (coma, barra vertical, punto y coma, tabulación, el tuyo), separadores regex, partes de longitud fija y división por carácter. Puede recortar cada parte y quitar las vacías, y te da líneas, una lista numerada, un arreglo JSON o una fila CSV.
+
+<ToolCTA href="https://ztools.zaions.com/split-string" toolName="Dividir cadena" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"¿Admite separadores regex?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Sí, con la sintaxis de JavaScript. Sirve para dividir por varios espacios seguidos (\\\\s+) o por “cualquiera de [,;|]” con [,;|].\"}},{\"@type\":\"Question\",\"name\":\"¿Cómo conservo el separador?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Usa una regex con un grupo de captura, como ([,;]): “a,b;c” da a, “,”, b, “;”, c. El método split de JavaScript pone entre las partes lo que capturó el grupo.\"}},{\"@type\":\"Question\",\"name\":\"¿Y las celdas CSV entre comillas?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Dividir simplemente por comas falla con celdas como \\\"a, b\\\", c, d (4 celdas cuando querías 3). Para un CSV según RFC-4180, usa un analizador de CSV de verdad, no una división por comas.\"}},{\"@type\":\"Question\",\"name\":\"¿Puedo dividir en un arreglo JSON?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Sí: elige “Arreglo JSON” en Formato de salida. El resultado tiene un elemento entre comillas por línea, dentro de corchetes, listo para pegar en el código.\"}},{\"@type\":\"Question\",\"name\":\"¿En qué se diferencia de sed/awk?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"La operación es la misma; ZTools funciona en el navegador, no necesita terminal, y reúne en una página la división por delimitador, por regex, por longitud fija y por carácter.\"}},{\"@type\":\"Question\",\"name\":\"¿Qué pasa con las partes vacías?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Un separador al principio, al final o repetido (p. ej. ,a,b,,c,) produce partes vacías. Se quitan de forma predeterminada; desactiva “Quitar partes vacías” para conservarlas, por ejemplo cuando importa la posición.\"}}]}"}</script>
+</head>
+
+## Casos de uso
+
+### Leer variables de entorno y configuración
+
+Variables de entorno como `ALLOWED_ORIGINS=a.com,b.com,c.com` → lista de dominios para revisarla o pegarla en otro formato.
+
+### Separar destinatarios de correo
+
+Un campo “Para” con 50 correos → una lista de uno por línea, para revisarla o llevarla a una herramienta de listas de correo. El contador de partes muestra cuántos hay.
+
+### Analizar celdas de un CSV
+
+Una celda CSV con la lista de etiquetas `red;green;blue` → dividida por `;` en etiquetas separadas para normalizarlas.
+
+### Desglosar los parámetros de una URL
+
+Divide `?a=1&b=2&c=3` por `&` para ver cada parámetro en su propia línea; ayuda a depurar URL de redirección largas.
+
+### Partes de longitud fija
+
+Parte un hash hexadecimal de 64 caracteres en 16 grupos de 4, para que dos personas lo comparen a la vista o lo dicten por teléfono.
+
+## Cómo funciona
+
+1. <strong>Pega la cadena</strong>: De una línea o de varias; la herramienta trata todo el texto como una sola cadena antes de dividirla.
+2. <strong>Elige cómo dividir</strong>: En Configuración avanzada, “Dividir por”: Delimitador (predeterminado), Regex, Longitud fija (cada N caracteres) o Cada carácter. Para los espacios en blanco usa Regex, que empieza con `\\s+`.
+3. <strong>Indica el separador</strong>: Hay botones para coma, punto y coma, barra vertical, espacio, tabulación y salto de línea, o escribe tu propio texto. En el modo Regex, escribe el patrón sin barras.
+4. <strong>Define la limpieza y el formato</strong>: “Recortar las partes” y “Quitar partes vacías” vienen activados. El formato de salida puede ser Líneas, Numeradas, Arreglo JSON o Fila CSV.
+5. <strong>Copia o descarga</strong>: Copia el resultado o descárgalo como .txt, .json o .csv, según el formato.
+
+## Ejemplos
+
+<p><strong>Entrada:</strong> <bdi lang="en" dir="ltr" translate="no">{"\"alice@x.com, bob@x.com,carol@x.com\" — split by \",\""}</bdi></p>
+
+<p><strong>Resultado:</strong> <bdi lang="en" dir="ltr" translate="no">{"3 lines: alice@x.com, bob@x.com, carol@x.com. The space before \"bob\" is trimmed."}</bdi></p>
+
+---
+
+<p><strong>Entrada:</strong> <bdi lang="en" dir="ltr" translate="no">{"\"abcdefgh\" — split every 2 chars"}</bdi></p>
+
+<p><strong>Resultado:</strong> <bdi lang="en" dir="ltr" translate="no">{"4 lines: \"ab\", \"cd\", \"ef\", \"gh\"."}</bdi></p>
+
+---
+
+<p><strong>Entrada:</strong> <bdi lang="en" dir="ltr" translate="no">{"\"key1=v1&key2=v2&key3=v3\" — regex [&=]"}</bdi></p>
+
+<p><strong>Resultado:</strong> <bdi lang="en" dir="ltr" translate="no">{"6 lines: key1, v1, key2, v2, key3, v3. Splitting by \"&\" alone gives the 3 pairs."}</bdi></p>
+
+## Preguntas frecuentes
+
+<details>
+<summary><strong>¿Admite separadores regex?</strong></summary>
+
+Sí, con la sintaxis de JavaScript. Sirve para dividir por varios espacios seguidos (`\\s+`) o por “cualquiera de [,;|]” con `[,;|]`.
+
+</details>
+
+<details>
+<summary><strong>¿Cómo conservo el separador?</strong></summary>
+
+Usa una regex con un grupo de captura, como `([,;])`: “a,b;c” da a, “,”, b, “;”, c. El método split de JavaScript pone entre las partes lo que capturó el grupo.
+
+</details>
+
+<details>
+<summary><strong>¿Y las celdas CSV entre comillas?</strong></summary>
+
+Dividir simplemente por comas falla con celdas como `"a, b", c, d` (4 celdas cuando querías 3). Para un CSV según RFC-4180, usa un analizador de CSV de verdad, no una división por comas.
+
+</details>
+
+<details>
+<summary><strong>¿Puedo dividir en un arreglo JSON?</strong></summary>
+
+Sí: elige “Arreglo JSON” en Formato de salida. El resultado tiene un elemento entre comillas por línea, dentro de corchetes, listo para pegar en el código.
+
+</details>
+
+<details>
+<summary><strong>¿En qué se diferencia de sed/awk?</strong></summary>
+
+La operación es la misma; ZTools funciona en el navegador, no necesita terminal, y reúne en una página la división por delimitador, por regex, por longitud fija y por carácter.
+
+</details>
+
+<details>
+<summary><strong>¿Qué pasa con las partes vacías?</strong></summary>
+
+Un separador al principio, al final o repetido (p. ej. `,a,b,,c,`) produce partes vacías. Se quitan de forma predeterminada; desactiva “Quitar partes vacías” para conservarlas, por ejemplo cuando importa la posición.
+
+</details>
+
+## Consejos
+
+- Deja activados “Recortar las partes” y “Quitar partes vacías” para textos escritos a mano: limpian casi todos los espacios y las comas que sobran.
+- Para CSV en concreto, usa un analizador de verdad (Papa Parse o la herramienta de CSV a JSON); dividir por comas no es seguro con celdas entre comillas.
+- Con una división por regex, mira el contador de partes y las primeras líneas antes de copiar; un patrón que abarca demasiado también da una lista de aspecto ordenado.
+- Combínalo con Unir cadenas para ir y volver (dividir → modificar → unir de nuevo).
+- Las divisiones por longitud fija y por carácter conservan todos los caracteres, también los espacios, así que ahí no se usan “Recortar las partes” ni “Quitar partes vacías”.
+
+## Probar ahora
+
+Abre Dividir cadena en <strong>[https://ztools.zaions.com/es/split-string](https://ztools.zaions.com/es/split-string)</strong> para usar la herramienta.
+
+[Abrir la herramienta ↗](https://ztools.zaions.com/es/split-string)
+
+---
+
+<small>Última actualización: 2026-12-27 · Autor: El equipo de ZTools · [Editar esta página en GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/es/docusaurus-plugin-content-docs/current/tools/text/split-string.mdx)</small>

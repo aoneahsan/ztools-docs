@@ -1,0 +1,130 @@
+---
+id: grep-tool
+title: "Grep ツール — ブラウザーでパターン検索、正規表現対応、無料"
+description: "正規表現か普通の文字列で、テキストから一致する行を探します。ブラウザーで使える grep です。強調表示と件数付きで、インストールは不要。ログを貼り付けて必要な行だけを残せます。"
+sidebar_label: "Grep ツール"
+keywords:
+  - "grep online"
+  - "browser grep tool"
+  - "regex search lines"
+  - "pattern match text online"
+  - "grep without terminal"
+last_update:
+  date: 2026-12-26
+  author: "ZTools チーム"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# Grep ツール
+
+grep は、テキストを検索する Unix の定番ツールです。パターン（文字列か正規表現）を渡すと、一致する行を返します。ZTools の Grep ツールは、同じことをブラウザーでできるようにしました。テキストを貼り付けて、パターン（文字列の一部か JavaScript の正規表現）を入力すると、一致した行が強調表示され、一致の件数も出ます。ターミナルがないときや、調べたいテキストがファイルではなくクリップボードにあるときに便利です。大文字と小文字を区別しない検索、一致の反転（パターンを「含まない」行）、前後の行（-A / -B）、単語単位の一致、行番号に対応しています。
+
+<ToolCTA href="https://ztools.zaions.com/grep-tool" toolName="Grep ツール" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"本物の grep ですか、それとも JavaScript で似せたものですか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"同じ考え方を JavaScript で作ったものです。よく使うオプション（-i、-v、-w、-n、-o、-A、-B）は、ほぼ同じように働きます。パターンは JavaScript の正規表現の書き方で、検索するのはファイルやフォルダーではなく、貼り付けたテキストです。\"}},{\"@type\":\"Question\",\"name\":\"PCRE と JavaScript の正規表現のどちらですか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"JavaScript の正規表現です。後読みには新しいブラウザーが必要で、名前付きグループも使えます。PCRE だけの機能（再帰パターン、条件分岐）には、デスクトップのツールを使ってください。\"}},{\"@type\":\"Question\",\"name\":\"どのくらい大きいテキストまで扱えますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"最初の 300,000 行を検索します。結果の欄に表示されるのは 5,000 行までですが、コピーとダウンロードでは一致したすべての行が得られます。もっと大きいファイルには、コマンドラインの grep か ripgrep を使ってください。\"}},{\"@type\":\"Question\",\"name\":\"プライバシーは守られますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"入力した内容がブラウザーの外に出ることはありません。アップロードも記録もしません。\"}},{\"@type\":\"Question\",\"name\":\"複数のファイルをまとめて検索できますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"いいえ、一度に扱えるテキストは 1 つです。複数のファイルを検索するには、ripgrep か VS Code の検索を使ってください。\"}}]}"}</script>
+</head>
+
+## 使いどころ
+
+### 貼り付けたログを絞り込む
+
+シェルが使えず、手元にあるのは同僚から届いた 5,000 行のログだけ。ERROR で検索すれば、失敗だけが見えます。
+
+### 貼り付けたコードから使われている場所を探す
+
+画面共有でもらった 1000 行のファイル。「TODO」や関数の名前で検索すれば、すぐに場所がわかります。
+
+### CSV の行をパターンで絞り込む
+
+メールアドレスの列に「@gmail.com」を含む行だけが必要なとき。正規表現で検索すれば、表計算ソフトに読み込むより手軽です。
+
+### 正規表現を試す
+
+サンプルのテキストを貼り付けてパターンを入力し、何が一致するかを見ましょう。シェルで grep を何度も実行するより早く確かめられます。
+
+## 仕組み
+
+1. <strong>テキストを貼り付ける</strong>：テキストかログを貼り付けます。最大 300,000 行を検索でき、アップロードはされません。
+2. <strong>パターンを入力する</strong>：初めは普通の文字列として扱うので、. や * もその文字そのものと一致します。JavaScript の正規表現を使うには、「正規表現を使う」をオンにします。大文字と小文字は、設定を変えないかぎり区別しません。
+3. <strong>検索のしかたを決める</strong>：「詳細設定」で、一致の反転（-v）、単語単位（-w、書式なしのみ）、一致部分のみ（-o）、一致した行の前の行数（-B）と後の行数（-A）を選べます。
+4. <strong>結果を見る</strong>：一致した行が表示され、設定をオンにすると行番号も付きます。下の欄では一致した部分に色が付き、件数はパターンの横に出ます。
+
+## 例
+
+<p><strong>入力：</strong> <bdi lang="en" dir="ltr" translate="no">{"Pattern: ERROR; input: 1000 log lines"}</bdi></p>
+
+<p><strong>出力：</strong> <bdi lang="en" dir="ltr" translate="no">{"Only the lines that contain \"error\" in any case, with the count beside the pattern, for example 47 matching lines."}</bdi></p>
+
+---
+
+<p><strong>入力：</strong> <bdi lang="en" dir="ltr" translate="no">{"Regex: ^\\d{4}-\\d{2}-\\d{2}"}</bdi></p>
+
+<p><strong>出力：</strong> <bdi lang="en" dir="ltr" translate="no">{"Returns only lines starting with a YYYY-MM-DD date — useful for filtering log entries by date format."}</bdi></p>
+
+---
+
+<p><strong>入力：</strong> <bdi lang="en" dir="ltr" translate="no">{"Pattern DEBUG with \"Invert match (-v)\" on"}</bdi></p>
+
+<p><strong>出力：</strong> <bdi lang="en" dir="ltr" translate="no">{"Returns all lines that DON'T contain DEBUG — drop the noisy debug lines."}</bdi></p>
+
+---
+
+<p><strong>入力：</strong> <bdi lang="en" dir="ltr" translate="no">{"\"Lines before (-B)\" 2 and \"Lines after (-A)\" 2"}</bdi></p>
+
+<p><strong>出力：</strong> <bdi lang="en" dir="ltr" translate="no">{"Each match shows the 2 lines before and 2 lines after — better situational context for log triage."}</bdi></p>
+
+## よくある質問
+
+<details>
+<summary><strong>本物の grep ですか、それとも JavaScript で似せたものですか？</strong></summary>
+
+同じ考え方を JavaScript で作ったものです。よく使うオプション（-i、-v、-w、-n、-o、-A、-B）は、ほぼ同じように働きます。パターンは JavaScript の正規表現の書き方で、検索するのはファイルやフォルダーではなく、貼り付けたテキストです。
+
+</details>
+
+<details>
+<summary><strong>PCRE と JavaScript の正規表現のどちらですか？</strong></summary>
+
+JavaScript の正規表現です。後読みには新しいブラウザーが必要で、名前付きグループも使えます。PCRE だけの機能（再帰パターン、条件分岐）には、デスクトップのツールを使ってください。
+
+</details>
+
+<details>
+<summary><strong>どのくらい大きいテキストまで扱えますか？</strong></summary>
+
+最初の 300,000 行を検索します。結果の欄に表示されるのは 5,000 行までですが、コピーとダウンロードでは一致したすべての行が得られます。もっと大きいファイルには、コマンドラインの grep か ripgrep を使ってください。
+
+</details>
+
+<details>
+<summary><strong>プライバシーは守られますか？</strong></summary>
+
+入力した内容がブラウザーの外に出ることはありません。アップロードも記録もしません。
+
+</details>
+
+<details>
+<summary><strong>複数のファイルをまとめて検索できますか？</strong></summary>
+
+いいえ、一度に扱えるテキストは 1 つです。複数のファイルを検索するには、ripgrep か VS Code の検索を使ってください。
+
+</details>
+
+## ヒント
+
+- 短い識別子を探すときは、単語単位（-w）を使いましょう。長い単語の一部に一致するのを防げます。
+- 正規表現は、まず数行のサンプルで試しましょう。間違ったパターンでファイル全体を検索するより、少しずつ確かめるほうが確実です。
+- 不要な行（DEBUG）を捨てて大事な行（WARN や ERROR）に集中するには、一致の反転（-v）がいちばん早い方法です。
+- 300,000 行を超えるなら、大きいファイル向けに作られたコマンドラインのツール、ripgrep を使いましょう。
+
+## 今すぐ試す
+
+<strong>[https://ztools.zaions.com/ja/grep-tool](https://ztools.zaions.com/ja/grep-tool)</strong>でGrep ツールを開いて使います。
+
+[ツールを開く ↗](https://ztools.zaions.com/ja/grep-tool)
+
+---
+
+<small>最終更新：2026-12-26 · 執筆：ZTools チーム · [このページを GitHub で編集](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/ja/docusaurus-plugin-content-docs/current/tools/data/grep-tool.mdx)</small>

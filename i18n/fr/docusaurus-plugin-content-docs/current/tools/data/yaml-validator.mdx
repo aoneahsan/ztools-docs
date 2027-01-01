@@ -1,0 +1,132 @@
+---
+id: yaml-validator
+title: "Validateur YAML : indentation et erreurs de syntaxe"
+description: "Validez du YAML : syntaxe, indentation, clés en double. L’outil montre la ligne et la colonne fautives et affiche un YAML valide en JSON. Gratuit."
+sidebar_label: "Validateur YAML"
+keywords:
+  - "yaml validator"
+  - "yaml lint"
+  - "check yaml syntax"
+  - "yaml syntax checker"
+  - "kubernetes yaml validator"
+  - "free yaml tool"
+  - "yaml indentation checker"
+last_update:
+  date: 2026-12-27
+  author: "L’équipe ZTools"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# Validateur YAML
+
+Un validateur YAML analyse un document YAML et signale les erreurs de syntaxe (mauvaise indentation, tabulations en guise d’indentation, clés en double, séquences en ligne mal formées, guillemets non fermés) avec un numéro de ligne, pour que l’auteur les corrige avant que des outils pilotés par du YAML, comme Kubernetes, les configurations de CI, les spécifications OpenAPI ou les playbooks Ansible, n’échouent dessus. Le Validateur YAML de ZTools fonctionne entièrement dans votre navigateur avec la bibliothèque js-yaml, lit les valeurs selon les règles de YAML 1.1, accepte plusieurs documents séparés par --- et montre une saisie valide en JSON ou en YAML remis en forme ; vous pouvez donc vérifier qu’elle dit bien ce que vous vouliez.
+
+<ToolCTA href="https://ztools.zaions.com/yaml-validator" toolName="Validateur YAML" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"Pourquoi YAML est-il si pointilleux sur l’indentation ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Contrairement au JSON, qui utilise des accolades, YAML marque l’imbrication par l’indentation. Un retrait différent change donc directement la structure. Certains mauvais retraits sont des erreurs et sont signalés ici ; d’autres donnent un YAML valide au sens différent, et l’aperçu JSON sert à les repérer.\"}},{\"@type\":\"Question\",\"name\":\"Faut-il des tabulations ou des espaces ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Des espaces. YAML n’autorise pas les tabulations pour l’indentation, et ce validateur en signale une comme une erreur. Deux espaces par niveau, c’est l’usage dans Kubernetes et les configurations de CI.\"}},{\"@type\":\"Question\",\"name\":\"Que veut dire « mapping values are not allowed here » ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"C’est le message que donnent beaucoup d’analyseurs YAML quand un second :  apparaît dans une valeur, comme dans title: Notes: part 1. Mettez la valeur entre guillemets. Ce validateur signale la même faute par « Bad indentation of a mapping entry ». Un deux-points sans espace après, comme dans url: http://example.com, ne pose pas de problème.\"}},{\"@type\":\"Question\",\"name\":\"Comment les clés en double sont-elles traitées ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"La spécification YAML dit que les clés doivent être uniques, mais certains analyseurs gardent la dernière valeur sans rien dire. Ce validateur traite un doublon comme une erreur et montre sa ligne, car c’est presque toujours une faute.\"}},{\"@type\":\"Question\",\"name\":\"Valide-t-il selon un schéma (par ex. l’API Kubernetes) ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Non : cet outil ne vérifie que la syntaxe YAML. Pour une validation selon Kubernetes, OpenAPI ou JSON Schema, utilisez un outil spécialisé qui charge la définition du schéma concerné.\"}}]}"}</script>
+</head>
+
+## Cas d’utilisation
+
+### Valider des manifestes Kubernetes avant kubectl apply
+
+Un manifeste à l’indentation cassée est refusé par kubectl. Le vérifier d’abord ici vous donne la ligne à corriger avant de toucher au cluster. Les noms des champs ne sont pas contrôlés, seulement le YAML lui-même.
+
+### YAML de CI / GitHub Actions
+
+Les workflows GitHub Actions sont en YAML ; un seul mauvais retrait peut empêcher tout le workflow de tourner. Validez avant le commit et épargnez-vous une exécution ratée.
+
+### Rédiger une spécification OpenAPI / Swagger
+
+Les spécifications OpenAPI sont de gros YAML imbriqués. Le validateur repère un retrait cassé ou une clé répétée, et l’aperçu JSON montre si chaque bloc est arrivé sous le bon parent.
+
+### Docker Compose et playbooks Ansible
+
+Un docker-compose.yml ou un playbook peut être un YAML valide et avoir tout de même un réglage imbriqué au mauvais endroit. Regardez l’aperçu JSON : les accolades montrent exactement à quel service ou à quelle tâche appartient chaque réglage.
+
+## Comment ça marche
+
+1. <strong>Collez votre YAML</strong> : La vérification se fait pendant la saisie. Plusieurs documents dans un même collage conviennent, s’ils sont séparés par ---.
+2. <strong>L’analyseur lit le document</strong> : Il suit les niveaux d’indentation, les listes et les mappings, les ancres et les alias, et les guillemets. Il s’arrête à la première erreur ; corrigez-la et la suivante apparaît.
+3. <strong>Lisez l’erreur</strong> : Vous obtenez la raison, la ligne, la colonne et un extrait du texte autour. Les messages, en anglais, sont souvent « Bad indentation of a mapping entry » (mauvaise indentation d’une entrée), « Duplicated mapping key » (clé en double) et « Tab characters must not be used in indentation » (pas de tabulations dans l’indentation).
+4. <strong>Affichez-le en JSON ou en YAML propre</strong> : Une fois le document valide, passez de l’aperçu JSON au YAML mis en forme, choisissez l’indentation, triez les clés de A à Z si vous voulez, puis copiez ou téléchargez. Le YAML mis en forme omet les commentaires et écrit les ancres en entier.
+
+## Exemples
+
+<strong>Saisie :</strong>
+
+<pre className="typedSample" lang="en" dir="ltr" translate="no">{"name: x\n age: 5"}</pre>
+
+<p><strong>Résultat :</strong> <bdi lang="en" dir="ltr" translate="no">{"Bad indentation of a mapping entry. Line 2, column 5."}</bdi></p>
+
+---
+
+<strong>Saisie :</strong>
+
+<pre className="typedSample" lang="en" dir="ltr" translate="no">{"items:\n  - a\n - b"}</pre>
+
+<p><strong>Résultat :</strong> <bdi lang="en" dir="ltr" translate="no">{"Bad indentation of a mapping entry. Line 3, column 2: the second item does not line up with the first."}</bdi></p>
+
+---
+
+<strong>Saisie :</strong>
+
+<pre className="typedSample" lang="en" dir="ltr" translate="no">{"a: 1\na: 2"}</pre>
+
+<p><strong>Résultat :</strong> <bdi lang="en" dir="ltr" translate="no">{"Duplicated mapping key. Line 2, column 1."}</bdi></p>
+
+## Questions fréquentes
+
+<details>
+<summary><strong>Pourquoi YAML est-il si pointilleux sur l’indentation ?</strong></summary>
+
+Contrairement au JSON, qui utilise des accolades, YAML marque l’imbrication par l’indentation. Un retrait différent change donc directement la structure. Certains mauvais retraits sont des erreurs et sont signalés ici ; d’autres donnent un YAML valide au sens différent, et l’aperçu JSON sert à les repérer.
+
+</details>
+
+<details>
+<summary><strong>Faut-il des tabulations ou des espaces ?</strong></summary>
+
+Des espaces. YAML n’autorise pas les tabulations pour l’indentation, et ce validateur en signale une comme une erreur. Deux espaces par niveau, c’est l’usage dans Kubernetes et les configurations de CI.
+
+</details>
+
+<details>
+<summary><strong>Que veut dire « mapping values are not allowed here » ?</strong></summary>
+
+C’est le message que donnent beaucoup d’analyseurs YAML quand un second `: ` apparaît dans une valeur, comme dans `title: Notes: part 1`. Mettez la valeur entre guillemets. Ce validateur signale la même faute par « Bad indentation of a mapping entry ». Un deux-points sans espace après, comme dans `url: http://example.com`, ne pose pas de problème.
+
+</details>
+
+<details>
+<summary><strong>Comment les clés en double sont-elles traitées ?</strong></summary>
+
+La spécification YAML dit que les clés doivent être uniques, mais certains analyseurs gardent la dernière valeur sans rien dire. Ce validateur traite un doublon comme une erreur et montre sa ligne, car c’est presque toujours une faute.
+
+</details>
+
+<details>
+<summary><strong>Valide-t-il selon un schéma (par ex. l’API Kubernetes) ?</strong></summary>
+
+Non : cet outil ne vérifie que la syntaxe YAML. Pour une validation selon Kubernetes, OpenAPI ou JSON Schema, utilisez un outil spécialisé qui charge la définition du schéma concerné.
+
+</details>
+
+## Astuces
+
+- Réglez votre éditeur pour afficher les espaces et les tabulations ; sans cela, beaucoup d’erreurs YAML sont invisibles.
+- Mettez entre guillemets toute valeur qui contient un deux-points suivi d’une espace, une espace suivie de #, ou qui commence par un caractère spécial (- ? : @ % etc.).
+- Pour une chaîne sur plusieurs lignes, utilisez les opérateurs | (littéral) ou &gt; (replié) plutôt que de vous battre avec l’échappement des guillemets.
+- Vérifiez les nombres dans l’aperçu JSON : selon les règles de YAML 1.1, 010 devient 8 et 1:30 devient 90. Mettez-les entre guillemets si vous voulez le texte. Les mots yes, no, on et off restent des mots ici, mais certains analyseurs plus anciens les lisent comme true ou false ; mettez-les donc aussi entre guillemets.
+
+## Essayer maintenant
+
+Ouvrez Validateur YAML sur <strong>[https://ztools.zaions.com/fr/yaml-validator](https://ztools.zaions.com/fr/yaml-validator)</strong> pour utiliser l’outil.
+
+[Ouvrir l’outil ↗](https://ztools.zaions.com/fr/yaml-validator)
+
+---
+
+<small>Dernière mise à jour : 2026-12-27 · Auteur : L’équipe ZTools · [Modifier cette page sur GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/fr/docusaurus-plugin-content-docs/current/tools/data/yaml-validator.mdx)</small>

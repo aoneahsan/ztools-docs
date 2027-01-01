@@ -1,112 +1,113 @@
 ---
 id: xml-encoder
-title: "XML Encoder/Decoder — Escape XML Special Characters"
-description: "Encode or decode XML special characters (& < > \" ') to and from named entities such as &amp; and &lt;, in your browser. Paste text and copy a safe XML value."
-sidebar_label: "XML Encoder/Decoder"
+title: "XML Special Characters: Find What You Forgot to Escape"
+description: "Check XML for special characters (& < > \" ') that were not escaped as &amp; or &lt;. The parser shows the line and the column, then tidies or minifies it."
+sidebar_label: "XML Escape Checker"
 keywords:
-  - "xml encoder"
   - "xml escape"
   - "xml special characters"
-  - "xml decode"
-  - "rss xml encoder"
-  - "sitemap encoder"
-  - "free xml escape tool"
+  - "unescaped ampersand xml"
+  - "xml syntax check"
+  - "rss xml check"
+  - "sitemap xml check"
 last_update:
-  date: 2026-05-05
-  author: The ZTools team
+  date: 2026-12-27
+  author: "The ZTools team"
 ---
 
 import ToolCTA from '@site/src/components/ToolCTA';
 
-# XML Encoder/Decoder
+# XML Escape Checker
 
-An XML encoder escapes the five characters that have special meaning in XML — & &lt; &gt; " ' — by replacing them with their named entity references (&amp; &lt; &gt; &quot; &apos;) so XML parsers do not mistake content for markup, and a decoder reverses the process. The ZTools XML Encoder runs entirely in the browser, supports both attribute-context and element-context encoding (which differ slightly in what must be escaped), handles numeric character references for non-ASCII characters, and is the right pre-flight when injecting user input into XML documents (RSS feeds, SOAP envelopes, sitemaps, OPML, configuration files).
+XML gives five characters a special meaning — & &lt; &gt; " ' — and writes them as &amp; &lt; &gt; &quot; &apos; when they are meant as plain text. A forgotten one, most often a bare &, breaks the whole document. This page is the ZTools XML Formatter: it reads your XML as you type, points to the line and column where an unescaped character breaks it, and shows a clean indented or minified copy once it is well-formed. It does not replace the characters for you; the HTML Entities Encoder on this site does, and its default scope, "Only special", covers exactly these five.
 
-<ToolCTA href="https://ztools.zaions.com/xml-formatter" toolName="XML Encoder/Decoder" kind="browser" />
+<ToolCTA href="https://ztools.zaions.com/xml-formatter" toolName="XML Escape Checker" kind="browser" />
 
 ## Use cases
 
 ### Building RSS / Atom feeds
 
-Feed items contain user titles with "&" and "&lt;". Encode before placing inside &lt;title&gt; elements so the feed validates.
+Feed items contain user titles with "&" and "&lt;". Paste the feed here before you publish it; an & that was not written as &amp; is reported with its line.
 
 ### Generating sitemap.xml
 
-URLs with query strings often contain "&". Without encoding, the sitemap fails XML validation. Encode before embedding.
+URLs with query strings often contain "&". Each one has to be &amp;. Paste the sitemap and the check stops at the first address that is wrong.
 
 ### SOAP / XML API payloads
 
-Older SOAP APIs use raw XML. User input in fields like &lt;name&gt; or &lt;comment&gt; must be encoded to avoid breaking the envelope.
+Older SOAP APIs use raw XML. User input in fields like &lt;name&gt; or &lt;comment&gt; can break the envelope. Paste a failing request to see where it stops being valid XML.
 
 ### Config-file generation
 
-Many tools (Maven, Spring) use XML config. When generating dynamically, encoded user-supplied values prevent injection and breakage.
+Many tools (Maven, Spring) use XML config. When a script writes the file, check one result here: a value with &lt; or & in it shows up at once.
 
 ## How it works
 
-1. **Pick context** — Element content (escapes & &lt; &gt;) OR attribute (also escapes " '). Different contexts require different escapes.
-2. **Paste text** — Raw text containing special characters.
-3. **Encode** — Each special character replaced by its named entity. Non-ASCII characters optionally encoded as numeric references &#xNNNN;.
-4. **Inspect** — Side-by-side original / encoded view. Highlights which characters changed.
-5. **Copy** — Encoded output to clipboard. Reverse mode decodes back.
+1. <strong>Paste your XML</strong> — The whole document or one element with everything inside it. Load sample fills in a small bookstore document.
+2. <strong>Read the status</strong> — The badge says Valid or Invalid as you type. There is no button to press.
+3. <strong>Fix the character</strong> — An error names the line, the column and the reason. Write & as &amp; and &lt; as &lt; at that place. The next error, if there is one, then appears.
+4. <strong>Beautify or Minify</strong> — Beautify indents with 2 or 4 spaces or a tab. Minify removes the gaps between elements, but keeps one space where it separates words of a sentence. Entities such as &amp; stay exactly as you wrote them.
+5. <strong>Copy or download</strong> — Copy the result, or download it as formatted.xml or minified.xml.
 
 ## Examples
 
-**Input:** AT&T &lt;best&gt;
+<strong>Input:</strong> &lt;shop&gt;AT&T&lt;/shop&gt;
 
-**Output:** AT&amp;T &lt;best&gt;
-
----
-
-**Input:** price="$10"
-
-**Output:** price=&quot;$10&quot; (attribute context only)
+<strong>Output:</strong> Invalid: the & on line 1 has to be written as &amp;
 
 ---
 
-**Input:** &amp;lt;tag&amp;gt; → decode
+<strong>Input:</strong> &lt;shop&gt;AT&amp;T&lt;/shop&gt;
 
-**Output:** &lt;tag&gt; (one round of decoding)
+<strong>Output:</strong> Valid: &lt;shop&gt;AT&amp;T&lt;/shop&gt;, with 1 element, 0 attributes and depth 1
+
+---
+
+<strong>Input:</strong> &lt;a&gt;&lt;b&gt;1 &lt; 2&lt;/b&gt;&lt;/a&gt;
+
+<strong>Output:</strong>
+
+<pre className="typedSample">{"<a>\n  <b>1 &lt; 2</b>\n</a>"}</pre>
 
 ## Frequently asked questions
 
 <details>
-<summary>**Why are there 5 named entities and not more?**</summary>
+<summary><strong>Why are there 5 named entities and not more?</strong></summary>
 
 XML's spec defines only 5 (& &lt; &gt; " '). HTML defines hundreds. If you need more, use numeric references (&#NNNN;) which work for any Unicode codepoint.
 
 </details>
 
 <details>
-<summary>**When do I need to encode " and '?**</summary>
+<summary><strong>When do I need to encode " and '?</strong></summary>
 
-Only inside attribute values delimited by that quote. Inside element content (between tags), they are not special.
-
-</details>
-
-<details>
-<summary>**What about CDATA sections?**</summary>
-
-CDATA blocks (`&lt;\![CDATA[ ... ]]&gt;`) escape literal characters by wrapping rather than encoding. The encoder offers a CDATA-wrap mode for content with many special characters.
+Only inside an attribute value that uses the same quote around it. Inside element content (between tags), they are not special.
 
 </details>
 
 <details>
-<summary>**Are HTML named entities (e.g. &nbsp;) allowed in XML?**</summary>
+<summary><strong>What about CDATA sections?</strong></summary>
+
+CDATA blocks (`&lt;\![CDATA[ ... ]]&gt;`) escape literal characters by wrapping rather than encoding. This page keeps CDATA blocks exactly as they are and does not add them.
+
+</details>
+
+<details>
+<summary><strong>Are HTML named entities (e.g. &nbsp;) allowed in XML?</strong></summary>
 
 No — only &amp; &lt; &gt; &quot; &apos; are predefined in XML. Use numeric (&#160;) for non-breaking space or any other Unicode character.
 
 </details>
 
 <details>
-<summary>**Why does my XML break on a "smart quote"?**</summary>
+<summary><strong>Why does my XML break on a "smart quote"?</strong></summary>
 
-Smart quotes are non-ASCII. Either declare an encoding in the XML prolog (`&lt;?xml encoding="UTF-8"?&gt;`) and emit them directly, or convert to numeric refs.
+Smart quotes are non-ASCII. Either declare an encoding in the XML prolog (`&lt;?xml version="1.0" encoding="UTF-8"?&gt;`) and emit them directly, or convert to numeric refs.
 
 </details>
 
 <details>
-<summary>**How is XML encoding different from URL encoding?**</summary>
+<summary><strong>How is XML encoding different from URL encoding?</strong></summary>
 
 XML encoding produces named entities (&amp;); URL encoding produces percent codes (%26). Different contexts, different tables.
 
@@ -115,17 +116,17 @@ XML encoding produces named entities (&amp;); URL encoding produces percent code
 ## Tips
 
 - Always encode user-supplied content before embedding in XML — even seemingly safe strings can contain "&".
-- Use attribute-context encoding for attribute values, element-context for content between tags. Different rules.
-- CDATA wrapping is a clean alternative when content has many special chars — the wrapper escapes the lot at once.
-- When debugging mojibake in XML, dump the raw bytes — encoding declaration mismatches are the #1 cause.
-- Always validate output XML in a strict parser; a missed encoding is silent until validation fails.
+- Inside an attribute, escape &, &lt; and the quote around the value. Between tags, & and &lt; are enough in almost every case.
+- CDATA wrapping is a clean alternative when content has many special chars — the wrapper covers the lot at once. Only ]]&gt; cannot appear inside.
+- When debugging mojibake in XML, dump the raw bytes — a declaration that names the wrong encoding is a common cause.
+- Always validate output XML in a strict parser; a character you forgot to escape stays hidden until something tries to read the file.
 
 ## Try it now
 
-Open XML Encoder/Decoder at **[https://ztools.zaions.com/xml-formatter](https://ztools.zaions.com/xml-formatter)** to use the tool.
+Open XML Escape Checker at <strong>[https://ztools.zaions.com/xml-formatter](https://ztools.zaions.com/xml-formatter)</strong> to use the tool.
 
 [Open the tool ↗](https://ztools.zaions.com/xml-formatter)
 
 ---
 
-*Last updated: 2026-05-05 · Author: The ZTools team · [Edit this page on GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/docs/tools/encoding/xml-encoder.mdx)*
+<small>Last updated: 2026-12-27 · Author: The ZTools team · [Edit this page on GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/docs/tools/encoding/xml-encoder.mdx)</small>

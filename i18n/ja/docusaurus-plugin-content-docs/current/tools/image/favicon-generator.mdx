@@ -1,0 +1,129 @@
+---
+id: favicon-generator
+title: "ファビコン生成 — 複数サイズの ICO、PNG、Apple Touch"
+description: "1 枚の画像からファビコンを作ります。16x16〜512x512 の PNG、apple-touch-icon、複数サイズの ICO、Web マニフェスト、HTML タグを 1 つの ZIP にまとめます。"
+sidebar_label: "ファビコン生成"
+keywords:
+  - "favicon generator"
+  - "create favicon"
+  - "favicon maker"
+  - "ico generator"
+  - "apple touch icon generator"
+  - "pwa icon generator"
+  - "favicon converter"
+  - "free favicon tool"
+last_update:
+  date: 2026-12-27
+  author: "ZTools チーム"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# ファビコン生成
+
+ファビコン生成は、ブラウザーのタブ、ブックマーク、ホーム画面のショートカットに出る小さなアイコンを、ブラウザーやスマートフォンが求めるサイズと形式で作るツールです。ZTools のファビコン生成は、元の画像 1 枚（PNG、JPG、SVG、WebP、GIF、20 MB まで）から、16×16、32×32、48×48、192×192、512×512 の PNG、Apple Touch Icon（180×180）、複数サイズの ICO、Web マニフェスト、HTML の `&lt;head&gt;` に入れる `&lt;link&gt;` タグを ZIP で渡します。64、96、128、256 px も加えられます。すべてブラウザー内で行い、画像がアップロードされることはありません。
+
+<ToolCTA href="https://ztools.zaions.com/favicon-generator" toolName="ファビコン生成" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"ファビコンのサイズは、なぜこんなに多く必要なのですか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"場所ごとに、いちばん近いサイズが使われるからです。ブラウザーのタブは 16×16、高精細な画面のタブは 32×32、Android のホーム画面は 192×192、起動画面は 512×512、iOS のホーム画面は 180×180 です。合うサイズがあれば、ブラウザーが大きな画像を縮めてぼやけることがありません。\"}},{\"@type\":\"Question\",\"name\":\"favicon.ico は今でも必要ですか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"用意しておく価値はあります。古いブラウザー、フィードリーダーなどのツールは、今でもサイトのルートの /favicon.ico を探します。複数サイズの ICO なら、16×16、32×32、48×48 が 1 つのファイルに入り、古い環境にも対応できます。\"}},{\"@type\":\"Question\",\"name\":\"元の画像は、どれくらいの大きさがよいですか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"最低 512×512 です。1024×1024 やベクターの SVG など、もっと大きければ拡大の必要がなく、どのサイズでもくっきり仕上がります。\"}},{\"@type\":\"Question\",\"name\":\"元の画像はアップロードされますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"いいえ。サイズの変更もエンコードも、すべてブラウザー内の Canvas API で行います。元の画像はデバイスに残ります。\"}},{\"@type\":\"Question\",\"name\":\"ブラウザーが古いファビコンをキャッシュしている場合、どう更新すればよいですか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"ブラウザーはファビコンを長くキャッシュし、いつまでも残ることもあります。アイコンのリンクでファイル名の後にバージョン番号（v=2 のようなクエリ）を付けるか、ファイル名を変えると、強制的に更新できます。\"}},{\"@type\":\"Question\",\"name\":\"背景は透明と単色のどちらがよいですか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"ブラウザーのタブには、すっきり見える透明がおすすめです。Apple Touch Icon には単色を使います（iOS は角を自動で丸め、透明を表示しません）。「透明な背景」をオンにし、その下で「Apple 用アイコンの背景」を選べば、1 つの一式で両方が得られます。\"}}]}"}</script>
+</head>
+
+## 使いどころ
+
+### 作ったばかりの Web サイトにファビコンを付ける
+
+ロゴをアップロードして ZIP をダウンロードし、ファイルを `public/` フォルダーに入れ、生成された `&lt;link&gt;` タグを `&lt;head&gt;` に貼り付けます。手でサイズを変える必要も、ブラウザーごとに必要なサイズを調べる必要もありません。
+
+### ブランドの刷新に合わせて、今のファビコンを更新する
+
+新しいロゴで生成し直し、リポジトリの古いファイルを置き換えて公開します。ブラウザーは、保存してあるコピーの期限が切れると新しいアイコンを表示します。
+
+### iOS のホーム画面用に、高解像度の Apple Touch Icon を作る
+
+iOS Safari の「ホーム画面に追加」は、透明部分のない 180×180 の PNG を使います。一式には、選んだ背景色（最初は白）のものが 1 つ入っているので、ホーム画面にはページのスクリーンショットではなくロゴが表示されます。
+
+### `manifest.json` 用の PWA アイコンを作る
+
+Progressive Web App には、Web アプリのマニフェストで指定する 192×192 と 512×512 のアイコンが必要です。ZIP には両方と、それらを記載済みの `site.webmanifest` が入っています。自分のアプリ名を書き入れるか、`icons` の一覧を今のマニフェストにコピーしてください。
+
+## 仕組み
+
+1. <strong>元の画像をアップロードする</strong>：PNG、JPG、SVG、WebP、GIF をドロップ、選択、または貼り付けます。正方形の画像がいちばんきれいに仕上がり、それ以外は背景の中央に置かれます。最大の出力で拡大による荒れを避けるため、元の画像は 512×512 以上をおすすめします。
+2. <strong>必要なら、サイズ、背景、形を選ぶ</strong>：背景は、別の色を選ぶか「透明な背景」をオンにしない限り白です。「余白」は画像のまわりにすき間を作り、「角の丸み」は正方形から完全な円まで変えられます。
+3. <strong>プレビューを確かめる</strong>：16、32、180、512 px のアイコンがすぐに表示されます。サイズごとにキャンバスに描いて PNG で保存し、ICO ファイルには 16、32、48 px の版が入ります。
+4. <strong>ZIP をまとめてダウンロードする</strong>：`favicons.zip` には、選んだすべての PNG、`favicon.ico`、`site.webmanifest`、`&lt;link&gt;` タグの入った `index-head-snippet.html`、短い README が入っています。PNG を 1 つずつダウンロードすることもできます。
+5. <strong>ファイルをプロジェクトに入れる</strong>：すべてのファイルをサイトのルート（または `/public/`）に置き、`&lt;link&gt;` タグを `&lt;head&gt;` に貼り付けます。強制再読み込み（Ctrl+Shift+R）をすると、新しいファビコンが見えます。
+
+## 例
+
+<p><strong>入力：</strong> <bdi lang="en" dir="ltr" translate="no">{"1024×1024 PNG logo"}</bdi></p>
+
+<p><strong>出力：</strong> <bdi lang="en" dir="ltr" translate="no">{"favicon.ico, favicon-16x16.png, favicon-32x32.png, favicon-48x48.png, apple-touch-icon.png (180×180), android-chrome-192x192.png, android-chrome-512x512.png"}</bdi></p>
+
+---
+
+<p><strong>入力：</strong> <bdi lang="en" dir="ltr" translate="no">{"512×512 SVG with transparent background"}</bdi></p>
+
+<p><strong>出力：</strong> <bdi lang="en" dir="ltr" translate="no">{"The same files, each with a white background. Turn on \"Transparent background\" to keep the image see-through in all of them except the Apple icon, which always gets a color."}</bdi></p>
+
+## よくある質問
+
+<details>
+<summary><strong>ファビコンのサイズは、なぜこんなに多く必要なのですか？</strong></summary>
+
+場所ごとに、いちばん近いサイズが使われるからです。ブラウザーのタブは 16×16、高精細な画面のタブは 32×32、Android のホーム画面は 192×192、起動画面は 512×512、iOS のホーム画面は 180×180 です。合うサイズがあれば、ブラウザーが大きな画像を縮めてぼやけることがありません。
+
+</details>
+
+<details>
+<summary><strong>favicon.ico は今でも必要ですか？</strong></summary>
+
+用意しておく価値はあります。古いブラウザー、フィードリーダーなどのツールは、今でもサイトのルートの `/favicon.ico` を探します。複数サイズの ICO なら、16×16、32×32、48×48 が 1 つのファイルに入り、古い環境にも対応できます。
+
+</details>
+
+<details>
+<summary><strong>元の画像は、どれくらいの大きさがよいですか？</strong></summary>
+
+最低 512×512 です。1024×1024 やベクターの SVG など、もっと大きければ拡大の必要がなく、どのサイズでもくっきり仕上がります。
+
+</details>
+
+<details>
+<summary><strong>元の画像はアップロードされますか？</strong></summary>
+
+いいえ。サイズの変更もエンコードも、すべてブラウザー内の Canvas API で行います。元の画像はデバイスに残ります。
+
+</details>
+
+<details>
+<summary><strong>ブラウザーが古いファビコンをキャッシュしている場合、どう更新すればよいですか？</strong></summary>
+
+ブラウザーはファビコンを長くキャッシュし、いつまでも残ることもあります。アイコンのリンクでファイル名の後にバージョン番号（v=2 のようなクエリ）を付けるか、ファイル名を変えると、強制的に更新できます。
+
+</details>
+
+<details>
+<summary><strong>背景は透明と単色のどちらがよいですか？</strong></summary>
+
+ブラウザーのタブには、すっきり見える透明がおすすめです。Apple Touch Icon には単色を使います（iOS は角を自動で丸め、透明を表示しません）。「透明な背景」をオンにし、その下で「Apple 用アイコンの背景」を選べば、1 つの一式で両方が得られます。
+
+</details>
+
+## ヒント
+
+- 拡大による荒れを避けるため、元の画像は 512×512 以上にしましょう。
+- 文字のない正方形のロゴを使ってください。16×16 では文字は読めません。
+- 公開したら、realfavicongenerator.net か、シークレットウィンドウで開いた https://your-site.com/favicon.ico で確かめましょう。
+- 新しいファビコンを公開した後は、強制再読み込みでブラウザーのキャッシュを消してください。
+
+## 今すぐ試す
+
+<strong>[https://ztools.zaions.com/ja/favicon-generator](https://ztools.zaions.com/ja/favicon-generator)</strong>でファビコン生成を開いて使います。
+
+[ツールを開く ↗](https://ztools.zaions.com/ja/favicon-generator)
+
+---
+
+<small>最終更新：2026-12-27 · 執筆：ZTools チーム · [このページを GitHub で編集](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/ja/docusaurus-plugin-content-docs/current/tools/image/favicon-generator.mdx)</small>

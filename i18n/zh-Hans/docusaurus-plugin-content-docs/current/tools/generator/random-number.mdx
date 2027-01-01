@@ -1,0 +1,135 @@
+---
+id: random-number
+title: "随机数生成器：整数、小数、任意范围"
+description: "在任意范围内生成随机整数或小数。使用加密级随机源，一次最多 10,000 个数字。支持小数，也支持不重复抽取。"
+sidebar_label: "随机数生成器"
+keywords:
+  - "random number generator"
+  - "rng"
+  - "random integer"
+  - "random decimal"
+  - "crypto random"
+  - "bulk random number generator"
+  - "sample without replacement"
+last_update:
+  date: 2026-12-27
+  author: "ZTools 团队"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# 随机数生成器
+
+随机数生成器在选定范围内给出没有偏差的数值：可以是整数或小数，一个或一批，还可以要求不重复。数字来自加密级的随机源，适合抽奖、抽样、统计检验、密码种子和游戏机制。ZTools 随机数生成器通过 Web Crypto API 在你的浏览器中运行。它支持整数和 0 到 10 位小数，可以选择是否包含最大值，可以不允许重复，也能按要求排序，一次最多给出 10,000 个数字，供你复制或下载为文本文件。
+
+<ToolCTA href="https://ztools.zaions.com/random-number" toolName="随机数生成器" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"真的是随机的吗？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"它是加密级伪随机，在任何实际用途中都无法与真随机区分。Web Crypto 使用操作系统的熵池，适合抽奖、抽样和统计。\"}},{\"@type\":\"Question\",\"name\":\"范围内每个数字的机会都一样吗？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"一样。产生偏差的常见原因，是把会偏向小数值的原始值硬折回范围内，而这个工具会直接丢弃它们。小数按 0.1、0.01 等整步抽取，所以两端的值与其他值机会相同。\"}},{\"@type\":\"Question\",\"name\":\"能做均匀的不放回抽样吗？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"能。“不重复”会对范围做部分洗牌，返回前 N 个，所以同一个值不会出现两次。如果要求的数量超过范围所含的个数，它会告诉你一共有多少个。\"}},{\"@type\":\"Question\",\"name\":\"范围最大可以多大？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"最大到 JavaScript 的安全整数范围（约 9 千万亿）。需要更大的数，请用“随机字符串生成器”生成一串数字。\"}},{\"@type\":\"Question\",\"name\":\"能设置种子以便重现吗？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"不能。每次点击“生成”都会重新抽取，没有种子可设。需要保留的列表请复制或下载。\"}},{\"@type\":\"Question\",\"name\":\"结果能安全地用作加密密钥吗？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"不能。一个数字最多只有 53 位（bit），做密钥太少。需要 256 位密钥，请使用“随机字符串生成器”的“十六进制”预设，长度设为 64。\"}}]}"}</script>
+</head>
+
+## 适用场景
+
+### 抽奖和赠品活动
+
+从 1,200 名参与者中抽一位。在 1 到 1,200 之间生成一个整数，对应序号的人中奖。结果来自浏览器的加密随机生成器，没有人能预测。如果参与者想看到抽取过程，可以录屏。
+
+### 统计抽样
+
+研究人员要从 5,000 份问卷中随机抽 50 个 ID。在 [1, 5000] 内生成 50 个不重复的整数，再从数据集中取出对应的行。
+
+### 游戏和模拟掷点
+
+游戏设计师测试稀有掉落机制。在 [1, 100] 内生成 10,000 次掷点，数一数有多少落在稀有掉落区间。
+
+### 生成测试数据
+
+压力测试需要 1,000 个 9.99 到 99.99 之间的随机价格？输出两位小数，每行一个价格，直接交给数据填充脚本。
+
+## 工作原理
+
+1. <strong>设置范围</strong>：输入最小值和最大值，或点一个预设，例如 1–6、1–100 或“彩票 49 选 6”。如果两个值填反了，会自动对调。
+2. <strong>选择类型</strong>：在“高级设置”中选择整数或小数，小数可设 0 到 10 位。范围两端都可能抽到，除非关闭“包含最大值”。
+3. <strong>选择数量和是否重复</strong>：一个数值，或一批（最多 10,000 个）。“不重复”相当于不放回抽样。
+4. <strong>排序和分隔</strong>：保持抽取的顺序，或按升序、降序排列。数字之间可用逗号、空格、换行、分号或竖线分隔。
+5. <strong>生成并复制</strong>：点击“生成”，然后复制列表或下载为 .txt 文件。有两个或更多数字时，还会显示最小值、最大值、平均值和总和。
+
+## 示例
+
+<p><strong>输入：</strong> <bdi lang="en" dir="ltr" translate="no">{"Integer 1–100, count 5"}</bdi></p>
+
+<p><strong>输出：</strong> <bdi lang="en" dir="ltr" translate="no">{"47, 12, 88, 3, 61"}</bdi></p>
+
+---
+
+<p><strong>输入：</strong> <bdi lang="en" dir="ltr" translate="no">{"Decimal 0.0–1.0, precision 4, count 3"}</bdi></p>
+
+<p><strong>输出：</strong> <bdi lang="en" dir="ltr" translate="no">{"0.4837, 0.0192, 0.7755"}</bdi></p>
+
+---
+
+<p><strong>输入：</strong> <bdi lang="en" dir="ltr" translate="no">{"Unique integers 1–1000, count 10"}</bdi></p>
+
+<p><strong>输出：</strong> <bdi lang="en" dir="ltr" translate="no">{"Ten distinct integers; perfect for sampling without replacement"}</bdi></p>
+
+## 常见问题
+
+<details>
+<summary><strong>真的是随机的吗？</strong></summary>
+
+它是加密级伪随机，在任何实际用途中都无法与真随机区分。Web Crypto 使用操作系统的熵池，适合抽奖、抽样和统计。
+
+</details>
+
+<details>
+<summary><strong>范围内每个数字的机会都一样吗？</strong></summary>
+
+一样。产生偏差的常见原因，是把会偏向小数值的原始值硬折回范围内，而这个工具会直接丢弃它们。小数按 0.1、0.01 等整步抽取，所以两端的值与其他值机会相同。
+
+</details>
+
+<details>
+<summary><strong>能做均匀的不放回抽样吗？</strong></summary>
+
+能。“不重复”会对范围做部分洗牌，返回前 N 个，所以同一个值不会出现两次。如果要求的数量超过范围所含的个数，它会告诉你一共有多少个。
+
+</details>
+
+<details>
+<summary><strong>范围最大可以多大？</strong></summary>
+
+最大到 JavaScript 的安全整数范围（约 9 千万亿）。需要更大的数，请用“随机字符串生成器”生成一串数字。
+
+</details>
+
+<details>
+<summary><strong>能设置种子以便重现吗？</strong></summary>
+
+不能。每次点击“生成”都会重新抽取，没有种子可设。需要保留的列表请复制或下载。
+
+</details>
+
+<details>
+<summary><strong>结果能安全地用作加密密钥吗？</strong></summary>
+
+不能。一个数字最多只有 53 位（bit），做密钥太少。需要 256 位密钥，请使用“随机字符串生成器”的“十六进制”预设，长度设为 64。
+
+</details>
+
+## 技巧
+
+- 抽奖前先公布带编号的参与名单，这样没有人能说名单事后改过。
+- 要抽多位获奖者？打开“不重复”，就不会有人中两次。
+- 更改了范围或类型？请再次点击“生成”，在此之前屏幕上的数字不会变。
+- 用于电子表格时，把分隔符设为“换行”再粘贴，每个数字各占一行。
+- “彩票 49 选 6”预设一步就能设好范围、禁止重复，并把六个数字排好序。
+
+## 立即试用
+
+前往 <strong>[https://ztools.zaions.com/zh-Hans/random-number](https://ztools.zaions.com/zh-Hans/random-number)</strong> 打开并使用“随机数生成器”。
+
+[打开工具 ↗](https://ztools.zaions.com/zh-Hans/random-number)
+
+---
+
+<small>最近更新：2026-12-27 · 作者：ZTools 团队 · [在 GitHub 上编辑此页](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/zh-Hans/docusaurus-plugin-content-docs/current/tools/generator/random-number.mdx)</small>

@@ -1,7 +1,7 @@
 ---
 id: data-cleaner
-title: "Data Cleaner — Trim, Normalize, De-duplicate Table Data"
-description: "Clean messy data: trim whitespace, normalize case, remove duplicates, fix encoding issues, validate emails. Preview each step and its change count."
+title: "Data Cleaner — Trim, Normalize & De-duplicate Lines"
+description: "Clean a messy list line by line: trim whitespace, remove duplicates and empty lines, change case, strip symbols. See how many lines each step took out."
 sidebar_label: "Data Cleaner"
 keywords:
   - "data cleaner"
@@ -12,112 +12,115 @@ keywords:
   - "data scrubbing"
   - "free data cleaning tool"
 last_update:
-  date: 2026-05-05
-  author: The ZTools team
+  date: 2026-12-27
+  author: "The ZTools team"
 ---
 
 import ToolCTA from '@site/src/components/ToolCTA';
 
 # Data Cleaner
 
-A data cleaner applies a set of common normalization rules to messy tabular or list data — trimming whitespace, fixing inconsistent capitalization, removing duplicates, normalizing line endings, repairing common encoding glitches (mojibake), and standardizing date and email formats — so the data is fit for import into a database, spreadsheet, or downstream tool. The ZTools Data Cleaner offers a configurable pipeline of cleanup steps, previews each transformation, runs entirely in your browser, and reports the count of changes per rule so you can audit what was cleaned.
+A data cleaner applies a few common rules to a messy list, such as names, emails, product codes or a column copied from a spreadsheet, so it is ready to import, sort or count. The ZTools Data Cleaner treats every line as one item. It trims spaces, drops empty lines and removes duplicates from the start, and can also collapse repeated spaces, change the case and strip symbols. The result appears beside your text as you type, with a count of the duplicates and empty lines removed. It runs in your browser.
 
 <ToolCTA href="https://ztools.zaions.com/tools/data-cleaner" toolName="Data Cleaner" kind="browser" />
 
 ## Use cases
 
-### Cleaning a CSV export before import
+### Cleaning one column before an import
 
-A vendor CSV with leading/trailing whitespace, mixed case names, and duplicate rows. Run the cleaner; the import succeeds first time instead of after three rounds of fix-and-retry.
+Copy the customer names or SKUs out of a spreadsheet, paste them here, and get back a list without stray spaces, blank rows or repeats. Paste it back, or save it as a text file.
 
 ### Email list de-duplication and normalization
 
-"Alice@Example.com" and "alice@example.com " are the same person but two duplicate rows in your CRM. Lowercase + trim + dedupe collapses them.
+"Alice@Example.com" and "alice@example.com " are the same address but two rows in your CRM. Set the case to lowercase; with trimming and duplicate removal already on, one line is left.
 
 ### Fixing copy-pasted text from PDFs or web pages
 
-PDF copy-paste leaves runs of weird whitespace, ligature glitches (ﬁ, ﬂ), and orphaned line breaks. The cleaner normalizes these in one pass.
+Copied text often has runs of spaces, tabs and blank lines in odd places. Turn on "Collapse inner whitespace" and each run becomes one space, while the blank lines go.
 
-### Pre-processing form submissions for analysis
+### Tidying typed answers before counting them
 
-User-typed data has typos, mixed case, weird unicode characters. The cleaner standardizes before you analyze patterns, count distinct values, or generate reports.
+People type "Red", " red" and "RED!". Lowercase plus "Remove special characters" turns them into the same word, so the duplicates collapse and you see the distinct answers.
 
 ## How it works
 
-1. **Paste your data** — CSV, list, or column from a spreadsheet. The cleaner detects format and shows row/column count.
-2. **Toggle cleanup rules** — Trim whitespace, normalize case (lower/upper/title), remove duplicates, normalize line endings, fix encoding glitches, replace tabs with spaces, validate emails, normalize phone numbers.
-3. **Preview the diff** — Side-by-side shows original vs cleaned. Each cell that changed is highlighted; the rule that triggered each change is annotated.
-4. **Apply and export** — Click apply to commit. Export as CSV, JSON, or copy to clipboard. Original is preserved in a separate panel for comparison.
+1. <strong>Paste your data</strong> — One item per line: a list, or a single column from a spreadsheet. "Sample" and the three example buttons load something to try.
+2. <strong>Set the main switches</strong> — "Remove duplicate lines", "Trim whitespace" and "Remove empty lines" are on by default. Switch off any you do not want.
+3. <strong>Add more rules if you need them</strong> — The settings hold case conversion (UPPERCASE, lowercase, Title Case), "Collapse inner whitespace", "Case-insensitive de-dupe", "Remove special characters" and "ASCII only".
+4. <strong>Check the counts and copy</strong> — The statistics show original lines, cleaned lines, duplicates removed and empty lines removed. Copy the result or download cleaned-data.txt; your original text stays on the left.
 
 ## Examples
 
-**Input:** "  Alice ",30
-"alice ",30
+<strong>Input:</strong>
 
-**Output:** "Alice",30 (after trim, lowercase emails, dedupe — 1 row out of 2)
+<pre className="typedSample">{"Alice@Example.com\nalice@example.com "}</pre>
 
----
-
-**Input:** Mojibake: "café" displayed as "cafÃ©"
-
-**Output:** Decoded back to "café" (UTF-8 misencoded as Latin-1 fix).
+<strong>Output:</strong> alice@example.com (lowercase, trim and duplicate removal: 1 line left out of 2)
 
 ---
 
-**Input:** Mixed line endings: "a\\r\\nb\\nc\\r"
+<strong>Input:</strong> café #1!
 
-**Output:** Normalized to a single line ending: "a\\nb\\nc"
+<strong>Output:</strong> café 1 with "Remove special characters" on. With "ASCII only" as well: caf 1
+
+---
+
+<strong>Input:</strong>
+
+<pre className="typedSample">{"Red   Shirt      XL"}</pre>
+
+<strong>Output:</strong> Red Shirt XL (with "Collapse inner whitespace" on)
 
 ## Frequently asked questions
 
 <details>
-<summary>**What does "normalize case" mean?**</summary>
+<summary><strong>What does case conversion do?</strong></summary>
 
-Apply a consistent case rule across all values in a column. Options: lowercase (good for emails), UPPERCASE (good for codes), Title Case (good for names). Choose per-column based on the meaning.
-
-</details>
-
-<details>
-<summary>**How do I detect mojibake (encoding glitches)?**</summary>
-
-Mojibake is recognizable: "Ã©" instead of "é", "â€™" instead of "'", "Ã" instead of "Ã©". The cleaner detects the most common UTF-8 → Latin-1 misinterpretations and offers to reverse them.
+It gives every line the same casing: lowercase (good for emails), UPPERCASE (good for codes) or Title Case (good for names). Title Case keeps the second capital in names like O'Neil, Smith-Jones and McDonald, but "MacArthur" becomes "Macarthur"; check such names.
 
 </details>
 
 <details>
-<summary>**Can it preserve specific columns from cleaning?**</summary>
+<summary><strong>Does it repair garbled characters such as "cafÃ©"?</strong></summary>
 
-Yes — toggle per-column rules. ID columns shouldn't be lowercased; description columns shouldn't have whitespace collapsed mid-content.
-
-</details>
-
-<details>
-<summary>**Does it dedupe across all columns or just one?**</summary>
-
-Configurable. By default, dedupe checks all columns (full row equality). For "dedupe by email", select only that column for the dedupe rule.
+No. That happens when UTF-8 text is opened as Latin-1 or Windows-1252, and this tool leaves it as it is. Go back to the source file and open or import it as UTF-8.
 
 </details>
 
 <details>
-<summary>**Will it modify my source file?**</summary>
+<summary><strong>Can I use it on a CSV with several columns?</strong></summary>
 
-No — input stays unchanged. Cleaned output is a separate copy. Always preview before exporting; some rules have edge cases that need manual review.
+It sees each row as one line of text. Removing exact duplicate rows and blank rows works, but spaces are trimmed only at the ends of the row, and "Remove special characters" would delete the commas. Clean one column at a time instead.
+
+</details>
+
+<details>
+<summary><strong>When do two lines count as duplicates?</strong></summary>
+
+When they are identical after the other rules have run. The first one is kept, in its original place. Turn on "Case-insensitive de-dupe" to treat "Apple" and "apple" as the same without changing how either is written.
+
+</details>
+
+<details>
+<summary><strong>Will it modify my source file?</strong></summary>
+
+No. You paste text, and the cleaned version is a separate copy next to it. Look it over before you use it, above all after stripping symbols.
 
 </details>
 
 ## Tips
 
-- Always preview before applying — a clean rule applied to the wrong column can corrupt data.
-- For email lists, the standard cleanup is: trim → lowercase → dedupe → validate-email.
-- Mojibake detection is heuristic; double-check important values manually.
+- Do not use "Remove special characters" on emails, web addresses or decimal numbers: the @, the dots and the slashes go too.
+- For email lists, lowercase, trim and remove duplicates here, then check the addresses with the Email Validator.
+- Keep "ASCII only" off for names: it deletes accented letters and every non-Latin script instead of replacing them.
 - Run the cleaner before, not after, downstream analysis — clean inputs prevent compounding errors.
 
 ## Try it now
 
-Open Data Cleaner at **[https://ztools.zaions.com/tools/data-cleaner](https://ztools.zaions.com/tools/data-cleaner)** to use the tool.
+Open Data Cleaner at <strong>[https://ztools.zaions.com/tools/data-cleaner](https://ztools.zaions.com/tools/data-cleaner)</strong> to use the tool.
 
 [Open the tool ↗](https://ztools.zaions.com/tools/data-cleaner)
 
 ---
 
-*Last updated: 2026-05-05 · Author: The ZTools team · [Edit this page on GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/docs/tools/data/data-cleaner.mdx)*
+<small>Last updated: 2026-12-27 · Author: The ZTools team · [Edit this page on GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/docs/tools/data/data-cleaner.mdx)</small>

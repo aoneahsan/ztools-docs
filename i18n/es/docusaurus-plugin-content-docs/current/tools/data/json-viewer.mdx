@@ -1,0 +1,131 @@
+---
+id: json-viewer
+title: "Visor de JSON en línea: árbol que se contrae y búsqueda"
+description: "Mira, expande, contrae y busca en JSON con un árbol. Haz clic en una clave o un valor para ver su ruta, como $.data.users[3], y cópiala para tu propio código."
+sidebar_label: "Visor de JSON"
+keywords:
+  - "json viewer online"
+  - "json tree viewer"
+  - "view json file"
+  - "json explorer"
+  - "json browser"
+last_update:
+  date: 2026-12-27
+  author: "El equipo de ZTools"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# Visor de JSON
+
+Un visor de JSON muestra el JSON como un árbol: los objetos y los arreglos se abren y se cierran, los valores llevan un color según su tipo, los arreglos indican cuántos elementos tienen y la búsqueda marca las claves y los valores que coinciden. A diferencia de un editor de código, oculta las ramas vecinas que no te interesan para que te centres en una parte de un objeto profundo. El Visor de JSON de ZTools funciona en el navegador. Pega tu JSON, expande o contrae todo de una vez, busca claves y valores, y haz clic en cualquier nodo para ver y copiar su ruta, como $.data.users[3]. La vista Texto te da los mismos datos como texto con formato. Sirve para depurar respuestas de API, recorrer volcados de configuración y explorar esquemas de terceros sin escribir código.
+
+<ToolCTA href="https://ztools.zaions.com/json-viewer" toolName="Visor de JSON" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"¿Qué tamaño de archivo admite?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"No hay un límite fijo: depende de la memoria de tu dispositivo. Una lista con más de 500 entradas muestra en el árbol las 500 primeras, más cualquier entrada posterior que contenga una coincidencia de la búsqueda, y la vista Texto lo muestra todo. Para archivos muy grandes, usa jq en la línea de comandos.\"}},{\"@type\":\"Question\",\"name\":\"¿Se suben mis datos a algún sitio?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"No. El análisis y la presentación ocurren en tu navegador. Los datos nunca salen de tu dispositivo.\"}},{\"@type\":\"Question\",\"name\":\"¿Admite JSON5 o JSONC (con comentarios)?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Solo JSON estricto: los comentarios y las comas finales dan error. Conviértelo antes con una herramienta que entienda JSON5.\"}},{\"@type\":\"Question\",\"name\":\"¿Puedo editar el JSON?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Sí, en el cuadro de entrada: el árbol se actualiza mientras escribes. El árbol en sí es de solo lectura. Para ordenar el texto, usa el Formateador de JSON.\"}},{\"@type\":\"Question\",\"name\":\"¿En qué se diferencia de un formateador de JSON?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Un formateador ordena el texto. Un visor muestra un árbol interactivo que se recorre a clics. Son los mismos datos con una interfaz distinta para cada tarea.\"}},{\"@type\":\"Question\",\"name\":\"¿Puedo compartir la URL de un árbol?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"No: el JSON que pegas se queda en tu dispositivo. Para compartirlo, usa un Gist o la herramienta de revisión de código de tu equipo.\"}}]}"}</script>
+</head>
+
+## Casos de uso
+
+### Depurar respuestas de API
+
+Postman o curl devuelve 200 KB de JSON. En un árbol ves en segundos qué campos faltan o son null, mucho antes que desplazándote por el texto en bruto.
+
+### Recorrer archivos de configuración
+
+package.json, composer.json, los ajustes exportados de una aplicación: con el tiempo se vuelven árboles muy anidados. El visor contrae las secciones que no necesitas y te deja centrarte en la que estás revisando.
+
+### Examinar esquemas de terceros
+
+Los resultados de OpenAPI, JSON-Schema o la introspección de GraphQL son enormes. Si contraes todo y abres solo lo que buscas, un bloque de 5 MB se convierte en algo que una persona puede recorrer.
+
+### Comparar dos respuestas a simple vista
+
+Abre dos pestañas del visor una al lado de la otra, expande la misma ruta en las dos y verás enseguida el campo que falta.
+
+## Cómo funciona
+
+1. <strong>Pega el JSON</strong>: Pega el texto o pulsa Ejemplo. La herramienta lo analiza con el JSON.parse nativo. Si no es válido, muestra el error con su línea y su columna, y a menudo una pista para corregirlo.
+2. <strong>Aparece el árbol</strong>: Los objetos y los arreglos llevan una insignia con el número de claves o elementos. Los valores tienen un color según su tipo (string, number, boolean, null). Los números enteros largos conservan todos sus dígitos.
+3. <strong>Expande o contrae</strong>: Haz clic en la flecha junto a un nodo para abrirlo o cerrarlo, o usa “Expandir todo” y “Contraer todo”. Los documentos con más de 4,000 nodos empiezan con las partes anidadas cerradas.
+4. <strong>Busca y copia</strong>: El cuadro de búsqueda marca las claves y los valores que coinciden y abre las ramas que los contienen. Haz clic en cualquier nodo para ver su ruta y pulsa “Copiar ruta”.
+
+## Ejemplos
+
+<p><strong>Entrada:</strong> <bdi lang="en" dir="ltr" translate="no">{"{\"users\":[{\"id\":1,\"name\":\"Alice\"},{\"id\":2,\"name\":\"Bob\"}]}"}</bdi></p>
+
+<p><strong>Resultado:</strong> <bdi lang="en" dir="ltr" translate="no">{"A tree with \"users\" (2 items), then 0 and 1, each with an \"id\" and a \"name\". Click the arrow beside \"users\" to close the whole array."}</bdi></p>
+
+---
+
+<p><strong>Entrada:</strong> <bdi lang="en" dir="ltr" translate="no">{"Search \"Alice\""}</bdi></p>
+
+<p><strong>Resultado:</strong> <bdi lang="en" dir="ltr" translate="no">{"One match, marked at users → 0 → name. Click it, and \"Copy path\" gives $.users[0].name."}</bdi></p>
+
+---
+
+<p><strong>Entrada:</strong> <bdi lang="en" dir="ltr" translate="no">{"{\"a\":1,}"}</bdi></p>
+
+<p><strong>Resultado:</strong> <bdi lang="en" dir="ltr" translate="no">{"An error at line 1, column 8, with a hint: JSON does not allow a trailing comma before \"}\"."}</bdi></p>
+
+## Preguntas frecuentes
+
+<details>
+<summary><strong>¿Qué tamaño de archivo admite?</strong></summary>
+
+No hay un límite fijo: depende de la memoria de tu dispositivo. Una lista con más de 500 entradas muestra en el árbol las 500 primeras, más cualquier entrada posterior que contenga una coincidencia de la búsqueda, y la vista Texto lo muestra todo. Para archivos muy grandes, usa jq en la línea de comandos.
+
+</details>
+
+<details>
+<summary><strong>¿Se suben mis datos a algún sitio?</strong></summary>
+
+No. El análisis y la presentación ocurren en tu navegador. Los datos nunca salen de tu dispositivo.
+
+</details>
+
+<details>
+<summary><strong>¿Admite JSON5 o JSONC (con comentarios)?</strong></summary>
+
+Solo JSON estricto: los comentarios y las comas finales dan error. Conviértelo antes con una herramienta que entienda JSON5.
+
+</details>
+
+<details>
+<summary><strong>¿Puedo editar el JSON?</strong></summary>
+
+Sí, en el cuadro de entrada: el árbol se actualiza mientras escribes. El árbol en sí es de solo lectura. Para ordenar el texto, usa el Formateador de JSON.
+
+</details>
+
+<details>
+<summary><strong>¿En qué se diferencia de un formateador de JSON?</strong></summary>
+
+Un formateador ordena el texto. Un visor muestra un árbol interactivo que se recorre a clics. Son los mismos datos con una interfaz distinta para cada tarea.
+
+</details>
+
+<details>
+<summary><strong>¿Puedo compartir la URL de un árbol?</strong></summary>
+
+No: el JSON que pegas se queda en tu dispositivo. Para compartirlo, usa un Gist o la herramienta de revisión de código de tu equipo.
+
+</details>
+
+## Consejos
+
+- Contrae todo primero y ve abriendo lo que necesites. Es mejor que desplazarse por 10,000 líneas de texto.
+- Usa “Copiar ruta” al escribir pruebas o consultas de jq, para no equivocarte en una ruta larga. En jq, omite el $ del principio.
+- Abre dos pestañas del visor para comparar dos respuestas; expande las mismas rutas y verás las diferencias.
+- Para repasar un arreglo de objetos, pulsa “Contraer todo” y abre la raíz y el arreglo. Cada elemento queda cerrado y muestra cuántas claves tiene.
+
+## Probar ahora
+
+Abre Visor de JSON en <strong>[https://ztools.zaions.com/es/json-viewer](https://ztools.zaions.com/es/json-viewer)</strong> para usar la herramienta.
+
+[Abrir la herramienta ↗](https://ztools.zaions.com/es/json-viewer)
+
+---
+
+<small>Última actualización: 2026-12-27 · Autor: El equipo de ZTools · [Editar esta página en GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/es/docusaurus-plugin-content-docs/current/tools/data/json-viewer.mdx)</small>

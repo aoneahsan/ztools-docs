@@ -1,0 +1,134 @@
+---
+id: regex-builder
+title: "正则表达式生成与测试：可视化编写正则"
+description: "可视化编写正则表达式：点击字符类、锚点和分组等组件，从预设开始，实时查看匹配，试用替换，再复制表达式。"
+sidebar_label: "正则表达式生成与测试"
+keywords:
+  - "regex builder"
+  - "regex generator"
+  - "regular expression builder"
+  - "visual regex"
+  - "regex tester builder"
+  - "free regex tool"
+last_update:
+  date: 2026-12-27
+  author: "ZTools 团队"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# 正则表达式生成与测试
+
+正则表达式生成工具让你用常见的组件（字符类、量词、锚点、集合、命名分组）拼出正则，不必背语法，同时在测试文本上实时显示匹配。ZTools 正则表达式生成与测试会把组件插入光标处，表达式无效时会提示，高亮每个匹配，列出捕获分组，并预览替换结果。它使用浏览器自带的 JavaScript 正则引擎，备有九个现成的表达式：邮箱、URL、美国电话、IPv4、日期、时间、十六进制颜色、邮政编码（ZIP），以及带命名分组的 ISO 日期。
+
+<ToolCTA href="https://ztools.zaions.com/regex-builder" toolName="正则表达式生成与测试" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"生成的正则在我用的语言中有效吗？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"在 JavaScript 和 TypeScript 中与显示的完全一致。简单的表达式几乎到处通用，但请留意差异：Python 的命名分组写作 (?P\\u003cname>...)，Go 没有环视。\"}},{\"@type\":\"Question\",\"name\":\"能对一组输入做测试吗？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"能。每行粘贴一个输入，打开 m 标志，^ 和 $ 就会作用于每一行。详情表格列出前 300 个匹配及其分组。\"}},{\"@type\":\"Question\",\"name\":\"支持后行断言吗？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"支持，直接输入即可：(?\\u003c=...) 和 (?\\u003c!...) 在所有现行浏览器中都能运行。只是没有对应的按钮。\"}},{\"@type\":\"Question\",\"name\":\"怎样让正则更快？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"避免灾难性回溯：不要嵌套量词（例如 (a+)+）。写得具体一些，例如用 [^\\\"]* 代替 .*。如果表达式在你的文本上运行超过 1.5 秒，工具会停止并告诉你。\"}},{\"@type\":\"Question\",\"name\":\"为什么它匹配不到我的文本？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"常见原因：大小写不符（用 i 标志），缺少锚点（^ / $），. 或 ( 忘了转义。实时预览能很快看出问题。\"}},{\"@type\":\"Question\",\"name\":\"能把写好的正则分享给同事吗？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"能。在页面顶部保存表达式，再用它的复制链接按钮。链接包含表达式、标志、测试文本和替换内容，会在“正则表达式测试”中打开。私密文本请不要放进去。\"}}]}"}</script>
+</head>
+
+## 适用场景
+
+### 验证用户输入
+
+不用凭记忆写邮箱或电话号码的正则。点击“邮箱”预设，在开头加上 ^、结尾加上 $，让整个输入都必须匹配，再复制表达式。
+
+### 解析日志
+
+从日志行中捕获时间戳、级别和消息。从“命名日期”预设开始，加上 \\s、一个级别分组和一个消息分组。部署前用实时预览确认匹配。
+
+### 在编辑器中查找替换
+
+打开“替换”，用 $1 或 $&lt;name&gt; 输入替换内容，先看清结果，再到 VS Code 中运行同样的表达式。
+
+### 清理数据
+
+去掉控制字符，统一空白，提取特定内容。“复制匹配项”会给出每个匹配，每行一个。
+
+## 工作原理
+
+1. <strong>选择预设表达式（可选）</strong>：共有九个：邮箱、URL、电话（美国）、IPv4、日期（MM/DD/YYYY）、时间、十六进制颜色、邮政编码（ZIP）和命名日期。选择预设会替换框中的内容。
+2. <strong>插入组件</strong>：字符类、锚点、量词（?、*、+、\{n,m\}）、分组、集合和多选分支会插入光标处。也可以直接在框中输入：环视没有按钮，但同样有效。
+3. <strong>用示例文本测试</strong>：粘贴示例，匹配项会边输入边高亮。“替换和匹配详情”列出每个匹配的位置和分组。
+4. <strong>调整标志</strong>：忽略大小写（i）、全局（g）、多行（m）、点号匹配全部（s）、Unicode（u）、粘连（y）。
+5. <strong>复制正则</strong>：得到的是 JavaScript 形式：/pattern/flags。用于其他语言时，取两个斜杠之间的部分，再手动调整语法。
+
+## 示例
+
+<p><strong>输入：</strong> <bdi lang="en" dir="ltr" translate="no">{"Blocks: (\\d{4})-(\\d{2})-(\\d{2}), no flags"}</bdi></p>
+
+<p><strong>输出：</strong> <bdi lang="en" dir="ltr" translate="no">{"/(\\d{4})-(\\d{2})-(\\d{2})/"}</bdi></p>
+
+---
+
+<p><strong>输入：</strong> <bdi lang="en" dir="ltr" translate="no">{"Email preset, flags g and i"}</bdi></p>
+
+<p><strong>输出：</strong> <bdi lang="en" dir="ltr" translate="no">{"/[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}/gi"}</bdi></p>
+
+---
+
+<p><strong>输入：</strong> <bdi lang="en" dir="ltr" translate="no">{"Phone (US) preset, flag g"}</bdi></p>
+
+<p><strong>输出：</strong> <bdi lang="en" dir="ltr" translate="no">{"/\\(?([0-9]{3})\\)?[-. ]?([0-9]{3})[-. ]?([0-9]{4})/g"}</bdi></p>
+
+## 常见问题
+
+<details>
+<summary><strong>生成的正则在我用的语言中有效吗？</strong></summary>
+
+在 JavaScript 和 TypeScript 中与显示的完全一致。简单的表达式几乎到处通用，但请留意差异：Python 的命名分组写作 `(?P&lt;name&gt;...)`，Go 没有环视。
+
+</details>
+
+<details>
+<summary><strong>能对一组输入做测试吗？</strong></summary>
+
+能。每行粘贴一个输入，打开 m 标志，^ 和 $ 就会作用于每一行。详情表格列出前 300 个匹配及其分组。
+
+</details>
+
+<details>
+<summary><strong>支持后行断言吗？</strong></summary>
+
+支持，直接输入即可：`(?&lt;=...)` 和 `(?&lt;!...)` 在所有现行浏览器中都能运行。只是没有对应的按钮。
+
+</details>
+
+<details>
+<summary><strong>怎样让正则更快？</strong></summary>
+
+避免灾难性回溯：不要嵌套量词（例如 `(a+)+`）。写得具体一些，例如用 `[^"]*` 代替 `.*`。如果表达式在你的文本上运行超过 1.5 秒，工具会停止并告诉你。
+
+</details>
+
+<details>
+<summary><strong>为什么它匹配不到我的文本？</strong></summary>
+
+常见原因：大小写不符（用 i 标志），缺少锚点（^ / $），`.` 或 `(` 忘了转义。实时预览能很快看出问题。
+
+</details>
+
+<details>
+<summary><strong>能把写好的正则分享给同事吗？</strong></summary>
+
+能。在页面顶部保存表达式，再用它的复制链接按钮。链接包含表达式、标志、测试文本和替换内容，会在“正则表达式测试”中打开。私密文本请不要放进去。
+
+</details>
+
+## 技巧
+
+- 邮箱或 URL 从预设开始，再改到符合你表单的要求。
+- 做验证时用 ^ 和 $ 锚定，否则正则只要匹配到其中一段就算通过。
+- 给捕获分组命名，更易读：别人看代码时，`(?&lt;year&gt;\\d\{4\})` 比 `(\\d\{4\})` 清楚。
+- 测试边界情况：空字符串、Unicode、很长的输入。一点点加长；如果工具在 1.5 秒后停止，说明回溯太多。
+- 正则要写得小。解析复杂内容时，两个正则加一点代码，胜过一个巨大的正则。
+
+## 立即试用
+
+前往 <strong>[https://ztools.zaions.com/zh-Hans/regex-builder](https://ztools.zaions.com/zh-Hans/regex-builder)</strong> 打开并使用“正则表达式生成与测试”。
+
+[打开工具 ↗](https://ztools.zaions.com/zh-Hans/regex-builder)
+
+---
+
+<small>最近更新：2026-12-27 · 作者：ZTools 团队 · [在 GitHub 上编辑此页](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/zh-Hans/docusaurus-plugin-content-docs/current/tools/generator/regex-builder.mdx)</small>

@@ -1,0 +1,134 @@
+---
+id: htaccess-generator
+title: ".htaccess 生成器：重定向、HTTPS、缓存，免费"
+description: "生成 Apache 的 .htaccess 文件：HTTPS、www、重定向、GZIP、缓存、安全标头、防盗链、错误页面。开启需要的选项，然后复制。"
+sidebar_label: ".htaccess 生成器"
+keywords:
+  - "htaccess generator"
+  - "apache redirect generator"
+  - "force https htaccess"
+  - "htaccess rules online"
+  - "apache config generator"
+last_update:
+  date: 2026-12-26
+  author: "ZTools 团队"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# .htaccess 生成器
+
+.htaccess 是 Apache 的目录级配置文件，控制重定向、HTTPS、缓存时间、压缩、安全标头、防盗链和错误页面。它的语法容不得差错：写错一个词，网站就会返回 500 错误。ZTools .htaccess 生成器为常用规则提供开关，更改时随即写出文件，每一段上方都有简短的注释。它使用 Apache 2.4 语法。它无法在你的服务器上测试文件，所以请保留旧文件的副本。
+
+<ToolCTA href="https://ztools.zaions.com/htaccess-generator" toolName=".htaccess 生成器" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"能用在 Nginx 上吗？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"不能。Nginx 的配置语法完全不同，.htaccess 是 Apache 专用的。在 Nginx 上，请使用相应的 location/server 块。\"}},{\"@type\":\"Question\",\"name\":\"我的主机支持 .htaccess 吗？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"使用 Apache 或 LiteSpeed 的虚拟主机大多支持。接受哪些规则由服务器的 AllowOverride 设置决定，所以某条规则不起作用时，请咨询你的主机商。\"}},{\"@type\":\"Question\",\"name\":\"出了问题怎样恢复？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"把保存的旧文件副本放回去。Apache 每次请求都会读取 .htaccess，所以更改立即生效。\"}},{\"@type\":\"Question\",\"name\":\"mod_rewrite 总是可用吗？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"通常可用。这里的规则都包在 IfModule 判断中，服务器没有 mod_rewrite 时会跳过，不会报错。如果重定向毫无反应，请向主机商询问这个模块。\"}},{\"@type\":\"Question\",\"name\":\"隐私有保障吗？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"有。文件在你的浏览器中生成，你输入的内容不会上传。也不会要求你提供主机的登录信息。\"}}]}"}</script>
+</head>
+
+## 适用场景
+
+### 全站强制 HTTPS
+
+一个开关就能加上 mod_rewrite 规则，用 301 把所有 http 地址转到 https。等 HTTPS 在所有地方都正常后，还可以再加上 HSTS。
+
+### 旧域名 → 新域名重定向
+
+网站要搬家？在旧网站的文件中，添加一条从 / 到 https://newdomain.com/ 的 301 重定向。Apache 会保留其余的路径，所以 /about 会转到 newdomain.com/about。
+
+### 浏览器缓存标头
+
+选择浏览器可以把 HTML、CSS、JavaScript、图片和字体保留多久，从 1 小时到 1 年。回访者需要下载的内容就少了。
+
+### 封住私密文件
+
+“保护敏感文件”会拒绝对 .env、.htpasswd、.log、.sql 和 .bak 文件的请求。目录列表一开始就是关闭的。
+
+### 阻止图片盗链
+
+不让其他网站用你的带宽显示你的图片。输入你的域名，只有它和直接访问可以加载图片。
+
+## 工作原理
+
+1. <strong>开启常用规则</strong>：强制 HTTPS、GZIP、浏览器缓存、禁用目录列表，以及使用或不使用 www。
+2. <strong>其余的在“高级设置”中</strong>：各类文件的缓存时长、安全标头、文件保护、防盗链保护、重定向（301 或 302），以及你自己的 403、404 和 500 错误页面。
+3. <strong>复制或下载文件</strong>：每次更改都会重新生成文件，并显示行数和大小。把它复制到现有的 .htaccess 中，或下载一个新文件。
+4. <strong>部署之前先测试</strong>：.htaccess 中的错误会立刻表现为 500 错误。请先在测试网站或子文件夹中试一试。
+
+## 示例
+
+<p><strong>输入：</strong> <bdi lang="en" dir="ltr" translate="no">{"Force HTTPS"}</bdi></p>
+
+<strong>输出：</strong>
+
+<pre className="typedSample" lang="en" dir="ltr" translate="no">{"<IfModule mod_rewrite.c>\n  RewriteEngine On\n  RewriteCond %{HTTPS} off\n  RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]\n</IfModule>"}</pre>
+
+---
+
+<p><strong>输入：</strong> <bdi lang="en" dir="ltr" translate="no">{"Browser caching, CSS and JavaScript set to 1 year"}</bdi></p>
+
+<strong>输出：</strong>
+
+<pre className="typedSample" lang="en" dir="ltr" translate="no">{"<IfModule mod_expires.c>\n  ExpiresActive On\n  ExpiresByType text/css \"access plus 31536000 seconds\"\n  ExpiresByType application/javascript \"access plus 31536000 seconds\"\n</IfModule>, with lines for HTML, images and fonts too"}</pre>
+
+---
+
+<p><strong>输入：</strong> <bdi lang="en" dir="ltr" translate="no">{"Image hotlinking blocked for example.com"}</bdi></p>
+
+<strong>输出：</strong>
+
+<pre className="typedSample" lang="en" dir="ltr" translate="no">{"RewriteCond %{HTTP_REFERER} !^$\nRewriteCond %{HTTP_REFERER} !^https?://(www\\.)?example\\.com/ [NC]\nRewriteRule \\.(jpe?g|png|gif|webp|svg|bmp)$ - [F,NC,L]"}</pre>
+
+## 常见问题
+
+<details>
+<summary><strong>能用在 Nginx 上吗？</strong></summary>
+
+不能。Nginx 的配置语法完全不同，.htaccess 是 Apache 专用的。在 Nginx 上，请使用相应的 location/server 块。
+
+</details>
+
+<details>
+<summary><strong>我的主机支持 .htaccess 吗？</strong></summary>
+
+使用 Apache 或 LiteSpeed 的虚拟主机大多支持。接受哪些规则由服务器的 AllowOverride 设置决定，所以某条规则不起作用时，请咨询你的主机商。
+
+</details>
+
+<details>
+<summary><strong>出了问题怎样恢复？</strong></summary>
+
+把保存的旧文件副本放回去。Apache 每次请求都会读取 .htaccess，所以更改立即生效。
+
+</details>
+
+<details>
+<summary><strong>mod_rewrite 总是可用吗？</strong></summary>
+
+通常可用。这里的规则都包在 IfModule 判断中，服务器没有 mod_rewrite 时会跳过，不会报错。如果重定向毫无反应，请向主机商询问这个模块。
+
+</details>
+
+<details>
+<summary><strong>隐私有保障吗？</strong></summary>
+
+有。文件在你的浏览器中生成，你输入的内容不会上传。也不会要求你提供主机的登录信息。
+
+</details>
+
+## 技巧
+
+- 先保存现有 .htaccess 的副本。WordPress 把自己的规则写在里面，所以请在那个文件中添加，不要整个替换。
+- 永久搬迁用 301，临时搬迁用 302。浏览器会长期记住 301，所以测试时请用 302。
+- 出现 500 错误？先关闭“禁用目录列表”。有些主机不允许它所需的 Options 行。
+- 最后再开启 HSTS。浏览器会记住一年，而且对所有子域名生效，很难撤回。
+
+## 立即试用
+
+前往 <strong>[https://ztools.zaions.com/zh-Hans/htaccess-generator](https://ztools.zaions.com/zh-Hans/htaccess-generator)</strong> 打开并使用“.htaccess 生成器”。
+
+[打开工具 ↗](https://ztools.zaions.com/zh-Hans/htaccess-generator)
+
+---
+
+<small>最近更新：2026-12-26 · 作者：ZTools 团队 · [在 GitHub 上编辑此页](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/zh-Hans/docusaurus-plugin-content-docs/current/tools/generator/htaccess-generator.mdx)</small>

@@ -1,125 +1,125 @@
 ---
 id: svg-optimizer
 title: "SVG Optimizer — Minify, Clean and Shrink SVG Files"
-description: "Optimize SVG files — strip metadata, collapse paths, remove hidden elements. Typically 40-70% size reduction with no visual change. Paste code or drop a file."
+description: "Optimize SVG files: strip metadata, comments, editor data, and hidden elements, and round the numbers. See the bytes saved. Paste code or drop a file."
 sidebar_label: "SVG Optimizer"
 keywords:
   - "svg optimizer"
   - "svg minifier"
-  - "svgo online"
+  - "svg cleanup"
   - "optimize svg"
   - "svg compressor"
   - "shrink svg"
   - "svg cleaner"
   - "free svg tool"
 last_update:
-  date: 2026-05-05
-  author: The ZTools team
+  date: 2026-12-27
+  author: "The ZTools team"
 ---
 
 import ToolCTA from '@site/src/components/ToolCTA';
 
 # SVG Optimizer
 
-An SVG optimizer parses an SVG file and re-emits it with every safe size-saving transformation applied: stripping editor-specific metadata (Adobe Illustrator and Sketch leave a lot of cruft), removing hidden elements, collapsing nested groups, rounding numeric precision, removing default attribute values, and minifying whitespace. The ZTools SVG Optimizer uses an SVGO-equivalent ruleset to typically achieve 40-70% size reduction with zero visual change. Output is production-ready: smaller payloads, faster page loads, and cleaner markup that's easier to inline or animate.
+An SVG optimizer parses an SVG file and writes it again without the parts a browser does not need: editor metadata (Inkscape, Illustrator, and Sketch leave a lot), comments, hidden elements, empty groups, default attribute values, extra decimals, and the whitespace between tags. The ZTools SVG Optimizer has a switch for each of 11 cleanups plus a slider for the number of decimals. How much you save depends on the file: an export full of editor data shrinks a lot, a clean icon hardly at all.
 
 <ToolCTA href="https://ztools.zaions.com/svg-optimizer" toolName="SVG Optimizer" kind="browser" />
 
 ## Use cases
 
-### Cleaning up icon-set SVGs exported from Figma or Illustrator
+### Cleaning up icons exported from Figma or Illustrator
 
-Designer hands you 30 icons exported from Figma — each is 2-5 KB with embedded metadata, default attributes, and unused styles. Optimize the batch to ~600 bytes each, often 70% smaller. Faster icon-font replacement, better caching.
+A designer hands you icons with long decimals, comments, and attributes that only repeat the default. Paste one, see the size before and after, and copy the result. It takes one icon at a time.
 
 ### Preparing SVGs for inline use in React or HTML
 
-Inline SVG (instead of `&lt;img src&gt;`) lets CSS style the SVG (color, hover effects). Optimization removes all the noise that makes inline SVG bloat your HTML, while preserving the styleable structure.
+Inline SVG (instead of `&lt;img src&gt;`) lets CSS style the SVG (color, hover effects). The optimizer takes out the noise and keeps your classes, ids, and `viewBox`, so your styles still find what they need.
 
 ### Reducing the size of an SVG-heavy hero illustration
 
-Decorative SVG illustrations can balloon to 50+ KB unoptimized. Optimization typically cuts that to 15-20 KB — meaningful for above-the-fold content where every KB delays LCP.
+A drawing with thousands of points often carries four or more decimals on each. Lowering the precision to 1 or 2 shortens every one of them. Compare the two previews, because very small shapes show the rounding first.
 
 ### Validating that exported SVGs are well-formed
 
-Optimization includes a parse step that fails on malformed SVG. A successful optimization is a strong signal that your SVG is valid and renderable across browsers.
+The file is read as XML first. An unclosed tag, a stray `&`, or a root that is not `&lt;svg&gt;` gives you a message instead of a result.
 
 ## How it works
 
-1. **Paste SVG markup or drag-drop a `.svg` file** — Multiple files can be queued for batch optimization.
-2. **Choose an optimization preset** — Default (safe, no visual changes), Aggressive (drops more metadata, may affect rendering of edge cases), Custom (toggle individual rules).
-3. **Optionally enable specific transformations** — Round numeric precision (3 decimals → 2 decimals saves ~10%); remove `viewBox` (not recommended); convert shapes to path; merge paths.
-4. **Click Optimize** — The tool runs each enabled rule in sequence and shows the byte count before/after with a percentage saved.
-5. **Copy or download the optimized SVG** — Side-by-side preview confirms no visual change. Download as `.svg` or copy as inline markup.
+1. <strong>Paste SVG markup or drop a `.svg` file</strong> — One file at a time, up to 5 MB. Load sample gives you something to try.
+2. <strong>Read the optimized SVG</strong> — The result appears as you type or load, with the usual cleanups already on. There is no button to press.
+3. <strong>Switch cleanups on or off</strong> — Advanced settings has 11 switches, for comments, metadata, editor data, empty groups, hidden elements, and so on, and a precision slider from 0 to 5 decimals. It starts at 2. Shapes and paths are not merged or converted.
+4. <strong>Check what you saved</strong> — You see the original size, the new size, the bytes saved, and the percentage, plus how many nodes and attributes were removed.
+5. <strong>Compare, then copy or download</strong> — The two previews sit side by side, so look at both. Then copy the markup or download `optimized.svg`.
 
 ## Examples
 
-**Input:** Figma-exported icon: 2,400 bytes with metadata, default attributes
+<strong>Input:</strong> &lt;svg xmlns="http://www.w3.org/2000/svg" version="1.1" viewBox="0 0 24 24"&gt;&lt;!-- icon --&gt;&lt;g&gt;&lt;/g&gt;&lt;path d="M3.14159 2.71828h5" fill-opacity="1"/&gt;&lt;/svg&gt;
 
-**Output:** Optimized: 720 bytes (70% reduction), pixel-identical render
+<strong>Output:</strong> &lt;svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"&gt;&lt;path d="M3.14 2.72h5"/&gt;&lt;/svg&gt;
 
 ---
 
-**Input:** Hand-coded SVG with floating-point precision 6 decimals
+<strong>Input:</strong> Inside an SVG: &lt;g display="none"&gt;&lt;path d="M0 0h9"/&gt;&lt;/g&gt;
 
-**Output:** Optimized to 2-decimal precision, 30% size reduction, no visible change
+<strong>Output:</strong> (removed)
 
 ## Frequently asked questions
 
 <details>
-<summary>**Will optimization change how my SVG looks?**</summary>
+<summary><strong>Will optimization change how my SVG looks?</strong></summary>
 
-With the default preset, no — every transformation is "safe" and visually invariant. Aggressive mode may affect edge cases (very thin strokes at sub-pixel positions, complex filters); always preview before deploying.
-
-</details>
-
-<details>
-<summary>**What does the optimizer actually remove?**</summary>
-
-Editor metadata (XML namespaces from Illustrator/Sketch), `&lt;title&gt;` and `&lt;desc&gt;` (unless you opt to preserve for accessibility), default attribute values, hidden elements, empty groups, comments, and excess whitespace.
+Usually not, but check. Rounding can shift very small details, most of all in a drawing with a small `viewBox`, where two decimals are coarse. A default value stays when a parent group or a `&lt;style&gt;` sets another one, and tightly packed paths are read number by number. Compare the two previews; if something moved, raise the precision or switch a cleanup off.
 
 </details>
 
 <details>
-<summary>**Should I keep `&lt;title&gt;` for accessibility?**</summary>
+<summary><strong>What does the optimizer actually remove?</strong></summary>
 
-Yes when the SVG conveys meaning. The optimizer preserves `&lt;title&gt;` by default; only remove for purely decorative SVGs (icons that are described by adjacent text).
-
-</details>
-
-<details>
-<summary>**Why is `viewBox` important?**</summary>
-
-`viewBox` defines the SVG's coordinate system and aspect ratio. Removing it breaks scaling. The optimizer never removes `viewBox` by default.
+Comments, `&lt;metadata&gt;`, Inkscape, Illustrator, and Sketch data, the XML declaration and DOCTYPE, default attribute values, hidden elements, empty groups, and whitespace between tags. `&lt;title&gt;` and `&lt;desc&gt;` stay unless you switch that cleanup on.
 
 </details>
 
 <details>
-<summary>**Can I optimize SVG with embedded raster images?**</summary>
+<summary><strong>Should I keep `&lt;title&gt;` for accessibility?</strong></summary>
+
+Yes when the SVG conveys meaning. The optimizer keeps it by default. Remove it only for decorative icons that have text beside them.
+
+</details>
+
+<details>
+<summary><strong>Why is `viewBox` important?</strong></summary>
+
+`viewBox` defines the SVG's coordinate system and aspect ratio. Removing it breaks scaling. The optimizer never removes `viewBox`, only shortens long decimals in it.
+
+</details>
+
+<details>
+<summary><strong>Can I optimize SVG with embedded raster images?</strong></summary>
 
 Yes — embedded `&lt;image&gt;` references stay intact. To compress the embedded raster itself, use our Image Compressor before embedding.
 
 </details>
 
 <details>
-<summary>**Does the tool work offline?**</summary>
+<summary><strong>Is my SVG uploaded?</strong></summary>
 
-Yes — once loaded, optimization runs entirely in your browser.
+No. The file is read and rewritten in your browser.
 
 </details>
 
 ## Tips
 
-- For icon sets, batch-optimize all icons in one run — saves significant total size for the set.
-- Always preview the optimized SVG before deploying — catches the rare visual regression.
+- Already ran SVGO on the file? Then there is little left to gain here, and the result can even be a few bytes longer, because SVGO packs path numbers tighter. Keep the smaller file.
+- Always preview the optimized SVG before deploying — look at thin lines and small curves first.
 - For inline SVG, optimization is even more impactful because every byte ships in HTML.
 - Keep `&lt;title&gt;` for accessibility on meaningful SVGs; remove for purely decorative icons.
 
 ## Try it now
 
-Open SVG Optimizer at **[https://ztools.zaions.com/svg-optimizer](https://ztools.zaions.com/svg-optimizer)** to use the tool.
+Open SVG Optimizer at <strong>[https://ztools.zaions.com/svg-optimizer](https://ztools.zaions.com/svg-optimizer)</strong> to use the tool.
 
 [Open the tool ↗](https://ztools.zaions.com/svg-optimizer)
 
 ---
 
-*Last updated: 2026-05-05 · Author: The ZTools team · [Edit this page on GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/docs/tools/image/svg-optimizer.mdx)*
+<small>Last updated: 2026-12-27 · Author: The ZTools team · [Edit this page on GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/docs/tools/image/svg-optimizer.mdx)</small>

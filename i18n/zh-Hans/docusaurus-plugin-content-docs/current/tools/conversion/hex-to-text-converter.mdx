@@ -1,0 +1,144 @@
+---
+id: hex-to-text-converter
+title: "十六进制转文本转换器：免费在十六进制和 ASCII 之间转换"
+description: "把十六进制转换为 ASCII 文本，也能把文本转换为十六进制。48 65 6c 6c 6f 或 48656c6c6f 都可以输入，还会统计字节数，需要时可输出大写或无空格的十六进制。"
+sidebar_label: "十六进制转文本"
+keywords:
+  - "hex to text"
+  - "hex to ascii"
+  - "hex string to text"
+  - "text to hex"
+  - "hex decoder"
+  - "hexadecimal converter"
+last_update:
+  date: 2026-12-27
+  author: "ZTools 团队"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# 十六进制转文本
+
+十六进制转文本转换器在十六进制字节值和可读文本之间转换。它的用途有：解码抓包工具或内存查看器导出的十六进制数据，为二进制协议编码字符串，排查编码问题，生成测试 fixture，以及 CTF 和取证。ZTools 十六进制转文本转换器按 UTF-8 读取字节，所以普通英文、带重音的字母和表情符号都能正确显示。字节之间的空格、冒号和换行会忽略，0x 前缀也一样。反方向时，它写出带空格的小写十六进制，有两个按钮可以改成大写或去掉空格。普通英文字母占一个字节，带重音的字母占两个，大多数表情符号占四个。
+
+<ToolCTA href="https://ztools.zaions.com/hex-to-text-converter" toolName="十六进制转文本" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"能解码 UTF-8 吗？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"能，两个方向都可以。C3 A9 得到 é，F0 9F 98 80 得到 😀。不是有效 UTF-8 的字节显示为 �，例如旧 Latin-1 文件中单独的 E9。\"}},{\"@type\":\"Question\",\"name\":\"为什么十六进制数字要成对？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"每个字节 = 8 位 = 2 个十六进制数字（每个 4 位）。数字个数为奇数，通常说明复制时漏了一个；工具仍会转换，并把最后一个数字当作单独的字节。\"}},{\"@type\":\"Question\",\"name\":\"粘贴的内容不是十六进制会怎样？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"0–9 和 A–F 以外的字符会跳过。要当心单词：其中的字母 a 到 f 会算作十六进制数字，所以请只粘贴字节。\"}},{\"@type\":\"Question\",\"name\":\"可以用它来计算哈希吗？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"不可以，哈希需要专门的算法来计算，而这个工具只是换一种写法。计算哈希请使用哈希生成器或文件哈希计算器。\"}},{\"@type\":\"Question\",\"name\":\"大端序和小端序有关系吗？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"对于多字节的数值，字节顺序很重要。UTF-8 文本没有这个问题，因为它的字节顺序总是固定的。这个工具从左到右读取字节，不转换数字。\"}},{\"@type\":\"Question\",\"name\":\"为什么我的十六进制带空格？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"只是习惯不同，带不带空格都有效。有些工具输出 48 65 6c 6c 6f，有些输出 48656c6c6f。这个工具两种都接受，“无空格”会去掉它自己输出中的空格。\"}}]}"}</script>
+</head>
+
+## 适用场景
+
+### 查看网络数据包
+
+Wireshark / tcpdump 以十六进制显示载荷。转换后就能阅读 HTTP 标头和明文协议数据。
+
+### 查看内存和二进制文件
+
+hexdump 用十六进制显示文件内容。只复制字节列，不要复制左边的偏移量，转换后就能找到其中的字符串。
+
+### CTF 和取证题目
+
+CTF 夺旗赛常把 flag 藏在十六进制编码的字符串中。快速转换是第一步。
+
+### 二进制协议 fixture
+
+二进制协议的测试数据，就是“表示这段文本的十六进制字节”。编码“hello” → 68 65 6c 6c 6f。
+
+### 排查编码错误
+
+页面本该显示“é”，却显示了“Ã©”。转换为十六进制：c3 83 c2 a9 说明这个字母被编码了两次，因为单独一个 é 是 c3 a9。
+
+## 工作原理
+
+1. <strong>选择方向</strong>：“十六进制转文本”或“文本转十六进制”。“示例”会按你选的方向填入一个样例。
+2. <strong>粘贴十六进制或文本</strong>：十六进制可以带空格或不带，大写或小写都行。字节前面的 `0x` 和 `\\x` 会忽略。
+3. <strong>转换</strong>：点击“转换为文本”或“转换为十六进制”。两位十六进制数字是一个字节。普通英文字母是一对，é 是两对，😀 是四对。
+4. <strong>调整十六进制</strong>：文本转十六进制后，用“大写”或“无空格”改变结果的写法。
+5. <strong>复制或切换</strong>：复制结果，或按“切换”改变方向，并把结果作为新的输入。
+
+## 示例
+
+<p><strong>输入：</strong> <bdi lang="en" dir="ltr" translate="no">{"`48 65 6c 6c 6f`"}</bdi></p>
+
+<p><strong>输出：</strong> <bdi lang="en" dir="ltr" translate="no">{"\"Hello\" — classic ASCII hex."}</bdi></p>
+
+---
+
+<p><strong>输入：</strong> <bdi lang="en" dir="ltr" translate="no">{"`47 45 54 20 2F`"}</bdi></p>
+
+<p><strong>输出：</strong> <bdi lang="en" dir="ltr" translate="no">{"\"GET /\" — the start of an HTTP request in a packet capture."}</bdi></p>
+
+---
+
+<p><strong>输入：</strong> <bdi lang="en" dir="ltr" translate="no">{"\"World\" → hex"}</bdi></p>
+
+<p><strong>输出：</strong> <bdi lang="en" dir="ltr" translate="no">{"`57 6f 72 6c 64` (5 bytes ASCII)."}</bdi></p>
+
+---
+
+<p><strong>输入：</strong> <bdi lang="en" dir="ltr" translate="no">{"`c3a9` (no spaces)"}</bdi></p>
+
+<p><strong>输出：</strong> <bdi lang="en" dir="ltr" translate="no">{"\"é\" — two bytes, one letter. Digits are read in pairs, so spaces are optional."}</bdi></p>
+
+## 常见问题
+
+<details>
+<summary><strong>能解码 UTF-8 吗？</strong></summary>
+
+能，两个方向都可以。C3 A9 得到 é，F0 9F 98 80 得到 😀。不是有效 UTF-8 的字节显示为 �，例如旧 Latin-1 文件中单独的 E9。
+
+</details>
+
+<details>
+<summary><strong>为什么十六进制数字要成对？</strong></summary>
+
+每个字节 = 8 位 = 2 个十六进制数字（每个 4 位）。数字个数为奇数，通常说明复制时漏了一个；工具仍会转换，并把最后一个数字当作单独的字节。
+
+</details>
+
+<details>
+<summary><strong>粘贴的内容不是十六进制会怎样？</strong></summary>
+
+0–9 和 A–F 以外的字符会跳过。要当心单词：其中的字母 a 到 f 会算作十六进制数字，所以请只粘贴字节。
+
+</details>
+
+<details>
+<summary><strong>可以用它来计算哈希吗？</strong></summary>
+
+不可以，哈希需要专门的算法来计算，而这个工具只是换一种写法。计算哈希请使用哈希生成器或文件哈希计算器。
+
+</details>
+
+<details>
+<summary><strong>大端序和小端序有关系吗？</strong></summary>
+
+对于多字节的数值，字节顺序很重要。UTF-8 文本没有这个问题，因为它的字节顺序总是固定的。这个工具从左到右读取字节，不转换数字。
+
+</details>
+
+<details>
+<summary><strong>为什么我的十六进制带空格？</strong></summary>
+
+只是习惯不同，带不带空格都有效。有些工具输出 `48 65 6c 6c 6f`，有些输出 `48656c6c6f`。这个工具两种都接受，“无空格”会去掉它自己输出中的空格。
+
+</details>
+
+## 技巧
+
+- 如果结果中到处是 �，说明这些字节不是 UTF-8 文本。它们可能来自 Latin-1 等较早的编码，也可能根本不是文本。
+- 分析网络数据包时，留意可打印的 ASCII 字节，常常能看出明文协议数据。
+- 现代网络默认使用 UTF-8，你遇到的大多数文本都是 UTF-8。
+- 做 CTF 题时，也试试 Base64、Base32 和带 XOR 的十六进制，flag 可能要解码好几次。
+- 对于二进制协议，请写明预期的字节顺序（网络标准用大端序，x86 用小端序）。
+
+## 立即试用
+
+前往 <strong>[https://ztools.zaions.com/zh-Hans/hex-to-text-converter](https://ztools.zaions.com/zh-Hans/hex-to-text-converter)</strong> 打开并使用“十六进制转文本”。
+
+[打开工具 ↗](https://ztools.zaions.com/zh-Hans/hex-to-text-converter)
+
+---
+
+<small>最近更新：2026-12-27 · 作者：ZTools 团队 · [在 GitHub 上编辑此页](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/zh-Hans/docusaurus-plugin-content-docs/current/tools/conversion/hex-to-text-converter.mdx)</small>

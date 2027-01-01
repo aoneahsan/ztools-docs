@@ -1,0 +1,133 @@
+---
+id: css-loader-generator
+title: "منشئ مؤشرات التحميل بـ CSS: دوّارات ونقاط وأشرطة ونبض"
+description: "أنشئ مؤشرات تحميل بـ CSS خالص: دوّار ونقاط وأشرطة ونبض وتموّج. بلا SVG أو صور. حدد اللون والحجم والسرعة، ثم انسخ CSS وHTML."
+sidebar_label: "منشئ مؤشرات التحميل بـ CSS"
+keywords:
+  - "css loader generator"
+  - "css spinner"
+  - "pure css loader"
+  - "css loading animation"
+  - "css dots loader"
+  - "css spinner generator"
+last_update:
+  date: 2026-12-27
+  author: "فريق ZTools"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# منشئ مؤشرات التحميل بـ CSS
+
+يبني منشئ مؤشرات التحميل حركات انتظار بـ CSS وحده (إطارات حركة وتحويلات وحدود)، بلا SVG ولا GIF ولا ملفات صور. لا يزيد المؤشر على بضع مئات من البايتات في ملف أنماطك، ويبقى حادًا بأي كثافة DPI. في منشئ مؤشرات التحميل بـ CSS من ZTools ستة أنماط: دوّار، ونقاط، وأشرطة، ونبض، وحلقتان، وتموّج. حدد اللون والحجم والسرعة، وراجع النتيجة على خلفية فاتحة أو داكنة أو مربعات، ثم انسخ CSS وHTML المطابق له.
+
+<ToolCTA href="https://ztools.zaions.com/css-loader-generator" toolName="منشئ مؤشرات التحميل بـ CSS" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"لماذا CSS بدل SVG أو GIF؟\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"مؤشرات CSS أصغر (بلا ملف)، وتبقى حادة بأي كثافة DPI، وتأخذ لونها من currentColor إذا وضعته مكان رمز hex. وSVG جيد أيضًا (ويدعم أشكالًا أعقد). أما GIF فأسوأ خيار (بكسلات وحجم ثابت ولون لا يتغير وملف أكبر).\"}},{\"@type\":\"Question\",\"name\":\"هل تعمل دون JavaScript؟\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"نعم، هي حركات CSS خالصة. تبدأ لحظة وجود العنصر في الصفحة مهما كانت حالة JS.\"}},{\"@type\":\"Question\",\"name\":\"كيف أُظهرها وأخفيها؟\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"أضف العنصر حين يبدأ التحميل واحذفه حين ينتهي. أو حدّث aria-busy على العنصر الأب وأخفِ المؤشر بـ [aria-busy=\\\"false\\\"] .loader-spinner { display: none }.\"}},{\"@type\":\"Question\",\"name\":\"وماذا عن إتاحة الوصول؟\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"في HTML المنسوخ role=\\\"status\\\" وكلمة مخفية بصريًا هي «Loading» لقارئات الشاشة. غيّرها إلى لغة صفحتك، مثل «جارٍ التحميل».\"}},{\"@type\":\"Question\",\"name\":\"لماذا تتعارض keyframes مع مؤشر آخر؟\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"لأن حركتين تتشاركان اسم ‎@keyframes واحدًا. يسمّيها المنشئ باسم النمط، مثل spinner-rotate أو dots-bounce، فلا تتعارض الأنماط المختلفة. وإذا استخدمت نمطًا واحدًا بحجمين فغيّر اسم الصنف واسم الحركة في أحدهما.\"}},{\"@type\":\"Question\",\"name\":\"هل يدعم تقليل الحركة؟\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"نعم. في CSS المنسوخ قاعدة @media (prefers-reduced-motion: reduce) تجعل المؤشر أبطأ خمس مرات. ولشكل لا يتحرك أبدًا ضع animation: none مكان المدة فيها.\"}}]}"}</script>
+</head>
+
+## حالات الاستخدام
+
+### أول تشغيل للتطبيق
+
+اعرضه قبل أن تعمل حزمة JS. فمؤشرات CSS الخالصة تعمل حتى لو لم تُحمَّل JS بعد، وهذا مثالي للحظة تحميل هيكل التطبيق ذي الصفحة الواحدة.
+
+### تأكيد إرسال نموذج
+
+ضع دوّارًا صغيرًا مكان نص الزر أثناء طلب الشبكة. فيؤكد أن النقرة سُجّلت ويمنع الإرسال مرتين.
+
+### بطاقات ولوحات تنتظر البيانات
+
+ضع مؤشر نبض أو أشرطة في وسط كل بطاقة أثناء تحميل بياناتها. تعرض كل بطاقة تقدمها، فلا يؤخر طلب بطيء واحد الصفحة كلها.
+
+### أزرار الدعوة إلى إجراء
+
+نبض صغير على زر «المزامنة الآن» حين تكون البيانات قديمة يدعو إلى النقر دون صراخ.
+
+## طريقة العمل
+
+1. <strong>اختر نمط المؤشر</strong> — دوّار أو نقاط أو أشرطة أو نبض أو حلقتان أو تموّج. كل نمط يتحرك في قائمة الاختيار، وستة إعدادات جاهزة تضبط الخيارات عنك.
+2. <strong>حدد الحجم واللون</strong> — الحجم من 20 إلى 120 بكسل ولون رئيسي واحد. وللدوّار أيضًا لون مسار للجزء غير الممتلئ من الحلقة.
+3. <strong>حدد سرعة الحركة</strong> — من 0.3 إلى 3 ثوانٍ للدورة. الأسرع يوحي بالعجلة، والأبطأ يقول «عمل في الخلفية، خذ وقتك».
+4. <strong>انسخ CSS وHTML</strong> — في CSS صنف مثل `.loader-spinner` وكتلة ‎@keyframes الخاصة به، وفي HTML العناصر المطابقة. لا حاجة إلى JS. ويمكنك أيضًا تنزيل صفحة تجريبية.
+
+## أمثلة
+
+<p><strong>الإدخال:</strong> <bdi lang="en" dir="ltr" translate="no">{"Spinner, 32px, color #6366f1, 1s"}</bdi></p>
+
+<p><strong>الناتج:</strong> <bdi lang="en" dir="ltr" translate="no">{"`.loader-spinner { width: 32px; height: 32px; border: 3px solid #e5e7eb; border-top-color: #6366f1; border-radius: 50%; animation: spinner-rotate 1s linear infinite; }` plus its @keyframes and a reduced-motion rule."}</bdi></p>
+
+---
+
+<p><strong>الإدخال:</strong> <bdi lang="en" dir="ltr" translate="no">{"Dots, 32px, color #3b82f6"}</bdi></p>
+
+<p><strong>الناتج:</strong> <bdi lang="en" dir="ltr" translate="no">{"Three 8px blue dots, 6px apart, that grow and shrink one after another, like a \"thinking\" indicator in a chat."}</bdi></p>
+
+---
+
+<p><strong>الإدخال:</strong> <bdi lang="en" dir="ltr" translate="no">{"Bars, 40px, color #ec4899"}</bdi></p>
+
+<p><strong>الناتج:</strong> <bdi lang="en" dir="ltr" translate="no">{"Four pink bars, each 5px wide and 40px high, stretching in turn like an audio equalizer."}</bdi></p>
+
+## الأسئلة الشائعة
+
+<details>
+<summary><strong>لماذا CSS بدل SVG أو GIF؟</strong></summary>
+
+مؤشرات CSS أصغر (بلا ملف)، وتبقى حادة بأي كثافة DPI، وتأخذ لونها من `currentColor` إذا وضعته مكان رمز hex. وSVG جيد أيضًا (ويدعم أشكالًا أعقد). أما GIF فأسوأ خيار (بكسلات وحجم ثابت ولون لا يتغير وملف أكبر).
+
+</details>
+
+<details>
+<summary><strong>هل تعمل دون JavaScript؟</strong></summary>
+
+نعم، هي حركات CSS خالصة. تبدأ لحظة وجود العنصر في الصفحة مهما كانت حالة JS.
+
+</details>
+
+<details>
+<summary><strong>كيف أُظهرها وأخفيها؟</strong></summary>
+
+أضف العنصر حين يبدأ التحميل واحذفه حين ينتهي. أو حدّث `aria-busy` على العنصر الأب وأخفِ المؤشر بـ `[aria-busy="false"] .loader-spinner \{ display: none \}`.
+
+</details>
+
+<details>
+<summary><strong>وماذا عن إتاحة الوصول؟</strong></summary>
+
+في HTML المنسوخ `role="status"` وكلمة مخفية بصريًا هي «Loading» لقارئات الشاشة. غيّرها إلى لغة صفحتك، مثل «جارٍ التحميل».
+
+</details>
+
+<details>
+<summary><strong>لماذا تتعارض keyframes مع مؤشر آخر؟</strong></summary>
+
+لأن حركتين تتشاركان اسم ‎@keyframes واحدًا. يسمّيها المنشئ باسم النمط، مثل `spinner-rotate` أو `dots-bounce`، فلا تتعارض الأنماط المختلفة. وإذا استخدمت نمطًا واحدًا بحجمين فغيّر اسم الصنف واسم الحركة في أحدهما.
+
+</details>
+
+<details>
+<summary><strong>هل يدعم تقليل الحركة؟</strong></summary>
+
+نعم. في CSS المنسوخ قاعدة `@media (prefers-reduced-motion: reduce)` تجعل المؤشر أبطأ خمس مرات. ولشكل لا يتحرك أبدًا ضع `animation: none` مكان المدة فيها.
+
+</details>
+
+## نصائح
+
+- ضع `currentColor` مكان رمز hex في CSS المنسوخ، فيتكيف صنف CSS واحد مع لون نص كل زر.
+- وفّق سرعة الحركة مع استعجال المهمة: 0.6 ثانية لإرسال من داخل زر، و1.2 ثانية لتحميل صفحة كاملة.
+- أعطِ حاوية المؤشر ارتفاع المحتوى الذي سيحل محله، فلا تقفز عناصر الصفحة.
+- أبقِ قاعدة `@media (prefers-reduced-motion: reduce)` في آخر CSS المنسوخ، فهي تبطئ المؤشر لمن يطلب حركة أقل.
+- لا تتجاوز 24 بكسل للمؤشر داخل زر، واترك الأحجام الكبيرة من 64 إلى 80 بكسل للصفحة الكاملة أو النافذة الكاملة.
+
+## جرّبها الآن
+
+افتح «منشئ مؤشرات التحميل بـ CSS» على <strong>[https://ztools.zaions.com/ar/css-loader-generator](https://ztools.zaions.com/ar/css-loader-generator)</strong> لاستخدام الأداة.
+
+[فتح الأداة ↗](https://ztools.zaions.com/ar/css-loader-generator)
+
+---
+
+<small>آخر تحديث: 2026-12-27 · الكاتب: فريق ZTools · [تعديل هذه الصفحة على GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/ar/docusaurus-plugin-content-docs/current/tools/generator/css-loader-generator.mdx)</small>

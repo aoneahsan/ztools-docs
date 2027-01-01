@@ -1,0 +1,132 @@
+---
+id: yaml-validator
+title: "Validador de YAML — confira recuo e erros de sintaxe grátis"
+description: "Valide YAML: erros de sintaxe, problemas de recuo e chaves duplicadas. Aponta a linha e a coluna que quebram e mostra o YAML válido como JSON. Grátis."
+sidebar_label: "Validador de YAML"
+keywords:
+  - "yaml validator"
+  - "yaml lint"
+  - "check yaml syntax"
+  - "yaml syntax checker"
+  - "kubernetes yaml validator"
+  - "free yaml tool"
+  - "yaml indentation checker"
+last_update:
+  date: 2026-12-27
+  author: "Equipe do ZTools"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# Validador de YAML
+
+Um validador de YAML lê um documento YAML e informa os erros de sintaxe (recuo errado, tabulações usadas como recuo, chaves duplicadas, sequências flow malformadas, aspas sem fechar) com o número da linha, para você corrigi-los antes que ferramentas movidas a YAML, como Kubernetes, configurações de CI, especificações OpenAPI ou playbooks do Ansible, falhem por causa deles. O Validador de YAML do ZTools roda inteiramente no seu navegador com a biblioteca js-yaml, lê os valores pelas regras do YAML 1.1, aceita vários documentos separados por --- e mostra a entrada válida como JSON ou como YAML reformatado, para você conferir se ela significa o que queria.
+
+<ToolCTA href="https://ztools.zaions.com/yaml-validator" toolName="Validador de YAML" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"Por que o YAML é tão exigente com o recuo?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Ao contrário do JSON, que usa chaves, o YAML usa o recuo para indicar o aninhamento. Então um recuo diferente muda a estrutura diretamente. Alguns recuos errados são erros e aparecem aqui; outros são YAML válido com outro significado, e a prévia em JSON é o jeito de notá-los.\"}},{\"@type\":\"Question\",\"name\":\"Devo usar tabulações ou espaços?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Espaços. O YAML não permite tabulações no recuo, e este validador informa uma como erro. Dois espaços por nível é a convenção usual em configurações de Kubernetes e CI.\"}},{\"@type\":\"Question\",\"name\":\"O que significa \\\"mapping values are not allowed here\\\"?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"É a mensagem que muitos parsers de YAML dão quando um segundo :  aparece dentro de um valor, como em title: Notes: part 1. Ponha o valor entre aspas. Este validador informa o mesmo erro como \\\"Bad indentation of a mapping entry\\\". Dois-pontos sem espaço depois, como em url: http://example.com, não são problema.\"}},{\"@type\":\"Question\",\"name\":\"Como são tratadas as chaves duplicadas?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"A especificação do YAML diz que as chaves devem ser únicas, mas alguns parsers ficam com o último valor sem avisar. Este validador trata uma duplicata como erro e mostra a linha dela, porque quase sempre é um engano.\"}},{\"@type\":\"Question\",\"name\":\"Ele valida contra um schema (por exemplo, a API do Kubernetes)?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Não — esta ferramenta só confere a sintaxe do YAML. Para validar com schemas do Kubernetes, OpenAPI ou JSON Schema, use uma ferramenta dedicada que carregue a definição do schema em questão.\"}}]}"}</script>
+</head>
+
+## Casos de uso
+
+### Validar manifestos do Kubernetes antes do kubectl apply
+
+Um manifesto com o recuo quebrado é recusado pelo kubectl. Conferir aqui antes dá a linha a corrigir sem mexer no cluster. Os nomes dos campos não são verificados, só o YAML em si.
+
+### YAML de CI / GitHub Actions
+
+Os workflows do GitHub Actions são YAML; um único recuo errado pode impedir o workflow inteiro de rodar. Valide antes do commit e poupe uma execução com falha.
+
+### Escrever especificações OpenAPI / Swagger
+
+Especificações OpenAPI são YAMLs grandes e aninhados. O validador pega um recuo quebrado ou uma chave repetida, e a prévia em JSON mostra se cada bloco ficou sob o pai certo.
+
+### Docker Compose e playbooks do Ansible
+
+Um docker-compose.yml ou playbook pode ser YAML válido e ainda ter uma configuração aninhada no lugar errado. Olhe a prévia em JSON: as chaves \{ \} mostram exatamente a que serviço ou tarefa cada configuração pertence.
+
+## Como funciona
+
+1. <strong>Cole seu YAML</strong> — A verificação roda enquanto você digita. Vários documentos de uma vez não são problema quando --- os separa.
+2. <strong>O parser lê o documento</strong> — Ele segue os níveis de recuo, listas e mapeamentos, âncoras e aliases, e aspas. Para no primeiro erro, então corrija esse e o próximo aparece.
+3. <strong>Leia o erro</strong> — Você recebe o motivo, a linha, a coluna e um trecho do texto em volta. Alguns comuns são "Bad indentation of a mapping entry", "Duplicated mapping key" e "Tab characters must not be used in indentation".
+4. <strong>Veja como JSON ou YAML limpo</strong> — Quando estiver válido, alterne entre Prévia em JSON e YAML formatado, escolha o recuo, ordene as chaves de A a Z, se quiser, e copie ou baixe. YAML formatado deixa os comentários de fora e escreve as âncoras por extenso.
+
+## Exemplos
+
+<strong>Entrada:</strong>
+
+<pre className="typedSample" lang="en" dir="ltr" translate="no">{"name: x\n age: 5"}</pre>
+
+<p><strong>Saída:</strong> <bdi lang="en" dir="ltr" translate="no">{"Bad indentation of a mapping entry. Line 2, column 5."}</bdi></p>
+
+---
+
+<strong>Entrada:</strong>
+
+<pre className="typedSample" lang="en" dir="ltr" translate="no">{"items:\n  - a\n - b"}</pre>
+
+<p><strong>Saída:</strong> <bdi lang="en" dir="ltr" translate="no">{"Bad indentation of a mapping entry. Line 3, column 2: the second item does not line up with the first."}</bdi></p>
+
+---
+
+<strong>Entrada:</strong>
+
+<pre className="typedSample" lang="en" dir="ltr" translate="no">{"a: 1\na: 2"}</pre>
+
+<p><strong>Saída:</strong> <bdi lang="en" dir="ltr" translate="no">{"Duplicated mapping key. Line 2, column 1."}</bdi></p>
+
+## Perguntas frequentes
+
+<details>
+<summary><strong>Por que o YAML é tão exigente com o recuo?</strong></summary>
+
+Ao contrário do JSON, que usa chaves, o YAML usa o recuo para indicar o aninhamento. Então um recuo diferente muda a estrutura diretamente. Alguns recuos errados são erros e aparecem aqui; outros são YAML válido com outro significado, e a prévia em JSON é o jeito de notá-los.
+
+</details>
+
+<details>
+<summary><strong>Devo usar tabulações ou espaços?</strong></summary>
+
+Espaços. O YAML não permite tabulações no recuo, e este validador informa uma como erro. Dois espaços por nível é a convenção usual em configurações de Kubernetes e CI.
+
+</details>
+
+<details>
+<summary><strong>O que significa "mapping values are not allowed here"?</strong></summary>
+
+É a mensagem que muitos parsers de YAML dão quando um segundo `: ` aparece dentro de um valor, como em `title: Notes: part 1`. Ponha o valor entre aspas. Este validador informa o mesmo erro como "Bad indentation of a mapping entry". Dois-pontos sem espaço depois, como em `url: http://example.com`, não são problema.
+
+</details>
+
+<details>
+<summary><strong>Como são tratadas as chaves duplicadas?</strong></summary>
+
+A especificação do YAML diz que as chaves devem ser únicas, mas alguns parsers ficam com o último valor sem avisar. Este validador trata uma duplicata como erro e mostra a linha dela, porque quase sempre é um engano.
+
+</details>
+
+<details>
+<summary><strong>Ele valida contra um schema (por exemplo, a API do Kubernetes)?</strong></summary>
+
+Não — esta ferramenta só confere a sintaxe do YAML. Para validar com schemas do Kubernetes, OpenAPI ou JSON Schema, use uma ferramenta dedicada que carregue a definição do schema em questão.
+
+</details>
+
+## Dicas
+
+- Configure seu editor para mostrar espaços e tabulações; sem isso, muitos erros de YAML são invisíveis.
+- Ponha entre aspas qualquer valor que contenha dois-pontos seguidos de espaço, um espaço seguido de # ou que comece com um caractere especial (- ? : @ % e assim por diante).
+- Em textos de várias linhas, use os operadores | (literal) ou &gt; (dobrado) em vez de brigar com o escape das aspas.
+- Confira os números na prévia em JSON: pelas regras do YAML 1.1, 010 vira 8 e 1:30 vira 90. Ponha-os entre aspas se quiser o texto. As palavras yes, no, on e off continuam palavras aqui, mas alguns parsers mais antigos as leem como true ou false, então ponha aspas nelas também.
+
+## Testar agora
+
+Abra Validador de YAML em <strong>[https://ztools.zaions.com/pt-BR/yaml-validator](https://ztools.zaions.com/pt-BR/yaml-validator)</strong> para usar a ferramenta.
+
+[Abrir a ferramenta ↗](https://ztools.zaions.com/pt-BR/yaml-validator)
+
+---
+
+<small>Última atualização: 2026-12-27 · Autoria: Equipe do ZTools · [Editar esta página no GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/pt-BR/docusaurus-plugin-content-docs/current/tools/data/yaml-validator.mdx)</small>

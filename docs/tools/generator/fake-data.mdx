@@ -12,15 +12,15 @@ keywords:
   - "csv mock data"
   - "faker"
 last_update:
-  date: 2026-05-05
-  author: The ZTools team
+  date: 2026-12-27
+  author: "The ZTools team"
 ---
 
 import ToolCTA from '@site/src/components/ToolCTA';
 
 # Fake Data Generator
 
-A fake data generator produces realistic-but-synthetic records — names, emails, phones, postal addresses, companies, dates of birth, IBANs, IPs, user agents — for seeding development databases, testing forms, building demos, and stress-testing applications without using real personal data and risking GDPR / HIPAA exposure. The ZTools Fake Data Generator builds custom record schemas (pick the columns you want), supports localized variants (US, UK, DE, FR, JP, IN names and addresses), can emit 100,000+ rows, and exports as JSON, CSV, SQL INSERT statements, or TypeScript fixtures — all without sending the configuration to any server.
+A fake data generator produces realistic-but-synthetic records — names, emails, phones, postal addresses, companies, dates of birth, products, transactions — for seeding development databases, testing forms, building demos, and stress-testing applications without using real personal data and risking GDPR / HIPAA exposure. The ZTools Fake Data Generator makes five kinds of record (person, user account, product, company, transaction), up to 100 at a time, and writes them as JSON, CSV or SQL INSERT statements. Give it a seed number and you get the same dataset again. It all happens in your browser, with nothing sent to a server.
 
 <ToolCTA href="https://ztools.zaions.com/dummy-data" toolName="Fake Data Generator" kind="browser" />
 
@@ -28,11 +28,11 @@ A fake data generator produces realistic-but-synthetic records — names, emails
 
 ### Seeding a dev database
 
-Empty schema + 5,000 realistic-looking customers, orders, and addresses. Emit SQL INSERT statements; pipe into psql / mysql.
+An empty table needs rows to look at. Pick Person, set the count to 100, choose SQL, type your table name and run the INSERT statements in psql or mysql.
 
 ### Form QA and demos
 
-Manual testers need plausible inputs. Generate 50 rows once and reuse across regression sweeps; emails fit RFC, postcodes fit the chosen country.
+Manual testers need plausible inputs. Generate 50 rows once and reuse them across regression sweeps. Phones and ZIP codes follow US patterns, so add a few foreign ones by hand.
 
 ### Frontend mock data
 
@@ -44,91 +44,90 @@ Public demo of an internal CRM cannot use real customer names. Replace the real 
 
 ## How it works
 
-1. **Pick the columns** — Add fields: first_name, last_name, email, phone, address, city, country, dob, company, iban, ip, etc. 60+ field types.
-2. **Configure each field** — Locale (en-US, en-GB, de-DE, fr-FR, ja-JP, ...), nullability, unique constraint, custom regex.
-3. **Set the row count** — 1–100,000 rows. Larger generates in chunks to keep the browser responsive.
-4. **Pick the output format** — JSON, CSV, SQL INSERT (with table name), TypeScript fixture, NDJSON.
-5. **Generate and download** — Generation is in-browser; nothing uploads. Streamed download for big batches.
+1. <strong>Pick the data type</strong> — Person, User account, Product, Company or Transaction. Each has a fixed set of fields, listed under the button: Person has ID, first and last name, email, phone, avatar link, birth date and address.
+2. <strong>Set how many</strong> — 1 to 100 records. New records appear as soon as you change the type or the count.
+3. <strong>Fix a seed if you want repeats</strong> — Under Advanced settings, type a number such as 42. The same seed, type and count always give the same records, dates included.
+4. <strong>Pick the output format</strong> — JSON (pretty or one line), CSV, or SQL INSERT with your own table name. Switching format keeps the same records.
+5. <strong>Copy or download</strong> — Copy the output, or save it as a .json, .csv or .sql file. Nothing is uploaded.
 
 ## Examples
 
-**Input:** Schema: first_name, last_name, email; locale en-US; 3 rows; CSV
+<strong>Input:</strong> Product, 1 record, CSV, seed 42
 
-**Output:** first_name,last_name,email
-John,Smith,john.smith@example.com
-Mary,Johnson,mary.johnson@example.com
-David,Brown,david.brown@example.com
+<strong>Output:</strong>
 
----
-
-**Input:** 5,000 rows; SQL INSERT for users(email, country, signup_date)
-
-**Output:** INSERT INTO users (email, country, signup_date) VALUES (...) — 5,000 rows
+<pre className="typedSample">{"id,name,description,price,category,material,color,inStock,rating,reviews\n5fb9220d-9b0f-4d32-a248-6492457c3890,Ergonomic Aluminum Towels,\"Paucek, Kunze and Gerlach's most advanced Pizza technology increases miserly capabilities\",547.11,Outdoors,Wooden,turquoise,false,4.7,88"}</pre>
 
 ---
 
-**Input:** JSON, 10 rows of \{id (uuid), createdAt (iso), price (decimal 0–1000)\}
+<strong>Input:</strong> Transaction, 100 records, SQL, table seed_payments
 
-**Output:** Pretty-printed JSON array of 10 objects
+<strong>Output:</strong> INSERT INTO seed_payments (id, amount, currency, transactionType, account, date, description, status) VALUES (...); — 100 statements, one per line
+
+---
+
+<strong>Input:</strong> User account, 10 records, JSON
+
+<strong>Output:</strong> A pretty-printed JSON array of 10 objects with username, email, password, last login, bio, job title and more
 
 ## Frequently asked questions
 
 <details>
-<summary>**Is the data really fake?**</summary>
+<summary><strong>Is the data really fake?</strong></summary>
 
-Names and addresses come from public dictionaries. Emails are synthesised from name pairs. No record corresponds to a real person.
-
-</details>
-
-<details>
-<summary>**Can it match my country's phone format?**</summary>
-
-Yes — pick the locale; phone format follows that country's pattern (e.g., +44 ... for UK, +91 ... for India).
+The open-source Faker library picks names, streets and cities at random from its word lists. Emails end in example.com, example.net or example.org, which are reserved for samples, so none of them reaches a real person. A phone number can still match a real one by chance, so never call or text them.
 
 </details>
 
 <details>
-<summary>**Will emails collide?**</summary>
+<summary><strong>Can it match my country's phone format?</strong></summary>
 
-For &lt; 1000 rows, collisions are rare. For larger batches, enable "ensure unique email" and the generator appends a numeric suffix when needed.
-
-</details>
-
-<details>
-<summary>**Does it emit valid IBANs / credit cards?**</summary>
-
-Yes — IBANs and credit-card numbers pass checksum validation but are *test-only*; do not use them for real transactions.
+No. Phones, states and ZIP codes follow US patterns, while the country field is a random country. For another country, edit those columns after you export.
 
 </details>
 
 <details>
-<summary>**Can I save my schema as a preset?**</summary>
+<summary><strong>Will emails collide?</strong></summary>
 
-Yes — export the schema as JSON, save it in your repo, and import next time to regenerate identical mock data.
+With at most 100 records, hardly ever, though nothing checks for it. Every record also has its own UUID, so use that as the key.
 
 </details>
 
 <details>
-<summary>**Is GDPR / HIPAA-safe?**</summary>
+<summary><strong>Does it make IBANs or credit card numbers?</strong></summary>
 
-Yes — synthetic data has no link to real people. But verify that any sample you ship in screenshots or demos truly came from this tool, not from a real export.
+Not here. Transactions carry a random account number and a currency code. For the others, use the Fake IBAN Generator and the Credit Card Test Number Generator.
+
+</details>
+
+<details>
+<summary><strong>Can I get the same data again?</strong></summary>
+
+Yes. Set a seed under Advanced settings and note it down with the type and the count; typing the same three gives the same records, on any computer.
+
+</details>
+
+<details>
+<summary><strong>Is GDPR / HIPAA-safe?</strong></summary>
+
+Yes — the records are invented, not taken from anyone's data. But verify that any sample you ship in screenshots or demos truly came from this tool, not from a real export.
 
 </details>
 
 ## Tips
 
-- Save the schema in your repo so any developer can regenerate the same mock dataset.
+- Write the seed, type and count in your repo so any developer can make the same dataset.
 - For SQL inserts, name your test table consistently (e.g. seed_users) so it is easy to drop later.
 - For UI demos, JSON is the easiest format to import into React fixture files.
-- Use locale-correct phone and address formats — generic mock data hides validation bugs that bite later.
-- When demoing, pin the seed so screenshots remain identical run-to-run.
+- Add a few awkward rows by hand (an accented name, a foreign postcode, a very long street): tidy US-style data hides validation bugs.
+- When demoing, set a seed so screenshots remain identical run-to-run.
 
 ## Try it now
 
-Open Fake Data Generator at **[https://ztools.zaions.com/dummy-data](https://ztools.zaions.com/dummy-data)** to use the tool.
+Open Fake Data Generator at <strong>[https://ztools.zaions.com/dummy-data](https://ztools.zaions.com/dummy-data)</strong> to use the tool.
 
 [Open the tool ↗](https://ztools.zaions.com/dummy-data)
 
 ---
 
-*Last updated: 2026-05-05 · Author: The ZTools team · [Edit this page on GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/docs/tools/generator/fake-data.mdx)*
+<small>Last updated: 2026-12-27 · Author: The ZTools team · [Edit this page on GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/docs/tools/generator/fake-data.mdx)</small>

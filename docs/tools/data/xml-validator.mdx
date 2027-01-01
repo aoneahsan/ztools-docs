@@ -1,7 +1,7 @@
 ---
 id: xml-validator
 title: "XML Validator — Check Well-Formedness & Syntax Errors (Free)"
-description: "Validate XML for well-formedness, mismatched tags, unescaped characters, and DTD compliance. Errors are reported inline with the line where each one starts."
+description: "Check XML for well-formedness: mismatched tags, unescaped characters, unquoted attributes. The first error is shown with the line and column where it occurs."
 sidebar_label: "XML Validator"
 keywords:
   - "xml validator"
@@ -11,15 +11,15 @@ keywords:
   - "xml syntax error"
   - "free xml validator"
 last_update:
-  date: 2026-05-05
-  author: The ZTools team
+  date: 2026-12-26
+  author: "The ZTools team"
 ---
 
 import ToolCTA from '@site/src/components/ToolCTA';
 
 # XML Validator
 
-An XML validator checks whether a document conforms to XML well-formedness rules — every tag closes, attributes are quoted, names are valid, special characters are escaped — and reports each violation with line and column numbers so authors can fix issues before downstream parsers reject them. The ZTools XML Validator runs entirely in your browser, validates against the W3C XML 1.0 specification, supports inline DTD declarations for slightly stricter checks, surfaces every error rather than stopping at the first one, and offers a quick-fix suggestion (with a confidence note) for common mistakes like missing closing tags or unescaped ampersands.
+An XML validator checks whether a document conforms to XML well-formedness rules (every tag closes, attributes are quoted, names are valid, special characters are escaped) so authors can fix a mistake before a downstream parser rejects the file. The ZTools XML Validator runs entirely in your browser and uses the browser's own XML parser. It says Valid or Invalid as you type, gives the line and column of the first error, and for a good document counts the elements, the attributes and the depth.
 
 <ToolCTA href="https://ztools.zaions.com/xml-formatter" toolName="XML Validator" kind="browser" />
 
@@ -27,96 +27,96 @@ An XML validator checks whether a document conforms to XML well-formedness rules
 
 ### Pre-flight checks before submitting XML to a strict API
 
-Banking, government, and EDI APIs reject malformed XML outright. Validate locally first; one bad escape character could cost a re-submission cycle of hours or days.
+Many banking, government, and EDI systems reject malformed XML outright. Check it here first; one bad escape character could cost you a whole re-submission.
 
 ### Debugging "premature end of file" parser errors
 
-A parser stops mid-document. The validator pinpoints the exact missing closing tag or stray character causing the parse failure.
+A parser stops mid-document. The validator shows the line and column where parsing failed, which leads you to the missing closing tag or stray character.
 
 ### Verifying handwritten configuration files
 
 Spring, Maven, and old-style XML configs are easy to type wrong. The validator catches silly mistakes before you waste time on misleading runtime errors.
 
-### CI gate for XML-based content
+### Reviewing hand-edited XML data files
 
-A team manually edits XML data files. Run the validator output through a script; reject pull requests with malformed XML before merging.
+A team edits XML data files by hand. Paste a changed file here before you approve it, and a broken tag is caught in review instead of after the merge.
 
 ## How it works
 
-1. **Paste your XML** — Any size. The validator reads the entire document and produces a complete list of issues, not just the first one.
-2. **Choose the validation level** — "Well-formed" (default): structure rules. "Well-formed + DTD": also checks declarations against an inline DTD if present.
-3. **Validator scans the document** — Tracks open/closed tags, attribute syntax, allowed characters, character escaping, processing instructions, comments, and CDATA sections.
-4. **Read the issue list** — Each issue: line, column, severity (error/warning), message, and a snippet of the offending text. Click any issue to jump to its location in the source.
-5. **Apply quick fixes** — For common issues, the validator suggests a fix you can preview and apply. Confidence is shown — auto-applying ambiguous fixes is up to you.
+1. <strong>Paste your XML</strong> — The check runs while you type or paste; there is no button to press. "Load sample" gives you a valid document to compare with.
+2. <strong>The browser's XML parser reads it</strong> — It tests well-formedness only. A DOCTYPE may be present, but the document is not checked against its DTD.
+3. <strong>Validator scans the document</strong> — Open and closed tags, attribute syntax, allowed characters, character escaping, processing instructions, comments, and CDATA sections all have to follow the XML rules.
+4. <strong>Read the verdict</strong> — A valid document shows "Well-formed XML" and its element, attribute and depth counts. An invalid one shows the reason with its line and column.
+5. <strong>Fix it and look again</strong> — The parser stops at the first error, so correct that one and the next appears, until the badge says Valid. Then copy or download the tidied document if you want it.
 
 ## Examples
 
-**Input:** &lt;root&gt;&lt;a&gt;&lt;/b&gt;&lt;/root&gt;
+<strong>Input:</strong> &lt;root&gt;&lt;a&gt;&lt;/b&gt;&lt;/root&gt;
 
-**Output:** ERROR line 1: closing tag &lt;/b&gt; does not match opening &lt;a&gt;.
-
----
-
-**Input:** &lt;r attr="value with " inside"&gt;x&lt;/r&gt;
-
-**Output:** ERROR line 1 col 21: unescaped quote in attribute. Use &quot; or surround with single quotes.
+<strong>Output:</strong> Invalid, line 1: the closing tag &lt;/b&gt; does not match the open &lt;a&gt;.
 
 ---
 
-**Input:** &lt;note&gt;Tom & Jerry&lt;/note&gt;
+<strong>Input:</strong> &lt;r attr="value with " inside"&gt;x&lt;/r&gt;
 
-**Output:** ERROR line 1: unescaped ampersand. Use &amp; instead.
+<strong>Output:</strong> Invalid, line 1: the second quote ends the value, so the word after it cannot be read as an attribute. Use &quot; or put single quotes around the value.
+
+---
+
+<strong>Input:</strong> &lt;note&gt;Tom & Jerry&lt;/note&gt;
+
+<strong>Output:</strong> Invalid, line 1: a bare & starts an entity name. Write &amp; instead.
 
 ## Frequently asked questions
 
 <details>
-<summary>**What does "well-formed" mean in XML?**</summary>
+<summary><strong>What does "well-formed" mean in XML?</strong></summary>
 
 A well-formed XML document satisfies the structural rules: a single root element, all tags closed and properly nested, attributes always quoted, special characters escaped, and a valid character set. Well-formedness is the bare minimum; schema validation (DTD/XSD) is a stricter additional check.
 
 </details>
 
 <details>
-<summary>**How is well-formed different from valid?**</summary>
+<summary><strong>How is well-formed different from valid?</strong></summary>
 
 "Well-formed" = follows XML syntax. "Valid" = also conforms to a specific schema (DTD or XSD) that defines required elements, attributes, and types. A well-formed document can still be invalid against a schema.
 
 </details>
 
 <details>
-<summary>**What are the most common XML errors?**</summary>
+<summary><strong>What are the most common XML errors?</strong></summary>
 
 1) Unescaped ampersand (& must be &amp;). 2) Mismatched closing tags. 3) Missing root element (XML requires exactly one). 4) Unquoted attributes. 5) Invalid characters in element names (must start with letter or _, no spaces).
 
 </details>
 
 <details>
-<summary>**Does it support XML Schema (XSD) validation?**</summary>
+<summary><strong>Does it support XML Schema (XSD) validation?</strong></summary>
 
 Not in this lightweight tool — XSD validation requires the schema file and is a heavier operation. For full XSD validation, use a server-side validator like xmllint or a dedicated XML editor.
 
 </details>
 
 <details>
-<summary>**Will it autocorrect errors for me?**</summary>
+<summary><strong>Will it autocorrect errors for me?</strong></summary>
 
-It suggests fixes for common issues with a confidence rating, but applying them is one-click manual. Auto-applying ambiguous fixes (especially in production XML) can introduce subtle bugs.
+No. It tells you what is wrong and where, and you make the change in the input box. The check runs again by itself after each edit.
 
 </details>
 
 ## Tips
 
-- Always validate before sending to a third-party API — vendor parsers are stricter than your dev environment usually is.
+- Validate before sending to a third-party API; a rejected file costs more time than a paste here.
 - For XML containing user-generated content, write a wrapper that auto-escapes & &lt; &gt; " — manual escaping is error-prone.
-- Run a validator on every commit that touches XML data files — regressions are easy to introduce and miss.
+- When an error points at a line that looks fine, check the lines above it: a tag left open earlier is often only noticed at the next closing tag.
 - For schema validation, prefer XSD over DTD — XSD is more expressive and is the modern standard.
 
 ## Try it now
 
-Open XML Validator at **[https://ztools.zaions.com/xml-formatter](https://ztools.zaions.com/xml-formatter)** to use the tool.
+Open XML Validator at <strong>[https://ztools.zaions.com/xml-formatter](https://ztools.zaions.com/xml-formatter)</strong> to use the tool.
 
 [Open the tool ↗](https://ztools.zaions.com/xml-formatter)
 
 ---
 
-*Last updated: 2026-05-05 · Author: The ZTools team · [Edit this page on GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/docs/tools/data/xml-validator.mdx)*
+<small>Last updated: 2026-12-26 · Author: The ZTools team · [Edit this page on GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/docs/tools/data/xml-validator.mdx)</small>

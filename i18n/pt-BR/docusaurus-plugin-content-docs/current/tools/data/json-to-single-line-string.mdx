@@ -1,0 +1,132 @@
+---
+id: json-to-single-line-string
+title: "JSON para texto de uma linha — stringify e escape, grátis"
+description: "Transforme um JSON de várias linhas em um só texto com escape para código, variáveis de ambiente ou configuração, entre aspas ou crases. Ou decodifique de volta para JSON."
+sidebar_label: "JSON para texto de uma linha"
+keywords:
+  - "json to single line"
+  - "json stringify online"
+  - "minify json one line"
+  - "json escape string"
+  - "json to env var"
+last_update:
+  date: 2026-12-26
+  author: "Equipe do ZTools"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# JSON para texto de uma linha
+
+Converter um JSON em texto de uma linha tira as quebras de linha e faz o escape das aspas, então o resultado cabe em uma string de JavaScript, em um valor de configuração ou em um campo de outro documento JSON. A ferramenta JSON para texto de uma linha do ZTools verifica o JSON, minifica, coloca entre as aspas que você escolher (duplas, simples ou crase) e faz escape só do que essas aspas exigem. Ela também faz o caminho inverso: cole um texto com escape e receba de volta um JSON legível.
+
+<ToolCTA href="https://ztools.zaions.com/json-to-single-line-string" toolName="JSON para texto de uma linha" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"Qual é a diferença para um minificador de JSON?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"O minificador tira o espaço em branco e para aí. Esta ferramenta também faz o escape e põe as aspas, para o resultado caber dentro de outro código ou de outro documento JSON. Se basta um JSON simples em uma linha, use o Minificador de JSON.\"}},{\"@type\":\"Question\",\"name\":\"A ordem das chaves é mantida?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Sim, com uma exceção: chaves que são números inteiros, como \\\"10\\\" e \\\"2\\\", passam para o começo em ordem crescente, porque os objetos do JavaScript funcionam assim.\"}},{\"@type\":\"Question\",\"name\":\"E os caracteres Unicode?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Por padrão, ficam como estão. Ative “Escapar caracteres não ASCII” se o sistema de destino estraga acentos ou emojis; aí o é vira \\\\u00e9.\"}},{\"@type\":\"Question\",\"name\":\"Ele aguenta um JSON de 10 MB?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Não há limite definido. Quem trabalha é o seu dispositivo, então vários megabytes podem deixar as caixas de texto lentas.\"}},{\"@type\":\"Question\",\"name\":\"A saída ainda é JSON válido?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Com aspas duplas, sim: é uma string JSON. Leia uma vez para obter o texto do seu JSON e outra para obter os dados. As versões com aspas simples e com crase são JavaScript, não JSON.\"}},{\"@type\":\"Question\",\"name\":\"Ele tira comentários?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"JSON estrito não tem comentários, então uma entrada com eles dá erro de leitura. Se precisar, passe antes por um pré-processador que entenda JSON5.\"}}]}"}</script>
+</head>
+
+## Casos de uso
+
+### Incluir JSON em um arquivo .env
+
+Apps no modelo twelve-factor guardam a configuração em variáveis de ambiente. Uma configuração JSON de várias linhas precisa caber em uma só, e as aspas em geral precisam de escape para o shell.
+
+### Montar um comando curl
+
+Escolha aspas simples e cole o resultado depois de curl -d. O comando fica em uma linha, mais fácil de copiar e compartilhar. Se os dados tiverem um apóstrofo ou uma barra invertida, salve o JSON em um arquivo e use -d @file.json.
+
+### JSON em um valor de YAML
+
+Uma linha entre aspas é mais simples que um bloco de várias linhas: config: '\{...\}'. Se o JSON tiver um apóstrofo, escreva-o duas vezes, porque o YAML não entende \\' dentro de aspas simples.
+
+### Colar em uma coluna TEXT do SQL
+
+Ao guardar JSON em uma coluna TEXT/VARCHAR, uma linha só combina melhor com clientes SQL que mostram um registro por linha.
+
+## Como funciona
+
+1. <strong>Cole o JSON formatado</strong> — A ferramenta verifica com JSON.parse e depois tira os espaços e as quebras de linha que estão fora das strings.
+2. <strong>Escolha a direção</strong> — “JSON → texto” cria um texto com escape. “texto → JSON” transforma esse texto de volta em JSON legível.
+3. <strong>Escolha o estilo das aspas</strong> — Duplas funcionam em JSON e na maioria das linguagens. Simples dão um resultado mais curto, porque as aspas duplas de dentro não precisam de escape. Crase é para templates de JavaScript. Desative “Colocar a saída entre aspas” para ficar só com o conteúdo.
+4. <strong>Copiar resultado</strong> — Um clique copia. A saída é o texto completo, pronto para colar em um .env, no curl ou no código.
+
+## Exemplos
+
+<strong>Entrada:</strong>
+
+<pre className="typedSample" lang="en" dir="ltr" translate="no">{"{\n  \"name\": \"Alice\",\n  \"tags\": [\"a\", \"b\"]\n}"}</pre>
+
+<p><strong>Saída:</strong> <bdi lang="en" dir="ltr" translate="no">{"With single quotes: '{\"name\":\"Alice\",\"tags\":[\"a\",\"b\"]}'"}</bdi></p>
+
+---
+
+<p><strong>Entrada:</strong> <bdi lang="en" dir="ltr" translate="no">{"Same input, double quotes"}</bdi></p>
+
+<p><strong>Saída:</strong> <bdi lang="en" dir="ltr" translate="no">{"\"{\\\"name\\\":\\\"Alice\\\",\\\"tags\\\":[\\\"a\\\",\\\"b\\\"]}\" — fits inside a JS string literal or a JSON string field."}</bdi></p>
+
+---
+
+<p><strong>Entrada:</strong> <bdi lang="en" dir="ltr" translate="no">{"For curl: --data \"{...}\""}</bdi></p>
+
+<p><strong>Saída:</strong> <bdi lang="en" dir="ltr" translate="no">{"curl -X POST -d '{\"name\":\"Alice\",\"tags\":[\"a\",\"b\"]}' https://api.example.com — single quotes survive the shell unescaped."}</bdi></p>
+
+## Perguntas frequentes
+
+<details>
+<summary><strong>Qual é a diferença para um minificador de JSON?</strong></summary>
+
+O minificador tira o espaço em branco e para aí. Esta ferramenta também faz o escape e põe as aspas, para o resultado caber dentro de outro código ou de outro documento JSON. Se basta um JSON simples em uma linha, use o Minificador de JSON.
+
+</details>
+
+<details>
+<summary><strong>A ordem das chaves é mantida?</strong></summary>
+
+Sim, com uma exceção: chaves que são números inteiros, como "10" e "2", passam para o começo em ordem crescente, porque os objetos do JavaScript funcionam assim.
+
+</details>
+
+<details>
+<summary><strong>E os caracteres Unicode?</strong></summary>
+
+Por padrão, ficam como estão. Ative “Escapar caracteres não ASCII” se o sistema de destino estraga acentos ou emojis; aí o é vira \\u00e9.
+
+</details>
+
+<details>
+<summary><strong>Ele aguenta um JSON de 10 MB?</strong></summary>
+
+Não há limite definido. Quem trabalha é o seu dispositivo, então vários megabytes podem deixar as caixas de texto lentas.
+
+</details>
+
+<details>
+<summary><strong>A saída ainda é JSON válido?</strong></summary>
+
+Com aspas duplas, sim: é uma string JSON. Leia uma vez para obter o texto do seu JSON e outra para obter os dados. As versões com aspas simples e com crase são JavaScript, não JSON.
+
+</details>
+
+<details>
+<summary><strong>Ele tira comentários?</strong></summary>
+
+JSON estrito não tem comentários, então uma entrada com eles dá erro de leitura. Se precisar, passe antes por um pré-processador que entenda JSON5.
+
+</details>
+
+## Dicas
+
+- Em variáveis de ambiente, prefira codificar em Base64 um JSON muito grande: fica ilegível, mas sem problema de escape.
+- Em um comando de shell, as aspas simples (') são melhores que as duplas ("), porque o shell não interpreta nada dentro delas.
+- No Postman, cole o JSON como está no corpo em modo raw. Uma linha só é necessária em variáveis de ambiente, argumentos de linha de comando e strings no código.
+
+## Testar agora
+
+Abra JSON para texto de uma linha em <strong>[https://ztools.zaions.com/pt-BR/json-to-single-line-string](https://ztools.zaions.com/pt-BR/json-to-single-line-string)</strong> para usar a ferramenta.
+
+[Abrir a ferramenta ↗](https://ztools.zaions.com/pt-BR/json-to-single-line-string)
+
+---
+
+<small>Última atualização: 2026-12-26 · Autoria: Equipe do ZTools · [Editar esta página no GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/pt-BR/docusaurus-plugin-content-docs/current/tools/data/json-to-single-line-string.mdx)</small>

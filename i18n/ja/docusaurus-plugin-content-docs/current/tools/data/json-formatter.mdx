@@ -1,0 +1,132 @@
+---
+id: json-formatter
+title: "JSON フォーマッターと検証 — 整形、圧縮、構文チェック"
+description: "JSON を貼り付けると、その場で整形、検証、圧縮ができます。構文エラーの行と列を、入力しながら確認できます。キーの並べ替えにも対応。"
+sidebar_label: "JSON フォーマッター"
+keywords:
+  - "json formatter"
+  - "json validator"
+  - "json beautifier"
+  - "json pretty printer"
+  - "json minifier"
+  - "json lint"
+  - "json parser online"
+  - "format json online"
+  - "json syntax checker"
+last_update:
+  date: 2026-12-26
+  author: "ZTools チーム"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# JSON フォーマッター
+
+JSON フォーマッターは、JSON のテキストを解析し、そろった字下げで書き直します。必要ならキーを並べ替え、入力が正しくなければ構文エラーを報告します。ZTools の JSON フォーマッターは、ブラウザー標準の `JSON.parse` でテキストを確認し、`JSON.stringify` で書き直します。結果は入力に合わせて更新されます。検証の基準は厳密な JSON 仕様（RFC 8259）で、末尾のカンマ、コメント、JS 風の引用符なしのキーは認めません。構文エラーは行番号と列番号で示すので、元のテキストをすぐに直せます。API のデバッグ、ログの分析、設定ファイルの整理、Postman や curl で送るペイロードの準備に役立ちます。
+
+<ToolCTA href="https://ztools.zaions.com/json-formatter" toolName="JSON フォーマッター" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"JSON と JSON5 の違いは何ですか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"JSON5 では、末尾のカンマ、コメント、引用符なしのキー、一重引用符が使えます。このフォーマッターは厳密な RFC 8259 の JSON を検証するので、これらを使った JSON5 の入力は、直すべき場所とともにエラーとして報告されます。\"}},{\"@type\":\"Question\",\"name\":\"とても大きな JSON ファイルも扱えますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"決まった上限はありませんが、編集するたびにテキスト全体を解析し直すので、ブラウザーとメモリの余力で決まります。プレビューには最初の 200,000 文字が表示されます。数百 MB 以上のログには、ブラウザーに貼り付けず、コマンドラインの jq を使ってください。\"}},{\"@type\":\"Question\",\"name\":\"JSON はどこかに送信されますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"いいえ。フォーマッターはすべて、ブラウザー内で動く JavaScript です。テキストは保存もアップロードもされません。入力しながら DevTools → Network を開いて確かめられます。個人情報を含む API レスポンスや社内の設定ファイルなど、慎重に扱うべきデータでは大切な点です。\"}},{\"@type\":\"Question\",\"name\":\"コメント付きの JSON（JSONC）は扱えますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"いいえ。厳密な JSON ではコメントが認められないため、// と /* */ は、行番号と、取り除くためのヒントを付けてエラーとして報告します。VS Code 形式の設定ファイルは、コメントを消してから貼り付けてください。\"}},{\"@type\":\"Question\",\"name\":\"キーを並べ替えた出力が、元と違って見えるのはなぜですか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"「キーを並べ替え」は、すべての階層でオブジェクトのキーをアルファベット順にします。中身が同じ 2 つのオブジェクトは、配列の順序も同じなら同一の出力になるので、差分を再現しやすくなりますが、元の順序は変わります。順序に意味がある場合（慣習的な順序のある OpenAPI 仕様など）は、「キーを並べ替え」をオフにしてください。\"}},{\"@type\":\"Question\",\"name\":\"エラーはどのように報告されますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"JSON.parse は最初の問題で止まり、その場所を伝えます。フォーマッターはそれを行と列に直し、問題の場所をキャレットで指した行を表示して、末尾のカンマ、コメント、一重引用符、閉じていない括弧にはヒントを付けます。最初のエラーを直すと、次のエラーがあれば表示されます。\"}}]}"}</script>
+</head>
+
+## 使いどころ
+
+### 「何かおかしい」API レスポンスのデバッグ
+
+ブラウザーの DevTools → Network → Response タブからレスポンスの本文をコピーし、ここに貼り付けます。入れ子のオブジェクトを整形し、カンマの抜けや末尾の余分なカンマを指摘して、構造をひと目で見せます。圧縮された 1 行の塊を DevTools でスクロールするより楽です。
+
+### 手で編集した設定ファイルを整える
+
+`package.json`、`tsconfig.json`、`.eslintrc.json` を手で編集すると、末尾に余分なカンマが残ったり、閉じ括弧が抜けたりしがちです。ファイルを貼り付けると、整った出力か、行と列、問題の行、その場所を指すキャレット付きのエラーが返ります。末尾のカンマ、コメント、一重引用符には、直し方のわかりやすいヒントも付きます。
+
+### 本番のペイロード用に JSON を圧縮する
+
+モードを「圧縮」に切り替えると、JSON に要らないスペースと改行をすべて取り除きます。出力の上のバッジにどれだけ小さくなったかが表示されるので、リクエストごとの節約量がわかります。
+
+### 2 つの JSON を構造で比べる
+
+JSON A を貼り付けて整形し、出力をコピーします。JSON B も同じようにします。整形した 2 つの出力を、テキストエディターか「差分の確認」で比べてください。整形の結果はいつも同じ形になるので、構造の違いがすぐに見つかります。キーを 1 つずつ目で追わなくても、中身が同じかどうかを確かめられます。
+
+## 仕組み
+
+1. <strong>入力欄に JSON を貼り付ける</strong>：ページを開くと、小さなサンプルが入っています。消して自分の JSON を貼り付けてください。編集するたびに出力が変わります。
+2. <strong>「整形」か「圧縮」を選ぶ</strong>：「整形」は、変更しない限りスペース 2 つで字下げします。「詳細設定」で、プロジェクトのリンターに合わせてスペース 4 つかタブに切り替えられます。
+3. <strong>状態のバッジを見る</strong>：入力は `JSON.parse` で確認します。解析できれば、バッジに有効と表示されます。できなければバッジに行と列が示され、入力欄の下に、問題の場所をキャレットで指した行が表示されます。
+4. <strong>出力をコピーまたはダウンロードする</strong>：結果は出力欄に表示され、コピーするか .json ファイルとして保存できます。とても長い出力は、画面では最初の 200,000 文字だけを表示しますが、「コピー」と「ダウンロード」にはいつも全体が含まれます。
+5. <strong>必要ならキーを並べ替える</strong>：「詳細設定」の「キーを並べ替え」は、すべての階層でオブジェクトのキーをアルファベット順に並べ、配列はそのままにします。差分を取る前に便利です。
+
+## 例
+
+<p><strong>入力：</strong> <bdi lang="en" dir="ltr" translate="no">{"{\"name\":\"Ahsan\",\"tools\":519,\"categories\":[\"text\",\"image\",\"data\"]}"}</bdi></p>
+
+<strong>出力：</strong>
+
+<pre className="typedSample" lang="en" dir="ltr" translate="no">{"{\n  \"name\": \"Ahsan\",\n  \"tools\": 519,\n  \"categories\": [\n    \"text\",\n    \"image\",\n    \"data\"\n  ]\n}"}</pre>
+
+---
+
+<p><strong>入力：</strong> <bdi lang="en" dir="ltr" translate="no">{"{ \"a\": 1, \"b\": 2, }"}</bdi></p>
+
+<p><strong>出力：</strong> <bdi lang="en" dir="ltr" translate="no">{"Invalid JSON: Expected double-quoted property name (line 1, column 19). JSON does not allow a trailing comma before \"}\". Remove the extra comma."}</bdi></p>
+
+## よくある質問
+
+<details>
+<summary><strong>JSON と JSON5 の違いは何ですか？</strong></summary>
+
+JSON5 では、末尾のカンマ、コメント、引用符なしのキー、一重引用符が使えます。このフォーマッターは厳密な RFC 8259 の JSON を検証するので、これらを使った JSON5 の入力は、直すべき場所とともにエラーとして報告されます。
+
+</details>
+
+<details>
+<summary><strong>とても大きな JSON ファイルも扱えますか？</strong></summary>
+
+決まった上限はありませんが、編集するたびにテキスト全体を解析し直すので、ブラウザーとメモリの余力で決まります。プレビューには最初の 200,000 文字が表示されます。数百 MB 以上のログには、ブラウザーに貼り付けず、コマンドラインの `jq` を使ってください。
+
+</details>
+
+<details>
+<summary><strong>JSON はどこかに送信されますか？</strong></summary>
+
+いいえ。フォーマッターはすべて、ブラウザー内で動く JavaScript です。テキストは保存もアップロードもされません。入力しながら DevTools → Network を開いて確かめられます。個人情報を含む API レスポンスや社内の設定ファイルなど、慎重に扱うべきデータでは大切な点です。
+
+</details>
+
+<details>
+<summary><strong>コメント付きの JSON（JSONC）は扱えますか？</strong></summary>
+
+いいえ。厳密な JSON ではコメントが認められないため、`//` と `/* */` は、行番号と、取り除くためのヒントを付けてエラーとして報告します。VS Code 形式の設定ファイルは、コメントを消してから貼り付けてください。
+
+</details>
+
+<details>
+<summary><strong>キーを並べ替えた出力が、元と違って見えるのはなぜですか？</strong></summary>
+
+「キーを並べ替え」は、すべての階層でオブジェクトのキーをアルファベット順にします。中身が同じ 2 つのオブジェクトは、配列の順序も同じなら同一の出力になるので、差分を再現しやすくなりますが、元の順序は変わります。順序に意味がある場合（慣習的な順序のある OpenAPI 仕様など）は、「キーを並べ替え」をオフにしてください。
+
+</details>
+
+<details>
+<summary><strong>エラーはどのように報告されますか？</strong></summary>
+
+JSON.parse は最初の問題で止まり、その場所を伝えます。フォーマッターはそれを行と列に直し、問題の場所をキャレットで指した行を表示して、末尾のカンマ、コメント、一重引用符、閉じていない括弧にはヒントを付けます。最初のエラーを直すと、次のエラーがあれば表示されます。
+
+</details>
+
+## ヒント
+
+- このページをブックマークしておきましょう（Ctrl+D / Cmd+D）。思った以上に出番があります。
+- コマンドラインでよく使うなら、`jq` をインストールして API レスポンスをパイプで渡しましょう：`curl ... | jq .`
+- API レスポンスをデバッグするときは、スクロールで追うより、ここに貼り付けて構造を見るほうが早くわかります。
+- JSON の設定ファイルは、コミットする前に「キーを並べ替え」を使いましょう。コードレビューから「キーの順番が変わっただけ」の差分がなくなります。
+
+## 今すぐ試す
+
+<strong>[https://ztools.zaions.com/ja/json-formatter](https://ztools.zaions.com/ja/json-formatter)</strong>でJSON フォーマッターを開いて使います。
+
+[ツールを開く ↗](https://ztools.zaions.com/ja/json-formatter)
+
+---
+
+<small>最終更新：2026-12-26 · 執筆：ZTools チーム · [このページを GitHub で編集](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/ja/docusaurus-plugin-content-docs/current/tools/data/json-formatter.mdx)</small>

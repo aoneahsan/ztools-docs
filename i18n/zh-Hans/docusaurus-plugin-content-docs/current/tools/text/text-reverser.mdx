@@ -1,0 +1,130 @@
+---
+id: text-reverser
+title: "文本反转：反转字符串、单词、句子、行"
+description: "按字符、单词、句子或行反转任意文本。支持 Unicode，表情符号和带重音的字母保持完整。粘贴字符串，倒着读一读。"
+sidebar_label: "文本反转"
+keywords:
+  - "text reverser"
+  - "reverse text online"
+  - "reverse string"
+  - "reverse words"
+  - "palindrome checker"
+  - "mirror text"
+  - "backwards text"
+  - "unicode reverser"
+  - "free text reverser"
+last_update:
+  date: 2026-12-27
+  author: "ZTools 团队"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# 文本反转
+
+文本反转工具会颠倒字符串中字符、单词、句子或行的顺序。ZTools 文本反转支持 Unicode（使用 `Intl.Segmenter`，表情符号和组合重音保持完整），提供四种反转模式，完全在你的浏览器中运行。适合解谜、检查回文、为设计样图制作倒排文字，或者只是看看 Unicode 字形簇是怎么回事。
+
+<ToolCTA href="https://ztools.zaions.com/text-reverser" toolName="文本反转" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"反转会弄坏表情符号吗？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"不会。工具用 Intl.Segmenter 识别字形簇。👨‍👩‍👧‍👦 这样的组合表情会保持在一起，作为一个整体移动。\"}},{\"@type\":\"Question\",\"name\":\"能正确处理带重音的字符吗？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"能。带组合重音的字符（例如由 e + 组合尖音符构成的 é），反转后仍与基本字符连在一起。如果不识别字形簇，简单的反转会把重音放到错误的字符上。\"}},{\"@type\":\"Question\",\"name\":\"阿拉伯文等从右到左的文字呢？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"从右到左的文字有自己的逻辑顺序，与显示方式无关。反转会改变这个逻辑顺序，所以在阿拉伯文中字母的连接方式也会改变，结果无法阅读。\"}},{\"@type\":\"Question\",\"name\":\"反转是无损的吗？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"在“字符”“单词”和“行”模式下，反转两次就能还原文本（“行”模式会写入普通的 \\\\n 换行）。“句子”模式让句子之间的空格留在原处，所以 One. Two. 变成 Two. One.，再反转一次也能还原。\"}},{\"@type\":\"Question\",\"name\":\"能反转很长的文本吗？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"能。没有固定的上限；处理在你的浏览器中进行，非常大的文本取决于设备的内存。\"}},{\"@type\":\"Question\",\"name\":\"我的文本会发送到别处吗？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"不会。反转在你的浏览器中运行。边输入边打开 DevTools → Network，就能看到任何请求中都没有你的文本。\"}}]}"}</script>
+</head>
+
+## 适用场景
+
+### 检查一个短语是不是回文
+
+输入候选内容（“racecar”“A man a plan a canal Panama”），反转后与原文比较（不区分大小写，忽略空格）。“字符”模式会给出用于比较的反转字符串。
+
+### 为设计样图生成装饰性的倒排文字
+
+用于海报、T 恤和谜题的倒排文字。“STRENGTH”变成“HTGNERTS”。它颠倒的是字母顺序，不会翻转字形；想要真正的镜像，请在设计工具中翻转文字。
+
+### 测试代码怎样处理表情符号和重音
+
+把含有旗帜、家庭表情或组合重音的字符串用“字符”模式处理，再与你自己的反转函数比较。如果你的函数弄坏了表情符号，说明它拆开的是代码单元，而不是字形簇。
+
+### 为谜题和创意写作颠倒词序
+
+把模式切换为“单词”，“The quick brown fox”就变成“fox brown quick The”。“行”模式会把列表上下颠倒，如果日志或更新记录的最新条目在最下面，这很方便。
+
+## 工作原理
+
+1. <strong>把文本粘贴到输入框</strong>：长度不限：段落、多行文本，以及带表情符号和重音的 Unicode 字符串都行。
+2. <strong>选择反转模式</strong>：字符（abc → cba）、单词（one two → two one）、句子（最后一句放最前）、行（上下对调）。
+3. <strong>边输入边看结果</strong>：工具使用 `Intl.Segmenter`，按 Unicode 规则把文本拆成字形簇和句子，所以 👨‍👩‍👧 这样的表情符号会保持完整，不会被拆成半个代理项。
+4. <strong>决定怎样处理各行</strong>：“字符”和“单词”默认对每一行分别处理。在“高级设置”中可以改为把全文当作一个整体，换行可以留在原处，也可以随文字移动。
+5. <strong>复制或下载</strong>：复制结果，或保存为 `reversed-text.txt`。输入会保留，你可以再试另一种模式。
+
+## 示例
+
+<p><strong>输入：</strong> <bdi lang="en" dir="ltr" translate="no">{"Hello, World! 👋"}</bdi></p>
+
+<p><strong>输出：</strong> <bdi lang="en" dir="ltr" translate="no">{"👋 !dlroW ,olleH"}</bdi></p>
+
+---
+
+<p><strong>输入：</strong> <bdi lang="en" dir="ltr" translate="no">{"The quick brown fox jumps"}</bdi></p>
+
+<p><strong>输出：</strong> <bdi lang="en" dir="ltr" translate="no">{"jumps fox brown quick The"}</bdi></p>
+
+## 常见问题
+
+<details>
+<summary><strong>反转会弄坏表情符号吗？</strong></summary>
+
+不会。工具用 `Intl.Segmenter` 识别字形簇。👨‍👩‍👧‍👦 这样的组合表情会保持在一起，作为一个整体移动。
+
+</details>
+
+<details>
+<summary><strong>能正确处理带重音的字符吗？</strong></summary>
+
+能。带组合重音的字符（例如由 `e` + 组合尖音符构成的 `é`），反转后仍与基本字符连在一起。如果不识别字形簇，简单的反转会把重音放到错误的字符上。
+
+</details>
+
+<details>
+<summary><strong>阿拉伯文等从右到左的文字呢？</strong></summary>
+
+从右到左的文字有自己的逻辑顺序，与显示方式无关。反转会改变这个逻辑顺序，所以在阿拉伯文中字母的连接方式也会改变，结果无法阅读。
+
+</details>
+
+<details>
+<summary><strong>反转是无损的吗？</strong></summary>
+
+在“字符”“单词”和“行”模式下，反转两次就能还原文本（“行”模式会写入普通的 `\\n` 换行）。“句子”模式让句子之间的空格留在原处，所以 `One. Two.` 变成 `Two. One.`，再反转一次也能还原。
+
+</details>
+
+<details>
+<summary><strong>能反转很长的文本吗？</strong></summary>
+
+能。没有固定的上限；处理在你的浏览器中进行，非常大的文本取决于设备的内存。
+
+</details>
+
+<details>
+<summary><strong>我的文本会发送到别处吗？</strong></summary>
+
+不会。反转在你的浏览器中运行。边输入边打开 DevTools → Network，就能看到任何请求中都没有你的文本。
+
+</details>
+
+## 技巧
+
+- 检查回文或只想颠倒外观时，用“字符”模式。
+- 文字谜题用“单词”模式，把列表上下颠倒用“行”模式。
+- 设计中需要镜像效果时，文字保持不变，使用 CSS `transform: scaleX(-1)`。
+- 处理从右到左的多语言界面时，请用 `dir="rtl"`，不要反转字符串。
+
+## 立即试用
+
+前往 <strong>[https://ztools.zaions.com/zh-Hans/text-reverser](https://ztools.zaions.com/zh-Hans/text-reverser)</strong> 打开并使用“文本反转”。
+
+[打开工具 ↗](https://ztools.zaions.com/zh-Hans/text-reverser)
+
+---
+
+<small>最近更新：2026-12-27 · 作者：ZTools 团队 · [在 GitHub 上编辑此页](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/zh-Hans/docusaurus-plugin-content-docs/current/tools/text/text-reverser.mdx)</small>

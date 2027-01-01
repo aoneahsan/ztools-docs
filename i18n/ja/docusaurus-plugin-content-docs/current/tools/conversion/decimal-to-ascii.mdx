@@ -1,0 +1,104 @@
+---
+id: decimal-to-ascii
+title: "10 進数を ASCII に変換 — 無料、ブラウザー内で完結"
+description: "10 進コード（65、97、32）を ASCII テキストに戻します。char 配列の読み取りに便利。範囲外のコードは飛ばして一覧にするので、おかしな値がすぐ見つかります。"
+sidebar_label: "10 進数を ASCII に変換"
+keywords:
+  - "decimal to ascii"
+  - "char codes to text"
+  - "int array to string"
+  - "decode ascii numbers"
+  - "decimal text converter"
+last_update:
+  date: 2026-12-26
+  author: "ZTools チーム"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# 10 進数を ASCII に変換
+
+10 進数を ASCII に変換すると、文字コードを元の文字に戻せます。65 は A、97 は a、32 はスペースです。文字コードの配列を読み取ったり、C 形式の int 配列からテキストを取り出したりするときに役立ちます。ZTools の「10 進数を ASCII に変換」は、スペース、カンマ、改行で区切った 10 進数を受け取り、入力に合わせてテキストを表示します。範囲内の整数でないものは飛ばし、理由を添えて一覧にします。
+
+<ToolCTA href="https://ztools.zaions.com/decimal-to-ascii" toolName="10 進数を ASCII に変換" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"コードが範囲外だとどうなりますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"0〜127 は純粋な ASCII で、それより大きい 1,114,111 までの数値は Unicode のコードポイントとして読みます。たとえば 233 は é です。それを超えるものは、飛ばして一覧に載せます。\"}},{\"@type\":\"Question\",\"name\":\"表示できない文字のコードはどうなりますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"0〜31 と 127 は制御文字です。テキストにはそのまま入り、内訳には TAB、LF、␀ のような名前か記号が表示されます。\"}},{\"@type\":\"Question\",\"name\":\"プライバシーは守られますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"すべてブラウザー内で動作します。\"}}]}"}</script>
+</head>
+
+## 使いどころ
+
+### char 配列を読み取る
+
+C の配列 \{72, 101, 108, 108, 111\} は「Hello」です。波括弧を外して、数値だけを貼り付けてください。
+
+### パズルの数字の並びを読む
+
+CTF の問題やジオキャッシングのパズルでは、言葉が 10 進コードで隠されていることがあります。並びを貼り付けて読みましょう。16 進コードなら、「バイトを ASCII に変換」で基数を 16 進にしてください。
+
+### 書き出したバイト値からテキストを復元する
+
+ログには、UTF-8 のテキストがバイト値で出力されることがあります。「数値の読み取り方」を UTF-8 バイトにすると、195 169 は é に戻ります。
+
+## 仕組み
+
+1. <strong>10 進コードを貼り付ける</strong>：カンマ、スペース、改行のどれで区切ってもかまいません。
+2. <strong>読み取り方を選ぶ</strong>：「コードポイント」（初めの設定）は、0〜1,114,111 の数値を 1 つずつ 1 文字として読みます。「UTF-8 バイト」は、0〜255 の数値をつなげて文字にします。
+3. <strong>飛ばしたコードを確かめる</strong>：範囲外のコードと、整数でないコードは、テキストから外して理由とともに表示します。UTF-8 として正しくないバイトには、警告が出ます。
+4. <strong>コピーするかダウンロードする</strong>：テキストをコピーするか、.txt で保存します。コードポイントで読んだときは、最初の 64 個のコードの内訳に、TAB や LF などの制御文字の名前も表示されます。
+
+## 例
+
+<p><strong>入力：</strong> <bdi lang="en" dir="ltr" translate="no">{"72, 101, 108, 108, 111"}</bdi></p>
+
+<p><strong>出力：</strong> <bdi lang="en" dir="ltr" translate="no">{"\"Hello\"."}</bdi></p>
+
+---
+
+<p><strong>入力：</strong> <bdi lang="en" dir="ltr" translate="no">{"65, 66, 67, 32, 49, 50, 51"}</bdi></p>
+
+<p><strong>出力：</strong> <bdi lang="en" dir="ltr" translate="no">{"\"ABC 123\"."}</bdi></p>
+
+---
+
+<p><strong>入力：</strong> <bdi lang="en" dir="ltr" translate="no">{"9, 10"}</bdi></p>
+
+<p><strong>出力：</strong> <bdi lang="en" dir="ltr" translate="no">{"A tab and a line break; the breakdown shows them as TAB and LF."}</bdi></p>
+
+## よくある質問
+
+<details>
+<summary><strong>コードが範囲外だとどうなりますか？</strong></summary>
+
+0〜127 は純粋な ASCII で、それより大きい 1,114,111 までの数値は Unicode のコードポイントとして読みます。たとえば 233 は é です。それを超えるものは、飛ばして一覧に載せます。
+
+</details>
+
+<details>
+<summary><strong>表示できない文字のコードはどうなりますか？</strong></summary>
+
+0〜31 と 127 は制御文字です。テキストにはそのまま入り、内訳には TAB、LF、␀ のような名前か記号が表示されます。
+
+</details>
+
+<details>
+<summary><strong>プライバシーは守られますか？</strong></summary>
+
+すべてブラウザー内で動作します。
+
+</details>
+
+## ヒント
+
+- 純粋な ASCII テキストなら、コードは 32〜126（印字できる文字）に収まります。それ以外の値があれば、ASCII にない文字か制御文字だと考えましょう。
+- 正しく往復できるかを確かめるには、テキスト → 10 進数 → テキストと変換し、元と同じになるかを見ましょう。
+
+## 今すぐ試す
+
+<strong>[https://ztools.zaions.com/ja/decimal-to-ascii](https://ztools.zaions.com/ja/decimal-to-ascii)</strong>で10 進数を ASCII に変換を開いて使います。
+
+[ツールを開く ↗](https://ztools.zaions.com/ja/decimal-to-ascii)
+
+---
+
+<small>最終更新：2026-12-26 · 執筆：ZTools チーム · [このページを GitHub で編集](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/ja/docusaurus-plugin-content-docs/current/tools/conversion/decimal-to-ascii.mdx)</small>

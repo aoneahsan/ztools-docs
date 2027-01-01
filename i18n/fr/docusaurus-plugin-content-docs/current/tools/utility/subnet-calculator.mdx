@@ -1,0 +1,135 @@
+---
+id: subnet-calculator
+title: "Calculateur de sous-réseau : CIDR IPv4, masque et hôtes"
+description: "Calculez un sous-réseau IPv4 depuis une adresse et un préfixe : réseau, diffusion, premier et dernier hôte, hôtes utilisables, masque et masque générique."
+sidebar_label: "Calculateur de sous-réseau"
+keywords:
+  - "subnet calculator"
+  - "cidr calculator"
+  - "ip subnet calculator"
+  - "ipv4 subnetting"
+  - "subnet mask calculator"
+  - "wildcard mask calculator"
+  - "network calculator"
+last_update:
+  date: 2026-12-26
+  author: "L’équipe ZTools"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# Calculateur de sous-réseau
+
+Un calculateur de sous-réseau donne les détails d’un réseau IP à partir d’une adresse et d’une longueur de préfixe, comme 192.168.1.0/24. Les ingénieurs réseau s’en servent pour planifier les adresses, configurer des routeurs et chercher des pannes. Le Calculateur de sous-réseau de ZTools traite l’IPv4 de /0 à /32. Il affiche les adresses de réseau et de diffusion, le premier et le dernier hôte utilisables, le nombre d’hôtes, le masque de sous-réseau et le masque générique, ainsi que la classe de l’adresse et son caractère privé ou public. Il peut aussi montrer les mêmes valeurs en binaire.
+
+<ToolCTA href="https://ztools.zaions.com/subnet-calculator" toolName="Calculateur de sous-réseau" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"Pourquoi un /24 a-t-il 254 hôtes et non 256 ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"La première adresse (.0) désigne le réseau et la dernière (.255) est l’adresse de diffusion ; aucune des deux ne peut aller à un appareil. Il en reste 254. Dans AWS, il en reste 251, car il en garde trois de plus.\"}},{\"@type\":\"Question\",\"name\":\"Qu’est-ce que le VLSM ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Le masque de sous-réseau à longueur variable consiste à découper une plage en sous-réseaux de tailles différentes, comme un /24 en un /25 et deux /26. Cet outil montre un sous-réseau à la fois ; vérifiez donc chaque bloc à part.\"}},{\"@type\":\"Question\",\"name\":\"Quelle différence entre /24 et 255.255.255.0 ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Ils disent la même chose. /24 signifie que le masque commence par 24 uns, et 255.255.255.0 en binaire s’écrit 11111111.11111111.11111111.00000000.\"}},{\"@type\":\"Question\",\"name\":\"Est-ce que cela marche avec IPv6 ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Non, IPv4 seulement. IPv6 utilise la même notation avec barre oblique, en général un /64 par réseau local, mais il n’a pas d’adresse de diffusion et il n’y a pas besoin de compter les hôtes.\"}},{\"@type\":\"Question\",\"name\":\"Les sous-réseaux AWS sont-ils différents ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Oui. AWS garde cinq adresses dans chaque sous-réseau : les quatre premières et la dernière. Retirez 5 du total des adresses, pas des hôtes utilisables.\"}},{\"@type\":\"Question\",\"name\":\"À quoi sert un /31 ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"À relier deux routeurs. Il n’a que deux adresses, et les deux sont utilisables, comme le permet la RFC 3021. L’outil affiche 2 hôtes utilisables pour un /31 et 1 pour un /32.\"}}]}"}</script>
+</head>
+
+## Cas d’utilisation
+
+### Conception de réseau et plan de VLAN
+
+Choisissez une taille pour chaque VLAN, bureau ou client. Un /24 a 256 adresses, beaucoup pour dix appareils ; un /28 en a 16. Changez le préfixe et le nombre d’hôtes suit aussitôt.
+
+### Planifier un réseau dans le cloud
+
+Vérifiez la première et la dernière adresse de chaque bloc avant de le créer dans AWS, Azure ou Google Cloud, pour qu’il ne chevauche pas le réseau de vos bureaux. AWS garde 5 adresses pour lui dans chaque sous-réseau.
+
+### Règles de pare-feu et ACL
+
+Voyez exactement quelles adresses une règle couvre : 192.168.5.0/27 va de .0 à .31. Le masque générique que demandent les listes d’accès Cisco est là, prêt à copier.
+
+### Préparer le CCNA ou une certification réseau
+
+Les sous-réseaux sont au cœur du CCNA et de CompTIA Network+. Trouvez la réponse à la main, puis vérifiez-la ici, avec la vue binaire si vous vous êtes trompé.
+
+## Comment ça marche
+
+1. <strong>Entrez une adresse IP</strong> : Tapez une adresse IPv4, ou collez-en une avec son préfixe, comme 192.168.1.10/24, pour remplir les deux champs d’un coup.
+2. <strong>Choisissez le préfixe ou le masque</strong> : Prenez un préfixe CIDR de /0 à /32, ou le masque de sous-réseau dans sa propre liste. Les deux restent toujours accordés : 255.255.255.0 donne /24.
+3. <strong>Lisez les résultats</strong> : Réseau, diffusion, premier et dernier hôte utilisables, nombre d’hôtes utilisables, masque de sous-réseau, masque générique et total des adresses. Chacun a son bouton de copie.
+4. <strong>Vérifiez le type d’adresse</strong> : Une étiquette indique si l’adresse est publique, privée, de bouclage, de lien local, partagée (CGNAT), multicast ou réservée, à côté de sa classe.
+5. <strong>Activez la vue binaire</strong> : Dans les paramètres avancés, « Détail binaire » montre l’adresse, le masque, le réseau et la diffusion bit par bit.
+
+## Exemples
+
+<p><strong>Saisie :</strong> <bdi lang="en" dir="ltr" translate="no">{"192.168.1.0/24"}</bdi></p>
+
+<p><strong>Résultat :</strong> <bdi lang="en" dir="ltr" translate="no">{"Network 192.168.1.0, broadcast 192.168.1.255, hosts 192.168.1.1 to 192.168.1.254 (254 usable), mask 255.255.255.0."}</bdi></p>
+
+---
+
+<p><strong>Saisie :</strong> <bdi lang="en" dir="ltr" translate="no">{"10.0.64.0/18"}</bdi></p>
+
+<p><strong>Résultat :</strong> <bdi lang="en" dir="ltr" translate="no">{"Hosts 10.0.64.1 to 10.0.127.254, 16,382 usable. This is the second of the four /18 blocks inside 10.0.0.0/16."}</bdi></p>
+
+---
+
+<p><strong>Saisie :</strong> <bdi lang="en" dir="ltr" translate="no">{"172.16.5.130/27"}</bdi></p>
+
+<p><strong>Résultat :</strong> <bdi lang="en" dir="ltr" translate="no">{"Network 172.16.5.128, broadcast 172.16.5.159, 30 usable hosts, mask 255.255.255.224, wildcard 0.0.0.31."}</bdi></p>
+
+## Questions fréquentes
+
+<details>
+<summary><strong>Pourquoi un /24 a-t-il 254 hôtes et non 256 ?</strong></summary>
+
+La première adresse (.0) désigne le réseau et la dernière (.255) est l’adresse de diffusion ; aucune des deux ne peut aller à un appareil. Il en reste 254. Dans AWS, il en reste 251, car il en garde trois de plus.
+
+</details>
+
+<details>
+<summary><strong>Qu’est-ce que le VLSM ?</strong></summary>
+
+Le masque de sous-réseau à longueur variable consiste à découper une plage en sous-réseaux de tailles différentes, comme un /24 en un /25 et deux /26. Cet outil montre un sous-réseau à la fois ; vérifiez donc chaque bloc à part.
+
+</details>
+
+<details>
+<summary><strong>Quelle différence entre /24 et 255.255.255.0 ?</strong></summary>
+
+Ils disent la même chose. /24 signifie que le masque commence par 24 uns, et 255.255.255.0 en binaire s’écrit `11111111.11111111.11111111.00000000`.
+
+</details>
+
+<details>
+<summary><strong>Est-ce que cela marche avec IPv6 ?</strong></summary>
+
+Non, IPv4 seulement. IPv6 utilise la même notation avec barre oblique, en général un /64 par réseau local, mais il n’a pas d’adresse de diffusion et il n’y a pas besoin de compter les hôtes.
+
+</details>
+
+<details>
+<summary><strong>Les sous-réseaux AWS sont-ils différents ?</strong></summary>
+
+Oui. AWS garde cinq adresses dans chaque sous-réseau : les quatre premières et la dernière. Retirez 5 du total des adresses, pas des hôtes utilisables.
+
+</details>
+
+<details>
+<summary><strong>À quoi sert un /31 ?</strong></summary>
+
+À relier deux routeurs. Il n’a que deux adresses, et les deux sont utilisables, comme le permet la RFC 3021. L’outil affiche 2 hôtes utilisables pour un /31 et 1 pour un /32.
+
+</details>
+
+## Astuces
+
+- Laissez de la marge quand vous dimensionnez un sous-réseau. Renuméroter plus tard un réseau plein demande bien plus de travail.
+- Écrivez votre plan de sous-réseaux avant de le mettre en place, dans un tableur ou un outil de gestion d’adresses IP. « Copier les résultats » donne chaque bloc en texte.
+- Pour un sous-réseau AWS, prévoyez les 5 adresses que vous ne pourrez pas utiliser.
+- Dans votre propre réseau, prenez les plages privées : 10.0.0.0/8, 172.16.0.0/12 et 192.168.0.0/16.
+- Ne donnez pas à vos appareils d’adresses de 169.254.0.0/16, qui est réservée au lien local, ni de 224.0.0.0/4, réservée au multicast.
+
+## Essayer maintenant
+
+Ouvrez Calculateur de sous-réseau sur <strong>[https://ztools.zaions.com/fr/subnet-calculator](https://ztools.zaions.com/fr/subnet-calculator)</strong> pour utiliser l’outil.
+
+[Ouvrir l’outil ↗](https://ztools.zaions.com/fr/subnet-calculator)
+
+---
+
+<small>Dernière mise à jour : 2026-12-26 · Auteur : L’équipe ZTools · [Modifier cette page sur GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/fr/docusaurus-plugin-content-docs/current/tools/utility/subnet-calculator.mdx)</small>

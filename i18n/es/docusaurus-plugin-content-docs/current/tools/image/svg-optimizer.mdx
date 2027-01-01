@@ -1,0 +1,129 @@
+---
+id: svg-optimizer
+title: "Optimizador de SVG: minifica, limpia y reduce archivos SVG"
+description: "Optimiza archivos SVG: quita metadatos, comentarios, datos del editor y elementos ocultos, y redondea los números. Mira los bytes ahorrados. Pega código o suelta un archivo."
+sidebar_label: "Optimizador de SVG"
+keywords:
+  - "svg optimizer"
+  - "svg minifier"
+  - "svg cleanup"
+  - "optimize svg"
+  - "svg compressor"
+  - "shrink svg"
+  - "svg cleaner"
+  - "free svg tool"
+last_update:
+  date: 2026-12-27
+  author: "El equipo de ZTools"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# Optimizador de SVG
+
+Un optimizador de SVG lee un archivo SVG y lo vuelve a escribir sin las partes que un navegador no necesita: metadatos del editor (Inkscape, Illustrator y Sketch dejan muchos), comentarios, elementos ocultos, grupos vacíos, atributos con su valor predeterminado, decimales de más y los espacios entre etiquetas. El Optimizador de SVG de ZTools tiene un interruptor para cada una de sus 11 limpiezas y un control para el número de decimales. Cuánto ahorras depende del archivo: una exportación llena de datos del editor se reduce mucho; un icono limpio, casi nada.
+
+<ToolCTA href="https://ztools.zaions.com/svg-optimizer" toolName="Optimizador de SVG" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"¿Optimizar cambia cómo se ve mi SVG?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Normalmente no, pero compruébalo. El redondeo puede mover detalles muy pequeños, sobre todo en un dibujo con un viewBox reducido, donde dos decimales son poco precisos. Un valor predeterminado se conserva cuando un grupo padre o un \\u003cstyle> define otro, y los trazados muy compactos se leen número por número. Compara las dos vistas previas; si algo se movió, sube la precisión o desactiva una limpieza.\"}},{\"@type\":\"Question\",\"name\":\"¿Qué quita exactamente el optimizador?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Comentarios, \\u003cmetadata>, datos de Inkscape, Illustrator y Sketch, la declaración XML y el DOCTYPE, atributos con su valor predeterminado, elementos ocultos, grupos vacíos y espacios entre etiquetas. \\u003ctitle> y \\u003cdesc> se quedan si no activas esa limpieza.\"}},{\"@type\":\"Question\",\"name\":\"¿Debo conservar `\\u003ctitle>` por accesibilidad?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Sí, cuando el SVG transmite un significado. El optimizador lo conserva de forma predeterminada. Quítalo solo en iconos decorativos que tienen texto al lado.\"}},{\"@type\":\"Question\",\"name\":\"¿Por qué es importante `viewBox`?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"viewBox define el sistema de coordenadas y la relación de aspecto del SVG. Quitarlo rompe el escalado. El optimizador nunca quita viewBox; solo acorta sus decimales largos.\"}},{\"@type\":\"Question\",\"name\":\"¿Puedo optimizar un SVG con imágenes de mapa de bits incrustadas?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Sí: las referencias \\u003cimage> incrustadas quedan intactas. Para comprimir la imagen en sí, pásala por nuestro Compresor de imágenes antes de incrustarla.\"}},{\"@type\":\"Question\",\"name\":\"¿Mi SVG se sube?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"No. El archivo se lee y se reescribe en tu navegador.\"}}]}"}</script>
+</head>
+
+## Casos de uso
+
+### Limpiar iconos exportados de Figma o Illustrator
+
+Te entregan iconos con decimales largos, comentarios y atributos que solo repiten el valor predeterminado. Pega uno, mira el tamaño antes y después y copia el resultado. Trabaja con un icono a la vez.
+
+### Preparar SVG para usarlos en línea en React o HTML
+
+Un SVG en línea (en vez de `&lt;img src&gt;`) deja que el CSS le dé estilo (color, efectos hover). El optimizador quita el ruido y conserva tus clases, tus id y el `viewBox`, así que tus estilos siguen encontrando lo que necesitan.
+
+### Reducir el peso de una ilustración de portada en SVG
+
+Un dibujo con miles de puntos suele llevar cuatro decimales o más en cada uno. Bajar la precisión a 1 o 2 los acorta todos. Compara las dos vistas previas, porque el redondeo se nota primero en las formas muy pequeñas.
+
+### Validar que los SVG exportados están bien formados
+
+El archivo se lee primero como XML. Una etiqueta sin cerrar, un `&` suelto o una raíz que no es `&lt;svg&gt;` te da un mensaje en lugar de un resultado.
+
+## Cómo funciona
+
+1. <strong>Pega código SVG o suelta un archivo `.svg`</strong>: Un archivo a la vez, de hasta 5 MB. Cargar ejemplo te da algo con qué probar.
+2. <strong>Lee el SVG optimizado</strong>: El resultado aparece al escribir o cargar, con las limpiezas habituales ya activadas. No hay ningún botón que pulsar.
+3. <strong>Activa o desactiva limpiezas</strong>: Configuración avanzada tiene 11 interruptores, para comentarios, metadatos, datos del editor, grupos vacíos, elementos ocultos, etc., y un control de precisión de 0 a 5 decimales. Empieza en 2. Las formas y los trazados no se fusionan ni se convierten.
+4. <strong>Revisa cuánto ahorraste</strong>: Ves el tamaño original, el nuevo, los bytes ahorrados y el porcentaje, además de cuántos nodos y atributos se quitaron.
+5. <strong>Compara y después copia o descarga</strong>: Las dos vistas previas están lado a lado, así que mira ambas. Después copia el código o descarga `optimized.svg`.
+
+## Ejemplos
+
+<p><strong>Entrada:</strong> <bdi lang="en" dir="ltr" translate="no">{"<svg xmlns=\"http://www.w3.org/2000/svg\" version=\"1.1\" viewBox=\"0 0 24 24\"><!-- icon --><g></g><path d=\"M3.14159 2.71828h5\" fill-opacity=\"1\"/></svg>"}</bdi></p>
+
+<p><strong>Resultado:</strong> <bdi lang="en" dir="ltr" translate="no">{"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\"><path d=\"M3.14 2.72h5\"/></svg>"}</bdi></p>
+
+---
+
+<p><strong>Entrada:</strong> <bdi lang="en" dir="ltr" translate="no">{"Inside an SVG: <g display=\"none\"><path d=\"M0 0h9\"/></g>"}</bdi></p>
+
+<p><strong>Resultado:</strong> <bdi lang="en" dir="ltr" translate="no">{"(removed)"}</bdi></p>
+
+## Preguntas frecuentes
+
+<details>
+<summary><strong>¿Optimizar cambia cómo se ve mi SVG?</strong></summary>
+
+Normalmente no, pero compruébalo. El redondeo puede mover detalles muy pequeños, sobre todo en un dibujo con un `viewBox` reducido, donde dos decimales son poco precisos. Un valor predeterminado se conserva cuando un grupo padre o un `&lt;style&gt;` define otro, y los trazados muy compactos se leen número por número. Compara las dos vistas previas; si algo se movió, sube la precisión o desactiva una limpieza.
+
+</details>
+
+<details>
+<summary><strong>¿Qué quita exactamente el optimizador?</strong></summary>
+
+Comentarios, `&lt;metadata&gt;`, datos de Inkscape, Illustrator y Sketch, la declaración XML y el DOCTYPE, atributos con su valor predeterminado, elementos ocultos, grupos vacíos y espacios entre etiquetas. `&lt;title&gt;` y `&lt;desc&gt;` se quedan si no activas esa limpieza.
+
+</details>
+
+<details>
+<summary><strong>¿Debo conservar `&lt;title&gt;` por accesibilidad?</strong></summary>
+
+Sí, cuando el SVG transmite un significado. El optimizador lo conserva de forma predeterminada. Quítalo solo en iconos decorativos que tienen texto al lado.
+
+</details>
+
+<details>
+<summary><strong>¿Por qué es importante `viewBox`?</strong></summary>
+
+`viewBox` define el sistema de coordenadas y la relación de aspecto del SVG. Quitarlo rompe el escalado. El optimizador nunca quita `viewBox`; solo acorta sus decimales largos.
+
+</details>
+
+<details>
+<summary><strong>¿Puedo optimizar un SVG con imágenes de mapa de bits incrustadas?</strong></summary>
+
+Sí: las referencias `&lt;image&gt;` incrustadas quedan intactas. Para comprimir la imagen en sí, pásala por nuestro Compresor de imágenes antes de incrustarla.
+
+</details>
+
+<details>
+<summary><strong>¿Mi SVG se sube?</strong></summary>
+
+No. El archivo se lee y se reescribe en tu navegador.
+
+</details>
+
+## Consejos
+
+- ¿Ya pasaste el archivo por SVGO? Entonces queda poco que ganar aquí, y el resultado incluso puede ser unos bytes más largo, porque SVGO compacta más los números de los trazados. Quédate con el archivo más pequeño.
+- Mira siempre el SVG optimizado antes de publicarlo: fíjate primero en las líneas finas y las curvas pequeñas.
+- En SVG en línea, optimizar importa todavía más, porque cada byte viaja dentro del HTML.
+- Conserva `&lt;title&gt;` por accesibilidad en los SVG con significado; quítalo en los iconos puramente decorativos.
+
+## Probar ahora
+
+Abre Optimizador de SVG en <strong>[https://ztools.zaions.com/es/svg-optimizer](https://ztools.zaions.com/es/svg-optimizer)</strong> para usar la herramienta.
+
+[Abrir la herramienta ↗](https://ztools.zaions.com/es/svg-optimizer)
+
+---
+
+<small>Última actualización: 2026-12-27 · Autor: El equipo de ZTools · [Editar esta página en GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/es/docusaurus-plugin-content-docs/current/tools/image/svg-optimizer.mdx)</small>

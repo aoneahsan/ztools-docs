@@ -1,0 +1,116 @@
+---
+id: hilbert-curve
+title: "希尔伯特曲线生成器：填满平面的分形，免费"
+description: "生成 1 到 7 阶的希尔伯特空间填充曲线，看一条线怎样填满正方形。设置颜色和线宽，播放动画，导出 SVG 或 PNG。"
+sidebar_label: "希尔伯特曲线生成器"
+keywords:
+  - "hilbert curve generator"
+  - "space filling curve online"
+  - "hilbert fractal svg"
+  - "hilbert curve animation"
+  - "recursive curve fractal"
+last_update:
+  date: 2026-12-26
+  author: "ZTools 团队"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# 希尔伯特曲线生成器
+
+希尔伯特曲线是一种空间填充分形，把一维的线映射到二维的正方形上，无限次迭代后填满每一个点。N 阶曲线经过 2^N × 2^N 网格的每个格子正好一次，线上靠近的点，在正方形中也靠近（保持局部性）。它用于图像抖动、Google 的 S2 库等空间索引，以及计算机图形学中对缓存友好的遍历。ZTools 希尔伯特曲线生成器绘制 1 到 7 阶的曲线，线条颜色、背景和线宽由你决定，还能从起点到终点播放整条路径的动画。
+
+<ToolCTA href="https://ztools.zaions.com/hilbert-curve" toolName="希尔伯特曲线生成器" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"为什么能保持局部性？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"沿着线每走一步，都是移到相邻的格子，所以线上靠近的点，在正方形中也总是靠近。反过来大多成立，但不总是：两个相邻的格子，在线上可能离得很远。如果按希尔伯特顺序存储图像像素，相邻的像素在内存中通常也靠近，这对缓存有利。\"}},{\"@type\":\"Question\",\"name\":\"希尔伯特曲线与 Z 序（Morton）相比呢？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"两者都是空间填充曲线。Z 序计算更快（只是交错排列二进制位），但局部性较差（在象限边界会有长距离跳跃）。希尔伯特曲线局部性更好，计算代价更高。\"}},{\"@type\":\"Question\",\"name\":\"阶数有上限吗？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"这个工具最高 7 阶（16,383 条线段）。这时在 600 px 的画布上，线条相距约 4 px，再高的阶数就会连成一片。\"}},{\"@type\":\"Question\",\"name\":\"隐私有保障吗？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"全部在浏览器中进行。\"}}]}"}</script>
+</head>
+
+## 适用场景
+
+### 直观展示空间填充曲线
+
+计算机课的问题：怎样把一维映射到二维，又保持局部性？让希尔伯特曲线逐阶升高，答案就在眼前。
+
+### 解释空间索引
+
+Google 的 S2 库沿着希尔伯特曲线给地图上的格子编号。看图就明白，为什么编号相近的格子在地图上也相近。
+
+### 生成艺术
+
+一条高阶曲线，配上一种大胆的颜色，可以做海报或背景图案。“随机颜色”会给出一种新的线条颜色。
+
+### 讲解递归和结构归纳法
+
+每一阶都由上一阶的 4 个副本组成，经过旋转，再用三条短线连接。
+
+## 工作原理
+
+1. <strong>选择阶数</strong>：从 1（简单的 U 形）到 7（16,384 个点，由 16,383 条线段连接）。
+2. <strong>选择样式</strong>：在“高级设置”中，设置线宽（1 到 10 px）、画布大小、线条颜色和背景，或把背景设为透明。整条曲线只有一种颜色。
+3. <strong>播放动画</strong>：点击“播放动画”，看线条从第一个点画到最后一个点。进度数值会显示画到了哪里。
+4. <strong>导出</strong>：SVG 把曲线保存为一条路径，PNG 为画布大小的图片，“复制 SVG”得到代码。
+
+## 示例
+
+<p><strong>输入：</strong> <bdi lang="en" dir="ltr" translate="no">{"order 1"}</bdi></p>
+
+<p><strong>输出：</strong> <bdi lang="en" dir="ltr" translate="no">{"Simple U: 4 cells visited."}</bdi></p>
+
+---
+
+<p><strong>输入：</strong> <bdi lang="en" dir="ltr" translate="no">{"order 4"}</bdi></p>
+
+<p><strong>输出：</strong> <bdi lang="en" dir="ltr" translate="no">{"256 cells joined by 255 segments. This is what the page opens with."}</bdi></p>
+
+---
+
+<p><strong>输入：</strong> <bdi lang="en" dir="ltr" translate="no">{"order 6, press Animate"}</bdi></p>
+
+<p><strong>输出：</strong> <bdi lang="en" dir="ltr" translate="no">{"4,096 cells filled in about two and a half seconds, so you can follow which part of the square comes first and which comes last."}</bdi></p>
+
+## 常见问题
+
+<details>
+<summary><strong>为什么能保持局部性？</strong></summary>
+
+沿着线每走一步，都是移到相邻的格子，所以线上靠近的点，在正方形中也总是靠近。反过来大多成立，但不总是：两个相邻的格子，在线上可能离得很远。如果按希尔伯特顺序存储图像像素，相邻的像素在内存中通常也靠近，这对缓存有利。
+
+</details>
+
+<details>
+<summary><strong>希尔伯特曲线与 Z 序（Morton）相比呢？</strong></summary>
+
+两者都是空间填充曲线。Z 序计算更快（只是交错排列二进制位），但局部性较差（在象限边界会有长距离跳跃）。希尔伯特曲线局部性更好，计算代价更高。
+
+</details>
+
+<details>
+<summary><strong>阶数有上限吗？</strong></summary>
+
+这个工具最高 7 阶（16,383 条线段）。这时在 600 px 的画布上，线条相距约 4 px，再高的阶数就会连成一片。
+
+</details>
+
+<details>
+<summary><strong>隐私有保障吗？</strong></summary>
+
+全部在浏览器中进行。
+
+</details>
+
+## 技巧
+
+- 讲局部性时，点击“播放动画”并仔细看：线条先填满正方形的一半，才进入另一半。
+- 6 阶或 7 阶时，请用 1 或 2 px 的线宽和 1000 px 的画布。线太粗会碰在一起。
+- 真正做空间索引，请使用现成的库，例如 Python 的 hilbertcurve。这个页面是用来看懂曲线的。
+
+## 立即试用
+
+前往 <strong>[https://ztools.zaions.com/zh-Hans/hilbert-curve](https://ztools.zaions.com/zh-Hans/hilbert-curve)</strong> 打开并使用“希尔伯特曲线生成器”。
+
+[打开工具 ↗](https://ztools.zaions.com/zh-Hans/hilbert-curve)
+
+---
+
+<small>最近更新：2026-12-26 · 作者：ZTools 团队 · [在 GitHub 上编辑此页](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/zh-Hans/docusaurus-plugin-content-docs/current/tools/generator/hilbert-curve.mdx)</small>

@@ -1,0 +1,135 @@
+---
+id: yaml-to-json
+title: "Convertisseur YAML en JSON : deux sens, erreurs localisées"
+description: "Convertissez du YAML en JSON ou du JSON en YAML pendant la saisie. Ancres, texte sur plusieurs lignes et imbrication compris. Ligne et colonne de chaque erreur. Sans envoi."
+sidebar_label: "YAML en JSON"
+keywords:
+  - "yaml to json"
+  - "json to yaml"
+  - "yaml json converter"
+  - "convert yaml to json"
+  - "yaml parser online"
+  - "yaml validator"
+  - "kubernetes yaml to json"
+  - "free yaml tool"
+last_update:
+  date: 2026-12-27
+  author: "L’équipe ZTools"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# YAML en JSON
+
+Un convertisseur de YAML en JSON lit des documents YAML et écrit les mêmes données en JSON, en conservant listes, correspondances, nombres et chaînes. L’outil YAML ↔ JSON de ZTools s’appuie sur la bibliothèque js-yaml pour traiter les ancres, les alias, les scalaires sur plusieurs lignes (littéral `|` et replié `&gt;`), les étiquettes de type explicites (`!!str`, `!!int`) et les correspondances/séquences imbriquées. On s’en sert surtout pour faire passer des manifestes Kubernetes, des workflows GitHub Actions, des fichiers Docker Compose et des playbooks Ansible d’un format à l’autre, quand un outil n’accepte que l’un des deux.
+
+<ToolCTA href="https://ztools.zaions.com/tools/yaml-to-json" toolName="YAML en JSON" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"Quelle version de YAML l’outil prend-il en charge ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Un mélange adapté aux fichiers de configuration. Sans guillemets, yes, no, on et off restent des mots, comme en YAML 1.2 ; seuls true et false deviennent des booléens. Les nombres et les dates suivent YAML 1.1 : 010 est donc lu comme le nombre octal 8, et 1:30 comme 90. Mettez ces valeurs entre guillemets pour les garder en texte.\"}},{\"@type\":\"Question\",\"name\":\"Les ancres et les alias YAML sont-ils conservés ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Ils sont résolus à la lecture ; le JSON contient la structure entièrement développée. Dans l’autre sens, le YAML obtenu n’introduit pas d’ancres de lui-même ; s’il vous en faut, ajoutez-les à la main après la conversion.\"}},{\"@type\":\"Question\",\"name\":\"Comment sont traitées les chaînes sur plusieurs lignes ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Les scalaires littéraux (|) gardent les sauts de ligne ; les scalaires repliés (>) joignent les lignes par des espaces. Les deux deviennent des chaînes JSON standard avec des échappements \\\\n.\"}},{\"@type\":\"Question\",\"name\":\"Que deviennent les commentaires ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Les commentaires YAML disparaissent à la lecture, car JSON n’en accepte pas. Si vous y tenez, gardez le YAML d’origine à côté du JSON converti.\"}},{\"@type\":\"Question\",\"name\":\"L’outil accepte-t-il les étiquettes de type explicites de YAML ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Oui : !!str, !!int, !!float, !!bool, !!null, !!seq, !!map et !!timestamp sont toutes reconnues. Les dates sortent en texte ISO comme 2024-11-05T00:00:00.000Z. JSON n’a pas d’équivalent pour !!set et !!binary ; un ensemble devient donc une liste, et les données binaires restent du texte Base64.\"}},{\"@type\":\"Question\",\"name\":\"L’outil accepte-t-il du YAML à plusieurs documents ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Oui. Un YAML à plusieurs documents (séparés par ---) devient un tableau JSON, un élément par document.\"}}]}"}</script>
+</head>
+
+## Cas d’utilisation
+
+### Convertir un manifeste Kubernetes de YAML en JSON
+
+La plupart des ressources Kubernetes s’écrivent en YAML, mais des outils comme Pulumi, CDK8s ou des contrôleurs maison demandent souvent du JSON. Collez le YAML, convertissez-le et donnez le résultat à l’outil de votre choix, sans réécrire le manifeste à la main.
+
+### Examiner un fichier de workflow CI/CD
+
+GitHub Actions, GitLab CI et CircleCI utilisent tous YAML. Collez le fichier : une ancre manquante ou une clé répétée est signalée avec sa ligne et sa colonne. Une fois converti, le JSON montre la structure avec tous les alias remplacés, et la clé `on:` d’un fichier GitHub Actions garde son nom.
+
+### Passer une configuration de JSON à YAML pour la modifier à la main
+
+Un `config.json` très imbriqué devient pénible à modifier. Convertissez-le en YAML, plus agréable à lire, modifiez-le dans votre éditeur, puis reconvertissez en JSON avant le déploiement si votre environnement l’exige.
+
+### Valider du YAML par un aller-retour en JSON
+
+Une conversion YAML → JSON réussie prouve que le YAML se lit correctement. Si elle échoue, le message donne la ligne et la colonne et montre l’endroit dans le texte. JSON → YAML → JSON devrait vous rendre le même JSON.
+
+## Comment ça marche
+
+1. <strong>Collez du YAML ou du JSON dans la zone d’entrée</strong> : Collez le texte lui-même ; il n’y a pas d’import de fichier. Charger un exemple remplit la zone.
+2. <strong>Choisissez le sens</strong> : La page s’ouvre sur YAML → JSON. Choisissez l’autre sens en haut, ou pressez Inverser pour changer de sens et reprendre le résultat comme nouvelle entrée.
+3. <strong>Lecture et validation</strong> : js-yaml remplace les ancres et les alias et applique les étiquettes de type pendant la saisie. Les erreurs indiquent un numéro de ligne et de colonne.
+4. <strong>Écriture dans le format cible</strong> : L’indentation est de 2 espaces, sauf si vous choisissez 4 ou, pour le JSON, une tabulation. Vous pouvez aussi trier les clés, mettre le JSON sur une seule ligne ou écrire le YAML dans le style flux, compact.
+5. <strong>Copiez ou téléchargez</strong> : Copiez en un clic ou téléchargez sous `converted.json` ou `converted.yaml`. Votre entrée reste à gauche ; vous pouvez donc changer un réglage et convertir de nouveau.
+
+## Exemples
+
+<strong>Saisie :</strong>
+
+<pre className="typedSample" lang="en" dir="ltr" translate="no">{"name: ZTools\ntools: 519\ncategories:\n  - text\n  - image\n  - data"}</pre>
+
+<strong>Résultat :</strong>
+
+<pre className="typedSample" lang="en" dir="ltr" translate="no">{"{\n  \"name\": \"ZTools\",\n  \"tools\": 519,\n  \"categories\": [\n    \"text\",\n    \"image\",\n    \"data\"\n  ]\n}"}</pre>
+
+---
+
+<p><strong>Saisie :</strong> <bdi lang="en" dir="ltr" translate="no">{"{ \"version\": 1, \"services\": { \"web\": { \"port\": 8080 } } }"}</bdi></p>
+
+<strong>Résultat :</strong>
+
+<pre className="typedSample" lang="en" dir="ltr" translate="no">{"version: 1\nservices:\n  web:\n    port: 8080"}</pre>
+
+## Questions fréquentes
+
+<details>
+<summary><strong>Quelle version de YAML l’outil prend-il en charge ?</strong></summary>
+
+Un mélange adapté aux fichiers de configuration. Sans guillemets, yes, no, on et off restent des mots, comme en YAML 1.2 ; seuls true et false deviennent des booléens. Les nombres et les dates suivent YAML 1.1 : 010 est donc lu comme le nombre octal 8, et 1:30 comme 90. Mettez ces valeurs entre guillemets pour les garder en texte.
+
+</details>
+
+<details>
+<summary><strong>Les ancres et les alias YAML sont-ils conservés ?</strong></summary>
+
+Ils sont résolus à la lecture ; le JSON contient la structure entièrement développée. Dans l’autre sens, le YAML obtenu n’introduit pas d’ancres de lui-même ; s’il vous en faut, ajoutez-les à la main après la conversion.
+
+</details>
+
+<details>
+<summary><strong>Comment sont traitées les chaînes sur plusieurs lignes ?</strong></summary>
+
+Les scalaires littéraux (`|`) gardent les sauts de ligne ; les scalaires repliés (`&gt;`) joignent les lignes par des espaces. Les deux deviennent des chaînes JSON standard avec des échappements `\\n`.
+
+</details>
+
+<details>
+<summary><strong>Que deviennent les commentaires ?</strong></summary>
+
+Les commentaires YAML disparaissent à la lecture, car JSON n’en accepte pas. Si vous y tenez, gardez le YAML d’origine à côté du JSON converti.
+
+</details>
+
+<details>
+<summary><strong>L’outil accepte-t-il les étiquettes de type explicites de YAML ?</strong></summary>
+
+Oui : `!!str`, `!!int`, `!!float`, `!!bool`, `!!null`, `!!seq`, `!!map` et `!!timestamp` sont toutes reconnues. Les dates sortent en texte ISO comme 2024-11-05T00:00:00.000Z. JSON n’a pas d’équivalent pour `!!set` et `!!binary` ; un ensemble devient donc une liste, et les données binaires restent du texte Base64.
+
+</details>
+
+<details>
+<summary><strong>L’outil accepte-t-il du YAML à plusieurs documents ?</strong></summary>
+
+Oui. Un YAML à plusieurs documents (séparés par `---`) devient un tableau JSON, un élément par document.
+
+</details>
+
+## Astuces
+
+- Pour valider une syntaxe YAML, essayez de la convertir ; une conversion réussie est un très bon signe.
+- D’autres lecteurs YAML 1.1 peuvent encore changer « yes » et « no » en `true` et `false`, même si cet outil les garde comme mots. Mettez-les entre guillemets dans les fichiers que d’autres programmes lisent.
+- Pour déboguer GitHub Actions, convertissez workflow.yml en JSON : vous verrez chaque job et chaque étape avec les ancres remplacées.
+- En revenant vers YAML, préférez le style bloc pour la lisibilité ; réservez le style flux aux petites structures sur une ligne.
+
+## Essayer maintenant
+
+Ouvrez YAML en JSON sur <strong>[https://ztools.zaions.com/fr/tools/yaml-to-json](https://ztools.zaions.com/fr/tools/yaml-to-json)</strong> pour utiliser l’outil.
+
+[Ouvrir l’outil ↗](https://ztools.zaions.com/fr/tools/yaml-to-json)
+
+---
+
+<small>Dernière mise à jour : 2026-12-27 · Auteur : L’équipe ZTools · [Modifier cette page sur GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/fr/docusaurus-plugin-content-docs/current/tools/data/yaml-to-json.mdx)</small>

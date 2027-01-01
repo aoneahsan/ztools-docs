@@ -1,0 +1,137 @@
+---
+id: fake-data
+title: "Gerador de dados falsos — nomes, e-mails, endereços, JSON e SQL"
+description: "Gere dados falsos realistas: nomes, e-mails, telefones, endereços, empresas e datas. Exporte em JSON, CSV ou inserts SQL para testes e demonstrações."
+sidebar_label: "Gerador de dados falsos"
+keywords:
+  - "fake data generator"
+  - "mock data generator"
+  - "seed database"
+  - "test data generator"
+  - "json mock data"
+  - "csv mock data"
+  - "faker"
+last_update:
+  date: 2026-12-27
+  author: "Equipe do ZTools"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# Gerador de dados falsos
+
+Um gerador de dados falsos cria registros realistas, mas inventados: nomes, e-mails, telefones, endereços, empresas, datas de nascimento, produtos, transações. Eles servem para popular bancos de desenvolvimento, testar formulários, montar demonstrações e fazer testes de carga sem usar dados pessoais reais nem se expor a problemas com GDPR / HIPAA. O Gerador de dados falsos do ZTools faz cinco tipos de registro (pessoa, conta de usuário, produto, empresa, transação), até 100 por vez, e os escreve em JSON, CSV ou comandos SQL INSERT. Informe uma semente e o mesmo conjunto volta a sair. Tudo acontece no seu navegador; nada vai para um servidor.
+
+<ToolCTA href="https://ztools.zaions.com/dummy-data" toolName="Gerador de dados falsos" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"Os dados são falsos mesmo?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"A biblioteca aberta Faker sorteia nomes, ruas e cidades das suas listas de palavras. Os e-mails terminam em example.com, example.net ou example.org, reservados para exemplos, então nenhum chega a uma pessoa de verdade. Um telefone ainda pode coincidir com um real por acaso; nunca ligue nem mande mensagem para eles.\"}},{\"@type\":\"Question\",\"name\":\"Ele segue o formato de telefone do meu país?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Não. Telefones, estados e códigos postais seguem o padrão dos EUA, e o campo país é um país qualquer. Para outro país, edite essas colunas depois de exportar.\"}},{\"@type\":\"Question\",\"name\":\"Os e-mails podem se repetir?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Com no máximo 100 registros, quase nunca, embora nada confira isso. Cada registro também tem o próprio UUID; use-o como chave.\"}},{\"@type\":\"Question\",\"name\":\"Ele gera IBANs ou números de cartão de crédito?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Aqui não. As transações trazem um número de conta aleatório e um código de moeda. Para os outros, use o Gerador de IBAN fictício e o Gerador de números de cartão de crédito para teste.\"}},{\"@type\":\"Question\",\"name\":\"Consigo os mesmos dados de novo?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Sim. Defina uma semente em Configurações avançadas e anote-a com o tipo e a quantidade; os mesmos três valores dão os mesmos registros em qualquer computador.\"}},{\"@type\":\"Question\",\"name\":\"Está de acordo com GDPR / HIPAA?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Sim — os registros são inventados, não tirados dos dados de ninguém. Mas confira se a amostra que aparece nas suas capturas e demonstrações saiu mesmo desta ferramenta, e não de uma exportação real.\"}}]}"}</script>
+</head>
+
+## Casos de uso
+
+### Popular um banco de desenvolvimento
+
+Uma tabela vazia precisa de linhas. Escolha Pessoa, defina 100 registros, escolha SQL, digite o nome da sua tabela e rode os comandos INSERT no psql ou no mysql.
+
+### Testes de formulário e demonstrações
+
+Quem testa à mão precisa de entradas plausíveis. Gere 50 linhas uma vez e reutilize em todas as rodadas de regressão. Telefones e CEPs seguem o padrão dos EUA, então acrescente alguns de outros países à mão.
+
+### Dados simulados para o front-end
+
+A interface costuma ficar pronta antes da API. Exporte em JSON e importe no app React como dados de teste.
+
+### Demonstrações sem expor ninguém
+
+A demonstração pública de um CRM interno não pode mostrar nomes de clientes reais. Troque os dados reais por equivalentes inventados.
+
+## Como funciona
+
+1. <strong>Escolha o tipo de dado</strong> — Pessoa, Conta de usuário, Produto, Empresa ou Transação. Cada um tem um conjunto fixo de campos, listado abaixo do botão: Pessoa tem ID, nome, sobrenome, e-mail, telefone, link do avatar, data de nascimento e endereço.
+2. <strong>Defina a quantidade</strong> — De 1 a 100 registros. Registros novos aparecem assim que você muda o tipo ou a quantidade.
+3. <strong>Fixe uma semente se quiser repetir</strong> — Em Configurações avançadas, digite um número como 42. A mesma semente, o mesmo tipo e a mesma quantidade dão sempre os mesmos registros, inclusive as datas.
+4. <strong>Escolha o formato da saída</strong> — JSON (formatado ou em uma linha), CSV ou SQL INSERT com o nome da sua tabela. Trocar o formato mantém os mesmos registros.
+5. <strong>Copie ou baixe</strong> — Copie a saída ou salve em um arquivo .json, .csv ou .sql. Nada é enviado.
+
+## Exemplos
+
+<p><strong>Entrada:</strong> <bdi lang="en" dir="ltr" translate="no">{"Product, 1 record, CSV, seed 42"}</bdi></p>
+
+<strong>Saída:</strong>
+
+<pre className="typedSample" lang="en" dir="ltr" translate="no">{"id,name,description,price,category,material,color,inStock,rating,reviews\n5fb9220d-9b0f-4d32-a248-6492457c3890,Ergonomic Aluminum Towels,\"Paucek, Kunze and Gerlach's most advanced Pizza technology increases miserly capabilities\",547.11,Outdoors,Wooden,turquoise,false,4.7,88"}</pre>
+
+---
+
+<p><strong>Entrada:</strong> <bdi lang="en" dir="ltr" translate="no">{"Transaction, 100 records, SQL, table seed_payments"}</bdi></p>
+
+<p><strong>Saída:</strong> <bdi lang="en" dir="ltr" translate="no">{"INSERT INTO seed_payments (id, amount, currency, transactionType, account, date, description, status) VALUES (...); — 100 statements, one per line"}</bdi></p>
+
+---
+
+<p><strong>Entrada:</strong> <bdi lang="en" dir="ltr" translate="no">{"User account, 10 records, JSON"}</bdi></p>
+
+<p><strong>Saída:</strong> <bdi lang="en" dir="ltr" translate="no">{"A pretty-printed JSON array of 10 objects with username, email, password, last login, bio, job title and more"}</bdi></p>
+
+## Perguntas frequentes
+
+<details>
+<summary><strong>Os dados são falsos mesmo?</strong></summary>
+
+A biblioteca aberta Faker sorteia nomes, ruas e cidades das suas listas de palavras. Os e-mails terminam em example.com, example.net ou example.org, reservados para exemplos, então nenhum chega a uma pessoa de verdade. Um telefone ainda pode coincidir com um real por acaso; nunca ligue nem mande mensagem para eles.
+
+</details>
+
+<details>
+<summary><strong>Ele segue o formato de telefone do meu país?</strong></summary>
+
+Não. Telefones, estados e códigos postais seguem o padrão dos EUA, e o campo país é um país qualquer. Para outro país, edite essas colunas depois de exportar.
+
+</details>
+
+<details>
+<summary><strong>Os e-mails podem se repetir?</strong></summary>
+
+Com no máximo 100 registros, quase nunca, embora nada confira isso. Cada registro também tem o próprio UUID; use-o como chave.
+
+</details>
+
+<details>
+<summary><strong>Ele gera IBANs ou números de cartão de crédito?</strong></summary>
+
+Aqui não. As transações trazem um número de conta aleatório e um código de moeda. Para os outros, use o Gerador de IBAN fictício e o Gerador de números de cartão de crédito para teste.
+
+</details>
+
+<details>
+<summary><strong>Consigo os mesmos dados de novo?</strong></summary>
+
+Sim. Defina uma semente em Configurações avançadas e anote-a com o tipo e a quantidade; os mesmos três valores dão os mesmos registros em qualquer computador.
+
+</details>
+
+<details>
+<summary><strong>Está de acordo com GDPR / HIPAA?</strong></summary>
+
+Sim — os registros são inventados, não tirados dos dados de ninguém. Mas confira se a amostra que aparece nas suas capturas e demonstrações saiu mesmo desta ferramenta, e não de uma exportação real.
+
+</details>
+
+## Dicas
+
+- Anote a semente, o tipo e a quantidade no repositório, para qualquer pessoa da equipe gerar o mesmo conjunto.
+- Nos inserts SQL, dê à tabela de teste um nome padrão (por exemplo, seed_users), para ser fácil de apagar depois.
+- Para demonstrar interfaces, JSON é o formato mais fácil de importar como dados de teste no React.
+- Acrescente à mão algumas linhas difíceis (um nome com acento, um código postal estrangeiro, uma rua muito comprida): dados certinhos no estilo dos EUA escondem erros de validação.
+- Em demonstrações, defina uma semente para as capturas de tela saírem idênticas toda vez.
+
+## Testar agora
+
+Abra Gerador de dados falsos em <strong>[https://ztools.zaions.com/pt-BR/dummy-data](https://ztools.zaions.com/pt-BR/dummy-data)</strong> para usar a ferramenta.
+
+[Abrir a ferramenta ↗](https://ztools.zaions.com/pt-BR/dummy-data)
+
+---
+
+<small>Última atualização: 2026-12-27 · Autoria: Equipe do ZTools · [Editar esta página no GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/pt-BR/docusaurus-plugin-content-docs/current/tools/generator/fake-data.mdx)</small>

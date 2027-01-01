@@ -1,0 +1,130 @@
+---
+id: cron-expression
+title: "cron 式ビルダー — 作成、解読、実行日時のプレビュー"
+description: "cron 式を画面で組み立てたり、今ある式をわかりやすい言葉に直したりできます。次の 5 回の実行日時を、お使いのタイムゾーンと UTC で表示。5 項目の cron 用です。"
+sidebar_label: "cron 式ビルダー"
+keywords:
+  - "cron expression"
+  - "cron generator"
+  - "cron builder"
+  - "cron decoder"
+  - "cron tester"
+  - "crontab generator"
+  - "kubernetes cron"
+  - "github actions cron"
+  - "free cron tool"
+last_update:
+  date: 2026-12-27
+  author: "ZTools チーム"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# cron 式ビルダー
+
+cron 式は、繰り返しのスケジュールを 5 つの項目で表す文字列で、Unix の `cron`、Kubernetes の CronJob、GitHub Actions をはじめ、多くのスケジューラーで使われます。ZTools の cron 式ツールは、画面のビルダー（分、時、日、月、曜日の選択欄）から式を作り、今ある式をわかりやすい言葉に直し（「At 9:00 AM, on Monday through Friday」＝月曜日から金曜日の午前 9 時）、次の 5 回の実行日時をお使いのタイムゾーンで、その下に UTC で表示します。標準の 5 項目の構文（Linux の cron、Kubernetes）、MON や JAN などの名前、月の最終日を表す `L`、@daily や @hourly などの短縮形を読めます。秒や年の項目がある形式（Quartz、Spring、AWS EventBridge）は読めません。
+
+<ToolCTA href="https://ztools.zaions.com/cron-expression" toolName="cron 式ビルダー" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"5 項目と 6 項目の cron は何が違いますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"5 項目は、昔からある Linux/POSIX の形式で、分、時、日、月、曜日です。Quartz と Spring は先頭に秒の項目を置き、Quartz は末尾に年も置けます。AWS EventBridge が 6 項目なのは、秒ではなく年が加わるためです。このツールは 5 項目の形式を読みます。\"}},{\"@type\":\"Question\",\"name\":\"15 分ごとにジョブを動かすには？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"*/15 * * * * を使います。*/N は、その項目の「N ごと」という意味です。0,15,30,45 * * * * と同じです。\"}},{\"@type\":\"Question\",\"name\":\"「@daily」とは何ですか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"「0 0 * * *」の短縮形で、1 日 1 回、午前 0 時に実行します。ほかに @hourly、@weekly、@monthly、@yearly があり、このツールでも読めます。@reboot は起動時に一度だけ動くので、表示できる実行日時はありません。\"}},{\"@type\":\"Question\",\"name\":\"cron ジョブが思ったとおりに動かないのはなぜですか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"よくある原因は 3 つです。cron デーモンのタイムゾーンが思っていたものと違う（CRON_TZ を設定するか UTC を使う）、ユーザーのシェル環境が読み込まれていない（完全なパスを使う）、式に打ち間違いがある。ここに貼り付ければ、打ち間違いかどうかは確かめられます。\"}},{\"@type\":\"Question\",\"name\":\"月の最終日にだけジョブを動かすには？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"標準の cron に「最終日」はありません。0 0 28-31 * * を使い、スクリプトの中で [ \\\"$(date +\\\\%d -d tomorrow)\\\" = \\\"01\\\" ] という条件を確かめてください。Quartz など一部のスケジューラーでは、最終日を表す L が使えます（このツールでは 0 0 L * *）。\"}},{\"@type\":\"Question\",\"name\":\"日と曜日の項目は何が違いますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"日は 1-31、曜日は 0-6（日曜日=0）か、種類によっては 1-7 です。両方を指定すると、昔ながらの cron は OR として扱い、どちらかに当てはまればジョブが動きます。\"}}]}"}</script>
+</head>
+
+## 使いどころ
+
+### Kubernetes の CronJob をスケジュールする
+
+毎週日曜の 03:00 UTC に動くジョブが必要なら、ビルダーで予定を選び、できた `0 3 * * 0` をコピーして、CronJob の `schedule:` に貼り付けます。プレビューは式をお使いのタイムゾーンで読みますが、CronJob は `timeZone` を設定しない限りクラスターのタイムゾーンで動きます。各回の 1 行目を、クラスターの時計の時刻として読んでください。
+
+### GitHub Actions の定期実行を設定する
+
+GitHub Actions は、`schedule.cron` に標準の 5 項目の cron を使います。式を作り、言葉での説明を確かめて、ワークフローのファイルに貼り付けてください。GitHub は UTC で実行します。現地の時刻に動かすには、まず自分の時刻で式を作り、実行日時の下の UTC を見て、その時をワークフローに入れます。
+
+### 引き継いだ cron 式を解読する
+
+引き継いだサーバーの crontab に `*/15 9-17 * * 1-5` があったとします。貼り付けると、月曜日から金曜日の 9 時台から 17 時台まで、毎時 0、15、30、45 分に実行されるという説明が出て、次の実行日時が並びます。その日の最後が 17:45 であることもわかります。
+
+### 月の最終日に動くジョブを確かめる
+
+「月の最終日」のプリセットを選ぶと `0 0 L * *` になります。次の実行を見ると、12月31日、1月31日、2月28日と続きます。普通の Linux の cron は `L` を知らないので、使う前にスケジューラーが対応しているか確かめてください。
+
+## 仕組み
+
+1. <strong>プリセットか、自分の式から始める</strong>：「平日 · 午前 9 時」などのプリセットをタップするか、5 項目の式を入力します。最初は `0 9 * * 1-5` が入っています。
+2. <strong>項目を 1 つずつ画面で選ぶ</strong>：「項目を選んで作成」を開くと、分、時、日、月、曜日のドロップダウンがあります。入力した式といつも連動し、一覧にない値は「カスタム」と表示されます。
+3. <strong>言葉での説明がその場で更新される</strong>：式を変えるたびに説明も変わります。たとえば、月曜日から金曜日の午前 9 時といった内容です。間違いがあれば、どの項目がなぜ違うのかが表示されます。
+4. <strong>次の 5 回の実行日時を確かめる</strong>：ブラウザーのタイムゾーンで計算し、その名前は一覧の下に示します。お使いの時刻が UTC でない限り、同じ時点の UTC も各回の下に表示します。2月30日のように決して来ない予定なら、そう知らせます。
+5. <strong>式をコピーする</strong>：スケジューラーの設定にコピーします。概要をコピーしたり、実行日時と一緒にテキストファイルでダウンロードしたりもできます。
+
+## 例
+
+<p><strong>入力：</strong> <bdi lang="en" dir="ltr" translate="no">{"Build: every weekday at 9:00 AM"}</bdi></p>
+
+<p><strong>出力：</strong> <bdi lang="en" dir="ltr" translate="no">{"0 9 * * 1-5"}</bdi></p>
+
+---
+
+<p><strong>入力：</strong> <bdi lang="en" dir="ltr" translate="no">{"Decode: */15 9-17 * * 1-5"}</bdi></p>
+
+<p><strong>出力：</strong> <bdi lang="en" dir="ltr" translate="no">{"At minute 0, 15, 30, and 45 past hour 9 through 17, on Monday through Friday."}</bdi></p>
+
+## よくある質問
+
+<details>
+<summary><strong>5 項目と 6 項目の cron は何が違いますか？</strong></summary>
+
+5 項目は、昔からある Linux/POSIX の形式で、分、時、日、月、曜日です。Quartz と Spring は先頭に秒の項目を置き、Quartz は末尾に年も置けます。AWS EventBridge が 6 項目なのは、秒ではなく年が加わるためです。このツールは 5 項目の形式を読みます。
+
+</details>
+
+<details>
+<summary><strong>15 分ごとにジョブを動かすには？</strong></summary>
+
+`*/15 * * * *` を使います。`*/N` は、その項目の「N ごと」という意味です。`0,15,30,45 * * * *` と同じです。
+
+</details>
+
+<details>
+<summary><strong>「@daily」とは何ですか？</strong></summary>
+
+「0 0 * * *」の短縮形で、1 日 1 回、午前 0 時に実行します。ほかに @hourly、@weekly、@monthly、@yearly があり、このツールでも読めます。@reboot は起動時に一度だけ動くので、表示できる実行日時はありません。
+
+</details>
+
+<details>
+<summary><strong>cron ジョブが思ったとおりに動かないのはなぜですか？</strong></summary>
+
+よくある原因は 3 つです。cron デーモンのタイムゾーンが思っていたものと違う（`CRON_TZ` を設定するか UTC を使う）、ユーザーのシェル環境が読み込まれていない（完全なパスを使う）、式に打ち間違いがある。ここに貼り付ければ、打ち間違いかどうかは確かめられます。
+
+</details>
+
+<details>
+<summary><strong>月の最終日にだけジョブを動かすには？</strong></summary>
+
+標準の cron に「最終日」はありません。`0 0 28-31 * *` を使い、スクリプトの中で `[ "$(date +\\%d -d tomorrow)" = "01" ]` という条件を確かめてください。Quartz など一部のスケジューラーでは、最終日を表す `L` が使えます（このツールでは `0 0 L * *`）。
+
+</details>
+
+<details>
+<summary><strong>日と曜日の項目は何が違いますか？</strong></summary>
+
+日は 1-31、曜日は 0-6（日曜日=0）か、種類によっては 1-7 です。両方を指定すると、昔ながらの cron は OR として扱い、どちらかに当てはまればジョブが動きます。
+
+</details>
+
+## ヒント
+
+- 次の実行日時を必ず確かめましょう。打ち間違いで夜間のジョブを逃す前に気づけます。
+- 夏時間の思わぬ影響を避けるため、本番では UTC を使い、cron の行のそばのコメントにタイムゾーンを書いておきましょう。
+- 多くのジョブをちょうど 0 分に集めないでください。1 時間の中に分散させると、CPU の負荷が一度に跳ね上がるのを抑えられます。
+- 毎月第 2 火曜日のような複雑な予定には、Airflow や Temporal のような本格的なスケジューラーを使ってください。cron は単純な予定向けです。
+
+## 今すぐ試す
+
+<strong>[https://ztools.zaions.com/ja/cron-expression](https://ztools.zaions.com/ja/cron-expression)</strong>でcron 式ビルダーを開いて使います。
+
+[ツールを開く ↗](https://ztools.zaions.com/ja/cron-expression)
+
+---
+
+<small>最終更新：2026-12-27 · 執筆：ZTools チーム · [このページを GitHub で編集](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/ja/docusaurus-plugin-content-docs/current/tools/generator/cron-expression.mdx)</small>

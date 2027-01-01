@@ -1,0 +1,131 @@
+---
+id: obfuscate-json
+title: "JSON 難読化 — uXXXX へのエスケープと圧縮、無料"
+description: "JSON を一目では読めない形にします。文字は uXXXX のコードになりますが、解析すれば元と同じデータです。圧縮だけもできます。暗号化ではありません。"
+sidebar_label: "JSON 難読化"
+keywords:
+  - "obfuscate json"
+  - "json unicode escape"
+  - "escape json characters"
+  - "json obfuscator"
+  - "minify json"
+last_update:
+  date: 2026-12-27
+  author: "ZTools チーム"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# JSON 難読化
+
+JSON の難読化とは、内容を変えずに読みにくくすることです。このツールは、キーと値の文字を \\uXXXX のコードに書き換えます。たとえば "Ada" は "\\u0041\\u0064\\u0061" になります。結果は有効な JSON のままで、どのパーサーで読んでも同じデータに戻ります。つまり、秘密を守る力はありません。暗号化ではなく、個人データを隠したり削除したりすることもありません。ファイルにメールアドレス、トークン、名前が含まれているなら、共有する前に置き換えてください。ZTools の「JSON 難読化」はブラウザー内で動作し、圧縮（スペースと改行を取り除く）と難読化（文字をエスケープする）の 2 つの方法があります。
+
+<ToolCTA href="https://ztools.zaions.com/obfuscate-json" toolName="JSON 難読化" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"データは匿名化されますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"いいえ。名前、メールアドレス、数値はすべて残っていて、どの JSON パーサーでも読めます。ファイルを安全に共有するには、先に自分で機密の値を置き換えてください。\"}},{\"@type\":\"Question\",\"name\":\"難読化は元に戻せますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"はい、数秒で戻せます。JSON.parse やどの JSON フォーマッターでも、元のテキストになります。パスワード、トークン、鍵を隠すために使わないでください。\"}},{\"@type\":\"Question\",\"name\":\"スキーマの検証に影響しますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"いいえ。解析したあとのデータは同じなので、型も形式もキーの名前もそのまま一致します。\"}},{\"@type\":\"Question\",\"name\":\"配列の中の値も難読化できますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"はい。文字列は、配列や入れ子のオブジェクトの中でも、どの深さでもエスケープされます。数値、true、false、null は、JSON にエスケープした書き方がないので、そのまま残ります。\"}},{\"@type\":\"Question\",\"name\":\"エスケープした JSON なら、プライバシーの規則の下でも共有できますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"エスケープしても、その点は何も変わりません。エスケープした個人データも、個人データです。このツールはブラウザー内で動作し、貼り付けた内容をアップロードしません。何を共有してよいかは、組織のプライバシー担当者に確認してください。\"}},{\"@type\":\"Question\",\"name\":\"出力が入力より大きくなるのはなぜですか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"普通の英字は 1 バイトですが、エスケープすると 1 文字が 6 バイトになります。そのため、難読化したファイルは数倍の大きさになることがあります。「圧縮」なら小さくなります。\"}}]}"}</script>
+</head>
+
+## 使いどころ
+
+### クイズやゲームのデータを、ざっと読まれないようにする
+
+JSON ファイルに入ったクイズの答えやステージのデータは、ブラウザーの開発者ツールで簡単に読めます。エスケープすれば目に飛び込んでくることはなくなります。ただし、デコードすれば誰でも読めます。
+
+### ASCII しか通らないシステムで JSON を送る
+
+古いログの処理や設定の欄では、アクセント付き文字や絵文字が壊れることがあります。「ASCII 以外だけをエスケープ」をオンにすると、Zürich は Z\\u00fcrich になり、普通の英文は読めるまま残ります。
+
+### ウェブページの中に JSON を入れる
+
+script タグの中の JSON は、値に script の終了タグが含まれているとページを壊します。「スクリプトに安全」をオンにすると / を \\/ と書くので、データの中の文字でタグが途中で閉じることはありません。
+
+### ペイロードを小さくする
+
+圧縮は、文字列の外にあるスペースと改行をすべて取り除きます。結果の上のバッジに、前後のサイズが表示されます。
+
+## 仕組み
+
+1. <strong>JSON を貼り付ける</strong>：JSON.parse で検査します。コメント、一重引用符、末尾のカンマがあると、行と列を示すエラーになります。
+2. <strong>方法を選ぶ</strong>：「圧縮」はスペースと改行を取り除きます。「難読化」は、さらに引用符の中の文字を \\uXXXX のコードにします。
+3. <strong>細かい設定を決める</strong>：「詳細設定」では、キーの名前を読めるまま残す、ASCII 以外の文字だけをエスケープする、出力をスクリプトに安全な形にする、キーを A から Z の順に並べ替える、といった設定ができます。
+4. <strong>コピーするかダウンロードする</strong>：結果は入力に合わせて更新されます。コピーするか、.json ファイルでダウンロードします。
+
+## 例
+
+<p><strong>入力：</strong> <bdi lang="en" dir="ltr" translate="no">{"{\"email\":\"a@b.co\"}, Obfuscate"}</bdi></p>
+
+<p><strong>出力：</strong> <bdi lang="en" dir="ltr" translate="no">{"{\"\\u0065\\u006d\\u0061\\u0069\\u006c\":\"\\u0061\\u0040\\u0062\\u002e\\u0063\\u006f\"}. Any JSON parser reads it back as the original."}</bdi></p>
+
+---
+
+<p><strong>入力：</strong> <bdi lang="en" dir="ltr" translate="no">{"{\"city\":\"Zürich\"}, Obfuscate with \"Escape non-ASCII only\""}</bdi></p>
+
+<p><strong>出力：</strong> <bdi lang="en" dir="ltr" translate="no">{"{\"city\":\"Z\\u00fcrich\"}. Only the ü changes."}</bdi></p>
+
+---
+
+<p><strong>入力：</strong> <bdi lang="en" dir="ltr" translate="no">{"{\"url\":\"a/b\"}, Minify with \"Script-safe\""}</bdi></p>
+
+<p><strong>出力：</strong> <bdi lang="en" dir="ltr" translate="no">{"{\"url\":\"a\\/b\"}. A parser reads it back as a/b."}</bdi></p>
+
+## よくある質問
+
+<details>
+<summary><strong>データは匿名化されますか？</strong></summary>
+
+いいえ。名前、メールアドレス、数値はすべて残っていて、どの JSON パーサーでも読めます。ファイルを安全に共有するには、先に自分で機密の値を置き換えてください。
+
+</details>
+
+<details>
+<summary><strong>難読化は元に戻せますか？</strong></summary>
+
+はい、数秒で戻せます。JSON.parse やどの JSON フォーマッターでも、元のテキストになります。パスワード、トークン、鍵を隠すために使わないでください。
+
+</details>
+
+<details>
+<summary><strong>スキーマの検証に影響しますか？</strong></summary>
+
+いいえ。解析したあとのデータは同じなので、型も形式もキーの名前もそのまま一致します。
+
+</details>
+
+<details>
+<summary><strong>配列の中の値も難読化できますか？</strong></summary>
+
+はい。文字列は、配列や入れ子のオブジェクトの中でも、どの深さでもエスケープされます。数値、true、false、null は、JSON にエスケープした書き方がないので、そのまま残ります。
+
+</details>
+
+<details>
+<summary><strong>エスケープした JSON なら、プライバシーの規則の下でも共有できますか？</strong></summary>
+
+エスケープしても、その点は何も変わりません。エスケープした個人データも、個人データです。このツールはブラウザー内で動作し、貼り付けた内容をアップロードしません。何を共有してよいかは、組織のプライバシー担当者に確認してください。
+
+</details>
+
+<details>
+<summary><strong>出力が入力より大きくなるのはなぜですか？</strong></summary>
+
+普通の英字は 1 バイトですが、エスケープすると 1 文字が 6 バイトになります。そのため、難読化したファイルは数倍の大きさになることがあります。「圧縮」なら小さくなります。
+
+</details>
+
+## ヒント
+
+- 項目を名前で探す必要があるなら、「オブジェクトのキーもエスケープ」をオフにしましょう。
+- 今のブラウザーでは、桁の多い ID もここですべての桁が残ります。ただし、あとでファイルを読む JavaScript は、9,007,199,254,740,991 を超える整数を丸めます。念のため引用符で囲んでおきましょう。
+- 難読化したファイルをもう一度読むには、ここに貼り付けて「圧縮」を選ぶか、JSON ビューアーで開きましょう。
+- エスケープしてあってもなくても、JSON を公開する前に秘密の値がないか探しましょう。スタックトレースには、ユーザー名や ID を含むパスがよくあります。
+
+## 今すぐ試す
+
+<strong>[https://ztools.zaions.com/ja/obfuscate-json](https://ztools.zaions.com/ja/obfuscate-json)</strong>でJSON 難読化を開いて使います。
+
+[ツールを開く ↗](https://ztools.zaions.com/ja/obfuscate-json)
+
+---
+
+<small>最終更新：2026-12-27 · 執筆：ZTools チーム · [このページを GitHub で編集](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/ja/docusaurus-plugin-content-docs/current/tools/data/obfuscate-json.mdx)</small>

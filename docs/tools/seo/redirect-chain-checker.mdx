@@ -1,24 +1,24 @@
 ---
 id: redirect-chain-checker
-title: "Redirect Chain Checker — Free Online, Browser"
-description: "Check the redirect chain of any URL and catch loops and slow hops. Shows each hop's status code and time, and the address the chain finally lands on."
+title: "Redirect Chain Checker — Find Redirects in HTML, Free"
+description: "Check a page's HTML for redirect chains and loops: meta refresh tags, JavaScript redirects, and canonical and og:url tags that disagree. Each one gets a fix."
 sidebar_label: "Redirect Chain Checker"
 keywords:
   - "redirect chain checker"
-  - "url redirect tracer"
+  - "meta refresh checker"
   - "detect redirect loop"
-  - "redirect path tool"
-  - "301 chain checker"
+  - "javascript redirect finder"
+  - "canonical og url mismatch"
 last_update:
-  date: 2026-05-06
-  author: The ZTools team
+  date: 2026-12-27
+  author: "The ZTools team"
 ---
 
 import ToolCTA from '@site/src/components/ToolCTA';
 
 # Redirect Chain Checker
 
-A redirect chain happens when a URL redirects to another URL, which redirects again, and so on. Each hop adds latency, costs SEO juice, and risks loops. Long chains (3+ hops) are red flags; the ideal redirect is one direct 301. The ZTools Redirect Chain Checker follows the redirect chain for any URL, reports each hop's status code, latency, and final destination. Useful for SEO audits, debugging deployment redirects, and finding loops. CORS limitations apply — works best on your own domain or CORS-permissive APIs.
+A redirect chain happens when a URL redirects to another URL, which redirects again, and so on. Each hop adds latency and another chance of a loop; the ideal redirect is one direct 301. Some redirects are written in the page itself, and those are the ones the ZTools Redirect Chain Checker finds: meta refresh tags, JavaScript redirects, and tags that send mixed signals, such as a canonical that differs from og:url. Paste the HTML or fetch a URL. It does not report the 301 and 302 answers a server sends; your browser's Network tab or curl shows those.
 
 <ToolCTA href="https://ztools.zaions.com/redirect-chain-checker" toolName="Redirect Chain Checker" kind="browser" />
 
@@ -26,74 +26,74 @@ A redirect chain happens when a URL redirects to another URL, which redirects ag
 
 ### Audit migration redirects
 
-After a domain move, verify old-URL → new-URL is a single 301, not 301 → 301 → 301 chain.
+After a domain move, old templates can keep a meta refresh or a window.location line to the old address. Paste the page and see every target.
 
 ### Find redirect loops
 
-A → B → A indicates a misconfiguration. Tool detects loops and stops.
+Enter the page's own URL in the settings. A meta refresh or script that points back to the same page is flagged as a redirect loop.
 
-### Measure redirect latency
+### Find stacked redirects
 
-Each hop adds ~100-500 ms. Long chains hurt user experience.
+A page with two meta refresh tags, or a meta refresh and a script redirect together, is marked as a chain risk.
 
-### Verify HTTPS upgrade
+### Catch links back to HTTP
 
-http://example.com should redirect to https://example.com once (not multiple times).
+A redirect from your page to an http:// address drops the visitor out of HTTPS. The checker marks it as an error.
 
 ## How it works
 
-1. **Paste URL** — Any URL, with or without protocol.
-2. **Follow redirects** — Tool sends fetch with redirect: "manual" and walks the chain hop by hop.
-3. **Record per hop** — Status code, Location header, latency, response time.
-4. **Detect loops + endpoint** — Maximum 10 hops then stop (Chrome's limit). Loops detected by repeated URL.
+1. <strong>Paste HTML or fetch a URL</strong> — Pasted HTML needs no account. Fetching a URL goes through our server and needs a Google sign-in, with a monthly allowance.
+2. <strong>Add the page's own URL</strong> — Optional, for pasted HTML. It turns relative targets into full addresses and makes loop detection possible.
+3. <strong>Read the findings</strong> — Each finding shows its type, its target, whether it is an error or a warning, and what to do about it.
+4. <strong>Copy or download the report</strong> — A plain-text list of every finding, ready for a ticket.
 
 ## Examples
 
-**Input:** http://example.com
+<strong>Input:</strong> &lt;meta http-equiv="refresh" content="0;url=https://example.com/new"&gt;
 
-**Output:** Hop 1: 301 → https://example.com. Hop 2: 200 OK. Total: 2 hops, ~250 ms.
+<strong>Output:</strong> Error: Meta Refresh (0s) to https://example.com/new, with the advice to use a server-side 301 or 302 instead.
 
 ---
 
-**Input:** olddomain.com path
+<strong>Input:</strong> Page URL https://example.com/old, with a 0-second refresh to /old
 
-**Output:** Hop 1: 301 → www.olddomain.com. Hop 2: 301 → newdomain.com. Hop 3: 200. 3 hops — too long for SEO.
+<strong>Output:</strong> Two errors: Meta Refresh (0s) and Redirect Loop, both to https://example.com/old.
 
 ## Frequently asked questions
 
 <details>
-<summary>**CORS limitations?**</summary>
+<summary><strong>Does it show 301 and 302 redirects?</strong></summary>
 
-Most cross-origin redirects can't be followed in a browser. Tool works for same-origin or CORS-permissive endpoints. For arbitrary URLs, use curl or a server-side checker.
-
-</details>
-
-<details>
-<summary>**Maximum chain length?**</summary>
-
-Tool stops at 10 hops (Chrome's default limit). Loops detected before that.
+No. Those are in the server's response, not in the HTML. Run curl -IL https://example.com, or open the Network tab in your browser's developer tools and turn on "Preserve log".
 
 </details>
 
 <details>
-<summary>**Privacy?**</summary>
+<summary><strong>Which JavaScript redirects does it recognize?</strong></summary>
 
-Tool sends fetch from the browser; the target server logs the request. No upload to ZTools.
+window.location or plain location, with .href, .replace() or .assign(), and document.location with or without .href, when the address is written in quotes. The same forms after top., self. or parent. count too. An address built from variables is not found.
+
+</details>
+
+<details>
+<summary><strong>Privacy?</strong></summary>
+
+Pasted HTML stays in your browser. When you fetch a URL, our server downloads the page, so the target site logs a request from us.
 
 </details>
 
 ## Tips
 
 - Aim for 0-1 redirect hops. Two hops is acceptable, 3+ hurts SEO and UX.
-- For HTTPS migration: http://x.com → https://x.com is fine (one hop). Double redirects (https → www → final) are common but avoidable.
+- For HTTPS migration, send http://x.com straight to the final https:// address. Double redirects (http → https → www) are common but avoidable.
 - For domain migrations, update every internal link to the new URL — don't rely on redirects.
 
 ## Try it now
 
-Open Redirect Chain Checker at **[https://ztools.zaions.com/redirect-chain-checker](https://ztools.zaions.com/redirect-chain-checker)** to use the tool.
+Open Redirect Chain Checker at <strong>[https://ztools.zaions.com/redirect-chain-checker](https://ztools.zaions.com/redirect-chain-checker)</strong> to use the tool.
 
 [Open the tool ↗](https://ztools.zaions.com/redirect-chain-checker)
 
 ---
 
-*Last updated: 2026-05-06 · Author: The ZTools team · [Edit this page on GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/docs/tools/seo/redirect-chain-checker.mdx)*
+<small>Last updated: 2026-12-27 · Author: The ZTools team · [Edit this page on GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/docs/tools/seo/redirect-chain-checker.mdx)</small>

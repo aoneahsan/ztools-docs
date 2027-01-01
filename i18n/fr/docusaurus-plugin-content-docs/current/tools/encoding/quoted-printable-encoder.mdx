@@ -1,0 +1,135 @@
+---
+id: quoted-printable-encoder
+title: "Encodeur Quoted-Printable : encodage MIME sûr pour l’e-mail"
+description: "Encodez et décodez le quoted-printable (RFC 2045). Lisez la source brute d’un e-mail avec ses accents, sans les sauts de ligne souples. Toujours en UTF-8."
+sidebar_label: "Encodeur Quoted-Printable"
+keywords:
+  - "quoted printable encoder"
+  - "qp encoder"
+  - "qp decoder"
+  - "mime encoding"
+  - "rfc 2045"
+  - "email encoding"
+  - "free quoted printable tool"
+last_update:
+  date: 2026-12-26
+  author: "L’équipe ZTools"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# Encodeur Quoted-Printable
+
+Le quoted-printable (QP) est un encodage MIME (RFC 2045) qui représente des données 8 bits avec les seuls caractères ASCII imprimables, ce qui reste nécessaire dans l’e-mail, où certains intermédiaires gèrent encore mal le contenu 8 bits. Il écrit les octets non imprimables ou spéciaux sous la forme `=NN` (NN étant la valeur hexa de l’octet) et coupe les longues lignes. L’Encodeur Quoted-Printable de ZTools encode et décode, respecte les règles des sauts de ligne souples (lignes ≤ 76 caractères, avec `=` pour la suite), conserve correctement les caractères UTF-8 sur plusieurs octets, et convient pour examiner la source brute d’un e-mail ou en produire un corps sûr.
+
+<ToolCTA href="https://ztools.zaions.com/tools/quoted-printable-encoder" toolName="Encodeur Quoted-Printable" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"En quoi le QP diffère-t-il du base64 ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Le base64 est un encodage plus sûr pour du binaire quelconque, mais il gonfle la taille de 33 % et se lit moins bien. Le QP est plus économe pour un texte surtout ASCII avec quelques caractères non ASCII (seuls les octets spéciaux gonflent), et laisse lire directement l’essentiel du contenu.\"}},{\"@type\":\"Question\",\"name\":\"Qu’est-ce qu’un « saut de ligne souple » ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Une ligne qui se termine par =\\\\r\\\\n (en CRLF) ou =\\\\n (LF). Le décodeur les retire et rend une seule longue ligne logique. Ils servent à respecter la limite de 76 caractères par ligne sans casser le contenu.\"}},{\"@type\":\"Question\",\"name\":\"Faut-il encoder « = » en « =3D » ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Oui, toujours. L’encodeur le fait pour vous.\"}},{\"@type\":\"Question\",\"name\":\"Et les blancs ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Les espaces et les tabulations en fin de ligne doivent être encodées (=20 / =09), car les relais de messagerie suppriment parfois les blancs de fin. L’encodeur le fait à chaque ligne.\"}},{\"@type\":\"Question\",\"name\":\"Conserve-t-il l’UTF-8 ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Oui, les séquences UTF-8 de plusieurs octets s’encodent octet par octet (par exemple é = 0xC3 0xA9 → =C3=A9).\"}},{\"@type\":\"Question\",\"name\":\"Pourquoi ai-je une erreur en décodant un e-mail ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Soit un = est suivi d’autre chose que deux chiffres hexa ou un saut de ligne, et le message en donne la position, soit les octets ne sont pas de l’UTF-8. Un vieil e-mail en ISO-8859-1 écrit é sous la forme =E9, qui n’est pas de l’UTF-8 valide à elle seule.\"}}]}"}</script>
+</head>
+
+## Cas d’utilisation
+
+### Lire la source brute d’un e-mail
+
+La messagerie affiche « Content-Transfer-Encoding: quoted-printable » et des =E2=82=AC partout dans le corps. Décodez pour lire le message Unicode d’origine.
+
+### Composer un e-mail par programme
+
+Un script d’envoi maison doit produire du QP pour le contenu non ASCII. Encodez le corps du message avant d’assembler le message MIME.
+
+### Déboguer un mojibake dans un e-mail
+
+Des lettres accentuées arrivent illisibles dans un e-mail. Décodez ici le texte brut : s’il se lit bien, l’encodage était bon et c’est le jeu de caractères déclaré qui est faux ; si vous avez une erreur UTF-8, l’e-mail a été envoyé dans un autre jeu de caractères.
+
+### Analyse d’e-mails pour une enquête
+
+Les enquêteurs lisent des fichiers `.eml` bruts. Décoder le QP rend le contenu lisible.
+
+## Comment ça marche
+
+1. <strong>Choisissez le mode</strong> : Encoder (texte brut → QP) ou décoder (QP → texte brut).
+2. <strong>Collez le contenu</strong> : Un texte ordinaire à encoder, ou le corps quoted-printable d’un e-mail à décoder. L’encodage des caractères est toujours l’UTF-8.
+3. <strong>Lisez le résultat</strong> : À l’encodage, les octets 33–60 et 62–126 passent tels quels, comme les espaces à l’intérieur d’une ligne ; les autres deviennent `=NN`. Les lignes sont coupées à 76 caractères par des sauts de ligne souples `=`. Au décodage, c’est l’inverse, et les lignes coupées sont recollées.
+4. <strong>Changez la coupure des lignes</strong> : Les paramètres avancés proposent des lignes de 76, 72 ou 64 caractères ou aucune coupure, et un interrupteur qui encode chaque espace et chaque tabulation.
+5. <strong>Copiez ou téléchargez</strong> : Copiez le résultat ou enregistrez-le en fichier .txt. La flèche d’inversion le remet en entrée pour que vous puissiez le vérifier.
+
+## Exemples
+
+<p><strong>Saisie :</strong> <bdi lang="en" dir="ltr" translate="no">{"Hello, world! → encode"}</bdi></p>
+
+<p><strong>Résultat :</strong> <bdi lang="en" dir="ltr" translate="no">{"Hello, world! (no special chars; passes through)"}</bdi></p>
+
+---
+
+<p><strong>Saisie :</strong> <bdi lang="en" dir="ltr" translate="no">{"café → encode (UTF-8)"}</bdi></p>
+
+<p><strong>Résultat :</strong> <bdi lang="en" dir="ltr" translate="no">{"caf=C3=A9"}</bdi></p>
+
+---
+
+<p><strong>Saisie :</strong> <bdi lang="en" dir="ltr" translate="no">{"caf=C3=A9 → decode"}</bdi></p>
+
+<p><strong>Résultat :</strong> <bdi lang="en" dir="ltr" translate="no">{"café"}</bdi></p>
+
+## Questions fréquentes
+
+<details>
+<summary><strong>En quoi le QP diffère-t-il du base64 ?</strong></summary>
+
+Le base64 est un encodage plus sûr pour du binaire quelconque, mais il gonfle la taille de 33 % et se lit moins bien. Le QP est plus économe pour un texte surtout ASCII avec quelques caractères non ASCII (seuls les octets spéciaux gonflent), et laisse lire directement l’essentiel du contenu.
+
+</details>
+
+<details>
+<summary><strong>Qu’est-ce qu’un « saut de ligne souple » ?</strong></summary>
+
+Une ligne qui se termine par `=\\r\\n` (en CRLF) ou `=\\n` (LF). Le décodeur les retire et rend une seule longue ligne logique. Ils servent à respecter la limite de 76 caractères par ligne sans casser le contenu.
+
+</details>
+
+<details>
+<summary><strong>Faut-il encoder « = » en « =3D » ?</strong></summary>
+
+Oui, toujours. L’encodeur le fait pour vous.
+
+</details>
+
+<details>
+<summary><strong>Et les blancs ?</strong></summary>
+
+Les espaces et les tabulations en fin de ligne doivent être encodées (=20 / =09), car les relais de messagerie suppriment parfois les blancs de fin. L’encodeur le fait à chaque ligne.
+
+</details>
+
+<details>
+<summary><strong>Conserve-t-il l’UTF-8 ?</strong></summary>
+
+Oui, les séquences UTF-8 de plusieurs octets s’encodent octet par octet (par exemple `é` = 0xC3 0xA9 → `=C3=A9`).
+
+</details>
+
+<details>
+<summary><strong>Pourquoi ai-je une erreur en décodant un e-mail ?</strong></summary>
+
+Soit un = est suivi d’autre chose que deux chiffres hexa ou un saut de ligne, et le message en donne la position, soit les octets ne sont pas de l’UTF-8. Un vieil e-mail en ISO-8859-1 écrit é sous la forme =E9, qui n’est pas de l’UTF-8 valide à elle seule.
+
+</details>
+
+## Astuces
+
+- Pour un e-mail créé par programme, utilisez la bibliothèque MIME de votre langage plutôt que d’encoder le QP à la main.
+- Face à un mojibake d’e-mail, décodez d’abord le QP, vérifiez ENSUITE le jeu de caractères : l’ordre des opérations compte.
+- Copiez la source brute avec ses sauts de ligne intacts. Le décodeur accepte les fins de ligne de Windows, d’Unix et des vieux Mac, ainsi que des espaces après une coupure souple.
+- Après l’encodage, faites l’aller-retour par le décodage pour vérifier que rien n’a été perdu.
+- Pour du binaire quelconque, préférez le base64 : le quoted-printable convient à un texte fait surtout de lettres simples.
+
+## Essayer maintenant
+
+Ouvrez Encodeur Quoted-Printable sur <strong>[https://ztools.zaions.com/fr/tools/quoted-printable-encoder](https://ztools.zaions.com/fr/tools/quoted-printable-encoder)</strong> pour utiliser l’outil.
+
+[Ouvrir l’outil ↗](https://ztools.zaions.com/fr/tools/quoted-printable-encoder)
+
+---
+
+<small>Dernière mise à jour : 2026-12-26 · Auteur : L’équipe ZTools · [Modifier cette page sur GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/fr/docusaurus-plugin-content-docs/current/tools/encoding/quoted-printable-encoder.mdx)</small>

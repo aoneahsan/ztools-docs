@@ -1,0 +1,144 @@
+---
+id: hex-to-text-converter
+title: "16 進数からテキストに変換 — 16 進数と ASCII を相互に変換、無料"
+description: "16 進数を ASCII テキストに、テキストを 16 進数に変換。48 65 6c 6c 6f も 48656c6c6f も使え、バイト数を数え、大文字やスペースなしの 16 進数にもできます。"
+sidebar_label: "16 進数をテキストに変換"
+keywords:
+  - "hex to text"
+  - "hex to ascii"
+  - "hex string to text"
+  - "text to hex"
+  - "hex decoder"
+  - "hexadecimal converter"
+last_update:
+  date: 2026-12-27
+  author: "ZTools チーム"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# 16 進数をテキストに変換
+
+16 進数からテキストへの変換ツールは、16 進数のバイト値と、人が読めるテキストを相互に変換します。パケットキャプチャやメモリーの表示で得た 16 進ダンプの解読、バイナリープロトコルに入れる文字列のエンコード、文字コードの不具合の調査、テストデータの作成、CTF やフォレンジックに使われます。ZTools の変換ツールはバイトを UTF-8 として読むので、普通の英文も、アクセント付き文字も、絵文字も正しく表示されます。バイトの間のスペース、コロン、改行は無視し、0x の接頭辞も無視します。逆の向きでは、スペースで区切った小文字の 16 進数を書き出し、2 つのボタンで大文字にしたり、スペースを外したりできます。普通の英字は 1 バイト、アクセント付き文字は 2 バイト、ほとんどの絵文字は 4 バイトです。
+
+<ToolCTA href="https://ztools.zaions.com/hex-to-text-converter" toolName="16 進数をテキストに変換" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"UTF-8 をデコードできますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"はい、どちらの向きにも対応しています。C3 A9 は é に、F0 9F 98 80 は 😀 になります。古い Latin-1 のファイルにある E9 1 つだけのような、UTF-8 として正しくないバイトは � と表示されます。\"}},{\"@type\":\"Question\",\"name\":\"16 進数が 2 桁ずつなのはなぜですか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"1 バイト = 8 ビット = 16 進数 2 桁（1 桁が 4 ビット）だからです。桁数が奇数なら、たいていコピーするときに 1 桁抜けています。それでもツールは変換し、最後の桁を 1 つのバイトとして読みます。\"}},{\"@type\":\"Question\",\"name\":\"16 進数ではないものを貼り付けるとどうなりますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"0〜9 と A〜F 以外の文字は飛ばします。単語には注意してください。含まれる a から f の文字が 16 進数の桁として数えられるので、バイトだけを貼り付けましょう。\"}},{\"@type\":\"Question\",\"name\":\"ハッシュの計算に使えますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"いいえ。ハッシュにはアルゴリズムごとの計算が必要で、このツールは表記を変えるだけです。ハッシュには、「ハッシュ生成」か「ファイルハッシュ計算」を使ってください。\"}},{\"@type\":\"Question\",\"name\":\"ビッグエンディアンとリトルエンディアンのどちらですか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"複数バイトの数値では、バイトの順序が問題になります。UTF-8 のテキストではバイトの順序がいつも同じなので、その心配はありません。このツールはバイトを左から右へ読み、数値の変換はしません。\"}},{\"@type\":\"Question\",\"name\":\"16 進数にスペースが入っているのはなぜですか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"慣習です。スペースがあってもなくても、どちらも有効です。48 65 6c 6c 6f と出力するツールも、48656c6c6f と出力するツールもあります。このツールはどちらも受け付け、「スペースなし」を押すと自分の出力からスペースを外します。\"}}]}"}</script>
+</head>
+
+## 使いどころ
+
+### ネットワークのパケットの調査
+
+Wireshark や tcpdump は、ペイロードを 16 進数で表示します。変換すれば、HTTP ヘッダーや平文のプロトコルのデータを読めます。
+
+### メモリーやバイナリーファイルの調査
+
+hexdump は、ファイルの中身を 16 進数で表示します。左側のオフセットは除き、バイトの列だけをコピーして変換すると、埋め込まれた文字列が見つかります。
+
+### CTF やフォレンジックの問題
+
+CTF の問題では、16 進数にした文字列の中にフラグが隠されていることがよくあります。まずは変換してみましょう。
+
+### バイナリープロトコルのテストデータ
+
+バイナリープロトコルのテストデータは、「このテキストを表す 16 進数のバイト」です。「hello」をエンコードすると 68 65 6c 6c 6f になります。
+
+### 文字化けの原因を調べる
+
+「é」のはずの場所に「Ã©」と表示されている。16 進数に変換すると c3 83 c2 a9 です。é だけなら c3 a9 なので、1 つの文字が二重にエンコードされているとわかります。
+
+## 仕組み
+
+1. <strong>向きを選ぶ</strong>：「16 進数 → テキスト」か「テキスト → 16 進数」を選びます。「例」を押すと、選んだ向きのサンプルが入ります。
+2. <strong>16 進数かテキストを貼り付ける</strong>：16 進数は、スペースがあってもなくても、大文字でも小文字でもかまいません。バイトの前の `0x` と `\\x` は無視します。
+3. <strong>変換する</strong>：「テキストに変換」か「16 進数に変換」を押します。16 進数 2 桁が 1 バイトです。普通の英字は 1 組、é は 2 組、😀 は 4 組になります。
+4. <strong>16 進数の書き方を整える</strong>：テキストを 16 進数に変換したあと、「大文字」か「スペースなし」で結果の書き方を変えられます。
+5. <strong>コピーするか、向きを切り替える</strong>：結果をコピーします。「切り替え」を押すと、結果を新しい入力にして向きが逆になります。
+
+## 例
+
+<p><strong>入力：</strong> <bdi lang="en" dir="ltr" translate="no">{"`48 65 6c 6c 6f`"}</bdi></p>
+
+<p><strong>出力：</strong> <bdi lang="en" dir="ltr" translate="no">{"\"Hello\" — classic ASCII hex."}</bdi></p>
+
+---
+
+<p><strong>入力：</strong> <bdi lang="en" dir="ltr" translate="no">{"`47 45 54 20 2F`"}</bdi></p>
+
+<p><strong>出力：</strong> <bdi lang="en" dir="ltr" translate="no">{"\"GET /\" — the start of an HTTP request in a packet capture."}</bdi></p>
+
+---
+
+<p><strong>入力：</strong> <bdi lang="en" dir="ltr" translate="no">{"\"World\" → hex"}</bdi></p>
+
+<p><strong>出力：</strong> <bdi lang="en" dir="ltr" translate="no">{"`57 6f 72 6c 64` (5 bytes ASCII)."}</bdi></p>
+
+---
+
+<p><strong>入力：</strong> <bdi lang="en" dir="ltr" translate="no">{"`c3a9` (no spaces)"}</bdi></p>
+
+<p><strong>出力：</strong> <bdi lang="en" dir="ltr" translate="no">{"\"é\" — two bytes, one letter. Digits are read in pairs, so spaces are optional."}</bdi></p>
+
+## よくある質問
+
+<details>
+<summary><strong>UTF-8 をデコードできますか？</strong></summary>
+
+はい、どちらの向きにも対応しています。C3 A9 は é に、F0 9F 98 80 は 😀 になります。古い Latin-1 のファイルにある E9 1 つだけのような、UTF-8 として正しくないバイトは � と表示されます。
+
+</details>
+
+<details>
+<summary><strong>16 進数が 2 桁ずつなのはなぜですか？</strong></summary>
+
+1 バイト = 8 ビット = 16 進数 2 桁（1 桁が 4 ビット）だからです。桁数が奇数なら、たいていコピーするときに 1 桁抜けています。それでもツールは変換し、最後の桁を 1 つのバイトとして読みます。
+
+</details>
+
+<details>
+<summary><strong>16 進数ではないものを貼り付けるとどうなりますか？</strong></summary>
+
+0〜9 と A〜F 以外の文字は飛ばします。単語には注意してください。含まれる a から f の文字が 16 進数の桁として数えられるので、バイトだけを貼り付けましょう。
+
+</details>
+
+<details>
+<summary><strong>ハッシュの計算に使えますか？</strong></summary>
+
+いいえ。ハッシュにはアルゴリズムごとの計算が必要で、このツールは表記を変えるだけです。ハッシュには、「ハッシュ生成」か「ファイルハッシュ計算」を使ってください。
+
+</details>
+
+<details>
+<summary><strong>ビッグエンディアンとリトルエンディアンのどちらですか？</strong></summary>
+
+複数バイトの数値では、バイトの順序が問題になります。UTF-8 のテキストではバイトの順序がいつも同じなので、その心配はありません。このツールはバイトを左から右へ読み、数値の変換はしません。
+
+</details>
+
+<details>
+<summary><strong>16 進数にスペースが入っているのはなぜですか？</strong></summary>
+
+慣習です。スペースがあってもなくても、どちらも有効です。`48 65 6c 6c 6f` と出力するツールも、`48656c6c6f` と出力するツールもあります。このツールはどちらも受け付け、「スペースなし」を押すと自分の出力からスペースを外します。
+
+</details>
+
+## ヒント
+
+- 結果が � ばかりなら、そのバイトは UTF-8 のテキストではありません。Latin-1 などの古い文字コードか、そもそもテキストではないのかもしれません。
+- ネットワークのパケットを調べるときは、印字できる ASCII のバイトを探しましょう。平文のプロトコルのデータがよく見つかります。
+- 今のウェブの標準は UTF-8 です。目にするテキストのほとんどは UTF-8 だと考えてかまいません。
+- CTF では、Base64、Base32、XOR をかけた 16 進数も試しましょう。フラグを得るまでに、何段階ものデコードが必要なことがあります。
+- バイナリープロトコルでは、想定するバイトの順序を文書に書いておきましょう（ネットワークの標準はビッグエンディアン、x86 はリトルエンディアン）。
+
+## 今すぐ試す
+
+<strong>[https://ztools.zaions.com/ja/hex-to-text-converter](https://ztools.zaions.com/ja/hex-to-text-converter)</strong>で16 進数をテキストに変換を開いて使います。
+
+[ツールを開く ↗](https://ztools.zaions.com/ja/hex-to-text-converter)
+
+---
+
+<small>最終更新：2026-12-27 · 執筆：ZTools チーム · [このページを GitHub で編集](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/ja/docusaurus-plugin-content-docs/current/tools/conversion/hex-to-text-converter.mdx)</small>

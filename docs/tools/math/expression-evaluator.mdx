@@ -1,24 +1,24 @@
 ---
 id: expression-evaluator
 title: "Math Expression Evaluator — Free, Browser-Only"
-description: "Evaluate any math expression with parentheses, operators, functions, variables. Like a programmable calculator. Browser-only. Shows each step it works through."
+description: "Evaluate math expressions with parentheses, functions and your own variables. One expression per line, each with its own answer, worked out in your browser."
 sidebar_label: "Expression Evaluator"
 keywords:
   - "math expression evaluator"
   - "formula calculator online"
-  - "algebraic expression solver"
+  - "math expression calculator"
   - "parse math expression"
   - "expression parser tool"
 last_update:
-  date: 2026-05-06
-  author: The ZTools team
+  date: 2026-12-26
+  author: "The ZTools team"
 ---
 
 import ToolCTA from '@site/src/components/ToolCTA';
 
 # Expression Evaluator
 
-A math expression evaluator parses and computes any algebraic expression: 2 + 3 × (4 − 1), sin(π/4), log(100), x² + 3x + 5 with x = 2. More flexible than a basic calculator because it supports operator precedence, parentheses, named functions (sin, cos, tan, log, ln, sqrt, abs, floor, ceil, round, exp, factorial), and variables you define. The ZTools Expression Evaluator uses a deterministic parser (no eval — safe), runs in the browser, and shows intermediate steps for debugging.
+A math expression evaluator works out a whole expression at once: 2 + 3 * (4 - 1), sin(pi/4), or x^2 + 3x + 5 after you set x = 2. The ZTools Expression Evaluator is like a small notebook. Type one expression per line and every line gets its own answer, and a variable or function defined on one line can be used on the lines below. It handles parentheses, order of operations, trigonometry, logarithms, factorials, matrices, complex numbers and units. It is powered by the mathjs library, which parses your text instead of running it as code, and it runs in your browser.
 
 <ToolCTA href="https://ztools.zaions.com/expression-evaluator" toolName="Expression Evaluator" kind="browser" />
 
@@ -26,114 +26,114 @@ A math expression evaluator parses and computes any algebraic expression: 2 + 3 
 
 ### Quick calculation with parentheses
 
-Evaluate (1 + 0.05)^10 × 1000 — a compound-interest formula. Faster than typing into a basic calc with manual order tracking.
+Type (1 + 0.05)^10 * 1000 to see what 1,000 becomes after ten years at 5%: 1628.89. No need to work out each step in the right order on a basic calculator.
 
 ### Plug variables into a formula
 
-Define x = 5, evaluate x² + 3x + 5. Result: 45. Re-evaluate with x = 10: result 135. No re-typing the formula.
+Write x = 5 on one line and x^2 + 3x + 5 on the next. Result: 45. Change the first line to x = 10 and it becomes 135. No retyping the formula.
 
 ### Verify a physics formula
 
-KE = ½mv² with m = 2, v = 3 → 9. Calculator confirms.
+Kinetic energy is ½mv². Write m = 2, v = 3, then 0.5 * m * v^2. Result: 9.
 
-### Convert between expression styles
+### Work with units
 
-A formula written with text (sin x cos y) gets re-rendered with explicit parens (sin(x) × cos(y)) for clarity.
+Type 2 inch to cm or 90 km/h to m/s and the answer comes back in the new unit. Units also carry through a calculation: 9.81 m/s^2 * 3 s gives a speed.
 
 ## How it works
 
-1. **Type expression** — Text input accepting operators (+, −, ×, ÷, ^, %), functions (sin, cos, ...), and variables.
-2. **Define variables** — Optional table of (name, value) pairs. Used for substitution before evaluation.
-3. **Pick angle unit** — Radians (default for math) or degrees (for engineering / school).
-4. **Evaluate** — Parser tokenises → builds AST → evaluates. Result shown with configurable precision.
+1. <strong>Type your expressions</strong> — One per line, with +, -, *, / and ^ for powers. Use * rather than ×. Lines that start with # or // are treated as notes.
+2. <strong>Define variables</strong> — Write x = 5 or f(x) = x^2 + 1 on a line of its own. Every line below can use it.
+3. <strong>Mind the angle unit</strong> — Trigonometry uses radians. For degrees, add deg inside the brackets: sin(45 deg).
+4. <strong>Read the answers</strong> — They update as you type, with 14 significant digits unless you choose 4 to 16 under Advanced settings. Copy one, copy all, or download them as a text file.
 
 ## Examples
 
-**Input:** 2 + 3 × 4
+<strong>Input:</strong> 2 + 3 * 4
 
-**Output:** 14 (operator precedence: × before +).
-
----
-
-**Input:** (2 + 3) × 4
-
-**Output:** 20 (parentheses force order).
+<strong>Output:</strong> 14 (multiplication comes before addition).
 
 ---
 
-**Input:** sin(π/4)
+<strong>Input:</strong> (2 + 3) * 4
 
-**Output:** 0.7071... — equals √2/2. With degrees mode: sin(45°) = 0.7071.
-
----
-
-**Input:** x² + 3x + 5 with x=2
-
-**Output:** 4 + 6 + 5 = 15.
+<strong>Output:</strong> 20 (parentheses go first).
 
 ---
 
-**Input:** 5! × C(4,2)
+<strong>Input:</strong> sin(pi/4)
 
-**Output:** 120 × 6 = 720.
+<strong>Output:</strong> 0.70710678118655, which is √2/2. In degrees: sin(45 deg) gives the same.
+
+---
+
+<strong>Input:</strong> x = 2, then x^2 + 3x + 5 on the next line
+
+<strong>Output:</strong> 15 (4 + 6 + 5).
+
+---
+
+<strong>Input:</strong> 5! * combinations(4, 2)
+
+<strong>Output:</strong> 720 (120 × 6).
 
 ## Frequently asked questions
 
 <details>
-<summary>**How is this safe vs eval()?**</summary>
+<summary><strong>How is this safe vs eval()?</strong></summary>
 
-eval() runs arbitrary JavaScript. This evaluator parses tokens against a strict grammar — only known operators / functions / variables get evaluated. No code execution risk.
-
-</details>
-
-<details>
-<summary>**What functions are supported?**</summary>
-
-sin, cos, tan, asin, acos, atan, sinh, cosh, tanh, log (base 10), ln (natural log), exp, sqrt, cbrt, abs, floor, ceil, round, factorial (!), C(n,r), P(n,r), max, min, mod.
+eval() runs any JavaScript it is given. This tool hands your text to the mathjs parser, which only knows math: numbers, operators, functions and the names you define.
 
 </details>
 
 <details>
-<summary>**Does it support symbolic math?**</summary>
+<summary><strong>What functions are supported?</strong></summary>
 
-No — numeric only. For symbolic algebra (factor, integrate, solve), use Wolfram Alpha or SymPy.
-
-</details>
-
-<details>
-<summary>**Variable scope?**</summary>
-
-Variables persist within a session; clear or redefine as needed.
+sin, cos, tan and their inverse and hyperbolic forms, sqrt, cbrt, abs, exp, log, log10, floor, ceil, round, factorial (or !), combinations, permutations, gcd, lcm, mean, median, std, min, max, mod and more. Note that log(x) is the natural logarithm here; for base 10 use log10(x) or log(x, 10).
 
 </details>
 
 <details>
-<summary>**Precision?**</summary>
+<summary><strong>Does it support symbolic math?</strong></summary>
+
+A little. Switch on Symbolic algebra under Advanced settings and 2*x + 3*x becomes 5 * x. derivative("x^2", "x") gives 2 * x. For solving equations or integrals, use Wolfram Alpha or SymPy.
+
+</details>
+
+<details>
+<summary><strong>Are my variables saved?</strong></summary>
+
+No. They live in the lines you typed: change or delete the line and the variable goes with it. Copy your text before you close the page if you want to keep it.
+
+</details>
+
+<details>
+<summary><strong>Precision?</strong></summary>
 
 JavaScript double-precision floats — about 15 significant digits.
 
 </details>
 
 <details>
-<summary>**Privacy?**</summary>
+<summary><strong>Privacy?</strong></summary>
 
-All computation in browser.
+Every calculation runs in your browser. Nothing you type is uploaded or stored.
 
 </details>
 
 ## Tips
 
-- Use parentheses generously — even when not strictly required, they improve readability and reduce errors.
-- For engineering work, set angle unit to degrees before any trig calls — radians is the math default.
-- Define commonly-used constants as variables (g = 9.81, c = 299792458) for repeated use.
-- For symbolic results (e.g. π exactly, not 3.14159...), use Wolfram Alpha — this tool returns numeric only.
+- Add parentheses even where they aren't strictly needed. They make a long formula easier to check.
+- Trigonometry reads plain numbers as radians, so for school or engineering angles write deg every time: cos(60 deg).
+- Put constants on the first lines (g = 9.81, c = 299792458) and use them below as often as you like.
+- For symbolic results (e.g. π exactly, not 3.14159...), use Wolfram Alpha — this tool gives π as 3.14159….
 
 ## Try it now
 
-Open Expression Evaluator at **[https://ztools.zaions.com/expression-evaluator](https://ztools.zaions.com/expression-evaluator)** to use the tool.
+Open Expression Evaluator at <strong>[https://ztools.zaions.com/expression-evaluator](https://ztools.zaions.com/expression-evaluator)</strong> to use the tool.
 
 [Open the tool ↗](https://ztools.zaions.com/expression-evaluator)
 
 ---
 
-*Last updated: 2026-05-06 · Author: The ZTools team · [Edit this page on GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/docs/tools/math/expression-evaluator.mdx)*
+<small>Last updated: 2026-12-26 · Author: The ZTools team · [Edit this page on GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/docs/tools/math/expression-evaluator.mdx)</small>

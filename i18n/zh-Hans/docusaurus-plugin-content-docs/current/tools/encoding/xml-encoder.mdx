@@ -1,0 +1,136 @@
+---
+id: xml-encoder
+title: "XML 特殊字符：找出忘记转义的地方"
+description: "检查 XML 中没有转义成 &amp; 或 &lt; 的特殊字符（& < > \" '）。解析器会指出行和列，再整理或压缩文档。"
+sidebar_label: "XML 转义检查"
+keywords:
+  - "xml escape"
+  - "xml special characters"
+  - "unescaped ampersand xml"
+  - "xml syntax check"
+  - "rss xml check"
+  - "sitemap xml check"
+last_update:
+  date: 2026-12-27
+  author: "ZTools 团队"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# XML 转义检查
+
+XML 给五个字符赋予了特殊含义：& &lt; &gt; " '。要把它们当作普通文本，就得写成 &amp; &lt; &gt; &quot; &apos;。漏掉一个（最常见的是单独的 &），整个文档就会出错。本页就是 ZTools XML 格式化工具：它边输入边读取你的 XML，指出未转义的字符在哪一行哪一列，格式良好后再显示缩进整齐或压缩过的版本。它不会替你替换字符；本站的“HTML 实体编码”可以，它默认的范围“仅特殊字符”正好就是这五个。
+
+<ToolCTA href="https://ztools.zaions.com/xml-formatter" toolName="XML 转义检查" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"为什么命名实体只有 5 个？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"XML 规范只定义了 5 个（& \\u003c > \\\" '），HTML 定义了几百个。需要更多，请用数字引用（&#NNNN;），适用于任何 Unicode 码点。\"}},{\"@type\":\"Question\",\"name\":\"什么时候需要编码 \\\" 和 '？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"只有在属性值中，而且外层用的是同一种引号时才需要。在元素内容中（标签之间），它们不是特殊字符。\"}},{\"@type\":\"Question\",\"name\":\"CDATA 段怎么处理？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"CDATA 块（\\u003c![CDATA[ ... ]]>）把字面字符包起来，而不是逐个编码。本页会原样保留 CDATA 块，但不会添加它们。\"}},{\"@type\":\"Question\",\"name\":\"XML 中能用 HTML 命名实体（例如 &nbsp;）吗？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"不能，XML 只预定义了 &amp; &lt; &gt; &quot; &apos;。不间断空格或其他 Unicode 字符请使用数字形式（&#160;）。\"}},{\"@type\":\"Question\",\"name\":\"为什么 XML 遇到“弯引号”就出错？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"弯引号不是 ASCII 字符。可以在 XML 声明中写明编码（\\u003c?xml version=\\\"1.0\\\" encoding=\\\"UTF-8\\\"?>）再直接输出，或转换为数字引用。\"}},{\"@type\":\"Question\",\"name\":\"XML 编码和 URL 编码有什么不同？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"XML 编码得到命名实体（&amp;），URL 编码得到百分号代码（%26）。用在不同的地方，对照表也不同。\"}}]}"}</script>
+</head>
+
+## 适用场景
+
+### 制作 RSS / Atom 订阅源
+
+订阅源条目含有用户写的标题，里面会有“&”和“&lt;”。发布前把订阅源粘贴到这里，没有写成 &amp; 的 & 会连同行号一起报告。
+
+### 生成 sitemap.xml
+
+带查询字符串的 URL 常含有“&”，每一个都必须写成 &amp;。粘贴站点地图，检查会停在第一个出错的地址。
+
+### SOAP / XML API 载荷
+
+较旧的 SOAP API 使用原始 XML。用户在 &lt;name&gt; 或 &lt;comment&gt; 等字段中的输入，可能破坏整个信封。粘贴失败的请求，看看它从哪里开始不再是有效的 XML。
+
+### 生成配置文件
+
+许多工具（Maven、Spring）使用 XML 配置。由脚本写文件时，拿一份结果在这里检查：值中含有 &lt; 或 & 会马上暴露。
+
+## 工作原理
+
+1. <strong>粘贴 XML</strong>：整个文档，或一个元素及其全部内容。“载入示例”会填入一份小型书店文档。
+2. <strong>查看状态</strong>：标记边输入边显示有效或无效，不用点任何按钮。
+3. <strong>修正字符</strong>：错误信息会给出行、列和原因。在那个位置把 & 写成 &amp;，把 &lt; 写成 &lt;。如果还有下一个错误，就会接着显示。
+4. <strong>美化或压缩</strong>：美化用 2 个或 4 个空格，或制表符缩进。压缩会去掉元素之间的空隙，但在分隔句中单词的地方保留一个空格。&amp; 之类的实体保持你写的样子。
+5. <strong>复制或下载</strong>：复制结果，或下载为 formatted.xml 或 minified.xml。
+
+## 示例
+
+<p><strong>输入：</strong> <bdi lang="en" dir="ltr" translate="no">{"<shop>AT&T</shop>"}</bdi></p>
+
+<p><strong>输出：</strong> <bdi lang="en" dir="ltr" translate="no">{"Invalid: the & on line 1 has to be written as &amp;"}</bdi></p>
+
+---
+
+<p><strong>输入：</strong> <bdi lang="en" dir="ltr" translate="no">{"<shop>AT&amp;T</shop>"}</bdi></p>
+
+<p><strong>输出：</strong> <bdi lang="en" dir="ltr" translate="no">{"Valid: <shop>AT&amp;T</shop>, with 1 element, 0 attributes and depth 1"}</bdi></p>
+
+---
+
+<p><strong>输入：</strong> <bdi lang="en" dir="ltr" translate="no">{"<a><b>1 &lt; 2</b></a>"}</bdi></p>
+
+<strong>输出：</strong>
+
+<pre className="typedSample" lang="en" dir="ltr" translate="no">{"<a>\n  <b>1 &lt; 2</b>\n</a>"}</pre>
+
+## 常见问题
+
+<details>
+<summary><strong>为什么命名实体只有 5 个？</strong></summary>
+
+XML 规范只定义了 5 个（& &lt; &gt; " '），HTML 定义了几百个。需要更多，请用数字引用（&#NNNN;），适用于任何 Unicode 码点。
+
+</details>
+
+<details>
+<summary><strong>什么时候需要编码 " 和 '？</strong></summary>
+
+只有在属性值中，而且外层用的是同一种引号时才需要。在元素内容中（标签之间），它们不是特殊字符。
+
+</details>
+
+<details>
+<summary><strong>CDATA 段怎么处理？</strong></summary>
+
+CDATA 块（`&lt;\![CDATA[ ... ]]&gt;`）把字面字符包起来，而不是逐个编码。本页会原样保留 CDATA 块，但不会添加它们。
+
+</details>
+
+<details>
+<summary><strong>XML 中能用 HTML 命名实体（例如 &nbsp;）吗？</strong></summary>
+
+不能，XML 只预定义了 &amp; &lt; &gt; &quot; &apos;。不间断空格或其他 Unicode 字符请使用数字形式（&#160;）。
+
+</details>
+
+<details>
+<summary><strong>为什么 XML 遇到“弯引号”就出错？</strong></summary>
+
+弯引号不是 ASCII 字符。可以在 XML 声明中写明编码（`&lt;?xml version="1.0" encoding="UTF-8"?&gt;`）再直接输出，或转换为数字引用。
+
+</details>
+
+<details>
+<summary><strong>XML 编码和 URL 编码有什么不同？</strong></summary>
+
+XML 编码得到命名实体（&amp;），URL 编码得到百分号代码（%26）。用在不同的地方，对照表也不同。
+
+</details>
+
+## 技巧
+
+- 把用户提供的内容放进 XML 之前，一定要编码，看似安全的字符串也可能含有“&”。
+- 在属性中，要转义 &、&lt; 和包住值的那种引号。在标签之间，几乎所有情况下只需转义 & 和 &lt;。
+- 内容含有很多特殊字符时，用 CDATA 包起来更干净，一层就全部覆盖。只有 ]]&gt; 不能出现在里面。
+- 排查 XML 中的乱码时，查看原始字节，声明中写错编码是常见原因。
+- 输出的 XML 一定要用严格的解析器验证；忘记转义的字符，要到有程序读取文件时才会暴露。
+
+## 立即试用
+
+前往 <strong>[https://ztools.zaions.com/zh-Hans/xml-formatter](https://ztools.zaions.com/zh-Hans/xml-formatter)</strong> 打开并使用“XML 转义检查”。
+
+[打开工具 ↗](https://ztools.zaions.com/zh-Hans/xml-formatter)
+
+---
+
+<small>最近更新：2026-12-27 · 作者：ZTools 团队 · [在 GitHub 上编辑此页](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/zh-Hans/docusaurus-plugin-content-docs/current/tools/encoding/xml-encoder.mdx)</small>

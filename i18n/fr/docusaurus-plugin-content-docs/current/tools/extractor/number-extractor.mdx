@@ -1,0 +1,134 @@
+---
+id: number-extractor
+title: "Extracteur de nombres : entiers, décimaux et prix"
+description: "Extrayez entiers, décimaux, pourcentages, montants et fractions d’un texte. $1,234.56 et 1.5e6 sont lus, et le type de chaque nombre est indiqué. Export CSV."
+sidebar_label: "Extracteur de nombres"
+keywords:
+  - "number extractor"
+  - "extract numbers from text"
+  - "currency extractor"
+  - "percentage extractor"
+  - "free number parser"
+  - "numeric extraction tool"
+last_update:
+  date: 2026-12-26
+  author: "L’équipe ZTools"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# Extracteur de nombres
+
+Un extracteur de nombres parcourt un texte et en sort les valeurs numériques : entiers, décimaux, pourcentages, montants, fractions, notation scientifique. L’Extracteur de nombres de ZTools tourne entièrement dans le navigateur et suit la convention américaine (virgule pour les milliers, point pour les décimales). Il classe chaque nombre (entier, décimal, pourcentage, devise, fraction, scientifique) et exporte une liste que vous pouvez dédoublonner, trier par valeur et limiter à une plage.
+
+<ToolCTA href="https://ztools.zaions.com/number-extractor" toolName="Extracteur de nombres" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"Ignore-t-il les dates et les numéros de téléphone ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Non. Ils sortent en morceaux : 5/1/24 donne 5, 1 et 24, et 555-1234 donne 555 et 1234. Supprimez-les d’abord du texte, ou resserrez la liste avec les valeurs minimale et maximale et les types.\"}},{\"@type\":\"Question\",\"name\":\"Et la notation scientifique ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"« 1.5e6 » et « 6.02E23 » sont lus comme un seul nombre. « 1.5×10^6 », non : il donne 1.5, 10 et 6.\"}},{\"@type\":\"Question\",\"name\":\"Quelles devises sont reconnues ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"$, €, £, ¥, ₹, ₨, ₩, ₽, Rs, A$, C$, R$, CHF, kr et zł, quand elles précèdent le nombre. Après le nombre, ou sous forme de code comme USD, le nombre est gardé mais listé sans devise.\"}},{\"@type\":\"Question\",\"name\":\"Comment les séparateurs de milliers sont-ils traités ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Une virgule est toujours un séparateur de milliers, un point toujours une décimale : 1,234.56 donne 1234.56. Les nombres à l’européenne comme 1.234,56 sont mal découpés ; échangez d’abord les séparateurs.\"}},{\"@type\":\"Question\",\"name\":\"Mon texte est-il envoyé ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Non, tout se passe dans votre navigateur.\"}},{\"@type\":\"Question\",\"name\":\"Pourquoi manque-t-il des nombres ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Des nombres égaux n’apparaissent qu’une fois, sauf si vous désactivez « Supprimer les doublons ». Les chiffres collés à des lettres (v2, A4) sont ignorés exprès, et un type désactivé est masqué.\"}}]}"}</script>
+</head>
+
+## Cas d’utilisation
+
+### Vérifier une facture ou un reçu
+
+Collez un reçu passé à l’OCR : l’extracteur en sort tous les montants. Vérifiez en un instant les sous-totaux et la taxe.
+
+### Relever les données d’un article scientifique
+
+Extrayez vers un CSV toutes les valeurs (statistiques, valeurs p, tailles d’échantillon) d’une section méthodes, pour une méta-analyse.
+
+### Nettoyer des nombres en série
+
+Une enquête client où les notes sont enfouies dans du texte libre. Désactivez « Supprimer les doublons » pour que les notes répétées comptent toutes, et lisez la moyenne au-dessus de la liste.
+
+### Relever les caractéristiques d’un produit
+
+Collez une fiche produit et extrayez dimensions, poids et capacités pour un tableau comparatif. Les unités ne sont pas gardées ; conservez donc le texte source à côté.
+
+## Comment ça marche
+
+1. <strong>Collez un texte</strong> : Texte libre, document collé, ou fichier texte de 15 Mo au plus.
+2. <strong>Les motifs numériques sont appliqués</strong> : Entiers, décimaux, notation scientifique (1e6), montants ($1,234.56), pourcentages (45%), fractions (3/4).
+3. <strong>Chaque nombre est classé</strong> : Entier, décimal, pourcentage, devise, fraction ou scientifique, avec le code de la devise pour des symboles comme $, € et ₹.
+4. <strong>Filtrez</strong> : Activez ou désactivez chaque type, fixez une valeur minimale et maximale, excluez les négatifs, triez par valeur.
+5. <strong>Exportez</strong> : Liste simple, JSON, ou CSV avec le texte d’origine, la valeur, le type et la devise.
+
+## Exemples
+
+<p><strong>Saisie :</strong> <bdi lang="en" dir="ltr" translate="no">{"\"$1,234.56 invoice with 8.5% tax = $1,339.50\""}</bdi></p>
+
+<p><strong>Résultat :</strong> <bdi lang="en" dir="ltr" translate="no">{"1234.56 (currency, USD), 8.5 (percentage), 1339.5 (currency, USD)."}</bdi></p>
+
+---
+
+<p><strong>Saisie :</strong> <bdi lang="en" dir="ltr" translate="no">{"\"Sample n=42, p<0.001, age 24.3 ± 3.1 years\""}</bdi></p>
+
+<p><strong>Résultat :</strong> <bdi lang="en" dir="ltr" translate="no">{"42, 0.001, 24.3, 3.1."}</bdi></p>
+
+---
+
+<p><strong>Saisie :</strong> <bdi lang="en" dir="ltr" translate="no">{"\"Released v1.2.3 in 2024 with 10000 users\""}</bdi></p>
+
+<p><strong>Résultat :</strong> <bdi lang="en" dir="ltr" translate="no">{"2024 and 10000. \"v1.2.3\" is skipped because a letter touches it; the year is kept, since it is a number too."}</bdi></p>
+
+## Questions fréquentes
+
+<details>
+<summary><strong>Ignore-t-il les dates et les numéros de téléphone ?</strong></summary>
+
+Non. Ils sortent en morceaux : 5/1/24 donne 5, 1 et 24, et 555-1234 donne 555 et 1234. Supprimez-les d’abord du texte, ou resserrez la liste avec les valeurs minimale et maximale et les types.
+
+</details>
+
+<details>
+<summary><strong>Et la notation scientifique ?</strong></summary>
+
+« 1.5e6 » et « 6.02E23 » sont lus comme un seul nombre. « 1.5×10^6 », non : il donne 1.5, 10 et 6.
+
+</details>
+
+<details>
+<summary><strong>Quelles devises sont reconnues ?</strong></summary>
+
+$, €, £, ¥, ₹, ₨, ₩, ₽, Rs, A$, C$, R$, CHF, kr et zł, quand elles précèdent le nombre. Après le nombre, ou sous forme de code comme USD, le nombre est gardé mais listé sans devise.
+
+</details>
+
+<details>
+<summary><strong>Comment les séparateurs de milliers sont-ils traités ?</strong></summary>
+
+Une virgule est toujours un séparateur de milliers, un point toujours une décimale : 1,234.56 donne 1234.56. Les nombres à l’européenne comme 1.234,56 sont mal découpés ; échangez d’abord les séparateurs.
+
+</details>
+
+<details>
+<summary><strong>Mon texte est-il envoyé ?</strong></summary>
+
+Non, tout se passe dans votre navigateur.
+
+</details>
+
+<details>
+<summary><strong>Pourquoi manque-t-il des nombres ?</strong></summary>
+
+Des nombres égaux n’apparaissent qu’une fois, sauf si vous désactivez « Supprimer les doublons ». Les chiffres collés à des lettres (v2, A4) sont ignorés exprès, et un type désactivé est masqué.
+
+</details>
+
+## Astuces
+
+- Regardez comment la source écrit les décimales avant d’extraire ; avec 1.234,56, il faut d’abord échanger la virgule et le point.
+- Quand l’enjeu est élevé, comparez à la source grâce à la colonne du texte d’origine dans le CSV.
+- Pour des données financières, comparez les sommes aux totaux attendus ; un seul nombre oublié ou compté deux fois fausse le total.
+- Ne laissez qu’un type activé (devises, pourcentages) pour une analyse plus propre ensuite.
+- Pour une moyenne ou un total, désactivez d’abord « Supprimer les doublons », sinon des montants égaux ne comptent qu’une fois.
+
+## Essayer maintenant
+
+Ouvrez Extracteur de nombres sur <strong>[https://ztools.zaions.com/fr/number-extractor](https://ztools.zaions.com/fr/number-extractor)</strong> pour utiliser l’outil.
+
+[Ouvrir l’outil ↗](https://ztools.zaions.com/fr/number-extractor)
+
+---
+
+<small>Dernière mise à jour : 2026-12-26 · Auteur : L’équipe ZTools · [Modifier cette page sur GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/fr/docusaurus-plugin-content-docs/current/tools/extractor/number-extractor.mdx)</small>

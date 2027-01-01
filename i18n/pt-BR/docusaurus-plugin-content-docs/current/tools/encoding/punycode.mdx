@@ -1,0 +1,133 @@
+---
+id: punycode
+title: "Conversor de Punycode — domínios IDN em Unicode ↔ ASCII (xn--)"
+description: "Converta domínios internacionalizados (IDN) para punycode (xn--) e de volta, como domínio ou URL completa. Veja cada rótulo e ache letras parecidas."
+sidebar_label: "Conversor de Punycode"
+keywords:
+  - "punycode converter"
+  - "idn converter"
+  - "xn-- domain"
+  - "unicode domain"
+  - "free punycode tool"
+last_update:
+  date: 2026-12-27
+  author: "Equipe do ZTools"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# Conversor de Punycode
+
+Punycode é a codificação compatível com ASCII (RFC 3492) usada para escrever domínios em Unicode. Com ela, navegadores e servidores DNS lidam com domínios internacionais como `bücher.de`, que trafega como `xn--bcher-kva.de`. A conversão entre as duas formas faz falta quando você trabalha com tráfego internacional, registra domínios IDN ou investiga o DNS de um e-mail. Também ajuda a flagrar phishing com letras parecidas, quando alguém registra `аррle.com` (а e р cirílicos, l e e latinos) torcendo para a vítima não notar. O Conversor de Punycode do ZTools trabalha com um domínio, uma URL completa ou um só rótulo e mostra como cada rótulo foi convertido. Ele roda no seu navegador, sem enviar o nome a nenhum servidor.
+
+<ToolCTA href="https://ztools.zaions.com/punycode" toolName="Conversor de Punycode" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"Por que o navegador mostra Unicode e os servidores veem punycode?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"O DNS só transporta ASCII. O navegador converte para punycode o domínio mostrado na barra de endereço antes de consultar. Você vê bücher.de; o servidor DNS recebe xn--bcher-kva.de.\"}},{\"@type\":\"Question\",\"name\":\"Todos os navegadores mostram Unicode do mesmo jeito?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Não — eles mostram punycode em domínios suspeitos que misturam escritas, para barrar ataques com letras parecidas. Chrome, Firefox e Safari têm regras que revelam o punycode nesses casos.\"}},{\"@type\":\"Question\",\"name\":\"Como sei se um domínio é um ataque com letras parecidas?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Codifique aqui. Um nome só com letras ASCII simples não muda; um nome com uma letra parecida ganha xn--. Depois compare o punycode com o endereço verdadeiro. A ferramenta não julga por você, e um domínio honesto em outro idioma também tem uma forma xn--.\"}},{\"@type\":\"Question\",\"name\":\"Domínios com emoji são permitidos?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Alguns poucos TLDs (.ws, .to) aceitam emoji. A maioria não. O punycode codifica, mas quem administra o TLD precisa permitir.\"}},{\"@type\":\"Question\",\"name\":\"Por que minha conversão falha?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Ao decodificar, algo depois de xn-- não é punycode válido, em geral por um caractere a mais ou a menos. Ao codificar, veja se o tipo de entrada combina: um endereço web inteiro precisa de URL completa.\"}},{\"@type\":\"Question\",\"name\":\"Subdomínios são convertidos separadamente?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Sim — cada rótulo é convertido sozinho. Pode misturar rótulos Unicode e ASCII (um subdomínio Unicode em um domínio ASCII).\"}}]}"}</script>
+</head>
+
+## Casos de uso
+
+### Registrar domínios internacionais
+
+Uma livraria alemã registra `bücher.de`. Alguns formulários de registro e de DNS só aceitam a forma punycode. Converta uma vez e envie.
+
+### Investigar o DNS de um e-mail
+
+Os e-mails para `测试.中国` voltam. Converta para punycode (`xn--0zwm56d.xn--fiqs8s`) para ver os registros MX nas ferramentas de DNS comuns.
+
+### Detectar phishing com letras parecidas
+
+O link de um e-mail parece certo, mas dá desconfiança. Cole com Codificar ativo e URL completa selecionada. Se o endereço de uma marca que você conhece virar algo que começa com xn--, pelo menos uma letra não é a que você pensa.
+
+### Logs e relatórios
+
+Os logs às vezes mostram punycode; as pessoas preferem Unicode. Converta para relatórios e painéis.
+
+## Como funciona
+
+1. <strong>Escolha a direção e cole</strong> — Codificar transforma Unicode (`bücher.de`) em punycode; Decodificar traz `xn--bcher-kva.de` de volta. Trocar inverte a direção e reaproveita o resultado.
+2. <strong>Converta</strong> — O resultado aparece enquanto você digita. Cada rótulo é convertido por conta própria, e rótulos só com ASCII, como "com", ficam como estão.
+3. <strong>Leia o detalhe por rótulo</strong> — Uma lista mostra cada parte do nome com a forma convertida e marca “convertido” ou “sem alteração”, para você ver em qual parte está a letra diferente.
+4. <strong>Escolha o tipo de entrada</strong> — Em Configurações avançadas estão Domínio, URL completa (só o host muda; o caminho e os parâmetros ficam) e Rótulo único (bruto), que deixa de fora o prefixo xn--.
+5. <strong>Copie</strong> — Copie o resultado ou baixe em um arquivo de texto.
+
+## Exemplos
+
+<p><strong>Entrada:</strong> <bdi lang="en" dir="ltr" translate="no">{"bücher.de"}</bdi></p>
+
+<p><strong>Saída:</strong> <bdi lang="en" dir="ltr" translate="no">{"xn--bcher-kva.de"}</bdi></p>
+
+---
+
+<p><strong>Entrada:</strong> <bdi lang="en" dir="ltr" translate="no">{"xn--0zwm56d.xn--fiqs8s"}</bdi></p>
+
+<p><strong>Saída:</strong> <bdi lang="en" dir="ltr" translate="no">{"测试.中国"}</bdi></p>
+
+---
+
+<p><strong>Entrada:</strong> <bdi lang="en" dir="ltr" translate="no">{"аррle.com (Cyrillic а, р, р)"}</bdi></p>
+
+<p><strong>Saída:</strong> <bdi lang="en" dir="ltr" translate="no">{"xn--le-6kc8da.com (the real apple.com would stay apple.com)"}</bdi></p>
+
+## Perguntas frequentes
+
+<details>
+<summary><strong>Por que o navegador mostra Unicode e os servidores veem punycode?</strong></summary>
+
+O DNS só transporta ASCII. O navegador converte para punycode o domínio mostrado na barra de endereço antes de consultar. Você vê `bücher.de`; o servidor DNS recebe `xn--bcher-kva.de`.
+
+</details>
+
+<details>
+<summary><strong>Todos os navegadores mostram Unicode do mesmo jeito?</strong></summary>
+
+Não — eles mostram punycode em domínios suspeitos que misturam escritas, para barrar ataques com letras parecidas. Chrome, Firefox e Safari têm regras que revelam o punycode nesses casos.
+
+</details>
+
+<details>
+<summary><strong>Como sei se um domínio é um ataque com letras parecidas?</strong></summary>
+
+Codifique aqui. Um nome só com letras ASCII simples não muda; um nome com uma letra parecida ganha xn--. Depois compare o punycode com o endereço verdadeiro. A ferramenta não julga por você, e um domínio honesto em outro idioma também tem uma forma xn--.
+
+</details>
+
+<details>
+<summary><strong>Domínios com emoji são permitidos?</strong></summary>
+
+Alguns poucos TLDs (.ws, .to) aceitam emoji. A maioria não. O punycode codifica, mas quem administra o TLD precisa permitir.
+
+</details>
+
+<details>
+<summary><strong>Por que minha conversão falha?</strong></summary>
+
+Ao decodificar, algo depois de xn-- não é punycode válido, em geral por um caractere a mais ou a menos. Ao codificar, veja se o tipo de entrada combina: um endereço web inteiro precisa de URL completa.
+
+</details>
+
+<details>
+<summary><strong>Subdomínios são convertidos separadamente?</strong></summary>
+
+Sim — cada rótulo é convertido sozinho. Pode misturar rótulos Unicode e ASCII (um subdomínio Unicode em um domínio ASCII).
+
+</details>
+
+## Dicas
+
+- Em verificações de segurança, codifique um endereço suspeito antes de clicar. Um xn-- onde você esperava letras comuns é motivo para parar.
+- Letras maiúsculas não fazem diferença: `BÜCHER.de` e `bücher.de` dão `xn--bcher-kva.de`, como em um navegador.
+- Os logs costumam guardar a forma xn--. Decodifique antes de pôr o nome em um relatório.
+- O DNS guarda a forma punycode, então consulte os registros MX, SPF e DKIM pelo nome com xn--.
+- Esta página não verifica se um nome pode ser registrado nem se é curto o bastante; o DNS permite 63 caracteres por rótulo.
+
+## Testar agora
+
+Abra Conversor de Punycode em <strong>[https://ztools.zaions.com/pt-BR/punycode](https://ztools.zaions.com/pt-BR/punycode)</strong> para usar a ferramenta.
+
+[Abrir a ferramenta ↗](https://ztools.zaions.com/pt-BR/punycode)
+
+---
+
+<small>Última atualização: 2026-12-27 · Autoria: Equipe do ZTools · [Editar esta página no GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/pt-BR/docusaurus-plugin-content-docs/current/tools/encoding/punycode.mdx)</small>

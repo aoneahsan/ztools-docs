@@ -1,0 +1,130 @@
+---
+id: html-encoder
+title: "HTML 编码与解码：转义特殊字符"
+description: "把 HTML 特殊字符编码为实体（& → &amp;），或把实体解码为字符。有助于防范 XSS，修复显示错误，全部在你的浏览器中完成。"
+sidebar_label: "HTML 编码/解码"
+keywords:
+  - "html encoder"
+  - "html decoder"
+  - "html entity converter"
+  - "escape html"
+  - "unescape html"
+  - "html entities online"
+  - "xss prevention"
+  - "html character encoder"
+  - "free html encoder"
+last_update:
+  date: 2026-12-26
+  author: "ZTools 团队"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# HTML 编码/解码
+
+HTML 编码工具把在 HTML 中有特殊含义的字符 `&lt;`、`&gt;`、`&`、`"`、`'` 转换为对应的命名或数字实体（`&lt;`、`&gt;`、`&amp;`、`&quot;`、`&apos;`），让它们显示为普通文字，而不会被当作标记解析。ZTools HTML 编码是双向的：原始文本选“编码”，要把实体还原为字符则选“解码”。把用户提供的数据放进 HTML 时，编码是防范跨站脚本（XSS）的第一道防线；在文章中显示代码示例、JSON 片段或模板语法时，也必须编码。
+
+<ToolCTA href="https://ztools.zaions.com/html-entities" toolName="HTML 编码/解码" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"为什么要对 HTML 编码？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"不编码的话，浏览器会把 \\u003cimg onerror=…>、\\u003cscript> 之类的标签当作真正的元素，给跨站脚本（XSS）打开大门。编码会把它们变成无害的文本。\"}},{\"@type\":\"Question\",\"name\":\"命名实体和数字实体有什么区别？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"&amp; 之类的命名实体易读，但只限于一组固定的名称。&#38; 或 &#x26; 之类的数字实体适用于任何 Unicode 码点。在现代 UTF-8 文档中，HTML 特殊字符用命名实体就够了，其他字符都可以直接写成 UTF-8。\"}},{\"@type\":\"Question\",\"name\":\"每个字符都要编码吗？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"不用。在现代 UTF-8 文档中，只有五个 HTML 特殊字符（\\u003c、>、&、\\\"、'）需要编码。编码过多会让 HTML 变得臃肿，非开发人员复制粘贴时也可能出问题。\"}},{\"@type\":\"Question\",\"name\":\"怎样避免重复编码？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"只编码一次，就在不可信的文本进入 HTML 的那一刻。如果框架会自动转义（Jinja、Mustache、React JSX、Vue 模板），就不要再编码。\"}},{\"@type\":\"Question\",\"name\":\"HTML 编码和 URL 编码是一回事吗？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"不是。URL 编码（百分号编码）用于查询字符串和路径（例如用 %20 表示空格）。HTML 编码用于 HTML 文本和属性值。什么场合用什么编码，混用会让输出出错。\"}},{\"@type\":\"Question\",\"name\":\"能处理非 ASCII 字符吗？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"能。选择“所有非 ASCII 字符”，每个字符都会变成实体：工具知道名称的用名称（© → &copy;），否则用数字（é → &#233;）。选择“仅特殊字符”时，非 ASCII 字符保留为 UTF-8，这也是现在推荐的做法。\"}}]}"}</script>
+</head>
+
+## 适用场景
+
+### 在博客文章或文档页面中显示代码示例
+
+想让读者看到 `&lt;script&gt;alert("xss")&lt;/script&gt;` 这几个字本身？先编码为 `&lt;script&gt;alert(&quot;xss&quot;)&lt;/script&gt;`，浏览器就会显示这些字符，而不是执行脚本。
+
+### 查看用户提交的内容转义后应该是什么样
+
+评论表单、个人简介和评价常常接受自由文本。文本进入 `innerHTML` 之前，必须由你自己的代码转义。把可疑的评论粘贴到这里，就能看到正确转义后的样子，再与页面实际输出的内容比较。只要有一个 `&lt;` 没有编码，就足以让脚本混进来。
+
+### 把 HTML 片段放进 XML 或 HTML 属性
+
+放在 `srcdoc` 或 `data-content` 等属性中的 HTML 片段，遇到第一个引号就会断开。用五个特殊字符编码后，属性就能保持完整；解析器读取属性值时会把它还原为 HTML。
+
+### 排查“为什么我的 HTML 显示成了文字”
+
+开发者看到的是 `&lt;div&gt;`，而不是真正的 div 时，把源代码粘贴到解码器中。它每次只解码一层，所以如果第一次之后仍有实体，就说明数据在流程中的某处被重复编码了（框架自动转义了已转义的值，是常见的 bug）。
+
+## 工作原理
+
+1. <strong>选择“编码”或“解码”</strong>：顶部的开关决定方向。“交换”会反转方向，并把输出移到输入框，可以快速检查来回转换的结果。
+2. <strong>在左侧粘贴文本</strong>：“编码”把 `&lt;`、`&gt;`、`&`、`"`、`'` 替换为实体。“解码”替换十进制和十六进制实体，以及约 75 个常见的命名实体，例如 `&copy;` 和 `&rarr;`。不认识的名称会保持原样。
+3. <strong>选择编码范围</strong>：在“高级设置”中，可以只选五个特殊字符，也可以选所有非 ASCII 字符。一般的 HTML 用前者，会弄错 UTF-8 的旧系统用后者。你还可以选择命名、十进制或十六进制实体。
+4. <strong>边输入边看结果</strong>：没有“转换”按钮。右侧随每次改动更新，标记会显示实体的数量。
+5. <strong>复制或下载</strong>：复制输出，或保存为文本文件。输入会留在原处，方便你更改设置再比较。
+
+## 示例
+
+<p><strong>输入：</strong> <bdi lang="en" dir="ltr" translate="no">{"<div class=\"alert\">Hello & welcome!</div>"}</bdi></p>
+
+<p><strong>输出：</strong> <bdi lang="en" dir="ltr" translate="no">{"&lt;div class=&quot;alert&quot;&gt;Hello &amp; welcome!&lt;/div&gt;"}</bdi></p>
+
+---
+
+<p><strong>输入：</strong> <bdi lang="en" dir="ltr" translate="no">{"&copy; 2026 ZTools &mdash; Free &amp; Open"}</bdi></p>
+
+<p><strong>输出：</strong> <bdi lang="en" dir="ltr" translate="no">{"© 2026 ZTools — Free & Open"}</bdi></p>
+
+## 常见问题
+
+<details>
+<summary><strong>为什么要对 HTML 编码？</strong></summary>
+
+不编码的话，浏览器会把 `&lt;img onerror=…&gt;`、`&lt;script&gt;` 之类的标签当作真正的元素，给跨站脚本（XSS）打开大门。编码会把它们变成无害的文本。
+
+</details>
+
+<details>
+<summary><strong>命名实体和数字实体有什么区别？</strong></summary>
+
+`&amp;` 之类的命名实体易读，但只限于一组固定的名称。`&#38;` 或 `&#x26;` 之类的数字实体适用于任何 Unicode 码点。在现代 UTF-8 文档中，HTML 特殊字符用命名实体就够了，其他字符都可以直接写成 UTF-8。
+
+</details>
+
+<details>
+<summary><strong>每个字符都要编码吗？</strong></summary>
+
+不用。在现代 UTF-8 文档中，只有五个 HTML 特殊字符（`&lt;`、`&gt;`、`&`、`"`、`'`）需要编码。编码过多会让 HTML 变得臃肿，非开发人员复制粘贴时也可能出问题。
+
+</details>
+
+<details>
+<summary><strong>怎样避免重复编码？</strong></summary>
+
+只编码一次，就在不可信的文本进入 HTML 的那一刻。如果框架会自动转义（Jinja、Mustache、React JSX、Vue 模板），就不要再编码。
+
+</details>
+
+<details>
+<summary><strong>HTML 编码和 URL 编码是一回事吗？</strong></summary>
+
+不是。URL 编码（百分号编码）用于查询字符串和路径（例如用 `%20` 表示空格）。HTML 编码用于 HTML 文本和属性值。什么场合用什么编码，混用会让输出出错。
+
+</details>
+
+<details>
+<summary><strong>能处理非 ASCII 字符吗？</strong></summary>
+
+能。选择“所有非 ASCII 字符”，每个字符都会变成实体：工具知道名称的用名称（`©` → `&copy;`），否则用数字（`é` → `&#233;`）。选择“仅特殊字符”时，非 ASCII 字符保留为 UTF-8，这也是现在推荐的做法。
+
+</details>
+
+## 技巧
+
+- 在边界处编码：不可信的数据进入 HTML 时编码一次，绝不要编码两次。
+- 相信模板引擎的自动转义（Jinja、Mustache、JSX），不要再手动编码同一个值。
+- 放进 JavaScript 字符串时，请用 `JSON.stringify()`，不要用 HTML 编码，两者的转义规则不同。
+- 排查“为什么 HTML 显示成文字”时，检查数据是否在上游某处被重复编码。
+
+## 立即试用
+
+前往 <strong>[https://ztools.zaions.com/zh-Hans/html-entities](https://ztools.zaions.com/zh-Hans/html-entities)</strong> 打开并使用“HTML 编码/解码”。
+
+[打开工具 ↗](https://ztools.zaions.com/zh-Hans/html-entities)
+
+---
+
+<small>最近更新：2026-12-26 · 作者：ZTools 团队 · [在 GitHub 上编辑此页](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/zh-Hans/docusaurus-plugin-content-docs/current/tools/encoding/html-encoder.mdx)</small>

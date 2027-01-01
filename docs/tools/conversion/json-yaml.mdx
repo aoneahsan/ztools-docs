@@ -1,7 +1,7 @@
 ---
 id: json-yaml
 title: "JSON to YAML Converter — and YAML to JSON, Both Ways"
-description: "Convert between JSON and YAML in either direction. Keeps types and, where possible, comments; set the indent. Input is checked first, and numbers stay numbers."
+description: "Convert between JSON and YAML in either direction. Shows the line of any mistake, keeps numbers and booleans as they are, and lets you set the indent."
 sidebar_label: "JSON to YAML Converter"
 keywords:
   - "json to yaml"
@@ -12,15 +12,15 @@ keywords:
   - "config converter"
   - "free json yaml tool"
 last_update:
-  date: 2026-05-05
-  author: The ZTools team
+  date: 2026-12-27
+  author: "The ZTools team"
 ---
 
 import ToolCTA from '@site/src/components/ToolCTA';
 
 # JSON to YAML Converter
 
-A JSON to YAML and YAML to JSON converter translates between the two most common human-readable structured-data formats — JSON (concise, brace-delimited, programmer-friendly) and YAML (indentation-based, more human-readable, used heavily in configuration). The ZTools JSON/YAML Converter handles either direction, validates input before converting, preserves types (numbers stay numbers, booleans stay booleans), supports YAML-specific features (anchors, aliases, multi-line strings) when converting from JSON, and lets you pick indentation (2 or 4 spaces) for consistent output.
+A JSON to YAML and YAML to JSON converter translates between the two most common human-readable structured-data formats — JSON (concise, brace-delimited, programmer-friendly) and YAML (indentation-based, more human-readable, used heavily in configuration). The ZTools JSON/YAML Converter handles either direction, validates input before converting, preserves types (numbers stay numbers, booleans stay booleans), expands YAML anchors and aliases when it writes JSON, and lets you pick the indentation (2 or 4 spaces) and sort the keys.
 
 <ToolCTA href="https://ztools.zaions.com/json-yaml" toolName="JSON to YAML Converter" kind="browser" />
 
@@ -44,86 +44,85 @@ OpenAPI specs work in both formats. Some teams prefer YAML for authoring; others
 
 ## How it works
 
-1. **Pick the direction** — JSON → YAML or YAML → JSON. The same input field accepts either; auto-detect determines which.
-2. **Paste your data** — Validates first. Malformed JSON or YAML produces an error with line and column info before conversion.
-3. **Configure output format** — YAML output: indentation (2 or 4 spaces), flow style (compact inline) vs block style (one item per line), explicit document marker (---). JSON output: pretty-printed (default 2-space) or minified.
-4. **Read the converted output** — Side-by-side preview shows source vs converted. One-click copy or download.
+1. <strong>Pick the direction</strong> — JSON → YAML or YAML → JSON. You choose it with the two buttons at the top. "Swap" turns the direction around and moves the result into the input box.
+2. <strong>Paste your data</strong> — It is checked as you type. Malformed JSON or YAML gives an error, with the line and column where the parser reports them.
+3. <strong>Set the output format</strong> — YAML output: indentation (2 or 4 spaces), block style (one item per line) or flow style (compact, inline). JSON output: 2 spaces, 4 spaces, a tab, or minified. Both can sort the keys from A to Z.
+4. <strong>Read the converted output</strong> — The input and the output sit side by side. Copy the output, or download it as converted.yaml or converted.json.
 
 ## Examples
 
-**Input:** JSON: \{"name":"Alice","tags":["admin","user"]\}
+<strong>Input:</strong> JSON: \{"name":"Alice","tags":["admin","user"]\}
 
-**Output:** YAML:
-name: Alice
-tags:
-  - admin
-  - user
+<strong>Output:</strong>
+
+<pre className="typedSample">{"YAML:\nname: Alice\ntags:\n  - admin\n  - user"}</pre>
 
 ---
 
-**Input:** YAML: a: 1
-b: 2
+<strong>Input:</strong>
 
-**Output:** JSON: \{"a":1,"b":2\}
+<pre className="typedSample">{"YAML: a: 1\nb: 2"}</pre>
+
+<strong>Output:</strong> JSON: \{"a":1,"b":2\} (with "Minify JSON" on)
 
 ---
 
-**Input:** YAML with anchor: defaults: &d
-  retries: 3
-prod: *d
+<strong>Input:</strong>
 
-**Output:** JSON: \{"defaults":\{"retries":3\},"prod":\{"retries":3\}\}
+<pre className="typedSample">{"YAML with anchor: defaults: &d\n  retries: 3\nprod: *d"}</pre>
+
+<strong>Output:</strong> JSON: \{"defaults":\{"retries":3\},"prod":\{"retries":3\}\}
 
 ## Frequently asked questions
 
 <details>
-<summary>**When should I use JSON vs YAML?**</summary>
+<summary><strong>When should I use JSON vs YAML?</strong></summary>
 
 JSON: programmatic data, API requests/responses, machine-to-machine. Pros: simpler spec, faster parsing, no indentation gotchas. YAML: human-authored config files (Kubernetes, CI, OpenAPI). Pros: readable, supports comments, less punctuation noise.
 
 </details>
 
 <details>
-<summary>**Can YAML express things JSON can't?**</summary>
+<summary><strong>Can YAML express things JSON can't?</strong></summary>
 
 Yes: comments, anchors and aliases (DRY references), multi-line strings with literal/folded operators, tagged types (e.g., !!int "123"). Converting YAML → JSON loses these — anchors are expanded; comments are dropped.
 
 </details>
 
 <details>
-<summary>**What about JSON things YAML can't do?**</summary>
+<summary><strong>What about JSON things YAML can't do?</strong></summary>
 
-YAML 1.2 is a superset of JSON in practice — anything valid in JSON is valid YAML. Converting JSON → YAML is always safe; the reverse may lose YAML-specific features.
-
-</details>
-
-<details>
-<summary>**How are dates handled?**</summary>
-
-JSON has no date type — dates are typically ISO strings. YAML 1.2 supports timestamps natively but they're commonly written as strings too. The converter preserves string form by default.
+YAML 1.2 is a superset of JSON in practice — anything valid in JSON is valid YAML. Converting JSON → YAML keeps all your data, long numbers included; an older browser may round whole numbers over 15 digits. The reverse loses YAML-only features such as comments, and rounds whole numbers over 15 digits unless they are in quotes.
 
 </details>
 
 <details>
-<summary>**How is duplicate-key handling?**</summary>
+<summary><strong>How are dates handled?</strong></summary>
 
-Both formats technically reject duplicate keys, though many parsers accept them silently. The converter validates and warns; if a YAML input has duplicates, the JSON output will have only the last value (overwrite behavior).
+JSON has no date type — dates are typically ISO strings. YAML 1.1 has a timestamp type, and this converter reads it: an unquoted 2026-05-05 in YAML becomes "2026-05-05T00:00:00.000Z" in JSON. Put quotes around the date to keep it as written. From JSON to YAML, a date string stays a string and gets quotes.
+
+</details>
+
+<details>
+<summary><strong>What happens with duplicate keys?</strong></summary>
+
+In YAML they are an error: the converter stops and shows "Duplicated mapping key" with the line. In JSON the last value wins and the earlier one is dropped with no message, because that is how JSON.parse works.
 
 </details>
 
 ## Tips
 
 - Use JSON for machine-to-machine; YAML for human-edited config.
-- YAML's strict-indentation rule means small whitespace mistakes break parsing — validate before conversion.
+- YAML's strict-indentation rule means small whitespace mistakes break parsing — read the line number in the error and fix that line first.
 - When converting YAML to JSON, comments are lost — keep your YAML version if comments are important.
 - For consistent output, pick a single style (block vs flow YAML) per project rather than mixing.
 
 ## Try it now
 
-Open JSON to YAML Converter at **[https://ztools.zaions.com/json-yaml](https://ztools.zaions.com/json-yaml)** to use the tool.
+Open JSON to YAML Converter at <strong>[https://ztools.zaions.com/json-yaml](https://ztools.zaions.com/json-yaml)</strong> to use the tool.
 
 [Open the tool ↗](https://ztools.zaions.com/json-yaml)
 
 ---
 
-*Last updated: 2026-05-05 · Author: The ZTools team · [Edit this page on GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/docs/tools/conversion/json-yaml.mdx)*
+<small>Last updated: 2026-12-27 · Author: The ZTools team · [Edit this page on GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/docs/tools/conversion/json-yaml.mdx)</small>

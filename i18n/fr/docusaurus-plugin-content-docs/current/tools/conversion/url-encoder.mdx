@@ -1,0 +1,129 @@
+---
+id: url-encoder
+title: "Encodeur/décodeur d’URL : encodage en pourcentage en ligne"
+description: "Encodez les caractères spéciaux des URL et décodez les chaînes de requête. Gère les espaces, l’Unicode et les caractères réservés, une valeur ou toute une liste. Sans inscription."
+sidebar_label: "Encodeur/décodeur d’URL"
+keywords:
+  - "url encoder"
+  - "url decoder"
+  - "percent encoding"
+  - "urlencode online"
+  - "urldecode online"
+  - "query string encoder"
+  - "percent encode unicode"
+  - "encodeuricomponent online"
+last_update:
+  date: 2026-12-26
+  author: "L’équipe ZTools"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# Encodeur/décodeur d’URL
+
+L’encodage d’URL (ou encodage en pourcentage) remplace les caractères qui ont un sens particulier dans une URL (espaces, `&`, `=`, `?`, `#`, caractères non ASCII) par des séquences `%XX`, où XX est la valeur hexadécimale de l’octet. L’Encodeur/décodeur d’URL de ZTools utilise les fonctions du navigateur : `encodeURIComponent` pour encoder et `decodeURIComponent` pour l’inverse. Il traite les URL complètes, les valeurs de requête isolées et les fragments, avec un choix entre « Valeur seule » et « URL entière » pour ne pas encoder par mégarde le `://` d’une adresse alors que vous ne visiez que la requête.
+
+<ToolCTA href="https://ztools.zaions.com/url-encoder" toolName="Encodeur/décodeur d’URL" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"Quand utiliser encodeURIComponent plutôt qu’encodeURI ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Utilisez encodeURIComponent pour une valeur de paramètre isolée (il encode &, = et ?, qui seraient sinon lus comme des séparateurs). Utilisez encodeURI pour une URL entière dont vous voulez garder la structure. Ici, ils s’appellent Valeur seule et URL entière.\"}},{\"@type\":\"Question\",\"name\":\"Pourquoi certains caractères ne sont-ils pas encodés ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"La RFC 3986 définit des caractères « non réservés » (A-Z a-z 0-9 - _ . ~) qu’il n’est jamais nécessaire d’encoder. La fonction du navigateur les laisse tels quels, de même que ! * ' ( ), que la RFC 3986 classe comme réservés. Un serveur strict peut exiger que ces cinq-là soient échappés à la main : %21 %2A %27 %28 %29.\"}},{\"@type\":\"Question\",\"name\":\"Qu’est-ce que le double encodage, et comment l’éviter ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Il y a double encodage quand on encode une chaîne déjà encodée : %20 devient %2520. Décodez d’abord, vérifiez, puis réencodez si nécessaire. Notre outil NE détecte PAS le double encodage ; c’est voulu, car %25 est parfois une valeur légitime.\"}},{\"@type\":\"Question\",\"name\":\"Pourquoi les espaces donnent-elles tantôt %20, tantôt + ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Dans l’encodage d’URL standard (RFC 3986), une espace s’écrit %20. Dans application/x-www-form-urlencoded (envoi d’un formulaire HTML), elle s’écrit +. Les deux sont corrects dans leur contexte. « Espaces en » passe de l’un à l’autre à l’encodage, « Traiter + comme une espace » au décodage.\"}},{\"@type\":\"Question\",\"name\":\"L’outil prend-il en charge l’Unicode ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Oui. Les caractères non ASCII sont d’abord convertis en octets UTF-8, puis chaque octet est encodé en pourcentage. é (U+00E9) → octets UTF-8 C3 A9 → %C3%A9. C’est le seul comportement correct aujourd’hui ; les anciens encodages fondés sur Latin-1 sont obsolètes.\"}},{\"@type\":\"Question\",\"name\":\"Puis-je encoder un fragment d’URL (après #) ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Oui. Les fragments suivent les mêmes règles que les chaînes de requête. Encodez le fragment en Valeur seule, puis assemblez : https://example.com/page#section%20one.\"}}]}"}</script>
+</head>
+
+## Cas d’utilisation
+
+### Construire des chaînes de requête sûres dans du code
+
+Quand vous construisez une URL comme `?q=hello world&filter=size&gt;10`, les espaces et le `&gt;` doivent être encodés. Collez chaque valeur dans l’encodeur, récupérez `hello%20world` et `size%3E10`, et assemblez l’URL sans risque. Cet oubli est une cause fréquente d’erreurs d’API étranges quand la saisie d’un utilisateur contient des caractères spéciaux.
+
+### Décoder des journaux qui contiennent des URL encodées
+
+Les journaux de serveurs et les outils statistiques gardent souvent les URL sous leur forme entièrement encodée. Collez une ligne comme `?q=caf%C3%A9` dans le décodeur et retrouvez `?q=café`. Utile pour comprendre ce que les gens ont vraiment cherché.
+
+### Gérer l’Unicode dans d’anciens systèmes
+
+Les systèmes anciens et beaucoup d’API n’acceptent que des URL en ASCII. Chaque caractère non ASCII doit y être écrit en octets UTF-8 encodés en pourcentage : `→` devient `%E2%86%92`. Notre encodeur s’en charge : collez n’importe quel caractère Unicode et vous obtenez l’encodage correct.
+
+### Construire des URL de redirection OAuth et SSO
+
+Les valeurs `state`, `redirect_uri` et `scope` d’OAuth doivent être encodées avec précision ; un seul caractère oublié casse tout le flux avec une erreur « invalid_request » peu parlante. Collez chaque valeur à part, encodez-la, puis assemblez l’URL d’autorisation finale.
+
+## Comment ça marche
+
+1. <strong>Choisissez Encoder ou Décoder</strong> : Encoder remplace les caractères réservés par %XX. Décoder fait l’inverse. Inverser change le sens et déplace le résultat dans l’entrée.
+2. <strong>Dites ce que vous encodez : Valeur seule ou URL entière</strong> : Le choix se trouve dans Paramètres avancés. Valeur seule échappe aussi `:`, `/`, `?`, `#`, `&` et `=`, pour une valeur de requête ou un segment de chemin ; c’est le réglage par défaut. URL entière n’y touche pas, l’adresse garde donc sa structure.
+3. <strong>Collez votre texte</strong> : Le résultat se met à jour pendant la saisie. Encoder utilise `encodeURIComponent` ou `encodeURI` ; Décoder utilise toujours `decodeURIComponent` et vous prévient quand un `%` n’est pas suivi de deux chiffres hexadécimaux. Mode par lots traite chaque ligne comme une valeur à part.
+4. <strong>Copiez le résultat</strong> : Le texte encodé se colle sans risque à n’importe quel endroit d’une URL. Le texte décodé peut contenir des caractères à réencoder si vous le remettez dans une URL.
+5. <strong>Écrivez les espaces en + si besoin</strong> : application/x-www-form-urlencoded utilise `+` pour les espaces au lieu de `%20`. Réglez « Espaces en » sur + quand vous encodez une valeur de formulaire, et activez « Traiter + comme une espace » quand vous en décodez une.
+
+## Exemples
+
+<p><strong>Saisie :</strong> <bdi lang="en" dir="ltr" translate="no">{"hello world & friends"}</bdi></p>
+
+<p><strong>Résultat :</strong> <bdi lang="en" dir="ltr" translate="no">{"hello%20world%20%26%20friends"}</bdi></p>
+
+---
+
+<p><strong>Saisie :</strong> <bdi lang="en" dir="ltr" translate="no">{"https://example.com/search?q=café & friends"}</bdi></p>
+
+<p><strong>Résultat :</strong> <bdi lang="en" dir="ltr" translate="no">{"https://example.com/search?q=caf%C3%A9%20&%20friends"}</bdi></p>
+
+## Questions fréquentes
+
+<details>
+<summary><strong>Quand utiliser encodeURIComponent plutôt qu’encodeURI ?</strong></summary>
+
+Utilisez encodeURIComponent pour une valeur de paramètre isolée (il encode `&`, `=` et `?`, qui seraient sinon lus comme des séparateurs). Utilisez encodeURI pour une URL entière dont vous voulez garder la structure. Ici, ils s’appellent Valeur seule et URL entière.
+
+</details>
+
+<details>
+<summary><strong>Pourquoi certains caractères ne sont-ils pas encodés ?</strong></summary>
+
+La RFC 3986 définit des caractères « non réservés » (`A-Z a-z 0-9 - _ . ~`) qu’il n’est jamais nécessaire d’encoder. La fonction du navigateur les laisse tels quels, de même que `! * ' ( )`, que la RFC 3986 classe comme réservés. Un serveur strict peut exiger que ces cinq-là soient échappés à la main : %21 %2A %27 %28 %29.
+
+</details>
+
+<details>
+<summary><strong>Qu’est-ce que le double encodage, et comment l’éviter ?</strong></summary>
+
+Il y a double encodage quand on encode une chaîne déjà encodée : `%20` devient `%2520`. Décodez d’abord, vérifiez, puis réencodez si nécessaire. Notre outil NE détecte PAS le double encodage ; c’est voulu, car %25 est parfois une valeur légitime.
+
+</details>
+
+<details>
+<summary><strong>Pourquoi les espaces donnent-elles tantôt %20, tantôt + ?</strong></summary>
+
+Dans l’encodage d’URL standard (RFC 3986), une espace s’écrit %20. Dans application/x-www-form-urlencoded (envoi d’un formulaire HTML), elle s’écrit `+`. Les deux sont corrects dans leur contexte. « Espaces en » passe de l’un à l’autre à l’encodage, « Traiter + comme une espace » au décodage.
+
+</details>
+
+<details>
+<summary><strong>L’outil prend-il en charge l’Unicode ?</strong></summary>
+
+Oui. Les caractères non ASCII sont d’abord convertis en octets UTF-8, puis chaque octet est encodé en pourcentage. `é` (U+00E9) → octets UTF-8 C3 A9 → `%C3%A9`. C’est le seul comportement correct aujourd’hui ; les anciens encodages fondés sur Latin-1 sont obsolètes.
+
+</details>
+
+<details>
+<summary><strong>Puis-je encoder un fragment d’URL (après #) ?</strong></summary>
+
+Oui. Les fragments suivent les mêmes règles que les chaînes de requête. Encodez le fragment en Valeur seule, puis assemblez : `https://example.com/page#section%20one`.
+
+</details>
+
+## Astuces
+
+- Pour une valeur de requête, prenez toujours Valeur seule. Pour une adresse complète, URL entière.
+- Face à une erreur d’API étrange, décodez d’abord l’URL pour voir ce que le serveur a vraiment reçu.
+- Écrire les espaces en + convient aux formulaires HTML et aux chaînes de requête. Dans un chemin, un + reste un signe plus ; utilisez-y %20.
+- Encodez la saisie des utilisateurs avant de la mettre dans une URL, pour qu’un `&` ou un `#` égaré ne puisse ni ajouter un paramètre ni couper l’adresse.
+
+## Essayer maintenant
+
+Ouvrez Encodeur/décodeur d’URL sur <strong>[https://ztools.zaions.com/fr/url-encoder](https://ztools.zaions.com/fr/url-encoder)</strong> pour utiliser l’outil.
+
+[Ouvrir l’outil ↗](https://ztools.zaions.com/fr/url-encoder)
+
+---
+
+<small>Dernière mise à jour : 2026-12-26 · Auteur : L’équipe ZTools · [Modifier cette page sur GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/fr/docusaurus-plugin-content-docs/current/tools/conversion/url-encoder.mdx)</small>

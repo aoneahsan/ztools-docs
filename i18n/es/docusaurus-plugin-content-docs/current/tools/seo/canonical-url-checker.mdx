@@ -1,0 +1,127 @@
+---
+id: canonical-url-checker
+title: "Comprobador de URL canónicas: faltan, sobran o están mal"
+description: "Revisa la etiqueta canónica del HTML de una página: ausente, duplicada, relativa, HTTP, en el body, con consulta o almohadilla, o distinta de og:url y la página."
+sidebar_label: "Comprobador de URL canónicas"
+keywords:
+  - "canonical url checker"
+  - "canonical tag checker"
+  - "rel canonical validator"
+  - "canonical tag test"
+  - "canonical seo"
+  - "free canonical tool"
+last_update:
+  date: 2026-12-26
+  author: "El equipo de ZTools"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# Comprobador de URL canónicas
+
+Un comprobador de URL canónicas lee el `&lt;link rel="canonical"&gt;` de una página y te dice si está bien puesto. El Comprobador de URL canónicas de ZTools trabaja con el HTML que pegas o con una URL pública que lee cuando inicias sesión. Busca una canónica ausente o repetida, una dirección vacía o relativa, HTTP en lugar de HTTPS, una etiqueta puesta en el body, cadenas de consulta y fragmentos con almohadilla, y compara la canónica con `og:url` y con la dirección de la propia página. Solo lee el HTML: no abre el destino de la canónica ni mira los encabezados HTTP.
+
+<ToolCTA href="https://ztools.zaions.com/canonical-url-checker" toolName="Comprobador de URL canónicas" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"¿Todas las páginas deben tener una canónica que apunte a sí mismas?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Es una buena práctica: hasta las páginas únicas ganan con una canónica explícita, porque ayuda a que los duplicados con parámetros en la URL (?utm_source=...) no se traten como páginas distintas.\"}},{\"@type\":\"Question\",\"name\":\"¿Qué es una “cadena de canónicas” y por qué es mala?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Ocurre cuando la página A tiene la canónica de B y B tiene la de C. Da instrucciones mezcladas a los buscadores, y Google puede elegir su propia canónica. Esta herramienta lee una página a la vez, así que para seguir una cadena revisa A y después la dirección que nombra.\"}},{\"@type\":\"Question\",\"name\":\"¿La canónica puede apuntar a otro dominio?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Sí: las canónicas entre dominios son válidas y se usan cuando se redistribuye contenido (la fuente original apunta a sí misma; el sitio que lo republica apunta al original). Si no redistribuyes contenido, probablemente es un error. El comprobador muestra las dos direcciones cuando la canónica difiere de la página, pero no juzga el dominio.\"}},{\"@type\":\"Question\",\"name\":\"¿Por qué Google podría ignorar mi canónica?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Motivos comunes: apunta a una redirección o a un 404, hay una cadena de canónicas (A→B→C), las señales se contradicen (la canónica dice X, pero el sitemap y los enlaces internos apuntan a Y) o hay diferencia de calidad (la página de destino es mucho más débil que la de origen).\"}},{\"@type\":\"Question\",\"name\":\"¿La canónica debe llevar una URL absoluta o relativa?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Siempre absoluta. Google acepta las dos según la especificación, pero recomienda las absolutas, porque una ruta relativa falla en cuanto la página se sirve también desde un dominio de pruebas o por HTTP.\"}},{\"@type\":\"Question\",\"name\":\"¿Cómo se relacionan la canónica y `noindex`?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Son señales distintas. canonical dice “indexa este contenido con la URL X”. noindex dice “no lo indexes”. No uses las dos en la misma página: se contradicen; elige una.\"}}]}"}</script>
+</head>
+
+## Casos de uso
+
+### Auditar las canónicas de un sitio antes de un gran empuje de SEO
+
+Toma una muestra de 10-20 páginas representativas. Confirma que cada una tiene una canónica que apunta a sí misma (o una que apunta a la página principal a propósito). Así detectas un framework que escribe mal la canónica en todas.
+
+### Averiguar por qué una página no está en el índice
+
+¿Una página desapareció de Google? Mira su canónica: a menudo apunta a otra página, que es la que Google indexó. La comprobación “Apunta a la propia página” muestra las dos direcciones cuando son distintas.
+
+### Verificar las canónicas de URL paginadas, filtradas u ordenadas
+
+Las variantes ordenadas y filtradas (`?sort=newest`, `?color=red`) normalmente deberían llevar la canónica de la URL principal, mientras que Google aconseja dar su propia canónica a cada página de una lista paginada (`?page=2`). Pasa varias por el comprobador para confirmarlo.
+
+### Confirmar que la migración a HTTPS no dejó canónicas en HTTP
+
+Tras migrar a HTTPS, toda página HTTP debe redirigir a HTTPS Y la canónica de toda página HTTPS debe ser la URL HTTPS (no HTTP). El comprobador avisa siempre que una canónica sigue usando HTTP.
+
+## Cómo funciona
+
+1. <strong>Pega HTML o lee una URL</strong>: Pega el código fuente de la página o escribe una dirección pública. Leer una URL pasa por nuestro servidor y pide iniciar sesión gratis.
+2. <strong>Agrega la dirección de la página si pegaste el HTML</strong>: En la configuración avanzada, escribe la URL de la página para que la herramienta pueda resolver una canónica relativa y comprobar que apunta a la misma página. Si lees la página por URL, se rellena sola.
+3. <strong>Se revisa la etiqueta canónica</strong>: ¿Hay exactamente una, tiene dirección, es absoluta, es HTTPS, está en el `&lt;head&gt;` y no lleva cadenas de consulta ni fragmentos `#`?
+4. <strong>Se compara con og:url y con la página</strong>: Que no coincida con `og:url` es una advertencia. Una canónica que nombra otra página se muestra como información, porque puede ser intencional. Se avisa hasta de una barra final.
+5. <strong>Lee las notas y copia el informe</strong>: Cada comprobación lleva una frase que dice qué está mal y qué hacer. Si no hay canónica pero sí un `og:url`, se propone esa dirección como punto de partida.
+
+## Ejemplos
+
+<p><strong>Entrada:</strong> <bdi lang="en" dir="ltr" translate="no">{"Fetched page https://example.com/blog/post with a canonical and og:url of the same address"}</bdi></p>
+
+<p><strong>Resultado:</strong> <bdi lang="en" dir="ltr" translate="no">{"8 passed, 0 failed, 0 warnings: one canonical, absolute, HTTPS, in the head, matches og:url, self-referencing, no query string."}</bdi></p>
+
+---
+
+<p><strong>Entrada:</strong> <bdi lang="en" dir="ltr" translate="no">{"Fetched page https://example.com/page?utm_source=email, canonical and og:url https://example.com/page"}</bdi></p>
+
+<p><strong>Resultado:</strong> <bdi lang="en" dir="ltr" translate="no">{"7 passed, 0 failed, 0 warnings. Self-referencing shows as information: the canonical points to a different URL than this page, which is right for a tracking link."}</bdi></p>
+
+## Preguntas frecuentes
+
+<details>
+<summary><strong>¿Todas las páginas deben tener una canónica que apunte a sí mismas?</strong></summary>
+
+Es una buena práctica: hasta las páginas únicas ganan con una canónica explícita, porque ayuda a que los duplicados con parámetros en la URL (`?utm_source=...`) no se traten como páginas distintas.
+
+</details>
+
+<details>
+<summary><strong>¿Qué es una “cadena de canónicas” y por qué es mala?</strong></summary>
+
+Ocurre cuando la página A tiene la canónica de B y B tiene la de C. Da instrucciones mezcladas a los buscadores, y Google puede elegir su propia canónica. Esta herramienta lee una página a la vez, así que para seguir una cadena revisa A y después la dirección que nombra.
+
+</details>
+
+<details>
+<summary><strong>¿La canónica puede apuntar a otro dominio?</strong></summary>
+
+Sí: las canónicas entre dominios son válidas y se usan cuando se redistribuye contenido (la fuente original apunta a sí misma; el sitio que lo republica apunta al original). Si no redistribuyes contenido, probablemente es un error. El comprobador muestra las dos direcciones cuando la canónica difiere de la página, pero no juzga el dominio.
+
+</details>
+
+<details>
+<summary><strong>¿Por qué Google podría ignorar mi canónica?</strong></summary>
+
+Motivos comunes: apunta a una redirección o a un 404, hay una cadena de canónicas (A→B→C), las señales se contradicen (la canónica dice X, pero el sitemap y los enlaces internos apuntan a Y) o hay diferencia de calidad (la página de destino es mucho más débil que la de origen).
+
+</details>
+
+<details>
+<summary><strong>¿La canónica debe llevar una URL absoluta o relativa?</strong></summary>
+
+Siempre absoluta. Google acepta las dos según la especificación, pero recomienda las absolutas, porque una ruta relativa falla en cuanto la página se sirve también desde un dominio de pruebas o por HTTP.
+
+</details>
+
+<details>
+<summary><strong>¿Cómo se relacionan la canónica y `noindex`?</strong></summary>
+
+Son señales distintas. `canonical` dice “indexa este contenido con la URL X”. `noindex` dice “no lo indexes”. No uses las dos en la misma página: se contradicen; elige una.
+
+</details>
+
+## Consejos
+
+- Como regla general, pon en todas las páginas una canónica absoluta que apunte a sí misma.
+- Con parámetros en la URL, apunta todas las variantes a la URL limpia.
+- Tras cambiar plantillas del CMS, revisa 10-20 URL para confirmar que las canónicas siguen saliendo bien.
+- En una migración a HTTPS, audita las canónicas como una tarea propia después de migrar.
+
+## Probar ahora
+
+Abre Comprobador de URL canónicas en <strong>[https://ztools.zaions.com/es/canonical-url-checker](https://ztools.zaions.com/es/canonical-url-checker)</strong> para usar la herramienta.
+
+[Abrir la herramienta ↗](https://ztools.zaions.com/es/canonical-url-checker)
+
+---
+
+<small>Última actualización: 2026-12-26 · Autor: El equipo de ZTools · [Editar esta página en GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/es/docusaurus-plugin-content-docs/current/tools/seo/canonical-url-checker.mdx)</small>

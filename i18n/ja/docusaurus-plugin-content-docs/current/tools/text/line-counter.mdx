@@ -1,0 +1,127 @@
+---
+id: line-counter
+title: "行数カウンター — テキストやコードの行数をすぐに数える（無料）"
+description: "テキスト、コード、どんな文書でも行数を数えます。空行と空ではない行の数、文字数と単語数の合計も表示。Windows と Unix の改行に対応。"
+sidebar_label: "行数カウンター"
+keywords:
+  - "line counter"
+  - "count lines of text"
+  - "count lines of code"
+  - "loc counter"
+  - "line count online"
+  - "free line counter tool"
+last_update:
+  date: 2026-12-26
+  author: "ZTools チーム"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# 行数カウンター
+
+行数カウンターは、貼り付けたテキストの行数（合計、空ではない行、実際に内容のある行）を数えます。ソースファイルの大きさの把握、ログの分析、データの確認、フォームの入力の検証に役立ちます。ZTools の「行数カウンター」は、どんな長さのテキストも扱い、Unix（LF）、Windows（CRLF）、昔の Mac（CR）の改行を自動で処理し、空行（空白だけの行）と空ではない行を区別します。文字数、単語数、最も長い行の長さも表示するので、1 つの画面で全体の大きさがわかります。
+
+<ToolCTA href="https://ztools.zaions.com/line-numbers" toolName="行数カウンター" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"末尾の改行は無視されますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"はい。初期設定では「Hello\\\\n」は 1 行です。「数え方のオプション」の「末尾の改行」をオンにすると、エディターが最後に空の行を表示するのと同じように、2 行と数えます。\"}},{\"@type\":\"Question\",\"name\":\"改行の種類の違いは、どう扱われますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Unix/Mac の LF（\\\\n）、Windows の CRLF（\\\\r\\\\n）、昔の Mac の CR（\\\\r）の 3 つをすべて見分けます。混ざっていても、二重に数えることはありません。\"}},{\"@type\":\"Question\",\"name\":\"どんな行が空行とみなされますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"何もない行か、空白（スペース、タブ）だけの行です。必要なら、本当に空の行（0 文字）だけにするか、空白だけの行も含めるかを設定できます。\"}},{\"@type\":\"Question\",\"name\":\"`wc -l` とはどう違いますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"wc -l は改行文字を数えるので、最後に改行のないファイルでは、思ったより 1 行少なくなります。このカウンターは、その最後の行も数えます。\"}},{\"@type\":\"Question\",\"name\":\"特定のパターンを含む行を数えられますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"ここではできません。「検索と置換」で「正規表現を使う」と「複数行」をオンにし、^.*ERROR.*$ を検索してください。一致した数が、ERROR を含む行の数です。\"}}]}"}</script>
+</head>
+
+## 使いどころ
+
+### プロジェクトのコードの行数（LOC）を数える
+
+ソースファイルや関数を貼り付けると、行数がわかります。「物理的な」行と「空ではない」行を分けて数えるので、コードレビューや複雑さの追跡に役立ちます。
+
+### ログファイルやスタックトレースの大きさを知る
+
+サーバーのログを貼り付けると、50,000 行なのか 500,000 行なのかがわかります。分析ツールに渡す前の確認に便利です。
+
+### 取り込み前にデータの行数を確かめる
+
+CSV を貼り付けると 10,247 行。見出しの 1 行を引くと、データは 10,246 行です。元のシステムが示した件数とファイルが合っているかを確かめられます。
+
+### フォームの入力規則を確かめる
+
+フォームの上限は 100 行。入力するつもりのテキストを貼り付けて行数を数え、送信する前に削るかどうかを決めましょう。フォームとの行ったり来たりを省けます。
+
+## 仕組み
+
+1. <strong>テキストを貼り付ける</strong>：数は入力に合わせて更新されます。改行（LF、CRLF、CR）は内部でそろえてから数えるので、結果がぶれません。
+2. <strong>数え方の規則を決める</strong>：「数え方のオプション」で、空行とするもの（空白だけの行か、本当に空の行か）と、いちばん最後の改行を 1 行と数えるかどうかを選びます。
+3. <strong>すべての統計をまとめて読む</strong>：行の合計、空ではない行、空行、単語数、文字数、スペースを除く文字数、最も長い行、行の平均の長さです。統計をコピーするか、line-count.txt としてダウンロードできます。
+4. <strong>最も長い行と最も短い行を確かめる</strong>：どちらも、統計の下に長さと一緒に表示されます。ソースコードにまぎれ込んだ異常に長い行を見つけるのに役立ちます。
+
+## 例
+
+<strong>入力：</strong>
+
+<pre className="typedSample" lang="en" dir="ltr" translate="no">{"Hello\n\nWorld\n"}</pre>
+
+<p><strong>出力：</strong> <bdi lang="en" dir="ltr" translate="no">{"3 total lines | 2 non-blank | 1 blank | longest: 5 characters"}</bdi></p>
+
+---
+
+<p><strong>入力：</strong> <bdi lang="en" dir="ltr" translate="no">{"5,000-line CSV"}</bdi></p>
+
+<p><strong>出力：</strong> <bdi lang="en" dir="ltr" translate="no">{"5,000 total | 5,000 non-blank | 0 blank. Take off the header row yourself: 4,999 data rows"}</bdi></p>
+
+---
+
+<p><strong>入力：</strong> <bdi lang="en" dir="ltr" translate="no">{"Code with comments and blank separators"}</bdi></p>
+
+<p><strong>出力：</strong> <bdi lang="en" dir="ltr" translate="no">{"120 total | 95 non-blank | 25 blank | longest: 87 chars"}</bdi></p>
+
+## よくある質問
+
+<details>
+<summary><strong>末尾の改行は無視されますか？</strong></summary>
+
+はい。初期設定では「Hello\\n」は 1 行です。「数え方のオプション」の「末尾の改行」をオンにすると、エディターが最後に空の行を表示するのと同じように、2 行と数えます。
+
+</details>
+
+<details>
+<summary><strong>改行の種類の違いは、どう扱われますか？</strong></summary>
+
+Unix/Mac の LF（\\n）、Windows の CRLF（\\r\\n）、昔の Mac の CR（\\r）の 3 つをすべて見分けます。混ざっていても、二重に数えることはありません。
+
+</details>
+
+<details>
+<summary><strong>どんな行が空行とみなされますか？</strong></summary>
+
+何もない行か、空白（スペース、タブ）だけの行です。必要なら、本当に空の行（0 文字）だけにするか、空白だけの行も含めるかを設定できます。
+
+</details>
+
+<details>
+<summary><strong>`wc -l` とはどう違いますか？</strong></summary>
+
+`wc -l` は改行文字を数えるので、最後に改行のないファイルでは、思ったより 1 行少なくなります。このカウンターは、その最後の行も数えます。
+
+</details>
+
+<details>
+<summary><strong>特定のパターンを含む行を数えられますか？</strong></summary>
+
+ここではできません。「検索と置換」で「正規表現を使う」と「複数行」をオンにし、^.*ERROR.*$ を検索してください。一致した数が、ERROR を含む行の数です。
+
+</details>
+
+## ヒント
+
+- このカウンターはコメントを見分けません。「空行とコメントを除いた」行数がほしいなら、貼り付ける前にコメントを取り除いてください。
+- CSV を取り込むときは、実際のデータの行数を知るために、見出し行を必ず引きましょう。
+- 改行の種類が混ざっていると（Linux で編集した Windows のファイルなど）、ないはずの空行が現れることがよくあります。このカウンターは改行をそろえて数えます。
+- 行に番号を付けるには、統計の下の「行番号を付ける・取り除く」を開き、開始番号、区切り文字、ゼロ埋めを選びます。すでに付いている番号を取り除くこともできます。
+
+## 今すぐ試す
+
+<strong>[https://ztools.zaions.com/ja/line-numbers](https://ztools.zaions.com/ja/line-numbers)</strong>で行数カウンターを開いて使います。
+
+[ツールを開く ↗](https://ztools.zaions.com/ja/line-numbers)
+
+---
+
+<small>最終更新：2026-12-26 · 執筆：ZTools チーム · [このページを GitHub で編集](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/ja/docusaurus-plugin-content-docs/current/tools/text/line-counter.mdx)</small>

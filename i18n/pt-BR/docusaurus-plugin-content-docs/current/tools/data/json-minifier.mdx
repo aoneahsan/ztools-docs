@@ -1,0 +1,132 @@
+---
+id: json-minifier
+title: "Minificador de JSON — tire os espaços, reduza os payloads"
+description: "Minifique JSON até a menor forma válida — sem espaços, quebras de linha nem recuo. Mostra quantos bytes você economizou. Roda no seu navegador."
+sidebar_label: "Minificador de JSON"
+keywords:
+  - "json minifier"
+  - "minify json online"
+  - "json compressor"
+  - "json size reducer"
+  - "compact json"
+  - "json whitespace remover"
+  - "json strip whitespace"
+  - "free json minifier"
+  - "json minify tool"
+last_update:
+  date: 2026-12-27
+  author: "Equipe do ZTools"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# Minificador de JSON
+
+Um minificador de JSON é uma ferramenta que tira cada byte de espaço opcional — espaços, tabulações, quebras de linha, recuo — de um documento JSON sem mudar os dados. O Minificador de JSON do ZTools lê a entrada com o `JSON.parse` nativo do navegador e a grava de novo com `JSON.stringify(value)` sem recuo, então a saída é uma única linha de JSON válido. Ele mostra o tamanho antes e depois e a porcentagem economizada. Quanto mais fundo o aninhamento e mais largo o recuo, mais há para tirar, o que significa menos dados para enviar pela rede e para guardar em um banco de dados ou cache.
+
+<ToolCTA href="https://ztools.zaions.com/json-minifier" toolName="Minificador de JSON" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"Minificar muda o significado do meu JSON?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Não. A minificação só tira os espaços entre os tokens. O texto dentro das strings e a ordem dos arrays ficam como estão. Os números ficam como você os escreveu; um navegador antigo pode arredondar números inteiros acima de 2^53, e a ferramenta avisa quando isso for acontecer. Duas coisas decorrem da forma como o JavaScript lê JSON: uma chave repetida mantém só o último valor, e chaves que são números inteiros vão para o início.\"}},{\"@type\":\"Question\",\"name\":\"Quanto o JSON diminui com a minificação?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Depende do recuo e do aninhamento, então cole o seu e leia a porcentagem acima da saída. Estruturas muito aninhadas ganham mais, porque cada nível acrescenta recuo. Um JSON já compacto (em uma linha, sem espaços extras) melhora pouco.\"}},{\"@type\":\"Question\",\"name\":\"JSON minificado é mais difícil de ler?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Sim — e é essa a ideia. Para depurar, cole o JSON minificado no nosso Formatador de JSON e deixe-o legível na hora. Para transmitir em produção, envie minificado; para examinar localmente, formate quando precisar.\"}},{\"@type\":\"Question\",\"name\":\"Devo minificar JSON na minha aplicação?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Para qualquer JSON enviado pela rede, sim. Em JavaScript, JSON.stringify(value) sem recuo já faz isso, e a maioria dos frameworks web tem uma configuração para tanto. Ative também gzip ou brotli, que em geral economizam ainda mais.\"}},{\"@type\":\"Question\",\"name\":\"Posso minificar JSON com comentários?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"O JSON estrito não aceita comentários. Se a sua entrada tiver comentários // ou /* */, a ferramenta aponta o comentário e pede que você o remova. Uma ferramenta de JSON5 ou JSONC pode tirá-los antes para você.\"}},{\"@type\":\"Question\",\"name\":\"Meu JSON é enviado a um servidor?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Não. É o seu navegador que lê e minifica. Abra DevTools → Network enquanto cola e você verá que seu JSON não é enviado a lugar nenhum.\"}}]}"}</script>
+</head>
+
+## Casos de uso
+
+### Enviar respostas de API com payloads menores
+
+Alguns backends enviam JSON formatado, muitas vezes porque uma configuração de depuração ficou ligada. Minificar antes de enviar — principalmente em endpoints de muito tráfego, clientes móveis ou CDNs cobradas por byte — reduz o que cada usuário baixa. Cole aqui uma resposta real para ver quanto você economizaria antes de mudar a configuração.
+
+### Embutir JSON em URLs ou query strings
+
+Ao passar estado estruturado por parâmetros de URL (por exemplo, conjuntos de filtros para compartilhar, dados de retorno após um redirecionamento, tokens de estado do OAuth), cada byte conta, porque URLs têm limites práticos de tamanho (cerca de 2.000 caracteres em navegadores antigos, muitas vezes 8 KB nos servidores). Minifique o JSON e depois codifique o resultado para URL. Confira o tamanho final, porque a codificação transforma cada aspa e cada chave em três caracteres.
+
+### Guardar JSON em chaves de cache ou bancos de dados colunares
+
+Valores no Redis, colunas JSON no ClickHouse e campos STRING no BigQuery ocupam espaço, na memória ou na conta, a cada byte. Minificar antes de gravar garante que o recuo nunca seja armazenado. Uma compressão como snappy ou zstd ainda ajuda por cima disso.
+
+### Embutir JSON em atributos data do HTML ou em tags script
+
+Frameworks de front-end costumam embutir o JSON do estado inicial na página em blocos `&lt;script type="application/json"&gt;` (o Next.js, por exemplo). Minificar antes deixa o HTML menor, o que ajuda a Largest Contentful Paint (LCP) em conexões lentas.
+
+## Como funciona
+
+1. <strong>Cole o JSON no painel de entrada</strong> — Já há um exemplo na caixa, e Limpar a esvazia. Não há envio de arquivo, então abra o arquivo e copie o texto.
+2. <strong>A saída aparece enquanto você digita</strong> — A ferramenta chama `JSON.parse(input)` para validar e depois `JSON.stringify(value)` sem recuo. Os espaços entre os tokens somem. Se o JSON não for válido, você vê a linha, a coluna e uma dica sobre o erro provável.
+3. <strong>Mude as opções, se precisar</strong> — Configurações avançadas pode ordenar as chaves de A a Z, transformar o resultado em um texto para colar no código-fonte ou formatar com recuo de 2 espaços em vez de minificar.
+4. <strong>Copie ou baixe</strong> — Copie a linha com um clique ou baixe como `minified.json`. Acima de 200.000 caracteres a caixa mostra só o começo, mas copiar e baixar ainda entregam tudo.
+5. <strong>Passe por gzip fora daqui, se quiser</strong> — Para reduzir ainda mais no envio, passe o JSON minificado por `gzip -9` ou `brotli -q 11`, ou deixe seu servidor web fazer isso.
+
+## Exemplos
+
+<strong>Entrada:</strong>
+
+<pre className="typedSample" lang="en" dir="ltr" translate="no">{"{\n  \"name\": \"ZTools\",\n  \"tools\": 519,\n  \"free\": true\n}"}</pre>
+
+<p><strong>Saída:</strong> <bdi lang="en" dir="ltr" translate="no">{"{\"name\":\"ZTools\",\"tools\":519,\"free\":true}"}</bdi></p>
+
+---
+
+<p><strong>Entrada:</strong> <bdi lang="en" dir="ltr" translate="no">{"[{\"id\":1,\"label\":\"alpha\"},{\"id\":2,\"label\":\"beta\"}]"}</bdi></p>
+
+<p><strong>Saída:</strong> <bdi lang="en" dir="ltr" translate="no">{"[{\"id\":1,\"label\":\"alpha\"},{\"id\":2,\"label\":\"beta\"}]"}</bdi></p>
+
+## Perguntas frequentes
+
+<details>
+<summary><strong>Minificar muda o significado do meu JSON?</strong></summary>
+
+Não. A minificação só tira os espaços entre os tokens. O texto dentro das strings e a ordem dos arrays ficam como estão. Os números ficam como você os escreveu; um navegador antigo pode arredondar números inteiros acima de 2^53, e a ferramenta avisa quando isso for acontecer. Duas coisas decorrem da forma como o JavaScript lê JSON: uma chave repetida mantém só o último valor, e chaves que são números inteiros vão para o início.
+
+</details>
+
+<details>
+<summary><strong>Quanto o JSON diminui com a minificação?</strong></summary>
+
+Depende do recuo e do aninhamento, então cole o seu e leia a porcentagem acima da saída. Estruturas muito aninhadas ganham mais, porque cada nível acrescenta recuo. Um JSON já compacto (em uma linha, sem espaços extras) melhora pouco.
+
+</details>
+
+<details>
+<summary><strong>JSON minificado é mais difícil de ler?</strong></summary>
+
+Sim — e é essa a ideia. Para depurar, cole o JSON minificado no nosso Formatador de JSON e deixe-o legível na hora. Para transmitir em produção, envie minificado; para examinar localmente, formate quando precisar.
+
+</details>
+
+<details>
+<summary><strong>Devo minificar JSON na minha aplicação?</strong></summary>
+
+Para qualquer JSON enviado pela rede, sim. Em JavaScript, `JSON.stringify(value)` sem recuo já faz isso, e a maioria dos frameworks web tem uma configuração para tanto. Ative também gzip ou brotli, que em geral economizam ainda mais.
+
+</details>
+
+<details>
+<summary><strong>Posso minificar JSON com comentários?</strong></summary>
+
+O JSON estrito não aceita comentários. Se a sua entrada tiver comentários `//` ou `/* */`, a ferramenta aponta o comentário e pede que você o remova. Uma ferramenta de JSON5 ou JSONC pode tirá-los antes para você.
+
+</details>
+
+<details>
+<summary><strong>Meu JSON é enviado a um servidor?</strong></summary>
+
+Não. É o seu navegador que lê e minifica. Abra DevTools → Network enquanto cola e você verá que seu JSON não é enviado a lugar nenhum.
+
+</details>
+
+## Dicas
+
+- Minifique antes de medir o tamanho real do payload — uma entrada formatada dá números enganosos.
+- Combine a minificação com gzip ou brotli na camada HTTP para somar as economias.
+- Para arquivos de configuração no git, prefira o JSON formatado (diffs melhores); minifique só na hora do build.
+- Ao depurar um bloco minificado, cole-o no Formatador de JSON para ler; nunca edite JSON minificado à mão.
+
+## Testar agora
+
+Abra Minificador de JSON em <strong>[https://ztools.zaions.com/pt-BR/json-minifier](https://ztools.zaions.com/pt-BR/json-minifier)</strong> para usar a ferramenta.
+
+[Abrir a ferramenta ↗](https://ztools.zaions.com/pt-BR/json-minifier)
+
+---
+
+<small>Última atualização: 2026-12-27 · Autoria: Equipe do ZTools · [Editar esta página no GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/pt-BR/docusaurus-plugin-content-docs/current/tools/data/json-minifier.mdx)</small>

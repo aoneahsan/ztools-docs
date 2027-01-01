@@ -1,0 +1,130 @@
+---
+id: image-base64
+title: "Imagem para Base64 — embuta imagens em CSS, HTML e JSON"
+description: "Transforme uma imagem em data URI base64 para CSS, HTML, JSON ou Markdown, ou cole base64 para ver e baixar a imagem. Até 15 MB, no seu navegador."
+sidebar_label: "Imagem para Base64"
+keywords:
+  - "image to base64"
+  - "base64 image encoder"
+  - "data uri converter"
+  - "image base64 decoder"
+  - "inline image css"
+  - "png to base64"
+  - "jpg to base64"
+  - "svg to base64"
+  - "free base64 image tool"
+last_update:
+  date: 2026-12-26
+  author: "Equipe do ZTools"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# Imagem para Base64
+
+Um codificador de imagens em base64 converte uma imagem binária (JPG, PNG, WebP, GIF, SVG) em uma string data URI codificada em base64 no formato `data:image/png;base64,iVBORw0KG...`. A ferramenta Imagem para Base64 do ZTools codifica qualquer imagem de até 15 MB em uma data URI que você pode copiar, própria para `background: url(data:...)` direto no CSS, `&lt;img src="data:..."&gt;` no HTML, payloads JSON, documentos Markdown ou qualquer lugar em que você precise de uma imagem sem um arquivo separado. Também funciona no sentido contrário: cole uma data URI e ela vira uma imagem que você pode ver e baixar.
+
+<ToolCTA href="https://ztools.zaions.com/image-base64" toolName="Imagem para Base64" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"Quando devo embutir uma imagem em base64 e quando usar um link para o arquivo?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Embuta só imagens com menos de ~5 KB ou que estejam no caminho crítico de renderização. Acima de ~5 KB, o custo de banda e de leitura supera a requisição HTTP economizada — principalmente com a multiplexação do HTTP/2.\"}},{\"@type\":\"Question\",\"name\":\"Quanto uma imagem aumenta quando é codificada em base64?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Cerca de 33% (cada 3 bytes binários viram 4 caracteres base64), mais o prefixo data:image/png;base64,. Se o seu servidor comprime a página com gzip, a maior parte desse acréscimo some de novo.\"}},{\"@type\":\"Question\",\"name\":\"Embutir prejudica o cache do navegador?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Sim — imagens embutidas não podem ficar em cache separadas do documento. Para imagens reutilizadas em várias páginas, prefira um arquivo de verdade com bons cabeçalhos de cache.\"}},{\"@type\":\"Question\",\"name\":\"Posso decodificar uma string base64 de volta para uma imagem que dá para baixar?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Sim — cole uma data URI completa (com o prefixo data:image/...;base64,) ou só o conteúdo base64, e a ferramenta mostra a imagem e deixa você baixá-la. Se não der para descobrir o tipo a partir do base64 puro, escolha-o em Opções de decodificação.\"}},{\"@type\":\"Question\",\"name\":\"Codificar em base64 é o mesmo que criptografar?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Não — base64 é codificação, não criptografia. Qualquer pessoa pode decodificar de volta para os bytes originais com facilidade. Nunca use base64 para “esconder” o conteúdo de uma imagem sensível.\"}},{\"@type\":\"Question\",\"name\":\"Minha imagem é enviada?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Não. Seu navegador faz tanto a codificação quanto a decodificação, então a imagem e o texto base64 ficam no seu dispositivo.\"}}]}"}</script>
+</head>
+
+## Casos de uso
+
+### Embutir um ícone ou logotipo pequeno no CSS
+
+Embutir um ícone de 1-2 KB como URL de fundo em base64 elimina uma requisição HTTP separada. Para ícones usados no caminho crítico de renderização (logotipo do topo, botão de menu), é uma coisa a menos para esperar em uma conexão lenta. Escolha “background url() do CSS” como estilo de saída para receber a regra inteira.
+
+### Enviar uma imagem dentro do payload JSON de uma API
+
+Algumas APIs (principalmente as mais antigas ou sem suporte a multipart) exigem os dados da imagem dentro de um campo de texto JSON. Converta a imagem em base64 aqui, cole no JSON e envie. O servidor que recebe decodifica de volta para bytes.
+
+### Embutir imagens em relatórios HTML autossuficientes
+
+Um relatório salvo como um único arquivo HTML mantém gráficos e logotipo onde quer que seja copiado, porque as imagens estão dentro dele. Não conte com isso em e-mails: Gmail e Outlook não mostram imagens base64, então nesse caso use um link para uma imagem hospedada.
+
+### Incluir imagens em documentação Markdown que não depende de arquivos externos
+
+Em documentos que circulam sozinhos ou são lidos onde não há internet, imagens base64 mantêm tudo em um arquivo, sem links para quebrar. O arquivo fica maior, e alguns sites, entre eles o GitHub, não mostram imagens em data URI.
+
+## Como funciona
+
+1. <strong>Arraste e solte ou selecione uma imagem</strong> — JPG, PNG, WebP, GIF, SVG e BMP, até 15 MB. Arquivos grandes geram strings longas demais para a maioria dos usos práticos.
+2. <strong>O navegador lê o arquivo como binário</strong> — O `FileReader` do navegador carrega a imagem na memória. Ela nunca é enviada a um servidor.
+3. <strong>Os bytes são codificados em base64</strong> — O mesmo `FileReader` devolve a string codificada já com o tipo da imagem, como image/png, na frente.
+4. <strong>Saída como data URI completa</strong> — Formato: `data:image/png;base64,iVBORw0KG...`. Opções de saída entrega uma regra CSS pronta, uma tag HTML `&lt;img&gt;`, o base64 puro sem o prefixo ou linhas quebradas a cada 76 caracteres.
+5. <strong>Copie com um clique</strong> — Você também pode baixar como arquivo. Para voltar, escolha Base64 → Imagem e cole; você vê a imagem e pode baixá-la.
+
+## Exemplos
+
+<p><strong>Entrada:</strong> <bdi lang="en" dir="ltr" translate="no">{"64×64 PNG logo (3.2 KB)"}</bdi></p>
+
+<p><strong>Saída:</strong> <bdi lang="en" dir="ltr" translate="no">{"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAAC..."}</bdi></p>
+
+---
+
+<p><strong>Entrada:</strong> <bdi lang="en" dir="ltr" translate="no">{"data:image/svg+xml;base64,PHN2Zy..."}</bdi></p>
+
+<p><strong>Saída:</strong> <bdi lang="en" dir="ltr" translate="no">{"<previewable, downloadable SVG image>"}</bdi></p>
+
+## Perguntas frequentes
+
+<details>
+<summary><strong>Quando devo embutir uma imagem em base64 e quando usar um link para o arquivo?</strong></summary>
+
+Embuta só imagens com menos de ~5 KB ou que estejam no caminho crítico de renderização. Acima de ~5 KB, o custo de banda e de leitura supera a requisição HTTP economizada — principalmente com a multiplexação do HTTP/2.
+
+</details>
+
+<details>
+<summary><strong>Quanto uma imagem aumenta quando é codificada em base64?</strong></summary>
+
+Cerca de 33% (cada 3 bytes binários viram 4 caracteres base64), mais o prefixo `data:image/png;base64,`. Se o seu servidor comprime a página com gzip, a maior parte desse acréscimo some de novo.
+
+</details>
+
+<details>
+<summary><strong>Embutir prejudica o cache do navegador?</strong></summary>
+
+Sim — imagens embutidas não podem ficar em cache separadas do documento. Para imagens reutilizadas em várias páginas, prefira um arquivo de verdade com bons cabeçalhos de cache.
+
+</details>
+
+<details>
+<summary><strong>Posso decodificar uma string base64 de volta para uma imagem que dá para baixar?</strong></summary>
+
+Sim — cole uma data URI completa (com o prefixo `data:image/...;base64,`) ou só o conteúdo base64, e a ferramenta mostra a imagem e deixa você baixá-la. Se não der para descobrir o tipo a partir do base64 puro, escolha-o em Opções de decodificação.
+
+</details>
+
+<details>
+<summary><strong>Codificar em base64 é o mesmo que criptografar?</strong></summary>
+
+Não — base64 é codificação, não criptografia. Qualquer pessoa pode decodificar de volta para os bytes originais com facilidade. Nunca use base64 para “esconder” o conteúdo de uma imagem sensível.
+
+</details>
+
+<details>
+<summary><strong>Minha imagem é enviada?</strong></summary>
+
+Não. Seu navegador faz tanto a codificação quanto a decodificação, então a imagem e o texto base64 ficam no seu dispositivo.
+
+</details>
+
+## Dicas
+
+- Embuta em base64 só imagens com menos de 5 KB; acima disso, arquivos com cache levam vantagem.
+- Para imagens SVG, prefira embutir a marcação SVG diretamente (menor e estilizável com CSS) em vez de codificá-la em base64.
+- Para um conjunto inteiro de ícones, use um arquivo de sprite SVG. Ele fica em cache uma vez só e é mais fácil de recolorir.
+- Combine com nosso Compressor de imagens para reduzir o arquivo de origem antes de codificar.
+
+## Testar agora
+
+Abra Imagem para Base64 em <strong>[https://ztools.zaions.com/pt-BR/image-base64](https://ztools.zaions.com/pt-BR/image-base64)</strong> para usar a ferramenta.
+
+[Abrir a ferramenta ↗](https://ztools.zaions.com/pt-BR/image-base64)
+
+---
+
+<small>Última atualização: 2026-12-26 · Autoria: Equipe do ZTools · [Editar esta página no GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/pt-BR/docusaurus-plugin-content-docs/current/tools/image/image-base64.mdx)</small>

@@ -1,0 +1,138 @@
+---
+id: bulk-url-checker
+title: "URL 一括チェック — どのリンクが応答するかを確認"
+description: "リンクのリストを貼り付けると、どのサイトが応答し、どれが応答しないか、それぞれ何秒かかったかを表示。確認はブラウザーから行い、CSV で書き出せます。"
+sidebar_label: "URL 一括チェック"
+keywords:
+  - "bulk url checker"
+  - "url reachability checker"
+  - "dead link checker"
+  - "check multiple urls"
+  - "website up checker"
+  - "link audit tool"
+last_update:
+  date: 2026-12-26
+  author: "ZTools チーム"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# URL 一括チェック
+
+URL 一括チェックは、リンクのリストを順に確かめ、どれが応答するかを示すツールです。ZTools の URL 一括チェックは、ブラウザーから直接、いくつかのアドレスへ同時にリクエストを送り、「接続できます」「接続できません」「タイムアウト」「無効な URL」のどれかと、かかった時間を表示します。わかるのは、サーバーが応答するかどうかで、応答の内容ではありません。ブラウザーはほかのサイトのステータスコードを隠すので、404 を返すページも「接続できます」になります。消えたドメインや、止まっているサーバーを見つけるために使ってください。
+
+<ToolCTA href="https://ztools.zaions.com/tools/bulk-url-checker" toolName="URL 一括チェック" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"404 や 301 を表示できないのはなぜですか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"ブラウザーは、Web ページがほかのサイトの応答を読むことを認めていないからです。このツールにわかるのは、応答があったことだけです。ステータスコードには、curl -I か、Screaming Frog のようなクローラーを使ってください。\"}},{\"@type\":\"Question\",\"name\":\"自分のサイトの壊れたページを見つけられますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"サーバーが動いていれば、見つけられません。存在しないページにも応答が返るからです。自分のサイトで 404 を返すページは、Google Search Console の一覧で確かめられます。\"}},{\"@type\":\"Question\",\"name\":\"リダイレクトをたどりますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"はい、ただし表示はできません。ブラウザーがリダイレクトをすべてたどり、最後のアドレスが応答したかどうかだけを伝えます。途中の段階は、ZTools のリダイレクトチェーンチェッカーで見られます。\"}},{\"@type\":\"Question\",\"name\":\"リンクの数に上限はありますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"決まった上限はありませんが、長いリストには時間がかかります。応答のないアドレスは、どれも設定した時間まで待つからです。一度に数百件なら、無理なく使えます。\"}},{\"@type\":\"Question\",\"name\":\"動いているサイトが「接続できません」になるのはなぜですか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"このようなリクエストを断るサイトがあり、広告ブロッカーや会社のネットワークが止めることもあるからです。このページは https なので、http:// で始まるアドレスは必ずブロックされます。新しいタブでリンクを開いて確かめてください。\"}},{\"@type\":\"Question\",\"name\":\"社内ネットワークのアドレスを確かめられますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"できることもあります。確認は自分のデバイスから始まるので、アドレスが https を使い、名前にドットがあれば、ブラウザーから届くものには届きます。ブロックするブラウザーや、許可を求めるブラウザーもあります。\"}}]}"}</script>
+</head>
+
+## 使いどころ
+
+### サイトを移転したあと
+
+ドメインとサブドメインを貼り付け、すべてのホストが応答するかを確かめましょう。古いアドレスの行き先を調べるには、ZTools のリダイレクトチェーンチェッカーを使ってください。
+
+### 古い記事の消えたドメイン
+
+何年も前にリンクしたサイトは、なくなっているかもしれません。リンクを貼り付けると、まったく応答しなくなったものがわかります。
+
+### たくさんのブックマーク
+
+ブックマークを書き出し、アドレスを貼り付けて、なくなったものを取り除きましょう。「接続できない URL をコピー」を押すと、その分だけがコピーされます。
+
+### 提携先やアフィリエイトのリンク
+
+数か月ごとにリストを確かめましょう。提携先のサイトが閉じたことに、読者より先に気づけます。
+
+### サーバーは動いているか
+
+自分のサイトと API を、自分の回線からまとめて確かめましょう。時間の列で、応答の遅いものがわかります。
+
+## 仕組み
+
+1. <strong>URL を貼り付ける</strong>：1 行に 1 つです。https:// のないアドレスには自動で付き、重複は取り除かれます。
+2. <strong>設定を変える</strong>：「詳細設定」で、アドレスごとに待つ時間（3〜30 秒、初めは 10 秒）と、一度に確かめる数（1〜12、初めは 6）を選びます。
+3. <strong>確認を始める</strong>：確認のボタンを押します。バーに進み具合が表示され、「停止」を押すと途中で終わります。
+4. <strong>結果を見る</strong>：アドレスごとに、「接続できます」「接続できません」「タイムアウト」「無効な URL」のどれかと、ミリ秒での時間、失敗した場合はその理由が表示されます。
+5. <strong>絞り込んで書き出す</strong>：結果の種類をクリックすると、その行だけが表示されます。レポートか接続できない URL をコピーするか、すべてを CSV か TXT でダウンロードしてください。
+
+## 例
+
+<p><strong>入力：</strong> <bdi lang="en" dir="ltr" translate="no">{"50 links from old blog posts"}</bdi></p>
+
+<p><strong>出力：</strong> <bdi lang="en" dir="ltr" translate="no">{"47 Reachable, 2 Unreachable, 1 Timed out. Open the three in a browser tab before you delete them."}</bdi></p>
+
+---
+
+<p><strong>入力：</strong> <bdi lang="en" dir="ltr" translate="no">{"example.com, without https://"}</bdi></p>
+
+<p><strong>出力：</strong> <bdi lang="en" dir="ltr" translate="no">{"Checked as https://example.com/."}</bdi></p>
+
+---
+
+<p><strong>入力：</strong> <bdi lang="en" dir="ltr" translate="no">{"A page you deleted on a site that is still online"}</bdi></p>
+
+<p><strong>出力：</strong> <bdi lang="en" dir="ltr" translate="no">{"Reachable. The server answered, even though it answered \"not found\"."}</bdi></p>
+
+## よくある質問
+
+<details>
+<summary><strong>404 や 301 を表示できないのはなぜですか？</strong></summary>
+
+ブラウザーは、Web ページがほかのサイトの応答を読むことを認めていないからです。このツールにわかるのは、応答があったことだけです。ステータスコードには、`curl -I` か、Screaming Frog のようなクローラーを使ってください。
+
+</details>
+
+<details>
+<summary><strong>自分のサイトの壊れたページを見つけられますか？</strong></summary>
+
+サーバーが動いていれば、見つけられません。存在しないページにも応答が返るからです。自分のサイトで 404 を返すページは、Google Search Console の一覧で確かめられます。
+
+</details>
+
+<details>
+<summary><strong>リダイレクトをたどりますか？</strong></summary>
+
+はい、ただし表示はできません。ブラウザーがリダイレクトをすべてたどり、最後のアドレスが応答したかどうかだけを伝えます。途中の段階は、ZTools のリダイレクトチェーンチェッカーで見られます。
+
+</details>
+
+<details>
+<summary><strong>リンクの数に上限はありますか？</strong></summary>
+
+決まった上限はありませんが、長いリストには時間がかかります。応答のないアドレスは、どれも設定した時間まで待つからです。一度に数百件なら、無理なく使えます。
+
+</details>
+
+<details>
+<summary><strong>動いているサイトが「接続できません」になるのはなぜですか？</strong></summary>
+
+このようなリクエストを断るサイトがあり、広告ブロッカーや会社のネットワークが止めることもあるからです。このページは https なので、http:// で始まるアドレスは必ずブロックされます。新しいタブでリンクを開いて確かめてください。
+
+</details>
+
+<details>
+<summary><strong>社内ネットワークのアドレスを確かめられますか？</strong></summary>
+
+できることもあります。確認は自分のデバイスから始まるので、アドレスが https を使い、名前にドットがあれば、ブラウザーから届くものには届きます。ブロックするブラウザーや、許可を求めるブラウザーもあります。
+
+</details>
+
+## ヒント
+
+- 失敗したものは、もう一度確かめましょう。サーバーが混んでいただけかもしれません。
+- 遅いサーバー 1 台のために、全体が止まっていますか？待つ時間を 5 秒に下げましょう。
+- 大切なページのリンクは、数か月ごとに確かめましょう。
+- 一度に 6 件が、ちょうどよい初めの設定です。回線が遅いときは下げないと、正常なサイトもタイムアウトすることがあります。
+- このツールが確かめるのは、手元にあるリンクです。サイトのすべてのリンクを集めるには、先にクローラーを使いましょう。
+
+## 今すぐ試す
+
+<strong>[https://ztools.zaions.com/ja/tools/bulk-url-checker](https://ztools.zaions.com/ja/tools/bulk-url-checker)</strong>でURL 一括チェックを開いて使います。
+
+[ツールを開く ↗](https://ztools.zaions.com/ja/tools/bulk-url-checker)
+
+---
+
+<small>最終更新：2026-12-26 · 執筆：ZTools チーム · [このページを GitHub で編集](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/ja/docusaurus-plugin-content-docs/current/tools/utility/bulk-url-checker.mdx)</small>

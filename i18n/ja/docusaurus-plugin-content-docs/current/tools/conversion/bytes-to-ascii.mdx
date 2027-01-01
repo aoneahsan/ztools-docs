@@ -1,0 +1,104 @@
+---
+id: bytes-to-ascii
+title: "バイトを ASCII に変換 — 無料、ブラウザー内で完結"
+description: "バイト値を ASCII テキストに変換します。10 進、16 進、2 進、8 進のバイトを読み取り、UTF-8 か Latin-1 でデコード。テキストは入力に合わせて更新されます。"
+sidebar_label: "バイトを ASCII に変換"
+keywords:
+  - "bytes to ascii"
+  - "hex to ascii text"
+  - "byte array to string"
+  - "decode hex bytes"
+  - "binary to text converter"
+last_update:
+  date: 2026-12-26
+  author: "ZTools チーム"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# バイトを ASCII に変換
+
+バイトを ASCII に変換すると、バイトの並びがテキストとして読めます。バイトは 16 進数（48 65 6C 6C 6F）でも 10 進数（72, 101, 108, 108, 111）でもよく、この 2 つは同じテキストになります。ZTools の「バイトを ASCII に変換」は、10 進、16 進、2 進、8 進のうち選んだ基数で読み取り、入力に合わせてテキストを表示します。128 以上のバイトは、UTF-8 か Latin-1 の、選んだほうでデコードします。
+
+<ToolCTA href="https://ztools.zaions.com/bytes-to-ascii" toolName="バイトを ASCII に変換" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"「10 進数を ASCII に変換」とは何が違いますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"このツールは、0〜255 のバイトを 10 進、16 進、2 進、8 進で読みます。「10 進数を ASCII に変換」が読むのは 10 進数だけですが、128075 のような Unicode のコードポイントをまるごと扱えます。\"}},{\"@type\":\"Question\",\"name\":\"文字エンコーディングを自動で判別しますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"いいえ、UTF-8 か Latin-1 を自分で選びます。UTF-8 で � が出るなら、別のエンコーディングのバイトかもしれないので、Latin-1 を試してください。UTF-16 には対応していません。\"}},{\"@type\":\"Question\",\"name\":\"プライバシーは守られますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"すべてブラウザー内で動作します。\"}}]}"}</script>
+</head>
+
+## 使いどころ
+
+### デバッガーの 16 進ダンプを読む
+
+gdb は、メモリを 0x48 0x65 0x6c のように表示します。基数を 16 進にして、アドレスの列を除いたバイトを貼り付けると、テキストが読めます。
+
+### ネットワークキャプチャのバイナリを読む
+
+Wireshark からバイトをコピーし、2 桁ごとにスペースが入っていることを確かめて、基数を 16 進にします。48656C6C のように続けて書いた文字列は受け付けません。
+
+### 詰め込まれたデータ構造を調べる
+
+文字列を含む C の構造体なら、文字列のフィールドのバイトだけを抜き出してデコードしましょう。
+
+## 仕組み
+
+1. <strong>バイトを貼り付ける</strong>：1 バイトを 1 つの値で書き、スペース、カンマ、改行で区切ります。0x、0b、0o の接頭辞が付いていてもかまいません。
+2. <strong>基数を選ぶ</strong>：設定で、10 進（初めの設定）、16 進、2 進、8 進から選びます。10 はどの基数でも正しいバイトなので、ツールが推測することはありません。
+3. <strong>文字エンコーディングを選ぶ</strong>：UTF-8（初めの設定）は、必要に応じて複数のバイトを 1 文字にまとめます。Latin-1 は、1 バイトを必ず 1 文字にします。
+4. <strong>デコードして表示する</strong>：テキストをコピーするか、.txt で保存します。UTF-8 として正しくないバイトは記号 � になり、そのことがバッジに表示されます。
+
+## 例
+
+<p><strong>入力：</strong> <bdi lang="en" dir="ltr" translate="no">{"Hex \"48 65 6C 6C 6F\""}</bdi></p>
+
+<p><strong>出力：</strong> <bdi lang="en" dir="ltr" translate="no">{"\"Hello\"."}</bdi></p>
+
+---
+
+<p><strong>入力：</strong> <bdi lang="en" dir="ltr" translate="no">{"Decimal \"72 101 108 108 111\""}</bdi></p>
+
+<p><strong>出力：</strong> <bdi lang="en" dir="ltr" translate="no">{"\"Hello\"."}</bdi></p>
+
+---
+
+<p><strong>入力：</strong> <bdi lang="en" dir="ltr" translate="no">{"Hex \"F0 9F 91 8B\""}</bdi></p>
+
+<p><strong>出力：</strong> <bdi lang="en" dir="ltr" translate="no">{"\"👋\" as UTF-8. As Latin-1 the same four bytes give four separate characters."}</bdi></p>
+
+## よくある質問
+
+<details>
+<summary><strong>「10 進数を ASCII に変換」とは何が違いますか？</strong></summary>
+
+このツールは、0〜255 のバイトを 10 進、16 進、2 進、8 進で読みます。「10 進数を ASCII に変換」が読むのは 10 進数だけですが、128075 のような Unicode のコードポイントをまるごと扱えます。
+
+</details>
+
+<details>
+<summary><strong>文字エンコーディングを自動で判別しますか？</strong></summary>
+
+いいえ、UTF-8 か Latin-1 を自分で選びます。UTF-8 で � が出るなら、別のエンコーディングのバイトかもしれないので、Latin-1 を試してください。UTF-16 には対応していません。
+
+</details>
+
+<details>
+<summary><strong>プライバシーは守られますか？</strong></summary>
+
+すべてブラウザー内で動作します。
+
+</details>
+
+## ヒント
+
+- 純粋な ASCII のバイトは、どちらのエンコーディングでも同じ結果になります。アクセント付きの文字がおかしければ、もう片方を試しましょう。
+- 1 文字に複数のバイトを使うエンコーディングでは、バイト数と文字数が一致しません。UTF-8 の é は 2 バイト、ASCII の A は 1 バイトです。
+
+## 今すぐ試す
+
+<strong>[https://ztools.zaions.com/ja/bytes-to-ascii](https://ztools.zaions.com/ja/bytes-to-ascii)</strong>でバイトを ASCII に変換を開いて使います。
+
+[ツールを開く ↗](https://ztools.zaions.com/ja/bytes-to-ascii)
+
+---
+
+<small>最終更新：2026-12-26 · 執筆：ZTools チーム · [このページを GitHub で編集](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/ja/docusaurus-plugin-content-docs/current/tools/conversion/bytes-to-ascii.mdx)</small>

@@ -1,0 +1,134 @@
+---
+id: email-extractor
+title: "邮箱提取：从文本中取出邮箱地址"
+description: "从粘贴的文本、HTML 或文本文件中提取所有邮箱地址。统一转为小写、去除重复、检查格式。复制整理好的列表，或存为 CSV。"
+sidebar_label: "邮箱提取"
+keywords:
+  - "email extractor"
+  - "extract emails from text"
+  - "email scraper"
+  - "free email extractor"
+  - "pull emails from text"
+  - "email harvester"
+last_update:
+  date: 2026-12-26
+  author: "ZTools 团队"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# 邮箱提取
+
+邮箱提取工具扫描一段文本，例如从文档、网页 HTML、日志文件或联系人列表中粘贴的内容，取出其中每个有效的邮箱地址，去重并统一格式，整理成干净的列表，可用于邮件合并、导入 CRM 或备份联系人。ZTools 邮箱提取完全在浏览器中运行。它匹配常见的 name@domain.tld 形式，去重时不区分大小写，丢掉格式无效的候选项，整理好的列表可以复制，也可以下载为 CSV、JSON 或纯文本。全程在你的设备上处理，不会上传。
+
+<ToolCTA href="https://ztools.zaions.com/email-extractor" toolName="邮箱提取" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"这个正则有多准确？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"它能找到人们平常使用的形式，包括加号标签和子域名。少见的形式（带引号的本地部分、IP 地址域名、含重音字母或非拉丁字母的地址）可能会漏掉。完整的 RFC 5322 语法很复杂，这个模式覆盖的是现实中会遇到的情况。\"}},{\"@type\":\"Question\",\"name\":\"它能找到伪装过的邮箱（foo [at] bar [dot] com）吗？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"不能，它只匹配带有 @ 和点的真实地址。请先在文本编辑器中把 [at] 换成 @，把 [dot] 换成 .，再粘贴进来。\"}},{\"@type\":\"Question\",\"name\":\"输入会上传吗？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"不会，全部在你的设备上处理。粘贴的文本绝不会离开你的浏览器。隐私从设计上就有保障。\"}},{\"@type\":\"Question\",\"name\":\"可以用它来群发陌生开发信吗？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"技术上可以，法律上要看情况。CAN-SPAM（美国）、CASL（加拿大）、GDPR（欧盟）、PIPEDA 等都有关于同意的规定。提取到邮箱 ≠ 对方同意收信。请核实你所在司法管辖区的法律。\"}},{\"@type\":\"Question\",\"name\":\"可以筛选列表吗？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"可以。在高级设置中，你可以只保留某些域名，排除常见的一次性域名，也可以排除 info@、support@ 这类角色地址。邮箱所在的句子不会保存。\"}},{\"@type\":\"Question\",\"name\":\"为什么有些邮箱被丢掉了？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"没有域名后缀就不会匹配（“foo@bar”），格式验证还会去掉有连续的点或点的位置不对的地址。需要宽松匹配时，请关闭“验证格式”。\"}}]}"}</script>
+</head>
+
+## 适用场景
+
+### 会后联系参会人
+
+粘贴公开的参会人名单（往往是一大段混杂的文本），工具会取出每个邮箱地址。只有在对方明确同意、并符合适用的许可法律（CAN-SPAM、GDPR）时才能使用。
+
+### 清理 CRM 数据
+
+旧的导出文件里，邮箱埋在备注字段中。工具把它们汇成一个列表，方便重新导入，或与现有记录去重。
+
+### 备份个人联系人
+
+转发的邮件往来里有 30 封回复。工具取出每个发件人地址，手机或通讯录丢失后可以靠它重建联系人列表。
+
+### 从下载的网页中提取
+
+保存下来的 HTML 页面，文字和标记混在一起。工具会读遍 HTML，无论邮箱是 mailto: 链接还是纯文本都能找到。
+
+## 工作原理
+
+1. <strong>粘贴源文本</strong>：纯文本、HTML、JSON、日志文件，可以粘贴，也可以载入最大 15 MB 的文件。内容混杂也没关系，不管周围有什么标记，都能找到邮箱。
+2. <strong>按模式匹配</strong>：模式是本地部分 + @ + domain.tld。加号标签、点、连字符和子域名都能处理。
+3. <strong>验证格式</strong>：“验证格式”默认开启，会丢掉名称中有连续两个点，或以点开头、结尾的匹配项。没有域名后缀的文字本来就不会匹配。
+4. <strong>去重</strong>：去重时不区分大小写（Email@Example.com = email@example.com）。除非打开“区分大小写”，否则列表一律转为小写。
+5. <strong>导出</strong>：全部复制，或下载为 CSV（邮箱、本地部分、域名、TLD）、JSON 或纯文本（每行一个）。也可以只输出域名，或只输出本地部分。
+
+## 示例
+
+<p><strong>输入：</strong> <bdi lang="en" dir="ltr" translate="no">{"\"Contact alice@example.com or bob@test.org for details\""}</bdi></p>
+
+<p><strong>输出：</strong> <bdi lang="en" dir="ltr" translate="no">{"alice@example.com, bob@test.org"}</bdi></p>
+
+---
+
+<p><strong>输入：</strong> <bdi lang="en" dir="ltr" translate="no">{"HTML: <a href=\"mailto:hi@site.com\">hi</a>; text: \"fallback: hi@site.com\""}</bdi></p>
+
+<p><strong>输出：</strong> <bdi lang="en" dir="ltr" translate="no">{"hi@site.com (deduplicated)"}</bdi></p>
+
+---
+
+<p><strong>输入：</strong> <bdi lang="en" dir="ltr" translate="no">{"Long thread with 50 emails (some duplicate)"}</bdi></p>
+
+<p><strong>输出：</strong> <bdi lang="en" dir="ltr" translate="no">{"~30 unique emails after dedupe"}</bdi></p>
+
+## 常见问题
+
+<details>
+<summary><strong>这个正则有多准确？</strong></summary>
+
+它能找到人们平常使用的形式，包括加号标签和子域名。少见的形式（带引号的本地部分、IP 地址域名、含重音字母或非拉丁字母的地址）可能会漏掉。完整的 RFC 5322 语法很复杂，这个模式覆盖的是现实中会遇到的情况。
+
+</details>
+
+<details>
+<summary><strong>它能找到伪装过的邮箱（foo [at] bar [dot] com）吗？</strong></summary>
+
+不能，它只匹配带有 @ 和点的真实地址。请先在文本编辑器中把 [at] 换成 @，把 [dot] 换成 .，再粘贴进来。
+
+</details>
+
+<details>
+<summary><strong>输入会上传吗？</strong></summary>
+
+不会，全部在你的设备上处理。粘贴的文本绝不会离开你的浏览器。隐私从设计上就有保障。
+
+</details>
+
+<details>
+<summary><strong>可以用它来群发陌生开发信吗？</strong></summary>
+
+技术上可以，法律上要看情况。CAN-SPAM（美国）、CASL（加拿大）、GDPR（欧盟）、PIPEDA 等都有关于同意的规定。提取到邮箱 ≠ 对方同意收信。请核实你所在司法管辖区的法律。
+
+</details>
+
+<details>
+<summary><strong>可以筛选列表吗？</strong></summary>
+
+可以。在高级设置中，你可以只保留某些域名，排除常见的一次性域名，也可以排除 info@、support@ 这类角色地址。邮箱所在的句子不会保存。
+
+</details>
+
+<details>
+<summary><strong>为什么有些邮箱被丢掉了？</strong></summary>
+
+没有域名后缀就不会匹配（“foo@bar”），格式验证还会去掉有连续的点或点的位置不对的地址。需要宽松匹配时，请关闭“验证格式”。
+
+</details>
+
+## 技巧
+
+- 发送前先核实。提取到的邮箱可能已经失效，可能是角色邮箱（info@、support@），也可能属于已退订的联系人。
+- 做邮件合并时，发送前一定要用同意名单和禁发名单过滤提取到的列表。
+- 想联系具体的人，而不是 info@、support@ 这类共用收件箱时，打开“排除角色邮箱”。
+- 只需要某一家公司的联系人时，用域名筛选只保留一个域名。
+- 遵守 GDPR / CAN-SPAM / CASL。提取只是收集数据，不代表对方同意。
+
+## 立即试用
+
+前往 <strong>[https://ztools.zaions.com/zh-Hans/email-extractor](https://ztools.zaions.com/zh-Hans/email-extractor)</strong> 打开并使用“邮箱提取”。
+
+[打开工具 ↗](https://ztools.zaions.com/zh-Hans/email-extractor)
+
+---
+
+<small>最近更新：2026-12-26 · 作者：ZTools 团队 · [在 GitHub 上编辑此页](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/zh-Hans/docusaurus-plugin-content-docs/current/tools/extractor/email-extractor.mdx)</small>

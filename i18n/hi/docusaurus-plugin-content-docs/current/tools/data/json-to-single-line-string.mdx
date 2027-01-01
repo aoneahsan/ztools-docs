@@ -1,0 +1,132 @@
+---
+id: json-to-single-line-string
+title: "JSON से एक लाइन की स्ट्रिंग — Stringify, एस्केप, मुफ़्त"
+description: "कई लाइनों के JSON को कोड, env वेरिएबल या कॉन्फ़िग के लिए एक एस्केप की हुई स्ट्रिंग बनाएँ, दोहरे, इकहरे या बैकटिक उद्धरण में। या एस्केप की हुई स्ट्रिंग से वापस JSON पाएँ।"
+sidebar_label: "JSON से एक लाइन की स्ट्रिंग"
+keywords:
+  - "json to single line"
+  - "json stringify online"
+  - "minify json one line"
+  - "json escape string"
+  - "json to env var"
+last_update:
+  date: 2026-12-26
+  author: "ZTools टीम"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# JSON से एक लाइन की स्ट्रिंग
+
+JSON को एक लाइन की स्ट्रिंग बनाने में लाइन ब्रेक हटते हैं और उद्धरण चिह्न एस्केप होते हैं, ताकि नतीजा JavaScript की स्ट्रिंग, कॉन्फ़िग के मान या दूसरे JSON के किसी फ़ील्ड में बैठ जाए। ZTools का यह टूल JSON जाँचता है, मिनिफ़ाई करता है, आपके चुने उद्धरण चिह्नों (दोहरा, इकहरा या बैकटिक) में रखता है और उतना ही एस्केप करता है जितना उन चिह्नों के लिए ज़रूरी है। उलटी दिशा में भी चलता है: एस्केप की हुई स्ट्रिंग पेस्ट करें और पढ़ने लायक JSON पाएँ।
+
+<ToolCTA href="https://ztools.zaions.com/json-to-single-line-string" toolName="JSON से एक लाइन की स्ट्रिंग" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"यह JSON मिनिफ़ायर से कैसे अलग है?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"मिनिफ़ायर ख़ाली जगह हटाता है और वहीं रुक जाता है। यह टूल नतीजे को एस्केप भी करता है और उद्धरण चिह्नों में भी रखता है, ताकि वह दूसरे कोड या दूसरे JSON के अंदर बैठ सके। एक लाइन का सादा JSON ही चाहिए, तो JSON मिनिफ़ायर लें।\"}},{\"@type\":\"Question\",\"name\":\"क्या कुंजियों का क्रम बना रहता है?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"हाँ, एक अपवाद छोड़कर: \\\"10\\\" और \\\"2\\\" जैसी पूर्ण संख्या वाली कुंजियाँ बढ़ते क्रम में सबसे आगे आ जाती हैं, क्योंकि JavaScript के ऑब्जेक्ट ऐसे ही चलते हैं।\"}},{\"@type\":\"Question\",\"name\":\"Unicode अक्षरों का क्या?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"शुरू में वे जैसे हैं वैसे ही रहते हैं। जिस सिस्टम में भेजना है वह मात्राओं वाले अक्षर या इमोजी बिगाड़ता हो, तो \\\"non-ASCII अक्षर एस्केप करें\\\" चालू करें; तब é बन जाता है \\\\u00e9।\"}},{\"@type\":\"Question\",\"name\":\"क्या 10 MB का JSON चल जाता है?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"कोई तय सीमा नहीं है। काम आपका डिवाइस करता है, इसलिए कई मेगाबाइट होने पर टेक्स्ट बॉक्स धीमे हो सकते हैं।\"}},{\"@type\":\"Question\",\"name\":\"क्या आउटपुट अब भी सही JSON है?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"दोहरे उद्धरण के साथ हाँ: वह एक JSON स्ट्रिंग है। एक बार पार्स करने पर आपके JSON का टेक्स्ट मिलता है, दूसरी बार डेटा। इकहरे उद्धरण और बैकटिक वाले रूप JSON नहीं, JavaScript हैं।\"}},{\"@type\":\"Question\",\"name\":\"क्या टिप्पणियाँ हट जाती हैं?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"सख़्त JSON में टिप्पणियाँ होती ही नहीं, इसलिए टिप्पणियों वाला इनपुट पढ़ा नहीं जाता। ज़रूरत हो, तो पहले JSON5 समझने वाला प्रीप्रोसेसर चलाएँ।\"}}]}"}</script>
+</head>
+
+## कहाँ काम आता है
+
+### .env फ़ाइल में JSON रखना
+
+Twelve-factor ऐप अपना कॉन्फ़िग env वेरिएबल में रखते हैं। कई लाइनों का JSON कॉन्फ़िग एक लाइन में आना चाहिए — और शेल के लिए उद्धरण चिह्न आम तौर पर एस्केप करने पड़ते हैं।
+
+### curl कमांड बनाना
+
+इकहरे उद्धरण चुनें और नतीजा curl -d के बाद पेस्ट करें। कमांड एक लाइन में रहता है, जिसे कॉपी करना और भेजना आसान है। डेटा में एपॉस्ट्रॉफ़ी या बैकस्लैश हो, तो JSON को फ़ाइल में सहेजें और -d @file.json लिखें।
+
+### YAML के मान में JSON
+
+कई लाइनों के ब्लॉक से उद्धरण चिह्नों वाली एक लाइन आसान है: config: '\{...\}'। JSON में एपॉस्ट्रॉफ़ी हो, तो उसे दो बार लिखें, क्योंकि YAML इकहरे उद्धरण के अंदर \\' नहीं समझता।
+
+### SQL के TEXT कॉलम में पेस्ट करना
+
+JSON को TEXT/VARCHAR कॉलम में रखना हो, तो एक लाइन अच्छी रहती है — SQL क्लाइंट हर पंक्ति एक लाइन में दिखाते हैं।
+
+## यह कैसे काम करता है
+
+1. <strong>सँवारा हुआ JSON पेस्ट करें</strong> — टूल उसे JSON.parse से जाँचता है, फिर स्ट्रिंग के बाहर के स्पेस और लाइन ब्रेक हटाता है।
+2. <strong>दिशा चुनें</strong> — "JSON → स्ट्रिंग" एस्केप की हुई स्ट्रिंग बनाता है। "स्ट्रिंग → JSON" ऐसी स्ट्रिंग से वापस पढ़ने लायक JSON बनाता है।
+3. <strong>उद्धरण की शैली चुनें</strong> — "दोहरा" JSON और ज़्यादातर भाषाओं में चलता है। "इकहरा" छोटा रहता है, क्योंकि अंदर के दोहरे उद्धरण एस्केप नहीं करने पड़ते। "बैकटिक" JavaScript टेम्पलेट के लिए है। सिर्फ़ अंदर का हिस्सा चाहिए, तो "आउटपुट को उद्धरण चिह्नों में रखें" बंद करें।
+4. <strong>नतीजा कॉपी करें</strong> — एक क्लिक में कॉपी। आउटपुट पूरी स्ट्रिंग है, env / curl / कोड में पेस्ट करने के लिए तैयार।
+
+## उदाहरण
+
+<strong>इनपुट:</strong>
+
+<pre className="typedSample" lang="en" dir="ltr" translate="no">{"{\n  \"name\": \"Alice\",\n  \"tags\": [\"a\", \"b\"]\n}"}</pre>
+
+<p><strong>आउटपुट:</strong> <bdi lang="en" dir="ltr" translate="no">{"With single quotes: '{\"name\":\"Alice\",\"tags\":[\"a\",\"b\"]}'"}</bdi></p>
+
+---
+
+<p><strong>इनपुट:</strong> <bdi lang="en" dir="ltr" translate="no">{"Same input, double quotes"}</bdi></p>
+
+<p><strong>आउटपुट:</strong> <bdi lang="en" dir="ltr" translate="no">{"\"{\\\"name\\\":\\\"Alice\\\",\\\"tags\\\":[\\\"a\\\",\\\"b\\\"]}\" — fits inside a JS string literal or a JSON string field."}</bdi></p>
+
+---
+
+<p><strong>इनपुट:</strong> <bdi lang="en" dir="ltr" translate="no">{"For curl: --data \"{...}\""}</bdi></p>
+
+<p><strong>आउटपुट:</strong> <bdi lang="en" dir="ltr" translate="no">{"curl -X POST -d '{\"name\":\"Alice\",\"tags\":[\"a\",\"b\"]}' https://api.example.com — single quotes survive the shell unescaped."}</bdi></p>
+
+## अक्सर पूछे जाने वाले सवाल
+
+<details>
+<summary><strong>यह JSON मिनिफ़ायर से कैसे अलग है?</strong></summary>
+
+मिनिफ़ायर ख़ाली जगह हटाता है और वहीं रुक जाता है। यह टूल नतीजे को एस्केप भी करता है और उद्धरण चिह्नों में भी रखता है, ताकि वह दूसरे कोड या दूसरे JSON के अंदर बैठ सके। एक लाइन का सादा JSON ही चाहिए, तो JSON मिनिफ़ायर लें।
+
+</details>
+
+<details>
+<summary><strong>क्या कुंजियों का क्रम बना रहता है?</strong></summary>
+
+हाँ, एक अपवाद छोड़कर: "10" और "2" जैसी पूर्ण संख्या वाली कुंजियाँ बढ़ते क्रम में सबसे आगे आ जाती हैं, क्योंकि JavaScript के ऑब्जेक्ट ऐसे ही चलते हैं।
+
+</details>
+
+<details>
+<summary><strong>Unicode अक्षरों का क्या?</strong></summary>
+
+शुरू में वे जैसे हैं वैसे ही रहते हैं। जिस सिस्टम में भेजना है वह मात्राओं वाले अक्षर या इमोजी बिगाड़ता हो, तो "non-ASCII अक्षर एस्केप करें" चालू करें; तब é बन जाता है \\u00e9।
+
+</details>
+
+<details>
+<summary><strong>क्या 10 MB का JSON चल जाता है?</strong></summary>
+
+कोई तय सीमा नहीं है। काम आपका डिवाइस करता है, इसलिए कई मेगाबाइट होने पर टेक्स्ट बॉक्स धीमे हो सकते हैं।
+
+</details>
+
+<details>
+<summary><strong>क्या आउटपुट अब भी सही JSON है?</strong></summary>
+
+दोहरे उद्धरण के साथ हाँ: वह एक JSON स्ट्रिंग है। एक बार पार्स करने पर आपके JSON का टेक्स्ट मिलता है, दूसरी बार डेटा। इकहरे उद्धरण और बैकटिक वाले रूप JSON नहीं, JavaScript हैं।
+
+</details>
+
+<details>
+<summary><strong>क्या टिप्पणियाँ हट जाती हैं?</strong></summary>
+
+सख़्त JSON में टिप्पणियाँ होती ही नहीं, इसलिए टिप्पणियों वाला इनपुट पढ़ा नहीं जाता। ज़रूरत हो, तो पहले JSON5 समझने वाला प्रीप्रोसेसर चलाएँ।
+
+</details>
+
+## सुझाव
+
+- env वेरिएबल में बहुत बड़ा JSON हो, तो base64 एनकोड करना बेहतर है — दिखने में कचरा, पर एस्केप की कोई झंझट नहीं।
+- शेल कमांड में रखते समय इकहरे उद्धरण (') दोहरे (") से बेहतर हैं, क्योंकि शेल इकहरे उद्धरण के अंदर कुछ भी नहीं बदलता।
+- Postman में JSON जैसा है वैसा ही raw body में पेस्ट करें। एक लाइन की ज़रूरत सिर्फ़ env वेरिएबल, कमांड लाइन के आर्ग्युमेंट और कोड की स्ट्रिंग में पड़ती है।
+
+## अभी आज़माएँ
+
+टूल इस्तेमाल करने के लिए "JSON से एक लाइन की स्ट्रिंग" को <strong>[https://ztools.zaions.com/hi/json-to-single-line-string](https://ztools.zaions.com/hi/json-to-single-line-string)</strong> पर खोलें।
+
+[टूल खोलें ↗](https://ztools.zaions.com/hi/json-to-single-line-string)
+
+---
+
+<small>पिछला अपडेट: 2026-12-26 · लेखक: ZTools टीम · [इस पेज को GitHub पर बदलें](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/hi/docusaurus-plugin-content-docs/current/tools/data/json-to-single-line-string.mdx)</small>

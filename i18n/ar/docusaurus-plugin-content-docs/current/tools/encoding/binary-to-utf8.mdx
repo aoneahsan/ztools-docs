@@ -1,0 +1,105 @@
+---
+id: binary-to-utf8
+title: "محوّل الثنائي إلى UTF-8: مجاني وداخل المتصفح فقط"
+description: "حوّل الثنائي (أصفارًا وآحادًا) إلى نص UTF-8. يقبل البتات بمسافات أو فواصل أو بلا شيء بينها، ويتأكد من اكتمال البايتات، ويفك الأحرف المشكّلة والإيموجي."
+sidebar_label: "محوّل الثنائي إلى UTF-8"
+keywords:
+  - "binary to utf-8 converter"
+  - "binary text decoder"
+  - "binary to text online"
+  - "decode binary characters"
+  - "binary string converter"
+last_update:
+  date: 2026-12-26
+  author: "فريق ZTools"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# محوّل الثنائي إلى UTF-8
+
+التحويل من الثنائي إلى UTF-8 يأخذ تسلسلًا من البتات ("01001000 01101001")، ويجمعها في بايتات، ويفك هذه البايتات نص UTF-8 ‏("Hi"). ويفيد في أعمال الترميز منخفضة المستوى، وفك الرسائل المرمّزة بالثنائي، وتعلّم كيف تخزّن الحواسيب النص، وألغاز CTF والتعمية. يقبل محوّل الثنائي إلى UTF-8 من ZTools الثنائي بمسافات أو فواصل أو بادئات 0b أو بلا فاصل، ويتحقق من محاذاة البايتات (مضاعفات 8 بتات)، ويفك الترميز بقواعد UTF-8.
+
+<ToolCTA href="https://ztools.zaions.com/binary-to-utf8" toolName="محوّل الثنائي إلى UTF-8" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"لماذا قد يفشل؟\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"حرف غير 0 أو 1، أو طول ليس من مضاعفات 8 بتات، أو بايتات ليست UTF-8 صالحًا. الأولان يعطيان خطأ دائمًا، والثالث يعطيه في وضع «صارم»، أما وضع «متساهل» فيضع � مكان البايتات الخاطئة ويخبرك بذلك.\"}},{\"@type\":\"Question\",\"name\":\"ما الفرق بين ASCII الخالص وUTF-8؟\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"في ASCII بايت واحد لكل حرف. أما UTF-8 فمتغير (من 1 إلى 4 بايتات)، ونطاق ASCII ‏(0-127) فيه بايت واحد مطابق لـ ASCII.\"}},{\"@type\":\"Question\",\"name\":\"ماذا عن الخصوصية؟\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"كل شيء يجري على جهازك.\"}}]}"}</script>
+</head>
+
+## حالات الاستخدام
+
+### فك رسالة مرمّزة بالثنائي
+
+في لغز أو تحدي CTF: ‏"01001000 01101001" يعطي "Hi".
+
+### التحقق من ترميز نص
+
+حوّل النص إلى ثنائي بأداة «محوّل UTF-8 إلى ثنائي»، والصقه هنا، وتأكد من عودة النص نفسه.
+
+### شرح التمثيل الثنائي
+
+أرِ الطلاب كيف يصبح كل حرف 8 بتات (ASCII) أو حتى 32 بتًا (UTF-8 متعدد البايتات).
+
+## طريقة العمل
+
+1. <strong>الصق الثنائي</strong> — تُتجاهل المسافات وفواصل الأسطر والفواصل وبادئات 0b. وأي حرف آخر يعطي خطأ يسمّيه.
+2. <strong>التحقق من المحاذاة</strong> — يجب أن يكون الطول من مضاعفات 8. وإلا حصلت على خطأ يذكر عدد البتات.
+3. <strong>التجميع في بايتات</strong> — كل 8 بتات ← بايت واحد.
+4. <strong>فك الترميز بـ UTF-8</strong> — تُقرأ البايتات بترميز UTF-8. في وضع «متساهل» يصبح البايت الخاطئ الرمز �، وفي وضع «صارم» يتوقف مع خطأ.
+
+## أمثلة
+
+<p><strong>الإدخال:</strong> <bdi lang="en" dir="ltr" translate="no">{"\"01001000 01101001\""}</bdi></p>
+
+<p><strong>الناتج:</strong> <bdi lang="en" dir="ltr" translate="no">{"\"Hi\" (H = 0x48 = 01001000, i = 0x69 = 01101001)."}</bdi></p>
+
+---
+
+<p><strong>الإدخال:</strong> <bdi lang="en" dir="ltr" translate="no">{"\"11000011 10101001\""}</bdi></p>
+
+<p><strong>الناتج:</strong> <bdi lang="en" dir="ltr" translate="no">{"\"é\" — UTF-8 multi-byte sequence."}</bdi></p>
+
+---
+
+<p><strong>الإدخال:</strong> <bdi lang="en" dir="ltr" translate="no">{"Misaligned (15 bits)"}</bdi></p>
+
+<p><strong>الناتج:</strong> <bdi lang="en" dir="ltr" translate="no">{"Error: 15 bits is not a whole number of bytes. No text is shown until you fix it."}</bdi></p>
+
+## الأسئلة الشائعة
+
+<details>
+<summary><strong>لماذا قد يفشل؟</strong></summary>
+
+حرف غير 0 أو 1، أو طول ليس من مضاعفات 8 بتات، أو بايتات ليست UTF-8 صالحًا. الأولان يعطيان خطأ دائمًا، والثالث يعطيه في وضع «صارم»، أما وضع «متساهل» فيضع � مكان البايتات الخاطئة ويخبرك بذلك.
+
+</details>
+
+<details>
+<summary><strong>ما الفرق بين ASCII الخالص وUTF-8؟</strong></summary>
+
+في ASCII بايت واحد لكل حرف. أما UTF-8 فمتغير (من 1 إلى 4 بايتات)، ونطاق ASCII ‏(0-127) فيه بايت واحد مطابق لـ ASCII.
+
+</details>
+
+<details>
+<summary><strong>ماذا عن الخصوصية؟</strong></summary>
+
+كل شيء يجري على جهازك.
+
+</details>
+
+## نصائح
+
+- في نص من ASCII وحده يأخذ كل حرف 8 بتات بالضبط. الطول ÷ 8 = عدد الأحرف.
+- في الأحرف متعددة البايتات (الإيموجي وغير اللاتيني) يزيد عدد البتات: معظم الإيموجي يأخذ 32 بتًا على الأقل، وبعضه أضعاف ذلك.
+- حوّل ذهابًا وإيابًا بأداة «محوّل UTF-8 إلى ثنائي» لتتأكد من صحة الثنائي.
+
+## جرّبها الآن
+
+افتح «محوّل الثنائي إلى UTF-8» على <strong>[https://ztools.zaions.com/ar/binary-to-utf8](https://ztools.zaions.com/ar/binary-to-utf8)</strong> لاستخدام الأداة.
+
+[فتح الأداة ↗](https://ztools.zaions.com/ar/binary-to-utf8)
+
+---
+
+<small>آخر تحديث: 2026-12-26 · الكاتب: فريق ZTools · [تعديل هذه الصفحة على GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/ar/docusaurus-plugin-content-docs/current/tools/encoding/binary-to-utf8.mdx)</small>

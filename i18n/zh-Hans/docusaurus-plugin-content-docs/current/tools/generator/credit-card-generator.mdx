@@ -1,0 +1,135 @@
+---
+id: credit-card-generator
+title: "测试信用卡生成器：可通过 Luhn 校验，不是真卡"
+description: "虚假的 Visa、Mastercard、Amex、Discover、JCB、Diners Club 和 UnionPay 卡号，可通过 Luhn 校验，带 CVV 和有效期。仅供测试，不能付款。"
+sidebar_label: "信用卡测试卡号生成器"
+keywords:
+  - "credit card generator"
+  - "luhn valid card number"
+  - "test credit card"
+  - "fake card number"
+  - "visa test number"
+  - "mastercard test number"
+  - "qa card numbers"
+last_update:
+  date: 2026-12-26
+  author: "ZTools 团队"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# 信用卡测试卡号生成器
+
+这些是用于测试的虚假卡号：每个都能通过 Luhn 校验，以真实的发卡组织前缀开头，但背后没有银行账户，所以什么也买不了。信用卡号生成器生成的卡号能通过 Luhn 校验和，并符合主要发卡组织（Visa、Mastercard、Amex、Discover、JCB、Diners Club、UnionPay）的前缀规则，仅限用于软件测试、开发欺诈检测规则和验证表单。ZTools 测试信用卡生成器给出前缀有效、长度有效、Luhn 校验位有效的卡号，并配上合理的 CVV 和未来的有效期，让 QA 工程师完整测试付款表单，而不触及真实的支付服务商。这些卡号不关联任何真实账户，绝不会产生扣款，仅为测试而存在。
+
+<ToolCTA href="https://ztools.zaions.com/credit-card-generator" toolName="信用卡测试卡号生成器" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"这些卡号是真的吗？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"不是。它们能通过 Luhn 校验和，也符合发卡组织前缀，所以才适合测试，但不关联任何账户、持卡人或余额。\"}},{\"@type\":\"Question\",\"name\":\"能在真实的支付服务商那里使用吗？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"不能。支付服务商有一份登记过的“测试卡号”名单（例如 Stripe 的 4242 4242 4242 4242，本页也有列出）。这个工具生成的合成卡号会被真实的测试接口拒绝。\"}},{\"@type\":\"Question\",\"name\":\"生成这些卡号合法吗？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"合法，能通过 Luhn 校验的号码本身并不违法。用它们尝试欺诈则是违法的。请只在你控制的环境中用于开发和测试。\"}},{\"@type\":\"Question\",\"name\":\"为什么 Amex 的 CVV 是 4 位？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"American Express 使用印在正面的 4 位 CID。其他品牌使用背面的 3 位 CVV2/CVC2。\"}},{\"@type\":\"Question\",\"name\":\"我的欺诈检测系统会拦截它们吗？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"有可能，许多系统会标记已知的测试前缀。对 QA 来说这没问题，目的就是确认系统拦下了该拦的东西。\"}},{\"@type\":\"Question\",\"name\":\"怎样避免它们流入真实系统？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"给每条测试记录做标记（例如持卡人姓名写 TEST CARD），并确保开发和预发布环境绝不指向生产支付 API。\"}}]}"}</script>
+</head>
+
+## 适用场景
+
+### 测试付款表单
+
+测试人员用各卡品牌中能通过 Luhn 校验的卡号走一遍结账表单，再从后端日志查看验证器怎样解析每个卡号。
+
+### 开发欺诈规则
+
+反欺诈团队编写 BIN 前缀规则。每个发卡组织一批最多生成 100 张，用合成但合理的输入测试匹配逻辑。
+
+### 前端教程
+
+课程录屏演示付款表单验证。使用合成的、能通过 Luhn 校验的卡号，演示就能通过验证，又不会暴露真实的卡。
+
+### Stripe 测试模式
+
+测试网关只接受自己公布的卡号。“批量生成和测试卡号”中列出八个常用卡号，例如 4242 4242 4242 4242，都有复制按钮。
+
+## 工作原理
+
+1. <strong>选择发卡组织</strong>：Visa（4，16 位）、Mastercard（51–55 和 2 系列，16 位）、Amex（34/37，15 位）、Discover（6011、644–649、65，16 位）、Diners Club（14 位）、JCB（16 位）或 UnionPay（62，16 位）。
+2. <strong>设置数量</strong>：打开页面就有一张卡。需要更多，请打开“批量生成和测试卡号”，最多选 100 张。
+3. <strong>复制信息</strong>：有效期随机，在今后一到五个日历年内；CVV 为 3 位（Amex 为 4 位）。持卡人姓名可以自己输入。
+4. <strong>计算 Luhn 校验位</strong>：标准的 mod-10 算法，设定最后一位，使整个卡号通过校验。
+5. <strong>导出</strong>：把一批下载为 CSV（品牌、卡号、CVV、有效期的月和年、持卡人）或 JSON。
+
+## 示例
+
+<p><strong>输入：</strong> <bdi lang="en" dir="ltr" translate="no">{"Visa, 1 number"}</bdi></p>
+
+<p><strong>输出：</strong> <bdi lang="en" dir="ltr" translate="no">{"4539 1488 0343 6467 (Luhn-valid; not a real account)"}</bdi></p>
+
+---
+
+<p><strong>输入：</strong> <bdi lang="en" dir="ltr" translate="no">{"Amex, 1 number"}</bdi></p>
+
+<p><strong>输出：</strong> <bdi lang="en" dir="ltr" translate="no">{"3782 822463 10005 (15-digit Amex format)"}</bdi></p>
+
+---
+
+<p><strong>输入：</strong> <bdi lang="en" dir="ltr" translate="no">{"Bulk 5 Mastercard, CSV"}</bdi></p>
+
+<p><strong>输出：</strong> <bdi lang="en" dir="ltr" translate="no">{"Brand,Card Number,CVV,Expiry Month,Expiry Year,Cardholder — then 5 rows"}</bdi></p>
+
+## 常见问题
+
+<details>
+<summary><strong>这些卡号是真的吗？</strong></summary>
+
+不是。它们能通过 Luhn 校验和，也符合发卡组织前缀，所以才适合测试，但不关联任何账户、持卡人或余额。
+
+</details>
+
+<details>
+<summary><strong>能在真实的支付服务商那里使用吗？</strong></summary>
+
+不能。支付服务商有一份登记过的“测试卡号”名单（例如 Stripe 的 4242 4242 4242 4242，本页也有列出）。这个工具生成的合成卡号会被真实的测试接口拒绝。
+
+</details>
+
+<details>
+<summary><strong>生成这些卡号合法吗？</strong></summary>
+
+合法，能通过 Luhn 校验的号码本身并不违法。用它们尝试欺诈则是违法的。请只在你控制的环境中用于开发和测试。
+
+</details>
+
+<details>
+<summary><strong>为什么 Amex 的 CVV 是 4 位？</strong></summary>
+
+American Express 使用印在正面的 4 位 CID。其他品牌使用背面的 3 位 CVV2/CVC2。
+
+</details>
+
+<details>
+<summary><strong>我的欺诈检测系统会拦截它们吗？</strong></summary>
+
+有可能，许多系统会标记已知的测试前缀。对 QA 来说这没问题，目的就是确认系统拦下了该拦的东西。
+
+</details>
+
+<details>
+<summary><strong>怎样避免它们流入真实系统？</strong></summary>
+
+给每条测试记录做标记（例如持卡人姓名写 TEST CARD），并确保开发和预发布环境绝不指向生产支付 API。
+
+</details>
+
+## 技巧
+
+- 只在非生产环境中使用。真实的支付服务商反正也会拒绝合成卡号。
+- 做 Stripe/Adyen 集成测试时，请改用*它们*文档中列出的测试卡号，这些卡号会触发特定的模拟流程（拒付、3DS 验证等）。
+- 定期更换测试数据中的卡号，多年只用同一个能通过 Luhn 校验的卡号，会让回归问题无从发现。
+- 在数据库中给合成卡号做标记（例如加 `is_test` 标志），它们就不会意外出现在生产报表中。
+- 查找泄露卡数据的扫描器会标记任何能通过 Luhn 校验的号码，所以含有大量这类卡号的测试数据文件或客服工单可能触发警报。请注明它们是测试数据。
+
+## 立即试用
+
+前往 <strong>[https://ztools.zaions.com/zh-Hans/credit-card-generator](https://ztools.zaions.com/zh-Hans/credit-card-generator)</strong> 打开并使用“信用卡测试卡号生成器”。
+
+[打开工具 ↗](https://ztools.zaions.com/zh-Hans/credit-card-generator)
+
+---
+
+<small>最近更新：2026-12-26 · 作者：ZTools 团队 · [在 GitHub 上编辑此页](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/zh-Hans/docusaurus-plugin-content-docs/current/tools/generator/credit-card-generator.mdx)</small>

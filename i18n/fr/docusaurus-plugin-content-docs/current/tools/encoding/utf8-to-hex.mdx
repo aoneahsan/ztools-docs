@@ -1,0 +1,135 @@
+---
+id: utf8-to-hex
+title: "Convertisseur UTF-8 en hex : inspectez chaque octet (gratuit)"
+description: "Convertissez un texte UTF-8 en ses octets hexadécimaux. Séparateurs au choix. Gère les emojis et les écritures d’Asie, avec espaces, virgules ou 0x entre les octets."
+sidebar_label: "Convertisseur UTF-8 en hex"
+keywords:
+  - "utf-8 to hex"
+  - "text to hex"
+  - "utf8 hex converter"
+  - "unicode to hex"
+  - "byte-level encoding viewer"
+  - "free hex encoder"
+  - "unicode debug"
+last_update:
+  date: 2026-12-26
+  author: "L’équipe ZTools"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# Convertisseur UTF-8 en hex
+
+Un convertisseur UTF-8 en hex encode une chaîne de texte en la suite d’octets hexadécimaux que produit sa représentation UTF-8. C’est utile pour inspecter des caractères non ASCII octet par octet, déboguer un conflit d’encodage et insérer des octets bruts là où des littéraux hexa sont acceptés (règles de filtre Wireshark, fichiers binaires édités en hexa, paquets réseau de bas niveau). Le Convertisseur UTF-8 en hex de ZTools gère tout l’Unicode (le BMP et les plans supplémentaires : emojis, extensions CJC), propose plusieurs séparateurs (espace, virgule, deux-points, nouvelle ligne ou aucun) et un préfixe 0x facultatif, et sait redécoder l’hexa en texte sur la même page.
+
+<ToolCTA href="https://ztools.zaions.com/utf8-to-hex" toolName="Convertisseur UTF-8 en hex" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"Pourquoi « Hello » fait-il 5 octets et « héllo » 6 ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Un caractère ASCII tient sur 1 octet. « é » (U+00E9) en demande 2 en UTF-8 (c3 a9). « héllo » fait donc 6 octets.\"}},{\"@type\":\"Question\",\"name\":\"Quelle taille peut faire un emoji ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Un emoji simple comme 🚀 (U+1F680) prend 4 octets. Certains plus anciens, comme ☕, en prennent 3, et ceux qui réunissent plusieurs éléments, comme les drapeaux et les familles, 8 ou plus.\"}},{\"@type\":\"Question\",\"name\":\"Puis-je convertir directement en hexa UTF-16 ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Non. Les octets sont toujours en UTF-8. Pour l’UTF-16, il vous faut un autre convertisseur.\"}},{\"@type\":\"Question\",\"name\":\"Et si mon texte a un BOM ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Un BOM en tête (EF BB BF en UTF-8) apparaît dans l’hexa. Aucun interrupteur ne permet de l’omettre ; supprimez les trois premiers octets si vous n’en voulez pas.\"}},{\"@type\":\"Question\",\"name\":\"Les chiffres hexa sont-ils en majuscules ou en minuscules ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"En minuscules, sauf si vous activez « Hex en majuscules » dans les paramètres avancés. Les deux désignent les mêmes octets.\"}},{\"@type\":\"Question\",\"name\":\"Gère-t-il l’UTF-8 non valide ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Un texte que vous saisissez devient toujours de l’UTF-8 valide. Le décodage de cette page est strict et affiche une erreur pour des octets cassés ; le Convertisseur hex en UTF-8 a un mode souple qui les marque à la place.\"}}]}"}</script>
+</head>
+
+## Cas d’utilisation
+
+### Traquer un bug d’encodage
+
+Une apostrophe courbe s’affiche « â€™ ». Convertissez un vrai ’ et vous obtenez e2 80 99. Si les octets enregistrés sont les mêmes, les données sont bonnes et c’est le programme qui les lit qui se trompe d’encodage.
+
+### Wireshark et l’analyse réseau
+
+Les règles de filtre demandent des motifs d’octets (par exemple `tcp contains 48:65:6c:6c:6f`). Choisissez le séparateur deux-points et « Hello » sort sous cette forme.
+
+### Insérer des octets dans du code
+
+Une fixture de test a besoin d’une chaîne connue sous forme d’octets. Activez le préfixe 0x et le séparateur virgule pour obtenir `0x48, 0x65, 0x6c, 0x6c, 0x6f`, prêt pour un tableau.
+
+### Démonstrations pédagogiques
+
+Montrez que « € » fait 3 octets UTF-8 (E2 82 AC). La vue en octets rend l’abstrait concret.
+
+## Comment ça marche
+
+1. <strong>Collez le texte</strong> : N’importe quel Unicode : latin, CJC, emojis, etc.
+2. <strong>Encodage UTF-8</strong> : Chaque point de code devient 1 à 4 octets selon les règles de l’UTF-8.
+3. <strong>Mettez l’hexa en forme</strong> : Chaque octet → deux chiffres hexa. Dans les paramètres avancés, choisissez le séparateur : espace (`48 65 6c`), virgule (`48, 65, 6c`), deux-points (`48:65:6c`), nouvelle ligne ou aucun. Ajoutez 0x, passez en majuscules, ou commencez une nouvelle ligne tous les 2, 4, 8 ou 16 octets.
+4. <strong>Copiez ou téléchargez</strong> : Copiez l’hexa ou enregistrez-le en fichier .txt. Les étiquettes indiquent le nombre de caractères et d’octets.
+5. <strong>Redécodez-le</strong> : Pressez Inverser : l’hexa passe dans l’entrée et redevient du texte ; vous vérifiez ainsi que rien n’a été perdu.
+
+## Exemples
+
+<p><strong>Saisie :</strong> <bdi lang="en" dir="ltr" translate="no">{"Hello (UTF-8 → hex, space-separated)"}</bdi></p>
+
+<p><strong>Résultat :</strong> <bdi lang="en" dir="ltr" translate="no">{"48 65 6c 6c 6f"}</bdi></p>
+
+---
+
+<p><strong>Saisie :</strong> <bdi lang="en" dir="ltr" translate="no">{"€ (UTF-8)"}</bdi></p>
+
+<p><strong>Résultat :</strong> <bdi lang="en" dir="ltr" translate="no">{"e2 82 ac"}</bdi></p>
+
+---
+
+<p><strong>Saisie :</strong> <bdi lang="en" dir="ltr" translate="no">{"🚀 (UTF-8, 4 bytes)"}</bdi></p>
+
+<p><strong>Résultat :</strong> <bdi lang="en" dir="ltr" translate="no">{"f0 9f 9a 80"}</bdi></p>
+
+## Questions fréquentes
+
+<details>
+<summary><strong>Pourquoi « Hello » fait-il 5 octets et « héllo » 6 ?</strong></summary>
+
+Un caractère ASCII tient sur 1 octet. « é » (U+00E9) en demande 2 en UTF-8 (c3 a9). « héllo » fait donc 6 octets.
+
+</details>
+
+<details>
+<summary><strong>Quelle taille peut faire un emoji ?</strong></summary>
+
+Un emoji simple comme 🚀 (U+1F680) prend 4 octets. Certains plus anciens, comme ☕, en prennent 3, et ceux qui réunissent plusieurs éléments, comme les drapeaux et les familles, 8 ou plus.
+
+</details>
+
+<details>
+<summary><strong>Puis-je convertir directement en hexa UTF-16 ?</strong></summary>
+
+Non. Les octets sont toujours en UTF-8. Pour l’UTF-16, il vous faut un autre convertisseur.
+
+</details>
+
+<details>
+<summary><strong>Et si mon texte a un BOM ?</strong></summary>
+
+Un BOM en tête (EF BB BF en UTF-8) apparaît dans l’hexa. Aucun interrupteur ne permet de l’omettre ; supprimez les trois premiers octets si vous n’en voulez pas.
+
+</details>
+
+<details>
+<summary><strong>Les chiffres hexa sont-ils en majuscules ou en minuscules ?</strong></summary>
+
+En minuscules, sauf si vous activez « Hex en majuscules » dans les paramètres avancés. Les deux désignent les mêmes octets.
+
+</details>
+
+<details>
+<summary><strong>Gère-t-il l’UTF-8 non valide ?</strong></summary>
+
+Un texte que vous saisissez devient toujours de l’UTF-8 valide. Le décodage de cette page est strict et affiche une erreur pour des octets cassés ; le Convertisseur hex en UTF-8 a un mode souple qui les marque à la place.
+
+</details>
+
+## Astuces
+
+- Pour les filtres Wireshark, prenez le séparateur deux-points : `48:65:6c:6c:6f`.
+- Pour des littéraux dans du code, activez le préfixe 0x. Pour le style `\\x48`, remplacez 0x par \\x dans votre éditeur.
+- Avant d’utiliser les octets pour quelque chose d’important, pressez Inverser et relisez le texte.
+- Pour un mojibake, affichez aussi les octets que le système *croit* avoir : comparer les deux révèle l’étape où le décodage a mal tourné.
+- Deux lettres d’apparence identique qui donnent des octets différents sont des caractères différents : le a latin est 61, le а cyrillique est d0 b0.
+
+## Essayer maintenant
+
+Ouvrez Convertisseur UTF-8 en hex sur <strong>[https://ztools.zaions.com/fr/utf8-to-hex](https://ztools.zaions.com/fr/utf8-to-hex)</strong> pour utiliser l’outil.
+
+[Ouvrir l’outil ↗](https://ztools.zaions.com/fr/utf8-to-hex)
+
+---
+
+<small>Dernière mise à jour : 2026-12-26 · Auteur : L’équipe ZTools · [Modifier cette page sur GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/fr/docusaurus-plugin-content-docs/current/tools/encoding/utf8-to-hex.mdx)</small>

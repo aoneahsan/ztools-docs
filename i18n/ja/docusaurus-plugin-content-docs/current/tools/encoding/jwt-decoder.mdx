@@ -1,0 +1,133 @@
+---
+id: jwt-decoder
+title: "JWT デコード — ヘッダー、ペイロード、署名を確認"
+description: "JSON Web Token を貼り付けて、ヘッダーとクレームを読み取ります。現地時刻の有効期限と対象者を表示し、HS256、HS384、HS512 の署名を確認できます。"
+sidebar_label: "JWT デコード"
+keywords:
+  - "jwt decoder"
+  - "jwt parser"
+  - "jwt inspector"
+  - "json web token decoder"
+  - "oidc decoder"
+  - "oauth jwt decoder"
+  - "jwt online"
+  - "jwt claims viewer"
+last_update:
+  date: 2026-12-26
+  author: "ZTools チーム"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# JWT デコード
+
+JSON Web Token（JWT）は、発行者が署名した JSON オブジェクトを含む、短くて URL でも安全に使える認証情報です。OAuth 2.0、OpenID Connect、最近の API 認証の多くで、中心的なトークン形式になっています。ZTools の JWT デコードは、トークンを 2 つのドットで分け、ヘッダーとペイロードを Base64URL からデコードし、JSON のクレームを整形して、標準の項目を読みやすく説明します（`exp`、`iat`、`nbf` は現地の日時で、ほかに発行者、主体、対象者、トークン ID）。共有シークレットを入力すれば、HS256、HS384、HS512 のトークンの署名も確認できます。鍵ペアで署名したトークン（RS、PS、ES）はデコードできますが、署名の確認には発行者の公開鍵が必要で、このツールでは入力できません。
+
+<ToolCTA href="https://ztools.zaions.com/jwt-decoder" toolName="JWT デコード" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"このツールは署名を検証しますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"HS256、HS384、HS512 なら、はい。「詳細設定」で共有シークレットを入力すると、ブラウザー内で確認します。RS、PS、ES のトークンは、発行者の公開鍵が必要なため確認できません。できるだけテスト用のシークレットを使い、アクセスの可否を決める確認はサーバーのライブラリに任せてください。\"}},{\"@type\":\"Question\",\"name\":\"デコードした後の JWT を、誰かが書き換えることはできますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"はい。ヘッダーとペイロードは誰でも変えられます。だからこそ JWT には署名があります。署名し直さずに JSON を変えると署名が無効になり、受け取った側は拒否するはずです。デコーダーが示すのはトークンの中身で、信頼できるかどうかではありません。\"}},{\"@type\":\"Question\",\"name\":\"「exp」とは何ですか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"有効期限の日時（1970 年からの Unix 秒）です。exp を過ぎたトークンは拒否すべきです。このデコーダーは現地時刻に変換し、期限切れのトークンを知らせます。iat（発行日時）と nbf（有効開始日時）も変換します。OIDC には auth_time もあり、ペイロードの中でただの数値として見られます。\"}},{\"@type\":\"Question\",\"name\":\"貼り付けた JWT はどこかに送信されますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"いいえ。トークンも入力したシークレットもブラウザー内で読み取られ、アップロードも保存もされません。貼り付けながら DevTools → Network を開いて確かめられます。有効なトークンは API へのアクセスを許すことが多いので、貼り付ける場所には注意し、できるだけ期限切れかテスト用のトークンを使ってください。\"}},{\"@type\":\"Question\",\"name\":\"JWS と JWE の違いは何ですか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"JWS（JSON Web Signature）は、ふつう「JWT」と呼ばれるもので、3 つの部分からなり、ペイロードは誰でも読めます。JWE（JSON Web Encryption）は 5 つの部分からなり、ペイロードが暗号化されています。このデコーダーは JWS に対応します。JWE の復号には受信者の秘密鍵が必要です。\"}},{\"@type\":\"Question\",\"name\":\"JWT ではない、不透明なトークンにも使えますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"いいえ。不透明なトークン（「参照トークン」とも呼ばれます）には内部の構造がなく、IdP がサーバー側でイントロスペクションによって照会するランダムな文字列です。トークンにドットが 1 つもなければ、まず間違いなく不透明なトークンです。\"}}]}"}</script>
+</head>
+
+## 使いどころ
+
+### 「401 unauthorized」のレスポンスをデバッグする
+
+Authorization ヘッダーから JWT をコピーし（Postman、ブラウザーの DevTools、Charles Proxy）、ここに貼り付けると、期限が切れていないか、発行者と対象者が誰かがわかります。いちばん多い疑問には、「期限切れ」や「まだ有効ではありません」のバッジがすぐに答えます。次に、対象者と発行者を API が求める値と比べてください。先頭の Bearer という語は付けたままで構いません。
+
+### OIDC の ID トークンを調べる
+
+OIDC の ID トークンには、`sub`、`email`、`email_verified`、`name`、`picture` や、IdP が加えた独自のクレームなど、ユーザーの身元に関するクレームが含まれます。デコードすれば、アプリが実際に何を受け取っているかがわかります。IdP のクレームの割り当てに誤りがあり、アプリで項目が抜けているときに役立ちます。
+
+### ヘッダーの上限に対するトークンの大きさを調べる
+
+多くのサーバーは、リクエストヘッダーを約 8 KB に制限し、それより大きいものを拒否します。一部のユーザーだけで失敗するなら、その人のトークンをデコードして、大きくなったクレームを探してください。グループやロールの長い一覧であることがよくあります。このツールはバイト数を表示しませんが、大きすぎるクレームはペイロードを見ればすぐにわかります。
+
+### セキュリティレビューでトークンの中身を確かめる
+
+セキュリティレビューでは、クレームから機密性の高い個人情報（パスワード、社会保障番号の全桁など）が漏れていないことを確かめます。代表的なトークンをデコードし、クレーム名をアプリのデータ分類の方針と照らし合わせてください。
+
+## 仕組み
+
+1. <strong>JWT を貼り付ける</strong>：JWT は、Base64URL でエンコードした 3 つの部分をドットで区切ったものです：`header.payload.signature`。たいてい 200〜800 文字で、OIDC のトークンでは数千文字になります。
+2. <strong>ドットで分ける</strong>：3 つの部分があり、ヘッダーとペイロードが空でないことが条件です。数が違う、空の部分がある、Base64URL ではない文字があるといった場合は、それぞれ専用のメッセージが出ます。5 つの部分があれば、暗号化された JWE と判断します。
+3. <strong>ヘッダーとペイロードを Base64URL からデコードする</strong>：Base64URL → バイト → UTF-8 文字列 → JSON.parse という標準の手順です。どの段階のエラーも知らせます。
+4. <strong>クレームと JSON 全体を表示する</strong>：「クレーム」のカードには、時刻のクレームが現地時刻で、今からどれくらい前か後かとともに並びます。発行者、主体、対象者、トークン ID も表示されます。バッジは「期限切れ」「まだ有効ではありません」「有効」「有効期限なし」のどれかです。その下に、ヘッダーとペイロードが字下げした JSON で、コピーボタン付きで表示されます。
+5. <strong>必要なら HMAC 署名を確認する</strong>：HS256、HS384、HS512 では、「詳細設定」を開いて共有シークレットを入力します。ツールがブラウザー内で署名を計算し直し、一致するかどうかを知らせます。
+
+## 例
+
+<p><strong>入力：</strong> <bdi lang="en" dir="ltr" translate="no">{"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjMiLCJleHAiOjE3MDAwMDAwMDB9.signature"}</bdi></p>
+
+<strong>出力：</strong>
+
+<pre className="typedSample" lang="en" dir="ltr" translate="no">{"Header: { \"alg\": \"HS256\", \"typ\": \"JWT\" }\nPayload: { \"sub\": \"123\", \"exp\": 1700000000 }\nExpires (exp): 14 November 2023, badge: Expired"}</pre>
+
+---
+
+<p><strong>入力：</strong> <bdi lang="en" dir="ltr" translate="no">{"A token with `\"alg\": \"none\"` and an empty signature"}</bdi></p>
+
+<strong>出力：</strong>
+
+<pre className="typedSample" lang="en" dir="ltr" translate="no">{"Header: { \"alg\": \"none\" }\nUnsigned (alg: none): there is nothing to verify, treat it as untrusted."}</pre>
+
+## よくある質問
+
+<details>
+<summary><strong>このツールは署名を検証しますか？</strong></summary>
+
+HS256、HS384、HS512 なら、はい。「詳細設定」で共有シークレットを入力すると、ブラウザー内で確認します。RS、PS、ES のトークンは、発行者の公開鍵が必要なため確認できません。できるだけテスト用のシークレットを使い、アクセスの可否を決める確認はサーバーのライブラリに任せてください。
+
+</details>
+
+<details>
+<summary><strong>デコードした後の JWT を、誰かが書き換えることはできますか？</strong></summary>
+
+はい。ヘッダーとペイロードは誰でも変えられます。だからこそ JWT には署名があります。署名し直さずに JSON を変えると署名が無効になり、受け取った側は拒否するはずです。デコーダーが示すのはトークンの中身で、信頼できるかどうかではありません。
+
+</details>
+
+<details>
+<summary><strong>「exp」とは何ですか？</strong></summary>
+
+有効期限の日時（1970 年からの Unix 秒）です。`exp` を過ぎたトークンは拒否すべきです。このデコーダーは現地時刻に変換し、期限切れのトークンを知らせます。`iat`（発行日時）と `nbf`（有効開始日時）も変換します。OIDC には `auth_time` もあり、ペイロードの中でただの数値として見られます。
+
+</details>
+
+<details>
+<summary><strong>貼り付けた JWT はどこかに送信されますか？</strong></summary>
+
+いいえ。トークンも入力したシークレットもブラウザー内で読み取られ、アップロードも保存もされません。貼り付けながら DevTools → Network を開いて確かめられます。有効なトークンは API へのアクセスを許すことが多いので、貼り付ける場所には注意し、できるだけ期限切れかテスト用のトークンを使ってください。
+
+</details>
+
+<details>
+<summary><strong>JWS と JWE の違いは何ですか？</strong></summary>
+
+JWS（JSON Web Signature）は、ふつう「JWT」と呼ばれるもので、3 つの部分からなり、ペイロードは誰でも読めます。JWE（JSON Web Encryption）は 5 つの部分からなり、ペイロードが暗号化されています。このデコーダーは JWS に対応します。JWE の復号には受信者の秘密鍵が必要です。
+
+</details>
+
+<details>
+<summary><strong>JWT ではない、不透明なトークンにも使えますか？</strong></summary>
+
+いいえ。不透明なトークン（「参照トークン」とも呼ばれます）には内部の構造がなく、IdP がサーバー側でイントロスペクションによって照会するランダムな文字列です。トークンにドットが 1 つもなければ、まず間違いなく不透明なトークンです。
+
+</details>
+
+## ヒント
+
+- 連携を作るときは、受け取る JWT を一度は必ずデコードしましょう。IdP が送るクレームは、文書と違うことがよくあります。
+- 本番で `alg: "none"` がないか注意してください。サーバーの設定が間違っているしるしです。
+- OIDC では、`sub` が変わらないユーザー ID です。`email` は変わることがあるので、ユーザーの主キーには決して使わないでください。
+- `iat` と `exp` を比べると、トークンの有効な長さがわかります。アクセストークンはふつう数分から 1 時間です。何日も有効なら、発行サーバーの設定を確認してください。
+
+## 今すぐ試す
+
+<strong>[https://ztools.zaions.com/ja/jwt-decoder](https://ztools.zaions.com/ja/jwt-decoder)</strong>でJWT デコードを開いて使います。
+
+[ツールを開く ↗](https://ztools.zaions.com/ja/jwt-decoder)
+
+---
+
+<small>最終更新：2026-12-26 · 執筆：ZTools チーム · [このページを GitHub で編集](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/ja/docusaurus-plugin-content-docs/current/tools/encoding/jwt-decoder.mdx)</small>

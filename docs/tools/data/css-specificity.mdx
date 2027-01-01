@@ -1,7 +1,7 @@
 ---
 id: css-specificity
 title: "CSS Specificity Calculator — Free Online, Browser"
-description: "Calculate the specificity (a, b, c) of any CSS selector and compare which rule wins. Put two selectors side by side to see why a style is not being applied."
+description: "Calculate the specificity (a, b, c) of any CSS selector and compare which rule wins. Type two or more, separated by commas, to see why a style is not applied."
 sidebar_label: "CSS Specificity Calculator"
 keywords:
   - "css specificity calculator"
@@ -10,15 +10,15 @@ keywords:
   - "css selector weight"
   - "css specificity tuple"
 last_update:
-  date: 2026-05-06
-  author: The ZTools team
+  date: 2026-12-26
+  author: "The ZTools team"
 ---
 
 import ToolCTA from '@site/src/components/ToolCTA';
 
 # CSS Specificity Calculator
 
-CSS specificity determines which rule wins when multiple selectors target the same element. The specificity is a 3-tuple (a, b, c) where a counts ID selectors, b counts class / attribute / pseudo-class selectors, and c counts element / pseudo-element selectors. Higher tuple wins; ties broken by source order. Inline styles count as (1, 0, 0, 0) and !important overrides everything except other !importants. The ZTools CSS Specificity Calculator parses any selector, computes the tuple, and compares two selectors side by side to determine the winner.
+CSS specificity determines which rule wins when multiple selectors target the same element. The specificity is a 3-tuple (a, b, c) where a counts ID selectors, b counts class / attribute / pseudo-class selectors, and c counts element / pseudo-element selectors. The tuples are compared from the left, and ties are broken by source order. Inline styles, often written (1, 0, 0, 0), beat any selector, and !important beats normal declarations. The ZTools CSS Specificity Calculator parses any selector and shows its tuple. Type several, separated by commas, and it marks the most specific one.
 
 <ToolCTA href="https://ztools.zaions.com/css-specificity-calculator" toolName="CSS Specificity Calculator" kind="browser" />
 
@@ -26,7 +26,7 @@ CSS specificity determines which rule wins when multiple selectors target the sa
 
 ### Debug a CSS rule that's not applying
 
-"My color: red rule isn't working." Specificity calculator shows the conflicting rule has higher specificity and wins.
+"My color: red rule isn't working." Paste your selector and the one from the browser's style panel, separated by a comma. If the other is marked most specific, that is why.
 
 ### Refactor an over-specific selector
 
@@ -36,66 +36,66 @@ CSS specificity determines which rule wins when multiple selectors target the sa
 
 Show students concrete numbers behind "specificity wars". Concrete tuples beat hand-waving.
 
-### Audit a stylesheet for !important abuse
+### Avoid an unneeded !important
 
-!important is the nuclear option; using it everywhere creates chaos. Calculator helps identify when it's needed vs lazy.
+Before adding !important, compare your selector with the one that beats it. One extra class is often enough.
 
 ## How it works
 
-1. **Paste selector** — Any valid CSS selector: .foo, #bar, div, .a .b &gt; .c, [data-x], :hover, ::before.
-2. **Parse** — Tool tokenises selector. Counts IDs (a), classes/attrs/pseudo-classes (b), elements/pseudo-elements (c).
-3. **Display tuple** — Format (a, b, c). Higher beats lower.
-4. **Compare two selectors** — Side by side. Tool highlights which wins and why.
+1. <strong>Type a selector</strong> — Any valid CSS selector: .foo, #bar, div, .a .b &gt; .c, [data-x], :hover, ::before.
+2. <strong>Parse</strong> — The css-tree parser reads the selector and counts IDs (a), classes/attrs/pseudo-classes (b), elements/pseudo-elements (c).
+3. <strong>Display tuple</strong> — Format (a, b, c), compared left to right. For a single selector, colours show which part feeds which number.
+4. <strong>Compare several selectors</strong> — Separate them with commas. Each gets its own row, and the winner is marked "Most specific". A tie is reported as a tie; then the later rule in your CSS wins.
 
 ## Examples
 
-**Input:** .button
+<strong>Input:</strong> .button
 
-**Output:** Specificity: (0, 1, 0).
-
----
-
-**Input:** #main .nav .item.active a
-
-**Output:** (1, 3, 1) — 1 ID, 3 classes, 1 element.
+<strong>Output:</strong> Specificity: (0, 1, 0).
 
 ---
 
-**Input:** a.link vs .button
+<strong>Input:</strong> #main .nav .item.active a
 
-**Output:** a.link is (0, 1, 1). .button is (0, 1, 0). a.link wins (1+1 &gt; 1+0).
+<strong>Output:</strong> (1, 3, 1) — 1 ID, 3 classes, 1 element.
 
 ---
 
-**Input:** inline style vs #id rule
+<strong>Input:</strong> a.link, .button
 
-**Output:** Inline (1,0,0,0) wins. Even an ID rule (1,0,0) doesn't beat inline.
+<strong>Output:</strong> a.link is (0, 1, 1). .button is (0, 1, 0). The first two numbers tie, so the extra element makes a.link the most specific.
+
+---
+
+<strong>Input:</strong> :is(#main, .sidebar) .btn
+
+<strong>Output:</strong> (1, 1, 0). :is() counts as its strongest argument, here the ID, even when the element matched through .sidebar.
 
 ## Frequently asked questions
 
 <details>
-<summary>**How does !important fit in?**</summary>
+<summary><strong>How does !important fit in?</strong></summary>
 
-!important promotes a declaration to a higher cascade level. Within that level, specificity still applies. !important on multiple rules → highest-specificity wins.
-
-</details>
-
-<details>
-<summary>**What about :is() and :where()?**</summary>
-
-:is() takes the highest specificity from its arguments. :where() is always (0, 0, 0) — that's its design purpose.
+!important promotes a declaration to a higher cascade level. Within that level, specificity still applies. The calculator scores selectors only, so weigh !important and inline styles yourself.
 
 </details>
 
 <details>
-<summary>**Pseudo-elements vs pseudo-classes?**</summary>
+<summary><strong>What about :is() and :where()?</strong></summary>
+
+:is(), :not() and :has() take the highest specificity from their arguments. :where() is always (0, 0, 0) — that's its design purpose.
+
+</details>
+
+<details>
+<summary><strong>Pseudo-elements vs pseudo-classes?</strong></summary>
 
 Pseudo-classes (:hover, :focus) count as classes (b). Pseudo-elements (::before, ::after) count as elements (c).
 
 </details>
 
 <details>
-<summary>**Privacy?**</summary>
+<summary><strong>Privacy?</strong></summary>
 
 All in browser.
 
@@ -104,16 +104,16 @@ All in browser.
 ## Tips
 
 - Aim for (0, 1, 0) — class selectors only. Reserve IDs for genuinely-unique elements.
-- When you can't lower specificity, raise the conflicting rule (don't use !important).
-- For utility-first CSS (Tailwind), specificity is uniformly (0, 1, 0) — order in stylesheet matters.
+- When your rule loses, add a class to it, or make the other selector simpler. Keep !important for the last resort.
+- For utility-first CSS (Tailwind), most utilities are (0, 1, 0), and variants such as hover: add one more. Between equals, order in the stylesheet decides.
 - :where() is your friend for "no specificity" wrappers.
 
 ## Try it now
 
-Open CSS Specificity Calculator at **[https://ztools.zaions.com/css-specificity-calculator](https://ztools.zaions.com/css-specificity-calculator)** to use the tool.
+Open CSS Specificity Calculator at <strong>[https://ztools.zaions.com/css-specificity-calculator](https://ztools.zaions.com/css-specificity-calculator)</strong> to use the tool.
 
 [Open the tool ↗](https://ztools.zaions.com/css-specificity-calculator)
 
 ---
 
-*Last updated: 2026-05-06 · Author: The ZTools team · [Edit this page on GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/docs/tools/data/css-specificity.mdx)*
+<small>Last updated: 2026-12-26 · Author: The ZTools team · [Edit this page on GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/docs/tools/data/css-specificity.mdx)</small>

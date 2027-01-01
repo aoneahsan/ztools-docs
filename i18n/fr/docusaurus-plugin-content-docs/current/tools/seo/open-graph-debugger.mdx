@@ -1,0 +1,127 @@
+---
+id: open-graph-debugger
+title: "Débogueur Open Graph : vérifiez les balises og et la carte"
+description: "Déboguez les balises Open Graph d’un HTML collé ou d’une URL : og:image absente, liens relatifs, name= au lieu de property=, taille d’image, aperçu de la carte."
+sidebar_label: "Débogueur Open Graph"
+keywords:
+  - "open graph debugger"
+  - "og tag tester"
+  - "facebook preview debugger"
+  - "linkedin preview tester"
+  - "og image checker"
+  - "free open graph tool"
+last_update:
+  date: 2026-12-26
+  author: "L’équipe ZTools"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# Débogueur Open Graph
+
+Un débogueur Open Graph lit les balises meta `og:*` d’une page et montre avec quoi un lien partagé sera construit. Le Débogueur Open Graph de ZTools contrôle les quatre balises obligatoires (og:title, og:type, og:image, og:url), les recommandées (og:description, og:site_name, og:locale) et la largeur, la hauteur et le texte alternatif déclarés de l’image, puis donne un score sur 100. Il liste toutes les balises associées qu’il trouve, dont article: et product:, et dessine une carte de partage comme sur Facebook et LinkedIn. Collez le HTML, ou connectez-vous pour récupérer une URL publique.
+
+<ToolCTA href="https://ztools.zaions.com/open-graph-debugger" toolName="Débogueur Open Graph" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"Quelle taille recommander pour og:image ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"1200×630 (rapport 1.91:1) est la recommandation universelle, valable sur Facebook, LinkedIn, Slack, Discord et Twitter (avec twitter:card summary_large_image). Plus grand convient ; plus petit risque un recadrage ou des bandes.\"}},{\"@type\":\"Question\",\"name\":\"Pourquoi mon aperçu Slack ou Facebook montre-t-il la mauvaise image ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Le cache. Les plateformes gardent l’aperçu d’un lien après le premier partage. Pour Facebook, ouvrez le Sharing Debugger et pressez « Scrape Again » ; le Post Inspector de LinkedIn rafraîchit la copie de LinkedIn. Slack n’a pas de bouton public, mais sa copie finit par expirer.\"}},{\"@type\":\"Question\",\"name\":\"Faut-il à la fois Open Graph et Twitter Cards ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"OG couvre Facebook, LinkedIn, Slack, Discord, WhatsApp, iMessage, et Twitter en repli. N’ajoutez des balises twitter:card que si vous voulez un rendu propre à Twitter (summary_large_image, carte app, carte player).\"}},{\"@type\":\"Question\",\"name\":\"Puis-je avoir une image OG différente par page ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Oui, et c’est conseillé. Une image qui montre le sujet ou l’auteur de l’article en dit plus que la même bannière sur tous les liens du site.\"}},{\"@type\":\"Question\",\"name\":\"og:image doit-elle être en HTTPS ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"C’est fortement recommandé. Une image en http:// peut ne pas s’afficher dans les aperçus sur des pages sécurisées, et le débogueur avertit. Servez toujours vos images OG en HTTPS.\"}},{\"@type\":\"Question\",\"name\":\"Comment générer des og:image en grand nombre ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Utilisez Vercel OG, Cloudinary ou un générateur hébergé chez vous et basé sur Satori, qui compose une image par page à partir de son titre et de ses métadonnées.\"}}]}"}</script>
+</head>
+
+## Cas d’utilisation
+
+### Vérifier l’aperçu social d’une nouvelle page avant de l’annoncer
+
+Avant de partager un nouvel article, récupérez son URL. Voyez l’image, le titre et la description que prendra la carte, et corrigez ce qui cloche avant l’annonce plutôt qu’après.
+
+### Comprendre pourquoi un partage Slack montre la mauvaise image
+
+Slack, comme d’autres, garde un temps une copie de l’aperçu d’un lien. Le débogueur montre les balises présentes dans la page en ce moment : si elles sont bonnes ici, l’ancienne image vient d’un cache ; sinon, vous avez trouvé le défaut.
+
+### Vérifier la taille déclarée de og:image
+
+1200×630 est la recommandation habituelle, et Facebook demande au moins 200×200. Le débogueur lit `og:image:width` et `og:image:height`, affiche le rapport et avertit quand ils manquent ou sont trop petits. Il ne mesure pas le fichier image lui-même.
+
+### Contrôler Open Graph sur un lot de pages
+
+Passez plusieurs URL l’une après l’autre et repérez celles où OG manque ou reste faible. Souvent, le trou vient d’un seul modèle du CMS qui omet og:image ; corrigez-le une fois et toutes les pages y gagnent.
+
+## Comment ça marche
+
+1. <strong>Collez du HTML ou récupérez une URL</strong> : Collez la source de la page, ou saisissez une adresse publique. La récupération passe par notre serveur et demande une connexion gratuite. Le JavaScript n’est pas exécuté.
+2. <strong>Toutes les balises OG et associées sont extraites</strong> : Chaque balise `og:`, `article:`, `product:`, `fb:`, `book:`, `profile:`, `music:` et `video:` apparaît dans un tableau avec sa valeur, et celles écrites avec `name=` au lieu de `property=` sont marquées.
+3. <strong>Les balises obligatoires et recommandées sont contrôlées</strong> : Balises absentes ou vides, doublons, adresses relatives ou en http://, titre de plus de 90 caractères ou description de plus de 200, locale mal écrite : tout est signalé.
+4. <strong>La carte de partage est dessinée</strong> : Une seule carte dans le style de Facebook et LinkedIn, avec votre vraie og:image. Si l’image ne peut pas être chargée, la carte le dit. Slack, Discord et WhatsApp lisent les mêmes balises mais les disposent à leur façon.
+5. <strong>Copiez ou téléchargez le rapport</strong> : « Afficher seulement les problèmes » masque ce qui est réussi. Le rapport est un fichier texte avec le score, chaque contrôle et chaque balise trouvée.
+
+## Exemples
+
+<p><strong>Saisie :</strong> <bdi lang="en" dir="ltr" translate="no">{"A page with only og:title, og:description and an https og:image"}</bdi></p>
+
+<p><strong>Résultat :</strong> <bdi lang="en" dir="ltr" translate="no">{"Score 56/100 — 3 present, 4 warnings, 2 missing: og:type and og:url are missing; og:site_name, og:locale, image size and image alt are not set."}</bdi></p>
+
+---
+
+<p><strong>Saisie :</strong> <bdi lang="en" dir="ltr" translate="no">{"All tags set, but og:image:width and og:image:height are both 180"}</bdi></p>
+
+<p><strong>Résultat :</strong> <bdi lang="en" dir="ltr" translate="no">{"Score 94/100 — 1 warning: 180×180 (1.00:1) — Facebook needs at least 200×200; 1200×630 is recommended."}</bdi></p>
+
+## Questions fréquentes
+
+<details>
+<summary><strong>Quelle taille recommander pour og:image ?</strong></summary>
+
+1200×630 (rapport 1.91:1) est la recommandation universelle, valable sur Facebook, LinkedIn, Slack, Discord et Twitter (avec twitter:card summary_large_image). Plus grand convient ; plus petit risque un recadrage ou des bandes.
+
+</details>
+
+<details>
+<summary><strong>Pourquoi mon aperçu Slack ou Facebook montre-t-il la mauvaise image ?</strong></summary>
+
+Le cache. Les plateformes gardent l’aperçu d’un lien après le premier partage. Pour Facebook, ouvrez le Sharing Debugger et pressez « Scrape Again » ; le Post Inspector de LinkedIn rafraîchit la copie de LinkedIn. Slack n’a pas de bouton public, mais sa copie finit par expirer.
+
+</details>
+
+<details>
+<summary><strong>Faut-il à la fois Open Graph et Twitter Cards ?</strong></summary>
+
+OG couvre Facebook, LinkedIn, Slack, Discord, WhatsApp, iMessage, et Twitter en repli. N’ajoutez des balises twitter:card que si vous voulez un rendu propre à Twitter (summary_large_image, carte app, carte player).
+
+</details>
+
+<details>
+<summary><strong>Puis-je avoir une image OG différente par page ?</strong></summary>
+
+Oui, et c’est conseillé. Une image qui montre le sujet ou l’auteur de l’article en dit plus que la même bannière sur tous les liens du site.
+
+</details>
+
+<details>
+<summary><strong>og:image doit-elle être en HTTPS ?</strong></summary>
+
+C’est fortement recommandé. Une image en http:// peut ne pas s’afficher dans les aperçus sur des pages sécurisées, et le débogueur avertit. Servez toujours vos images OG en HTTPS.
+
+</details>
+
+<details>
+<summary><strong>Comment générer des og:image en grand nombre ?</strong></summary>
+
+Utilisez Vercel OG, Cloudinary ou un générateur hébergé chez vous et basé sur Satori, qui compose une image par page à partir de son titre et de ses métadonnées.
+
+</details>
+
+## Astuces
+
+- Prenez par défaut une og:image de 1200×630 : elle convient à Facebook, à LinkedIn et à la grande carte de X.
+- Donnez toujours une og:url absolue : une URL relative casse les aperçus LinkedIn.
+- Vérifiez les pages importantes après chaque déploiement, puis rafraîchissez l’aperçu dans les débogueurs de Facebook et de LinkedIn.
+- Générez les og:image de chaque page au moment du build avec un rendu par modèle (Vercel OG / Satori).
+
+## Essayer maintenant
+
+Ouvrez Débogueur Open Graph sur <strong>[https://ztools.zaions.com/fr/open-graph-debugger](https://ztools.zaions.com/fr/open-graph-debugger)</strong> pour utiliser l’outil.
+
+[Ouvrir l’outil ↗](https://ztools.zaions.com/fr/open-graph-debugger)
+
+---
+
+<small>Dernière mise à jour : 2026-12-26 · Auteur : L’équipe ZTools · [Modifier cette page sur GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/fr/docusaurus-plugin-content-docs/current/tools/seo/open-graph-debugger.mdx)</small>

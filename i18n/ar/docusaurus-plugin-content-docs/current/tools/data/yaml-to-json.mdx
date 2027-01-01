@@ -1,0 +1,135 @@
+---
+id: yaml-to-json
+title: "محوّل YAML إلى JSON: في الاتجاهين مع أسطر الأخطاء"
+description: "حوّل YAML إلى JSON أو JSON إلى YAML أثناء الكتابة. يتعامل مع المراسي والنصوص متعددة الأسطر والتداخل، ويعرض سطر أي خطأ وعموده. دون رفع."
+sidebar_label: "من YAML إلى JSON"
+keywords:
+  - "yaml to json"
+  - "json to yaml"
+  - "yaml json converter"
+  - "convert yaml to json"
+  - "yaml parser online"
+  - "yaml validator"
+  - "kubernetes yaml to json"
+  - "free yaml tool"
+last_update:
+  date: 2026-12-27
+  author: "فريق ZTools"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# من YAML إلى JSON
+
+يقرأ محوّل YAML إلى JSON مستندات YAML ويكتب البيانات نفسها بصيغة JSON، مع بقاء القوائم والتعيينات والأعداد والسلاسل كما كانت. تستخدم أداة YAML ↔ JSON من ZTools مكتبة js-yaml للتعامل مع المراسي (anchors) والأسماء المستعارة (aliases) والقيم متعددة الأسطر (الحرفية `|` والمطوية `&gt;`) ووسوم الأنواع الصريحة (`!!str` و`!!int`) والتعيينات والتسلسلات المتداخلة. ومن استخداماتها الشائعة تحويل ملفات Kubernetes وسير عمل GitHub Actions وملفات Docker Compose وAnsible بين الصيغتين للأدوات التي لا تقبل إلا إحداهما.
+
+<ToolCTA href="https://ztools.zaions.com/tools/yaml-to-json" toolName="من YAML إلى JSON" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"ما إصدار YAML الذي تدعمه الأداة؟\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"مزيج يناسب ملفات الإعدادات. تبقى yes وno وon وoff دون علامات اقتباس كلمات، كما في YAML 1.2، ولا تصبح قيمًا منطقية إلا true وfalse. وتتبع الأعداد والتواريخ YAML 1.1، فيُقرأ 010 على أنه العدد الثماني 8، و1:30 على أنه 90. ضع هذه القيم بين علامتي اقتباس لتبقى نصًا.\"}},{\"@type\":\"Question\",\"name\":\"هل تُحفظ المراسي والأسماء المستعارة في YAML؟\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"تُحل أثناء التحليل، فيحتوي ناتج JSON على البنية موسّعة بالكامل. وفي الاتجاه المعاكس لا يضيف ناتج YAML مراسي تلقائيًا، فأضفها يدويًا بعد التحويل إن احتجت إليها.\"}},{\"@type\":\"Question\",\"name\":\"كيف تُعامل السلاسل متعددة الأسطر؟\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"تحافظ القيم الحرفية (|) على الأسطر الجديدة، وتصل القيم المطوية (>) بين الأسطر بمسافات. ويتحول كلاهما إلى سلاسل JSON عادية مع \\\\n.\"}},{\"@type\":\"Question\",\"name\":\"ماذا يحدث للتعليقات؟\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"تُحذف تعليقات YAML أثناء التحليل، لأن JSON لا يدعمها. إذا أردت حفظها فأبقِ ملف YAML الأصلي بجانب JSON المحوّل.\"}},{\"@type\":\"Question\",\"name\":\"هل تدعم الأداة وسوم الأنواع الصريحة في YAML؟\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"نعم، تُعرف كلها: !!str و!!int و!!float و!!bool و!!null و!!seq و!!map و!!timestamp. وتخرج التواريخ نصًا بصيغة ISO مثل ‎2024-11-05T00:00:00.000Z‎. وليس في JSON مقابل لـ !!set و!!binary، فتصبح المجموعة قائمة وتبقى البيانات الثنائية نص Base64.\"}},{\"@type\":\"Question\",\"name\":\"هل تتعامل الأداة مع YAML متعدد المستندات؟\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"نعم. يتحول YAML متعدد المستندات (بفواصل ---) إلى مصفوفة JSON، عنصر لكل مستند.\"}}]}"}</script>
+</head>
+
+## حالات الاستخدام
+
+### تحويل ملف Kubernetes من YAML إلى JSON
+
+تُكتب معظم موارد Kubernetes بـ YAML، لكن أدوات مثل Pulumi وCDK8s أو المتحكمات المخصصة كثيرًا ما تحتاج إلى JSON. الصق YAML وحوّله إلى JSON ومرر الناتج إلى أداتك دون إعادة كتابة الملف يدويًا.
+
+### فحص ملف سير عمل CI/CD
+
+تستخدم GitHub Actions وGitLab CI وCircleCI كلها YAML. الصق الملف فيُبلَّغ عن المرساة الناقصة أو المفتاح المكرر بسطره وعموده. وحين ينجح التحويل يعرض JSON البنية بعد ملء كل اسم مستعار، ويحتفظ المفتاح `on:` في ملف GitHub Actions باسمه.
+
+### نقل الإعدادات من JSON إلى YAML لتعديلها يدويًا
+
+يصبح تعديل ملف `config.json` عميق التداخل مرهقًا. حوّله إلى YAML الأسهل على الإنسان، وعدّله في محررك، ثم أعده إلى JSON قبل النشر إذا كانت بيئة التشغيل تتوقعه.
+
+### التحقق من YAML بتحويله إلى JSON والعودة
+
+يثبت نجاح التحويل YAML → JSON أن YAML يُقرأ دون أخطاء. وإذا فشل أعطت رسالة الخطأ السطر والعمود وأظهرت الموضع في النص. ويجب أن يعيد إليك المسار JSON → YAML → JSON نص JSON نفسه.
+
+## طريقة العمل
+
+1. <strong>الصق YAML أو JSON في خانة الإدخال</strong> — الصق النص نفسه، فلا يمكن رفع ملف. ويملأ «تحميل عيّنة» الخانة بمثال.
+2. <strong>اختر الاتجاه</strong> — تُفتح الصفحة على YAML → JSON. اختر الاتجاه الآخر من الأعلى، أو اضغط «تبديل» لقلب الاتجاه ونقل الناتج إلى خانة الإدخال.
+3. <strong>التحليل والتحقق</strong> — تملأ js-yaml المراسي والأسماء المستعارة وتطبّق وسوم الأنواع أثناء الكتابة. وتأتي الأخطاء برقم السطر والعمود.
+4. <strong>الكتابة بالصيغة المطلوبة</strong> — المسافة البادئة مسافتان ما لم تختر 4 أو علامة جدولة (لـ JSON). ويمكنك أيضًا ترتيب المفاتيح، أو وضع JSON في سطر واحد، أو كتابة YAML بالنمط المتدفق المضغوط.
+5. <strong>انسخ أو نزّل</strong> — انسخ بنقرة واحدة أو نزّل باسم `converted.json` أو `converted.yaml`. ويبقى مدخلك في خانته، فيمكنك تغيير إعداد والتحويل من جديد.
+
+## أمثلة
+
+<strong>الإدخال:</strong>
+
+<pre className="typedSample" lang="en" dir="ltr" translate="no">{"name: ZTools\ntools: 519\ncategories:\n  - text\n  - image\n  - data"}</pre>
+
+<strong>الناتج:</strong>
+
+<pre className="typedSample" lang="en" dir="ltr" translate="no">{"{\n  \"name\": \"ZTools\",\n  \"tools\": 519,\n  \"categories\": [\n    \"text\",\n    \"image\",\n    \"data\"\n  ]\n}"}</pre>
+
+---
+
+<p><strong>الإدخال:</strong> <bdi lang="en" dir="ltr" translate="no">{"{ \"version\": 1, \"services\": { \"web\": { \"port\": 8080 } } }"}</bdi></p>
+
+<strong>الناتج:</strong>
+
+<pre className="typedSample" lang="en" dir="ltr" translate="no">{"version: 1\nservices:\n  web:\n    port: 8080"}</pre>
+
+## الأسئلة الشائعة
+
+<details>
+<summary><strong>ما إصدار YAML الذي تدعمه الأداة؟</strong></summary>
+
+مزيج يناسب ملفات الإعدادات. تبقى yes وno وon وoff دون علامات اقتباس كلمات، كما في YAML 1.2، ولا تصبح قيمًا منطقية إلا true وfalse. وتتبع الأعداد والتواريخ YAML 1.1، فيُقرأ 010 على أنه العدد الثماني 8، و1:30 على أنه 90. ضع هذه القيم بين علامتي اقتباس لتبقى نصًا.
+
+</details>
+
+<details>
+<summary><strong>هل تُحفظ المراسي والأسماء المستعارة في YAML؟</strong></summary>
+
+تُحل أثناء التحليل، فيحتوي ناتج JSON على البنية موسّعة بالكامل. وفي الاتجاه المعاكس لا يضيف ناتج YAML مراسي تلقائيًا، فأضفها يدويًا بعد التحويل إن احتجت إليها.
+
+</details>
+
+<details>
+<summary><strong>كيف تُعامل السلاسل متعددة الأسطر؟</strong></summary>
+
+تحافظ القيم الحرفية (`|`) على الأسطر الجديدة، وتصل القيم المطوية (`&gt;`) بين الأسطر بمسافات. ويتحول كلاهما إلى سلاسل JSON عادية مع `\\n`.
+
+</details>
+
+<details>
+<summary><strong>ماذا يحدث للتعليقات؟</strong></summary>
+
+تُحذف تعليقات YAML أثناء التحليل، لأن JSON لا يدعمها. إذا أردت حفظها فأبقِ ملف YAML الأصلي بجانب JSON المحوّل.
+
+</details>
+
+<details>
+<summary><strong>هل تدعم الأداة وسوم الأنواع الصريحة في YAML؟</strong></summary>
+
+نعم، تُعرف كلها: `!!str` و`!!int` و`!!float` و`!!bool` و`!!null` و`!!seq` و`!!map` و`!!timestamp`. وتخرج التواريخ نصًا بصيغة ISO مثل ‎2024-11-05T00:00:00.000Z‎. وليس في JSON مقابل لـ `!!set` و`!!binary`، فتصبح المجموعة قائمة وتبقى البيانات الثنائية نص Base64.
+
+</details>
+
+<details>
+<summary><strong>هل تتعامل الأداة مع YAML متعدد المستندات؟</strong></summary>
+
+نعم. يتحول YAML متعدد المستندات (بفواصل `---`) إلى مصفوفة JSON، عنصر لكل مستند.
+
+</details>
+
+## نصائح
+
+- تحقق من صياغة YAML بمحاولة تحويله، فنجاح التحويل دليل قوي على صحتها.
+- قد تظل محللات YAML 1.1 الأخرى تحوّل "yes" و"no" إلى `true` و`false`، مع أن هذه الأداة تُبقيهما كلمتين. ضعهما بين علامتي اقتباس في الملفات التي تقرؤها برامج أخرى.
+- لتتبع أخطاء GitHub Actions، حوّل workflow.yml إلى JSON لترى كل مهمة وخطوة وقد مُلئت مراسيها.
+- عند العودة إلى YAML فضّل النمط الكتلي لسهولة القراءة، والنمط المتدفق للبنى القصيرة داخل السطر فقط.
+
+## جرّبها الآن
+
+افتح «من YAML إلى JSON» على <strong>[https://ztools.zaions.com/ar/tools/yaml-to-json](https://ztools.zaions.com/ar/tools/yaml-to-json)</strong> لاستخدام الأداة.
+
+[فتح الأداة ↗](https://ztools.zaions.com/ar/tools/yaml-to-json)
+
+---
+
+<small>آخر تحديث: 2026-12-27 · الكاتب: فريق ZTools · [تعديل هذه الصفحة على GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/ar/docusaurus-plugin-content-docs/current/tools/data/yaml-to-json.mdx)</small>

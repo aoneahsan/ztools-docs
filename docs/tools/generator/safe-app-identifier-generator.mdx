@@ -1,7 +1,7 @@
 ---
 id: safe-app-identifier-generator
 title: "Safe App Identifier Generator — Reverse-DNS, Free"
-description: "Generate valid app IDs (com.company.app) for Android, iOS, Capacitor. Strict naming rules enforced. Warns when a name is reserved before you register it."
+description: "Turn an app name and a domain into a valid Android package name and iOS bundle ID, such as com.acmecorp.mycoolapp. Checks the format rules of both."
 sidebar_label: "Safe App Identifier Generator"
 keywords:
   - "app identifier generator"
@@ -10,15 +10,15 @@ keywords:
   - "reverse dns app id"
   - "capacitor app id"
 last_update:
-  date: 2026-05-06
-  author: The ZTools team
+  date: 2026-12-27
+  author: "The ZTools team"
 ---
 
 import ToolCTA from '@site/src/components/ToolCTA';
 
 # Safe App Identifier Generator
 
-App identifiers (also called package names or bundle IDs) are reverse-DNS-style strings that uniquely identify an app — `com.company.appname`. Android, iOS, Capacitor, Flutter, and React Native all use this format with slightly different rules: lowercase only, dot-separated, must start with a letter, no reserved words (com.android.*), no hyphens. The ZTools Safe App Identifier Generator turns a free-form app name into a valid identifier, validates against each platform's rules, and warns on collisions with reserved prefixes.
+App identifiers (also called package names or bundle IDs) are reverse-DNS-style strings that uniquely identify an app, such as `com.company.appname`. Android and iOS both use this format, with different rules. On Android each part must start with a letter, hyphens are not allowed, and neither are Java words like `class`; on iOS hyphens are fine and underscores are not. The ZTools Safe App Identifier Generator takes your app name and a domain, writes one identifier for each platform, and checks both against those rules. It checks the format only, not whether a name is taken.
 
 <ToolCTA href="https://ztools.zaions.com/safe-app-identifier-generator" toolName="Safe App Identifier Generator" kind="browser" />
 
@@ -26,70 +26,70 @@ App identifiers (also called package names or bundle IDs) are reverse-DNS-style 
 
 ### Pick an app ID for a new project
 
-Capacitor / Cordova ask for the bundle ID at init. Generator suggests `com.yourcompany.appname` and validates the parts.
+Capacitor, Flutter and React Native projects all need an app ID. Type the app name and your domain, and copy one that is already in the right form.
 
-### Fix an invalid identifier
+### Fix a name with awkward characters
 
-Old project uses uppercase letters in the bundle ID — Android Studio rejects. Generator suggests the corrected version.
+"Café Finder" becomes `cafefinder`, and "2048 Game" becomes `a2048game` on Android, because a part can't start with a digit there.
 
-### Reserve a namespace
+### Settle the ID before launch
 
-Picking a unique prefix matters — once published, you can't change it without losing user data on update.
+Once an app is published you can't change its identifier: a new one is a new app. The alternatives list gives you a few more forms to compare first.
 
-### Validate before submission
+### Keep Android and iOS in step
 
-Pre-flight check before App Store / Play Store upload — catch invalid identifiers locally rather than getting rejected at submission.
+Both identifiers come from the same name and domain, side by side, so the two apps don't end up with unrelated IDs.
 
 ## How it works
 
-1. **Type app name and company** — Free-form text. Spaces, capitalisation, special chars — generator normalises.
-2. **Pick TLD prefix** — com (most common), io (tech-startup), app (Apple-friendly), org (open-source), or custom.
-3. **Generate** — Output: lowercased, dots-separated, validated against per-platform rules.
-4. **Validate** — Checks against Android (no spaces, no hyphens, lowercase, starts with letter), iOS (same plus no reserved namespaces), Capacitor (matches both).
+1. <strong>Type the app name and domain</strong> — Any app name will do, and a domain you own, such as acmecorp.com. You can paste a full web address; https://, www and the path are removed.
+2. <strong>Read the identifiers</strong> — The domain is turned round (acmecorp.com becomes com.acmecorp) and the app name is added in lowercase. Each result is marked Valid or Invalid, with the reason.
+3. <strong>Adjust the form</strong> — The advanced settings can put underscores between words on Android, add "app" at the end, or show one platform only.
+4. <strong>Copy or download</strong> — Copy either identifier, tap an alternative to copy it, or download both as app-identifiers.txt.
 
 ## Examples
 
-**Input:** company "Acme Corp", app "My Cool App"
+<strong>Input:</strong> app "My Cool App", domain "acmecorp.com"
 
-**Output:** com.acmecorp.mycoolapp — lowercased, no spaces.
-
----
-
-**Input:** company "Z-Tools", app "Privacy Tool 2"
-
-**Output:** com.ztools.privacytool2 — hyphens stripped (Z-Tools), digits in name allowed mid-token.
+<strong>Output:</strong> Android: com.acmecorp.mycoolapp. iOS: com.acmecorp.my-cool-app.
 
 ---
 
-**Input:** Reserved-prefix collision: company starting "com.android.*"
+<strong>Input:</strong> app "Privacy Tool 2", domain "z-tools.io"
 
-**Output:** Warning: this prefix is reserved by Android. Suggested alternative: com.companyname.android.appname.
+<strong>Output:</strong> Android: io.ztools.privacytool2, with the hyphen dropped. iOS: io.z-tools.privacy-tool-2, with it kept.
+
+---
+
+<strong>Input:</strong> app "Class", domain "acmecorp.com"
+
+<strong>Output:</strong> Android: com.acmecorp.class_app, because class is a Java reserved word. iOS: com.acmecorp.class.
 
 ## Frequently asked questions
 
 <details>
-<summary>**Can I change the identifier after publishing?**</summary>
+<summary><strong>Can I change the identifier after publishing?</strong></summary>
 
-No — once an app ships with bundle ID com.x.y, changing it on update treats the new version as a different app. Users lose data, ratings, paid status. Pick carefully.
-
-</details>
-
-<details>
-<summary>**Hyphens?**</summary>
-
-Not allowed in Java package names — Android rejects. iOS accepts but discouraged. Replace with underscore or remove.
+No. Once an app ships with the ID com.x.y, a different ID makes it a different app: existing users don't get it as an update, and its ratings and installs start from zero.
 
 </details>
 
 <details>
-<summary>**How to reserve a namespace?**</summary>
+<summary><strong>Hyphens?</strong></summary>
 
-You don't reserve formally — first to publish under a name "owns" it on the Play Store / App Store. Use a domain you own as prefix to avoid collisions.
+Android doesn't allow them in a package name; iOS does. So the tool leaves them out of the Android name and uses them between words in the iOS one.
 
 </details>
 
 <details>
-<summary>**Privacy?**</summary>
+<summary><strong>How do I claim a name?</strong></summary>
+
+On Google Play, the first app uploaded under a package name keeps it. For Apple, you register the bundle ID in your developer account. Start from a domain you own, so nobody else has a reason to pick the same one.
+
+</details>
+
+<details>
+<summary><strong>Privacy?</strong></summary>
 
 All in browser.
 
@@ -97,17 +97,17 @@ All in browser.
 
 ## Tips
 
-- Use a domain you own as prefix — guarantees no collision.
-- Keep the identifier short — long IDs hurt URL schemes (com.x.y://) and look unprofessional in `Info.plist`.
-- Avoid digits at the start of any token — some toolchains reject `com.123.app`.
-- Pick once, never change — the cost of a wrong choice is enormous post-launch.
+- Use a domain you own as the prefix. It is the simplest way to avoid a clash.
+- Keep it short. You will type it into consoles, config files and commands for years.
+- Leave the domain empty and the tool fills in com.example. The Android name is then marked Invalid, because Google Play refuses it, so enter your own domain.
+- Need the same ID on both platforms? Use the Android form without underscores; it is valid on iOS too.
 
 ## Try it now
 
-Open Safe App Identifier Generator at **[https://ztools.zaions.com/safe-app-identifier-generator](https://ztools.zaions.com/safe-app-identifier-generator)** to use the tool.
+Open Safe App Identifier Generator at <strong>[https://ztools.zaions.com/safe-app-identifier-generator](https://ztools.zaions.com/safe-app-identifier-generator)</strong> to use the tool.
 
 [Open the tool ↗](https://ztools.zaions.com/safe-app-identifier-generator)
 
 ---
 
-*Last updated: 2026-05-06 · Author: The ZTools team · [Edit this page on GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/docs/tools/generator/safe-app-identifier-generator.mdx)*
+<small>Last updated: 2026-12-27 · Author: The ZTools team · [Edit this page on GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/docs/tools/generator/safe-app-identifier-generator.mdx)</small>

@@ -1,7 +1,7 @@
 ---
 id: split-pdf
 title: "Split PDF — Extract Pages or Break a File into Several"
-description: "Split a PDF into multiple files by page range, every Nth page, or one PDF per page. 100% in-browser — no upload, no watermark, no email required."
+description: "Split a PDF into multiple files by page range, every N pages, or one PDF per page. Runs in your browser: no upload, no watermark, no email required."
 sidebar_label: "Split PDF"
 keywords:
   - "split pdf"
@@ -14,15 +14,15 @@ keywords:
   - "free pdf splitter"
   - "pdf splitter no upload"
 last_update:
-  date: 2026-05-05
-  author: The ZTools team
+  date: 2026-12-27
+  author: "The ZTools team"
 ---
 
 import ToolCTA from '@site/src/components/ToolCTA';
 
 # Split PDF
 
-A PDF splitter is a tool that breaks a single PDF into two or more smaller PDFs by page range, fixed page count, or per-document boundary detection. The ZTools Split PDF tool runs entirely in your browser using `pdf-lib` — no upload, no watermark, no file-size cap beyond your browser memory. Splits can be defined as page ranges (e.g. "1-5, 7, 10-12"), every-N-pages (great for chapter-per-PDF books), or "one PDF per page" mode for archiving multi-page scans into individual files.
+A PDF splitter is a tool that breaks a single PDF into two or more smaller PDFs by page range or fixed page count. The ZTools Split PDF tool runs entirely in your browser using `pdf-lib` — no upload, no watermark, files up to 100 MB. Splits can be defined as page ranges (e.g. "1-5, 7, 10-12"), every-N-pages (handy for cutting a long file into even parts), or "one PDF per page" mode for archiving multi-page scans into individual files.
 
 <ToolCTA href="https://ztools.zaions.com/split-pdf" toolName="Split PDF" kind="browser" />
 
@@ -30,7 +30,7 @@ A PDF splitter is a tool that breaks a single PDF into two or more smaller PDFs 
 
 ### Sharing only the relevant chapter of a long report
 
-A 200-page board report has one chapter for each board member. Split the file into individual chapters and send each member only their relevant section. Faster review, less email weight, fewer "scroll to page 87" instructions.
+A 200-page board report has one chapter for each board member. Type one page range per chapter, split, and send each member only their relevant section. Faster review, less email weight, fewer "scroll to page 87" instructions.
 
 ### Archiving multi-page scans as one-page documents
 
@@ -38,7 +38,7 @@ A scanner often produces a single PDF for a stack of 30 receipts. Split into 30 
 
 ### Removing confidential sections before external sharing
 
-Your contract has appendices with internal pricing on pages 28-35. Split into "pages 1-27" (the version you send to the counterparty) and "pages 28-35" (the version you keep internal). Faster than redacting and safer than hand-copying.
+Your contract has appendices with internal pricing on pages 28-35. Split into "pages 1-27" (the version you send to the counterparty) and "pages 28-35" (the version you keep internal). The cut pages and their text are left out of the new file, even when a clickable table of contents pointed to them. Pictures used only on those pages are left out too. A few old or damaged PDFs can't be taken apart that far, so open the new file and check it before you send truly secret material.
 
 ### Preparing exam papers or invoice batches
 
@@ -46,81 +46,81 @@ Print a class set of 30 different exam papers as one combined PDF, then split pe
 
 ## How it works
 
-1. **Drag-drop or select your PDF** — The file is loaded into memory in your browser via the File API. Nothing is uploaded.
-2. **Choose split mode** — By page ranges (e.g. "1-5, 7, 10-12"), every N pages (great for chaptered docs), or one PDF per page.
-3. **Preview the resulting files** — A list shows each output file with its page count and approximate size before generation. Reorder if needed.
-4. **Click Split** — `pdf-lib` walks the PDF, copies the requested page ranges into new documents, and re-emits each as an independent PDF — preserving fonts, images, and form fields.
-5. **Download individually or as a ZIP** — Single output: direct download. Multiple outputs: bundled as a ZIP via JSZip in the browser.
+1. <strong>Drag-drop or select your PDF</strong> — The file is loaded into memory in your browser via the File API. Nothing is uploaded. The limit is 100 MB.
+2. <strong>Choose split mode</strong> — "Ranges" (e.g. "1-5, 7, 10-12"), "Every N" for even chunks, or "Each page" for one PDF per page.
+3. <strong>Check the preview</strong> — Page thumbnails are coloured by the output file they land in, and a note tells you how many pages no range covers. Previews are drawn for the first 240 pages; the rest are still split.
+4. <strong>Click "Split & download"</strong> — `pdf-lib` copies the pages of each range into a new document and saves it as its own PDF, with the text, fonts and images as they were.
+5. <strong>Save the files</strong> — A single file downloads directly. Several files download together as a ZIP, and each one is also listed with its size and its own Download button.
 
 ## Examples
 
-**Input:** 120-page user manual, split mode "Every 30 pages"
+<strong>Input:</strong> 120-page user manual, "Every N" set to 30, file name prefix "manual"
 
-**Output:** 4 PDFs: pages 1-30, 31-60, 61-90, 91-120 (renamed `manual-part-1.pdf` … `manual-part-4.pdf`)
+<strong>Output:</strong> `manual.zip` with 4 PDFs: `manual-1.pdf` (pages 1-30), `manual-2.pdf` (31-60), `manual-3.pdf` (61-90), `manual-4.pdf` (91-120)
 
 ---
 
-**Input:** 50-page invoice batch, split mode "One PDF per page"
+<strong>Input:</strong> 50-page invoice batch, "Each page"
 
-**Output:** 50 single-page PDFs in a ZIP — ready to file or email individually
+<strong>Output:</strong> 50 single-page PDFs in a ZIP — ready to file or email individually
 
 ## Frequently asked questions
 
 <details>
-<summary>**Will my PDF be uploaded to your server?**</summary>
+<summary><strong>Will my PDF be uploaded to your server?</strong></summary>
 
-No. Splitting happens entirely in your browser via `pdf-lib`. Open DevTools → Network and you will see zero upload requests during the operation. Disconnect from the internet after the page loads — splitting still works.
-
-</details>
-
-<details>
-<summary>**Is there a file-size limit?**</summary>
-
-Practical limit is your browser memory. Files up to ~200 MB split comfortably on a desktop browser; mobile devices may struggle above ~50 MB.
+No. Splitting happens entirely in your browser via `pdf-lib`. Open DevTools → Network while you split and you will see that the PDF is not sent anywhere.
 
 </details>
 
 <details>
-<summary>**Will the split files be smaller than the original?**</summary>
+<summary><strong>Is there a file-size limit?</strong></summary>
 
-Each output contains only its assigned pages, so total combined size is roughly equal to the original (sometimes slightly smaller because shared resources are deduplicated). For per-page size reduction, run our PDF Compressor on the outputs.
-
-</details>
-
-<details>
-<summary>**Are form fields, bookmarks, and annotations preserved?**</summary>
-
-Form fields and annotations on extracted pages are preserved. Bookmarks pointing to pages outside the split range are removed; bookmarks within the range are kept and re-indexed.
+Yes, 100 MB per PDF. Very large files also need enough free memory in your browser, so a phone may struggle where a desktop copes.
 
 </details>
 
 <details>
-<summary>**Can I split a password-protected PDF?**</summary>
+<summary><strong>Will the split files be smaller than the original?</strong></summary>
 
-You must unlock it first using our PDF Unlock tool (you need to know the password). Splitting a still-encrypted PDF will fail with a clear error.
+Usually, because each output holds only its own pages. Added together they can come to more than the original, since fonts and images shared by several pages are copied into every file that needs them. To shrink them further, run Compress PDF on the outputs.
 
 </details>
 
 <details>
-<summary>**How are output files named?**</summary>
+<summary><strong>Are form fields, bookmarks, and annotations preserved?</strong></summary>
 
-By default: `\{originalName\}-part-1.pdf`, `\{originalName\}-part-2.pdf`, etc. Editable before download.
+Comments, links and other annotations on the pages are copied. Bookmarks are not. Form boxes are still drawn, but the new files no longer have a working form, so fill it in before you split.
+
+</details>
+
+<details>
+<summary><strong>Can I split a password-protected PDF?</strong></summary>
+
+You must unlock it first using our Unlock PDF tool (you need to know the password). A PDF that is still encrypted is refused with a message saying so.
+
+</details>
+
+<details>
+<summary><strong>How are output files named?</strong></summary>
+
+With the prefix from "Output file name prefix", then a number: `split-1.pdf`, `split-2.pdf`, and `split.zip` for the whole set. Change "split" to whatever suits before you download.
 
 </details>
 
 ## Tips
 
-- Use page-range mode (e.g. "1-5, 7, 10") for surgical extraction — easier than running Extract Pages multiple times.
-- Use "one PDF per page" for batches of single-page documents (receipts, invoices, exam papers).
-- Pair with PDF Compressor afterwards if you need each output as small as possible for email.
-- For repetitive splits (every quarter, every meeting), save your page-range pattern in a snippet — same input every time.
+- In range mode each comma starts a new file: "1-5, 7, 10" gives three PDFs. To get those pages in one PDF, use Extract PDF Pages.
+- Use "Each page" for batches of single-page documents (receipts, invoices, exam papers).
+- Pair with Compress PDF Advanced afterwards if you need each output as small as possible for email.
+- For a split you repeat every month, keep the range text in a note and paste it in; the tool does not remember it.
 
 ## Try it now
 
-Open Split PDF at **[https://ztools.zaions.com/split-pdf](https://ztools.zaions.com/split-pdf)** to use the tool.
+Open Split PDF at <strong>[https://ztools.zaions.com/split-pdf](https://ztools.zaions.com/split-pdf)</strong> to use the tool.
 
 [Open the tool ↗](https://ztools.zaions.com/split-pdf)
 
 ---
 
-*Last updated: 2026-05-05 · Author: The ZTools team · [Edit this page on GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/docs/tools/pdf/split-pdf.mdx)*
+<small>Last updated: 2026-12-27 · Author: The ZTools team · [Edit this page on GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/docs/tools/pdf/split-pdf.mdx)</small>

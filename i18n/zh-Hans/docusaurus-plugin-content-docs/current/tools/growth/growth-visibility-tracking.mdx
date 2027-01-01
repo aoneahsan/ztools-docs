@@ -1,0 +1,133 @@
+---
+id: growth-visibility-tracking
+title: "AI 可见度跟踪：统计像素请求"
+description: "在网站上添加跟踪像素，查看按爬虫自报的用户代理分组的请求数，也按天分组。这些计数只反映一部分情况。"
+sidebar_label: "AI 可见度跟踪"
+keywords:
+  - "AI crawler tracking pixel"
+  - "count pixel requests by reported crawler user-agent"
+  - "monitor AI bot crawl activity per day"
+  - "AI visibility tracking dashboard"
+last_update:
+  date: 2026-12-26
+  author: "ZTools 团队"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# AI 可见度跟踪
+
+登记一个网站，把它的像素网址加到你管理的页面上，就能查看到达的请求。ZTools 按天统计访问记录，并按每次请求的用户代理中自报的爬虫名称分组；没有已知 AI 名称的请求，包括访客的浏览器，都计入“其他”。这里不需要 AI 服务商密钥。能登记多少个网站，由你的方案决定。爬虫可能会跳过像素，用户代理也可以伪造。最近几天的表格不是完整的 AI 抓取次数，也没有经过核实。
+
+:::info Growth Suite
+“AI 可见度跟踪”属于 Growth Suite。登录后可查看当前额度，以及它需要的连接或服务商密钥。限额因方案而异；也提供有限额的免费版。
+:::
+
+<ToolCTA href="https://ztools.zaions.com/growth/visibility-tracking" toolName="AI 可见度跟踪" kind="paid" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"AI 可见度跟踪免费吗？要多少钱？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"免费版可以监测有限数量的网站。付费的 Growth 方案可能允许更多，请在 ZTools 中查看你当前的限额。目前的页面只显示最近若干天的表格，并不表示付费后保留时间更长。\"}},{\"@type\":\"Question\",\"name\":\"能记录 AI 爬虫对我网站的每一次访问吗？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"不能。它只统计到达像素网址的请求。有些爬虫不加载页面图片，没有放嵌入代码的页面也不在统计之内。请把表格看作像素收到请求的记录，而不是所有爬虫访问的代表性样本。\"}},{\"@type\":\"Question\",\"name\":\"这个工具需要 API 密钥或自备密钥吗？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"不需要服务商密钥。在 ZTools 中添加网站，再把它的像素网址放到想要统计的页面上。只有到达这个网址的请求才会出现在仪表盘中。\"}},{\"@type\":\"Question\",\"name\":\"看到 GPTBot 的访问记录，是不是说明 ChatGPT 会引用我？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"不是。像素收到一次请求，不能证明页面已被编入索引、用于训练或被 AI 引用。用户代理也不是经过验证的身份。\"}},{\"@type\":\"Question\",\"name\":\"它怎么知道请求来自哪个 AI 爬虫？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"函数匹配请求的用户代理中的文字，归入 GPT、Claude、Gemini 或 Perplexity，其他都计入“其他”。这段文字可以伪造。\"}},{\"@type\":\"Question\",\"name\":\"像素会拖慢网站或收集访客数据吗？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"像素请求会到达 ZTools 的服务器函数，由它读取请求信息来分类和计数。它只存储每一组每天的数量。有人打开页面时，他的浏览器也会加载像素，“其他”就会加一。添加之前，请先了解这个像素，并检查你网站自己的隐私说明。\"}},{\"@type\":\"Question\",\"name\":\"可以跟踪多个网站吗？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"可以，数量以方案中监测的网站限额为准。每个登记的网站都有自己的像素网址。添加新网站之前，请先查看当前限额。\"}}]}"}</script>
+</head>
+
+## 适用场景
+
+### 检查像素有没有收到请求
+
+把像素加到你管理的页面上，留意最近几天的表格。如果是零，可能是没有相应的请求到达像素。
+
+### 比较已登记的网站
+
+方案允许时，再登记一个网站，然后分别查看各个网站的请求数。工具无法证明请求究竟是哪个爬虫发出的。
+
+### 调查变化
+
+计数发生变化时，请检查页面标记、服务器日志和抓取设置。像素只是一个信号，不是诊断结论。
+
+## 工作原理
+
+1. <strong>登记网站</strong>：在“AI 可见度跟踪”页面，输入你管理的网站的名称和地址，点击“添加”，再复制它的嵌入代码。
+2. <strong>把代码加到页面上</strong>：嵌入代码是一个 1×1 的图片标签，带有该网站专属的像素网址。只有当这张图片被加载时，才会出现请求。
+3. <strong>接收请求</strong>：函数接收像素请求，并读取其自报的用户代理来分类。
+4. <strong>按自报的用户代理分组</strong>：函数把匹配的用户代理字符串归入 GPT、Claude、Gemini 或 Perplexity，其余一律计入“其他”。这个标签并不证实请求方的身份。
+5. <strong>查看最近的计数</strong>：点击“查看访问记录”，以表格查看最近 14 天的数据，以及每一组的总计。目前的页面没有导出功能，也不按页面细分。
+6. <strong>调查变化原因</strong>：让这些计数提醒你去查看服务器日志或抓取设置，它们不能证明页面已被编入索引或引用。
+
+## 示例
+
+<p><strong>输入：</strong> <bdi lang="en" dir="ltr" translate="no">{"A registered site whose pixel receives a request claiming GPTBot"}</bdi></p>
+
+<p><strong>输出：</strong> <bdi lang="en" dir="ltr" translate="no">{"The recent daily table adds one count to the GPT bucket if recording succeeds."}</bdi></p>
+
+---
+
+<p><strong>输入：</strong> <bdi lang="en" dir="ltr" translate="no">{"A page where no request reaches the pixel"}</bdi></p>
+
+<p><strong>输出：</strong> <bdi lang="en" dir="ltr" translate="no">{"No hit from that page is counted."}</bdi></p>
+
+## 常见问题
+
+<details>
+<summary><strong>AI 可见度跟踪免费吗？要多少钱？</strong></summary>
+
+免费版可以监测有限数量的网站。付费的 Growth 方案可能允许更多，请在 ZTools 中查看你当前的限额。目前的页面只显示最近若干天的表格，并不表示付费后保留时间更长。
+
+</details>
+
+<details>
+<summary><strong>能记录 AI 爬虫对我网站的每一次访问吗？</strong></summary>
+
+不能。它只统计到达像素网址的请求。有些爬虫不加载页面图片，没有放嵌入代码的页面也不在统计之内。请把表格看作像素收到请求的记录，而不是所有爬虫访问的代表性样本。
+
+</details>
+
+<details>
+<summary><strong>这个工具需要 API 密钥或自备密钥吗？</strong></summary>
+
+不需要服务商密钥。在 ZTools 中添加网站，再把它的像素网址放到想要统计的页面上。只有到达这个网址的请求才会出现在仪表盘中。
+
+</details>
+
+<details>
+<summary><strong>看到 GPTBot 的访问记录，是不是说明 ChatGPT 会引用我？</strong></summary>
+
+不是。像素收到一次请求，不能证明页面已被编入索引、用于训练或被 AI 引用。用户代理也不是经过验证的身份。
+
+</details>
+
+<details>
+<summary><strong>它怎么知道请求来自哪个 AI 爬虫？</strong></summary>
+
+函数匹配请求的用户代理中的文字，归入 GPT、Claude、Gemini 或 Perplexity，其他都计入“其他”。这段文字可以伪造。
+
+</details>
+
+<details>
+<summary><strong>像素会拖慢网站或收集访客数据吗？</strong></summary>
+
+像素请求会到达 ZTools 的服务器函数，由它读取请求信息来分类和计数。它只存储每一组每天的数量。有人打开页面时，他的浏览器也会加载像素，“其他”就会加一。添加之前，请先了解这个像素，并检查你网站自己的隐私说明。
+
+</details>
+
+<details>
+<summary><strong>可以跟踪多个网站吗？</strong></summary>
+
+可以，数量以方案中监测的网站限额为准。每个登记的网站都有自己的像素网址。添加新网站之前，请先查看当前限额。
+
+</details>
+
+## 技巧
+
+- 想让多个页面都带有像素，就把像素网址放进共用的页面模板。
+- 把统计到的请求与服务器访问日志对照，了解像素漏掉了什么。
+- 网站改动后计数有变化，先查看服务器日志，再判断是不是 robots.txt 或其他文件造成的。
+- 计数没有变化，可能有几种原因，请检查像素是否仍能加载。
+
+## 立即试用
+
+前往 <strong>[https://ztools.zaions.com/zh-Hans/growth/visibility-tracking](https://ztools.zaions.com/zh-Hans/growth/visibility-tracking)</strong> 打开“AI 可见度跟踪”。登录后可查看额度和设置要求。
+
+[打开工具 ↗](https://ztools.zaions.com/zh-Hans/growth/visibility-tracking)
+
+---
+
+<small>最近更新：2026-12-26 · 作者：ZTools 团队 · [在 GitHub 上编辑此页](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/zh-Hans/docusaurus-plugin-content-docs/current/tools/growth/growth-visibility-tracking.mdx)</small>

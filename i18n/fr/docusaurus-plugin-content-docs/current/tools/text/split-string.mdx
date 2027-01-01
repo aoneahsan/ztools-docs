@@ -1,0 +1,138 @@
+---
+id: split-string
+title: "Découper une chaîne : un texte en lignes, par séparateur"
+description: "Découpez une chaîne par virgule, barre verticale, regex ou longueur fixe, en lignes, liste numérotée, tableau JSON ou ligne CSV. Parties vides retirées."
+sidebar_label: "Découper une chaîne"
+keywords:
+  - "split string"
+  - "string splitter"
+  - "split by separator"
+  - "csv split tool"
+  - "text splitter"
+  - "split by delimiter"
+last_update:
+  date: 2026-12-27
+  author: "L’équipe ZTools"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# Découper une chaîne
+
+Découper une chaîne, c’est en faire une liste de morceaux, selon un séparateur (un ou plusieurs caractères, ou une regex), une longueur fixe ou caractère par caractère : l’inverse de Joindre des chaînes. On s’en sert pour retrouver la liste derrière une configuration séparée par des virgules, décomposer les paramètres d’une longue URL, séparer les destinataires d’un e-mail ou traiter des lignes de journal. L’outil Découper une chaîne de ZTools accepte des séparateurs littéraux (virgule, barre verticale, point-virgule, tabulation ou le vôtre), des séparateurs regex, des morceaux de longueur fixe et le découpage caractère par caractère. Il peut rogner chaque partie et retirer les vides, et donne des lignes, une liste numérotée, un tableau JSON ou une ligne CSV.
+
+<ToolCTA href="https://ztools.zaions.com/split-string" toolName="Découper une chaîne" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"Les séparateurs regex sont-ils acceptés ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Oui, avec la syntaxe des regex JavaScript. Utile pour découper sur des suites de blancs (\\\\s+), ou sur l’un des signes [,;|] avec [,;|].\"}},{\"@type\":\"Question\",\"name\":\"Comment garder le séparateur ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Prenez une regex avec un groupe capturant, comme ([,;]) : \\\"a,b;c\\\" donne a, \\\",\\\", b, \\\";\\\", c. Le split de JavaScript place ce que le groupe a trouvé entre les parties.\"}},{\"@type\":\"Question\",\"name\":\"Et les cellules CSV entre guillemets ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Un simple découpage sur la virgule se trompe avec des cellules comme \\\"a, b\\\", c, d (4 cellules au lieu de 3). Pour un CSV conforme à la RFC 4180, prenez un vrai analyseur CSV, pas un découpage sur la virgule.\"}},{\"@type\":\"Question\",\"name\":\"Puis-je obtenir un tableau JSON ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Oui, choisissez « Tableau JSON » sous Format de sortie. Le résultat a un élément entre guillemets par ligne, entre crochets, prêt à coller dans du code.\"}},{\"@type\":\"Question\",\"name\":\"Quelle différence avec sed ou awk ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"L’opération est la même ; ZTools tourne dans le navigateur, sans accès à un shell, et réunit sur une page le découpage par séparateur, par regex, par longueur fixe et par caractère.\"}},{\"@type\":\"Question\",\"name\":\"Que deviennent les parties vides ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Des séparateurs en début, en fin ou doublés (par exemple ,a,b,,c,) produisent des parties vides. Elles sont retirées par défaut ; désactivez « Retirer les parties vides » pour les garder, par exemple quand la position compte.\"}}]}"}</script>
+</head>
+
+## Cas d’utilisation
+
+### Lire une variable d’environnement ou une configuration
+
+Une variable comme `ALLOWED_ORIGINS=a.com,b.com,c.com` → une liste de noms d’hôtes, à relire ou à recopier dans un autre format.
+
+### Séparer les destinataires d’un e-mail
+
+Un long champ « À : » de 50 e-mails → une liste d’un par ligne, à relire ou à passer dans un outil de listes de diffusion. Le compteur de parties en donne le nombre.
+
+### Lire une cellule de CSV
+
+Une cellule CSV qui contient des tags, `red;green;blue` → découpée sur `;` en tags séparés, pour les normaliser.
+
+### Décomposer les paramètres d’une URL
+
+Découpez `?a=1&b=2&c=3` sur `&` pour voir chaque paramètre sur sa ligne : utile pour déboguer une longue URL de redirection.
+
+### Morceaux de longueur fixe
+
+Coupez une empreinte hexadécimale de 64 caractères en 16 groupes de 4 : deux personnes peuvent la comparer à l’œil ou se la lire au téléphone.
+
+## Comment ça marche
+
+1. <strong>Collez la chaîne</strong> : Sur une ou plusieurs lignes ; l’outil traite toute l’entrée comme une seule chaîne avant de découper.
+2. <strong>Choisissez le mode</strong> : Paramètres avancés, « Découper par » : Délimiteur (par défaut), Regex, Longueur fixe (tous les N caractères) ou Chaque caractère. Pour les blancs, prenez Regex, qui commence par `\\s+`.
+3. <strong>Indiquez le séparateur</strong> : Boutons pour virgule, point-virgule, barre verticale, espace, tabulation et saut de ligne, ou tapez votre propre texte. En mode Regex, tapez le motif sans barres obliques.
+4. <strong>Réglez le nettoyage et le format</strong> : « Rogner les parties » et « Retirer les parties vides » sont activés par défaut. Le format de sortie peut être Lignes, Numéroté, Tableau JSON ou Ligne CSV.
+5. <strong>Copiez ou téléchargez</strong> : Copiez le résultat ou téléchargez-le en .txt, .json ou .csv, selon le format.
+
+## Exemples
+
+<p><strong>Saisie :</strong> <bdi lang="en" dir="ltr" translate="no">{"\"alice@x.com, bob@x.com,carol@x.com\" — split by \",\""}</bdi></p>
+
+<p><strong>Résultat :</strong> <bdi lang="en" dir="ltr" translate="no">{"3 lines: alice@x.com, bob@x.com, carol@x.com. The space before \"bob\" is trimmed."}</bdi></p>
+
+---
+
+<p><strong>Saisie :</strong> <bdi lang="en" dir="ltr" translate="no">{"\"abcdefgh\" — split every 2 chars"}</bdi></p>
+
+<p><strong>Résultat :</strong> <bdi lang="en" dir="ltr" translate="no">{"4 lines: \"ab\", \"cd\", \"ef\", \"gh\"."}</bdi></p>
+
+---
+
+<p><strong>Saisie :</strong> <bdi lang="en" dir="ltr" translate="no">{"\"key1=v1&key2=v2&key3=v3\" — regex [&=]"}</bdi></p>
+
+<p><strong>Résultat :</strong> <bdi lang="en" dir="ltr" translate="no">{"6 lines: key1, v1, key2, v2, key3, v3. Splitting by \"&\" alone gives the 3 pairs."}</bdi></p>
+
+## Questions fréquentes
+
+<details>
+<summary><strong>Les séparateurs regex sont-ils acceptés ?</strong></summary>
+
+Oui, avec la syntaxe des regex JavaScript. Utile pour découper sur des suites de blancs (`\\s+`), ou sur l’un des signes [,;|] avec `[,;|]`.
+
+</details>
+
+<details>
+<summary><strong>Comment garder le séparateur ?</strong></summary>
+
+Prenez une regex avec un groupe capturant, comme `([,;])` : "a,b;c" donne a, ",", b, ";", c. Le split de JavaScript place ce que le groupe a trouvé entre les parties.
+
+</details>
+
+<details>
+<summary><strong>Et les cellules CSV entre guillemets ?</strong></summary>
+
+Un simple découpage sur la virgule se trompe avec des cellules comme `"a, b", c, d` (4 cellules au lieu de 3). Pour un CSV conforme à la RFC 4180, prenez un vrai analyseur CSV, pas un découpage sur la virgule.
+
+</details>
+
+<details>
+<summary><strong>Puis-je obtenir un tableau JSON ?</strong></summary>
+
+Oui, choisissez « Tableau JSON » sous Format de sortie. Le résultat a un élément entre guillemets par ligne, entre crochets, prêt à coller dans du code.
+
+</details>
+
+<details>
+<summary><strong>Quelle différence avec sed ou awk ?</strong></summary>
+
+L’opération est la même ; ZTools tourne dans le navigateur, sans accès à un shell, et réunit sur une page le découpage par séparateur, par regex, par longueur fixe et par caractère.
+
+</details>
+
+<details>
+<summary><strong>Que deviennent les parties vides ?</strong></summary>
+
+Des séparateurs en début, en fin ou doublés (par exemple `,a,b,,c,`) produisent des parties vides. Elles sont retirées par défaut ; désactivez « Retirer les parties vides » pour les garder, par exemple quand la position compte.
+
+</details>
+
+## Astuces
+
+- Laissez « Rogner les parties » et « Retirer les parties vides » activés pour un texte tapé à la main : ils enlèvent la plupart des espaces et des virgules perdues.
+- Pour du CSV, prenez un vrai analyseur (Papa Parse, ou le Convertisseur CSV en JSON) ; découper sur la virgule n’est pas sûr avec des cellules entre guillemets.
+- Avec une regex, regardez le nombre de parties et les premières lignes avant de copier ; un motif qui en prend trop donne quand même une liste d’aspect propre.
+- Ajoutez Joindre des chaînes pour faire l’aller-retour (découper → modifier → joindre).
+- Les découpages par longueur fixe et par caractère gardent chaque caractère, espaces compris ; « Rogner les parties » et « Retirer les parties vides » n’y servent donc pas.
+
+## Essayer maintenant
+
+Ouvrez Découper une chaîne sur <strong>[https://ztools.zaions.com/fr/split-string](https://ztools.zaions.com/fr/split-string)</strong> pour utiliser l’outil.
+
+[Ouvrir l’outil ↗](https://ztools.zaions.com/fr/split-string)
+
+---
+
+<small>Dernière mise à jour : 2026-12-27 · Auteur : L’équipe ZTools · [Modifier cette page sur GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/fr/docusaurus-plugin-content-docs/current/tools/text/split-string.mdx)</small>

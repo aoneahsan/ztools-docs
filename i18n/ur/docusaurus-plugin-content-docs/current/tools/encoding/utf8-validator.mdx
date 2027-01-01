@@ -1,0 +1,117 @@
+---
+id: utf8-validator
+title: "‏UTF-8 کی جانچ — انکوڈنگ دیکھیں، مفت آن لائن"
+description: "متن، hex یا ایسکیپ کی ہوئی بائٹس کی UTF-8 انکوڈنگ جانچیں۔ غلط سلسلے اور BOM پکڑیں، اور ٹھیک وہ بائٹ دیکھیں جس نے اسے توڑا، وجہ کے ساتھ۔"
+sidebar_label: "UTF-8 کی جانچ"
+keywords:
+  - "utf-8 validator online"
+  - "check utf8 encoding"
+  - "detect mojibake"
+  - "utf8 byte validator"
+  - "utf-8 bom check"
+last_update:
+  date: 2026-12-26
+  author: "‏ZTools کی ٹیم"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# UTF-8 کی جانچ
+
+آج کے ویب پر متن کی سب سے عام انکوڈنگ UTF-8 ہے: ASCII کے ساتھ چلتی ہے، یونیکوڈ کا ہر حرف لکھتی ہے، اور ہر کوڈ پوائنٹ پر 1 سے 4 بائٹ لیتی ہے۔ بائٹس غلط انکوڈنگ سے پڑھی جائیں تو حروف بگڑ جاتے ہیں (mojibake)، اور غلط UTF-8 پر سخت پارسر (Python، ‏Rust، ‏JSON کے پارسر) سیدھا رک جاتے ہیں۔ ZTools کا ”UTF-8 کی جانچ“ متن، hex بائٹس یا ⁦\\xC3\\xA9⁩ جیسی ایسکیپ کی ہوئی بائٹس میں UTF-8 کی ترتیب جانچتا ہے، پہلی غلط بائٹ اور اس کی وجہ بتاتا ہے، اور BOM بھی پکڑتا ہے۔
+
+<ToolCTA href="https://ztools.zaions.com/utf8-validator" toolName="UTF-8 کی جانچ" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"‏mojibake کیا ہے؟\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"وہ بگڑا ہوا متن جو انکوڈ اور ڈیکوڈ میں فرق سے بنتا ہے۔ ⁦\\\"é\\\"⁩ کی دو UTF-8 بائٹس Latin-1 سمجھ کر پڑھی جائیں تو ⁦\\\"Ã©\\\"⁩ نظر آتا ہے۔ بائٹس دیکھ کر سمجھ آ جاتا ہے کہ کیا ہوا۔\"}},{\"@type\":\"Question\",\"name\":\"‏BOM رکھوں یا نہیں؟\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"‏UTF-8 میں BOM ضروری نہیں، اور آج کے زیادہ تر پارسر اسے سنبھال لیتے ہیں۔ کچھ نہیں: Python اسے CSV کے پہلے کالم کے نام میں رہنے دیتا ہے، جب تک آپ فائل utf-8-sig میں نہ کھولیں۔ شک ہو تو ہٹا دیں۔\"}},{\"@type\":\"Question\",\"name\":\"ضرورت سے لمبی انکوڈنگ؟\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"حرف کو ضرورت سے زیادہ بائٹس میں لکھنا، جیسے ⁦\\\"/\\\"⁩ (0x2F) کو C0 AF۔ کچھ پرانے ڈیکوڈر اسے مان لیتے تھے، جس سے حملہ آور راستے کی جانچ سے بچ نکلتے تھے۔ معیار میں یہ منع ہے، اور یہ ٹول اسے پکڑ لیتا ہے۔\"}},{\"@type\":\"Question\",\"name\":\"رازداری؟\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"سب کچھ براؤزر میں ہوتا ہے۔\"}}]}"}</script>
+</head>
+
+## استعمال کے مواقع
+
+### جمع کیے ہوئے متن میں بگڑے حروف کا سراغ
+
+متن میں ⁦"é"⁩ کی جگہ ⁦"Ã©"⁩ آ رہا ہے۔ پیسٹ کریں، بائٹس C3 83 C2 A9 نظر آئیں گی: UTF-8 درست ہے مگر دو بار انکوڈ ہوا، کیونکہ اکیلے é کی بائٹس C3 A9 ہیں۔
+
+### ناکام امپورٹ کی بائٹس دیکھنا
+
+امپورٹ کسی خراب حرف پر رک جاتا ہے۔ hex ویور سے اس کے آس پاس کی بائٹس کاپی کریں، Hex چنیں، اور دیکھیں کون سی بائٹ اصول توڑتی ہے۔
+
+### ‏BOM (Byte Order Mark) دیکھنا
+
+کچھ ٹول UTF-8 کا BOM ⁦(0xEF 0xBB 0xBF)⁩ لگا دیتے ہیں۔ زیادہ تر پارسر سنبھال لیتے ہیں؛ کچھ اٹک جاتے ہیں۔ جانچ بتا دیتی ہے کہ وہ موجود ہے یا نہیں۔
+
+### دیکھنا کہ بائٹس متن ہیں یا نہیں
+
+بے ترتیب بائنری شاذ ہی درست UTF-8 نکلتی ہے۔ اس کا ایک ٹکڑا hex میں پیسٹ کریں: شروع ہی میں غلطی آئے تو غالباً وہ UTF-8 متن نہیں۔
+
+## یہ کیسے کام کرتا ہے
+
+1. ‏<strong>متن یا بائٹس لکھیں</strong> — شروع میں متن چنا ہوتا ہے۔ بائٹس کے لیے ”مزید سیٹنگز“ میں ”ان پٹ کو یوں سمجھیں“ کے نیچے Hex یا ⁦\\xNN⁩ چنیں، یا کسی مثال پر کلک کریں۔
+2. ‏<strong>جانچ ہوتی ہے</strong> — بائٹس ایک ایک کر کے پڑھی جاتی ہیں۔ UTF-8 کے اصول: ASCII ⁦(0xxxxxxx)⁩، ‏2 بائٹ ⁦(110xxxxx 10xxxxxx)⁩، ‏3 بائٹ، 4 بائٹ۔ ہر اگلی بائٹ 10 سے شروع ہوتی ہے۔
+3. ‏<strong>خرابیاں پکڑی جاتی ہیں</strong> — غلط پہلی بائٹ، غائب یا غلط اگلی بائٹ، ضرورت سے لمبی انکوڈنگ، surrogate، اور ⁦U+10FFFF⁩ سے اوپر کی قدریں۔
+4. ‏<strong>نتیجہ</strong> — درست ہو تو: بائٹس اور کوڈ پوائنٹس کی تعداد، ساتھ پہلے 48 حروف اپنی بائٹس کے ساتھ۔ غلط ہو تو: بائٹ کی جگہ اور وجہ۔ ”رپورٹ کاپی کریں“ متن میں خلاصہ دیتا ہے۔
+
+## مثالیں
+
+<p><strong>ان پٹ:</strong> <bdi lang="en" dir="ltr" translate="no">{"Hex \"C3 A9\" (é in UTF-8)"}</bdi></p>
+
+<p><strong>نتیجہ:</strong> <bdi lang="en" dir="ltr" translate="no">{"Valid. 2 bytes, 1 code point: \"é\" (U+00E9)."}</bdi></p>
+
+---
+
+<p><strong>ان پٹ:</strong> <bdi lang="en" dir="ltr" translate="no">{"Hex \"E9\" (é in Latin-1)"}</bdi></p>
+
+<p><strong>نتیجہ:</strong> <bdi lang="en" dir="ltr" translate="no">{"Invalid UTF-8: E9 starts a 3-byte sequence, and the input ends before the other two bytes. A lone E9 often means Latin-1 / Windows-1252."}</bdi></p>
+
+---
+
+<p><strong>ان پٹ:</strong> <bdi lang="en" dir="ltr" translate="no">{"Hex \"EF BB BF E2 9C 93\""}</bdi></p>
+
+<p><strong>نتیجہ:</strong> <bdi lang="en" dir="ltr" translate="no">{"Valid UTF-8 with BOM (EF BB BF) prefix. The breakdown shows the BOM, then \"✓\"."}</bdi></p>
+
+## اکثر پوچھے جانے والے سوالات
+
+<details>
+<summary><strong>‏mojibake کیا ہے؟</strong></summary>
+
+وہ بگڑا ہوا متن جو انکوڈ اور ڈیکوڈ میں فرق سے بنتا ہے۔ ⁦"é"⁩ کی دو UTF-8 بائٹس Latin-1 سمجھ کر پڑھی جائیں تو ⁦"Ã©"⁩ نظر آتا ہے۔ بائٹس دیکھ کر سمجھ آ جاتا ہے کہ کیا ہوا۔
+
+</details>
+
+<details>
+<summary><strong>‏BOM رکھوں یا نہیں؟</strong></summary>
+
+‏UTF-8 میں BOM ضروری نہیں، اور آج کے زیادہ تر پارسر اسے سنبھال لیتے ہیں۔ کچھ نہیں: Python اسے CSV کے پہلے کالم کے نام میں رہنے دیتا ہے، جب تک آپ فائل utf-8-sig میں نہ کھولیں۔ شک ہو تو ہٹا دیں۔
+
+</details>
+
+<details>
+<summary><strong>ضرورت سے لمبی انکوڈنگ؟</strong></summary>
+
+حرف کو ضرورت سے زیادہ بائٹس میں لکھنا، جیسے ⁦"/"⁩ (0x2F) کو C0 AF۔ کچھ پرانے ڈیکوڈر اسے مان لیتے تھے، جس سے حملہ آور راستے کی جانچ سے بچ نکلتے تھے۔ معیار میں یہ منع ہے، اور یہ ٹول اسے پکڑ لیتا ہے۔
+
+</details>
+
+<details>
+<summary><strong>رازداری؟</strong></summary>
+
+سب کچھ براؤزر میں ہوتا ہے۔
+
+</details>
+
+## مشورے
+
+- بگڑے ہوئے حروف کا سلسلہ عموماً یہ ہوتا ہے: اصل انکوڈنگ ← غلطی سے X سمجھ کر ڈیکوڈ ← دوبارہ Y میں انکوڈ۔ بائٹس کو درست حرف کی بائٹس سے ملائیں، پتا چل جائے گا کون سا قدم غلط ہوا۔
+- ‏UTF-8 فائلیں جوڑتے وقت BOM ہمیشہ ہٹائیں۔ فائل کے بیچ میں آیا BOM وہاں نظر نہ آنے والا حرف بن کر رہ جاتا ہے۔
+- صارفین کی اپ لوڈ کی فائلیں کام شروع کرنے سے پہلے جانچیں۔ غلط UTF-8 دروازے ہی پر رد کریں، اندر پہنچ کر نہیں۔
+- آنے جانے میں کچھ نہ بگڑے، اس کے لیے سخت UTF-8 ڈیکوڈر لیں (نہ ضرورت سے لمبی شکلیں، نہ surrogate)، جیسا RFC 3629 کہتا ہے۔
+
+## ابھی آزمائیں
+
+ٹول استعمال کرنے کے لیے <strong>[https://ztools.zaions.com/ur/utf8-validator](https://ztools.zaions.com/ur/utf8-validator)</strong> پر UTF-8 کی جانچ کھولیں۔
+
+[ٹول کھولیں ↗](https://ztools.zaions.com/ur/utf8-validator)
+
+---
+
+<small>آخری اپ ڈیٹ: 2026-12-26 · تحریر: ‏ZTools کی ٹیم · [اس صفحے میں GitHub پر ترمیم کریں](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/ur/docusaurus-plugin-content-docs/current/tools/encoding/utf8-validator.mdx)</small>

@@ -1,0 +1,135 @@
+---
+id: csv-json
+title: "CSV→JSON 変換 — JSON→CSV にも対応"
+description: "CSV から JSON、JSON から CSV への変換をブラウザー内で行います。区切り文字を自動で検出し、引用符付きのフィールドに対応、入れ子のオブジェクトは列に展開。アップロードはありません。"
+sidebar_label: "CSV→JSON 変換"
+keywords:
+  - "csv to json"
+  - "json to csv"
+  - "csv json converter"
+  - "convert csv to json online"
+  - "json to csv online"
+  - "csv parser"
+  - "rfc 4180 csv"
+  - "free csv json tool"
+last_update:
+  date: 2026-12-26
+  author: "ZTools チーム"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# CSV→JSON 変換
+
+CSV から JSON への変換では、カンマ区切りの表を解析し、オブジェクトの JSON 配列にします（1 行が 1 オブジェクトで、見出しがキーになります）。逆の変換では、JSON 配列を平らな CSV ファイルに戻します。ZTools の CSV ↔ JSON ツールは、区切り文字の自動検出（カンマ、セミコロン、タブ、縦棒）、RFC 4180 に沿ったカンマや改行を含む引用符付きのフィールド、見出し行のあるファイルとないファイルに対応します。すべてブラウザー内で動作し、何もアップロードされません。方向を選んでデータを貼り付けると、入力に合わせてもう一方の形式が表示されます。
+
+<ToolCTA href="https://ztools.zaions.com/csv-json" toolName="CSV→JSON 変換" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"カンマを含む引用符付きのフィールドに対応していますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"はい。パーサーは RFC 4180 に準拠しているので、\\\"Smith, John\\\" のようなフィールドは、カンマを含む 1 つの値として扱います。中の引用符は、規格どおり 2 つ重ねて（\\\"\\\"）エスケープします。\"}},{\"@type\":\"Question\",\"name\":\"CSV の区切りがカンマではなくセミコロンの場合は？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"区切り文字をセミコロンにするか、自動検出のままにしてください。最初の数行を比べて、合う区切り文字を選びます。タブ区切り（TSV）と縦棒区切りにも対応しています。\"}},{\"@type\":\"Question\",\"name\":\"大きなファイルも扱えますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"決まった上限はありませんが、テキストを貼り付け、入力のたびに変換するしくみなので、何 MB もあるファイルでは動きが重くなります。そうしたファイルには、スクリプトで Papa Parse などのライブラリを使ってください。\"}},{\"@type\":\"Question\",\"name\":\"入れ子の JSON オブジェクトは、CSV でどう展開されますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"入れ子のオブジェクトは、ドットでつないだキー（address.city など）で展開します。配列は、項目をカンマで区切って 1 つのセルに入れます。「入れ子のオブジェクトを展開」をオフにすると、入れ子の値は短い JSON のままセルに入ります。\"}},{\"@type\":\"Question\",\"name\":\"データの型は残りますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"CSV には文字しか入らないので、JSON → CSV では型が失われます。逆方向では、標準で \\\"32\\\" を数値に、\\\"true\\\" を真偽値に変えます。郵便番号、電話番号、長い ID があるときは「数値と真偽値を検出」をオフにしてください。そうしないと、先頭の 0 が消えます。\"}},{\"@type\":\"Question\",\"name\":\"データはどこかにアップロードされますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"いいえ。変換はすべてブラウザー内で行います。貼り付けながら DevTools → Network を開くと、データが送信されていないことを確かめられます。\"}}]}"}</script>
+</head>
+
+## 使いどころ
+
+### 表計算のデータを JavaScript アプリに取り込む
+
+Google スプレッドシートや Excel のファイルを CSV で書き出し、ここに貼り付けて JSON に変換し、結果を `.json` のデータファイルやメモリ上のモックデータにそのままコピーします。一度きりの取り込みなら、ビルドに Papa Parse や csv-parser を組み込む手間が省けます。
+
+### API レスポンスを表計算ソフトに書き出す
+
+多くの API は、オブジェクトの JSON 配列（ユーザー、注文、ログ）を返します。JSON → CSV を選んで JSON を貼り付けると、見出し行と、オブジェクトごとに 1 行のデータができます。Excel、Google スプレッドシート、Numbers でそのまま開けます。
+
+### データベースに取り込む前に、形の崩れた CSV を直す
+
+古いシステムの CSV には、余分な引用符や、フィールドの数が多すぎたり少なすぎたりする行がよくあります。CSV を貼り付けると、問題のある最初の数行が行番号で示されます。そこを直して「入れ替え」を押すと、すべてのフィールドを同じ形で引用符で囲み、エスケープした CSV に戻せます。
+
+### 単体テスト用のデータを作る
+
+テストデータは CSV で管理し（どの表計算ソフトでも編集しやすい）、テストの準備の段階で JSON に変換します。開発者ではない人（QA やプロダクトマネージャー）にも読みやすく、テストランナーでもそのまま使えます。
+
+## 仕組み
+
+1. <strong>入力欄に CSV か JSON を貼り付ける</strong>：テキストそのものを貼り付けます。ファイルのアップロードはありません。「サンプルを読み込む」で例が入ります。
+2. <strong>変換の方向を選ぶ</strong>：最初は CSV → JSON です。上で逆の方向を選ぶか、「入れ替え」を押すと、向きが逆になり、出力が新しい入力に移ります。
+3. <strong>必要ならオプションを設定する</strong>：区切り文字（自動、カンマ、セミコロン、タブ、縦棒）、最初の行が見出しかどうか、数値と true/false を本来の値にするか文字のまま残すかを選びます。CSV の出力では、入れ子のオブジェクトを展開することも、すべてのフィールドを引用符で囲むこともできます。
+4. <strong>出力を確認する</strong>：出力は右側に表示され、「プレビュー」では最初の 5 行が表で見られます。CSV の出力は RFC 4180 の引用符の規則に従います。JSON の出力は、オフにしない限り整形されます。
+5. <strong>コピーまたはダウンロード</strong>：1 クリックでコピーするか、`converted.csv` または `converted.json` としてダウンロードします。入力は左側に残るので、設定を変えて何度でも変換できます。
+
+## 例
+
+<strong>入力：</strong>
+
+<pre className="typedSample" lang="en" dir="ltr" translate="no">{"name,age,city\nAhsan,32,Lahore\nFatima,28,Karachi"}</pre>
+
+<strong>出力：</strong>
+
+<pre className="typedSample" lang="en" dir="ltr" translate="no">{"[\n  {\n    \"name\": \"Ahsan\",\n    \"age\": 32,\n    \"city\": \"Lahore\"\n  },\n  {\n    \"name\": \"Fatima\",\n    \"age\": 28,\n    \"city\": \"Karachi\"\n  }\n]"}</pre>
+
+---
+
+<p><strong>入力：</strong> <bdi lang="en" dir="ltr" translate="no">{"[{\"id\":1,\"label\":\"alpha,beta\"},{\"id\":2,\"label\":\"gamma\"}]"}</bdi></p>
+
+<strong>出力：</strong>
+
+<pre className="typedSample" lang="en" dir="ltr" translate="no">{"id,label\n1,\"alpha,beta\"\n2,gamma"}</pre>
+
+## よくある質問
+
+<details>
+<summary><strong>カンマを含む引用符付きのフィールドに対応していますか？</strong></summary>
+
+はい。パーサーは RFC 4180 に準拠しているので、`"Smith, John"` のようなフィールドは、カンマを含む 1 つの値として扱います。中の引用符は、規格どおり 2 つ重ねて（`""`）エスケープします。
+
+</details>
+
+<details>
+<summary><strong>CSV の区切りがカンマではなくセミコロンの場合は？</strong></summary>
+
+区切り文字をセミコロンにするか、自動検出のままにしてください。最初の数行を比べて、合う区切り文字を選びます。タブ区切り（TSV）と縦棒区切りにも対応しています。
+
+</details>
+
+<details>
+<summary><strong>大きなファイルも扱えますか？</strong></summary>
+
+決まった上限はありませんが、テキストを貼り付け、入力のたびに変換するしくみなので、何 MB もあるファイルでは動きが重くなります。そうしたファイルには、スクリプトで Papa Parse などのライブラリを使ってください。
+
+</details>
+
+<details>
+<summary><strong>入れ子の JSON オブジェクトは、CSV でどう展開されますか？</strong></summary>
+
+入れ子のオブジェクトは、ドットでつないだキー（`address.city` など）で展開します。配列は、項目をカンマで区切って 1 つのセルに入れます。「入れ子のオブジェクトを展開」をオフにすると、入れ子の値は短い JSON のままセルに入ります。
+
+</details>
+
+<details>
+<summary><strong>データの型は残りますか？</strong></summary>
+
+CSV には文字しか入らないので、JSON → CSV では型が失われます。逆方向では、標準で "32" を数値に、"true" を真偽値に変えます。郵便番号、電話番号、長い ID があるときは「数値と真偽値を検出」をオフにしてください。そうしないと、先頭の 0 が消えます。
+
+</details>
+
+<details>
+<summary><strong>データはどこかにアップロードされますか？</strong></summary>
+
+いいえ。変換はすべてブラウザー内で行います。貼り付けながら DevTools → Network を開くと、データが送信されていないことを確かめられます。
+
+</details>
+
+## ヒント
+
+- 「プレビュー」を開いて最初の 5 行を見て、見出しが正しく認識されたか確かめましょう。
+- 郵便番号、電話番号、長い ID を含むデータを変換する前に、「数値と真偽値を検出」をオフにしてください。
+- CSV → JSON → CSV と往復すると、少し違いが出ます。見出しの前後の空白は削られ、引用符は書き直され、空行はなくなります。値を文字のままにしない限り、"007" は 7 になります。
+- 本番の ETL パイプラインには、Papa Parse（CSV）か fast-csv（Node）を使ってください。このツールは、その場限りの変換向けです。
+
+## 今すぐ試す
+
+<strong>[https://ztools.zaions.com/ja/csv-json](https://ztools.zaions.com/ja/csv-json)</strong>でCSV→JSON 変換を開いて使います。
+
+[ツールを開く ↗](https://ztools.zaions.com/ja/csv-json)
+
+---
+
+<small>最終更新：2026-12-26 · 執筆：ZTools チーム · [このページを GitHub で編集](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/ja/docusaurus-plugin-content-docs/current/tools/conversion/csv-json.mdx)</small>

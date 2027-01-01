@@ -1,0 +1,137 @@
+---
+id: sql-encoder
+title: "‏SQL اسٹرنگ ایسکیپ کرنا: کوئری میں رہ گیا کوٹیشن ڈھونڈیں"
+description: "‏MySQL، ‏PostgreSQL یا SQLite کی SQL اسٹرنگ میں ایسکیپ نہ کیا ہوا کوٹیشن ڈھونڈیں۔ کوئری پیسٹ کریں: اسٹرنگ بند نہ ہو تو تنبیہ آتی ہے، اور ترتیب سے جگہ نظر آ جاتی ہے۔"
+sidebar_label: "SQL ایسکیپ چیکر"
+keywords:
+  - "sql escape"
+  - "sql unescaped quote"
+  - "sql unclosed string"
+  - "mysql escape"
+  - "postgresql escape"
+  - "sql literal escape"
+  - "sql query check"
+last_update:
+  date: 2026-12-27
+  author: "‏ZTools کی ٹیم"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# SQL ایسکیپ چیکر
+
+‏SQL اسٹرنگ ایسکیپ کرنے کا مطلب ہے کہ اس کے اندر کا کوٹیشن ایسے لکھا جائے کہ ڈیٹا بیس اسے اسٹرنگ کا آخر نہ سمجھے: ہر عام ڈیٹا بیس میں دو بار (`''`)، یا MySQL میں backslash کے ساتھ (`\\'`)۔ یہ صفحہ ZTools کا ”SQL فارمیٹر“ ہے۔ یہ آپ کی جگہ قدریں ایسکیپ نہیں کرتا، مگر کوٹیشن ویسے پڑھتا ہے جیسے چنا ہوا ڈیٹا بیس پڑھتا ہے، اسٹرنگ بند نہ ہو تو خبردار کرتا ہے، اور کوئری ایسے ترتیب دیتا ہے کہ ٹوٹی ہوئی جگہ سامنے آ جائے۔ **جو قدریں صارفین سے آئیں ان کے لیے ہمیشہ پیرامیٹر والی کوئری استعمال کریں: bind parameters کے ساتھ prepared statements ہی SQL injection کے خلاف پہلا دفاع ہیں۔**
+
+<ToolCTA href="https://ztools.zaions.com/sql-formatter" toolName="SQL ایسکیپ چیکر" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"کیا یہ صفحہ میری جگہ قدر ایسکیپ کرتا ہے؟\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"نہیں۔ یہ آپ کے پاس موجود کوئری جانچتا اور سنوارتا ہے۔ ایک بار کے اسکرپٹ کے لیے اپنے ایڈیٹر میں قدر کے ہر ⁦'⁩ کو ⁦''⁩ سے بدل دیں۔ پروڈکشن کے کوڈ میں پیرامیٹر والی کوئری لازمی ہے (bind parameters کے ساتھ prepared statements)؛ ہاتھ سے ایسکیپ کرنا آج نہیں تو کل SQL injection تک لے جاتا ہے۔\"}},{\"@type\":\"Question\",\"name\":\"ہر ڈیٹا بیس میں ایسکیپ کا طریقہ الگ کیوں ہے؟\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"معیاری SQL کوٹیشن دو بار لکھتا ہے ('')، اور PostgreSQL، ‏SQLite، ‏SQL Server اور Oracle یہی مانتے ہیں۔ MySQL یہ بھی مانتا ہے اور C کی طرح backslash والے ایسکیپ بھی، اس لیے MySQL کی اسٹرنگ میں backslash کو بھی دو بار لکھنا پڑتا ہے۔\"}},{\"@type\":\"Question\",\"name\":\"کیا NUL بائٹ سنبھالے جاتے ہیں؟\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"یہ انہیں نہیں ڈھونڈتا۔ PostgreSQL متن میں NUL بائٹ کی اجازت نہیں دیتا؛ MySQL اسے \\\\0 لکھتا ہے۔\"}},{\"@type\":\"Question\",\"name\":\"یونیکوڈ / ایموجی کا کیا؟\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"آج کے زیادہ تر ڈیٹا بیس یونیکوڈ کو سیدھا UTF-8 میں رکھتے ہیں۔ انہیں ویسے ہی رہنے دیں؛ ایسکیپ کی ضرورت نہیں، اور فارمیٹر انہیں نہیں چھیڑتا۔\"}},{\"@type\":\"Question\",\"name\":\"پیرامیٹر والی کوئری کیسے بناؤں؟\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"اس ٹول سے باہر — آپ کی زبان کا ڈیٹا بیس ڈرائیور bind parameter کی سہولت دیتا ہے (مثلاً ? کی جگہیں اور قدروں کی فہرست)۔ فارمیٹر ?، ‏$1، ‏:name اور @var جیسی جگہیں پہچانتا ہے اور انہیں نہیں چھیڑتا۔\"}},{\"@type\":\"Question\",\"name\":\"کیا stored procedure کی قدریں الگ ہوتی ہیں؟\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"ان پر بھی اسٹرنگ کے وہی اصول ہیں۔ جہاں چلیں وہاں bind parameters ہی بہتر ہیں۔\"}}]}"}</script>
+</head>
+
+## استعمال کے مواقع
+
+### ایک بار کی ڈیٹا منتقلی
+
+ایک بار CSV کو SQL میں بدلنا ہے۔ فائل لوڈ کرنے سے پہلے چند INSERT کمانڈز یہاں پیسٹ کریں؛ ⁦O'Reilly⁩ جیسا نام ایک کوٹیشن کے ساتھ ہو تو تنبیہ آ جاتی ہے۔
+
+### ہاتھ سے لکھی کوئری سے خرابی ڈھونڈنا
+
+ایسے ان پٹ سے مسئلہ دہرانا ہے جس میں اپاسٹروف یا backslash ہیں۔ کوٹیشن دو بار لکھیں، کوئری پیسٹ کریں، اور چلانے سے پہلے دیکھ لیں کہ کوئی تنبیہ نہیں آتی۔
+
+### ابتدائی ڈیٹا کے اسکرپٹ بنانا
+
+ٹیسٹ ڈیٹا میں کئی زبانیں ہیں (اپاسٹروف، لہجے والے حروف، گول کوٹیشن)۔ لہجے والے حروف اور گول کوٹیشن ایسکیپ نہیں کرنے پڑتے؛ صرف سیدھا ⁦'⁩ کرنا پڑتا ہے۔ فارمیٹر اسٹرنگ کے اندر کا متن کبھی نہیں بدلتا۔
+
+### رپورٹ کے ٹول جو SQL بناتے ہیں
+
+رپورٹ اپنی کوئریاں کوڈ میں بناتی ہے اور ایک ناکام ہو جاتی ہے۔ لاگ سے کاپی کریں، یہاں پیسٹ کریں، اور دیکھیں کہ کوئی اسٹرنگ کہاں وقت سے پہلے ختم ہو رہی ہے۔
+
+## یہ کیسے کام کرتا ہے
+
+1. ‏<strong>ڈیٹا بیس چنیں</strong> — معیاری SQL، ‏MySQL، ‏PostgreSQL، ‏SQLite، ‏MS SQL Server یا Oracle۔ MySQL میں backslash ایسکیپ کا نشان ہے؛ PostgreSQL میں صرف ان اسٹرنگز میں جو ⁦E'…'⁩ لکھی ہوں۔
+2. ‏<strong>کوئری پیسٹ کریں</strong> — پوری کمانڈ، اسٹرنگز پہلے سے کوٹیشن میں۔ لکھتے لکھتے نتیجہ آتا ہے۔
+3. ‏<strong>تنبیہ دیکھیں</strong> — اسٹرنگ بند نہ ہونے کی تنبیہ کا مطلب ہے کہ کوٹیشن کی تعداد پوری نہیں بیٹھتی۔ قوسیں برابر نہ ہوں تب بھی ٹول خبردار کرتا ہے۔
+4. ‏<strong>کوٹیشن دو بار لکھیں</strong> — جو `'` متن کا حصہ ہو اس کی جگہ `''` لکھیں۔ اسٹرنگ صحیح جگہ بند ہوتے ہی تنبیہ چلی جاتی ہے۔
+5. ‏<strong>کاپی یا ڈاؤن لوڈ کریں</strong> — سنواری ہوئی یا مختصر کوئری ساتھ لے جائیں۔ صارف کے لکھے متن سے پروڈکشن کا SQL کبھی نہ بنائیں۔
+
+## مثالیں
+
+<p><strong>ان پٹ:</strong> <bdi lang="en" dir="ltr" translate="no">{"INSERT INTO authors (name) VALUES ('O'Reilly');"}</bdi></p>
+
+<p><strong>نتیجہ:</strong> <bdi lang="en" dir="ltr" translate="no">{"Warning: an unclosed string literal. The string ends after O, and the last quote opens a new one."}</bdi></p>
+
+---
+
+<p><strong>ان پٹ:</strong> <bdi lang="en" dir="ltr" translate="no">{"SELECT * FROM authors WHERE name = 'O''Reilly'"}</bdi></p>
+
+<strong>نتیجہ:</strong>
+
+<pre className="typedSample" lang="en" dir="ltr" translate="no">{"SELECT *\nFROM\n  authors\nWHERE\n  name = 'O''Reilly'"}</pre>
+
+---
+
+<p><strong>ان پٹ:</strong> <bdi lang="en" dir="ltr" translate="no">{"SELECT * FROM t WHERE name = 'It\\'s'"}</bdi></p>
+
+<p><strong>نتیجہ:</strong> <bdi lang="en" dir="ltr" translate="no">{"No warning with MySQL. With PostgreSQL the string counts as unclosed, because a backslash is an ordinary character there."}</bdi></p>
+
+## اکثر پوچھے جانے والے سوالات
+
+<details>
+<summary><strong>کیا یہ صفحہ میری جگہ قدر ایسکیپ کرتا ہے؟</strong></summary>
+
+نہیں۔ یہ آپ کے پاس موجود کوئری جانچتا اور سنوارتا ہے۔ ایک بار کے اسکرپٹ کے لیے اپنے ایڈیٹر میں قدر کے ہر ⁦'⁩ کو ⁦''⁩ سے بدل دیں۔ پروڈکشن کے کوڈ میں پیرامیٹر والی کوئری لازمی ہے (bind parameters کے ساتھ prepared statements)؛ ہاتھ سے ایسکیپ کرنا آج نہیں تو کل SQL injection تک لے جاتا ہے۔
+
+</details>
+
+<details>
+<summary><strong>ہر ڈیٹا بیس میں ایسکیپ کا طریقہ الگ کیوں ہے؟</strong></summary>
+
+معیاری SQL کوٹیشن دو بار لکھتا ہے (`''`)، اور PostgreSQL، ‏SQLite، ‏SQL Server اور Oracle یہی مانتے ہیں۔ MySQL یہ بھی مانتا ہے اور C کی طرح backslash والے ایسکیپ بھی، اس لیے MySQL کی اسٹرنگ میں backslash کو بھی دو بار لکھنا پڑتا ہے۔
+
+</details>
+
+<details>
+<summary><strong>کیا NUL بائٹ سنبھالے جاتے ہیں؟</strong></summary>
+
+یہ انہیں نہیں ڈھونڈتا۔ PostgreSQL متن میں NUL بائٹ کی اجازت نہیں دیتا؛ MySQL اسے `\\0` لکھتا ہے۔
+
+</details>
+
+<details>
+<summary><strong>یونیکوڈ / ایموجی کا کیا؟</strong></summary>
+
+آج کے زیادہ تر ڈیٹا بیس یونیکوڈ کو سیدھا UTF-8 میں رکھتے ہیں۔ انہیں ویسے ہی رہنے دیں؛ ایسکیپ کی ضرورت نہیں، اور فارمیٹر انہیں نہیں چھیڑتا۔
+
+</details>
+
+<details>
+<summary><strong>پیرامیٹر والی کوئری کیسے بناؤں؟</strong></summary>
+
+اس ٹول سے باہر — آپ کی زبان کا ڈیٹا بیس ڈرائیور bind parameter کی سہولت دیتا ہے (مثلاً `?` کی جگہیں اور قدروں کی فہرست)۔ فارمیٹر `?`، ‏`$1`، ‏`:name` اور `@var` جیسی جگہیں پہچانتا ہے اور انہیں نہیں چھیڑتا۔
+
+</details>
+
+<details>
+<summary><strong>کیا stored procedure کی قدریں الگ ہوتی ہیں؟</strong></summary>
+
+ان پر بھی اسٹرنگ کے وہی اصول ہیں۔ جہاں چلیں وہاں bind parameters ہی بہتر ہیں۔
+
+</details>
+
+## مشورے
+
+- معمول میں پیرامیٹر والی کوئری رکھیں — ہاتھ سے ایسکیپ کرنا صرف ایک بار کے اسکرپٹ کے لیے ہے۔
+- صحیح ڈیٹا بیس چنیں۔ کوٹیشن سے پہلے backslash ‏MySQL میں صحیح ہے اور PostgreSQL کی عام اسٹرنگ میں غلط۔
+- کئی سطروں کی اسٹرنگ میں اس ڈیٹا بیس کا اپنا ایسکیپ لکھیں (MySQL میں `\\n`، ‏PostgreSQL میں `E'\\n'`) یا کوٹیشن کے اندر ہی سطر توڑ دیں۔
+- یہاں تنبیہ نہ آنے سے یہ ثابت نہیں ہوتا کہ کوئری صحیح ہے: دو بھٹکے ہوئے کوٹیشن ایک دوسرے کو چھپا دیتے ہیں۔ اصل ڈیٹا سے پہلے ٹیسٹ ڈیٹا بیس پر چلائیں۔
+- بنائے ہوئے SQL پر صاف لکھیں کہ یہ کیسے بنا — پڑھنے والے کو شاید پتا نہ ہو کہ قدریں سانچے سے آئی ہیں۔
+
+## ابھی آزمائیں
+
+ٹول استعمال کرنے کے لیے <strong>[https://ztools.zaions.com/ur/sql-formatter](https://ztools.zaions.com/ur/sql-formatter)</strong> پر SQL ایسکیپ چیکر کھولیں۔
+
+[ٹول کھولیں ↗](https://ztools.zaions.com/ur/sql-formatter)
+
+---
+
+<small>آخری اپ ڈیٹ: 2026-12-27 · تحریر: ‏ZTools کی ٹیم · [اس صفحے میں GitHub پر ترمیم کریں](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/ur/docusaurus-plugin-content-docs/current/tools/encoding/sql-encoder.mdx)</small>

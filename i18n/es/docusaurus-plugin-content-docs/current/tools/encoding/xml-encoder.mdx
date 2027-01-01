@@ -1,0 +1,136 @@
+---
+id: xml-encoder
+title: "Caracteres especiales en XML: halla los que olvidaste escapar"
+description: "Busca en tu XML caracteres especiales (& < > \" ') que no se escaparon como &amp; o &lt;. El analizador da la línea y la columna, y después lo ordena o minifica."
+sidebar_label: "Comprobador de escapes XML"
+keywords:
+  - "xml escape"
+  - "xml special characters"
+  - "unescaped ampersand xml"
+  - "xml syntax check"
+  - "rss xml check"
+  - "sitemap xml check"
+last_update:
+  date: 2026-12-27
+  author: "El equipo de ZTools"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# Comprobador de escapes XML
+
+XML da un significado especial a cinco caracteres (& &lt; &gt; " ') y los escribe como &amp; &lt; &gt; &quot; &apos; cuando son texto normal. Uno olvidado, casi siempre un & suelto, rompe todo el documento. Esta página es el Formateador de XML de ZTools: lee tu XML mientras escribes, señala la línea y la columna donde un carácter sin escapar lo rompe, y muestra una copia limpia, con sangría o minificada, cuando está bien formado. No reemplaza los caracteres por ti; de eso se encarga el Codificador de entidades HTML de este sitio, y su alcance inicial, “Solo los especiales”, abarca justo estos cinco.
+
+<ToolCTA href="https://ztools.zaions.com/xml-formatter" toolName="Comprobador de escapes XML" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"¿Por qué hay 5 entidades con nombre y no más?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"La especificación de XML define solo 5 (& \\u003c > \\\" '). HTML define cientos. Si necesitas más, usa referencias numéricas (&#NNNN;), que sirven para cualquier punto de código Unicode.\"}},{\"@type\":\"Question\",\"name\":\"¿Cuándo hay que codificar \\\" y '?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Solo dentro de un valor de atributo encerrado entre esas mismas comillas. En el contenido de un elemento (entre etiquetas) no son especiales.\"}},{\"@type\":\"Question\",\"name\":\"¿Y las secciones CDATA?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Los bloques CDATA (\\u003c![CDATA[ ... ]]>) escapan caracteres literales envolviéndolos en vez de codificarlos. Esta página deja los bloques CDATA exactamente como están y no los agrega.\"}},{\"@type\":\"Question\",\"name\":\"¿Se permiten en XML las entidades con nombre de HTML (p. ej., &nbsp;)?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"No: en XML solo están predefinidas &amp; &lt; &gt; &quot; &apos;. Usa la forma numérica (&#160;) para el espacio de no separación o cualquier otro carácter Unicode.\"}},{\"@type\":\"Question\",\"name\":\"¿Por qué mi XML falla con unas “comillas tipográficas”?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Porque no son ASCII. Declara una codificación en el prólogo del XML (\\u003c?xml version=\\\"1.0\\\" encoding=\\\"UTF-8\\\"?>) y escríbelas tal cual, o conviértelas en referencias numéricas.\"}},{\"@type\":\"Question\",\"name\":\"¿En qué se diferencia la codificación XML de la codificación de URL?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"La de XML produce entidades con nombre (&amp;); la de URL, códigos con porcentaje (%26). Contextos distintos, tablas distintas.\"}}]}"}</script>
+</head>
+
+## Casos de uso
+
+### Crear feeds RSS / Atom
+
+Los elementos de un feed llevan títulos de usuarios con “&” y “&lt;”. Pega aquí el feed antes de publicarlo; si un & no se escribió como &amp;, se indica con su línea.
+
+### Generar sitemap.xml
+
+Las URL con cadenas de consulta suelen llevar “&”. Cada uno tiene que ser &amp;. Pega el sitemap y la comprobación se detiene en la primera dirección incorrecta.
+
+### Datos XML de API SOAP
+
+Las API SOAP antiguas usan XML sin procesar. Lo que escribe un usuario en campos como &lt;name&gt; o &lt;comment&gt; puede romper el sobre. Pega una petición que falla para ver dónde deja de ser XML válido.
+
+### Generar archivos de configuración
+
+Muchas herramientas (Maven, Spring) usan configuración en XML. Cuando un script escribe el archivo, revisa aquí un resultado: un valor con &lt; o & aparece enseguida.
+
+## Cómo funciona
+
+1. <strong>Pega tu XML</strong>: El documento entero, o un elemento con todo lo que contiene. “Cargar ejemplo” pone un documento breve de una librería.
+2. <strong>Lee el estado</strong>: La insignia dice “Válido” o “No válido” mientras escribes. No hay que pulsar ningún botón.
+3. <strong>Corrige el carácter</strong>: El error indica la línea, la columna y el motivo. En ese lugar, escribe & como &amp; y &lt; como &lt;. Entonces aparece el siguiente error, si lo hay.
+4. <strong>Embellece o minifica</strong>: “Embellecer” pone sangría de 2 o 4 espacios o una tabulación. “Minificar” quita los huecos entre elementos, pero deja un espacio donde separa palabras de una frase. Las entidades como &amp; quedan tal como las escribiste.
+5. <strong>Copia o descarga</strong>: Copia el resultado o descárgalo como formatted.xml o minified.xml.
+
+## Ejemplos
+
+<p><strong>Entrada:</strong> <bdi lang="en" dir="ltr" translate="no">{"<shop>AT&T</shop>"}</bdi></p>
+
+<p><strong>Resultado:</strong> <bdi lang="en" dir="ltr" translate="no">{"Invalid: the & on line 1 has to be written as &amp;"}</bdi></p>
+
+---
+
+<p><strong>Entrada:</strong> <bdi lang="en" dir="ltr" translate="no">{"<shop>AT&amp;T</shop>"}</bdi></p>
+
+<p><strong>Resultado:</strong> <bdi lang="en" dir="ltr" translate="no">{"Valid: <shop>AT&amp;T</shop>, with 1 element, 0 attributes and depth 1"}</bdi></p>
+
+---
+
+<p><strong>Entrada:</strong> <bdi lang="en" dir="ltr" translate="no">{"<a><b>1 &lt; 2</b></a>"}</bdi></p>
+
+<strong>Resultado:</strong>
+
+<pre className="typedSample" lang="en" dir="ltr" translate="no">{"<a>\n  <b>1 &lt; 2</b>\n</a>"}</pre>
+
+## Preguntas frecuentes
+
+<details>
+<summary><strong>¿Por qué hay 5 entidades con nombre y no más?</strong></summary>
+
+La especificación de XML define solo 5 (& &lt; &gt; " '). HTML define cientos. Si necesitas más, usa referencias numéricas (&#NNNN;), que sirven para cualquier punto de código Unicode.
+
+</details>
+
+<details>
+<summary><strong>¿Cuándo hay que codificar " y '?</strong></summary>
+
+Solo dentro de un valor de atributo encerrado entre esas mismas comillas. En el contenido de un elemento (entre etiquetas) no son especiales.
+
+</details>
+
+<details>
+<summary><strong>¿Y las secciones CDATA?</strong></summary>
+
+Los bloques CDATA (`&lt;\![CDATA[ ... ]]&gt;`) escapan caracteres literales envolviéndolos en vez de codificarlos. Esta página deja los bloques CDATA exactamente como están y no los agrega.
+
+</details>
+
+<details>
+<summary><strong>¿Se permiten en XML las entidades con nombre de HTML (p. ej., &nbsp;)?</strong></summary>
+
+No: en XML solo están predefinidas &amp; &lt; &gt; &quot; &apos;. Usa la forma numérica (&#160;) para el espacio de no separación o cualquier otro carácter Unicode.
+
+</details>
+
+<details>
+<summary><strong>¿Por qué mi XML falla con unas “comillas tipográficas”?</strong></summary>
+
+Porque no son ASCII. Declara una codificación en el prólogo del XML (`&lt;?xml version="1.0" encoding="UTF-8"?&gt;`) y escríbelas tal cual, o conviértelas en referencias numéricas.
+
+</details>
+
+<details>
+<summary><strong>¿En qué se diferencia la codificación XML de la codificación de URL?</strong></summary>
+
+La de XML produce entidades con nombre (&amp;); la de URL, códigos con porcentaje (%26). Contextos distintos, tablas distintas.
+
+</details>
+
+## Consejos
+
+- Codifica siempre el contenido que escriben los usuarios antes de meterlo en un XML: hasta un texto que parece inofensivo puede contener “&”.
+- Dentro de un atributo, escapa &, &lt; y las comillas que rodean el valor. Entre etiquetas, & y &lt; bastan casi siempre.
+- Envolver en CDATA es una alternativa limpia cuando el contenido tiene muchos caracteres especiales: el bloque los cubre todos a la vez. Lo único que no puede aparecer dentro es ]]&gt;.
+- Si el XML muestra texto ilegible (mojibake), mira los bytes: una declaración que nombra la codificación equivocada es una causa frecuente.
+- Valida siempre el XML final con un analizador estricto; un carácter que olvidaste escapar queda oculto hasta que algo intenta leer el archivo.
+
+## Probar ahora
+
+Abre Comprobador de escapes XML en <strong>[https://ztools.zaions.com/es/xml-formatter](https://ztools.zaions.com/es/xml-formatter)</strong> para usar la herramienta.
+
+[Abrir la herramienta ↗](https://ztools.zaions.com/es/xml-formatter)
+
+---
+
+<small>Última actualización: 2026-12-27 · Autor: El equipo de ZTools · [Editar esta página en GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/es/docusaurus-plugin-content-docs/current/tools/encoding/xml-encoder.mdx)</small>

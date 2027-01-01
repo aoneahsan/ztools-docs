@@ -1,0 +1,133 @@
+---
+id: js-to-typescript
+title: "Conversor de JavaScript para TypeScript — tipos automáticos, grátis"
+description: "Converta JavaScript em TypeScript online: tipos a partir dos valores literais, any ou unknown nos parâmetros, require trocado por import. Revise antes do commit."
+sidebar_label: "Conversor de JavaScript para TypeScript"
+keywords:
+  - "js to typescript"
+  - "javascript to typescript converter"
+  - "auto typescript types"
+  - "require to import converter"
+  - "js typescript migration"
+last_update:
+  date: 2026-12-27
+  author: "Equipe do ZTools"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# Conversor de JavaScript para TypeScript
+
+Um conversor de JS para TypeScript pega código JavaScript puro e o reescreve em TypeScript com anotações de tipo. Este faz três coisas: tipa as variáveis pelo literal com que começam (`const PORT = 3000` ganha `: number`), acrescenta `any` ou `unknown` aos parâmetros de função sem tipo e troca o `require` e o `module.exports` do CommonJS por `import` e `export` do ES. Serve para migrar aos poucos uma base antiga em JS para TS, para aprender TS vendo como cada trecho de JS fica com tipos e para converter um arquivo avulso. O Conversor de JavaScript para TypeScript do ZTools transforma texto, não é o compilador do TypeScript, então não descobre tipos de retorno, membros de classe nem o formato dos objetos. O resultado sempre precisa da sua revisão.
+
+<ToolCTA href="https://ztools.zaions.com/js-to-typescript" toolName="Conversor de JavaScript para TypeScript" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"Ele converte qualquer JS?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Ele lê a maior parte do JS puro, mas só mexe no que reconhece: funções, arrow functions, variáveis simples e módulos CommonJS. Métodos de classe, this e o formato dos objetos ficam para você tipar. Um callback dentro de uma chamada, como arr.map(x => x.id), fica como está, porque o TypeScript descobre o tipo dele.\"}},{\"@type\":\"Question\",\"name\":\"O resultado está pronto para produção?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Não, a revisão manual é obrigatória. Os parâmetros saem como any ou unknown, então o código ganha pouca segurança de tipos até você trocá-los por tipos de verdade, como User[].\"}},{\"@type\":\"Question\",\"name\":\"Ele usa meus tipos do JSDoc?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Não. Os comentários JSDoc são mantidos exatamente como estão, mas os tipos deles não são copiados para o código. Os editores de TypeScript têm uma correção rápida, “Annotate with type from JSDoc”, que faz essa parte.\"}},{\"@type\":\"Question\",\"name\":\"Os comentários são preservados?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Sim. Comentários, JSDoc e o texto dentro de strings ficam intactos.\"}},{\"@type\":\"Question\",\"name\":\"E genéricos?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Não são acrescentados. Uma função como identity(x) ganha x: any; escreva você a versão genérica (function identity\\u003cT>(x: T): T).\"}},{\"@type\":\"Question\",\"name\":\"E React, de JSX → TSX?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"O JSX fica como está, e as props desestruturadas de um componente ganham any. Defina você o tipo das props e salve o arquivo como .tsx, porque o download se chama converted.ts.\"}}]}"}</script>
+</head>
+
+## Casos de uso
+
+### Migrar código antigo de JS → TS
+
+Uma base com 10 mil linhas de JS precisa migrar. Cole um arquivo por vez, deixe o conversor fazer a parte repetitiva (importações, exportações, anotação de parâmetros) e depois troque cada `any` pelo tipo de verdade.
+
+### Aprender TypeScript
+
+Cole um JS que você conhece e veja onde entram as anotações. Com o seu próprio código se aprende mais do que com exemplos inventados.
+
+### Compartilhar trechos onde só se aceita TS
+
+Uma resposta no StackOverflow ou um post de blog pede TS, e você escreveu em JS. Converta rápido e dê o acabamento à mão.
+
+### CommonJS → módulos ES
+
+Um arquivo antigo de Node usa `require` e `module.exports`. O conversor os reescreve como `import` e `export default`; se os módulos são tudo o que você quer mudar, desative as duas opções de tipo.
+
+## Como funciona
+
+1. <strong>Cole o JS</strong> — Ou carregue um dos exemplos: um exemplo completo, módulos ou funções. O TypeScript aparece enquanto você digita.
+2. <strong>Escolha o tipo alternativo</strong> — Em Configurações avançadas: `any` (o padrão) ou o mais rigoroso `unknown`, usado quando não se conhece um tipo melhor.
+3. <strong>Ative ou desative as mudanças</strong> — Converter para módulos ES, Inferir tipos das variáveis e Anotar parâmetros têm cada um a sua opção.
+4. <strong>Revise</strong> — Uma linha acima dos painéis conta os módulos, as variáveis e os parâmetros que ganharam tipo. NUNCA publique sem revisar à mão.
+5. <strong>Copie ou baixe</strong> — Baixe como converted.ts e depois verifique com `tsc`.
+
+## Exemplos
+
+<p><strong>Entrada:</strong> <bdi lang="en" dir="ltr" translate="no">{"`function add(a, b) { return a + b; }`"}</bdi></p>
+
+<p><strong>Saída:</strong> <bdi lang="en" dir="ltr" translate="no">{"`function add(a: any, b: any) { return a + b; }` — parameters get the fallback type; the return type is left for TypeScript to infer."}</bdi></p>
+
+---
+
+<p><strong>Entrada:</strong> <bdi lang="en" dir="ltr" translate="no">{"`const retries = 3; const API = '/v1'; const list = [];`"}</bdi></p>
+
+<p><strong>Saída:</strong> <bdi lang="en" dir="ltr" translate="no">{"`const retries: number = 3; const API: string = '/v1'; const list: any[] = [];` — typed from the literal values."}</bdi></p>
+
+---
+
+<p><strong>Entrada:</strong> <bdi lang="en" dir="ltr" translate="no">{"`function wait(ms = 500, ...tags) {}`"}</bdi></p>
+
+<p><strong>Saída:</strong> <bdi lang="en" dir="ltr" translate="no">{"`function wait(ms: number = 500, ...tags: any[]) {}` — the default value sets the first type; rest parameters become arrays."}</bdi></p>
+
+## Perguntas frequentes
+
+<details>
+<summary><strong>Ele converte qualquer JS?</strong></summary>
+
+Ele lê a maior parte do JS puro, mas só mexe no que reconhece: funções, arrow functions, variáveis simples e módulos CommonJS. Métodos de classe, `this` e o formato dos objetos ficam para você tipar. Um callback dentro de uma chamada, como `arr.map(x =&gt; x.id)`, fica como está, porque o TypeScript descobre o tipo dele.
+
+</details>
+
+<details>
+<summary><strong>O resultado está pronto para produção?</strong></summary>
+
+Não, a revisão manual é obrigatória. Os parâmetros saem como `any` ou `unknown`, então o código ganha pouca segurança de tipos até você trocá-los por tipos de verdade, como `User[]`.
+
+</details>
+
+<details>
+<summary><strong>Ele usa meus tipos do JSDoc?</strong></summary>
+
+Não. Os comentários JSDoc são mantidos exatamente como estão, mas os tipos deles não são copiados para o código. Os editores de TypeScript têm uma correção rápida, “Annotate with type from JSDoc”, que faz essa parte.
+
+</details>
+
+<details>
+<summary><strong>Os comentários são preservados?</strong></summary>
+
+Sim. Comentários, JSDoc e o texto dentro de strings ficam intactos.
+
+</details>
+
+<details>
+<summary><strong>E genéricos?</strong></summary>
+
+Não são acrescentados. Uma função como `identity(x)` ganha `x: any`; escreva você a versão genérica (`function identity&lt;T&gt;(x: T): T`).
+
+</details>
+
+<details>
+<summary><strong>E React, de JSX → TSX?</strong></summary>
+
+O JSX fica como está, e as props desestruturadas de um componente ganham `any`. Defina você o tipo das props e salve o arquivo como .tsx, porque o download se chama converted.ts.
+
+</details>
+
+## Dicas
+
+- Rode sempre `tsc --strict` depois da conversão: ele pega os tipos frouxos que a ferramenta deixou passar.
+- Na revisão, troque os `any` por tipos específicos. É daí que vem o valor do TS.
+- Para migrar arquivo por arquivo, ponha `allowJs: true` no tsconfig, e arquivos JS e TS convivem.
+- Dê valores padrão aos parâmetros onde fizer sentido (`retries = 3`): o conversor transforma o padrão em um tipo de verdade em vez de `any`.
+- Em React, comece pelas funções auxiliares compartilhadas e pelos componentes pequenos das pontas; depois suba para as páginas que os usam.
+
+## Testar agora
+
+Abra Conversor de JavaScript para TypeScript em <strong>[https://ztools.zaions.com/pt-BR/js-to-typescript](https://ztools.zaions.com/pt-BR/js-to-typescript)</strong> para usar a ferramenta.
+
+[Abrir a ferramenta ↗](https://ztools.zaions.com/pt-BR/js-to-typescript)
+
+---
+
+<small>Última atualização: 2026-12-27 · Autoria: Equipe do ZTools · [Editar esta página no GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/pt-BR/docusaurus-plugin-content-docs/current/tools/conversion/js-to-typescript.mdx)</small>

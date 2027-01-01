@@ -1,0 +1,134 @@
+---
+id: css-background-pattern-generator
+title: "CSS 背景パターン生成 — 点、しま、格子"
+description: "点、しま、格子、斜めの線、市松模様、ジグザグの、繰り返す CSS の背景パターンを生成。大きさ、色、不透明度を決められます。CSS だけで、画像は使いません。"
+sidebar_label: "CSS 背景パターン生成"
+keywords:
+  - "css background pattern"
+  - "css pattern generator"
+  - "background pattern"
+  - "css gradient pattern"
+  - "pure css patterns"
+  - "seamless css background"
+last_update:
+  date: 2026-12-26
+  author: "ZTools チーム"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# CSS 背景パターン生成
+
+CSS 背景パターン生成は、CSS グラデーションと `background-size` の計算だけで、繰り返す飾りの背景を作るツールです。画像ファイルも HTTP リクエストも要らず、どんなに拡大してもくっきりしています。ZTools の CSS 背景パターン生成には、6 種類のパターン（点、しま、格子、斜めの線、市松模様、ジグザグ）と、「水玉」「細かい格子」「青写真」など 8 種類のプリセットがあります。大きさ、間隔、色、不透明度を決め、ライブプレビューを見ながら、CSS をコピーするかダウンロードしてください。セクションの区切りやメインビジュアルの背景に使え、画像の容量は 1 バイトも増えません。
+
+<ToolCTA href="https://ztools.zaions.com/css-background-pattern-generator" toolName="CSS 背景パターン生成" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"SVG や PNG の背景ではなく、CSS を使うのはなぜですか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"CSS グラデーションは、HTTP リクエストなしで描かれ、どこまでも拡大でき、CSS 変数でテーマに合わせられるからです。SVG のパターンも良い方法で、より多くの形に対応しています。PNG はいちばん不利です（ピクセルの画像で、大きさが決まっていて、容量も大きい）。\"}},{\"@type\":\"Question\",\"name\":\"こうしたパターンで、表示は遅くなりますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"ほとんど影響はありません。グラデーションは要素が描き直されるときに描かれ、ダウンロードも読み解きも要りません。気を付けたいのは、スクロールする部分での使いすぎです。メインの背景 1 つなら問題ありませんが、リストの項目すべてに付けるのはやめましょう。\"}},{\"@type\":\"Question\",\"name\":\"画面の幅が変わっても、パターンはそろいますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"見た目の密度をそろえるには、ピクセルの大きさ（background-size: 24px 24px）を使ってください。% の大きさは要素に合わせて変わるので、スマートフォンとパソコンで違って見えます。\"}},{\"@type\":\"Question\",\"name\":\"パターンを動かせますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"はい。background-position を動かすと、しまが流れ（CSS だけの、床屋の看板のようなローダーなど）、background-size を動かすと、呼吸するようなパターンになります。気が散らないように、動きは短くしましょう。\"}},{\"@type\":\"Question\",\"name\":\"conic-gradient のパターンは、どこでも使えますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"はい、今のブラウザーならすべて使えます（Chrome 69 以降、Firefox 83 以降、Safari 12.1 以降）。ただし、このツールには必要ありません。6 種類のパターンが使うのは線形と放射状のグラデーションだけで、もっと前から対応されています。\"}},{\"@type\":\"Question\",\"name\":\"パターンに継ぎ目が見えるのはなぜですか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"グラデーションの位置が小数のピクセルだと、むらになって描かれることがあります。大きさは整数のピクセル（23.5px ではなく 24px など）にし、点や線の位置も割り切れる値にしてください。\"}}]}"}</script>
+</head>
+
+## 使いどころ
+
+### メインビジュアルやセクションの背景
+
+メインの文章の後ろに、不透明度 5〜10% の控えめな点や格子を敷きます。内容の邪魔をせずに、質感を加えられます。SaaS のランディングページの定番です。
+
+### 空の状態の背景
+
+空の受信箱、何もないダッシュボード、「結果なし」の画面に。真っ白より、柔らかいパターンのほうが寂しくありません。いちばん手のかからない場所で、デザインの印象が良くなります。
+
+### 読み込み中の仮の表示
+
+斜めの線の背景で、データの取得中に、内容が入る場所を示せます。できるパターンは動かないので、動かしたいときは `background-position` に自分で `@keyframes` を加えてください。
+
+### 設計図や方眼紙の雰囲気
+
+「青写真」のプリセットは紺色に水色の格子を、「細かい格子」は透明な背景に細い線を描きます。どちらも、技術図面、建築の見本、計画の資料に合います。
+
+## 仕組み
+
+1. <strong>パターンを選ぶ</strong>：点、しま、格子、斜めの線、市松模様、ジグザグから選ぶか、8 種類のプリセットのどれかから始めます。
+2. <strong>色と不透明度を決める</strong>：「パターンの色」は HEX コードで、不透明度は 0〜100% です。背景は、単色か透明にできます。
+3. <strong>大きさと間隔を決める</strong>：点のサイズか線の太さは 1〜50 px、間隔かタイルのサイズは 4〜120 px です。この 2 つで、見た目の密度が決まります。
+4. <strong>ライブプレビューを見る</strong>：スライダーを動かすと、プレビューが変わります。透明なパターンを確かめるときは、明るい背景、暗い背景、市松模様を切り替えてください。
+5. <strong>CSS をコピーする</strong>：背景の行だけか、自分のセレクターが付いたルール全体をコピーします。background-pattern.css でダウンロードすることもできます。
+
+## 例
+
+<p><strong>入力：</strong> <bdi lang="en" dir="ltr" translate="no">{"Dots, size 2px, spacing 24px, color #cbd5e1 at full opacity, background #ffffff"}</bdi></p>
+
+<p><strong>出力：</strong> <bdi lang="en" dir="ltr" translate="no">{"`background-color: #ffffff; background-image: radial-gradient(circle, #cbd5e1 2px, transparent 2px); background-size: 24px 24px;` — clean editorial dots."}</bdi></p>
+
+---
+
+<p><strong>入力：</strong> <bdi lang="en" dir="ltr" translate="no">{"Diagonal lines, thickness 6px, spacing 12px, black at 4% opacity, transparent background"}</bdi></p>
+
+<p><strong>出力：</strong> <bdi lang="en" dir="ltr" translate="no">{"`background: repeating-linear-gradient(45deg, rgba(0, 0, 0, 0.04), rgba(0, 0, 0, 0.04) 6px, transparent 6px, transparent 12px);` — subtle texture for empty states."}</bdi></p>
+
+---
+
+<p><strong>入力：</strong> <bdi lang="en" dir="ltr" translate="no">{"Grid, color #e2e8f0 at full opacity, thickness 1px, spacing 32px, transparent background"}</bdi></p>
+
+<p><strong>出力：</strong> <bdi lang="en" dir="ltr" translate="no">{"`background-color: transparent; background-image: linear-gradient(#e2e8f0 1px, transparent 1px), linear-gradient(90deg, #e2e8f0 1px, transparent 1px); background-size: 32px 32px;` — engineering-style grid."}</bdi></p>
+
+## よくある質問
+
+<details>
+<summary><strong>SVG や PNG の背景ではなく、CSS を使うのはなぜですか？</strong></summary>
+
+CSS グラデーションは、HTTP リクエストなしで描かれ、どこまでも拡大でき、CSS 変数でテーマに合わせられるからです。SVG のパターンも良い方法で、より多くの形に対応しています。PNG はいちばん不利です（ピクセルの画像で、大きさが決まっていて、容量も大きい）。
+
+</details>
+
+<details>
+<summary><strong>こうしたパターンで、表示は遅くなりますか？</strong></summary>
+
+ほとんど影響はありません。グラデーションは要素が描き直されるときに描かれ、ダウンロードも読み解きも要りません。気を付けたいのは、スクロールする部分での使いすぎです。メインの背景 1 つなら問題ありませんが、リストの項目すべてに付けるのはやめましょう。
+
+</details>
+
+<details>
+<summary><strong>画面の幅が変わっても、パターンはそろいますか？</strong></summary>
+
+見た目の密度をそろえるには、ピクセルの大きさ（`background-size: 24px 24px`）を使ってください。% の大きさは要素に合わせて変わるので、スマートフォンとパソコンで違って見えます。
+
+</details>
+
+<details>
+<summary><strong>パターンを動かせますか？</strong></summary>
+
+はい。`background-position` を動かすと、しまが流れ（CSS だけの、床屋の看板のようなローダーなど）、`background-size` を動かすと、呼吸するようなパターンになります。気が散らないように、動きは短くしましょう。
+
+</details>
+
+<details>
+<summary><strong>conic-gradient のパターンは、どこでも使えますか？</strong></summary>
+
+はい、今のブラウザーならすべて使えます（Chrome 69 以降、Firefox 83 以降、Safari 12.1 以降）。ただし、このツールには必要ありません。6 種類のパターンが使うのは線形と放射状のグラデーションだけで、もっと前から対応されています。
+
+</details>
+
+<details>
+<summary><strong>パターンに継ぎ目が見えるのはなぜですか？</strong></summary>
+
+グラデーションの位置が小数のピクセルだと、むらになって描かれることがあります。大きさは整数のピクセル（23.5px ではなく 24px など）にし、点や線の位置も割り切れる値にしてください。
+
+</details>
+
+## ヒント
+
+- 本文の背景では、不透明度を 10% 以下にしましょう。目立ちすぎるパターンは、内容の邪魔をします。
+- 控えめなパターンには、落ち着いたアクセントカラー（スレートやニュートラル）を合わせましょう。鮮やかな色で不透明度を上げると、すぐにけばけばしくなります。
+- パターンの色には CSS カスタムプロパティ（`--pattern-color`）を使いましょう。ダークモードで、1 つのルールだけで切り替えられます。
+- `background:` のレイヤーを重ねて、2 つのパターンを組み合わせましょう。点と斜めのしまなら、質感が豊かになります。
+- ブラウザーは、初めの設定では背景を印刷しません。紙にもパターンを出したいときは、`print-color-adjust: exact` を加え、不透明度を上げてください。
+
+## 今すぐ試す
+
+<strong>[https://ztools.zaions.com/ja/css-background-pattern-generator](https://ztools.zaions.com/ja/css-background-pattern-generator)</strong>でCSS 背景パターン生成を開いて使います。
+
+[ツールを開く ↗](https://ztools.zaions.com/ja/css-background-pattern-generator)
+
+---
+
+<small>最終更新：2026-12-26 · 執筆：ZTools チーム · [このページを GitHub で編集](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/ja/docusaurus-plugin-content-docs/current/tools/generator/css-background-pattern-generator.mdx)</small>

@@ -1,0 +1,139 @@
+---
+id: join-strings
+title: "Unir cadenas: junta líneas con el separador que quieras"
+description: "Une líneas de texto en una sola cadena con cualquier separador (coma, barra vertical, el tuyo). Comillas, prefijo y sufijo opcionales. De una columna a SQL o CSV."
+sidebar_label: "Unir cadenas"
+keywords:
+  - "join strings"
+  - "concatenate lines"
+  - "lines to csv"
+  - "sql in clause builder"
+  - "string joiner"
+  - "merge lines"
+last_update:
+  date: 2026-12-27
+  author: "El equipo de ZTools"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# Unir cadenas
+
+Tienes una lista, una cosa por línea, y la necesitas en una sola cadena con un separador entre los elementos: eso hace Unir cadenas. Es la operación inversa de Dividir cadena. Sirve todos los días para listas de valores en cláusulas SQL `IN (...)`, cadenas de configuración separadas por comas, filas CSV sencillas, el interior de un arreglo JSON y listas con viñetas. Unir cadenas de ZTools admite cualquier separador (un carácter, varios, o secuencias de escape como `\\n` y `\\t`), envuelve cada elemento en comillas, acentos graves o corchetes, le pone un prefijo y un sufijo, y recorta u omite las líneas vacías.
+
+<ToolCTA href="https://ztools.zaions.com/join-strings" toolName="Unir cadenas" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"¿Qué ventaja tiene sobre escribirlo a mano?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Con 5 elementos, a mano está bien. Con 50, 500 o 5000, es fácil equivocarse. La herramienta nunca se salta una coma, y se encarga de las líneas en blanco y los espacios sueltos.\"}},{\"@type\":\"Question\",\"name\":\"¿El separador puede ser una tabulación o un salto de línea?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Sí: \\\\t para la tabulación y \\\\n para el salto de línea. La herramienta los convierte en los caracteres de control reales antes de unir.\"}},{\"@type\":\"Question\",\"name\":\"¿Y si un elemento contiene el separador?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Envuelve cada elemento en comillas dobles para que una coma interior no lo divida. Las comillas que ya haya dentro de un elemento se duplican solas, como espera el CSV.\"}},{\"@type\":\"Question\",\"name\":\"¿Maneja bien los saltos de línea del final?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Sí. Las líneas vacías se descartan de forma predeterminada (desactiva “Quitar líneas en blanco” para conservarlas). Así evitas el error típico de un elemento vacío de más en el resultado.\"}},{\"@type\":\"Question\",\"name\":\"¿Por qué no es seguro ejecutar mi resultado SQL?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Concatenar cadenas NO protege contra la inyección SQL. La herramienta ayuda a armar cláusulas IN estáticas; con datos que vengan de usuarios, usa consultas parametrizadas.\"}},{\"@type\":\"Question\",\"name\":\"¿Puedo escapar las comillas interiores?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Ya se hace por ti. Cuando los elementos van entre comillas, una comilla interior se duplica: O'Brien pasa a 'O''Brien', que tanto SQL como CSV leen correctamente.\"}}]}"}</script>
+</head>
+
+## Casos de uso
+
+### Armar cláusulas IN de SQL
+
+Pega una lista de ID de usuario, activa “Envolver cada elemento” con comillas simples y obtienes `'id1', 'id2', 'id3'` para poner entre los paréntesis de `IN (...)`.
+
+### Rearmar un CSV
+
+Vuelve a unir los valores en una fila CSV con una coma como separador. Envuelve cada elemento en comillas dobles cuando los valores contengan comas.
+
+### Configuración separada por comas
+
+Variables de entorno como `ALLOWED_HOSTS=a.com,b.com,c.com`. Pega los dominios, uno por línea, únelos con comas y pega el resultado en .env.
+
+### Elementos de un arreglo JSON
+
+Obtén `"item1", "item2", "item3"` a partir de una lista de nombres, con comillas dobles y una coma, y escribe los corchetes alrededor.
+
+### Lista con viñetas en Markdown
+
+Pon el prefijo “- ” y el separador Salto de línea, y cada línea se convierte en una viñeta. De la misma forma, usa un sufijo para terminar cada línea con punto y coma.
+
+## Cómo funciona
+
+1. <strong>Pega las líneas</strong>: Un elemento por línea. Ya hay una lista de frutas de ejemplo.
+2. <strong>Elige el separador</strong>: Hay botones rápidos para coma, coma + espacio, punto y coma, barra vertical, espacio, salto de línea y tabulación, o escribe cualquier texto, incluidos escapes como `\\n`, `\\t` y `\\u2022`.
+3. <strong>Envoltura (opcional)</strong>: En Configuración avanzada, envuelve cada elemento en comillas dobles, comillas simples, acentos graves, corchetes, paréntesis o llaves.
+4. <strong>Prefijo y sufijo (opcional)</strong>: Se agregan a cada elemento, no al resultado completo: el prefijo “(” y el sufijo “)” dan `(alice), (bob), (carol)`, con una coma y un espacio en medio.
+5. <strong>Limpieza previa</strong>: “Recortar cada línea” y “Quitar líneas en blanco” vienen activados. “Separador final” agrega uno también después del último elemento.
+6. <strong>Copia el resultado</strong>: El resultado cambia mientras escribes. Cópialo o descarga joined-strings.txt.
+
+## Ejemplos
+
+<p><strong>Entrada:</strong> <bdi lang="en" dir="ltr" translate="no">{"Lines: alice, bob, carol. Separator: comma + space, wrap in single quotes"}</bdi></p>
+
+<p><strong>Resultado:</strong> <bdi lang="en" dir="ltr" translate="no">{"'alice', 'bob', 'carol' — ready to go inside SQL `IN (...)`."}</bdi></p>
+
+---
+
+<p><strong>Entrada:</strong> <bdi lang="en" dir="ltr" translate="no">{"Lines: 192.168.0.1, 192.168.0.2. Sep: \",\", no quote"}</bdi></p>
+
+<p><strong>Resultado:</strong> <bdi lang="en" dir="ltr" translate="no">{"192.168.0.1,192.168.0.2 — ready for env var."}</bdi></p>
+
+---
+
+<p><strong>Entrada:</strong> <bdi lang="en" dir="ltr" translate="no">{"Lines: red, green, blue. Prefix \"- \", separator: Newline"}</bdi></p>
+
+<p><strong>Resultado:</strong> <bdi lang="en" dir="ltr" translate="no">{"\"- red\", \"- green\" and \"- blue\" on three lines — a Markdown list."}</bdi></p>
+
+## Preguntas frecuentes
+
+<details>
+<summary><strong>¿Qué ventaja tiene sobre escribirlo a mano?</strong></summary>
+
+Con 5 elementos, a mano está bien. Con 50, 500 o 5000, es fácil equivocarse. La herramienta nunca se salta una coma, y se encarga de las líneas en blanco y los espacios sueltos.
+
+</details>
+
+<details>
+<summary><strong>¿El separador puede ser una tabulación o un salto de línea?</strong></summary>
+
+Sí: `\\t` para la tabulación y `\\n` para el salto de línea. La herramienta los convierte en los caracteres de control reales antes de unir.
+
+</details>
+
+<details>
+<summary><strong>¿Y si un elemento contiene el separador?</strong></summary>
+
+Envuelve cada elemento en comillas dobles para que una coma interior no lo divida. Las comillas que ya haya dentro de un elemento se duplican solas, como espera el CSV.
+
+</details>
+
+<details>
+<summary><strong>¿Maneja bien los saltos de línea del final?</strong></summary>
+
+Sí. Las líneas vacías se descartan de forma predeterminada (desactiva “Quitar líneas en blanco” para conservarlas). Así evitas el error típico de un elemento vacío de más en el resultado.
+
+</details>
+
+<details>
+<summary><strong>¿Por qué no es seguro ejecutar mi resultado SQL?</strong></summary>
+
+Concatenar cadenas NO protege contra la inyección SQL. La herramienta ayuda a armar cláusulas IN estáticas; con datos que vengan de usuarios, usa consultas parametrizadas.
+
+</details>
+
+<details>
+<summary><strong>¿Puedo escapar las comillas interiores?</strong></summary>
+
+Ya se hace por ti. Cuando los elementos van entre comillas, una comilla interior se duplica: `O'Brien` pasa a `'O''Brien'`, que tanto SQL como CSV leen correctamente.
+
+</details>
+
+## Consejos
+
+- Para cláusulas IN de SQL, comillas simples + coma, y agrega tú los paréntesis; comprueba las reglas de comillas de tu motor de base de datos.
+- Para CSV, envuelve en comillas dobles según RFC 4180; una comilla dentro de un valor se duplica por ti.
+- Para arreglos JSON es mejor JSON.stringify sobre el arreglo real, pero para pasar un texto a JSON deprisa, las comillas dobles funcionan si ningún elemento contiene una comilla o una barra invertida.
+- Para una frase como “rojo, verde y azul”, une con una coma y un espacio, y cambia a mano la última coma por la “y”.
+- Combínalo con Dividir cadena (la herramienta inversa) para ir y volver.
+
+## Probar ahora
+
+Abre Unir cadenas en <strong>[https://ztools.zaions.com/es/join-strings](https://ztools.zaions.com/es/join-strings)</strong> para usar la herramienta.
+
+[Abrir la herramienta ↗](https://ztools.zaions.com/es/join-strings)
+
+---
+
+<small>Última actualización: 2026-12-27 · Autor: El equipo de ZTools · [Editar esta página en GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/es/docusaurus-plugin-content-docs/current/tools/text/join-strings.mdx)</small>

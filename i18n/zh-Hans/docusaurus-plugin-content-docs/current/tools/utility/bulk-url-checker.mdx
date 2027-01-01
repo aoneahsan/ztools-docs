@@ -1,0 +1,138 @@
+---
+id: bulk-url-checker
+title: "批量 URL 检查：看看哪些链接有响应"
+description: "粘贴一组链接，查看哪些网站有响应、哪些没有，以及各用了多长时间。检查从你的浏览器发出，列表可以导出为 CSV。"
+sidebar_label: "批量 URL 检查"
+keywords:
+  - "bulk url checker"
+  - "url reachability checker"
+  - "dead link checker"
+  - "check multiple urls"
+  - "website up checker"
+  - "link audit tool"
+last_update:
+  date: 2026-12-26
+  author: "ZTools 团队"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# 批量 URL 检查
+
+批量 URL 检查工具逐个检查一组链接，告诉你哪些有响应。ZTools 批量 URL 检查直接从你的浏览器向每个地址发送请求，一次几个，并标为可访问、无法访问、超时或无效 URL，同时显示所用时间。它显示的是服务器有没有响应，而不是响应了什么：浏览器会隐藏其他网站的状态码，所以返回 404 的页面仍算可访问。请用它查找失效的域名和停止运行的服务器。
+
+<ToolCTA href="https://ztools.zaions.com/tools/bulk-url-checker" toolName="批量 URL 检查" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"为什么不能显示 404 或 301？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"浏览器不允许网页读取其他网站的响应。这个工具只能知道有响应返回。需要状态码时，请使用 curl -I 或 Screaming Frog 之类的爬虫。\"}},{\"@type\":\"Question\",\"name\":\"能找出我网站上的失效页面吗？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"如果服务器在运行就不能，因为不存在的页面仍会得到响应。Google Search Console 会列出你网站上返回 404 的页面。\"}},{\"@type\":\"Question\",\"name\":\"会跟随重定向吗？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"会，但无法显示出来。浏览器跟随每次重定向，只报告最后的地址有没有响应。ZTools 的重定向链检查会显示各个步骤。\"}},{\"@type\":\"Question\",\"name\":\"链接数量有限制吗？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"没有固定限制，但列表长就需要时间：每个失效的地址都要等到超时为止。一次几百个比较合适。\"}},{\"@type\":\"Question\",\"name\":\"为什么正常的网站被标为无法访问？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"有些网站会拒绝这样的请求，广告拦截器或公司网络也可能阻止它们。以 http:// 开头的地址总会被阻止，因为这个页面使用 https。请在新标签页中打开链接确认。\"}},{\"@type\":\"Question\",\"name\":\"可以检查公司内部网络的地址吗？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"有时可以。检查从你自己的设备发出，所以浏览器能访问的它也能访问，只要地址使用 https，并且名称中有一个点。有些浏览器会阻止，或先征求你的同意。\"}}]}"}</script>
+</head>
+
+## 适用场景
+
+### 网站迁移之后
+
+粘贴你的域名和子域名，确认每个主机都有响应。要查看旧地址通向哪里，请使用 ZTools 的重定向链检查。
+
+### 旧文章中的失效域名
+
+你多年前链接的网站可能已经不在了。粘贴链接，看看哪些完全没有响应。
+
+### 庞大的书签列表
+
+导出书签，粘贴地址，删掉已经消失的。“复制失败的 URL”会只给你这些。
+
+### 合作伙伴和联盟链接
+
+每隔几个月检查一次列表，合作伙伴的网站关闭时，你就能比读者更早发现。
+
+### 我的服务器正常运行吗？
+
+从你自己的网络一次检查所有网站和 API。时间栏会显示哪些响应较慢。
+
+## 工作原理
+
+1. <strong>粘贴 URL</strong>：每行一个。没有 https:// 的地址会自动加上，重复的会去除。
+2. <strong>更改设置</strong>：在“高级设置”中，选择每个地址等待多久（3 到 30 秒，默认 10 秒），以及同时检查多少个（1 到 12 个，默认 6 个）。
+3. <strong>开始检查</strong>：点击“检查 URL”。进度条显示进度，“停止”可以提前结束。
+4. <strong>查看结果</strong>：每个地址都标为可访问、无法访问、超时或无效 URL，并显示以毫秒为单位的时间；如果失败，还会显示原因。
+5. <strong>筛选和导出</strong>：点击某种结果，就只显示这些行。可以复制报告或失败的 URL，也可以把全部内容下载为 CSV 或 TXT。
+
+## 示例
+
+<p><strong>输入：</strong> <bdi lang="en" dir="ltr" translate="no">{"50 links from old blog posts"}</bdi></p>
+
+<p><strong>输出：</strong> <bdi lang="en" dir="ltr" translate="no">{"47 Reachable, 2 Unreachable, 1 Timed out. Open the three in a browser tab before you delete them."}</bdi></p>
+
+---
+
+<p><strong>输入：</strong> <bdi lang="en" dir="ltr" translate="no">{"example.com, without https://"}</bdi></p>
+
+<p><strong>输出：</strong> <bdi lang="en" dir="ltr" translate="no">{"Checked as https://example.com/."}</bdi></p>
+
+---
+
+<p><strong>输入：</strong> <bdi lang="en" dir="ltr" translate="no">{"A page you deleted on a site that is still online"}</bdi></p>
+
+<p><strong>输出：</strong> <bdi lang="en" dir="ltr" translate="no">{"Reachable. The server answered, even though it answered \"not found\"."}</bdi></p>
+
+## 常见问题
+
+<details>
+<summary><strong>为什么不能显示 404 或 301？</strong></summary>
+
+浏览器不允许网页读取其他网站的响应。这个工具只能知道有响应返回。需要状态码时，请使用 `curl -I` 或 Screaming Frog 之类的爬虫。
+
+</details>
+
+<details>
+<summary><strong>能找出我网站上的失效页面吗？</strong></summary>
+
+如果服务器在运行就不能，因为不存在的页面仍会得到响应。Google Search Console 会列出你网站上返回 404 的页面。
+
+</details>
+
+<details>
+<summary><strong>会跟随重定向吗？</strong></summary>
+
+会，但无法显示出来。浏览器跟随每次重定向，只报告最后的地址有没有响应。ZTools 的重定向链检查会显示各个步骤。
+
+</details>
+
+<details>
+<summary><strong>链接数量有限制吗？</strong></summary>
+
+没有固定限制，但列表长就需要时间：每个失效的地址都要等到超时为止。一次几百个比较合适。
+
+</details>
+
+<details>
+<summary><strong>为什么正常的网站被标为无法访问？</strong></summary>
+
+有些网站会拒绝这样的请求，广告拦截器或公司网络也可能阻止它们。以 http:// 开头的地址总会被阻止，因为这个页面使用 https。请在新标签页中打开链接确认。
+
+</details>
+
+<details>
+<summary><strong>可以检查公司内部网络的地址吗？</strong></summary>
+
+有时可以。检查从你自己的设备发出，所以浏览器能访问的它也能访问，只要地址使用 https，并且名称中有一个点。有些浏览器会阻止，或先征求你的同意。
+
+</details>
+
+## 技巧
+
+- 失败的再检查一次，服务器可能只是当时太忙。
+- 一台慢服务器拖住了全部检查？把超时时间降到 5 秒。
+- 每隔几个月检查一次重要页面中的链接。
+- 默认同时检查六个就很合适。网络较慢时请调低，否则正常的网站也可能超时。
+- 这个工具检查你已有的链接。要先收集网站上的每个链接，请使用爬虫。
+
+## 立即试用
+
+前往 <strong>[https://ztools.zaions.com/zh-Hans/tools/bulk-url-checker](https://ztools.zaions.com/zh-Hans/tools/bulk-url-checker)</strong> 打开并使用“批量 URL 检查”。
+
+[打开工具 ↗](https://ztools.zaions.com/zh-Hans/tools/bulk-url-checker)
+
+---
+
+<small>最近更新：2026-12-26 · 作者：ZTools 团队 · [在 GitHub 上编辑此页](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/zh-Hans/docusaurus-plugin-content-docs/current/tools/utility/bulk-url-checker.mdx)</small>

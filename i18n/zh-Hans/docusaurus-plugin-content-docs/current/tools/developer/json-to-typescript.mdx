@@ -1,0 +1,132 @@
+---
+id: json-to-typescript
+title: "JSON 转 TypeScript：一键生成接口"
+description: "用任意 JSON 对象生成 TypeScript 接口。识别嵌套类型、可选字段、数组和联合类型。粘贴一段 API 响应即可。"
+sidebar_label: "JSON 转 TypeScript"
+keywords:
+  - "json to typescript"
+  - "typescript interface generator"
+  - "json to ts"
+  - "generate typescript from json"
+  - "ts type generator"
+  - "json types"
+  - "free typescript generator"
+last_update:
+  date: 2026-12-26
+  author: "ZTools 团队"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# JSON 转 TypeScript
+
+JSON 转 TypeScript 工具分析一段 JSON 示例（通常是 API 响应），输出对应的 TypeScript `interface` 定义，自动推断基本类型、数组、嵌套对象，并从同级的示例中得出联合类型。ZTools JSON 转 TypeScript 工具能处理嵌套很深的结构、可选字段（数组中某些对象有、某些没有的键）和联合类型（一个值有时是字符串，有时是数字）。结果可以直接放进 `.ts` 文件。
+
+<ToolCTA href="https://ztools.zaions.com/json-to-typescript" toolName="JSON 转 TypeScript" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"工具怎样处理 null 值？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"有时为 null 的字段得到 T | null。始终为 null 的字段只得到 null，所以请使用该字段有值的示例。\"}},{\"@type\":\"Question\",\"name\":\"数组中的联合类型呢？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"同一数组中的对象会合并为一个类型。[{type: \\\"a\\\", x: 1}, {type: \\\"b\\\", y: 2}] 得到 type: string，x 和 y 可选，而不是可辨识联合；如果需要，请手动编写。混合的普通值则会变成联合类型，所以 [1, \\\"a\\\"] 得到 (number | string)[]。\"}},{\"@type\":\"Question\",\"name\":\"能直接从 JSON Schema 生成类型吗？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"这个工具从示例数据推断类型。输入是 JSON Schema 时，请用 npm 包 json-schema-to-typescript。\"}},{\"@type\":\"Question\",\"name\":\"会自动识别日期吗？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"JSON 没有原生的日期类型，日期以字符串出现，工具默认用 string。JSON.parse 得到的也是字符串，所以只有当你的代码先做了转换时，才用 Date。\"}},{\"@type\":\"Question\",\"name\":\"输出用 `interface` 还是 `type`？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"默认是 interface（更适合对象结构，支持声明合并）。如果你更喜欢 type，把“输出形式”切换为“类型别名”。根是数组时，始终用 type。\"}},{\"@type\":\"Question\",\"name\":\"生成的类型能发现所有运行时的不匹配吗？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"类型是从一个示例推断的，示例中没有的情况（不同的结构、意外的 null）发现不了。生产代码请始终用 zod 或 io-ts 在边界处验证。\"}}]}"}</script>
+</head>
+
+## 适用场景
+
+### 为第三方 API 集成增加类型安全
+
+你在调用一个没有 TypeScript SDK 的 REST API。粘贴示例响应，生成接口，编译器和编辑器就认识这些字段了，不用再写 `response: any`。
+
+### 用 JSON fixture 文件生成类型
+
+测试 fixture 是 JSON 文件。把它们转换为 TypeScript 接口，测试和生产代码就能导入同样的类型。
+
+### 把 JavaScript 代码库迁移到 TypeScript
+
+逐步迁移时，把示例数据的结构转换为 TypeScript 接口，用来给原本没有类型的 JS 代码标注类型。
+
+### 为新成员说明数据结构
+
+TypeScript 接口是对数据结构最精确的说明。从示例生成，放进文档或类型模块，新来的开发者一眼就能看到完整结构。
+
+## 工作原理
+
+1. <strong>把 JSON 示例粘贴到输入框</strong>：对象、数组，甚至单个值都行。它必须是有效的 JSON，否则你会看到解析器的消息。工具会逐层遍历结构，推断所有嵌套类型。
+2. <strong>设置命名</strong>：设置根类型名称（默认为 `Root`）。嵌套类型以键命名（`address` → `Address`），列表中的项用单数（`projects` → `Project`）。
+3. <strong>选择“接口”或“类型别名”</strong>：输出边输入边更新。“高级设置”中可以去掉 `export` 关键字，或把每个属性设为可选或只读。嵌套类型写在使用它们的类型之前。
+4. <strong>检查输出</strong>：类型显示在右侧。某些项缺少的字段标有 `?`；混合的值显示为 `string | number`。
+5. <strong>复制或下载</strong>：粘贴到项目中，或下载为 `types.ts`。
+
+## 示例
+
+<p><strong>输入：</strong> <bdi lang="en" dir="ltr" translate="no">{"{ \"name\": \"Ahsan\", \"age\": 32, \"tags\": [\"admin\", \"user\"] }"}</bdi></p>
+
+<strong>输出：</strong>
+
+<pre className="typedSample" lang="en" dir="ltr" translate="no">{"export interface Root {\n  name: string;\n  age: number;\n  tags: string[];\n}"}</pre>
+
+---
+
+<p><strong>输入：</strong> <bdi lang="en" dir="ltr" translate="no">{"[{ \"id\": 1, \"label\": \"a\" }, { \"id\": 2, \"label\": \"b\", \"extra\": true }]"}</bdi></p>
+
+<strong>输出：</strong>
+
+<pre className="typedSample" lang="en" dir="ltr" translate="no">{"export interface RootItem {\n  id: number;\n  label: string;\n  extra?: boolean;\n}\n\nexport type Root = RootItem[];"}</pre>
+
+## 常见问题
+
+<details>
+<summary><strong>工具怎样处理 null 值？</strong></summary>
+
+有时为 null 的字段得到 `T | null`。始终为 null 的字段只得到 `null`，所以请使用该字段有值的示例。
+
+</details>
+
+<details>
+<summary><strong>数组中的联合类型呢？</strong></summary>
+
+同一数组中的对象会合并为一个类型。`[\{type: "a", x: 1\}, \{type: "b", y: 2\}]` 得到 `type: string`，`x` 和 `y` 可选，而不是可辨识联合；如果需要，请手动编写。混合的普通值则会变成联合类型，所以 `[1, "a"]` 得到 `(number | string)[]`。
+
+</details>
+
+<details>
+<summary><strong>能直接从 JSON Schema 生成类型吗？</strong></summary>
+
+这个工具从示例数据推断类型。输入是 JSON Schema 时，请用 npm 包 `json-schema-to-typescript`。
+
+</details>
+
+<details>
+<summary><strong>会自动识别日期吗？</strong></summary>
+
+JSON 没有原生的日期类型，日期以字符串出现，工具默认用 `string`。`JSON.parse` 得到的也是字符串，所以只有当你的代码先做了转换时，才用 `Date`。
+
+</details>
+
+<details>
+<summary><strong>输出用 `interface` 还是 `type`？</strong></summary>
+
+默认是 `interface`（更适合对象结构，支持声明合并）。如果你更喜欢 `type`，把“输出形式”切换为“类型别名”。根是数组时，始终用 `type`。
+
+</details>
+
+<details>
+<summary><strong>生成的类型能发现所有运行时的不匹配吗？</strong></summary>
+
+类型是从一个示例推断的，示例中没有的情况（不同的结构、意外的 null）发现不了。生产代码请始终用 `zod` 或 `io-ts` 在边界处验证。
+
+</details>
+
+## 技巧
+
+- 提供有代表性的示例，最好是包含几条不同记录的数组，这样某些记录缺少的字段就会标为可选。
+- 生成之后，如果 JSON 的 `string` 实际表示更具体的类型，请把类型中的 `string` 换成 branded type 或字面量联合类型。
+- 需要运行时验证时，把生成的类型与 `zod` schema 搭配使用，光靠类型无法在运行时防住格式错误的输入。
+- API 变化时重新生成，把新输出与旧的做差异对比，就能发现破坏性更改。
+
+## 立即试用
+
+前往 <strong>[https://ztools.zaions.com/zh-Hans/json-to-typescript](https://ztools.zaions.com/zh-Hans/json-to-typescript)</strong> 打开并使用“JSON 转 TypeScript”。
+
+[打开工具 ↗](https://ztools.zaions.com/zh-Hans/json-to-typescript)
+
+---
+
+<small>最近更新：2026-12-26 · 作者：ZTools 团队 · [在 GitHub 上编辑此页](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/zh-Hans/docusaurus-plugin-content-docs/current/tools/developer/json-to-typescript.mdx)</small>

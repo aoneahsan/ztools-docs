@@ -1,0 +1,124 @@
+---
+id: jwt-encoder-decoder
+title: "JWT のエンコード/デコード — 署名と検証、無料"
+description: "どんな JWT もデコードし、HS256、HS384、HS512 でトークンの署名と検証ができます。クレームを変えて署名し直し、公開の前に API の反応を試しましょう。"
+sidebar_label: "JWT のエンコード/デコード"
+keywords:
+  - "jwt encoder decoder"
+  - "jwt online debugger"
+  - "json web token tool"
+  - "sign jwt online"
+  - "verify jwt signature"
+last_update:
+  date: 2026-12-26
+  author: "ZTools チーム"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# JWT のエンコード/デコード
+
+JWT（JSON Web Token）は、認証と認可に使われる、署名付きの短いトークンの形式です。ドットで区切った header.payload.signature の 3 つの部分があり、それぞれ base64url でエンコードされています。ヘッダーは署名のアルゴリズムを示し、ペイロードにはクレーム（ユーザー ID、有効期限、独自のデータ）が入り、署名はトークンが改ざんされていないことを証明します。ZTools の「JWT のエンコード/デコード」では、3 つの部分からなるどんな JWT もデコードしてクレームを確かめられます。独自のクレームで新しい JWT を作り、HS256、HS384、HS512（共有シークレットを使う HMAC）で署名と検証もできます。RS256、ES256 など、公開鍵を使うトークンは、デコードはできますが、ここでは検証できません。すべてブラウザー内で動作します。
+
+<ToolCTA href="https://ztools.zaions.com/jwt-encoder-decoder" toolName="JWT のエンコード/デコード" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"ブラウザーで署名しても安全ですか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"署名はお使いのデバイスの JavaScript で行われ、シークレットがブラウザーの外に出ることはありません。テスト用の機能です。本番のトークンはバックエンドで署名してください。本番では、クライアント側の署名を決して信頼しないでください。\"}},{\"@type\":\"Question\",\"name\":\"HS256、RS256、ES256 はどう違いますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"HS256 は対称型で、1 つの鍵を共有します。簡単ですが、検証できる相手は署名もできてしまいます。RS256 と ES256 は非対称型で、秘密鍵で署名し、公開鍵で検証します。いくつものサービスや取引先と使うのに向いています。ES256 のほうが鍵と署名が短くなります。このツールで署名と検証ができるのは、HS 系だけです。\"}},{\"@type\":\"Question\",\"name\":\"検証しなくてもペイロードを読めますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"はい。base64 はエンコードで、暗号化ではありません。JWT を持っている人なら、誰でもペイロードを読めます。JWT のペイロードに秘密の情報を入れないでください。\"}},{\"@type\":\"Question\",\"name\":\"「exp」はどう扱われますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"「exp」クレームは UNIX タイムスタンプです。日時に直して表示し、過ぎるとトークンに「期限切れ」と付けます。「nbf」も確かめます。ほとんどの JWT ライブラリは、検証のときに期限切れのトークンを拒否します。\"}},{\"@type\":\"Question\",\"name\":\"プライバシーは守られますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"すべてブラウザー内で動作します。\"}}]}"}</script>
+</head>
+
+## 使いどころ
+
+### デバッグ中に JWT の中身を見る
+
+API から JWT が返ってきた。デコードして、どんなクレームが入っているかを見ましょう。ユーザー、スコープ、有効期限が想定どおりかを確かめられます。
+
+### テスト用のトークンを作る
+
+手元の開発で、決まったシークレットで署名した JWT が必要。入力に合わせて、署名済みのトークンができます。
+
+### トークンの署名を検証する
+
+API がトークンを拒否する。共有シークレットを入力して、署名が一致するかを確かめましょう。HS256、HS384、HS512 のトークンに対応しています。
+
+### JWT の仕組みを学ぶ
+
+自分でデコードして、ヘッダー、ペイロード、署名の関係を確かめましょう。
+
+## 仕組み
+
+1. <strong>デコードして検証する</strong>：JWT を貼り付けます。ドットで分け、ヘッダーとペイロードを base64 からデコードして JSON で表示し、標準のクレームを説明します。
+2. <strong>エンコードして署名する</strong>：アルゴリズムを選び、シークレットを入力し、ペイロードを編集します。ヘッダーは自動で作られ、「詳細設定」で編集もできます。
+3. <strong>署名を確かめる</strong>：デコードの画面で、署名のシークレットを入力します。HMAC を計算し直し、一致するかどうかを表示します。Base64 のシークレットには、専用のスイッチがあります。
+4. <strong>結果を読む</strong>：デコードでは、整形された JSON と、読める形の日時が表示されます。エンコードでは、header.payload.signature の文字列をコピーするかダウンロードできます。
+
+## 例
+
+<p><strong>入力：</strong> <bdi lang="en" dir="ltr" translate="no">{"JWT eyJhbGc...XYZ.abc...123"}</bdi></p>
+
+<p><strong>出力：</strong> <bdi lang="en" dir="ltr" translate="no">{"Decoded header: {alg:\"HS256\",typ:\"JWT\"}. Payload: {sub:\"user1\",iat:1700000000,exp:1700003600}."}</bdi></p>
+
+---
+
+<p><strong>入力：</strong> <bdi lang="en" dir="ltr" translate="no">{"Encode: payload {\"sub\":\"alice\",\"exp\":9999999999}, alg HS256, secret \"test\""}</bdi></p>
+
+<p><strong>出力：</strong> <bdi lang="en" dir="ltr" translate="no">{"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJhbGljZSIsImV4cCI6OTk5OTk5OTk5OX0.iX-hJHJDTUYheIi7pMHHsu0TfN0RELjEfHxIYjrymQY"}</bdi></p>
+
+---
+
+<p><strong>入力：</strong> <bdi lang="en" dir="ltr" translate="no">{"Verify with wrong secret"}</bdi></p>
+
+<p><strong>出力：</strong> <bdi lang="en" dir="ltr" translate="no">{"\"Signature does not match — wrong secret, or the token was altered.\""}</bdi></p>
+
+## よくある質問
+
+<details>
+<summary><strong>ブラウザーで署名しても安全ですか？</strong></summary>
+
+署名はお使いのデバイスの JavaScript で行われ、シークレットがブラウザーの外に出ることはありません。テスト用の機能です。本番のトークンはバックエンドで署名してください。本番では、クライアント側の署名を決して信頼しないでください。
+
+</details>
+
+<details>
+<summary><strong>HS256、RS256、ES256 はどう違いますか？</strong></summary>
+
+HS256 は対称型で、1 つの鍵を共有します。簡単ですが、検証できる相手は署名もできてしまいます。RS256 と ES256 は非対称型で、秘密鍵で署名し、公開鍵で検証します。いくつものサービスや取引先と使うのに向いています。ES256 のほうが鍵と署名が短くなります。このツールで署名と検証ができるのは、HS 系だけです。
+
+</details>
+
+<details>
+<summary><strong>検証しなくてもペイロードを読めますか？</strong></summary>
+
+はい。base64 はエンコードで、暗号化ではありません。JWT を持っている人なら、誰でもペイロードを読めます。JWT のペイロードに秘密の情報を入れないでください。
+
+</details>
+
+<details>
+<summary><strong>「exp」はどう扱われますか？</strong></summary>
+
+「exp」クレームは UNIX タイムスタンプです。日時に直して表示し、過ぎるとトークンに「期限切れ」と付けます。「nbf」も確かめます。ほとんどの JWT ライブラリは、検証のときに期限切れのトークンを拒否します。
+
+</details>
+
+<details>
+<summary><strong>プライバシーは守られますか？</strong></summary>
+
+すべてブラウザー内で動作します。
+
+</details>
+
+## ヒント
+
+- 秘密の情報（パスワード、トークン、個人情報）は、JWT のペイロードに決して入れないでください。JWT を持っている人なら、誰でも読めます。
+- 本番では、ほかの相手がトークンを検証するなら、RS256 か ES256 を使い、鍵を定期的に入れ替えましょう。HS256 は、署名と検証の両方を行うサービスに向いています。
+- 「exp」「iat」「nbf」のクレームは、必ずサーバー側で検証してください。JWT の形をしているだけで信頼してはいけません。
+- デバッグでは、「サンプルを読み込む」を押し、シークレットに your-256-bit-secret と入力しましょう。署名が検証済みと表示されるので、先に正しい結果を確かめられます。
+
+## 今すぐ試す
+
+<strong>[https://ztools.zaions.com/ja/jwt-encoder-decoder](https://ztools.zaions.com/ja/jwt-encoder-decoder)</strong>でJWT のエンコード/デコードを開いて使います。
+
+[ツールを開く ↗](https://ztools.zaions.com/ja/jwt-encoder-decoder)
+
+---
+
+<small>最終更新：2026-12-26 · 執筆：ZTools チーム · [このページを GitHub で編集](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/ja/docusaurus-plugin-content-docs/current/tools/encoding/jwt-encoder-decoder.mdx)</small>

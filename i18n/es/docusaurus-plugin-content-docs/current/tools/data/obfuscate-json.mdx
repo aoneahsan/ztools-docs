@@ -1,0 +1,131 @@
+---
+id: obfuscate-json
+title: "Ofuscar JSON en línea: escápalo a uXXXX o minifícalo"
+description: "Haz que un JSON no se lea a simple vista: los caracteres pasan a códigos uXXXX y el archivo sigue dando los mismos datos. O solo minifícalo. No es cifrado."
+sidebar_label: "Ofuscar JSON"
+keywords:
+  - "obfuscate json"
+  - "json unicode escape"
+  - "escape json characters"
+  - "json obfuscator"
+  - "minify json"
+last_update:
+  date: 2026-12-27
+  author: "El equipo de ZTools"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# Ofuscar JSON
+
+Ofuscar un JSON es hacerlo difícil de leer sin cambiar lo que dice. Esta herramienta reescribe los caracteres de las claves y los valores como códigos \\uXXXX, así que "Ada" queda como "\\u0041\\u0064\\u0061". El resultado sigue siendo JSON válido, y cualquier analizador lo devuelve a los mismos datos. Eso también significa que no guarda ningún secreto: no es cifrado, y no enmascara ni quita datos personales. Si un archivo contiene correos, tokens o nombres, reemplázalos antes de compartirlo. Ofuscar JSON de ZTools funciona en el navegador y tiene dos métodos: Minificar (sin espacios ni saltos de línea) y Ofuscar (caracteres escapados).
+
+<ToolCTA href="https://ztools.zaions.com/obfuscate-json" toolName="Ofuscar JSON" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"¿Esto anonimiza mis datos?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"No. Los nombres, los correos y los números siguen ahí, y cualquier analizador de JSON los muestra. Para compartir un archivo con seguridad, reemplaza antes los valores sensibles.\"}},{\"@type\":\"Question\",\"name\":\"¿Se puede deshacer la ofuscación?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Sí, en segundos: JSON.parse o cualquier formateador de JSON devuelve el texto original. Nunca la uses para esconder contraseñas, tokens o claves.\"}},{\"@type\":\"Question\",\"name\":\"¿Fallará la validación de mi esquema?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"No. Después de analizarlos, los datos son los mismos, así que los tipos, los formatos y los nombres de las claves siguen coincidiendo.\"}},{\"@type\":\"Question\",\"name\":\"¿Se ofuscan los valores dentro de un arreglo?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Sí. Las cadenas se escapan a cualquier profundidad, dentro de arreglos y de objetos anidados. Los números, true, false y null quedan como están, porque JSON no tiene una forma escapada para ellos.\"}},{\"@type\":\"Question\",\"name\":\"¿Un JSON escapado se puede compartir según las normas de privacidad?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Escaparlo no cambia nada en ese sentido: un dato personal escapado sigue siendo un dato personal. La herramienta funciona en tu navegador y no sube lo que pegas. Para saber qué puedes compartir, pregunta a quien se ocupe de la privacidad en tu organización.\"}},{\"@type\":\"Question\",\"name\":\"¿Por qué el resultado es más grande que la entrada?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Cada carácter escapado ocupa seis bytes, donde una letra simple ocupa uno, así que Ofuscar puede hacer un archivo varias veces más grande. Minificar lo hace más pequeño.\"}}]}"}</script>
+</head>
+
+## Casos de uso
+
+### Que no se lean de un vistazo los datos de un cuestionario o un juego
+
+Las respuestas de un cuestionario o los datos de un nivel guardados en JSON se leen fácilmente en las herramientas de desarrollo del navegador. Escapados ya no saltan a la vista, aunque quien decodifique el archivo todavía puede leerlos.
+
+### Pasar JSON por un sistema que solo acepta ASCII
+
+Un sistema de registros o un campo de configuración antiguo estropea los acentos y los emojis. Activa “Escapar solo lo que no es ASCII” y Zürich queda como Z\\u00fcrich, mientras que el texto sin acentos se sigue leyendo.
+
+### Poner JSON dentro de una página web
+
+Un JSON dentro de una etiqueta script rompe la página si un valor contiene el cierre de esa etiqueta. La opción “Seguro para script” escribe / como \\/ para que nada de tus datos pueda cerrarla antes de tiempo.
+
+### Reducir el tamaño de un envío
+
+Minificar quita todos los espacios y saltos de línea que están fuera de las cadenas. Las insignias sobre el resultado muestran el tamaño antes y después.
+
+## Cómo funciona
+
+1. <strong>Pega el JSON</strong>: La herramienta lo comprueba con JSON.parse. Los comentarios, las comillas simples y las comas finales dan un error con la línea y la columna.
+2. <strong>Elige un método</strong>: Minificar quita espacios y saltos de línea. Ofuscar hace lo mismo y además escribe los caracteres entre comillas como códigos \\uXXXX.
+3. <strong>Ajusta los detalles</strong>: En Configuración avanzada puedes dejar legibles los nombres de las claves, escapar solo los caracteres que no son ASCII, hacer el resultado seguro para una etiqueta script u ordenar las claves de la A a la Z.
+4. <strong>Copia o descarga</strong>: El resultado se actualiza mientras escribes. Cópialo o descárgalo como archivo .json.
+
+## Ejemplos
+
+<p><strong>Entrada:</strong> <bdi lang="en" dir="ltr" translate="no">{"{\"email\":\"a@b.co\"}, Obfuscate"}</bdi></p>
+
+<p><strong>Resultado:</strong> <bdi lang="en" dir="ltr" translate="no">{"{\"\\u0065\\u006d\\u0061\\u0069\\u006c\":\"\\u0061\\u0040\\u0062\\u002e\\u0063\\u006f\"}. Any JSON parser reads it back as the original."}</bdi></p>
+
+---
+
+<p><strong>Entrada:</strong> <bdi lang="en" dir="ltr" translate="no">{"{\"city\":\"Zürich\"}, Obfuscate with \"Escape non-ASCII only\""}</bdi></p>
+
+<p><strong>Resultado:</strong> <bdi lang="en" dir="ltr" translate="no">{"{\"city\":\"Z\\u00fcrich\"}. Only the ü changes."}</bdi></p>
+
+---
+
+<p><strong>Entrada:</strong> <bdi lang="en" dir="ltr" translate="no">{"{\"url\":\"a/b\"}, Minify with \"Script-safe\""}</bdi></p>
+
+<p><strong>Resultado:</strong> <bdi lang="en" dir="ltr" translate="no">{"{\"url\":\"a\\/b\"}. A parser reads it back as a/b."}</bdi></p>
+
+## Preguntas frecuentes
+
+<details>
+<summary><strong>¿Esto anonimiza mis datos?</strong></summary>
+
+No. Los nombres, los correos y los números siguen ahí, y cualquier analizador de JSON los muestra. Para compartir un archivo con seguridad, reemplaza antes los valores sensibles.
+
+</details>
+
+<details>
+<summary><strong>¿Se puede deshacer la ofuscación?</strong></summary>
+
+Sí, en segundos: JSON.parse o cualquier formateador de JSON devuelve el texto original. Nunca la uses para esconder contraseñas, tokens o claves.
+
+</details>
+
+<details>
+<summary><strong>¿Fallará la validación de mi esquema?</strong></summary>
+
+No. Después de analizarlos, los datos son los mismos, así que los tipos, los formatos y los nombres de las claves siguen coincidiendo.
+
+</details>
+
+<details>
+<summary><strong>¿Se ofuscan los valores dentro de un arreglo?</strong></summary>
+
+Sí. Las cadenas se escapan a cualquier profundidad, dentro de arreglos y de objetos anidados. Los números, true, false y null quedan como están, porque JSON no tiene una forma escapada para ellos.
+
+</details>
+
+<details>
+<summary><strong>¿Un JSON escapado se puede compartir según las normas de privacidad?</strong></summary>
+
+Escaparlo no cambia nada en ese sentido: un dato personal escapado sigue siendo un dato personal. La herramienta funciona en tu navegador y no sube lo que pegas. Para saber qué puedes compartir, pregunta a quien se ocupe de la privacidad en tu organización.
+
+</details>
+
+<details>
+<summary><strong>¿Por qué el resultado es más grande que la entrada?</strong></summary>
+
+Cada carácter escapado ocupa seis bytes, donde una letra simple ocupa uno, así que Ofuscar puede hacer un archivo varias veces más grande. Minificar lo hace más pequeño.
+
+</details>
+
+## Consejos
+
+- Desactiva “Escapar también las claves” si alguien todavía necesita encontrar un campo por su nombre.
+- En los navegadores actuales, los números de identificación largos conservan aquí todos sus dígitos, pero el JavaScript que lea después el archivo redondea los enteros mayores que 9,007,199,254,740,991. Para no arriesgarte, ponlos entre comillas.
+- Para volver a leer un archivo ofuscado, pégalo aquí y elige Minificar, o ábrelo en el Visor de JSON.
+- Busca secretos antes de publicar cualquier JSON, escapado o no. Las trazas de error suelen contener rutas con nombres de usuario o identificadores.
+
+## Probar ahora
+
+Abre Ofuscar JSON en <strong>[https://ztools.zaions.com/es/obfuscate-json](https://ztools.zaions.com/es/obfuscate-json)</strong> para usar la herramienta.
+
+[Abrir la herramienta ↗](https://ztools.zaions.com/es/obfuscate-json)
+
+---
+
+<small>Última actualización: 2026-12-27 · Autor: El equipo de ZTools · [Editar esta página en GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/es/docusaurus-plugin-content-docs/current/tools/data/obfuscate-json.mdx)</small>

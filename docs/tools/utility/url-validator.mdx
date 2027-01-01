@@ -1,26 +1,26 @@
 ---
 id: url-validator
-title: "URL Validator — Syntax + Reachability Check for Links (Free)"
-description: "Validate URLs: syntax, scheme, host, optional reachability check (HEAD). Bulk check up to 500 URLs. Export the results with each status code and final address."
+title: "URL Validator — Check the Syntax and See Every Part"
+description: "Check whether a URL is written correctly and split it into scheme, host, port, path and query. Paste up to 500 at once. It does not open the links."
 sidebar_label: "URL Validator"
 keywords:
   - "url validator"
   - "link validator"
-  - "broken link checker"
+  - "url parser"
   - "url syntax check"
   - "bulk url validator"
-  - "dead link checker"
+  - "query string parser"
   - "free url checker"
 last_update:
-  date: 2026-05-05
-  author: The ZTools team
+  date: 2026-12-26
+  author: "The ZTools team"
 ---
 
 import ToolCTA from '@site/src/components/ToolCTA';
 
 # URL Validator
 
-A URL validator checks whether a string is a syntactically valid URL (per WHATWG URL spec) — correct scheme, host, port, path, query, fragment — and optionally probes the URL to see if it actually resolves and returns a successful HTTP status, distinguishing dead links, redirects, and broken paths. The ZTools URL Validator handles bulk lists up to 500 URLs, supports HTTP / HTTPS / FTP / mailto / tel / custom schemes, exports labelled CSV with status code and final-URL columns, and is the right pre-flight check before importing a CSV of links into a CMS or CRM.
+A URL validator checks whether a string is a syntactically valid URL (per WHATWG URL spec) — correct scheme, host, port, path, query, fragment — and shows you what each part is. The ZTools URL Validator checks one URL with a full breakdown or a list of up to 500, accepts http, https, ftp, mailto, tel and other schemes, and says why a URL fails. You can also demand a scheme, http or https only, or a proper domain ending. It reads the text only and never opens the address, so it cannot tell you whether a page is still there.
 
 <ToolCTA href="https://ztools.zaions.com/url-validator" toolName="URL Validator" kind="browser" />
 
@@ -28,104 +28,104 @@ A URL validator checks whether a string is a syntactically valid URL (per WHATWG
 
 ### CMS content audit
 
-Editors paste hundreds of links. Validate before publish; catch typos ("htttp://", missing TLD, dangling redirects) before users see them.
+Editors paste hundreds of links. With "http / https only" and "Require a TLD" on, a list check catches "htttp://" and a missing .com before readers do.
 
 ### CSV / spreadsheet cleanup
 
-A "links" column in a spreadsheet has dirty formatting. Bulk-validate; emit clean canonical URLs and flag dead ones.
+A "links" column in a spreadsheet has dirty formatting. Paste it, read the reasons for the bad ones, and use "Copy valid" to get the good ones back in a normalised form.
 
-### Link-rot survey
+### Taking a long link apart
 
-Old blog posts accumulate dead links. Run reachability check; produce a CSV of broken URLs to fix or replace.
+A campaign link with ten parameters is hard to read. The breakdown lists each parameter with its value, already decoded.
 
 ### Form input validation
 
-User-supplied homepage URL on profile signup. Strict syntax + reachability check ensures the link is actually browsable.
+Building a form that takes a homepage address? Try odd inputs here first to see how a browser reads them.
 
 ## How it works
 
-1. **Paste URL(s)** — Single URL or one-per-line bulk up to 500. Auto-detect scheme; missing scheme prompts whether to assume https://.
-2. **Syntax parse** — WHATWG URL parser confirms scheme, host, port, path, query, fragment.
-3. **Optional reachability** — HEAD request via the browser; reports HTTP status, final URL after redirects, and content-type. Skipped when CORS blocks the host.
-4. **Inspect results** — syntax_valid, status_code, final_url, redirect_count, content_type. Dead links show 404 / 410 / DNS error.
-5. **Export** — CSV / JSON with one row per URL.
+1. <strong>Paste URL(s)</strong> — Choose "Single URL", or "Bulk" for one per line, up to 500. If there is no scheme, https:// is assumed and a note says so.
+2. <strong>Read the verdict</strong> — The URL is read by the browser's own parser. You get valid or invalid with the reason, and notes such as "uses http://" or a password inside the link.
+3. <strong>Look at the parts</strong> — In single mode: the normalised URL, scheme, username, password, host, port, path, query, fragment and origin, plus a list of the query parameters.
+4. <strong>Set stricter rules (optional)</strong> — Under Advanced settings: require a protocol, allow only http and https, require a TLD, or refuse localhost and IP addresses.
+5. <strong>Copy or download</strong> — Copy the breakdown of one URL. For a list, copy the valid ones or download a .txt report with a line for each.
 
 ## Examples
 
-**Input:** https://example.com/path?q=1#top
+<strong>Input:</strong> https://example.com/path?q=1#top
 
-**Output:** syntax_valid=true, scheme=https, host=example.com, status=200
-
----
-
-**Input:** htttp://broken-typo.com
-
-**Output:** syntax_valid=false, reason="invalid scheme"
+<strong>Output:</strong> Valid: https, example.com, port 443 (default), path /path, query q=1, fragment #top
 
 ---
 
-**Input:** https://www.google.com
+<strong>Input:</strong> htttp://broken-typo.com, with "http / https only" on
 
-**Output:** syntax_valid=true, status=200, final_url=https://www.google.com/
+<strong>Output:</strong> Invalid: scheme "htttp" is not allowed, only http and https are
+
+---
+
+<strong>Input:</strong> münchen.de/straße
+
+<strong>Output:</strong> Valid, https:// assumed: https://xn--mnchen-3ya.de/stra%C3%9Fe
 
 ## Frequently asked questions
 
 <details>
-<summary>**Does the reachability check follow redirects?**</summary>
+<summary><strong>Does it tell me if a link is dead?</strong></summary>
 
-Yes — up to 10 hops. final_url shows the destination; redirect_count shows how many hops it took.
-
-</details>
-
-<details>
-<summary>**Why is reachability blocked for some hosts?**</summary>
-
-CORS — the browser only allows cross-origin HEAD requests when the server permits it. For locked-down hosts the syntax check still works; reachability returns "blocked".
+No. It never opens the URL, so a perfectly written link can still lead to a missing page. Open it in a tab to be sure.
 
 </details>
 
 <details>
-<summary>**What about HTTPS certificate issues?**</summary>
+<summary><strong>Why is a strange address marked valid?</strong></summary>
 
-Browsers report TLS failures as fetch errors. The validator surfaces "TLS error" so you know the link is fundamentally broken even if the syntax is fine.
-
-</details>
-
-<details>
-<summary>**Can it detect dead links inside content?**</summary>
-
-Yes — paste the entire content; the validator extracts URLs (http/https) and checks each. Useful for a single-page audit.
+Because the URL standard is generous: foo:bar and http://localhost are both valid URLs. Turn on "http / https only" and "Require a TLD" if you only want ordinary web addresses.
 
 </details>
 
 <details>
-<summary>**Does it handle internationalised domain names?**</summary>
+<summary><strong>What about HTTPS certificate issues?</strong></summary>
 
-Yes — IDN ("xn--..." or unicode) parses cleanly. Reachability uses the punycode form internally.
+They are not checked, because the site is never contacted. "Secure (HTTPS)" only means the address starts with https.
 
 </details>
 
 <details>
-<summary>**Is the data uploaded?**</summary>
+<summary><strong>Can I paste a whole article?</strong></summary>
 
-Syntax parsing is fully local. Reachability checks fetch the URLs from your browser — that traffic obviously hits the target servers but does not pass through any third-party proxy.
+No, it treats each line as one URL. Pull the links out first, then paste them one per line.
+
+</details>
+
+<details>
+<summary><strong>Does it handle internationalised domain names?</strong></summary>
+
+Yes. münchen.de is read as xn--mnchen-3ya.de, the form browsers use, and a note says so.
+
+</details>
+
+<details>
+<summary><strong>Is the data uploaded?</strong></summary>
+
+No. The check runs in your browser, and neither we nor the sites in your list hear about it.
 
 </details>
 
 ## Tips
 
-- Always run syntax + reachability for content audits — syntax alone misses dead links that look fine.
-- For CMS imports, soft-suppress dead URLs — do not silently delete; editors may want to fix them.
-- When CORS blocks reachability, fall back to a server-side checker for those specific hosts.
-- Tag long redirect chains for review — they are slow and often indicate stale tracking links.
-- For RSS / sitemap audits, this tool plus periodic re-runs catches link rot before users do.
+- A valid URL is not a working one: for a content audit, open the links as well.
+- For CMS imports, send the invalid ones back to the editors with the reasons from the report; most are small slips.
+- Look at the notes: a username and password inside a URL should never be shared.
+- Check the parameter list for tracking tags such as utm_source before you pass a link on.
+- Use the normalised URL in your records, so the same address is not stored twice in two spellings.
 
 ## Try it now
 
-Open URL Validator at **[https://ztools.zaions.com/url-validator](https://ztools.zaions.com/url-validator)** to use the tool.
+Open URL Validator at <strong>[https://ztools.zaions.com/url-validator](https://ztools.zaions.com/url-validator)</strong> to use the tool.
 
 [Open the tool ↗](https://ztools.zaions.com/url-validator)
 
 ---
 
-*Last updated: 2026-05-05 · Author: The ZTools team · [Edit this page on GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/docs/tools/utility/url-validator.mdx)*
+<small>Last updated: 2026-12-26 · Author: The ZTools team · [Edit this page on GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/docs/tools/utility/url-validator.mdx)</small>

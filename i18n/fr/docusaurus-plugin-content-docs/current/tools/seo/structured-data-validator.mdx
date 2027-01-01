@@ -1,0 +1,128 @@
+---
+id: structured-data-validator
+title: "Validateur de données structurées : JSON-LD et Schema.org"
+description: "Collez du JSON-LD et vérifiez-le pendant la saisie : JSON valide, @context, @type, champs obligatoires ou recommandés de 16 types Schema.org. Gratuit, sans envoi."
+sidebar_label: "Validateur de données structurées"
+keywords:
+  - "structured data validator"
+  - "json-ld validator"
+  - "schema.org validator"
+  - "rich results test"
+  - "json-ld syntax checker"
+  - "free schema tester"
+  - "json ld checker"
+last_update:
+  date: 2026-12-27
+  author: "L’équipe ZTools"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# Validateur de données structurées
+
+Un validateur de données structurées contrôle la description d’une page destinée aux machines avant que les moteurs ne la lisent. Le Validateur de données structurées de ZTools travaille sur le JSON-LD, le format que recommande Google : collez le code ou toute la balise `&lt;script&gt;`, et il vérifie la syntaxe JSON, `@context`, `@type`, les objets imbriqués et les valeurs vides. Pour 16 types courants (Article, NewsArticle, BlogPosting, Product, Offer, Organization, LocalBusiness, Person, WebSite, WebPage, FAQPage, BreadcrumbList, Event, Recipe, VideoObject, SoftwareApplication), il liste aussi les champs obligatoires et recommandés qui manquent. Microdata et RDFa ne sont pas lus.
+
+<ToolCTA href="https://ztools.zaions.com/structured-data-validator" toolName="Validateur de données structurées" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"JSON-LD, Microdata ou RDFa : lequel choisir ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"JSON-LD est le format recommandé par Google et le plus facile à maintenir (il tient dans un seul bloc \\u003cscript> du \\u003chead>). Microdata et RDFa mêlent leurs attributs au HTML et sont plus difficiles à gérer. Prenez JSON-LD pour un nouveau site ; convertissez les anciennes Microdata à l’occasion d’une refonte.\"}},{\"@type\":\"Question\",\"name\":\"Être éligible aux résultats enrichis, est-ce les obtenir ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Non. L’éligibilité est nécessaire mais ne suffit pas. Google choisit quand afficher un résultat enrichi d’après d’autres signaux de qualité (E-E-A-T, profondeur du contenu, réputation du site). Une page peut être valide à 100 % et ne jamais l’obtenir.\"}},{\"@type\":\"Question\",\"name\":\"Puis-je avoir plusieurs blocs JSON-LD sur une page ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Oui, et c’est même conseillé quand la page représente vraiment plusieurs entités (par ex. un article avec une BreadcrumbList, ou une page produit avec une Organization). Ici, vous pouvez coller toutes les balises script d’un coup ; chaque entité reçoit son propre rapport.\"}},{\"@type\":\"Question\",\"name\":\"Quelle différence avec le test des résultats enrichis de Google ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Ce validateur fonctionne dans votre navigateur, se met à jour pendant la saisie et vérifie aussi des types sans résultat enrichi, comme Person et WebSite. Celui de Google peut récupérer une page en ligne et applique ses règles complètes et actuelles. Prenez celui-ci pendant l’écriture du code, et celui de Google avant de publier.\"}},{\"@type\":\"Question\",\"name\":\"Et l’abus de FAQPage : est-ce encore indexé ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"En août 2023, Google a réservé les résultats enrichis de FAQ aux sites publics et de santé reconnus. Les autres sites peuvent toujours publier du balisage FAQPage, et il décrit toujours la page, mais n’attendez pas de questions dépliables dans les résultats.\"}},{\"@type\":\"Question\",\"name\":\"Le validateur repère-t-il un schéma en double ou contradictoire ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Non. Chaque entité est vérifiée seule ; deux blocs avec le même @id, ou des prix différents pour un même produit, passeront donc tous les deux. Comparez-les à l’œil dans le rapport.\"}}]}"}</script>
+</head>
+
+## Cas d’utilisation
+
+### Contrôler un nouveau JSON-LD avant publication
+
+Vous avez ajouté un schéma Article à un modèle de blog. Collez-le et voyez tout de suite si le titre, l’auteur et la date sont là, et quels champs recommandés, comme l’image et l’éditeur, manquent encore.
+
+### Comprendre pourquoi Search Console signale des erreurs de schéma
+
+Search Console dit qu’un champ manque. Copiez le bloc JSON-LD depuis la source de la page et collez-le ; le validateur nomme l’entité et le champ absent, et vous pouvez modifier le code dans la zone jusqu’à ce que l’avertissement disparaisse.
+
+### Passer de Microdata à JSON-LD
+
+Écrivez la version JSON-LD de vos anciennes Microdata et validez-la ici avant de les remplacer. L’outil ne lit que le nouveau JSON-LD ; comparez donc vous-même les champs avec l’ancien balisage.
+
+### Vérifier le balisage Product et Offer avant un lancement
+
+Pour Product, le validateur exige un nom et recommande image, brand, offers, sku et les notes. Collez une Offer seule, et il exige price et priceCurrency. La liste de Google pour les résultats marchands est plus longue ; terminez donc par le test des résultats enrichis.
+
+## Comment ça marche
+
+1. <strong>Collez votre JSON-LD</strong> : Collez le JSON seul ou avec sa balise `&lt;script type="application/ld+json"&gt;`. Si vous collez plusieurs balises script, tous leurs blocs JSON-LD sont lus et vérifiés ensemble. Il n’y a pas de champ URL.
+2. <strong>Chaque entité est reconnue à son @type</strong> : Un objet seul, un tableau et un `@graph` marchent tous, et chaque entité qu’ils contiennent reçoit son propre rapport. Un type hors des 16 reçoit un avertissement et seulement les contrôles généraux.
+3. <strong>Les champs sont comparés à une liste intégrée</strong> : Chaque type connu a ses champs obligatoires et recommandés. L’outil vérifie qu’ils sont là et non vides ; il ne vérifie pas si une date ou un prix a du sens.
+4. <strong>Lisez les réussites, les échecs et les avertissements</strong> : Échecs : JSON cassé, `@context` ou `@type` absent, champs obligatoires manquants. Avertissements : champs recommandés manquants, objets imbriqués sans type, chaînes vides. « Masquer les vérifications réussies » ne laisse que les problèmes.
+5. <strong>Copiez ou téléchargez le rapport</strong> : Le rapport est un simple fichier texte qui liste chaque contrôle de chaque entité.
+
+## Exemples
+
+<p><strong>Saisie :</strong> <bdi lang="en" dir="ltr" translate="no">{"JSON-LD Article with @context, @type, headline, author, datePublished"}</bdi></p>
+
+<p><strong>Résultat :</strong> <bdi lang="en" dir="ltr" translate="no">{"0 failed, 5 warnings: recommended fields image, dateModified, publisher, description and mainEntityOfPage are missing."}</bdi></p>
+
+---
+
+<p><strong>Saisie :</strong> <bdi lang="en" dir="ltr" translate="no">{"JSON-LD FAQPage with 3 questions"}</bdi></p>
+
+<p><strong>Résultat :</strong> <bdi lang="en" dir="ltr" translate="no">{"0 failed, 0 warnings. mainEntity is present, and the nested Question and Answer objects are noted as typed. Whether each answer has text is not checked."}</bdi></p>
+
+## Questions fréquentes
+
+<details>
+<summary><strong>JSON-LD, Microdata ou RDFa : lequel choisir ?</strong></summary>
+
+JSON-LD est le format recommandé par Google et le plus facile à maintenir (il tient dans un seul bloc `&lt;script&gt;` du `&lt;head&gt;`). Microdata et RDFa mêlent leurs attributs au HTML et sont plus difficiles à gérer. Prenez JSON-LD pour un nouveau site ; convertissez les anciennes Microdata à l’occasion d’une refonte.
+
+</details>
+
+<details>
+<summary><strong>Être éligible aux résultats enrichis, est-ce les obtenir ?</strong></summary>
+
+Non. L’éligibilité est nécessaire mais ne suffit pas. Google choisit quand afficher un résultat enrichi d’après d’autres signaux de qualité (E-E-A-T, profondeur du contenu, réputation du site). Une page peut être valide à 100 % et ne jamais l’obtenir.
+
+</details>
+
+<details>
+<summary><strong>Puis-je avoir plusieurs blocs JSON-LD sur une page ?</strong></summary>
+
+Oui, et c’est même conseillé quand la page représente vraiment plusieurs entités (par ex. un article avec une BreadcrumbList, ou une page produit avec une Organization). Ici, vous pouvez coller toutes les balises script d’un coup ; chaque entité reçoit son propre rapport.
+
+</details>
+
+<details>
+<summary><strong>Quelle différence avec le test des résultats enrichis de Google ?</strong></summary>
+
+Ce validateur fonctionne dans votre navigateur, se met à jour pendant la saisie et vérifie aussi des types sans résultat enrichi, comme Person et WebSite. Celui de Google peut récupérer une page en ligne et applique ses règles complètes et actuelles. Prenez celui-ci pendant l’écriture du code, et celui de Google avant de publier.
+
+</details>
+
+<details>
+<summary><strong>Et l’abus de FAQPage : est-ce encore indexé ?</strong></summary>
+
+En août 2023, Google a réservé les résultats enrichis de FAQ aux sites publics et de santé reconnus. Les autres sites peuvent toujours publier du balisage FAQPage, et il décrit toujours la page, mais n’attendez pas de questions dépliables dans les résultats.
+
+</details>
+
+<details>
+<summary><strong>Le validateur repère-t-il un schéma en double ou contradictoire ?</strong></summary>
+
+Non. Chaque entité est vérifiée seule ; deux blocs avec le même `@id`, ou des prix différents pour un même produit, passeront donc tous les deux. Comparez-les à l’œil dans le rapport.
+
+</details>
+
+## Astuces
+
+- Tenez-vous-en à JSON-LD ; abandonnez Microdata au fil des refontes.
+- Pour Article/BlogPosting, mettez toujours `datePublished` ET `dateModified` : `dateModified` est le signal de fraîcheur.
+- Pour un schéma Product, remplissez dès le départ offers avec price et priceCurrency : sans eux, un produit ne peut pas afficher de prix dans la recherche.
+- Validez de nouveau après chaque changement de modèle dans le CMS ; un défaut de modèle se répète sur toutes les pages qui l’utilisent.
+
+## Essayer maintenant
+
+Ouvrez Validateur de données structurées sur <strong>[https://ztools.zaions.com/fr/structured-data-validator](https://ztools.zaions.com/fr/structured-data-validator)</strong> pour utiliser l’outil.
+
+[Ouvrir l’outil ↗](https://ztools.zaions.com/fr/structured-data-validator)
+
+---
+
+<small>Dernière mise à jour : 2026-12-27 · Auteur : L’équipe ZTools · [Modifier cette page sur GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/fr/docusaurus-plugin-content-docs/current/tools/seo/structured-data-validator.mdx)</small>

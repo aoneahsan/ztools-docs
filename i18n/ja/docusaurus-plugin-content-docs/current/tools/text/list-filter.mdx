@@ -1,0 +1,146 @@
+---
+id: list-filter
+title: "リストの絞り込み — 含む行、先頭や末尾が一致する行を残す"
+description: "リストを貼り付けて、条件に合う行だけを残します。含む、で始まる、で終わる、完全一致、空ではない行。大文字と小文字の区別は選べます。結果をコピーできます。"
+sidebar_label: "リストの絞り込み"
+keywords:
+  - "list filter"
+  - "filter lines by text"
+  - "filter list online"
+  - "remove blank lines"
+  - "starts with filter"
+  - "ends with filter"
+  - "exact match filter"
+  - "text line filter"
+last_update:
+  date: 2026-12-26
+  author: "ZTools チーム"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# リストの絞り込み
+
+リストの絞り込みは、リストの中から選んだ条件に合う行だけを残し、ほかを捨てるツールです。1 行に 1 項目のリストを受け取り、含む、で始まる、で終わる、完全一致、空行、空ではない行という 6 種類の条件を使えます。大文字と小文字を区別するかどうかも選べます。表計算のフィルターや grep コマンドのプレーンテキスト版で、データがファイルではなく、貼り付けた 1 列である、というよくある場面に向いています。「リストを絞り込む」を押すと、一致した行が入力の横に表示されます。処理はブラウザー内で行われ、アップロードはありません。
+
+<ToolCTA href="https://ztools.zaions.com/list-filter" toolName="リストの絞り込み" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"元の順序は保たれますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"はい。絞り込みは、一致しない行を取り除くだけです。残った行は、貼り付けた順のままです。\"}},{\"@type\":\"Question\",\"name\":\"一致した行を残すのではなく、取り除くことはできますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"直接はできません。どの条件も、一致したものを残します。例外は「空行」と「空ではない行」で、「空ではない行」は実質的に「空行を取り除く」ことと同じです。それ以外は、絞り込んで一致した行を確かめてから、元のリストから手で取り除いてください。\"}},{\"@type\":\"Question\",\"name\":\"正規表現は使えますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"いいえ。6 種類の条件は、どれも文字列をそのまま比べます。パターンで一致させたいなら、正規表現テスターが向いています。このツールは、結果が予想どおりになるように、わざと簡単に作られています。\"}},{\"@type\":\"Question\",\"name\":\"リストはどこかにアップロードされますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"いいえ。絞り込みはすべてブラウザー内で行われ、リストはアップロードされません。社内のデータを含むリストも、自分のコンピューターから出ません。\"}},{\"@type\":\"Question\",\"name\":\"どんな行が空行とみなされますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"何も書かれていない行と、スペースやタブだけの行です。「空ではない行」は、両方を取り除きます。\"}},{\"@type\":\"Question\",\"name\":\"どのくらい大きなリストまで扱えますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"決まった上限はなく、数百行や数千行のふつうのリストなら問題ありません。クリップボードで扱える量のデータのために作られていて、非常に大きなファイルを扱うコマンドラインツールの代わりではありません。\"}},{\"@type\":\"Question\",\"name\":\"リストの並べ替えや重複の削除とは、何が違いますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"絞り込みは、どの行を残すかを決めます。並べ替えは順序を変え、重複の削除は繰り返しを取り除きます。ZTools にはそのための「リストの並べ替え」と「一覧の重複削除」があり、3 つを続けて使うことがよくあります。\"}}]}"}</script>
+</head>
+
+## 使いどころ
+
+### 貼り付けたメールアドレスの一覧から、1 つのドメインを取り出す
+
+表計算から書き出したアドレスの列を貼り付け、「で終わる」に自社のドメインを指定すると、社内の宛先と社外の宛先を分けられます。数式を書く必要はなく、メッセージやレポートからコピーしただけのリストにも使えます。
+
+### 貼り付けたデータから空行を取り除く
+
+PDF、表示された表、チャットのメッセージからコピーすると、空行がよく混ざります。「空ではない行」を使えば一度で取り除け、フォーム、設定ファイル、ほかのツールにすぐ貼り付けられるきれいなリストになります。
+
+### ログや書き出したデータから、該当する項目を抜き出す
+
+数百行の中から、特定の ID、状態、パスが出てくる行だけが欲しいとき、「含む」ならすぐに見つかります。データがもうクリップボードにあり、ターミナルやエディターに移すほうが手間になるときに便利です。
+
+### 特定の値がちょうど含まれているかを確かめる
+
+「完全一致」は、「この文字列そのものがリストにあるか」に、部分一致のような誤った一致なしで答えます。「user」は「username」に一致せず、長い項目の一部として出てくる値が、その項目自体と間違われることもありません。
+
+## 仕組み
+
+1. <strong>リストを貼り付ける</strong>：入力欄に、1 行に 1 つずつ項目を入れます。表計算の列、書き出したデータ、ログのまとまりなど、コピーできるリストなら何でも使えます。
+2. <strong>絞り込みの種類を選ぶ</strong>：「含む」「で始まる」「で終わる」「完全一致」「空行」「空ではない行」から選びます。最後の 2 つは、絞り込む文字が要りません。
+3. <strong>一致させる文字を入力する</strong>：照らし合わせる文字列を入力します。「空行」と「空ではない行」では、この欄は使いません。
+4. <strong>大文字と小文字の区別を決める</strong>：大文字と小文字に関係なく一致させるなら、「大文字と小文字を区別」のチェックを外したままにします。識別子やコードを絞り込むときなど、違いが大事な場合はチェックを入れます。
+5. <strong>絞り込んでコピーする</strong>：「リストを絞り込む」を押します。一致した行が「コピー」ボタンの付いた出力欄に表示され、何件見つかったかも知らせます。何かを変えたら、もう一度押してください。
+
+## 例
+
+<strong>入力：</strong>
+
+<pre className="typedSample" lang="en" dir="ltr" translate="no">{"List: alice@example.com, bob@other.org, carol@example.com\nFilter: ends with \"@example.com\""}</pre>
+
+<strong>出力：</strong>
+
+<pre className="typedSample" lang="en" dir="ltr" translate="no">{"alice@example.com\ncarol@example.com"}</pre>
+
+---
+
+<p><strong>入力：</strong> <bdi lang="en" dir="ltr" translate="no">{"List with several blank lines · Filter: non-empty lines"}</bdi></p>
+
+<p><strong>出力：</strong> <bdi lang="en" dir="ltr" translate="no">{"Every line that has content, with the blanks removed and the original order preserved."}</bdi></p>
+
+---
+
+<p><strong>入力：</strong> <bdi lang="en" dir="ltr" translate="no">{"List: user, username, users · Filter: exact match \"user\""}</bdi></p>
+
+<p><strong>出力：</strong> <bdi lang="en" dir="ltr" translate="no">{"user"}</bdi></p>
+
+## よくある質問
+
+<details>
+<summary><strong>元の順序は保たれますか？</strong></summary>
+
+はい。絞り込みは、一致しない行を取り除くだけです。残った行は、貼り付けた順のままです。
+
+</details>
+
+<details>
+<summary><strong>一致した行を残すのではなく、取り除くことはできますか？</strong></summary>
+
+直接はできません。どの条件も、一致したものを残します。例外は「空行」と「空ではない行」で、「空ではない行」は実質的に「空行を取り除く」ことと同じです。それ以外は、絞り込んで一致した行を確かめてから、元のリストから手で取り除いてください。
+
+</details>
+
+<details>
+<summary><strong>正規表現は使えますか？</strong></summary>
+
+いいえ。6 種類の条件は、どれも文字列をそのまま比べます。パターンで一致させたいなら、正規表現テスターが向いています。このツールは、結果が予想どおりになるように、わざと簡単に作られています。
+
+</details>
+
+<details>
+<summary><strong>リストはどこかにアップロードされますか？</strong></summary>
+
+いいえ。絞り込みはすべてブラウザー内で行われ、リストはアップロードされません。社内のデータを含むリストも、自分のコンピューターから出ません。
+
+</details>
+
+<details>
+<summary><strong>どんな行が空行とみなされますか？</strong></summary>
+
+何も書かれていない行と、スペースやタブだけの行です。「空ではない行」は、両方を取り除きます。
+
+</details>
+
+<details>
+<summary><strong>どのくらい大きなリストまで扱えますか？</strong></summary>
+
+決まった上限はなく、数百行や数千行のふつうのリストなら問題ありません。クリップボードで扱える量のデータのために作られていて、非常に大きなファイルを扱うコマンドラインツールの代わりではありません。
+
+</details>
+
+<details>
+<summary><strong>リストの並べ替えや重複の削除とは、何が違いますか？</strong></summary>
+
+絞り込みは、どの行を残すかを決めます。並べ替えは順序を変え、重複の削除は繰り返しを取り除きます。ZTools にはそのための「リストの並べ替え」と「一覧の重複削除」があり、3 つを続けて使うことがよくあります。
+
+</details>
+
+## ヒント
+
+- PDF やチャットのメッセージから貼り付けたときは、最初に「空ではない行」で絞り込みましょう。その結果を入力欄に戻してから、次の条件を使います。
+- 長い項目の中にも出てくる値には、「含む」ではなく「完全一致」を使いましょう。そうしないと、関係のない行まで集まります。
+- 人が入力したデータでは、大文字と小文字の区別をオフにし、識別子、コード、キーのように大文字と小文字に意味があるものではオンにしましょう。
+- ツールをつなげて使いましょう。ここで絞り込み、結果の重複を削除するか並べ替えれば、乱雑な貼り付けが、数ステップできれいなリストになります。
+
+## 今すぐ試す
+
+<strong>[https://ztools.zaions.com/ja/list-filter](https://ztools.zaions.com/ja/list-filter)</strong>でリストの絞り込みを開いて使います。
+
+[ツールを開く ↗](https://ztools.zaions.com/ja/list-filter)
+
+---
+
+<small>最終更新：2026-12-26 · 執筆：ZTools チーム · [このページを GitHub で編集](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/ja/docusaurus-plugin-content-docs/current/tools/text/list-filter.mdx)</small>

@@ -12,15 +12,15 @@ keywords:
   - "bulk random number generator"
   - "sample without replacement"
 last_update:
-  date: 2026-05-05
-  author: The ZTools team
+  date: 2026-12-27
+  author: "The ZTools team"
 ---
 
 import ToolCTA from '@site/src/components/ToolCTA';
 
 # Random Number Generator
 
-A random number generator produces unbiased numeric values inside a chosen range — integers or decimals, single values or bulk lists, with optional uniqueness — drawing from a cryptographically strong source so the output is suitable for raffles, sampling, statistical tests, password seeding, and game mechanics. The ZTools Random Number Generator runs entirely in the browser using the Web Crypto API for secure randomness, supports decimal precision, exclusive/inclusive bounds, no-repeat lists, and bulk export to CSV / JSON / clipboard, with a transparent algorithm choice (crypto vs Math.random) so users know what they are getting.
+A random number generator produces unbiased numeric values inside a chosen range — integers or decimals, single values or bulk lists, with optional uniqueness — drawing from a cryptographically strong source so the output is suitable for raffles, sampling, statistical tests, password seeding, and game mechanics. The ZTools Random Number Generator runs in your browser on the Web Crypto API. It does whole numbers and decimals with 0 to 10 places, lets you include or leave out the maximum, can refuse repeats, sorts the list if you ask, and gives you up to 10,000 numbers to copy or download as a text file.
 
 <ToolCTA href="https://ztools.zaions.com/random-number" toolName="Random Number Generator" kind="browser" />
 
@@ -28,104 +28,104 @@ A random number generator produces unbiased numeric values inside a chosen range
 
 ### Raffles and giveaways
 
-Pick a winner from 1,200 entrants. Generate one integer between 1 and 1,200; the entrant at that index wins. Crypto-strong RNG eliminates "the host rigged it" suspicions.
+Pick a winner from 1,200 entrants. Generate one integer between 1 and 1,200; the entrant at that index wins. The draw comes from the browser's cryptographic generator, so nobody can predict it; record the screen if entrants want to watch it happen.
 
 ### Statistical sampling
 
 Researchers sample 50 random survey IDs from a population of 5,000. Generate 50 unique integers in [1, 5000] and pull those rows from the dataset.
 
-### Game and simulation seeds
+### Game and simulation rolls
 
 Game designers test rare-drop mechanics. Generate 10,000 rolls in [1, 100] and count how many fall in the rare-drop band.
 
 ### Test data generation
 
-Need 1,000 random prices between 9.99 and 99.99 for a stress test. Decimal output with 2-place precision feeds the seed script.
+Need 1,000 random prices between 9.99 and 99.99 for a stress test. Decimal output with 2-place precision feeds the seed script, one price per line.
 
 ## How it works
 
-1. **Pick the type** — Integer or decimal. Decimals support 1–10 places of precision.
-2. **Set the range** — Min and max. Inclusive on both ends by default; toggle to exclusive if needed.
-3. **Choose count and uniqueness** — One value, or a bulk list (up to 10,000). Optional "no repeats" produces a sample without replacement.
-4. **Pick the source** — Crypto-strong (default, Web Crypto) or fast pseudo-random (Math.random) for non-security uses.
-5. **Generate and export** — Display as a list, copy to clipboard, or download CSV / JSON.
+1. <strong>Set the range</strong> — Type a minimum and a maximum, or tap a preset such as 1–6, 1–100 or Lottery 6 of 49. If the two are the wrong way round, they are swapped for you.
+2. <strong>Pick the type</strong> — Under Advanced settings, pick Integer or Decimal; decimals take 0 to 10 places. Both ends of the range can come up unless you switch off "Inclusive maximum".
+3. <strong>Choose count and uniqueness</strong> — One value, or a bulk list (up to 10,000). "Unique (no repeats)" gives a sample without replacement.
+4. <strong>Sort and separate</strong> — Keep the order they were drawn in, or sort up or down. Separate the numbers with commas, spaces, new lines, semicolons or pipes.
+5. <strong>Generate and copy</strong> — Press Generate, then copy the list or download it as a .txt file. With two or more numbers you also see the minimum, maximum, average and sum.
 
 ## Examples
 
-**Input:** Integer 1–100, count 5
+<strong>Input:</strong> Integer 1–100, count 5
 
-**Output:** 47, 12, 88, 3, 61
-
----
-
-**Input:** Decimal 0.0–1.0, precision 4, count 3
-
-**Output:** 0.4837, 0.0192, 0.7755
+<strong>Output:</strong> 47, 12, 88, 3, 61
 
 ---
 
-**Input:** Unique integers 1–1000, count 10
+<strong>Input:</strong> Decimal 0.0–1.0, precision 4, count 3
 
-**Output:** Ten distinct integers; perfect for sampling without replacement
+<strong>Output:</strong> 0.4837, 0.0192, 0.7755
+
+---
+
+<strong>Input:</strong> Unique integers 1–1000, count 10
+
+<strong>Output:</strong> Ten distinct integers; perfect for sampling without replacement
 
 ## Frequently asked questions
 
 <details>
-<summary>**Is it truly random?**</summary>
+<summary><strong>Is it truly random?</strong></summary>
 
-Cryptographically pseudo-random — indistinguishable from true random for any practical purpose. Web Crypto uses the OS entropy pool. Suitable for raffles, security seeds, and statistics.
-
-</details>
-
-<details>
-<summary>**Why offer Math.random as well?**</summary>
-
-Math.random is faster and fine for non-security uses (game prototyping, dummy data). Crypto RNG is slower per call but still generates 10,000 numbers in well under a second.
+Cryptographically pseudo-random — indistinguishable from true random for any practical purpose. Web Crypto uses the OS entropy pool. Suitable for raffles, sampling and statistics.
 
 </details>
 
 <details>
-<summary>**Can it produce a uniform sample without replacement?**</summary>
+<summary><strong>Is every number in the range equally likely?</strong></summary>
 
-Yes — the "no repeats" mode shuffles indices and returns the first N. Guaranteed-unique even for large counts.
-
-</details>
-
-<details>
-<summary>**How big a range can I use?**</summary>
-
-Up to JavaScript's safe integer range (≈ 9 quadrillion). For larger ranges, use a BigInt mode or generate two halves.
+Yes. The tool throws away raw values that would favour the low end instead of folding them in, which is the usual cause of bias. Decimals are drawn as whole steps of 0.1, 0.01 and so on, so the two end values are as likely as the rest.
 
 </details>
 
 <details>
-<summary>**Can I seed for reproducibility?**</summary>
+<summary><strong>Can it produce a uniform sample without replacement?</strong></summary>
 
-Yes — switch to seeded mode (xoshiro256**) and supply a seed; the same seed always produces the same sequence. Useful for tests.
+Yes — "Unique (no repeats)" runs a partial shuffle over the range and returns the first N, so no value can come up twice. Ask for more than the range holds and it tells you how many there are.
 
 </details>
 
 <details>
-<summary>**Is the result safe for cryptographic keys?**</summary>
+<summary><strong>How big a range can I use?</strong></summary>
 
-For 256-bit-or-less integer keys, yes. For longer secrets, prefer the Password Generator which formats the output as a passphrase or token.
+Up to JavaScript's safe integer range (≈ 9 quadrillion). For anything larger, make a string of digits with the Random String Generator.
+
+</details>
+
+<details>
+<summary><strong>Can I seed for reproducibility?</strong></summary>
+
+No. Every press of Generate draws fresh numbers and there is no seed to set, so copy or download a list you need to keep.
+
+</details>
+
+<details>
+<summary><strong>Is the result safe for cryptographic keys?</strong></summary>
+
+No. One number holds at most 53 bits, too few for a key. For a 256-bit key, use the Hexadecimal preset in the Random String Generator at length 64.
 
 </details>
 
 ## Tips
 
-- For raffles, share the seed and the algorithm — anyone can reproduce the draw and verify fairness.
-- No-repeats mode saves you the manual dedupe pass.
-- For floats, set precision before generating — rounding after introduces tiny biases.
-- Bulk-export to CSV when feeding the result into a spreadsheet or analytics tool.
-- Use crypto RNG for anything user-facing; pseudo-RNG only for performance-bound prototypes.
+- For raffles, publish the numbered entry list before the draw, so nobody can say it changed afterwards.
+- Drawing several winners? Turn on "Unique (no repeats)" so nobody wins twice.
+- Changed the range or the type? Press Generate again; the numbers on screen stay as they were until you do.
+- For a spreadsheet, set the separator to "New line" and paste: each number lands in its own row.
+- The "Lottery 6 of 49" preset sets the range, turns off repeats and sorts the six numbers in one tap.
 
 ## Try it now
 
-Open Random Number Generator at **[https://ztools.zaions.com/random-number](https://ztools.zaions.com/random-number)** to use the tool.
+Open Random Number Generator at <strong>[https://ztools.zaions.com/random-number](https://ztools.zaions.com/random-number)</strong> to use the tool.
 
 [Open the tool ↗](https://ztools.zaions.com/random-number)
 
 ---
 
-*Last updated: 2026-05-05 · Author: The ZTools team · [Edit this page on GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/docs/tools/generator/random-number.mdx)*
+<small>Last updated: 2026-12-27 · Author: The ZTools team · [Edit this page on GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/docs/tools/generator/random-number.mdx)</small>

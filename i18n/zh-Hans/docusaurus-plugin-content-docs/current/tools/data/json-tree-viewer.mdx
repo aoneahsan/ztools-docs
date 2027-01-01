@@ -1,0 +1,129 @@
+---
+id: json-tree-viewer
+title: "JSON 树形查看器：以树形浏览嵌套的 JSON"
+description: "把 JSON 显示为可交互的树，节点可折叠，带项数、彩色的值类型和搜索。点一下即可复制任意一行的 JSONPath。"
+sidebar_label: "JSON 树形查看器"
+keywords:
+  - "json tree viewer"
+  - "json viewer online"
+  - "json browser"
+  - "json explorer"
+  - "view json online"
+  - "json structure viewer"
+  - "free json viewer"
+last_update:
+  date: 2026-12-26
+  author: "ZTools 团队"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# JSON 树形查看器
+
+JSON 树形查看器把 JSON 文档显示为一组嵌套、可折叠的节点，让你在嵌套很深的 API 响应和配置文件中自如移动，不用滚动长长的格式化文本。在 ZTools JSON 树形查看器中，每个对象和数组点一下即可展开或折叠，并显示包含多少个键或项；值按类型着色；搜索会高亮匹配的键和值，并展开它们所在的分支；每行都有一个图标，可复制该行的 JSONPath。它在你的浏览器中运行。
+
+<ToolCTA href="https://ztools.zaions.com/json-tree-viewer" toolName="JSON 树形查看器" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"这与 JSON 格式化有什么不同？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"格式化工具美化文本。树形查看器显示结构：可以折叠分支，查看类型和数量，复制路径。想要便于差异对比的文本，用格式化工具；想要探索，用查看器。\"}},{\"@type\":\"Question\",\"name\":\"能处理很大的 JSON 文件吗？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"没有固定上限，大文档一开始是折叠的，所以绘制的内容很少。在很大的文件中全部展开会很慢，因为每个展开的行都要放到页面上。对于特别庞大的文件，请考虑 jq 或专门的查看器。\"}},{\"@type\":\"Question\",\"name\":\"能打开 .json 文件吗？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"不能直接打开。请在文本编辑器中打开文件，复制内容，粘贴到输入框中。文本留在你的浏览器中，不会上传任何内容。\"}},{\"@type\":\"Question\",\"name\":\"树中会显示 __proto__ 之类的隐藏值吗？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"不会，查看器只显示文档中实际的 JSON 内容，不显示 JavaScript 特有的属性。浏览器的内部对象不会出现。\"}},{\"@type\":\"Question\",\"name\":\"能在树中编辑值吗？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"树是只读的。想修改，请编辑输入框中的文本，树会随之更新。\"}}]}"}</script>
+</head>
+
+## 适用场景
+
+### 探索复杂的 API 响应
+
+一份很长的 REST 响应。全部折叠，再只展开重要的分支。折叠的对象仍显示前几个键，让你知道下一步该看哪里。
+
+### 检查 Firestore 文档导出
+
+导出的文档中有嵌套的映射和映射数组。树形视图让结构清清楚楚；普通的格式化文本则把它埋在缩进里。
+
+### 调试嵌套很深的配置文件
+
+一份有 200 个键的应用配置。搜索“timeout”，每处匹配都会高亮，所在分支也会展开。复制某个匹配的路径，就能看出它属于配置的哪个部分。
+
+### 讲解 JSON 结构
+
+树形视图清楚地区分对象和数组、键和值，并用颜色表示每个值的类型。对初学者来说，比密密麻麻的文本容易得多。
+
+## 工作原理
+
+1. <strong>粘贴 JSON</strong>：先检查 JSON；你的浏览器能报告位置时，错误信息会显示行和列。然后显示树形视图；“使用示例”会载入一小段示例。
+2. <strong>展开和折叠节点</strong>：点击带箭头的行，或在该行上按 Enter 或 Space。“全部展开”和“全部折叠”作用于整棵树。不超过 800 个节点的文档一开始全部展开；更大的只显示折叠的顶层。
+3. <strong>查看每个节点</strong>：字符串为绿色，数字为橙色，布尔值为紫色，null 为灰色。对象显示 \{\} 和键数，数组显示 [] 和项数，所以展开之前就知道有多大。
+4. <strong>搜索和复制路径</strong>：输入搜索词，匹配的键和值就会高亮，不区分大小写。行尾的链接图标可复制该行的 JSONPath，例如 $.address.city。
+5. <strong>复制或下载 JSON</strong>：树上方的按钮可复制整份文档（用 2 个空格缩进），或下载为 formatted.json。
+
+## 示例
+
+<p><strong>输入：</strong> <bdi lang="en" dir="ltr" translate="no">{"{\"a\":{\"b\":[1,2,3]}}"}</bdi></p>
+
+<strong>输出：</strong>
+
+<pre className="typedSample" lang="en" dir="ltr" translate="no">{"\"a\": {} 1 key\n  \"b\": [] 3 items\n    [0]: 1\n    [1]: 2\n    [2]: 3"}</pre>
+
+---
+
+<p><strong>输入：</strong> <bdi lang="en" dir="ltr" translate="no">{"A document with more than 800 nodes"}</bdi></p>
+
+<p><strong>输出：</strong> <bdi lang="en" dir="ltr" translate="no">{"Opens with only its top-level keys showing. Open the branches you need, or press \"Expand all\"."}</bdi></p>
+
+---
+
+<p><strong>输入：</strong> <bdi lang="en" dir="ltr" translate="no">{"Search \"timeout\" in {\"timeout\":5,\"db\":{\"timeout\":3,\"timeoutMsg\":\"slow\"}}"}</bdi></p>
+
+<p><strong>输出：</strong> <bdi lang="en" dir="ltr" translate="no">{"3 matches: $.timeout, $.db.timeout and $.db.timeoutMsg."}</bdi></p>
+
+## 常见问题
+
+<details>
+<summary><strong>这与 JSON 格式化有什么不同？</strong></summary>
+
+格式化工具美化文本。树形查看器显示结构：可以折叠分支，查看类型和数量，复制路径。想要便于差异对比的文本，用格式化工具；想要探索，用查看器。
+
+</details>
+
+<details>
+<summary><strong>能处理很大的 JSON 文件吗？</strong></summary>
+
+没有固定上限，大文档一开始是折叠的，所以绘制的内容很少。在很大的文件中全部展开会很慢，因为每个展开的行都要放到页面上。对于特别庞大的文件，请考虑 jq 或专门的查看器。
+
+</details>
+
+<details>
+<summary><strong>能打开 .json 文件吗？</strong></summary>
+
+不能直接打开。请在文本编辑器中打开文件，复制内容，粘贴到输入框中。文本留在你的浏览器中，不会上传任何内容。
+
+</details>
+
+<details>
+<summary><strong>树中会显示 __proto__ 之类的隐藏值吗？</strong></summary>
+
+不会，查看器只显示文档中实际的 JSON 内容，不显示 JavaScript 特有的属性。浏览器的内部对象不会出现。
+
+</details>
+
+<details>
+<summary><strong>能在树中编辑值吗？</strong></summary>
+
+树是只读的。想修改，请编辑输入框中的文本，树会随之更新。
+
+</details>
+
+## 技巧
+
+- 面对陌生的数据，先点击“全部折叠”，再逐个展开分支；数量会告诉你大部分数据在哪里。
+- 与同事分享发现时，请复制值的路径而不是值本身，这样能准确指明在结构中的位置。
+- 在有 1,000 个键的文档中查找某个值，搜索比滚动快。
+- 搜索也能找到数组位置：输入 [0] 会高亮每个列表的第一项。
+
+## 立即试用
+
+前往 <strong>[https://ztools.zaions.com/zh-Hans/json-tree-viewer](https://ztools.zaions.com/zh-Hans/json-tree-viewer)</strong> 打开并使用“JSON 树形查看器”。
+
+[打开工具 ↗](https://ztools.zaions.com/zh-Hans/json-tree-viewer)
+
+---
+
+<small>最近更新：2026-12-26 · 作者：ZTools 团队 · [在 GitHub 上编辑此页](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/zh-Hans/docusaurus-plugin-content-docs/current/tools/data/json-tree-viewer.mdx)</small>

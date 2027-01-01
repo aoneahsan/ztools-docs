@@ -1,0 +1,124 @@
+---
+id: column-extractor
+title: "列の抽出 — CSV の 1 列をオンラインで取り出す、無料"
+description: "CSV や TSV から、1 つの列を番号か見出しの名前で取り出し、リストにします。書き出した表を貼り付けて、メールアドレスや ID だけをコピーしましょう。"
+sidebar_label: "列の抽出"
+keywords:
+  - "column extractor online"
+  - "extract csv column"
+  - "pull single column csv"
+  - "csv field extractor"
+  - "csv to list"
+last_update:
+  date: 2026-12-27
+  author: "ZTools チーム"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# 列の抽出
+
+CSV から列を抽出すると、すべての行から 1 つの項目だけを取り出し、表を 1 本のリストにできます。「50 列の CSV から、メールアドレスの列だけが欲しい」という場面です。Excel でもできますが、1 回のために開くのは大げさです。ZTools の「列の抽出」は、CSV をブラウザー内で読み取り、列をボタンで表示します。1 つ、またはいくつかクリックすると、選んだ列の順番で、1 行に 1 レコードずつ値が並びます。引用符で囲まれた値に対応し、区切り文字（カンマ、タブ、セミコロン、パイプ）を自動で見分け、前後の空白も取り除けます。
+
+<ToolCTA href="https://ztools.zaions.com/column-extractor" toolName="列の抽出" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"引用符で囲まれた値はどう扱いますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"RFC 4180 に沿って解析します。引用符の中のカンマでは区切らず、引用符の中で 2 つ重なった引用符は 1 つの引用符として読みます。\"}},{\"@type\":\"Question\",\"name\":\"複数の列を抽出できますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"はい。必要なだけクリックし、矢印で順番を決めます。区切り文字を含む値は引用符で囲まれるので、結果は CSV として正しく開けます。\"}},{\"@type\":\"Question\",\"name\":\"見出しは自動で判断されますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"初めは最初の行を見出しとみなします。CSV に見出しがなければ、オフにしてください。\"}},{\"@type\":\"Question\",\"name\":\"どの区切り文字に対応していますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"カンマ、タブ、セミコロン、パイプ、空白と、自分で決めた 1 文字です。「自動検出」なら、よく使われる区切り文字をデータから見分けます。\"}},{\"@type\":\"Question\",\"name\":\"プライバシーは守られますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"解析はすべてブラウザー内で行われます。CSV がアップロードされることはありません。\"}}]}"}</script>
+</head>
+
+## 使いどころ
+
+### 連絡先の CSV からメールアドレスを取り出す
+
+CRM から書き出した 30 列の CSV。必要なのはメールアドレスだけです。その列を抽出して、メールのツールに貼り付けましょう。
+
+### SQL の IN 句に入れる ID を取り出す
+
+WHERE id IN (...) が必要なとき。id の列を抽出し、エディターで改行をカンマに置き換えて、クエリに貼り付けます。
+
+### 別々のファイルの列を比べる
+
+両方から「name」の列を抽出し、「配列の演算」で比べましょう。データのずれをすばやく確かめられます。
+
+### 参照用のリストを作る
+
+5000 行の表の最初の列を、コードで使うリストにしたいとき。1 行に 1 つの値で抽出し、コードが読めるテキストファイルとして保存しましょう。
+
+## 仕組み
+
+1. <strong>CSV か TSV を貼り付ける</strong>：PapaParse で読み取ります。初めは最初の行を見出しとみなし、その名前が列のボタンになります。
+2. <strong>列を選ぶ</strong>：列をクリックすると加わり、もう一度クリックすると外れます。「詳細設定」で、1,3 や 2-4、email のように、番号、範囲、名前を入力することもできます。番号は 1 から始まります。
+3. <strong>出力を決める</strong>：列の間に入れる文字を、カンマ、タブ、セミコロン、パイプ、自分で決めた文字、1 行に 1 つの値、から選びます。セルの空白を取り除いたり、空行を飛ばしたりもできます。
+4. <strong>コピーするかダウンロードする</strong>：結果をコピーするか、.csv ファイルでダウンロードします。見出し行は含まれません。
+
+## 例
+
+<p><strong>入力：</strong> <bdi lang="en" dir="ltr" translate="no">{"name,email,age\\nAlice,alice@x.com,30\\nBob,bob@y.com,25"}</bdi></p>
+
+<p><strong>出力：</strong> <bdi lang="en" dir="ltr" translate="no">{"Column \"email\": alice@x.com and bob@y.com, each on its own line."}</bdi></p>
+
+---
+
+<p><strong>入力：</strong> <bdi lang="en" dir="ltr" translate="no">{"TSV with tab delimiter"}</bdi></p>
+
+<p><strong>出力：</strong> <bdi lang="en" dir="ltr" translate="no">{"Detected automatically. If the guess is ever wrong, set \"Input delimiter\" to Tab."}</bdi></p>
+
+---
+
+<p><strong>入力：</strong> <bdi lang="en" dir="ltr" translate="no">{"Quoted field: \"Smith, John\",jsmith@x.com,40"}</bdi></p>
+
+<p><strong>出力：</strong> <bdi lang="en" dir="ltr" translate="no">{"Extract name: \"Smith, John\" stays one value. It keeps its quotes while the output separator is a comma; choose one value per line to get it without them."}</bdi></p>
+
+## よくある質問
+
+<details>
+<summary><strong>引用符で囲まれた値はどう扱いますか？</strong></summary>
+
+RFC 4180 に沿って解析します。引用符の中のカンマでは区切らず、引用符の中で 2 つ重なった引用符は 1 つの引用符として読みます。
+
+</details>
+
+<details>
+<summary><strong>複数の列を抽出できますか？</strong></summary>
+
+はい。必要なだけクリックし、矢印で順番を決めます。区切り文字を含む値は引用符で囲まれるので、結果は CSV として正しく開けます。
+
+</details>
+
+<details>
+<summary><strong>見出しは自動で判断されますか？</strong></summary>
+
+初めは最初の行を見出しとみなします。CSV に見出しがなければ、オフにしてください。
+
+</details>
+
+<details>
+<summary><strong>どの区切り文字に対応していますか？</strong></summary>
+
+カンマ、タブ、セミコロン、パイプ、空白と、自分で決めた 1 文字です。「自動検出」なら、よく使われる区切り文字をデータから見分けます。
+
+</details>
+
+<details>
+<summary><strong>プライバシーは守られますか？</strong></summary>
+
+解析はすべてブラウザー内で行われます。CSV がアップロードされることはありません。
+
+</details>
+
+## ヒント
+
+- 結果の欄に表示されるのは最初の 500 行ですが、コピーとダウンロードにはすべての行が含まれます。何十万行もあるファイルには、csvkit や Miller などのコマンドラインのツールが向いています。
+- 書き出したデータに余計な空白があれば、「セルの前後の空白を削除」をオンにしましょう。初めはオフです。
+- 空のセルは空行として残るので、リストの順番と長さは元の行と同じです。
+- 「文字で列を指定」に入力した名前は、大文字と小文字を区別しません。EMAIL と入力しても email が見つかります。名前にカンマが含まれるなら、列をクリックしてください。
+
+## 今すぐ試す
+
+<strong>[https://ztools.zaions.com/ja/column-extractor](https://ztools.zaions.com/ja/column-extractor)</strong>で列の抽出を開いて使います。
+
+[ツールを開く ↗](https://ztools.zaions.com/ja/column-extractor)
+
+---
+
+<small>最終更新：2026-12-27 · 執筆：ZTools チーム · [このページを GitHub で編集](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/ja/docusaurus-plugin-content-docs/current/tools/data/column-extractor.mdx)</small>

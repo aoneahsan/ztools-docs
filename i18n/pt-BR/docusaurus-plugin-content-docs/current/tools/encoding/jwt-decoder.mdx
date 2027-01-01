@@ -1,0 +1,133 @@
+---
+id: jwt-decoder
+title: "Decodificador de JWT — examine header, payload e assinatura"
+description: "Cole um JSON Web Token para ler o header e as claims. Mostra a expiração no horário local e o destinatário, e verifica assinaturas HS256, HS384 e HS512."
+sidebar_label: "Decodificador de JWT"
+keywords:
+  - "jwt decoder"
+  - "jwt parser"
+  - "jwt inspector"
+  - "json web token decoder"
+  - "oidc decoder"
+  - "oauth jwt decoder"
+  - "jwt online"
+  - "jwt claims viewer"
+last_update:
+  date: 2026-12-26
+  author: "Equipe do ZTools"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# Decodificador de JWT
+
+Um JSON Web Token (JWT) é uma credencial compacta e segura para URL que contém um objeto JSON assinado pelo emissor. É o formato de token dominante no OAuth 2.0, no OpenID Connect e na maior parte da autenticação moderna de APIs. O Decodificador de JWT do ZTools divide o token nos dois pontos, decodifica o header e o payload em Base64URL e formata as claims em JSON com uma interpretação legível dos campos padrão (`exp`, `iat` e `nbf` como datas locais, além de emissor, assunto, destinatário e ID do token). Ele também pode verificar a assinatura de tokens HS256, HS384 e HS512 se você digitar o segredo compartilhado. Tokens assinados com um par de chaves (RS, PS, ES) são decodificados, mas verificá-los exige a chave pública do emissor, que esta ferramenta não aceita.
+
+<ToolCTA href="https://ztools.zaions.com/jwt-decoder" toolName="Decodificador de JWT" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"Esta ferramenta verifica a assinatura?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Para HS256, HS384 e HS512, sim: digite o segredo compartilhado em Configurações avançadas e a verificação é feita no seu navegador. Para tokens RS, PS e ES, não, porque isso exige a chave pública do emissor. Use um segredo de teste sempre que puder e deixe a biblioteca do seu servidor fazer a verificação que decide o acesso.\"}},{\"@type\":\"Question\",\"name\":\"Alguém pode modificar um JWT depois que eu o decodifico?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Sim, qualquer pessoa pode alterar o header e o payload — é por isso que os JWTs são ASSINADOS. Modificar o JSON sem assinar de novo produz uma assinatura inválida, que quem recebe deve recusar. O decodificador mostra o que há no token, não se ele é confiável.\"}},{\"@type\":\"Question\",\"name\":\"O que significa \\\"exp\\\"?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"É o momento de expiração (segundos Unix desde 1970). Tokens que passaram do exp devem ser recusados. Nosso decodificador converte para o horário local e sinaliza tokens expirados. iat (emitido em) e nbf (não antes de) também são convertidos. O OIDC tem ainda o auth_time, que você encontra como um número simples no payload.\"}},{\"@type\":\"Question\",\"name\":\"O JWT é enviado a algum lugar quando eu o colo?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Não. O token e qualquer segredo que você digite são lidos no seu navegador e nunca são enviados nem salvos. Abra DevTools → Network enquanto cola para conferir. Um token válido costuma dar acesso a uma API, então cuidado com onde você o cola, e prefira um token expirado ou de teste.\"}},{\"@type\":\"Question\",\"name\":\"Qual é a diferença entre um JWS e um JWE?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"JWS (JSON Web Signature) é o que a maioria das pessoas quer dizer com “JWT” — três segmentos, payload visível. O JWE (JSON Web Encryption) tem cinco segmentos e o payload é criptografado. Nosso decodificador trata JWS; para descriptografar um JWE é preciso a chave privada do destinatário.\"}},{\"@type\":\"Question\",\"name\":\"Posso usar isto para tokens opacos (que não são JWT)?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Não. Tokens opacos (às vezes chamados de “tokens de referência”) não têm estrutura interna — são strings aleatórias que o IdP consulta no servidor por introspecção. Se seu token não tem nenhum ponto, é quase certo que seja opaco.\"}}]}"}</script>
+</head>
+
+## Casos de uso
+
+### Depurar respostas "401 unauthorized"
+
+Copie o JWT do cabeçalho Authorization (Postman, DevTools do navegador, Charles Proxy), cole aqui e veja se ele expirou e que emissor e destinatário informa. Um selo Expirado ou Ainda não válido responde na hora à pergunta mais comum; depois compare o destinatário e o emissor com o que sua API espera. Você pode deixar a palavra Bearer na frente.
+
+### Examinar ID tokens do OIDC
+
+Os ID tokens do OIDC levam claims de identidade do usuário — `sub`, `email`, `email_verified`, `name`, `picture` e claims personalizadas que seu IdP inseriu. Decodifique para ver exatamente o que sua aplicação recebe. Útil quando um mapeamento de claims do IdP está mal configurado e seu app dá falta de um campo.
+
+### Auditar o tamanho dos tokens por causa do limite de cabeçalhos
+
+Muitos servidores limitam os cabeçalhos da requisição a cerca de 8 KB e recusam o que passar disso. Se só alguns usuários têm falhas, decodifique um dos tokens deles e procure a claim que cresceu, muitas vezes uma longa lista de grupos ou funções. A ferramenta não mostra a contagem de bytes, mas a claim grande demais é fácil de achar no payload.
+
+### Verificar o conteúdo dos tokens em uma revisão de segurança
+
+Em uma revisão de segurança, você quer confirmar que os tokens não vazam dados pessoais sensíveis nas claims (senhas, número completo de documento etc.). Decodifique um token representativo e compare os nomes das claims com a política de classificação de dados da aplicação.
+
+## Como funciona
+
+1. <strong>Cole o JWT</strong> — Um JWT são três segmentos codificados em Base64URL separados por pontos: `header.payload.signature`. A maioria tem de 200 a 800 caracteres; tokens OIDC, alguns milhares.
+2. <strong>A ferramenta o divide nos pontos</strong> — Ela espera três segmentos, com header e payload não vazios. Uma contagem errada, um segmento vazio ou um caractere que não é Base64URL recebe uma mensagem própria, e cinco segmentos são reconhecidos como um JWE criptografado.
+3. <strong>Decodifica o header e o payload em Base64URL</strong> — O caminho padrão Base64URL → bytes → string UTF-8 → JSON.parse. Erros em qualquer etapa são sinalizados.
+4. <strong>Mostra as claims e o JSON completo</strong> — O cartão Claims lista as claims de tempo no horário local, dizendo há quanto tempo foram ou quanto falta, e o emissor, o assunto, o destinatário e o ID do token. Um selo diz Expirado, Ainda não válido, Ativo ou Sem expiração definida. Abaixo dele, header e payload aparecem como JSON com recuo e botões de copiar.
+5. <strong>Verifique uma assinatura HMAC, se quiser</strong> — Para HS256, HS384 e HS512, abra Configurações avançadas e digite o segredo compartilhado. A ferramenta recalcula a assinatura no seu navegador e diz se ela confere.
+
+## Exemplos
+
+<p><strong>Entrada:</strong> <bdi lang="en" dir="ltr" translate="no">{"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjMiLCJleHAiOjE3MDAwMDAwMDB9.signature"}</bdi></p>
+
+<strong>Saída:</strong>
+
+<pre className="typedSample" lang="en" dir="ltr" translate="no">{"Header: { \"alg\": \"HS256\", \"typ\": \"JWT\" }\nPayload: { \"sub\": \"123\", \"exp\": 1700000000 }\nExpires (exp): 14 November 2023, badge: Expired"}</pre>
+
+---
+
+<p><strong>Entrada:</strong> <bdi lang="en" dir="ltr" translate="no">{"A token with `\"alg\": \"none\"` and an empty signature"}</bdi></p>
+
+<strong>Saída:</strong>
+
+<pre className="typedSample" lang="en" dir="ltr" translate="no">{"Header: { \"alg\": \"none\" }\nUnsigned (alg: none): there is nothing to verify, treat it as untrusted."}</pre>
+
+## Perguntas frequentes
+
+<details>
+<summary><strong>Esta ferramenta verifica a assinatura?</strong></summary>
+
+Para HS256, HS384 e HS512, sim: digite o segredo compartilhado em Configurações avançadas e a verificação é feita no seu navegador. Para tokens RS, PS e ES, não, porque isso exige a chave pública do emissor. Use um segredo de teste sempre que puder e deixe a biblioteca do seu servidor fazer a verificação que decide o acesso.
+
+</details>
+
+<details>
+<summary><strong>Alguém pode modificar um JWT depois que eu o decodifico?</strong></summary>
+
+Sim, qualquer pessoa pode alterar o header e o payload — é por isso que os JWTs são ASSINADOS. Modificar o JSON sem assinar de novo produz uma assinatura inválida, que quem recebe deve recusar. O decodificador mostra o que há no token, não se ele é confiável.
+
+</details>
+
+<details>
+<summary><strong>O que significa "exp"?</strong></summary>
+
+É o momento de expiração (segundos Unix desde 1970). Tokens que passaram do `exp` devem ser recusados. Nosso decodificador converte para o horário local e sinaliza tokens expirados. `iat` (emitido em) e `nbf` (não antes de) também são convertidos. O OIDC tem ainda o `auth_time`, que você encontra como um número simples no payload.
+
+</details>
+
+<details>
+<summary><strong>O JWT é enviado a algum lugar quando eu o colo?</strong></summary>
+
+Não. O token e qualquer segredo que você digite são lidos no seu navegador e nunca são enviados nem salvos. Abra DevTools → Network enquanto cola para conferir. Um token válido costuma dar acesso a uma API, então cuidado com onde você o cola, e prefira um token expirado ou de teste.
+
+</details>
+
+<details>
+<summary><strong>Qual é a diferença entre um JWS e um JWE?</strong></summary>
+
+JWS (JSON Web Signature) é o que a maioria das pessoas quer dizer com “JWT” — três segmentos, payload visível. O JWE (JSON Web Encryption) tem cinco segmentos e o payload é criptografado. Nosso decodificador trata JWS; para descriptografar um JWE é preciso a chave privada do destinatário.
+
+</details>
+
+<details>
+<summary><strong>Posso usar isto para tokens opacos (que não são JWT)?</strong></summary>
+
+Não. Tokens opacos (às vezes chamados de “tokens de referência”) não têm estrutura interna — são strings aleatórias que o IdP consulta no servidor por introspecção. Se seu token não tem nenhum ponto, é quase certo que seja opaco.
+
+</details>
+
+## Dicas
+
+- Decodifique pelo menos uma vez cada JWT que você recebe durante a integração — as claims que seu IdP envia muitas vezes diferem da documentação.
+- Fique de olho em `alg: "none"` em produção. Indica um servidor mal configurado.
+- No OIDC, `sub` é o ID estável do usuário. `email` pode mudar; nunca use o e-mail como chave principal do usuário.
+- Compare `iat` e `exp` para ver quanto tempo o token vive. Tokens de acesso costumam durar de minutos a uma hora; se o seu vale por dias, olhe as configurações do servidor que o emite.
+
+## Testar agora
+
+Abra Decodificador de JWT em <strong>[https://ztools.zaions.com/pt-BR/jwt-decoder](https://ztools.zaions.com/pt-BR/jwt-decoder)</strong> para usar a ferramenta.
+
+[Abrir a ferramenta ↗](https://ztools.zaions.com/pt-BR/jwt-decoder)
+
+---
+
+<small>Última atualização: 2026-12-26 · Autoria: Equipe do ZTools · [Editar esta página no GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/pt-BR/docusaurus-plugin-content-docs/current/tools/encoding/jwt-decoder.mdx)</small>

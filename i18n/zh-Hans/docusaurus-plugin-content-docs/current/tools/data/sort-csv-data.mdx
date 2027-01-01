@@ -1,0 +1,130 @@
+---
+id: sort-csv-data
+title: "CSV 数据排序：按文本、数字或 ISO 日期排列行"
+description: "按任意列对 CSV 行升序或降序排序。支持文本、数字和自然排序，自动识别数字。表头留在最上面，空白集中在一端。"
+sidebar_label: "CSV 数据排序"
+keywords:
+  - "sort csv"
+  - "csv sorter"
+  - "order csv rows"
+  - "natural sort csv"
+  - "csv sort online"
+  - "free csv sort tool"
+last_update:
+  date: 2026-12-27
+  author: "ZTools 团队"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# CSV 数据排序
+
+CSV 排序工具按某一列排列 CSV 的行，让你不打开电子表格、不写脚本，就能准备报告、导入或比较。在 ZTools CSV 数据排序中，粘贴 CSV，选择列和方向，排序后的版本就出现在旁边。它能识别数字列并按数值排序，可以按自然顺序排列文本，让 item2 排在 item10 之前，把表头行留在最上面，并把空白单元格集中放在底部或顶部。它在你的浏览器中运行。
+
+<ToolCTA href="https://ztools.zaions.com/sort-csv-data" toolName="CSV 数据排序" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"这与在 Excel 中排序有什么不同？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"不用打开或安装任何东西，每个值都保持为文本，所以前导零和长 ID 不会改动。Excel 可以同时按几列排序，还有公式；这个工具一次按一列排序。\"}},{\"@type\":\"Question\",\"name\":\"不同格式的日期怎样处理？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"日期按文本排序。ISO 日期（\\\"2026-05-05\\\"）这样排出来的顺序是对的。\\\"05/05/2026\\\" 之类则不对，因为年份在最后；请先改成 ISO 格式。\"}},{\"@type\":\"Question\",\"name\":\"能按多列排序吗？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"不能一步完成。先按次要的列排序，把结果粘贴回输入框，再按主要的列排序。值相同的行保持原来的顺序。\"}},{\"@type\":\"Question\",\"name\":\"会保留表头行吗？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"会。第一行作为表头留在最上面，除非你关闭“第一行是表头”。只对数据行排序。\"}},{\"@type\":\"Question\",\"name\":\"能处理很大的 CSV 吗？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"没有固定上限，但文本要粘贴进来，并放在浏览器的内存中，所以很大的文件会变慢。这种情况请使用 sort 命令、csvkit 或数据库。\"}}]}"}</script>
+</head>
+
+## 适用场景
+
+### 为季度报告按日期排序销售导出
+
+一份订单 CSV。按 order_date 降序排序，最新的就在最上面：不用公式，也不用在电子表格里倒腾一遍。日期写成 2026-05-05 这种形式时才有效。
+
+### 分两次按两列排序
+
+先按 salary 降序排序，把结果粘贴回输入框，再按 department 排序。同一部门的行保持原来的顺序，所以每个部门中工资最高的排在最前面。
+
+### 导入数据库之前先排序
+
+有些数据库按主键顺序插入时更快。导入前先对 CSV 排序，可以加快速度。
+
+### 生成可重现、便于比较的 CSV 导出
+
+同一批数据的两份 CSV 导出，可能只有行的顺序不同。用同一个键给两份排序，再做差异对比，找出内容上真正的变化。
+
+## 工作原理
+
+1. <strong>粘贴 CSV</strong>：自动检测分隔符（逗号、分号、制表符或竖线），并把第一行当作表头。两者都可以在设置中更改。
+2. <strong>选择列和顺序</strong>：在“排序依据列”中按名称选择列，再选择“升序”或“降序”。
+3. <strong>需要时选择排序方式</strong>：“自动”在该列所有已填的单元格都是数字时按数值排序，否则按文本排序。也可以指定“文本”“数字”或“自然”，最后一种会把“file2”排在“file10”之前。
+4. <strong>检查排序后的行</strong>：结果边输入边更新，表头在最上面。标记显示行数、所用的排序类型、分隔符，以及列数不同的行。
+5. <strong>导出排序后的 CSV</strong>：复制，或下载 sorted.csv。它保留输入的分隔符，你的原始内容仍在左侧，所以可以换一列再排。
+
+## 示例
+
+<strong>输入：</strong>
+
+<pre className="typedSample" lang="en" dir="ltr" translate="no">{"Sort by salary, descending:\nname,salary\nAnn,5200\nBob,12000\nCy,9800"}</pre>
+
+<strong>输出：</strong>
+
+<pre className="typedSample" lang="en" dir="ltr" translate="no">{"name,salary\nBob,12000\nCy,9800\nAnn,5200"}</pre>
+
+---
+
+<p><strong>输入：</strong> <bdi lang="en" dir="ltr" translate="no">{"A price column with \"1,200\" and \"900\", Auto mode"}</bdi></p>
+
+<p><strong>输出：</strong> <bdi lang="en" dir="ltr" translate="no">{"Sorted as numbers: 900, then 1,200. A comma between thousands is read as part of the number, and the cell is written back as it was."}</bdi></p>
+
+---
+
+<p><strong>输入：</strong> <bdi lang="en" dir="ltr" translate="no">{"Sort filenames CSV (file1.txt, file10.txt, file2.txt)"}</bdi></p>
+
+<p><strong>输出：</strong> <bdi lang="en" dir="ltr" translate="no">{"Natural mode: file1.txt, file2.txt, file10.txt. Text mode puts file10.txt before file2.txt."}</bdi></p>
+
+## 常见问题
+
+<details>
+<summary><strong>这与在 Excel 中排序有什么不同？</strong></summary>
+
+不用打开或安装任何东西，每个值都保持为文本，所以前导零和长 ID 不会改动。Excel 可以同时按几列排序，还有公式；这个工具一次按一列排序。
+
+</details>
+
+<details>
+<summary><strong>不同格式的日期怎样处理？</strong></summary>
+
+日期按文本排序。ISO 日期（"2026-05-05"）这样排出来的顺序是对的。"05/05/2026" 之类则不对，因为年份在最后；请先改成 ISO 格式。
+
+</details>
+
+<details>
+<summary><strong>能按多列排序吗？</strong></summary>
+
+不能一步完成。先按次要的列排序，把结果粘贴回输入框，再按主要的列排序。值相同的行保持原来的顺序。
+
+</details>
+
+<details>
+<summary><strong>会保留表头行吗？</strong></summary>
+
+会。第一行作为表头留在最上面，除非你关闭“第一行是表头”。只对数据行排序。
+
+</details>
+
+<details>
+<summary><strong>能处理很大的 CSV 吗？</strong></summary>
+
+没有固定上限，但文本要粘贴进来，并放在浏览器的内存中，所以很大的文件会变慢。这种情况请使用 sort 命令、csvkit 或数据库。
+
+</details>
+
+## 技巧
+
+- 按两列排序时，先排次要的列，最后排主要的列。
+- 如果数字列的排序结果奇怪，请看标记：“按文本排序”表示至少有一个单元格含有不是纯数字的内容，例如货币符号。
+- 名称中带有数字时，请选择“自然”，让“file10”排在“file2”之后。
+- 先排序，再导出，然后做差异对比：用这个流程找 CSV 各版本之间的内容变化，非常合适。
+
+## 立即试用
+
+前往 <strong>[https://ztools.zaions.com/zh-Hans/sort-csv-data](https://ztools.zaions.com/zh-Hans/sort-csv-data)</strong> 打开并使用“CSV 数据排序”。
+
+[打开工具 ↗](https://ztools.zaions.com/zh-Hans/sort-csv-data)
+
+---
+
+<small>最近更新：2026-12-27 · 作者：ZTools 团队 · [在 GitHub 上编辑此页](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/zh-Hans/docusaurus-plugin-content-docs/current/tools/data/sort-csv-data.mdx)</small>

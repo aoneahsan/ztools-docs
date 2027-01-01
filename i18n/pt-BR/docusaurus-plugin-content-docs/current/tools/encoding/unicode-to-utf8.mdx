@@ -1,0 +1,121 @@
+---
+id: unicode-to-utf8
+title: "Conversor de Unicode para UTF-8 — texto em bytes e de volta"
+description: "Converta texto Unicode em bytes UTF-8 (😀 vira F0 9F 98 80) e bytes de volta em texto, no navegador. Hex, decimal, octal ou binário, prontos para copiar."
+sidebar_label: "Conversor de Unicode para UTF-8"
+keywords:
+  - "unicode to utf-8 converter"
+  - "text to utf-8 bytes"
+  - "utf-8 encoder"
+  - "unicode hex bytes"
+  - "character encoding converter"
+last_update:
+  date: 2026-12-26
+  author: "Equipe do ZTools"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# Conversor de Unicode para UTF-8
+
+Converter Unicode em UTF-8 é transformar caracteres (😀 = U+1F600) na sequência de bytes que o UTF-8 usa para eles (F0 9F 98 80). O UTF-8 tem largura variável: caracteres ASCII (0x00-0x7F) ocupam 1 byte, e os demais, de 2 a 4. Serve para tratar strings em baixo nível, depurar erros de codificação e entender como o texto vira bytes. O Conversor de Unicode para UTF-8 do ZTools recebe o texto em si, não a notação de ponto de código como U+0041, e escreve os bytes em hex, decimal, octal ou binário. Mude para Decodificar e os bytes voltam a ser texto.
+
+<ToolCTA href="https://ztools.zaions.com/unicode-to-utf8" toolName="Conversor de Unicode para UTF-8" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"Por que é ocupa 2 bytes e A, só 1?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"O UTF-8 tem largura variável. O ASCII (U+0000 a U+007F) cabe em 1 byte, para manter a compatibilidade. Acima disso, cada ponto de código usa de 2 a 4 bytes. Economiza espaço em textos em inglês e gasta mais em alfabetos não latinos.\"}},{\"@type\":\"Question\",\"name\":\"Qual é a diferença para a codificação de URL?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"A codificação de URL escreve um % antes de cada byte. Assim, os bytes UTF-8 C3 A9 viram %C3%A9 em uma URL. O conteúdo é o mesmo; a apresentação, outra. Esta ferramenta dá os bytes; o nosso Codificador/decodificador de URL dá a forma para URL.\"}},{\"@type\":\"Question\",\"name\":\"Aceita caracteres combinantes?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Sim. Acentos combinantes (como é escrito com e + acento agudo combinante U+0301) são pontos de código separados, cada um com a sua sequência UTF-8.\"}},{\"@type\":\"Question\",\"name\":\"E a privacidade?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Tudo no navegador.\"}}]}"}</script>
+</head>
+
+## Casos de uso
+
+### Depurar um problema de codificação
+
+O código espera 4 bytes UTF-8 para um emoji e recebeu 2. O conversor mostra o UTF-8 certo para comparar.
+
+### Montar a codificação percentual de uma URL
+
+😀 (U+1F600) → F0 9F 98 80. Ponha um % antes de cada byte e você tem a forma para URL, %F0%9F%98%80. O nosso Codificador/decodificador de URL faz isso para você.
+
+### Pôr texto como bytes no código
+
+Precisa dos bytes em um arquivo de código? Escolha o prefixo 0x, a vírgula como separador e o envoltório de array C para ter \{ 0x48, 0x69 \} a partir de “Hi”.
+
+### Ensinar a codificação UTF-8
+
+Mostre como cada caractere vira bytes: os alunos veem o padrão de largura variável (1 a 4 bytes).
+
+## Como funciona
+
+1. <strong>Cole o texto</strong> — Qualquer caractere: acentos, chinês, árabe, emojis. Códigos como U+1F600 ou \\u00e9 são lidos como letras comuns, então cole o próprio caractere.
+2. <strong>Codifique</strong> — Os bytes aparecem enquanto você digita: 1 byte para ASCII, 2 até U+07FF, 3 até U+FFFF e 4 acima disso. Para ir de bytes a texto, escolha Decodificar.
+3. <strong>Defina o formato</strong> — Em Configurações avançadas: base numérica, separador, prefixo 0x ou \\x, envoltório de array e letras hex maiúsculas. Depois, copie ou baixe o resultado.
+
+## Exemplos
+
+<p><strong>Entrada:</strong> <bdi lang="en" dir="ltr" translate="no">{"A (U+0041)"}</bdi></p>
+
+<p><strong>Saída:</strong> <bdi lang="en" dir="ltr" translate="no">{"1 byte: 41. ASCII range."}</bdi></p>
+
+---
+
+<p><strong>Entrada:</strong> <bdi lang="en" dir="ltr" translate="no">{"é (U+00E9)"}</bdi></p>
+
+<p><strong>Saída:</strong> <bdi lang="en" dir="ltr" translate="no">{"2 bytes: C3 A9."}</bdi></p>
+
+---
+
+<p><strong>Entrada:</strong> <bdi lang="en" dir="ltr" translate="no">{"€ (U+20AC)"}</bdi></p>
+
+<p><strong>Saída:</strong> <bdi lang="en" dir="ltr" translate="no">{"3 bytes: E2 82 AC."}</bdi></p>
+
+---
+
+<p><strong>Entrada:</strong> <bdi lang="en" dir="ltr" translate="no">{"😀 (U+1F600)"}</bdi></p>
+
+<p><strong>Saída:</strong> <bdi lang="en" dir="ltr" translate="no">{"4 bytes: F0 9F 98 80."}</bdi></p>
+
+## Perguntas frequentes
+
+<details>
+<summary><strong>Por que é ocupa 2 bytes e A, só 1?</strong></summary>
+
+O UTF-8 tem largura variável. O ASCII (U+0000 a U+007F) cabe em 1 byte, para manter a compatibilidade. Acima disso, cada ponto de código usa de 2 a 4 bytes. Economiza espaço em textos em inglês e gasta mais em alfabetos não latinos.
+
+</details>
+
+<details>
+<summary><strong>Qual é a diferença para a codificação de URL?</strong></summary>
+
+A codificação de URL escreve um % antes de cada byte. Assim, os bytes UTF-8 C3 A9 viram %C3%A9 em uma URL. O conteúdo é o mesmo; a apresentação, outra. Esta ferramenta dá os bytes; o nosso Codificador/decodificador de URL dá a forma para URL.
+
+</details>
+
+<details>
+<summary><strong>Aceita caracteres combinantes?</strong></summary>
+
+Sim. Acentos combinantes (como é escrito com e + acento agudo combinante U+0301) são pontos de código separados, cada um com a sua sequência UTF-8.
+
+</details>
+
+<details>
+<summary><strong>E a privacidade?</strong></summary>
+
+Tudo no navegador.
+
+</details>
+
+## Dicas
+
+- Para codificar uma URL, converta antes em bytes UTF-8 e só depois aplique o % a cada byte. Não codifique os pontos de código diretamente.
+- Em arquivos binários, grave a sequência de bytes diretamente. Não passe por tipos de string, que podem recodificar os dados.
+- Para a maioria dos emojis, espere 4 bytes: eles ficam acima de U+FFFF. Alguns ocupam mais: uma bandeira são dois pontos de código, ou seja, 8 bytes. Alguns mais antigos, como ☺ (U+263A), ocupam 3.
+
+## Testar agora
+
+Abra Conversor de Unicode para UTF-8 em <strong>[https://ztools.zaions.com/pt-BR/unicode-to-utf8](https://ztools.zaions.com/pt-BR/unicode-to-utf8)</strong> para usar a ferramenta.
+
+[Abrir a ferramenta ↗](https://ztools.zaions.com/pt-BR/unicode-to-utf8)
+
+---
+
+<small>Última atualização: 2026-12-26 · Autoria: Equipe do ZTools · [Editar esta página no GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/pt-BR/docusaurus-plugin-content-docs/current/tools/encoding/unicode-to-utf8.mdx)</small>

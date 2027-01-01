@@ -1,0 +1,134 @@
+---
+id: utf8-to-binary
+title: "Convertisseur UTF-8 en binaire : l’encodage d’un texte bit par bit"
+description: "Convertissez un texte UTF-8 en binaire (0/1). Voyez les 8 bits de chaque octet, avec 4, 8 ou 16 octets par ligne si vous le voulez. Décode aussi."
+sidebar_label: "Convertisseur UTF-8 en binaire"
+keywords:
+  - "utf-8 to binary"
+  - "text to binary unicode"
+  - "utf8 bit-level"
+  - "unicode binary view"
+  - "free binary encoder"
+  - "variable-width encoding demo"
+last_update:
+  date: 2026-12-26
+  author: "L’équipe ZTools"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# Convertisseur UTF-8 en binaire
+
+Un convertisseur UTF-8 en binaire montre les 0 et les 1 qui représentent chaque caractère d’un texte en UTF-8. Il sert à enseigner l’encodage à longueur variable, à déboguer un problème d’alignement d’octets et à produire des affiches de geek ou des indices d’énigmes. Le Convertisseur UTF-8 en binaire de ZTools gère tout l’Unicode, écrit chaque octet sur 8 bits, peut couper le résultat en lignes de 4, 8 ou 16 octets, et redécode le binaire en texte sur la même page.
+
+<ToolCTA href="https://ztools.zaions.com/utf8-to-binary" toolName="Convertisseur UTF-8 en binaire" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"Comment l’UTF-8 signale-t-il une séquence de plusieurs octets ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Les premiers bits encodent la longueur. 0xxxxxxx = 1 octet (ASCII). 110xxxxx = 2 octets (avec un octet de continuation 10xxxxxx). 1110xxxx = 3 octets. 11110xxx = 4 octets. Les octets de continuation commencent toujours par 10.\"}},{\"@type\":\"Question\",\"name\":\"Comment distinguer un octet de tête d’un octet de continuation ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Regardez les deux premiers bits. Un octet qui commence par 10 continue un caractère ; tout autre octet en commence un. Avec un octet par ligne, cela se voit facilement.\"}},{\"@type\":\"Question\",\"name\":\"Puis-je produire un flux binaire sans séparateur ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Oui. Réglez le séparateur d’octets sur Aucun et laissez la taille des groupes désactivée : vous obtenez une seule suite de 0 et de 1.\"}},{\"@type\":\"Question\",\"name\":\"Et si le flux a un mauvais nombre d’octets de continuation ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Le décodeur le refuse et dit que les octets ne sont pas du texte UTF-8 valide. Il vérifie aussi que le nombre de bits est un multiple de 8.\"}},{\"@type\":\"Question\",\"name\":\"Les emojis font-ils toujours 4 octets ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Beaucoup, oui. Certains symboles plus anciens (♥, ☀) n’en demandent que 3, et les emojis en plusieurs éléments, comme les drapeaux, 8 ou plus.\"}},{\"@type\":\"Question\",\"name\":\"Quelle différence avec le Convertisseur binaire en texte ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Pour du simple UTF-8, les deux donnent les mêmes bits. Celui-ci peut couper le résultat en lignes de 4, 8 ou 16 octets ; le Convertisseur binaire en texte propose en plus les points de code Unicode et un séparateur à vous.\"}}]}"}</script>
+</head>
+
+## Cas d’utilisation
+
+### Enseigner l’encodage à longueur variable
+
+Montrez à vos élèves la forme des octets de tête en UTF-8 : 0xxxxxxx (1 octet), 110xxxxx 10xxxxxx (2 octets), 1110xxxx 10xxxxxx 10xxxxxx (3 octets), etc. Une illustration concrète, au bit près.
+
+### Créer une énigme pédagogique
+
+Une énigme montre une chaîne binaire ; il faut connaître l’UTF-8 pour la décoder. Cela va plus loin que du simple binaire ASCII.
+
+### Déboguer un alignement d’octets
+
+Un protocole en flux de bits contient des fragments UTF-8 ; comparez ses bits à ceux affichés ici pour voir où commence le texte.
+
+### Art de geek
+
+Une affiche écrit une citation en 0 et en 1. Générez, mettez en page, imprimez.
+
+## Comment ça marche
+
+1. <strong>Collez le texte</strong> : De l’Unicode : latin, CJC, emojis.
+2. <strong>Encodage UTF-8</strong> : Chaque point de code devient 1 à 4 octets selon les règles de l’UTF-8.
+3. <strong>Mettez les bits en forme</strong> : Chaque octet s’écrit sur 8 bits. Les octets sont séparés par une espace (par défaut), une nouvelle ligne ou rien. Un interrupteur ajoute 0b devant chaque octet.
+4. <strong>Réglez la longueur des lignes</strong> : « Taille des groupes », dans les paramètres avancés, commence une nouvelle ligne tous les 4, 8 ou 16 octets.
+5. <strong>Copiez ou décodez</strong> : Copiez les bits ou téléchargez-les en fichier .txt. La flèche d’inversion les passe dans l’entrée et les retransforme en texte.
+
+## Exemples
+
+<p><strong>Saisie :</strong> <bdi lang="en" dir="ltr" translate="no">{"Hi (UTF-8 → binary)"}</bdi></p>
+
+<p><strong>Résultat :</strong> <bdi lang="en" dir="ltr" translate="no">{"01001000 01101001"}</bdi></p>
+
+---
+
+<p><strong>Saisie :</strong> <bdi lang="en" dir="ltr" translate="no">{"€ (UTF-8 → binary)"}</bdi></p>
+
+<p><strong>Résultat :</strong> <bdi lang="en" dir="ltr" translate="no">{"11100010 10000010 10101100 — leading 1110 indicates 3-byte sequence"}</bdi></p>
+
+---
+
+<p><strong>Saisie :</strong> <bdi lang="en" dir="ltr" translate="no">{"🚀 (UTF-8 → binary)"}</bdi></p>
+
+<p><strong>Résultat :</strong> <bdi lang="en" dir="ltr" translate="no">{"11110000 10011111 10011010 10000000 — leading 11110 indicates 4-byte sequence"}</bdi></p>
+
+## Questions fréquentes
+
+<details>
+<summary><strong>Comment l’UTF-8 signale-t-il une séquence de plusieurs octets ?</strong></summary>
+
+Les premiers bits encodent la longueur. `0xxxxxxx` = 1 octet (ASCII). `110xxxxx` = 2 octets (avec un octet de continuation `10xxxxxx`). `1110xxxx` = 3 octets. `11110xxx` = 4 octets. Les octets de continuation commencent toujours par `10`.
+
+</details>
+
+<details>
+<summary><strong>Comment distinguer un octet de tête d’un octet de continuation ?</strong></summary>
+
+Regardez les deux premiers bits. Un octet qui commence par 10 continue un caractère ; tout autre octet en commence un. Avec un octet par ligne, cela se voit facilement.
+
+</details>
+
+<details>
+<summary><strong>Puis-je produire un flux binaire sans séparateur ?</strong></summary>
+
+Oui. Réglez le séparateur d’octets sur Aucun et laissez la taille des groupes désactivée : vous obtenez une seule suite de 0 et de 1.
+
+</details>
+
+<details>
+<summary><strong>Et si le flux a un mauvais nombre d’octets de continuation ?</strong></summary>
+
+Le décodeur le refuse et dit que les octets ne sont pas du texte UTF-8 valide. Il vérifie aussi que le nombre de bits est un multiple de 8.
+
+</details>
+
+<details>
+<summary><strong>Les emojis font-ils toujours 4 octets ?</strong></summary>
+
+Beaucoup, oui. Certains symboles plus anciens (♥, ☀) n’en demandent que 3, et les emojis en plusieurs éléments, comme les drapeaux, 8 ou plus.
+
+</details>
+
+<details>
+<summary><strong>Quelle différence avec le Convertisseur binaire en texte ?</strong></summary>
+
+Pour du simple UTF-8, les deux donnent les mêmes bits. Celui-ci peut couper le résultat en lignes de 4, 8 ou 16 octets ; le Convertisseur binaire en texte propose en plus les points de code Unicode et un séparateur à vous.
+
+</details>
+
+## Astuces
+
+- En cours, choisissez un octet par ligne et faites repérer aux élèves toutes les lignes qui commencent par 10.
+- Pour une affiche de geek, le binaire sans séparateur fait tenir plus de caractères par ligne.
+- Faites l’aller-retour par le décodage pour vérifier que votre flux de bits est propre.
+- Pour des recherches en stéganographie, gardez des octets entiers : un seul bit perdu décale tout ce qui suit, et le texte ne se décode plus.
+- Besoin de plus court ? Le Convertisseur UTF-8 en hex montre les mêmes octets en deux caractères chacun.
+
+## Essayer maintenant
+
+Ouvrez Convertisseur UTF-8 en binaire sur <strong>[https://ztools.zaions.com/fr/utf8-to-binary](https://ztools.zaions.com/fr/utf8-to-binary)</strong> pour utiliser l’outil.
+
+[Ouvrir l’outil ↗](https://ztools.zaions.com/fr/utf8-to-binary)
+
+---
+
+<small>Dernière mise à jour : 2026-12-26 · Auteur : L’équipe ZTools · [Modifier cette page sur GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/fr/docusaurus-plugin-content-docs/current/tools/encoding/utf8-to-binary.mdx)</small>

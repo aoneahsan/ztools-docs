@@ -1,0 +1,134 @@
+---
+id: date-time-extractor
+title: "日付と時刻の抽出 — テキストの日付を ISO 形式で取り出す"
+description: "いろいろな書き方の日付と時刻をテキストから抽出し、ISO 8601 にそろえます。米国式と英国式の順序、英語の月名、yesterday や 3 days ago などの言葉を読み取れます。"
+sidebar_label: "日付と時刻の抽出"
+keywords:
+  - "date extractor"
+  - "extract dates from text"
+  - "time extractor"
+  - "iso 8601 normaliser"
+  - "date parser"
+  - "free date extractor"
+last_update:
+  date: 2026-12-26
+  author: "ZTools チーム"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# 日付と時刻の抽出
+
+日付と時刻の抽出は、自由に書かれた文章から、「Jan 5, 2024」「5/1/2024」「2024-01-05」「yesterday」「3 days ago」などの日付をすべて見つけ、ISO 8601（2024-01-05）にそろえるツールです。あとの並べ替え、絞り込み、プログラムでの利用が楽になります。ZTools の「日付と時刻の抽出」は、すべてブラウザー内で動作します。米国式（MM/DD）と英国・EU 式（DD/MM）の順序、ISO の日時、Unix タイムスタンプ、簡単な相対表現に対応し、ありえない日付には印を付けます。元の文字と ISO 形式の両方が出力されます。
+
+<ToolCTA href="https://ztools.zaions.com/date-time-extractor" toolName="日付と時刻の抽出" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"どちらとも読める日付は、どう扱われますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"選んだ順序で読みます。「5/1/2024」は、米国式なら 5 月 1 日、英国・EU 式なら 1 月 5 日で、その行には推測の印が付きます。両方が混ざる文章では、設定を変えて 2 回抽出し、見比べてください。\"}},{\"@type\":\"Question\",\"name\":\"タイムゾーンはどう扱われますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"時差の付いた ISO の日時は、UTC に変換されます。2024-01-05T15:00:00-05:00 は 20:00 UTC です。時差がなければ、時刻は書かれているとおりです。「EST」のようなタイムゾーン名は読み取りません。\"}},{\"@type\":\"Question\",\"name\":\"「3 days ago」も読み取れますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"はい。today、yesterday、tomorrow、数字の入った「N days ago」と「in N days」を、今日を基準に読み取ります。週、月、曜日の表現（「next Friday」）は読み取りません。\"}},{\"@type\":\"Question\",\"name\":\"一部だけの日付も抽出されますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"いいえ。日、月、4 桁の年がすべて必要なので、「January 2024」や「5/1/24」は飛ばされます。\"}},{\"@type\":\"Question\",\"name\":\"入力した内容はアップロードされますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"いいえ。処理はブラウザー内だけです。\"}},{\"@type\":\"Question\",\"name\":\"どの言語に対応していますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"月名と相対的な言葉は、英語だけです。数字の日付と ISO の日付は、どの言語の文章でも読み取れます。\"}}]}"}</script>
+</head>
+
+## 使いどころ
+
+### メールやチャットの記録から時系列を作る
+
+日付の入った長いメールのスレッドを貼り付けると、言及された日付がすべて出てきます。出来事の順序を組み立て直すのに役立ちます。
+
+### 文書の版の追跡
+
+改訂日がいくつも書かれた古い文書に。結果は日付順に並ぶので、改訂の順序が自然にわかります。
+
+### 契約書の確認
+
+契約書の文章を貼り付け、署名、開始、更新、終了など、完全な形の日付をすべて並べます。2 月 30 日のようなありえない日付は、無効と示されます。
+
+### ログや書き出しデータのタイムスタンプ
+
+ログやデータの書き出しに、1700000000 のような Unix タイムスタンプが入っているときに。それぞれを、読める UTC の日付と時刻（2023-11-14 22:13:20）に変えます。
+
+## 仕組み
+
+1. <strong>元のテキストを貼り付ける</strong>：自由に書かれた英語の文章か、15 MB までのテキストファイルです。何段落あってもかまいません。
+2. <strong>日付の順序を選ぶ</strong>：「月が先（米国）」か「日が先（国際）」かで、03/04/2024 の読み方が決まります。「自動」では、スラッシュなら月が先、ドットかハイフンなら日が先です。12 を超える数字があれば、それで決まります。
+3. <strong>スイッチを設定する</strong>：重複の削除と日付順の並べ替えは、初めからオンです。相対的な日付は除くこともできます。残した場合、「yesterday」は今日を基準に数えます。
+4. <strong>抽出する</strong>：ISO の日時、数字の日付、月名の入った日付、Unix タイムスタンプ、相対的な言葉の順に、1 つずつ形を試します。2 つが重なるときは、長いほうを採用します。
+5. <strong>形をそろえて書き出す</strong>：ISO 8601 で出力します。元の文字、ISO の値、曜日、時刻、形式の入った CSV、または JSON、書式なしテキストです。
+
+## 例
+
+<p><strong>入力：</strong> <bdi lang="en" dir="ltr" translate="no">{"\"Meeting on Jan 5, 2024 at 3pm UK time\""}</bdi></p>
+
+<p><strong>出力：</strong> <bdi lang="en" dir="ltr" translate="no">{"2024-01-05, a Friday. The time \"3pm\" is not read: times are picked up only in ISO date-times such as 2024-01-05T15:00."}</bdi></p>
+
+---
+
+<p><strong>入力：</strong> <bdi lang="en" dir="ltr" translate="no">{"\"Shipped 3 days ago, invoice due in 5 days\""}</bdi></p>
+
+<p><strong>出力：</strong> <bdi lang="en" dir="ltr" translate="no">{"If today is 2026-05-05: 2026-05-02 and 2026-05-10."}</bdi></p>
+
+---
+
+<p><strong>入力：</strong> <bdi lang="en" dir="ltr" translate="no">{"\"5/1/2024\" read as month first, then as day first"}</bdi></p>
+
+<p><strong>出力：</strong> <bdi lang="en" dir="ltr" translate="no">{"2024-05-01 with month first, 2024-01-05 with day first. Both carry a \"guessed order\" label."}</bdi></p>
+
+## よくある質問
+
+<details>
+<summary><strong>どちらとも読める日付は、どう扱われますか？</strong></summary>
+
+選んだ順序で読みます。「5/1/2024」は、米国式なら 5 月 1 日、英国・EU 式なら 1 月 5 日で、その行には推測の印が付きます。両方が混ざる文章では、設定を変えて 2 回抽出し、見比べてください。
+
+</details>
+
+<details>
+<summary><strong>タイムゾーンはどう扱われますか？</strong></summary>
+
+時差の付いた ISO の日時は、UTC に変換されます。2024-01-05T15:00:00-05:00 は 20:00 UTC です。時差がなければ、時刻は書かれているとおりです。「EST」のようなタイムゾーン名は読み取りません。
+
+</details>
+
+<details>
+<summary><strong>「3 days ago」も読み取れますか？</strong></summary>
+
+はい。today、yesterday、tomorrow、数字の入った「N days ago」と「in N days」を、今日を基準に読み取ります。週、月、曜日の表現（「next Friday」）は読み取りません。
+
+</details>
+
+<details>
+<summary><strong>一部だけの日付も抽出されますか？</strong></summary>
+
+いいえ。日、月、4 桁の年がすべて必要なので、「January 2024」や「5/1/24」は飛ばされます。
+
+</details>
+
+<details>
+<summary><strong>入力した内容はアップロードされますか？</strong></summary>
+
+いいえ。処理はブラウザー内だけです。
+
+</details>
+
+<details>
+<summary><strong>どの言語に対応していますか？</strong></summary>
+
+月名と相対的な言葉は、英語だけです。数字の日付と ISO の日付は、どの言語の文章でも読み取れます。
+
+</details>
+
+## ヒント
+
+- どちらとも読める日付を信じる前に、日付の順序を設定しましょう。順序を間違えると、もっともらしく見える誤った日付になります。
+- 古い文書では、「相対的な日付を除く」をオンにしましょう。「yesterday」は、書かれた日ではなく今日を基準に数えます。
+- 監査では、読み取った ISO の値と一緒に、元の文字も残しましょう。書いた人の意図がわかります。
+- 「順序を推測」または無効と示された行を、先に見ましょう。残りは、見直しが必要なことはほとんどありません。
+- 抽出した日付を足したり引いたりするには、日付計算と組み合わせましょう。
+
+## 今すぐ試す
+
+<strong>[https://ztools.zaions.com/ja/date-time-extractor](https://ztools.zaions.com/ja/date-time-extractor)</strong>で日付と時刻の抽出を開いて使います。
+
+[ツールを開く ↗](https://ztools.zaions.com/ja/date-time-extractor)
+
+---
+
+<small>最終更新：2026-12-26 · 執筆：ZTools チーム · [このページを GitHub で編集](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/ja/docusaurus-plugin-content-docs/current/tools/extractor/date-time-extractor.mdx)</small>

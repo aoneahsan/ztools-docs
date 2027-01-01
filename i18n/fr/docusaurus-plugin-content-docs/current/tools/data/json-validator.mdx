@@ -1,0 +1,129 @@
+---
+id: json-validator
+title: "Validateur JSON : vérifier la syntaxe, trouver l’erreur"
+description: "Collez du JSON et voyez aussitôt s’il est valide. Sinon, vous avez la ligne, la colonne et un repère sous l’erreur de syntaxe. Dans le navigateur, sans envoi."
+sidebar_label: "Validateur JSON"
+keywords:
+  - "json validator"
+  - "validate json online"
+  - "check json syntax"
+  - "json syntax checker"
+  - "json error line number"
+  - "is my json valid"
+  - "json lint"
+  - "rfc 8259 validator"
+last_update:
+  date: 2026-12-27
+  author: "L’équipe ZTools"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# Validateur JSON
+
+Un validateur JSON vérifie qu’un texte est du JSON bien formé et, sinon, dit exactement où et pourquoi il se casse. Le Validateur JSON de ZTools analyse votre texte avec la fonction native `JSON.parse` du navigateur. Il applique donc la spécification stricte (RFC 8259) : pas de virgule finale, pas de commentaire, pas de guillemets simples, pas de clé sans guillemets. Du JSON valide reçoit un badge vert « Valide ». Sinon, vous voyez le message d’erreur du navigateur avec la ligne et la colonne, la ligne fautive avec un repère sous le caractère, et un conseil simple pour les erreurs courantes. Tout se passe dans votre navigateur et vos données ne sont jamais envoyées. Un formateur rend lisible du JSON valide ; le validateur répond à la question d’avant : ce JSON est-il valide et, si ce n’est pas le cas, que corriger ?
+
+<ToolCTA href="https://ztools.zaions.com/json-formatter" toolName="Validateur JSON" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"Quelle différence avec le Formateur JSON ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"C’est la même page. Elle répond à « est-ce valide, et où est l’erreur ? » et, dans la sortie, elle indente ou minifie le JSON valide ; la validation est donc identique dans les deux cas.\"}},{\"@type\":\"Question\",\"name\":\"Quelle norme JSON applique-t-il ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"La spécification JSON stricte (RFC 8259), puisqu’il utilise la fonction native JSON.parse du navigateur. Donc pas de virgule finale, pas de commentaire, pas de chaîne entre guillemets simples et pas de clé sans guillemets : les règles qu’applique un vrai analyseur JSON sur votre serveur.\"}},{\"@type\":\"Question\",\"name\":\"Montre-t-il où est l’erreur ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Oui. Vous avez la ligne et la colonne de la première erreur de syntaxe, la ligne fautive avec un repère sous le caractère, et un conseil pour les erreurs courantes. Si l’analyseur de votre navigateur ne donne pas de position, l’outil la trouve en lisant lui-même le texte, jusqu’à 200,000 caractères.\"}},{\"@type\":\"Question\",\"name\":\"Mon JSON est-il envoyé à un serveur ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Non. La validation se fait entièrement dans votre navigateur et votre JSON n’est pas envoyé : même des données sensibles restent sur votre machine.\"}},{\"@type\":\"Question\",\"name\":\"Peut-il valider un schéma JSON, pas seulement la syntaxe ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Non, seulement la syntaxe : le texte est-il du JSON bien formé ? Il ne compare pas un document à une définition JSON Schema (types, champs obligatoires, motifs) ; c’est une autre sorte de validation.\"}},{\"@type\":\"Question\",\"name\":\"Supporte-t-il de gros fichiers JSON ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Aucune limite n’est fixée, mais tout le texte est analysé de nouveau à chaque modification : les très gros fichiers dépendent de votre navigateur et de la mémoire. Au-delà de 200,000 caractères, la ligne avec le repère n’est plus affichée, ni la position si votre navigateur ne la donne pas.\"}}]}"}</script>
+</head>
+
+## Cas d’utilisation
+
+### Trouver l’erreur de syntaxe dans une requête d’API
+
+Quand une API refuse le corps de votre requête avec un vague « invalid JSON », collez-le ici pour avoir la ligne et la colonne du problème. Avec le repère et le conseil, « quelque part dans ces 200 lignes » devient « une virgule finale juste avant la ligne 47 ».
+
+### Valider une configuration avant de la livrer
+
+Collez un `package.json` ou toute autre configuration en JSON strict pour confirmer qu’elle se lit avant un commit ou un déploiement. Un fichier qui admet les commentaires, comme `tsconfig.json`, est signalé au premier commentaire. Repérer chez vous un commentaire oublié ou un crochet en double coûte bien moins qu’une compilation qui échoue ou un service qui refuse de démarrer.
+
+### Vérifier du JSON copié d’un journal ou d’une discussion
+
+Du JSON copié d’un terminal, d’une ligne de journal ou d’un message arrive souvent avec des guillemets typographiques, ou coupé au milieu. Le validateur nomme le caractère où il s’est arrêté, ou dit que le JSON semble incomplet : vous le nettoyez sans deviner ce qui a bloqué l’analyseur.
+
+### Enseigner ou apprendre la grammaire de JSON
+
+Comme il applique strictement la RFC 8259 et donne un conseil simple pour les virgules finales, les commentaires et les guillemets simples, le validateur montre vite pourquoi du JSON écrit à la façon de JavaScript (virgules finales, commentaires, clés sans guillemets) est refusé, et quoi changer.
+
+## Comment ça marche
+
+1. <strong>Collez votre JSON</strong> : La page s’ouvre sur un petit exemple ; effacez-le et collez votre texte. La validation se fait pendant la saisie, sans bouton « valider » à part.
+2. <strong>Lisez l’état</strong> : Un badge vert « Valide » veut dire que l’entrée est du JSON bien formé. Un badge rouge « Non valide » veut dire qu’il y a une erreur de syntaxe à corriger.
+3. <strong>Allez à l’erreur</strong> : Pour du JSON non valide, le badge donne la ligne et la colonne de la première erreur de syntaxe, comptées à partir de 1 : vous y allez directement dans votre source. Quand le navigateur signale une erreur sans position, l’outil la calcule lui-même.
+4. <strong>Regardez le repère et le conseil</strong> : La ligne fautive est affichée avec un repère sous le caractère exact, et un conseil simple pour les causes courantes : virgule finale, commentaire, guillemets simples ou courbes, clé sans guillemets, crochet ou guillemet non fermé.
+5. <strong>Corrigez et vérifiez de nouveau</strong> : Corrigez le texte dans l’entrée ; le badge se met à jour. Seule la première erreur est signalée : recommencez jusqu’à « Valide ».
+
+## Exemples
+
+<p><strong>Saisie :</strong> <bdi lang="en" dir="ltr" translate="no">{"{ \"name\": \"ztools\", \"tools\": 575, }"}</bdi></p>
+
+<p><strong>Résultat :</strong> <bdi lang="en" dir="ltr" translate="no">{"Invalid · line 1, col 35. The caret points at the closing brace, and the hint says to remove the extra comma before it."}</bdi></p>
+
+---
+
+<p><strong>Saisie :</strong> <bdi lang="en" dir="ltr" translate="no">{"{ \"enabled\": true, \"count\": 3 }"}</bdi></p>
+
+<p><strong>Résultat :</strong> <bdi lang="en" dir="ltr" translate="no">{"Green Valid badge, no errors."}</bdi></p>
+
+## Questions fréquentes
+
+<details>
+<summary><strong>Quelle différence avec le Formateur JSON ?</strong></summary>
+
+C’est la même page. Elle répond à « est-ce valide, et où est l’erreur ? » et, dans la sortie, elle indente ou minifie le JSON valide ; la validation est donc identique dans les deux cas.
+
+</details>
+
+<details>
+<summary><strong>Quelle norme JSON applique-t-il ?</strong></summary>
+
+La spécification JSON stricte (RFC 8259), puisqu’il utilise la fonction native `JSON.parse` du navigateur. Donc pas de virgule finale, pas de commentaire, pas de chaîne entre guillemets simples et pas de clé sans guillemets : les règles qu’applique un vrai analyseur JSON sur votre serveur.
+
+</details>
+
+<details>
+<summary><strong>Montre-t-il où est l’erreur ?</strong></summary>
+
+Oui. Vous avez la ligne et la colonne de la première erreur de syntaxe, la ligne fautive avec un repère sous le caractère, et un conseil pour les erreurs courantes. Si l’analyseur de votre navigateur ne donne pas de position, l’outil la trouve en lisant lui-même le texte, jusqu’à 200,000 caractères.
+
+</details>
+
+<details>
+<summary><strong>Mon JSON est-il envoyé à un serveur ?</strong></summary>
+
+Non. La validation se fait entièrement dans votre navigateur et votre JSON n’est pas envoyé : même des données sensibles restent sur votre machine.
+
+</details>
+
+<details>
+<summary><strong>Peut-il valider un schéma JSON, pas seulement la syntaxe ?</strong></summary>
+
+Non, seulement la syntaxe : le texte est-il du JSON bien formé ? Il ne compare pas un document à une définition JSON Schema (types, champs obligatoires, motifs) ; c’est une autre sorte de validation.
+
+</details>
+
+<details>
+<summary><strong>Supporte-t-il de gros fichiers JSON ?</strong></summary>
+
+Aucune limite n’est fixée, mais tout le texte est analysé de nouveau à chaque modification : les très gros fichiers dépendent de votre navigateur et de la mémoire. Au-delà de 200,000 caractères, la ligne avec le repère n’est plus affichée, ni la position si votre navigateur ne la donne pas.
+
+</details>
+
+## Astuces
+
+- Si l’analyseur désigne une ligne qui semble correcte, regardez celle d’avant : une virgule ou un crochet manquant est souvent signalé à l’élément suivant.
+- Les virgules finales et les commentaires `//` font souvent échouer du JSON qui a l’air valide ; le conseil nomme les deux.
+- Collez directement le corps d’une requête d’API qui échoue pour trouver le caractère exact que votre serveur a refusé.
+- Une fois le JSON valide, copiez la version bien présentée depuis la sortie, ou passez le mode sur « Minifier » pour une seule ligne.
+
+## Essayer maintenant
+
+Ouvrez Validateur JSON sur <strong>[https://ztools.zaions.com/fr/json-formatter](https://ztools.zaions.com/fr/json-formatter)</strong> pour utiliser l’outil.
+
+[Ouvrir l’outil ↗](https://ztools.zaions.com/fr/json-formatter)
+
+---
+
+<small>Dernière mise à jour : 2026-12-27 · Auteur : L’équipe ZTools · [Modifier cette page sur GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/fr/docusaurus-plugin-content-docs/current/tools/data/json-validator.mdx)</small>

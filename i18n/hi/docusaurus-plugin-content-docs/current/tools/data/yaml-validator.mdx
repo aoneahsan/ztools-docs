@@ -1,0 +1,132 @@
+---
+id: yaml-validator
+title: "YAML वैलिडेटर — इंडेंट और सिंटैक्स की ग़लतियाँ जाँचें (मुफ़्त)"
+description: "YAML में सिंटैक्स की ग़लतियाँ, इंडेंट की गड़बड़ी और दोहराई कुंजियाँ जाँचें। टूटने वाली लाइन और कॉलम बताता है, सही YAML को JSON में दिखाता है। मुफ़्त।"
+sidebar_label: "YAML वैलिडेटर"
+keywords:
+  - "yaml validator"
+  - "yaml lint"
+  - "check yaml syntax"
+  - "yaml syntax checker"
+  - "kubernetes yaml validator"
+  - "free yaml tool"
+  - "yaml indentation checker"
+last_update:
+  date: 2026-12-27
+  author: "ZTools टीम"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# YAML वैलिडेटर
+
+YAML वैलिडेटर YAML दस्तावेज़ को पढ़ता है और सिंटैक्स की ग़लतियाँ (ग़लत इंडेंट, इंडेंट में टैब, दोहराई कुंजियाँ, ग़लत बने flow sequence, बंद न हुए उद्धरण) लाइन नंबर के साथ बताता है, ताकि YAML पर चलने वाले Kubernetes, CI कॉन्फ़िग, OpenAPI या Ansible playbook उन पर अटकें, उससे पहले वे ठीक हो जाएँ। ZTools का YAML वैलिडेटर js-yaml लाइब्रेरी से पूरी तरह आपके ब्राउज़र में चलता है, मान YAML 1.1 के नियमों से पढ़ता है, --- से अलग किए कई दस्तावेज़ लेता है, और सही इनपुट को JSON या सँवरे हुए YAML में दिखाता है, ताकि पक्का हो सके कि उसका मतलब वही है जो होना चाहिए था।
+
+<ToolCTA href="https://ztools.zaions.com/yaml-validator" toolName="YAML वैलिडेटर" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"YAML इंडेंट को लेकर इतना सख़्त क्यों है?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"JSON कोष्ठक लगाता है, YAML उसकी जगह इंडेंट से बताता है कि क्या किसके अंदर है। इसलिए इंडेंट बदलते ही बनावट बदल जाती है। कुछ ग़लत इंडेंट सचमुच ग़लती हैं और यहाँ बताए जाते हैं; कुछ सही YAML हैं पर मतलब दूसरा है, और उन्हें पकड़ने का तरीक़ा JSON प्रीव्यू है।\"}},{\"@type\":\"Question\",\"name\":\"टैब लगाऊँ या स्पेस?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"स्पेस। YAML इंडेंट में टैब की इजाज़त नहीं देता, और यह वैलिडेटर उसे ग़लती बताता है। Kubernetes और CI कॉन्फ़िग में हर स्तर पर दो स्पेस का चलन है।\"}},{\"@type\":\"Question\",\"name\":\"\\\"mapping values are not allowed here\\\" का क्या मतलब है?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"यह संदेश कई YAML पार्सर तब देते हैं जब मान के अंदर दूसरा :  आ जाए, जैसे title: Notes: part 1 में। मान को उद्धरण चिह्नों में रखें। यह वैलिडेटर इसी ग़लती को \\\"Bad indentation of a mapping entry\\\" बताता है। जिस कोलन के बाद स्पेस न हो, जैसे url: http://example.com में, वह ठीक है।\"}},{\"@type\":\"Question\",\"name\":\"दोहराई कुंजियों का क्या होता है?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"YAML के मानक के मुताबिक़ कुंजियाँ अलग-अलग होनी चाहिए, पर कुछ पार्सर चुपचाप आख़िरी मान रख लेते हैं। यह वैलिडेटर दोहराव को ग़लती मानता है और उसकी लाइन दिखाता है, क्योंकि यह लगभग हमेशा चूक ही होती है।\"}},{\"@type\":\"Question\",\"name\":\"क्या यह किसी स्कीमा (जैसे Kubernetes API) से मिलाकर जाँचता है?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"नहीं — यह टूल सिर्फ़ YAML का सिंटैक्स जाँचता है। Kubernetes, OpenAPI या JSON Schema से मिलाने के लिए ऐसा टूल लें जो वह स्कीमा पढ़ता हो।\"}}]}"}</script>
+</head>
+
+## कहाँ काम आता है
+
+### kubectl apply से पहले Kubernetes manifest जाँचना
+
+टूटे इंडेंट वाला manifest kubectl नहीं लेता। पहले यहाँ जाँचने से क्लस्टर को छुए बिना पता चल जाता है कि कौन सी लाइन ठीक करनी है। फ़ील्ड के नाम नहीं जाँचे जाते, सिर्फ़ YAML।
+
+### CI / GitHub Actions की YAML
+
+GitHub Actions के workflow YAML में होते हैं; एक ग़लत इंडेंट पूरे workflow को चलने से रोक सकता है। commit करने से पहले जाँचें और एक नाकाम run बचाएँ।
+
+### OpenAPI / Swagger spec लिखना
+
+OpenAPI spec बड़ी, कई स्तरों वाली YAML होती हैं। वैलिडेटर टूटा इंडेंट या दोहराई कुंजी पकड़ता है, और JSON प्रीव्यू दिखाता है कि हर हिस्सा सही जगह के अंदर पहुँचा या नहीं।
+
+### Docker Compose और Ansible playbook
+
+docker-compose.yml या playbook सही YAML होकर भी किसी सेटिंग को ग़लत जगह रख सकता है। JSON प्रीव्यू देखें: कोष्ठक ठीक-ठीक दिखाते हैं कि कौन सी सेटिंग किस service या task की है।
+
+## यह कैसे काम करता है
+
+1. <strong>अपनी YAML पेस्ट करें</strong> — जाँच लिखते-लिखते चलती है। एक साथ कई दस्तावेज़ पेस्ट किए जा सकते हैं, बस उनके बीच --- हो।
+2. <strong>पार्सर दस्तावेज़ पढ़ता है</strong> — वह इंडेंट के स्तर, सूचियाँ और mapping, anchor और alias, और उद्धरण समझता है। पहली ग़लती पर रुक जाता है, इसलिए उसे ठीक करें, तो अगली सामने आती है।
+3. <strong>ग़लती पढ़ें</strong> — वजह, लाइन, कॉलम और आसपास के टेक्स्ट का टुकड़ा मिलता है। संदेश अंग्रेज़ी में आते हैं; आम ये हैं: "Bad indentation of a mapping entry", "Duplicated mapping key" और "Tab characters must not be used in indentation"।
+4. <strong>उसे JSON या साफ़ YAML में देखें</strong> — सही होने पर "JSON प्रीव्यू" और "सँवरा हुआ YAML" में बदलें, इंडेंट चुनें, चाहें तो कुंजियाँ A से Z लगाएँ, फिर कॉपी या डाउनलोड करें। "सँवरा हुआ YAML" में टिप्पणियाँ नहीं रहतीं और anchor की जगह पूरी सामग्री लिखी जाती है।
+
+## उदाहरण
+
+<strong>इनपुट:</strong>
+
+<pre className="typedSample" lang="en" dir="ltr" translate="no">{"name: x\n age: 5"}</pre>
+
+<p><strong>आउटपुट:</strong> <bdi lang="en" dir="ltr" translate="no">{"Bad indentation of a mapping entry. Line 2, column 5."}</bdi></p>
+
+---
+
+<strong>इनपुट:</strong>
+
+<pre className="typedSample" lang="en" dir="ltr" translate="no">{"items:\n  - a\n - b"}</pre>
+
+<p><strong>आउटपुट:</strong> <bdi lang="en" dir="ltr" translate="no">{"Bad indentation of a mapping entry. Line 3, column 2: the second item does not line up with the first."}</bdi></p>
+
+---
+
+<strong>इनपुट:</strong>
+
+<pre className="typedSample" lang="en" dir="ltr" translate="no">{"a: 1\na: 2"}</pre>
+
+<p><strong>आउटपुट:</strong> <bdi lang="en" dir="ltr" translate="no">{"Duplicated mapping key. Line 2, column 1."}</bdi></p>
+
+## अक्सर पूछे जाने वाले सवाल
+
+<details>
+<summary><strong>YAML इंडेंट को लेकर इतना सख़्त क्यों है?</strong></summary>
+
+JSON कोष्ठक लगाता है, YAML उसकी जगह इंडेंट से बताता है कि क्या किसके अंदर है। इसलिए इंडेंट बदलते ही बनावट बदल जाती है। कुछ ग़लत इंडेंट सचमुच ग़लती हैं और यहाँ बताए जाते हैं; कुछ सही YAML हैं पर मतलब दूसरा है, और उन्हें पकड़ने का तरीक़ा JSON प्रीव्यू है।
+
+</details>
+
+<details>
+<summary><strong>टैब लगाऊँ या स्पेस?</strong></summary>
+
+स्पेस। YAML इंडेंट में टैब की इजाज़त नहीं देता, और यह वैलिडेटर उसे ग़लती बताता है। Kubernetes और CI कॉन्फ़िग में हर स्तर पर दो स्पेस का चलन है।
+
+</details>
+
+<details>
+<summary><strong>"mapping values are not allowed here" का क्या मतलब है?</strong></summary>
+
+यह संदेश कई YAML पार्सर तब देते हैं जब मान के अंदर दूसरा `: ` आ जाए, जैसे `title: Notes: part 1` में। मान को उद्धरण चिह्नों में रखें। यह वैलिडेटर इसी ग़लती को "Bad indentation of a mapping entry" बताता है। जिस कोलन के बाद स्पेस न हो, जैसे `url: http://example.com` में, वह ठीक है।
+
+</details>
+
+<details>
+<summary><strong>दोहराई कुंजियों का क्या होता है?</strong></summary>
+
+YAML के मानक के मुताबिक़ कुंजियाँ अलग-अलग होनी चाहिए, पर कुछ पार्सर चुपचाप आख़िरी मान रख लेते हैं। यह वैलिडेटर दोहराव को ग़लती मानता है और उसकी लाइन दिखाता है, क्योंकि यह लगभग हमेशा चूक ही होती है।
+
+</details>
+
+<details>
+<summary><strong>क्या यह किसी स्कीमा (जैसे Kubernetes API) से मिलाकर जाँचता है?</strong></summary>
+
+नहीं — यह टूल सिर्फ़ YAML का सिंटैक्स जाँचता है। Kubernetes, OpenAPI या JSON Schema से मिलाने के लिए ऐसा टूल लें जो वह स्कीमा पढ़ता हो।
+
+</details>
+
+## सुझाव
+
+- अपने एडिटर में ख़ाली जगह और टैब दिखाना चालू करें; उसके बिना YAML की कई ग़लतियाँ दिखती ही नहीं।
+- जिस मान में कोलन के बाद स्पेस हो, स्पेस के बाद # हो, या जो किसी ख़ास चिह्न से शुरू हो (- ? : @ % वग़ैरह), उसे उद्धरण चिह्नों में रखें।
+- कई लाइनों वाले टेक्स्ट के लिए उद्धरण एस्केप करने में उलझने की जगह | (literal) या &gt; (folded) लगाएँ।
+- JSON प्रीव्यू में संख्याएँ देखें: YAML 1.1 के नियमों से 010 बदलकर 8 हो जाता है और 1:30 बदलकर 90। टेक्स्ट ही चाहिए, तो उन्हें उद्धरण चिह्नों में रखें। yes, no, on और off यहाँ शब्द ही रहते हैं, पर कुछ पुराने पार्सर उन्हें true या false पढ़ते हैं, इसलिए उन्हें भी उद्धरण चिह्नों में रखें।
+
+## अभी आज़माएँ
+
+टूल इस्तेमाल करने के लिए "YAML वैलिडेटर" को <strong>[https://ztools.zaions.com/hi/yaml-validator](https://ztools.zaions.com/hi/yaml-validator)</strong> पर खोलें।
+
+[टूल खोलें ↗](https://ztools.zaions.com/hi/yaml-validator)
+
+---
+
+<small>पिछला अपडेट: 2026-12-27 · लेखक: ZTools टीम · [इस पेज को GitHub पर बदलें](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/hi/docusaurus-plugin-content-docs/current/tools/data/yaml-validator.mdx)</small>

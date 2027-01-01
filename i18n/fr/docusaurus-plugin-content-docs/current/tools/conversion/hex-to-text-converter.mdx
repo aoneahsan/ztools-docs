@@ -1,0 +1,144 @@
+---
+id: hex-to-text-converter
+title: "Convertisseur hex en texte : hexadécimal vers ASCII et retour"
+description: "Convertissez de l’hexadécimal en texte ASCII et du texte en hex. Accepte 48 65 6c 6c 6f ou 48656c6c6f, compte les octets, et passe l’hex en majuscules ou sans espaces."
+sidebar_label: "Convertir un hex en texte"
+keywords:
+  - "hex to text"
+  - "hex to ascii"
+  - "hex string to text"
+  - "text to hex"
+  - "hex decoder"
+  - "hexadecimal converter"
+last_update:
+  date: 2026-12-27
+  author: "L’équipe ZTools"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# Convertir un hex en texte
+
+Un convertisseur hex en texte passe des octets en hexadécimal à un texte lisible, et l’inverse. On s’en sert pour décoder une capture réseau ou le contenu de la mémoire, encoder une chaîne pour un protocole binaire, traquer un problème d’encodage, fabriquer des fixtures de test ou résoudre des épreuves de CTF et d’analyse forensique. Le Convertisseur hex en texte de ZTools lit les octets en UTF-8 : texte anglais simple, lettres accentuées et emojis ressortent correctement. Les espaces, les deux-points et les sauts de ligne entre les octets sont ignorés, tout comme les préfixes 0x. Dans l’autre sens, il écrit de l’hex en minuscules avec des espaces, et deux boutons le passent en majuscules ou retirent les espaces. Une lettre simple fait un octet, une lettre accentuée deux, et la plupart des emojis quatre.
+
+<ToolCTA href="https://ztools.zaions.com/hex-to-text-converter" toolName="Convertir un hex en texte" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"Décode-t-il l’UTF-8 ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Oui, dans les deux sens. C3 A9 donne é, et F0 9F 98 80 donne 😀. Les octets qui ne sont pas de l’UTF-8 valide, comme un E9 isolé venu d’un vieux fichier Latin-1, s’affichent en �.\"}},{\"@type\":\"Question\",\"name\":\"Pourquoi des paires de chiffres hex ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Un octet = 8 bits = 2 chiffres hex (4 bits chacun). Un nombre impair de chiffres veut souvent dire qu’il s’en est perdu un à la copie ; l’outil convertit quand même, et lit le dernier chiffre comme un octet à lui seul.\"}},{\"@type\":\"Question\",\"name\":\"Et si je colle autre chose que de l’hex ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Les caractères hors de 0–9 et A–F sont ignorés. Attention aux mots : leurs lettres de a à f comptent comme des chiffres hex. Ne collez que les octets.\"}},{\"@type\":\"Question\",\"name\":\"Puis-je m’en servir pour calculer une empreinte ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Non, une empreinte demande le calcul d’un algorithme précis. Cet outil change seulement l’écriture. Prenez le Générateur d’empreintes ou le Calculateur d’empreinte de fichier.\"}},{\"@type\":\"Question\",\"name\":\"Grand-boutiste ou petit-boutiste ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Pour une valeur numérique sur plusieurs octets, l’ordre compte. Le texte UTF-8 n’a pas ce problème : ses octets viennent toujours dans le même ordre. L’outil lit les octets de gauche à droite et ne convertit pas de nombres.\"}},{\"@type\":\"Question\",\"name\":\"Pourquoi mon hex a-t-il des espaces ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Par convention ; avec ou sans espaces, il est valide. Certains outils sortent 48 65 6c 6c 6f, d’autres 48656c6c6f. Celui-ci accepte les deux, et « Sans espaces » les retire de son propre résultat.\"}}]}"}</script>
+</head>
+
+## Cas d’utilisation
+
+### Inspecter des paquets réseau
+
+Wireshark et tcpdump affichent la charge utile en hex. Convertissez-la pour lire des en-têtes HTTP ou un protocole en texte clair.
+
+### Inspecter la mémoire ou un fichier binaire
+
+hexdump montre le contenu d’un fichier en hex. Copiez seulement les colonnes d’octets, pas les positions à gauche, et convertissez-les pour trouver les chaînes qui s’y cachent.
+
+### Épreuves de CTF et d’analyse forensique
+
+Dans les CTF (capture du drapeau), le drapeau se cache souvent dans une chaîne encodée en hex. La convertir est la première étape.
+
+### Fixture pour un protocole binaire
+
+Les données de test d’un protocole binaire, ce sont « les octets hex qui représentent ce texte ». Encodez « hello » → 68 65 6c 6c 6f.
+
+### Traquer un défaut d’encodage
+
+Une page affiche « Ã© » là où vous attendiez « é ». Convertissez en hex : c3 83 c2 a9 est une lettre encodée deux fois, puisque é seul donne c3 a9.
+
+## Comment ça marche
+
+1. <strong>Choisissez un sens</strong> : « Hex en texte » ou « Texte en hex ». « Exemple » remplit l’entrée selon le sens choisi.
+2. <strong>Collez de l’hex ou du texte</strong> : L’hex peut avoir des espaces ou non, en majuscules ou en minuscules. `0x` et `\\x` devant un octet sont ignorés.
+3. <strong>Convertissez</strong> : Pressez « Convertir en texte » ou « Convertir en hexadécimal ». Une paire de chiffres hex fait un octet. Une lettre simple fait une paire, é deux et 😀 quatre.
+4. <strong>Ajustez l’hex</strong> : Après « Texte en hex », les boutons « Majuscules » et « Sans espaces » changent l’écriture du résultat.
+5. <strong>Copiez, ou changez de sens</strong> : Copiez le résultat, ou pressez « Changer » pour changer de sens avec le résultat comme nouvelle entrée.
+
+## Exemples
+
+<p><strong>Saisie :</strong> <bdi lang="en" dir="ltr" translate="no">{"`48 65 6c 6c 6f`"}</bdi></p>
+
+<p><strong>Résultat :</strong> <bdi lang="en" dir="ltr" translate="no">{"\"Hello\" — classic ASCII hex."}</bdi></p>
+
+---
+
+<p><strong>Saisie :</strong> <bdi lang="en" dir="ltr" translate="no">{"`47 45 54 20 2F`"}</bdi></p>
+
+<p><strong>Résultat :</strong> <bdi lang="en" dir="ltr" translate="no">{"\"GET /\" — the start of an HTTP request in a packet capture."}</bdi></p>
+
+---
+
+<p><strong>Saisie :</strong> <bdi lang="en" dir="ltr" translate="no">{"\"World\" → hex"}</bdi></p>
+
+<p><strong>Résultat :</strong> <bdi lang="en" dir="ltr" translate="no">{"`57 6f 72 6c 64` (5 bytes ASCII)."}</bdi></p>
+
+---
+
+<p><strong>Saisie :</strong> <bdi lang="en" dir="ltr" translate="no">{"`c3a9` (no spaces)"}</bdi></p>
+
+<p><strong>Résultat :</strong> <bdi lang="en" dir="ltr" translate="no">{"\"é\" — two bytes, one letter. Digits are read in pairs, so spaces are optional."}</bdi></p>
+
+## Questions fréquentes
+
+<details>
+<summary><strong>Décode-t-il l’UTF-8 ?</strong></summary>
+
+Oui, dans les deux sens. C3 A9 donne é, et F0 9F 98 80 donne 😀. Les octets qui ne sont pas de l’UTF-8 valide, comme un E9 isolé venu d’un vieux fichier Latin-1, s’affichent en �.
+
+</details>
+
+<details>
+<summary><strong>Pourquoi des paires de chiffres hex ?</strong></summary>
+
+Un octet = 8 bits = 2 chiffres hex (4 bits chacun). Un nombre impair de chiffres veut souvent dire qu’il s’en est perdu un à la copie ; l’outil convertit quand même, et lit le dernier chiffre comme un octet à lui seul.
+
+</details>
+
+<details>
+<summary><strong>Et si je colle autre chose que de l’hex ?</strong></summary>
+
+Les caractères hors de 0–9 et A–F sont ignorés. Attention aux mots : leurs lettres de a à f comptent comme des chiffres hex. Ne collez que les octets.
+
+</details>
+
+<details>
+<summary><strong>Puis-je m’en servir pour calculer une empreinte ?</strong></summary>
+
+Non, une empreinte demande le calcul d’un algorithme précis. Cet outil change seulement l’écriture. Prenez le Générateur d’empreintes ou le Calculateur d’empreinte de fichier.
+
+</details>
+
+<details>
+<summary><strong>Grand-boutiste ou petit-boutiste ?</strong></summary>
+
+Pour une valeur numérique sur plusieurs octets, l’ordre compte. Le texte UTF-8 n’a pas ce problème : ses octets viennent toujours dans le même ordre. L’outil lit les octets de gauche à droite et ne convertit pas de nombres.
+
+</details>
+
+<details>
+<summary><strong>Pourquoi mon hex a-t-il des espaces ?</strong></summary>
+
+Par convention ; avec ou sans espaces, il est valide. Certains outils sortent `48 65 6c 6c 6f`, d’autres `48656c6c6f`. Celui-ci accepte les deux, et « Sans espaces » les retire de son propre résultat.
+
+</details>
+
+## Astuces
+
+- Si le résultat est plein de �, les octets ne sont pas du texte UTF-8. Ils viennent peut-être d’un encodage plus ancien comme Latin-1, ou ne sont pas du texte du tout.
+- Dans une capture réseau, cherchez les octets ASCII imprimables : ils révèlent souvent un protocole en texte clair.
+- UTF-8 est la norme du web moderne ; presque tout le texte que vous croiserez est en UTF-8.
+- En CTF, essayez aussi Base64, Base32 et hex avec XOR : il faut parfois plusieurs décodages pour atteindre le drapeau.
+- Pour un protocole binaire, documentez l’ordre des octets attendu (grand-boutiste en réseau, petit-boutiste sur x86).
+
+## Essayer maintenant
+
+Ouvrez Convertir un hex en texte sur <strong>[https://ztools.zaions.com/fr/hex-to-text-converter](https://ztools.zaions.com/fr/hex-to-text-converter)</strong> pour utiliser l’outil.
+
+[Ouvrir l’outil ↗](https://ztools.zaions.com/fr/hex-to-text-converter)
+
+---
+
+<small>Dernière mise à jour : 2026-12-27 · Auteur : L’équipe ZTools · [Modifier cette page sur GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/fr/docusaurus-plugin-content-docs/current/tools/conversion/hex-to-text-converter.mdx)</small>

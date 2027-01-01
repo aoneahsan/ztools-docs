@@ -1,0 +1,127 @@
+---
+id: open-graph-debugger
+title: "Open Graph डीबगर — og टैग जाँचें और कार्ड देखें"
+description: "पेस्ट किए HTML या URL से Open Graph टैग जाँचें: छूटा og:image, अधूरे लिंक, property= की जगह name=, इमेज का आकार, और शेयर कार्ड का प्रीव्यू।"
+sidebar_label: "Open Graph डीबगर"
+keywords:
+  - "open graph debugger"
+  - "og tag tester"
+  - "facebook preview debugger"
+  - "linkedin preview tester"
+  - "og image checker"
+  - "free open graph tool"
+last_update:
+  date: 2026-12-26
+  author: "ZTools टीम"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# Open Graph डीबगर
+
+Open Graph डीबगर पेज के `og:*` मेटा टैग पढ़कर दिखाता है कि शेयर किया हुआ लिंक किन चीज़ों से बनेगा। ZTools का Open Graph डीबगर चार ज़रूरी टैग (og:title, og:type, og:image, og:url), सुझाए गए टैग (og:description, og:site_name, og:locale) और इमेज की लिखी हुई चौड़ाई, ऊँचाई और alt टेक्स्ट जाँचता है, फिर 100 में से स्कोर देता है। यह मिले हुए सारे जुड़े टैग दिखाता है, article: और product: वाले भी, और Facebook और LinkedIn जैसा शेयर कार्ड बनाता है। HTML पेस्ट करें, या साइन इन करके सार्वजनिक URL लाएँ।
+
+<ToolCTA href="https://ztools.zaions.com/open-graph-debugger" toolName="Open Graph डीबगर" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"og:image का सुझाया गया आकार क्या है?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"1200×630 (1.91:1 का अनुपात) हर जगह सुझाया जाता है और Facebook, LinkedIn, Slack, Discord और Twitter (twitter:card summary_large_image के साथ) पर चलता है। इससे बड़ा भी ठीक है; छोटा हो, तो कटने या किनारे ख़ाली रहने का डर है।\"}},{\"@type\":\"Question\",\"name\":\"Slack/Facebook के प्रीव्यू में ग़लत इमेज क्यों दिखती है?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"कैश की वजह से। प्लेटफ़ॉर्म पहली बार शेयर होने पर लिंक का प्रीव्यू रख लेते हैं। Facebook के लिए Sharing Debugger खोलें और \\\"Scrape Again\\\" दबाएँ; LinkedIn का Post Inspector, LinkedIn की कॉपी ताज़ा करता है। Slack में ऐसा कोई सार्वजनिक बटन नहीं, पर उसकी कॉपी समय के साथ ख़ुद हट जाती है।\"}},{\"@type\":\"Question\",\"name\":\"क्या Open Graph और Twitter Card, दोनों चाहिए?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"OG से Facebook, LinkedIn, Slack, Discord, WhatsApp, iMessage का काम चलता है — और विकल्प के तौर पर Twitter का भी। twitter:card तभी जोड़ें, जब Twitter के लिए अलग रूप चाहिए (summary_large_image, app card, player card)।\"}},{\"@type\":\"Question\",\"name\":\"क्या हर पेज की OG इमेज अलग हो सकती है?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"हाँ — और होनी चाहिए। लेख का विषय या लेखक दिखाने वाली इमेज हर लिंक पर लगे साइट के एक ही बैनर से ज़्यादा बताती है।\"}},{\"@type\":\"Question\",\"name\":\"क्या og:image का HTTPS होना ज़रूरी है?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"यह ज़ोर देकर सुझाया जाता है। http:// वाली इमेज सुरक्षित पेजों के प्रीव्यू में शायद न दिखे, और डीबगर इस पर चेतावनी देता है। OG इमेज हमेशा HTTPS से दें।\"}},{\"@type\":\"Question\",\"name\":\"बहुत सारे पेजों के लिए og:image कैसे बनाऊँ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Vercel OG, Cloudinary, या अपने सर्वर पर Satori वाला जनरेटर लें, जो पेज के शीर्षक और मेटाडेटा से हर पेज की इमेज टेम्पलेट में बनाता है।\"}}]}"}</script>
+</head>
+
+## कहाँ काम आता है
+
+### घोषणा से पहले नए पेज का सोशल प्रीव्यू पक्का करना
+
+नया लेख शेयर करने से पहले उसका URL लाएँ। देखें कि शेयर कार्ड में कौन सी इमेज, शीर्षक और विवरण आएगा, और जो ग़लत हो उसे घोषणा के बाद नहीं, पहले ठीक करें।
+
+### यह पता करना कि Slack पर शेयर में ग़लत इमेज क्यों दिखती है
+
+दूसरे ऐप की तरह Slack भी लिंक के प्रीव्यू की कॉपी कुछ समय रखता है। डीबगर वे टैग दिखाता है जो पेज में अभी हैं: यहाँ सही हों, तो पुरानी इमेज कैश की है; न हों, तो गड़बड़ी मिल गई।
+
+### og:image का लिखा हुआ आकार देखना
+
+आमतौर पर 1200×630 सुझाया जाता है, और Facebook को कम से कम 200×200 चाहिए। डीबगर `og:image:width` और `og:image:height` पढ़ता है, अनुपात दिखाता है, और उनके छूटने या बहुत छोटे होने पर चेतावनी देता है। इमेज फ़ाइल को वह ख़ुद नहीं मापता।
+
+### कई पेजों में एक साथ OG की कमी देखना
+
+कई URL एक के बाद एक चलाएँ और देखें कि किनमें OG छूटा या कमज़ोर है। अक्सर कमी CMS के एक ही टेम्पलेट में होती है, जो og:image छोड़ देता है — एक बार ठीक करें और हर पेज सुधर जाता है।
+
+## यह कैसे काम करता है
+
+1. <strong>HTML पेस्ट करें या URL से लाएँ</strong> — पेज का सोर्स पेस्ट करें, या सार्वजनिक पता लिखें। URL हमारे सर्वर से होकर आता है और उसके लिए मुफ़्त साइन-इन चाहिए। JavaScript नहीं चलाई जाती।
+2. <strong>OG और उससे जुड़े सारे टैग निकाले जाते हैं</strong> — हर `og:`, `article:`, `product:`, `fb:`, `book:`, `profile:`, `music:` और `video:` टैग अपने मान के साथ टेबल में आता है, और जिन टैग में `property=` की जगह `name=` लिखा है उन पर निशान लगता है।
+3. <strong>ज़रूरी और सुझाए गए टैग जाँचे जाते हैं</strong> — छूटे या ख़ाली टैग, दोहराव, अधूरे या http:// वाले पते, 90 से लंबा शीर्षक या 200 अक्षर से लंबा विवरण, और ग़लत ढंग से लिखा locale, सब बताए जाते हैं।
+4. <strong>शेयर कार्ड बनता है</strong> — Facebook और LinkedIn की शैली का एक कार्ड, आपके असली og:image के साथ। इमेज लोड न हो, तो कार्ड पर यह लिखा आता है। Slack, Discord और WhatsApp वही टैग पढ़ते हैं, पर उन्हें अपने ढंग से सजाते हैं।
+5. <strong>रिपोर्ट कॉपी या डाउनलोड करें</strong> — "सिर्फ़ समस्याएँ दिखाएँ" से सही निकली बातें छिप जाती हैं। रिपोर्ट टेक्स्ट फ़ाइल है, जिसमें स्कोर, हर जाँच और मिला हुआ हर टैग होता है।
+
+## उदाहरण
+
+<p><strong>इनपुट:</strong> <bdi lang="en" dir="ltr" translate="no">{"A page with only og:title, og:description and an https og:image"}</bdi></p>
+
+<p><strong>आउटपुट:</strong> <bdi lang="en" dir="ltr" translate="no">{"Score 56/100 — 3 present, 4 warnings, 2 missing: og:type and og:url are missing; og:site_name, og:locale, image size and image alt are not set."}</bdi></p>
+
+---
+
+<p><strong>इनपुट:</strong> <bdi lang="en" dir="ltr" translate="no">{"All tags set, but og:image:width and og:image:height are both 180"}</bdi></p>
+
+<p><strong>आउटपुट:</strong> <bdi lang="en" dir="ltr" translate="no">{"Score 94/100 — 1 warning: 180×180 (1.00:1) — Facebook needs at least 200×200; 1200×630 is recommended."}</bdi></p>
+
+## अक्सर पूछे जाने वाले सवाल
+
+<details>
+<summary><strong>og:image का सुझाया गया आकार क्या है?</strong></summary>
+
+1200×630 (1.91:1 का अनुपात) हर जगह सुझाया जाता है और Facebook, LinkedIn, Slack, Discord और Twitter (twitter:card summary_large_image के साथ) पर चलता है। इससे बड़ा भी ठीक है; छोटा हो, तो कटने या किनारे ख़ाली रहने का डर है।
+
+</details>
+
+<details>
+<summary><strong>Slack/Facebook के प्रीव्यू में ग़लत इमेज क्यों दिखती है?</strong></summary>
+
+कैश की वजह से। प्लेटफ़ॉर्म पहली बार शेयर होने पर लिंक का प्रीव्यू रख लेते हैं। Facebook के लिए Sharing Debugger खोलें और "Scrape Again" दबाएँ; LinkedIn का Post Inspector, LinkedIn की कॉपी ताज़ा करता है। Slack में ऐसा कोई सार्वजनिक बटन नहीं, पर उसकी कॉपी समय के साथ ख़ुद हट जाती है।
+
+</details>
+
+<details>
+<summary><strong>क्या Open Graph और Twitter Card, दोनों चाहिए?</strong></summary>
+
+OG से Facebook, LinkedIn, Slack, Discord, WhatsApp, iMessage का काम चलता है — और विकल्प के तौर पर Twitter का भी। twitter:card तभी जोड़ें, जब Twitter के लिए अलग रूप चाहिए (summary_large_image, app card, player card)।
+
+</details>
+
+<details>
+<summary><strong>क्या हर पेज की OG इमेज अलग हो सकती है?</strong></summary>
+
+हाँ — और होनी चाहिए। लेख का विषय या लेखक दिखाने वाली इमेज हर लिंक पर लगे साइट के एक ही बैनर से ज़्यादा बताती है।
+
+</details>
+
+<details>
+<summary><strong>क्या og:image का HTTPS होना ज़रूरी है?</strong></summary>
+
+यह ज़ोर देकर सुझाया जाता है। http:// वाली इमेज सुरक्षित पेजों के प्रीव्यू में शायद न दिखे, और डीबगर इस पर चेतावनी देता है। OG इमेज हमेशा HTTPS से दें।
+
+</details>
+
+<details>
+<summary><strong>बहुत सारे पेजों के लिए og:image कैसे बनाऊँ?</strong></summary>
+
+Vercel OG, Cloudinary, या अपने सर्वर पर Satori वाला जनरेटर लें, जो पेज के शीर्षक और मेटाडेटा से हर पेज की इमेज टेम्पलेट में बनाता है।
+
+</details>
+
+## सुझाव
+
+- डिफ़ॉल्ट og:image 1200×630 का रखें — Facebook, LinkedIn और X के बड़े कार्ड, तीनों पर ठीक बैठता है।
+- og:url हमेशा पूरा लिखें — अधूरे URL से LinkedIn के प्रीव्यू बिगड़ते हैं।
+- हर डिप्लॉय के बाद ज़रूरी पेज जाँचें, फिर Facebook और LinkedIn के अपने डीबगर में प्रीव्यू ताज़ा करें।
+- हर पेज का og:image बिल्ड के समय टेम्पलेट से बनाएँ (Vercel OG / Satori)।
+
+## अभी आज़माएँ
+
+टूल इस्तेमाल करने के लिए "Open Graph डीबगर" को <strong>[https://ztools.zaions.com/hi/open-graph-debugger](https://ztools.zaions.com/hi/open-graph-debugger)</strong> पर खोलें।
+
+[टूल खोलें ↗](https://ztools.zaions.com/hi/open-graph-debugger)
+
+---
+
+<small>पिछला अपडेट: 2026-12-26 · लेखक: ZTools टीम · [इस पेज को GitHub पर बदलें](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/hi/docusaurus-plugin-content-docs/current/tools/seo/open-graph-debugger.mdx)</small>

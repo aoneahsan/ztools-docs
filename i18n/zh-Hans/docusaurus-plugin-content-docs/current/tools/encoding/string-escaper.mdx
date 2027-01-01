@@ -1,0 +1,135 @@
+---
+id: string-escaper
+title: "字符串转义：用于 JSON、JS、Python、Java、C、Shell"
+description: "为 JSON、JavaScript、Python、Java、C/C++、HTML、CSV 和 shell 转义字符串，也能还原。选择目标，复制可以放心粘贴的文本。"
+sidebar_label: "字符串转义"
+keywords:
+  - "string escaper"
+  - "json escape"
+  - "javascript escape"
+  - "python escape"
+  - "shell escape"
+  - "java escape"
+  - "unescape string"
+last_update:
+  date: 2026-12-26
+  author: "ZTools 团队"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# 字符串转义
+
+字符串转义把原始字符串转换成可以放进源代码或数据格式的形式，为特殊字符（换行、制表符、引号、控制字符、Unicode 转义）加上每种语言要求的反斜杠序列，也能反过来还原，方便查看。ZTools 字符串转义支持 JavaScript、JSON、Java、C/C++、Python、HTML、CSV 和 shell。它可以把重音字母和表情符号写成 Unicode 转义，还原时能读取 \\uNNNN、\\xNN 和 \\u\{NNNN\}，也能防止多行字符串破坏周围的代码。
+
+<ToolCTA href="https://ztools.zaions.com/string-escaper" toolName="字符串转义" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"为什么 JSON 和 JavaScript 的转义规则略有不同？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"JSON 更严格：只允许双引号字符串。JS 两种引号都允许，还支持几种额外的转义（\\\\v、\\\\0、\\\\xNN）。工具会按目标选用正确的规则。\"}},{\"@type\":\"Question\",\"name\":\"sh 和 bash 的 shell 转义有什么不同？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Bash 支持 $'\\\\n'（ANSI-C 引号）和 $\\\"...\\\"（本地化翻译），POSIX sh 两者都没有。工具两种都不用，所以结果在两边都有效。双引号样式会转义 \\\\、、$ 和 \\\"；交互式 bash 仍可能处理 !，所以请优先选单引号。\"}},{\"@type\":\"Question\",\"name\":\"最安全的 shell 转义是什么？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"全部用单引号包住，里面的单引号替换为 '\\\\''（结束引号、转义引号、重新开始引号）。不好看，但没有歧义。\"}},{\"@type\":\"Question\",\"name\":\"该用 \\\\xNN 还是 \\\\uNNNN？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"\\\\xNN 最大到 FF。\\\\uNNNN 涵盖前 65,536 个 Unicode 字符。再往上（包括表情符号），JavaScript 用 \\\\u{1F44B} 或两个 \\\\u 代码，Python 用 \\\\U0001F44B。工具会按目标选择写法。\"}},{\"@type\":\"Question\",\"name\":\"能处理 Unicode 表情符号吗？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"能。表情符号保持原样，除非打开非 ASCII 选项。打开后，JavaScript、JSON 和 Java 会得到两个 \\\\u 代码，C 和 Python 会得到一个 \\\\U 代码。\"}},{\"@type\":\"Question\",\"name\":\"工具会给我的字符串加上引号吗？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"JavaScript、JSON、Java、C、Python 和 HTML 不会：你得到的是里面的文本，引号要自己加。Shell 输出始终带引号，CSV 字段只有含逗号、引号或换行时才加引号。\"}}]}"}</script>
+</head>
+
+## 适用场景
+
+### 在源代码中嵌入多行文本
+
+很长的错误信息或模板要写成字符串字面量。先转义，再把结果粘贴到代码的引号之间；其中的引号和换行就不会再提前结束字符串。
+
+### 安全地写出 JSON
+
+手写含有任意文本的 JSON 字面量。选择 JSON，转义文本，再把结果放在双引号之间。
+
+### Shell 引号
+
+把复杂的字符串作为命令行参数传入。选择 Shell，引号样式选单引号：整个参数会被包起来，$、空格和 * 都不再有特殊含义。
+
+### 在语言之间移植
+
+把字符串字面量从 Python 移到 JavaScript（或反过来）。先按 Python 还原，点击“交换”，把目标改为 JavaScript，再复制。
+
+## 工作原理
+
+1. <strong>选择目标语言</strong>：JavaScript、JSON、Java、C / C++、Python、HTML、CSV 或 Shell，各有自己的规则。
+2. <strong>选择模式</strong>：转义（原始 → 已转义）或还原（已转义 → 原始）。
+3. <strong>粘贴文本</strong>：多行、Unicode、控制字符，什么都行。
+4. <strong>设置选项</strong>：在“高级设置”中，可以选择单引号或双引号，把非 ASCII 字符转成转义，以及决定是否转义换行和制表符。
+5. <strong>复制或下载</strong>：把结果粘贴到代码的引号之间。Shell 和 CSV 的输出在需要时会自带引号。
+
+## 示例
+
+<p><strong>输入：</strong> <bdi lang="en" dir="ltr" translate="no">{"Hello\\n\"World\" (JSON)"}</bdi></p>
+
+<p><strong>输出：</strong> <bdi lang="en" dir="ltr" translate="no">{"Hello\\\\n\\\"World\\\""}</bdi></p>
+
+---
+
+<p><strong>输入：</strong> <bdi lang="en" dir="ltr" translate="no">{"café (Python, Escape non-ASCII on)"}</bdi></p>
+
+<p><strong>输出：</strong> <bdi lang="en" dir="ltr" translate="no">{"caf\\xE9"}</bdi></p>
+
+---
+
+<p><strong>输入：</strong> <bdi lang="en" dir="ltr" translate="no">{"It's a test (shell single-quoted)"}</bdi></p>
+
+<p><strong>输出：</strong> <bdi lang="en" dir="ltr" translate="no">{"'It'\\''s a test'"}</bdi></p>
+
+## 常见问题
+
+<details>
+<summary><strong>为什么 JSON 和 JavaScript 的转义规则略有不同？</strong></summary>
+
+JSON 更严格：只允许双引号字符串。JS 两种引号都允许，还支持几种额外的转义（\\v、\\0、\\xNN）。工具会按目标选用正确的规则。
+
+</details>
+
+<details>
+<summary><strong>sh 和 bash 的 shell 转义有什么不同？</strong></summary>
+
+Bash 支持 `$'\\n'`（ANSI-C 引号）和 `$"..."`（本地化翻译），POSIX sh 两者都没有。工具两种都不用，所以结果在两边都有效。双引号样式会转义 \\、`、$ 和 "；交互式 bash 仍可能处理 !，所以请优先选单引号。
+
+</details>
+
+<details>
+<summary><strong>最安全的 shell 转义是什么？</strong></summary>
+
+全部用单引号包住，里面的单引号替换为 `'\\''`（结束引号、转义引号、重新开始引号）。不好看，但没有歧义。
+
+</details>
+
+<details>
+<summary><strong>该用 \\xNN 还是 \\uNNNN？</strong></summary>
+
+\\xNN 最大到 FF。\\uNNNN 涵盖前 65,536 个 Unicode 字符。再往上（包括表情符号），JavaScript 用 \\u\{1F44B\} 或两个 \\u 代码，Python 用 \\U0001F44B。工具会按目标选择写法。
+
+</details>
+
+<details>
+<summary><strong>能处理 Unicode 表情符号吗？</strong></summary>
+
+能。表情符号保持原样，除非打开非 ASCII 选项。打开后，JavaScript、JSON 和 Java 会得到两个 \\u 代码，C 和 Python 会得到一个 \\U 代码。
+
+</details>
+
+<details>
+<summary><strong>工具会给我的字符串加上引号吗？</strong></summary>
+
+JavaScript、JSON、Java、C、Python 和 HTML 不会：你得到的是里面的文本，引号要自己加。Shell 输出始终带引号，CSV 字段只有含逗号、引号或换行时才加引号。
+
+</details>
+
+## 技巧
+
+- 一定要明确选择目标语言，各种转义规则差别细微，出错时也没有提示。
+- 点击“交换”还原结果，确认没有丢失内容。
+- 用于 shell 时，优先用单引号并替换其中的单引号，而不是双引号，这样 $variable 展开带来的意外更少。
+- 用于 JSON 时，正式使用前先用严格的 JSON 解析器验证结果。
+- 在语言之间移植字符串时，始终先按来源语言解码，再按目标语言重新编码。
+
+## 立即试用
+
+前往 <strong>[https://ztools.zaions.com/zh-Hans/string-escaper](https://ztools.zaions.com/zh-Hans/string-escaper)</strong> 打开并使用“字符串转义”。
+
+[打开工具 ↗](https://ztools.zaions.com/zh-Hans/string-escaper)
+
+---
+
+<small>最近更新：2026-12-26 · 作者：ZTools 团队 · [在 GitHub 上编辑此页](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/zh-Hans/docusaurus-plugin-content-docs/current/tools/encoding/string-escaper.mdx)</small>

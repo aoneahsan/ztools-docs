@@ -1,0 +1,135 @@
+---
+id: video-subtitle-extractor
+title: "動画字幕抽出 — SRT や VTT の字幕を取り出す"
+description: "MKV や MP4 から字幕のトラックを抜き出すか、話し声から Whisper で字幕を作り、SRT や VTT に。当社のサーバーで処理します（無料のログインが必要）。SRT の編集はブラウザーでできます。"
+sidebar_label: "動画字幕抽出"
+keywords:
+  - "extract subtitles"
+  - "subtitle extractor"
+  - "mkv subtitle extractor"
+  - "srt extractor"
+  - "vtt extractor"
+  - "generate subtitles"
+  - "free subtitle tool"
+last_update:
+  date: 2026-09-11
+  author: "ZTools チーム"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# 動画字幕抽出
+
+動画字幕抽出は、MKV や MP4 などの動画に埋め込まれた字幕のトラックを、独立した字幕ファイルとして取り出すツールです。編集、翻訳、タイミングの調整、ほかの動画ツールへの読み込みができるようになります。ZTools の動画字幕抽出が動画から字幕を得る方法は 2 つあり、どちらも当社の処理サーバーで動きます。1 つは、動画（MKV、MP4、MOV、WebM、100 MB まで）の中にあるテキストの字幕トラックを、すべて SRT か WebVTT で取り出す方法です。もう 1 つは、音声認識モデルの Whisper を使い、15 分までの音声の話し声から字幕を作る方法です。動画を使う場合は無料の Google ログインが必要で、動画は処理の直後にサーバーから削除されます。「字幕ファイルを編集」では、手元の .srt や .vtt ファイルを、アップロードせずにブラウザーで開けます。
+
+<ToolCTA href="https://ztools.zaions.com/tools/video-subtitle-extractor" toolName="動画字幕抽出" kind="server" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"動画に字幕が埋め込まれていないときは、どうしますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"「音声から生成」を使ってください。Whisper のモデルが音声を文字に起こし、時刻の付いた字幕を SRT か VTT でダウンロードできます。\"}},{\"@type\":\"Question\",\"name\":\"SRT と VTT は、どう違いますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"SRT はテキストだけで、どのプレーヤーでも使えます。VTT は Web 標準で、CSS による見た目の指定ができ、HTML5 の \\u003ctrack> で使われます。ほとんどの内容では、働きはほぼ同じです。\"}},{\"@type\":\"Question\",\"name\":\"取り出せないトラックがあるのはなぜですか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"DVD や Blu-ray の字幕は、文字ではなく、文字を写した画像だからです。ツールの一覧には出ますが、SRT にはできません。それには、全フレームの OCR が必要です。装飾のある ASS の字幕は SRT か VTT に変換されますが、位置と装飾は失われます。\"}},{\"@type\":\"Question\",\"name\":\"編集した字幕を動画に戻すには、どうすればよいですか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"MKVToolNix（デスクトップ）などのツールで、新しい字幕ファイルを動画に入れ直します。または、字幕ファイルを受け付けるサービスで、動画と一緒に .srt をアップロードしてください。\"}},{\"@type\":\"Question\",\"name\":\"動画はアップロードされますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"「動画から」では、はい。動画は HTTPS で当社の処理サーバーに送られ、動画も字幕も処理の直後に削除されます。字幕ファイルの編集はブラウザーの中で行われ、何もアップロードされません。\"}},{\"@type\":\"Question\",\"name\":\"映像に焼き込まれた字幕を取り出せますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"いいえ。焼き込まれた字幕は、独立したトラックではなく、映像の一部です。代わりに「音声から生成」で、音声から新しい字幕を作れます。\"}}]}"}</script>
+</head>
+
+## 使いどころ
+
+### 字幕の編集
+
+誤字を見つけたときや、翻訳を直したいときに。字幕のトラックを取り出し、ここか、好きなテキストエディターで編集して（中身は書式なしテキストです）、動画に読み込み直します。
+
+### 字幕のない動画に字幕を付ける
+
+字幕のない講演、授業、インタビューに。話し声から字幕を作り、見直して、動画と一緒に SRT をアップロードします。
+
+### 字幕の翻訳
+
+字幕ファイルを別の言語に翻訳します（手作業でも、翻訳ツールでも）。動画のまま扱うより、1 つのテキストファイルのほうがはるかに訳しやすくなります。
+
+### 字幕だけの保管
+
+メディアサーバー（Plex、Jellyfin）によっては、動画の横に独立した .srt ファイルを置くほうが向いています。一度取り出して別に保存すれば、ライブラリが整理されます。
+
+## 仕組み
+
+1. <strong>「動画から」を選んでログインする</strong>：動画からの処理は当社のサーバーで動き、無料の Google ログインが必要です。手元の .srt や .vtt ファイルを直すだけなら、「字幕ファイルを編集」を選んでください。
+2. <strong>字幕の取り出し方を選ぶ</strong>：「動画の中のトラックを抽出」は、ファイルに入っている字幕のトラックを読み取ります。「音声から生成」は、話している内容を Whisper で文字に起こします。
+3. <strong>動画を追加する</strong>：抽出なら 100 MB までの MKV、MP4、MOV、WebM、字幕の生成なら 15 分までの音声か動画です。
+4. <strong>形式を選ぶ</strong>：SRT は、どこでも使える書式なしテキストです。WebVTT は、HTML5 の動画のための Web 標準で、SRT に似ていますが、見た目の指定もできます。
+5. <strong>ダウンロードする</strong>：テキストのトラック（または生成した字幕）は、それぞれ別のファイルでダウンロードされます。動画に言語が記録されていれば、ファイル名に言語が入ります。
+
+## 例
+
+<p><strong>入力：</strong> <bdi lang="en" dir="ltr" translate="no">{"MKV with 3 subtitle tracks (English, Spanish, Japanese)"}</bdi></p>
+
+<p><strong>出力：</strong> <bdi lang="en" dir="ltr" translate="no">{"Three downloads: video.eng.srt, video.spa.srt and video.jpn.srt."}</bdi></p>
+
+---
+
+<p><strong>入力：</strong> <bdi lang="en" dir="ltr" translate="no">{"MP4 with an embedded text subtitle track"}</bdi></p>
+
+<p><strong>出力：</strong> <bdi lang="en" dir="ltr" translate="no">{"One .srt or .vtt file, ready to edit."}</bdi></p>
+
+---
+
+<p><strong>入力：</strong> <bdi lang="en" dir="ltr" translate="no">{"Recorded lecture with no subtitle track"}</bdi></p>
+
+<p><strong>出力：</strong> <bdi lang="en" dir="ltr" translate="no">{"Generate from speech: timed SRT subtitles of what the speaker says."}</bdi></p>
+
+## よくある質問
+
+<details>
+<summary><strong>動画に字幕が埋め込まれていないときは、どうしますか？</strong></summary>
+
+「音声から生成」を使ってください。Whisper のモデルが音声を文字に起こし、時刻の付いた字幕を SRT か VTT でダウンロードできます。
+
+</details>
+
+<details>
+<summary><strong>SRT と VTT は、どう違いますか？</strong></summary>
+
+SRT はテキストだけで、どのプレーヤーでも使えます。VTT は Web 標準で、CSS による見た目の指定ができ、HTML5 の &lt;track&gt; で使われます。ほとんどの内容では、働きはほぼ同じです。
+
+</details>
+
+<details>
+<summary><strong>取り出せないトラックがあるのはなぜですか？</strong></summary>
+
+DVD や Blu-ray の字幕は、文字ではなく、文字を写した画像だからです。ツールの一覧には出ますが、SRT にはできません。それには、全フレームの OCR が必要です。装飾のある ASS の字幕は SRT か VTT に変換されますが、位置と装飾は失われます。
+
+</details>
+
+<details>
+<summary><strong>編集した字幕を動画に戻すには、どうすればよいですか？</strong></summary>
+
+MKVToolNix（デスクトップ）などのツールで、新しい字幕ファイルを動画に入れ直します。または、字幕ファイルを受け付けるサービスで、動画と一緒に .srt をアップロードしてください。
+
+</details>
+
+<details>
+<summary><strong>動画はアップロードされますか？</strong></summary>
+
+「動画から」では、はい。動画は HTTPS で当社の処理サーバーに送られ、動画も字幕も処理の直後に削除されます。字幕ファイルの編集はブラウザーの中で行われ、何もアップロードされません。
+
+</details>
+
+<details>
+<summary><strong>映像に焼き込まれた字幕を取り出せますか？</strong></summary>
+
+いいえ。焼き込まれた字幕は、独立したトラックではなく、映像の一部です。代わりに「音声から生成」で、音声から新しい字幕を作れます。
+
+</details>
+
+## ヒント
+
+- ダウンロードしたファイルの言語の表示を見ましょう。複数のトラックを見分けられます。
+- 編集するなら、SRT がいちばん確実です。VTT に変換するのは、HTML5 の動画で使うときだけにしましょう。
+- 生成した字幕には見直しが必要です。間違いが多いのは、人名、専門用語、同時に話しているところです。
+- 編集したあとは、字幕エディターでタイミングを確かめましょう。ほとんどのエディターは、重なり、空き、範囲外の時刻を教えてくれます。
+- 多くのファイルからまとめて取り出すなら、1 つずつアップロードするより、デスクトップで FFmpeg のスクリプトを使うほうが早く済みます。
+
+## 今すぐ試す
+
+<strong>[https://ztools.zaions.com/ja/tools/video-subtitle-extractor](https://ztools.zaions.com/ja/tools/video-subtitle-extractor)</strong>で動画字幕抽出を開きます。このツールは、処理のために入力内容をサーバーに送ることがあります。
+
+[ツールを開く ↗](https://ztools.zaions.com/ja/tools/video-subtitle-extractor)
+
+---
+
+<small>最終更新：2026-09-11 · 執筆：ZTools チーム · [このページを GitHub で編集](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/ja/docusaurus-plugin-content-docs/current/tools/media/video-subtitle-extractor.mdx)</small>

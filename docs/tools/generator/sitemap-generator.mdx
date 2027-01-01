@@ -1,7 +1,7 @@
 ---
 id: sitemap-generator
 title: "Sitemap.xml Generator — Free XML Sitemap Builder"
-description: "Generate valid sitemap.xml for Google Search Console with URL list, lastmod dates, priority, and changefreq. Free, no signup, instant download. Or upload a CSV."
+description: "Turn a list of URLs or paths into a sitemap.xml for Google Search Console, with lastmod, changefreq and priority. Free, no signup, instant download."
 sidebar_label: "Sitemap Generator"
 keywords:
   - "sitemap generator"
@@ -11,15 +11,15 @@ keywords:
   - "sitemap builder"
   - "gsc sitemap"
 last_update:
-  date: 2026-05-06
-  author: The ZTools team
+  date: 2026-12-27
+  author: "The ZTools team"
 ---
 
 import ToolCTA from '@site/src/components/ToolCTA';
 
 # Sitemap Generator
 
-A sitemap.xml file is a structured list of URLs you want search engines to crawl and index — required for Google Search Console submission and a major signal for new-page discovery on large sites. The ZTools Sitemap Generator lets you paste a URL list (or upload a CSV with URL + lastmod + priority + changefreq columns), validates the XML against the Sitemap Protocol 0.9 spec, and produces a download-ready sitemap.xml. For very large sites (&gt;50,000 URLs or &gt;50MB), it also generates sitemap-index.xml referencing multiple chunked sitemaps.
+A sitemap.xml file is a structured list of URLs you want search engines to crawl and index — it helps them find new pages, above all on large sites. In the ZTools Sitemap Generator you paste one URL or path per line, add a base URL if you use paths, and get a sitemap in the Sitemap Protocol 0.9 format, ready to copy or download. Duplicates and invalid lines are taken out and reported. One lastmod date, changefreq and priority applies to the whole list. A sitemap may hold 50,000 URLs; go over that and the tool warns you to split the list.
 
 <ToolCTA href="https://ztools.zaions.com/sitemap-generator" toolName="Sitemap Generator" kind="browser" />
 
@@ -33,9 +33,9 @@ After site launch, you submit sitemap.xml in Google Search Console for crawl pri
 
 E-commerce or directory sites with thousands of pages need explicit URL lists; relying on link discovery alone misses pages buried 5+ clicks deep.
 
-### After major content updates
+### After a batch of content updates
 
-Re-emit sitemap with refreshed lastmod dates after updates. Signals freshness to Google and triggers re-crawl prioritisation.
+Build a sitemap of just the pages you changed, with lastmod set to the day you changed them. Search engines can then see which pages are worth another visit.
 
 ### IndexNow ping companion
 
@@ -43,69 +43,69 @@ IndexNow lets you push URL updates to Bing instantly. Sitemap is the comprehensi
 
 ## How it works
 
-1. **Provide URL list** — Paste one URL per line, or upload CSV with URL + lastmod + priority + changefreq columns.
-2. **Set defaults** — Default changefreq (daily/weekly/monthly), default priority (0.0–1.0). Per-URL overrides if needed.
-3. **Validate** — Each URL checked against the spec (absolute, &lt; 2048 chars, no fragment). Warnings for &gt;50k URLs (split required).
-4. **Generate XML** — Produces well-formed `&lt;urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"&gt;` with `&lt;url&gt;` entries.
-5. **Download** — sitemap.xml file. For &gt;50k URLs, sitemap-index.xml + sitemap-1.xml, sitemap-2.xml, etc.
+1. <strong>Provide URL list</strong> — Paste one URL or path per line. Paths such as /about need a base URL; full URLs are used as they are.
+2. <strong>Set the metadata</strong> — changefreq starts at weekly and priority at 0.5. lastmod is off until you switch it on and pick a date. Each value applies to every URL and can be switched off.
+3. <strong>Check the notes</strong> — The tool tells you how many lines were skipped as invalid, how many duplicates it removed, and whether you are over 50,000 URLs.
+4. <strong>Generate XML</strong> — Produces well-formed `&lt;urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"&gt;` with `&lt;url&gt;` entries.
+5. <strong>Download</strong> — One sitemap.xml file, or copy the XML. Put it in the root of your site.
 
 ## Examples
 
-**Input:** 50 URLs, all "weekly" / 0.5 priority
+<strong>Input:</strong> 50 URLs, all "weekly" / 0.5 priority
 
-**Output:** sitemap.xml with 50 `&lt;url&gt;` entries; valid for direct GSC submission.
-
----
-
-**Input:** CSV with 5,000 URLs + per-row lastmod
-
-**Output:** Single sitemap.xml ~ 1MB; under 50k limit.
+<strong>Output:</strong> sitemap.xml with 50 `&lt;url&gt;` entries; valid for direct GSC submission.
 
 ---
 
-**Input:** CSV with 200,000 URLs
+<strong>Input:</strong> 5,000 product URLs, one lastmod date
 
-**Output:** sitemap-index.xml + 4 chunked sitemap-N.xml files (50k URLs each).
+<strong>Output:</strong> Single sitemap.xml, a little under 1 MB; far below the 50,000 URL limit.
+
+---
+
+<strong>Input:</strong> 200,000 URLs
+
+<strong>Output:</strong> A warning that the list is over the limit. Split it into four lists of 50,000, make a file from each, and reference them from a sitemap index you write yourself.
 
 ## Frequently asked questions
 
 <details>
-<summary>**Do I really need a sitemap?**</summary>
+<summary><strong>Do I really need a sitemap?</strong></summary>
 
 For sites &lt; 500 pages with strong internal linking, sitemap is helpful but not critical. For large or sparsely-linked sites, sitemap is essential — Google's crawl budget won't find buried pages without it.
 
 </details>
 
 <details>
-<summary>**How often should I update sitemap.xml?**</summary>
+<summary><strong>How often should I update sitemap.xml?</strong></summary>
 
-Best practice: regenerate on every deploy (so lastmod reflects actual change dates). Weekly minimum for content sites. Static sites without content changes don't need refresh.
-
-</details>
-
-<details>
-<summary>**Is changefreq still useful?**</summary>
-
-Google has said changefreq is largely ignored — they use lastmod and their own crawl heuristics. lastmod is the single most important field; changefreq is optional/cosmetic.
+Whenever pages are added, removed or really changed. A CMS or build step can do that on every deploy; this tool suits sites that change now and then. Static sites without content changes don't need a refresh.
 
 </details>
 
 <details>
-<summary>**What's the size limit?**</summary>
+<summary><strong>Is changefreq still useful?</strong></summary>
 
-50,000 URLs OR 50MB uncompressed per sitemap.xml. Beyond either, split into multiple sitemaps and reference via sitemap-index.xml.
+Google says it ignores both changefreq and priority. lastmod is the one that counts, and only when it is accurate. You can switch the other two off here to keep the file smaller.
 
 </details>
 
 <details>
-<summary>**Where do I host sitemap.xml?**</summary>
+<summary><strong>What's the size limit?</strong></summary>
+
+50,000 URLs OR 50MB uncompressed per sitemap.xml. Beyond either, split into multiple sitemaps and reference them via a sitemap index file. The tool warns about both.
+
+</details>
+
+<details>
+<summary><strong>Where do I host sitemap.xml?</strong></summary>
 
 Site root: https://example.com/sitemap.xml. Reference it in robots.txt: `Sitemap: https://example.com/sitemap.xml`. Submit URL in GSC.
 
 </details>
 
 <details>
-<summary>**Should I include noindex / blocked pages?**</summary>
+<summary><strong>Should I include noindex / blocked pages?</strong></summary>
 
 No — sitemap is for pages you want indexed. Including noindex pages wastes crawl budget and confuses Google's signals.
 
@@ -113,18 +113,18 @@ No — sitemap is for pages you want indexed. Including noindex pages wastes cra
 
 ## Tips
 
-- lastmod is the most important field — set it to actual content modification time, not the build time.
+- lastmod is the most important field — switch it on when you know the day the content really changed, and leave it off when you don't.
 - Reference sitemap.xml in robots.txt: `Sitemap: https://example.com/sitemap.xml` — discoverable without GSC submission.
 - For dynamic sites, generate sitemap.xml at build time from your CMS data.
 - Skip URLs you don't want indexed (admin, search results, faceted-filter URLs) — sitemap should be the canonical list.
-- Always include lastmod with timezone (e.g. 2026-05-06T10:30:00+00:00) — Google parses ISO 8601 strictly.
+- A plain date such as 2026-05-06 is a valid lastmod, and it is what this tool writes. Add a time and time zone only if your pages change several times a day.
 
 ## Try it now
 
-Open Sitemap Generator at **[https://ztools.zaions.com/sitemap-generator](https://ztools.zaions.com/sitemap-generator)** to use the tool.
+Open Sitemap Generator at <strong>[https://ztools.zaions.com/sitemap-generator](https://ztools.zaions.com/sitemap-generator)</strong> to use the tool.
 
 [Open the tool ↗](https://ztools.zaions.com/sitemap-generator)
 
 ---
 
-*Last updated: 2026-05-06 · Author: The ZTools team · [Edit this page on GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/docs/tools/generator/sitemap-generator.mdx)*
+<small>Last updated: 2026-12-27 · Author: The ZTools team · [Edit this page on GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/docs/tools/generator/sitemap-generator.mdx)</small>

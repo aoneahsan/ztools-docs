@@ -10,15 +10,15 @@ keywords:
   - "pattern match text online"
   - "grep without terminal"
 last_update:
-  date: 2026-05-06
-  author: The ZTools team
+  date: 2026-12-26
+  author: "The ZTools team"
 ---
 
 import ToolCTA from '@site/src/components/ToolCTA';
 
 # Grep Tool
 
-Grep is the classic Unix tool for searching plain text — given a pattern (literal or regex), it returns the lines that match. The ZTools Grep Tool brings the same capability to the browser: paste any text, pattern (literal substring or JavaScript regex), and get the matching lines highlighted plus a match count. Useful when you don't have a terminal, or when the input is in your clipboard rather than a file. Supports case-insensitive matching, inverse match (lines that DON'T contain the pattern), context lines (-A / -B / -C), whole-word match, and line-number prefix.
+Grep is the classic Unix tool for searching plain text — given a pattern (literal or regex), it returns the lines that match. The ZTools Grep Tool brings the same capability to the browser: paste any text, pattern (literal substring or JavaScript regex), and get the matching lines highlighted plus a match count. Useful when you don't have a terminal, or when the input is in your clipboard rather than a file. Supports case-insensitive matching, inverse match (lines that DON'T contain the pattern), context lines (-A / -B), whole-word match, and line-number prefix.
 
 <ToolCTA href="https://ztools.zaions.com/grep-tool" toolName="Grep Tool" kind="browser" />
 
@@ -42,67 +42,67 @@ Paste sample text, enter the pattern, see what matches. Faster feedback loop tha
 
 ## How it works
 
-1. **Paste input** — Up to several MB of text. Tool stores in memory only.
-2. **Enter pattern** — Literal substring (default) or JavaScript regex (toggle). Regex flags: i (case-insensitive), m (multiline), u (unicode).
-3. **Configure mode** — Inverse (-v: lines NOT matching), word boundary (-w), max results, context before / after / around matched lines.
-4. **Read output** — Matching lines with optional line-number prefix. Highlight on the matched span. Match count shown at the top.
+1. <strong>Paste input</strong> — Paste the text or the log. Up to 300,000 lines are searched, and nothing is uploaded.
+2. <strong>Enter pattern</strong> — Plain text by default, so characters like . and * match themselves. Turn on "Use regex" for a JavaScript regular expression. Case is ignored unless you turn that off.
+3. <strong>Configure mode</strong> — Under Advanced settings: invert the match (-v), whole words (-w, plain text only), only the matched text (-o), and lines before (-B) and after (-A) each match.
+4. <strong>Read output</strong> — The matching lines, with line numbers if you turn them on. A box below marks each match in color, and the count stands beside the pattern.
 
 ## Examples
 
-**Input:** Pattern: ERROR; input: 1000 log lines
+<strong>Input:</strong> Pattern: ERROR; input: 1000 log lines
 
-**Output:** Output: only lines containing "ERROR", line numbers prefixed, count e.g. 47 matches.
-
----
-
-**Input:** Regex: ^\\\\d\{4\}-\\\\d\{2\}-\\\\d\{2\}
-
-**Output:** Returns only lines starting with a YYYY-MM-DD date — useful for filtering log entries by date format.
+<strong>Output:</strong> Only the lines that contain "error" in any case, with the count beside the pattern, for example 47 matching lines.
 
 ---
 
-**Input:** Inverse match: pattern "DEBUG", flag -v
+<strong>Input:</strong> Regex: ^\\d\{4\}-\\d\{2\}-\\d\{2\}
 
-**Output:** Returns all lines that DON'T contain DEBUG — drop the noisy debug lines.
+<strong>Output:</strong> Returns only lines starting with a YYYY-MM-DD date — useful for filtering log entries by date format.
 
 ---
 
-**Input:** Context: -C 2 around match
+<strong>Input:</strong> Pattern DEBUG with "Invert match (-v)" on
 
-**Output:** Each match shows the 2 lines before and 2 lines after — better situational context for log triage.
+<strong>Output:</strong> Returns all lines that DON'T contain DEBUG — drop the noisy debug lines.
+
+---
+
+<strong>Input:</strong> "Lines before (-B)" 2 and "Lines after (-A)" 2
+
+<strong>Output:</strong> Each match shows the 2 lines before and 2 lines after — better situational context for log triage.
 
 ## Frequently asked questions
 
 <details>
-<summary>**Is this real grep or a JavaScript imitation?**</summary>
+<summary><strong>Is this real grep or a JavaScript imitation?</strong></summary>
 
-JavaScript imitation. Most flags work the same way. Differences: JS regex syntax (no PCRE backreferences in some engines), no file I/O, no recursive directory grep.
+A JavaScript version of the same idea. The common options (-i, -v, -w, -n, -o, -A and -B) work much the same way. Patterns use JavaScript regex syntax, and it searches the text you paste, not files or folders.
 
 </details>
 
 <details>
-<summary>**PCRE vs JS regex?**</summary>
+<summary><strong>PCRE vs JS regex?</strong></summary>
 
 JavaScript regex. Look-behind requires modern browsers; named groups supported. For PCRE-only features (recursive patterns, conditionals), use a desktop tool.
 
 </details>
 
 <details>
-<summary>**How big an input can it handle?**</summary>
+<summary><strong>How big an input can it handle?</strong></summary>
 
-Several MB is fine. 100+ MB causes the browser to lag — use a CLI grep instead.
+It searches the first 300,000 lines. The result box shows up to 5,000 lines, and Copy and Download give you every matching line. For bigger files, use grep or ripgrep on the command line.
 
 </details>
 
 <details>
-<summary>**Privacy?**</summary>
+<summary><strong>Privacy?</strong></summary>
 
 Input never leaves the browser. No upload, no logging.
 
 </details>
 
 <details>
-<summary>**Can it grep across multiple files?**</summary>
+<summary><strong>Can it grep across multiple files?</strong></summary>
 
 Single input only. For multi-file search, use ripgrep or VS Code search.
 
@@ -113,14 +113,14 @@ Single input only. For multi-file search, use ripgrep or VS Code search.
 - Use word-boundary mode (-w) when searching for short identifiers — avoids matches inside longer words.
 - Test regex against a few sample lines first — incremental feedback beats running on the full file with a wrong pattern.
 - Inverse match (-v) is the fastest way to drop noise (DEBUG lines) and focus on signal (WARN/ERROR).
-- For huge inputs (&gt;10 MB), prefer ripgrep CLI — designed for speed and handles GBs gracefully.
+- For more than 300,000 lines, use the ripgrep command-line tool, which is built for large files.
 
 ## Try it now
 
-Open Grep Tool at **[https://ztools.zaions.com/grep-tool](https://ztools.zaions.com/grep-tool)** to use the tool.
+Open Grep Tool at <strong>[https://ztools.zaions.com/grep-tool](https://ztools.zaions.com/grep-tool)</strong> to use the tool.
 
 [Open the tool ↗](https://ztools.zaions.com/grep-tool)
 
 ---
 
-*Last updated: 2026-05-06 · Author: The ZTools team · [Edit this page on GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/docs/tools/data/grep-tool.mdx)*
+<small>Last updated: 2026-12-26 · Author: The ZTools team · [Edit this page on GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/docs/tools/data/grep-tool.mdx)</small>

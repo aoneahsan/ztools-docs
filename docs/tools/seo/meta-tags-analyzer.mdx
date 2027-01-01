@@ -1,7 +1,7 @@
 ---
 id: meta-tags-analyzer
 title: "Meta Tags Analyzer: Title, Description, Open Graph"
-description: "Inspect every meta tag on any page — title, description, canonical, OG, Twitter, robots. Length warnings, missing tag flags, social-preview render. Free."
+description: "Check the meta tags in any page's HTML: title, description, canonical, robots, Open Graph, Twitter Card. Length warnings, missing tags, share preview. Free."
 sidebar_label: "Meta Tags Analyzer"
 keywords:
   - "meta tags analyzer"
@@ -12,15 +12,15 @@ keywords:
   - "meta description checker"
   - "free meta tag tool"
 last_update:
-  date: 2026-05-05
-  author: The ZTools team
+  date: 2026-12-26
+  author: "The ZTools team"
 ---
 
 import ToolCTA from '@site/src/components/ToolCTA';
 
 # Meta Tags Analyzer
 
-A meta tags analyzer fetches a public URL, parses every `&lt;meta&gt;` and related `&lt;link&gt;` element from the page `&lt;head&gt;`, and reports on length, completeness, and social-preview readiness against current Google and social-platform guidelines. The ZTools Meta Tags Analyzer covers title, description, canonical, robots, viewport, charset, the full Open Graph set (og:title, og:description, og:image, og:type, og:url), Twitter Card tags, language, theme-color, and JSON-LD presence — flagging missing essentials and length violations that hurt click-through in SERP and social previews.
+A meta tags analyzer reads the `&lt;meta&gt;` and related `&lt;link&gt;` elements in a page's HTML and reports on length, completeness, and social-preview readiness. The ZTools Meta Tags Analyzer works on HTML you paste, or on a public URL it fetches for you once you are signed in. It covers title, description, canonical, robots, viewport, charset, favicon, page language, the main Open Graph tags (og:title, og:description, og:image, og:type, og:url) and Twitter Card tags, gives the page a score out of 100, and flags missing essentials, duplicates and length problems that hurt click-through in search and social previews.
 
 <ToolCTA href="https://ztools.zaions.com/meta-tags-analyzer" toolName="Meta Tags Analyzer" kind="browser" />
 
@@ -28,97 +28,97 @@ A meta tags analyzer fetches a public URL, parses every `&lt;meta&gt;` and relat
 
 ### Pre-launch SEO check on a new landing page
 
-Before pushing a new page live, paste the staging URL and confirm every required tag is present and within length limits. A 5-minute check that prevents the "we shipped without a meta description" embarrassment.
+Before pushing a new page live, paste its HTML and confirm every required tag is present and within length limits. A 5-minute check that prevents the "we shipped without a meta description" embarrassment.
 
 ### Auditing a competitor's page for SEO patterns
 
-See exactly which Open Graph fields a competitor sets, what schema types they emit, and how their title/description are crafted. Useful intelligence for optimizing your own equivalent pages.
+See exactly which Open Graph fields a competitor sets and how their title and description are crafted. Useful intelligence for optimizing your own equivalent pages.
 
 ### Diagnosing why a Slack or Twitter share looks broken
 
-Social previews break for predictable reasons: missing `og:image`, image too small, unreachable URL. The analyzer lists every problematic field with the fix.
+Social previews break for predictable reasons: missing `og:image`, a relative image address, an image that no longer loads. The analyzer flags a missing or relative `og:image`, and the share preview says so when the image fails to load.
 
 ### Verifying tag changes propagated after a deploy
 
-Pushed a meta-description rewrite for SEO? Re-run the analyzer right after the CDN cache flushes. Confirms the new tags are live before you ask Google to re-crawl.
+Pushed a meta-description rewrite for SEO? Fetch the page again right after the CDN cache flushes. Confirms the new tags are live before you ask Google to re-crawl.
 
 ## How it works
 
-1. **Enter the URL of the page to analyze** — Public HTTP/HTTPS URLs only. The tool fetches via a server-side proxy that bypasses CORS.
-2. **Page is fetched and parsed** — The HTML is downloaded and the `&lt;head&gt;` parsed for every tag the SEO ecosystem relies on. JS-rendered tags are detected when the page exposes them in the initial HTML response.
-3. **Each tag is checked against current best practices** — Title: 50-60 chars ideal. Description: 140-160 chars. Canonical: must be absolute URL. OG image: at least 1200×630 for crisp social previews.
-4. **Results show what passes, what warns, and what fails** — Color-coded list with the actual value, the rule, and the recommendation. Click any row for the spec citation.
-5. **Visual previews render the SERP and social cards** — See a Google SERP-style preview, plus rendered Open Graph (Facebook/LinkedIn), Twitter Card, and Slack unfurl side-by-side.
+1. <strong>Paste the HTML or fetch a URL</strong> — Paste a page's source on the "Paste HTML" tab, or enter a public address on "Fetch from URL". Fetching goes through our server, needs a free sign-in and counts against a monthly allowance.
+2. <strong>The HTML is parsed</strong> — Your browser's own parser reads the markup and picks out the tags. JavaScript is not run, so a tag that a script adds later will not appear.
+3. <strong>Each tag is checked against current best practices</strong> — Title: 30-60 characters. Description: 120-160. Canonical, og:url and og:image: absolute URLs. Any tag that appears twice gets a warning.
+4. <strong>Results show what passes, what warns, and what is missing</strong> — A color-coded list gives each tag's value and a note on what to change. Turn on "Only show issues" to hide the passes, or copy and download the report as text.
+5. <strong>Previews render the search result and share card</strong> — See a Google-style result and one social card like those on Facebook, LinkedIn and X. The card loads the real image from your `og:image` address.
 
 ## Examples
 
-**Input:** https://ztools.zaions.com
+<strong>Input:</strong> The built-in sample page (press "Sample")
 
-**Output:** Title: 58 chars ✓ | Description: 152 chars ✓ | Canonical: present ✓ | og:image: 1200×630 ✓ | Twitter Card: summary_large_image ✓
+<strong>Output:</strong> Score 97/100 — 16 good, 1 warning, 0 missing. Title: 54 chars ✓ | Canonical: present ✓ | og:image: present ✓ | Description: 47 chars, aim for 120–160
 
 ---
 
-**Input:** https://example.com/missing-meta
+<strong>Input:</strong> A page whose only head tag is a 42-character `&lt;title&gt;`
 
-**Output:** Title: 42 chars ✓ | Description: MISSING ✗ | og:image: MISSING ✗ | Recommendation: add 140-160 char description and 1200×630 og:image
+<strong>Output:</strong> Score 36/100 — 2 good, 6 warnings, 6 missing. Title: 42 chars ✓ | Missing: description, charset, viewport, og:title, og:description, og:image
 
 ## Frequently asked questions
 
 <details>
-<summary>**How long should my title and description be?**</summary>
+<summary><strong>How long should my title and description be?</strong></summary>
 
-Title: 50-60 characters (Google truncates at ~580 px, ~60 chars). Description: 140-160 characters on desktop, ~120 on mobile. Going over isn't catastrophic but the visible portion is your only first impression in SERP.
-
-</details>
-
-<details>
-<summary>**Why does my Slack/Twitter share fail to show an image?**</summary>
-
-Most common causes: `og:image` not set, image URL is relative not absolute, image is too small (&lt;200×200), image is behind authentication, or the OG-scraper saw an old cached version. The analyzer flags each.
+Title: 50-60 characters (Google cuts at roughly 580 px, not at a character count). Description: 140-160 characters on desktop, ~120 on mobile. The analyzer accepts 30-60 and 120-160 without a warning. Going over isn't catastrophic but the visible portion is your only first impression in SERP.
 
 </details>
 
 <details>
-<summary>**Does the analyzer execute JavaScript?**</summary>
+<summary><strong>Why does my Slack/Twitter share fail to show an image?</strong></summary>
 
-It fetches the initial HTML response. If your meta tags are injected by JavaScript at runtime (a common SPA mistake), they won't be visible to most crawlers either — the analyzer correctly shows the bot's view, not the rendered view.
-
-</details>
-
-<details>
-<summary>**What's the most common SEO meta-tag mistake?**</summary>
-
-Identical title or description across many pages. Each page should have a unique title and description that matches its specific content; duplicates cause Google to mark pages as "duplicate" and drop them from the index.
+Most common causes: `og:image` not set, image URL is relative not absolute, image is too small (&lt;200×200), image is behind authentication, or the OG-scraper saw an old cached version. The analyzer catches the first two and shows when the image will not load in your browser; it does not measure image size or see the platform's cache.
 
 </details>
 
 <details>
-<summary>**Do I need both Open Graph and Twitter Cards?**</summary>
+<summary><strong>Does the analyzer execute JavaScript?</strong></summary>
+
+No. It reads the HTML as it was sent or pasted. Social scrapers do the same, so tags injected by JavaScript at runtime (a common SPA mistake) are missing from shares; Google can render JavaScript, but later and less reliably. To check the rendered tags, copy the HTML from DevTools and paste it.
+
+</details>
+
+<details>
+<summary><strong>What's the most common SEO meta-tag mistake?</strong></summary>
+
+Identical title or description across many pages. Each page should have a unique title and description that matches its specific content; repeated ones make your results hard to tell apart, and Google is more likely to write its own.
+
+</details>
+
+<details>
+<summary><strong>Do I need both Open Graph and Twitter Cards?</strong></summary>
 
 OG covers Facebook, LinkedIn, Slack, Discord, WhatsApp, iMessage, and Twitter (as fallback). Twitter Cards override OG on Twitter for richer formats (summary_large_image, app, player). Set OG always; add Twitter Cards when you want platform-specific styling.
 
 </details>
 
 <details>
-<summary>**Will the analyzer follow redirects?**</summary>
+<summary><strong>Will the analyzer follow redirects?</strong></summary>
 
-Yes — it follows up to 5 redirects and reports the final URL plus any redirect chain warnings (&gt;2 hops, mixed HTTP/HTTPS, missing canonical).
+Yes. When you fetch a URL, up to 5 redirects are followed and the final address is shown under the field. The hops in between are not listed; our Redirect Chain Checker is the tool for those.
 
 </details>
 
 ## Tips
 
 - Write your title and description for the human first — Google rewrites either when they don't match the query.
-- Use a 1200×630 og:image — it's the largest social-preview format and looks great everywhere.
-- Always set an absolute `og:url` — relative URLs break LinkedIn previews most often.
+- Use a 1200×630 og:image — it is the size Facebook and LinkedIn recommend, and it fills X's large card with little cropping.
+- Always set an absolute `og:url` and `og:image` — relative addresses break social previews, and the analyzer warns about both.
 - Re-run after every meta-tag change to verify what shipped matches what you intended.
 
 ## Try it now
 
-Open Meta Tags Analyzer at **[https://ztools.zaions.com/meta-tags-analyzer](https://ztools.zaions.com/meta-tags-analyzer)** to use the tool.
+Open Meta Tags Analyzer at <strong>[https://ztools.zaions.com/meta-tags-analyzer](https://ztools.zaions.com/meta-tags-analyzer)</strong> to use the tool.
 
 [Open the tool ↗](https://ztools.zaions.com/meta-tags-analyzer)
 
 ---
 
-*Last updated: 2026-05-05 · Author: The ZTools team · [Edit this page on GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/docs/tools/seo/meta-tags-analyzer.mdx)*
+<small>Last updated: 2026-12-26 · Author: The ZTools team · [Edit this page on GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/docs/tools/seo/meta-tags-analyzer.mdx)</small>

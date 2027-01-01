@@ -1,0 +1,137 @@
+---
+id: sql-encoder
+title: "SQL 文字列のエスケープ — 閉じ忘れた引用符を見つける"
+description: "MySQL、PostgreSQL、SQLite の SQL 文字列で、エスケープしていない引用符を発見。クエリを貼り付けると、閉じていない文字列に警告が出て、整形で場所がわかります。"
+sidebar_label: "SQL エスケープチェッカー"
+keywords:
+  - "sql escape"
+  - "sql unescaped quote"
+  - "sql unclosed string"
+  - "mysql escape"
+  - "postgresql escape"
+  - "sql literal escape"
+  - "sql query check"
+last_update:
+  date: 2026-12-27
+  author: "ZTools チーム"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# SQL エスケープチェッカー
+
+SQL 文字列のエスケープとは、文字列の中の引用符を、データベースが文字列の終わりと取り違えないように書くことです。主なデータベースではどれも 2 つ重ね（`''`）、MySQL ではバックスラッシュ（`\\'`）も使えます。このページは ZTools の「SQL フォーマッター」です。値のエスケープはしませんが、選んだデータベースと同じ方法で引用符を読み取り、文字列が閉じていなければ警告し、壊れた場所が目立つようにクエリを整えます。**利用者から受け取った値には、必ずパラメーター化クエリを使ってください。バインドパラメーターを使うプリペアドステートメントが、SQL インジェクションに対する第一の防御です。**
+
+<ToolCTA href="https://ztools.zaions.com/sql-formatter" toolName="SQL エスケープチェッカー" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"このページで値をエスケープできますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"いいえ。すでにあるクエリを確かめて整えるだけです。一度きりのスクリプトなら、エディターで値の中の ' をすべて '' に置き換えてください。本番のコードでは、必ずパラメーター化クエリ（バインドパラメーターを使うプリペアドステートメント）を使ってください。手作業のエスケープは、いつか SQL インジェクションにつながります。\"}},{\"@type\":\"Question\",\"name\":\"方言によってエスケープの方法が違うのはなぜですか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"標準 SQL は引用符を 2 つ重ね（''）、PostgreSQL、SQLite、SQL Server、Oracle もそれに従います。MySQL はそれに加えて C 言語風のバックスラッシュのエスケープも使えるので、MySQL の文字列ではバックスラッシュも 2 つ重ねる必要があります。\"}},{\"@type\":\"Question\",\"name\":\"NUL バイトを扱えますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"確かめていません。PostgreSQL ではテキストに NUL バイトを使えません。MySQL では \\\\0 と書きます。\"}},{\"@type\":\"Question\",\"name\":\"Unicode や絵文字はどうなりますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"最近のデータベースのほとんどは、Unicode を UTF-8 のまま保存します。そのままにしてください。エスケープは不要で、フォーマッターも手を加えません。\"}},{\"@type\":\"Question\",\"name\":\"パラメーター化クエリはどうやって作りますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"このツールの外で作ります。お使いの言語のデータベースドライバーに、バインドパラメーターの API（? のプレースホルダーと値の配列など）があります。フォーマッターは ?、$1、:name、@var のようなプレースホルダーを見分け、そのまま残します。\"}},{\"@type\":\"Question\",\"name\":\"ストアドプロシージャの引数は違いますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"文字列リテラルの規則は同じです。使えるところでは、やはりバインドパラメーターのほうが望ましいです。\"}}]}"}</script>
+</head>
+
+## 使いどころ
+
+### 一度きりのデータ移行
+
+一度だけの CSV から SQL への変換。ファイルを読み込む前に、INSERT 文をいくつかここに貼り付けましょう。O'Reilly のように引用符が 1 つ入った名前があると、警告が出ます。
+
+### 手で書いたクエリでの調査
+
+アポストロフィやバックスラッシュの入った特定の値で、不具合を再現するとき。引用符を 2 つにしてクエリを貼り付け、実行する前に、警告が出ないことを確かめましょう。
+
+### シード用のスクリプトを作る
+
+多言語の内容（アポストロフィ、アクセント付きの文字、曲がった引用符）が入ったテストデータ。アクセントと曲がった引用符にエスケープは要らず、必要なのはまっすぐな ' だけです。フォーマッターが、文字列の中の文字を変えることはありません。
+
+### SQL を書き出すレポートツール
+
+レポートがコードでクエリを組み立て、その 1 つが失敗したとき。ログからコピーしてここに貼り付け、文字列がどこで早く終わりすぎているかを見ましょう。
+
+## 仕組み
+
+1. <strong>方言を選ぶ</strong>：標準 SQL、MySQL、PostgreSQL、SQLite、MS SQL Server、Oracle があります。MySQL はバックスラッシュをエスケープとして扱い、PostgreSQL は E'…' と書いた文字列の中だけでそう扱います。
+2. <strong>クエリを貼り付ける</strong>：文字列を引用符で囲んだ状態の、文全体です。入力するそばから結果が出ます。
+3. <strong>警告を見る</strong>：「閉じられていない文字列リテラル」は、引用符の数が合わないという意味です。かっこの対応が取れていないときも警告が出ます。
+4. <strong>引用符を 2 つにする</strong>：テキストの一部である `'` は、1 つずつ `''` と書きます。文字列が正しい場所で閉じると、警告が消えます。
+5. <strong>コピーまたはダウンロードする</strong>：整形または圧縮したクエリをコピーします。利用者が入力したテキストから、本番用の SQL を組み立てることは決してしないでください。
+
+## 例
+
+<p><strong>入力：</strong> <bdi lang="en" dir="ltr" translate="no">{"INSERT INTO authors (name) VALUES ('O'Reilly');"}</bdi></p>
+
+<p><strong>出力：</strong> <bdi lang="en" dir="ltr" translate="no">{"Warning: an unclosed string literal. The string ends after O, and the last quote opens a new one."}</bdi></p>
+
+---
+
+<p><strong>入力：</strong> <bdi lang="en" dir="ltr" translate="no">{"SELECT * FROM authors WHERE name = 'O''Reilly'"}</bdi></p>
+
+<strong>出力：</strong>
+
+<pre className="typedSample" lang="en" dir="ltr" translate="no">{"SELECT *\nFROM\n  authors\nWHERE\n  name = 'O''Reilly'"}</pre>
+
+---
+
+<p><strong>入力：</strong> <bdi lang="en" dir="ltr" translate="no">{"SELECT * FROM t WHERE name = 'It\\'s'"}</bdi></p>
+
+<p><strong>出力：</strong> <bdi lang="en" dir="ltr" translate="no">{"No warning with MySQL. With PostgreSQL the string counts as unclosed, because a backslash is an ordinary character there."}</bdi></p>
+
+## よくある質問
+
+<details>
+<summary><strong>このページで値をエスケープできますか？</strong></summary>
+
+いいえ。すでにあるクエリを確かめて整えるだけです。一度きりのスクリプトなら、エディターで値の中の ' をすべて '' に置き換えてください。本番のコードでは、必ずパラメーター化クエリ（バインドパラメーターを使うプリペアドステートメント）を使ってください。手作業のエスケープは、いつか SQL インジェクションにつながります。
+
+</details>
+
+<details>
+<summary><strong>方言によってエスケープの方法が違うのはなぜですか？</strong></summary>
+
+標準 SQL は引用符を 2 つ重ね（`''`）、PostgreSQL、SQLite、SQL Server、Oracle もそれに従います。MySQL はそれに加えて C 言語風のバックスラッシュのエスケープも使えるので、MySQL の文字列ではバックスラッシュも 2 つ重ねる必要があります。
+
+</details>
+
+<details>
+<summary><strong>NUL バイトを扱えますか？</strong></summary>
+
+確かめていません。PostgreSQL ではテキストに NUL バイトを使えません。MySQL では `\\0` と書きます。
+
+</details>
+
+<details>
+<summary><strong>Unicode や絵文字はどうなりますか？</strong></summary>
+
+最近のデータベースのほとんどは、Unicode を UTF-8 のまま保存します。そのままにしてください。エスケープは不要で、フォーマッターも手を加えません。
+
+</details>
+
+<details>
+<summary><strong>パラメーター化クエリはどうやって作りますか？</strong></summary>
+
+このツールの外で作ります。お使いの言語のデータベースドライバーに、バインドパラメーターの API（`?` のプレースホルダーと値の配列など）があります。フォーマッターは `?`、`$1`、`:name`、`@var` のようなプレースホルダーを見分け、そのまま残します。
+
+</details>
+
+<details>
+<summary><strong>ストアドプロシージャの引数は違いますか？</strong></summary>
+
+文字列リテラルの規則は同じです。使えるところでは、やはりバインドパラメーターのほうが望ましいです。
+
+</details>
+
+## ヒント
+
+- 基本はパラメーター化クエリにしましょう。手作業のエスケープは、一度きりのスクリプトのためのものです。
+- 正しい方言を選びましょう。引用符の前のバックスラッシュは、MySQL では正しく、PostgreSQL の標準の文字列では間違いです。
+- 複数行の文字列には、方言ごとのエスケープ（MySQL では `\\n`、PostgreSQL では `E'\\n'`）を使うか、引用符の中でそのまま改行しましょう。
+- 警告が出なくても、クエリが正しいとは限りません。余分な引用符が 2 つあると、打ち消し合ってしまいます。本物のデータの前に、テスト用のデータベースで試しましょう。
+- 生成した SQL には、はっきり説明を付けましょう。値がテンプレートの処理で入ったことに、読む人が気づかないかもしれません。
+
+## 今すぐ試す
+
+<strong>[https://ztools.zaions.com/ja/sql-formatter](https://ztools.zaions.com/ja/sql-formatter)</strong>でSQL エスケープチェッカーを開いて使います。
+
+[ツールを開く ↗](https://ztools.zaions.com/ja/sql-formatter)
+
+---
+
+<small>最終更新：2026-12-27 · 執筆：ZTools チーム · [このページを GitHub で編集](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/ja/docusaurus-plugin-content-docs/current/tools/encoding/sql-encoder.mdx)</small>

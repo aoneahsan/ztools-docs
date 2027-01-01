@@ -1,0 +1,135 @@
+---
+id: random-string
+title: "ランダム文字列ジェネレーター — 16 進、英数字、文字の指定"
+description: "16 進、英数字、または好きな文字でランダムな文字列を生成。長さは 1〜512 文字、一度に最大 1,000 個。前後に決まった文字を付けてコピーできます。"
+sidebar_label: "ランダム文字列ジェネレーター"
+keywords:
+  - "random string generator"
+  - "random hex generator"
+  - "api key generator"
+  - "token generator"
+  - "random alphanumeric"
+  - "invite code generator"
+  - "crypto random string"
+last_update:
+  date: 2026-12-26
+  author: "ZTools チーム"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# ランダム文字列ジェネレーター
+
+ランダム文字列ジェネレーターは、大文字、小文字、数字、16 進、好きな記号など、選んだ文字からランダムに並べた文字列を作るツールです。API キー、ファイル名、テストデータ、招待コード、データベースの ID に使えます。ZTools のランダム文字列ジェネレーターは、Web Crypto API による、偏りのない、セキュリティにも使える乱数を使います。長さは 1〜512 文字で、使う文字を自分で指定し、すべての文字列の前後に決まった文字を付けられます。一度に最大 1,000 個を作り、コピーするかテキストファイルで保存できます。強さのバーには、各文字列が持つランダムさのビット数が表示されます。
+
+<ToolCTA href="https://ztools.zaions.com/random-string" toolName="ランダム文字列ジェネレーター" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"セキュリティ用のトークンに使えますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"はい。Web Crypto は OS のエントロピーを使います。32 文字の英数字には約 190 ビットのエントロピーがあり、セッショントークンや API キーには十分すぎるほどです。\"}},{\"@type\":\"Question\",\"name\":\"まぎらわしい文字を除くには？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"「使う文字を指定」に、0、O、o、I、l、1 を除いた、使いたい文字を入力してください。4 つのスイッチの代わりに、その文字が使われます。\"}},{\"@type\":\"Question\",\"name\":\"まとめて生成したとき、同じ文字列が出ることはありますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"長い文字列（16 文字超）では、まずありえません。短いコードでは重なることがあり、このツールは重複を確認しません。すべて違う必要があるなら、「重複行の削除」に貼り付けてください。\"}},{\"@type\":\"Question\",\"name\":\"ここで UUID を作れますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"いいえ。UUID にはバージョンとバリアントのビットを含む決まった形があるので、「UUID ジェネレーター」を使ってください。\"}},{\"@type\":\"Question\",\"name\":\"出力は URL で安全に使えますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"英数字、16 進、大文字、数字はどれも安全です。「Base64 風」のプリセットには + と / が含まれるので、安全ではありません。\"}},{\"@type\":\"Question\",\"name\":\"1 つの文字列はどれくらい長くできますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"512 文字までです。もっと長いものは、いくつか生成してつなげてください。\"}}]}"}</script>
+</head>
+
+## 使いどころ
+
+### API キーとトークン
+
+新しい API キーの列のために、64 文字の英数字トークンを生成。1 つにつき約 381 ビットのランダムさがあり、HMAC-SHA256 の鍵に必要な量を超えています。
+
+### 招待コードとクーポンコード
+
+キャンペーン用に 8 文字のコードを 1,000 個。使う文字を指定して O、0、I、l、1 を除けば、お客様の打ち間違いを防げます。
+
+### ファイル名やフォルダー名のもと
+
+CI のパイプラインは一時ディレクトリを作ります。16 文字の 16 進の文字列なら、調整しなくても名前がぶつかりません。
+
+### 接頭辞付きのテストデータ
+
+すべての文字列の前に "user-" を付ければ、"user-AbC12fXz" のようなダミーのユーザー ID になり、ログを grep しやすくなります。
+
+## 仕組み
+
+1. <strong>文字の種類を選ぶ</strong>：プリセット（英数字、16 進数、Base64 風、大文字、数字、API キー）をタップするか、大文字、小文字、数字、記号のオンとオフを切り替えます。文字を自分で指定すると、そちらがすべてに優先します。
+2. <strong>長さと個数を決める</strong>：長さは 1〜512 文字です。スライダーは 128 までで、それより長いときは数値を入力します。個数は 1〜1,000 です。
+3. <strong>使わない文字を外す</strong>：似た文字を除くスイッチはありません。「使う文字を指定」に自分の文字を入力し、0、O、o、1、I、l を入れなければ済みます。同じ文字を何度入力しても 1 回と数えます。
+4. <strong>前後に文字を付ける</strong>：たとえば前に "tok_" を付けると、Stripe のような形のトークンになります。
+5. <strong>生成してコピーする</strong>：1 文字ずつ Web Crypto API で抽選します。一覧をコピーするか、1 行に 1 つの .txt ファイルでダウンロードします。
+
+## 例
+
+<p><strong>入力：</strong> <bdi lang="en" dir="ltr" translate="no">{"Hex, length 32"}</bdi></p>
+
+<p><strong>出力：</strong> <bdi lang="en" dir="ltr" translate="no">{"a3f8c2bf91d2e74b08c19f3e6c812d7a"}</bdi></p>
+
+---
+
+<p><strong>入力：</strong> <bdi lang="en" dir="ltr" translate="no">{"Custom set of letters and digits without 0OoIl1, length 12, count 3"}</bdi></p>
+
+<p><strong>出力：</strong> <bdi lang="en" dir="ltr" translate="no">{"XmKpqR3nVTzu / DfLs8YQwbARj / Nv4xZeKpHsdU"}</bdi></p>
+
+---
+
+<p><strong>入力：</strong> <bdi lang="en" dir="ltr" translate="no">{"Custom charset \"ABCDEF1234567890\", prefix \"MAC-\", length 12"}</bdi></p>
+
+<p><strong>出力：</strong> <bdi lang="en" dir="ltr" translate="no">{"MAC-A1B2C3D4E5F6"}</bdi></p>
+
+## よくある質問
+
+<details>
+<summary><strong>セキュリティ用のトークンに使えますか？</strong></summary>
+
+はい。Web Crypto は OS のエントロピーを使います。32 文字の英数字には約 190 ビットのエントロピーがあり、セッショントークンや API キーには十分すぎるほどです。
+
+</details>
+
+<details>
+<summary><strong>まぎらわしい文字を除くには？</strong></summary>
+
+「使う文字を指定」に、0、O、o、I、l、1 を除いた、使いたい文字を入力してください。4 つのスイッチの代わりに、その文字が使われます。
+
+</details>
+
+<details>
+<summary><strong>まとめて生成したとき、同じ文字列が出ることはありますか？</strong></summary>
+
+長い文字列（16 文字超）では、まずありえません。短いコードでは重なることがあり、このツールは重複を確認しません。すべて違う必要があるなら、「重複行の削除」に貼り付けてください。
+
+</details>
+
+<details>
+<summary><strong>ここで UUID を作れますか？</strong></summary>
+
+いいえ。UUID にはバージョンとバリアントのビットを含む決まった形があるので、「UUID ジェネレーター」を使ってください。
+
+</details>
+
+<details>
+<summary><strong>出力は URL で安全に使えますか？</strong></summary>
+
+英数字、16 進、大文字、数字はどれも安全です。「Base64 風」のプリセットには + と / が含まれるので、安全ではありません。
+
+</details>
+
+<details>
+<summary><strong>1 つの文字列はどれくらい長くできますか？</strong></summary>
+
+512 文字までです。もっと長いものは、いくつか生成してつなげてください。
+
+</details>
+
+## ヒント
+
+- 人が読むコードでは、使う文字から似た文字を除き、長さを 6〜10 文字にしましょう。
+- 機械用のトークンなら、英数字 32 文字（約 190 ビット）でもう十分です。
+- "tk_" や "key_" を前に付けましょう。ログの中でも何のトークンかがわかります。
+- 文字列が長いほど、重複を気にせずに済みます。英数字 16 文字なら、1,000 個作っても重なることはまずありません。
+- 前後に付ける文字は決まった文字なので、強さは増えません。表示されるビット数は、ランダムな部分だけを数えたものです。
+
+## 今すぐ試す
+
+<strong>[https://ztools.zaions.com/ja/random-string](https://ztools.zaions.com/ja/random-string)</strong>でランダム文字列ジェネレーターを開いて使います。
+
+[ツールを開く ↗](https://ztools.zaions.com/ja/random-string)
+
+---
+
+<small>最終更新：2026-12-26 · 執筆：ZTools チーム · [このページを GitHub で編集](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/ja/docusaurus-plugin-content-docs/current/tools/generator/random-string.mdx)</small>

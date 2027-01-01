@@ -1,7 +1,7 @@
 ---
 id: multiple-whitespace-remover
 title: "Whitespace Remover — Collapse Spaces, Tabs and Newlines"
-description: "Remove extra spaces, tabs, and blank lines. Collapse runs of whitespace to single spaces. Cleans pasted text instantly. Free. Use one clean-up or all three."
+description: "Remove extra spaces, tabs, and blank lines from pasted text. Turns repeated spaces into one, fixes non-breaking spaces, keeps paragraph breaks."
 sidebar_label: "Multiple Whitespace Remover"
 keywords:
   - "multiple whitespace remover"
@@ -12,15 +12,15 @@ keywords:
   - "whitespace cleanup"
   - "free whitespace tool"
 last_update:
-  date: 2026-05-05
-  author: The ZTools team
+  date: 2026-12-27
+  author: "The ZTools team"
 ---
 
 import ToolCTA from '@site/src/components/ToolCTA';
 
 # Multiple Whitespace Remover
 
-A multiple whitespace remover collapses consecutive whitespace characters (spaces, tabs, newlines) into single spaces or single newlines, fixing the "double-space" plague in pasted documents, OCR output, and copy-pasted web content. The ZTools Multiple Whitespace Remover offers three independent modes (collapse runs of spaces to one, collapse blank lines to one separator, replace all whitespace with single spaces), preserves intentional formatting like code indentation when configured, and handles the wide range of Unicode whitespace characters that produce invisible "extra" gaps.
+A multiple whitespace remover collapses consecutive whitespace characters (spaces, tabs, newlines) into single spaces or single newlines, fixing the "double-space" plague in pasted documents, OCR output, and copy-pasted web content. The ZTools Multiple Whitespace Remover gives you a separate switch for each job: collapse spaces, convert tabs, collapse blank lines, trim lines, or join everything into one line. It also turns non-breaking and other Unicode spaces into normal ones and drops zero-width characters, the invisible cause of many odd gaps.
 
 <ToolCTA href="https://ztools.zaions.com/multiple-whitespace-remover" toolName="Multiple Whitespace Remover" kind="browser" />
 
@@ -28,11 +28,11 @@ A multiple whitespace remover collapses consecutive whitespace characters (space
 
 ### Cleaning text copied from PDFs
 
-PDF copy-paste often produces words separated by 2-5 spaces and broken across phantom lines. Run through the whitespace remover for clean readable text.
+Text copied from a PDF often has extra spaces between words and a line break at the end of every printed line. The defaults fix the spaces; "Join into one line" removes the breaks, so do it one paragraph at a time.
 
 ### Fixing OCR output
 
-OCR engines insert weird whitespace — extra spaces between letters, missing spaces between words, runs of empty lines. The remover normalizes them in one pass.
+OCR output often has double spaces and runs of empty lines, and both go in one pass. Spaces inside a word ("w o r d") and missing spaces between words are not repaired; those need a read-through.
 
 ### Tidying user-submitted form text
 
@@ -44,79 +44,83 @@ Two near-identical paragraphs differ only in whitespace runs. Normalize first, t
 
 ## How it works
 
-1. **Paste your text** — Any size. Source whitespace patterns are detected automatically.
-2. **Pick what to collapse** — "Spaces" only (runs of 2+ spaces → 1 space, but tabs and newlines preserved). "Blank lines" only (multiple empty lines → 1). "All whitespace" (spaces, tabs, newlines all → single spaces).
-3. **Configure preserved patterns** — Optional: preserve code indentation (don't collapse leading whitespace per line), preserve paragraph breaks (one blank line between paragraphs), keep tabs as tabs.
-4. **Read the cleaned output** — Side-by-side preview shows before and after. One-click copy or download.
+1. <strong>Paste your text</strong> — It opens with a messy sample; press Clear or paste over it. The cleaned text updates beside it as you type.
+2. <strong>Check what gets collapsed</strong> — On from the start: Collapse spaces, Convert tabs, Fix special spaces, Collapse blank lines, Keep one blank line, Trim each line, and Trim start & end. A line that holds only spaces counts as blank. Turn off any you don't want in Advanced settings.
+3. <strong>Go further if you need to</strong> — "Join into one line" replaces every line break with a space. "Remove ALL whitespace" strips everything and overrides the other switches. "Reset options" brings the defaults back.
+4. <strong>Read the cleaned output</strong> — Before and after sit side by side, with the number of characters removed. Copy the result, or download it as cleaned-text.txt.
 
 ## Examples
 
-**Input:** "Hello    world\\n\\n\\nGoodbye"
+<strong>Input:</strong>
 
-**Output:** "Hello world\\n\\nGoodbye" (collapse spaces + blank lines)
+<pre className="typedSample">{"\"Hello    world\\n\\n\\nGoodbye\""}</pre>
 
----
-
-**Input:** "Line 1.   Line 2.    Line 3."
-
-**Output:** "Line 1. Line 2. Line 3." (single spaces between sentences)
+<strong>Output:</strong> "Hello world\\n\\nGoodbye" (default settings)
 
 ---
 
-**Input:** PDF-pasted paragraph with random extra spaces
+<strong>Input:</strong>
 
-**Output:** Clean paragraph with normal single-space word separation
+<pre className="typedSample">{"\"Line 1.   Line 2.    Line 3.\""}</pre>
+
+<strong>Output:</strong> "Line 1. Line 2. Line 3." (single spaces between sentences)
+
+---
+
+<strong>Input:</strong> PDF-pasted paragraph with random extra spaces
+
+<strong>Output:</strong> The same paragraph with one space between words. The line breaks stay unless you turn on "Join into one line".
 
 ## Frequently asked questions
 
 <details>
-<summary>**What's the difference between collapsing spaces and collapsing all whitespace?**</summary>
+<summary><strong>What's the difference between collapsing spaces and joining into one line?</strong></summary>
 
-"Spaces only" leaves tabs and newlines alone, so "Hello\\tworld\\n\\nGoodbye" stays multi-line. "All whitespace" treats tab and newline runs as whitespace too, producing "Hello world Goodbye" on one line.
-
-</details>
-
-<details>
-<summary>**Will it remove non-breaking spaces?**</summary>
-
-Yes, by default — non-breaking spaces (U+00A0) are treated as whitespace. Toggle the option if you want to preserve them (some typography uses them deliberately).
+Collapsing spaces works inside each line, so "Hello   world\\n\\nGoodbye" keeps its two paragraphs. "Join into one line" replaces the line breaks as well, producing "Hello world Goodbye".
 
 </details>
 
 <details>
-<summary>**Does it preserve code indentation?**</summary>
+<summary><strong>Will it remove non-breaking spaces?</strong></summary>
 
-With the "preserve indentation" toggle on, leading whitespace per line is left alone — only internal and trailing whitespace runs are collapsed. Important for Python and YAML.
-
-</details>
-
-<details>
-<summary>**How is this different from the Text Trimmer?**</summary>
-
-Text Trimmer removes whitespace at line/text boundaries. Whitespace Remover collapses internal runs. They're complementary — often you want both.
+It turns them into normal spaces — non-breaking spaces (U+00A0) and the other Unicode spaces — and deletes zero-width characters. Turn "Fix special spaces" off if you want to keep them (French typography, for one, uses them on purpose).
 
 </details>
 
 <details>
-<summary>**Will it merge paragraphs?**</summary>
+<summary><strong>Does it preserve code indentation?</strong></summary>
 
-Not unless you choose "all whitespace" mode. Default behavior preserves paragraph breaks (one or more blank lines between blocks). The "blank lines" option only collapses 2+ blank lines down to 1.
+No. "Trim each line" removes it, and even with that off, "Collapse spaces" cuts an indent of four spaces to one. Don't run Python or YAML through it.
+
+</details>
+
+<details>
+<summary><strong>How is this different from the Text Trimmer?</strong></summary>
+
+They overlap. The Text Trimmer drops every empty line by default and has ready-made cleanup styles. This tool keeps one blank line between paragraphs by default, which suits prose.
+
+</details>
+
+<details>
+<summary><strong>Will it merge paragraphs?</strong></summary>
+
+Not by default: "Keep one blank line" leaves a blank line between them. Turn that switch off and paragraphs sit on neighbouring lines. "Join into one line" does merge them.
 
 </details>
 
 ## Tips
 
-- For PDF and OCR cleanup, collapse spaces + collapse blank lines is the right combination 90% of the time.
-- For cleaning code, always enable "preserve indentation" — collapsing leading whitespace breaks Python.
-- Combining trimmer + whitespace remover gives professional-clean text in two passes.
+- For PDF and OCR text, start with the defaults. Turn on "Join into one line" only for a single paragraph, or you lose the paragraph breaks.
+- Keep code out of it. For code, the Text Trimmer with only "Trim line ends" on is the safe choice.
+- "Remove ALL whitespace" is handy for a card number, an IBAN or a key that was copied with spaces in it.
 - Watch for non-breaking spaces in copy from Word and rich-text editors — they look like spaces but behave differently.
 
 ## Try it now
 
-Open Multiple Whitespace Remover at **[https://ztools.zaions.com/multiple-whitespace-remover](https://ztools.zaions.com/multiple-whitespace-remover)** to use the tool.
+Open Multiple Whitespace Remover at <strong>[https://ztools.zaions.com/multiple-whitespace-remover](https://ztools.zaions.com/multiple-whitespace-remover)</strong> to use the tool.
 
 [Open the tool ↗](https://ztools.zaions.com/multiple-whitespace-remover)
 
 ---
 
-*Last updated: 2026-05-05 · Author: The ZTools team · [Edit this page on GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/docs/tools/text/multiple-whitespace-remover.mdx)*
+<small>Last updated: 2026-12-27 · Author: The ZTools team · [Edit this page on GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/docs/tools/text/multiple-whitespace-remover.mdx)</small>

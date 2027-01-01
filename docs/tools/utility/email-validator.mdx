@@ -1,26 +1,26 @@
 ---
 id: email-validator
-title: "Email Validator — RFC 5322 Syntax and DNS MX Check"
-description: "Validate email addresses against RFC 5322 syntax + check the domain MX records exist. Bulk check up to 1,000 emails. Finds the typo before the message bounces."
+title: "Email Validator — Format, Typos and Bulk List Check"
+description: "Check whether email addresses are written correctly, one at a time or up to 1,000 in a list. Spots typos such as gmial.com and throwaway domains. CSV export."
 sidebar_label: "Email Validator"
 keywords:
   - "email validator"
   - "email syntax check"
-  - "email mx check"
+  - "email format check"
   - "bulk email validator"
   - "disposable email checker"
   - "email typo detector"
   - "free email validation"
 last_update:
-  date: 2026-05-05
-  author: The ZTools team
+  date: 2026-12-27
+  author: "The ZTools team"
 ---
 
 import ToolCTA from '@site/src/components/ToolCTA';
 
 # Email Validator
 
-An email validator checks whether a string is a syntactically valid email address per RFC 5322, whether the domain part has functioning DNS MX (mail-exchange) records, and optionally whether the address looks like a disposable / role-based / typo-prone variant — useful before sending to a list, for form validation, and for cleaning a stale CRM. The ZTools Email Validator runs the syntax check in the browser and uses a public DNS-over-HTTPS resolver for MX checks, supports bulk validation of up to 1,000 addresses, exports labelled results to CSV / JSON, and never sends a real email so it does not poison delivery reputation.
+An email validator checks whether a piece of text is written like a real email address: one @, a valid name in front, a valid domain behind — useful before sending to a list, for form validation, and for cleaning a stale CRM. The ZTools Email Validator shows every check for a single address, suggests a fix for a mistyped domain such as gmial.com, warns about well-known throwaway services, and goes through a list of up to 1,000 addresses with a CSV to download. It checks the writing only: it does not look up the domain or contact the mailbox, and nothing is uploaded.
 
 <ToolCTA href="https://ztools.zaions.com/email-validator" toolName="Email Validator" kind="browser" />
 
@@ -28,15 +28,15 @@ An email validator checks whether a string is a syntactically valid email addres
 
 ### Form input validation
 
-Frontend forms accept whatever users type; "user@gmial.com" passes naive regex but is wrong. Run the typo-detector to catch the most common mistakes before submit.
+Frontend forms accept whatever users type; "user@gmial.com" is well formed but wrong. Paste a few real entries to see which mistakes your own form should catch.
 
 ### CRM list cleanup
 
-A 2-year-old CRM list has stale addresses. Bulk-validate; flag domains with no MX (likely dead) for soft-suppression before the next campaign.
+A 2-year-old CRM list has stale addresses. Paste it in, find the ones that are broken, and fix or remove them before the next campaign.
 
-### Disposable-email blocking
+### Checking a suspicious sign-up
 
-Sign-up form should reject Mailinator / 10minutemail / etc. The validator detects ~3000 known disposable domains.
+Paste the address on its own and you get a warning if it belongs to Mailinator, 10minutemail or one of about 20 other known throwaway services.
 
 ### Pre-import data cleaning
 
@@ -44,88 +44,88 @@ CSV import of contacts. Run validation first; quarantine the invalid ones for hu
 
 ## How it works
 
-1. **Paste email(s)** — Single address or one-per-line for bulk. Up to 1,000 per batch.
-2. **Syntax check** — RFC 5322 regex covering local-part rules, quoted strings, IP-literal domains, internationalised (IDN) addresses.
-3. **MX DNS check** — Public DNS-over-HTTPS lookup (Cloudflare 1.1.1.1) confirms the domain has at least one mail-exchange record.
-4. **Heuristic flags** — Disposable-domain match, role-based (info@, support@), typo suspicion (gmial.com, yaho.com, hotnail.com).
-5. **Export results** — CSV columns: email, syntax_valid, mx_valid, disposable, role, typo_suggestion.
+1. <strong>Paste email(s)</strong> — Choose Single for one address, or "Bulk list" for one per line, up to 1,000.
+2. <strong>Read the check</strong> — You see valid or invalid with a reason, the name, domain and ending, and a line for each check: the @, the name, the domain, the ending and the length.
+3. <strong>Fix the typo</strong> — For a single address, a near miss of a big provider brings up "did you mean"; press "Use it" to take the suggestion.
+4. <strong>Set the rules (optional)</strong> — Under Advanced settings: strict RFC 5322, plus-addressing (name+tag), whether a dot is needed in the domain, and the throwaway and typo warnings.
+5. <strong>Copy or export</strong> — Copy the result or the report. A list also downloads as CSV with three columns: email, result and reason. For a valid address, the reason column holds any warning, such as a likely typo.
 
 ## Examples
 
-**Input:** user@example.com
+<strong>Input:</strong> user@example.com
 
-**Output:** syntax_valid=true, mx_valid=true, disposable=false, role=false
-
----
-
-**Input:** user@gmial.com
-
-**Output:** syntax_valid=true, mx_valid=false, typo_suggestion=user@gmail.com
+<strong>Output:</strong> Valid format — name user, domain example.com, ending .com
 
 ---
 
-**Input:** admin@example.com
+<strong>Input:</strong> user@gmial.com
 
-**Output:** syntax_valid=true, mx_valid=true, role=true
+<strong>Output:</strong> Valid format, with the note "Possible typo — did you mean user@gmail.com?"
+
+---
+
+<strong>Input:</strong> bad email@no-at
+
+<strong>Output:</strong> Invalid — addresses can’t contain spaces, tabs or line breaks
 
 ## Frequently asked questions
 
 <details>
-<summary>**Does it actually send a probe email?**</summary>
+<summary><strong>Does it actually send a probe email?</strong></summary>
 
-No — and that is the correct design. Sending probe emails harms sender reputation. We rely on syntax + MX + heuristics, which together catch ~95% of invalid addresses.
-
-</details>
-
-<details>
-<summary>**How accurate is MX-based validation?**</summary>
-
-A valid MX confirms the domain accepts mail. It does NOT confirm the specific mailbox exists — only the domain itself accepts delivery. SMTP-level mailbox probes are unreliable and often blocked, so we skip them.
+No. It looks only at how the address is written, so nobody receives anything. To be sure an address works, send a confirmation link and wait for the click.
 
 </details>
 
 <details>
-<summary>**What is a role-based address?**</summary>
+<summary><strong>Does it check that the mailbox exists?</strong></summary>
 
-Generic mailboxes like info@, support@, admin@, sales@. ESPs sometimes block these to protect engagement metrics. The flag lets you choose.
-
-</details>
-
-<details>
-<summary>**Are international (Unicode) emails supported?**</summary>
-
-Yes — ümlaut@example.com and 用户@例子.com pass syntax. MX check still applies to the punycode-encoded domain.
+No. "Valid format" means the address is written correctly; the domain may not exist and the mailbox may be closed. To see whether a domain accepts mail, look up its MX records in the DNS Lookup Tool.
 
 </details>
 
 <details>
-<summary>**How are typos detected?**</summary>
+<summary><strong>What is a role-based address?</strong></summary>
 
-Levenshtein distance + a curated list of common provider domains (gmail, yahoo, hotmail, outlook, icloud). Distance ≤ 2 with a known target produces a suggestion.
+Generic mailboxes like info@, support@, admin@, sales@. Several people often read them, and some mailing services do not allow them on a list. This tool does not mark them, so search your list for those names.
 
 </details>
 
 <details>
-<summary>**Is the data stored or sent anywhere?**</summary>
+<summary><strong>Are international (Unicode) emails supported?</strong></summary>
 
-Only DNS lookups go to Cloudflare's public 1.1.1.1 resolver — that is required for MX checks. The address strings themselves are not stored.
+The domain can be: someone@münchen.de is valid, with a note that older mail systems may refuse it. A name with letters outside English, such as ümlaut@example.com, is marked invalid here, although some modern systems accept it.
+
+</details>
+
+<details>
+<summary><strong>How are typos detected?</strong></summary>
+
+The domain is compared with a list of common mistakes and with ten big providers, including gmail.com, yahoo.com and outlook.com. If only one letter is different, you get a suggestion.
+
+</details>
+
+<details>
+<summary><strong>Is the data stored or sent anywhere?</strong></summary>
+
+No. The check runs in your browser, the addresses are not sent anywhere, and they are gone when you reload the page.
 
 </details>
 
 ## Tips
 
-- On signup forms, run typo detection — converting "gmial" → "gmail" recovers a real user before they bounce.
-- For CRM cleanup, soft-suppress (mark, do not delete) MX-failed addresses; manual review may catch a temporary DNS outage.
-- Treat disposable-domain flag as advisory — some legit users use them; block only if abuse is real.
+- In a list, typo and throwaway-domain warnings are in the copied report and the CSV. To take a suggestion with one press, check that address on its own.
+- For CRM cleanup, mark the invalid addresses instead of deleting them; the reason column often shows a slip you can repair.
+- Treat the throwaway-domain warning as advice — some legit users use them; block only if abuse is real.
 - Always validate at signup AND before send. Domains die between those moments.
-- Never validate by sending a real email — bounce rate kills sender reputation.
+- Do not test an old list by mailing all of it: many bounces at once hurt your sender reputation.
 
 ## Try it now
 
-Open Email Validator at **[https://ztools.zaions.com/email-validator](https://ztools.zaions.com/email-validator)** to use the tool.
+Open Email Validator at <strong>[https://ztools.zaions.com/email-validator](https://ztools.zaions.com/email-validator)</strong> to use the tool.
 
 [Open the tool ↗](https://ztools.zaions.com/email-validator)
 
 ---
 
-*Last updated: 2026-05-05 · Author: The ZTools team · [Edit this page on GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/docs/tools/utility/email-validator.mdx)*
+<small>Last updated: 2026-12-27 · Author: The ZTools team · [Edit this page on GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/docs/tools/utility/email-validator.mdx)</small>

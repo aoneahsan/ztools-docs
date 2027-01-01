@@ -1,0 +1,133 @@
+---
+id: json-to-js
+title: "JSON 转 JavaScript 转换器：免费生成 JS 对象字面量"
+description: "把 JSON 转换为语法更简洁的 JavaScript 对象字面量：键不带引号，使用单引号，可加 const 前缀。粘贴 API 响应，直接放进代码。"
+sidebar_label: "JSON 转 JavaScript 转换器"
+keywords:
+  - "json to js"
+  - "json to javascript"
+  - "json to object literal"
+  - "json to js object"
+  - "json to js converter"
+last_update:
+  date: 2026-12-26
+  author: "ZTools 团队"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# JSON 转 JavaScript 转换器
+
+JSON 转 JavaScript 转换器把严格的 JSON 变成 JavaScript 对象字面量：键是有效标识符时不带引号，字符串用单引号（更符合 JS 习惯），并加上 `const`、`export const` 或 `module.exports` 声明，缩进可以设置。它适合把 JSON 配置以更简洁的语法粘贴进 JS 文件，用 JSON API 响应生成模拟数据 fixture，或把 JSON 变成更易读的 JS 源码。ZTools JSON 转 JavaScript 转换器会转义字符串中的换行和控制字符，给不是简单标识符的键加上引号。整数太大、JavaScript 无法精确保存时，它会提醒你。
+
+<ToolCTA href="https://ztools.zaions.com/json-to-js" toolName="JSON 转 JavaScript 转换器" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"什么时候键会保留引号？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"键以数字开头、含有连字符或空格、是保留字，或含有英文以外的字母时。其中有些 JavaScript 也允许不加引号，但加上引号总是安全的。\"}},{\"@type\":\"Question\",\"name\":\"单引号还是双引号？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"在 JS 中都有效。许多 JS / TS 代码库使用单引号，Prettier 默认用双引号。这个工具默认用单引号，可以更改。\"}},{\"@type\":\"Question\",\"name\":\"输出能通过 ESLint 吗？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"取决于你的规则。输出带分号，没有尾随逗号，键能不加引号就不加。粘贴后运行 eslint --fix 或 Prettier，就能与你的项目一致。\"}},{\"@type\":\"Question\",\"name\":\"这段 JS 能再解析回来吗？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"能，输出是有效的 JS，运行后得到相同的数据。要变回 JSON，请把从 { 到 } 的部分粘贴到 JavaScript 转 JSON 转换器。\"}},{\"@type\":\"Question\",\"name\":\"ISO 日期会变成 Date 对象吗？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"不会。JSON 没有日期类型，日期就是字符串，转换后仍是字符串。需要对象时，在代码中调用 new Date(data.created)。\"}},{\"@type\":\"Question\",\"name\":\"很大的数字会怎样？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"JavaScript 无法精确保存大于 9,007,199,254,740,991 的整数，所以会取整，工具也会提醒你。JSON 中的长 ID 请用字符串保存。\"}}]}"}</script>
+</head>
+
+## 适用场景
+
+### JSON 配置 → JS 模块
+
+想在配置里写注释和计算值，就把 `.json` 配置改成 `.js` 模块：选择“ES6 export”，命名为 config，得到 `export const config = \{...\};`。
+
+### API 响应 → 模拟 fixture
+
+截取了一段 JSON API 响应，想要 JS 格式的测试 fixture。粘贴进来，复制结果，再加上自己的注释。
+
+### 难读的 JSON → 易读的 JS
+
+200 行的 JSON 配置很难读。键不带引号、使用单引号的 JS 对象字面量看着舒服多了。
+
+### 迁移：JSON → CommonJS 模块
+
+选择 `module.exports`，JSON 就变成一个 CommonJS 文件，可以 `require`，也可以添加注释和扩展。
+
+## 工作原理
+
+1. <strong>粘贴 JSON</strong>：粘贴严格有效的 JSON，或按“载入示例”。JSON 无效时会显示解析器的错误信息。
+2. <strong>选择输出样式</strong>：`const`、`module.exports` 或 ES6 export。第一种和最后一种需要输入变量名（默认为 data）。
+3. <strong>设置引号和键（可选）</strong>：在“高级设置”中：单引号或双引号，键带引号或不带引号，以及 2 个空格、4 个空格或制表符。
+4. <strong>查看结果</strong>：边输入边更新。如果有很大的整数被取整，会出现警告。
+5. <strong>复制或下载</strong>：复制到剪贴板，或下载名为 converted.js 的文件。
+
+## 示例
+
+<p><strong>输入：</strong> <bdi lang="en" dir="ltr" translate="no">{"`{\"name\":\"Alice\",\"age\":30,\"active\":true}`"}</bdi></p>
+
+<p><strong>输出：</strong> <bdi lang="en" dir="ltr" translate="no">{"`const data = { name: 'Alice', age: 30, active: true };` with one property per line — keys unquoted, single quotes, idiomatic JS."}</bdi></p>
+
+---
+
+<p><strong>输入：</strong> <bdi lang="en" dir="ltr" translate="no">{"`{\"created\":\"2026-05-06T10:00:00Z\"}`"}</bdi></p>
+
+<p><strong>输出：</strong> <bdi lang="en" dir="ltr" translate="no">{"`const data = { created: '2026-05-06T10:00:00Z' };` — dates stay strings. Wrap one in `new Date(...)` yourself where you need it."}</bdi></p>
+
+---
+
+<p><strong>输入：</strong> <bdi lang="en" dir="ltr" translate="no">{"JSON with `\"2nd-key\": ...`"}</bdi></p>
+
+<p><strong>输出：</strong> <bdi lang="en" dir="ltr" translate="no">{"`'2nd-key'` stays quoted (not a valid JS identifier)."}</bdi></p>
+
+## 常见问题
+
+<details>
+<summary><strong>什么时候键会保留引号？</strong></summary>
+
+键以数字开头、含有连字符或空格、是保留字，或含有英文以外的字母时。其中有些 JavaScript 也允许不加引号，但加上引号总是安全的。
+
+</details>
+
+<details>
+<summary><strong>单引号还是双引号？</strong></summary>
+
+在 JS 中都有效。许多 JS / TS 代码库使用单引号，Prettier 默认用双引号。这个工具默认用单引号，可以更改。
+
+</details>
+
+<details>
+<summary><strong>输出能通过 ESLint 吗？</strong></summary>
+
+取决于你的规则。输出带分号，没有尾随逗号，键能不加引号就不加。粘贴后运行 `eslint --fix` 或 Prettier，就能与你的项目一致。
+
+</details>
+
+<details>
+<summary><strong>这段 JS 能再解析回来吗？</strong></summary>
+
+能，输出是有效的 JS，运行后得到相同的数据。要变回 JSON，请把从 `\{` 到 `\}` 的部分粘贴到 JavaScript 转 JSON 转换器。
+
+</details>
+
+<details>
+<summary><strong>ISO 日期会变成 Date 对象吗？</strong></summary>
+
+不会。JSON 没有日期类型，日期就是字符串，转换后仍是字符串。需要对象时，在代码中调用 `new Date(data.created)`。
+
+</details>
+
+<details>
+<summary><strong>很大的数字会怎样？</strong></summary>
+
+JavaScript 无法精确保存大于 9,007,199,254,740,991 的整数，所以会取整，工具也会提醒你。JSON 中的长 ID 请用字符串保存。
+
+</details>
+
+## 技巧
+
+- 单引号 + 不带引号的键 + 2 个空格缩进 = 地道的现代 JS。
+- 复制前先设置变量名；如果它是保留字或以数字开头，工具会告诉你。
+- 使用 TypeScript 时，用 JSON 转 TypeScript 工具得到类型，用这个工具得到数据。
+- JSON 很大时（1 万行以上），可以考虑保留 JSON 文件，用 `import json from "./data.json"` 导入。
+- 键是动态生成的对象，输出中可能有很多带引号的键。这很正常，JS 的规则就是这样。
+
+## 立即试用
+
+前往 <strong>[https://ztools.zaions.com/zh-Hans/json-to-js](https://ztools.zaions.com/zh-Hans/json-to-js)</strong> 打开并使用“JSON 转 JavaScript 转换器”。
+
+[打开工具 ↗](https://ztools.zaions.com/zh-Hans/json-to-js)
+
+---
+
+<small>最近更新：2026-12-26 · 作者：ZTools 团队 · [在 GitHub 上编辑此页](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/zh-Hans/docusaurus-plugin-content-docs/current/tools/conversion/json-to-js.mdx)</small>

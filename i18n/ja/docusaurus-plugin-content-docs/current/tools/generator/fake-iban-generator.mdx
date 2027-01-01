@@ -1,0 +1,123 @@
+---
+id: fake-iban-generator
+title: "テスト用 IBAN 生成 — 形式の正しいテストデータ、無料"
+description: "35 か国のうち 1 つ、または複数の国のテスト用 IBAN を、1 回に最大 100 件生成。長さ、形式、MOD-97 のチェックディジットは正しく、口座は架空のものです。"
+sidebar_label: "テスト用 IBAN 生成"
+keywords:
+  - "fake iban generator"
+  - "test iban valid format"
+  - "iban for testing"
+  - "mod 97 iban generator"
+  - "sample iban generator"
+last_update:
+  date: 2026-12-26
+  author: "ZTools チーム"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# テスト用 IBAN 生成
+
+IBAN（国際銀行口座番号）の形式は厳密に決まっています。国コード（2 文字）、チェックディジット（2 桁）、国内の口座番号（最大 30 文字）の順に並び、MOD-97 のチェックサムを満たします。ZTools の「テスト用 IBAN 生成」は、銀行や口座を一切調べずに、形式とチェックサムの検証を通る IBAN を作ります。フォームの検証や支払いの流れのテストのほか、公開リポジトリのテストデータのように、本物の IBAN を置けない場所で使いましょう。ヨーロッパの 35 か国に、それぞれの長さと構造で対応しています。
+
+<ToolCTA href="https://ztools.zaions.com/fake-iban-generator" toolName="テスト用 IBAN 生成" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"この IBAN を使っても安全ですか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"テストに使うなら安全です。ランダムに作ったもので、実在の口座と照らし合わせてはいません。テスト用のシステムの中だけで使い、決して送金しないでください。\"}},{\"@type\":\"Question\",\"name\":\"自分の検証を通りますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"形式と MOD-97 のチェックサムを調べるものなら通ります。どの IBAN も、表示する前に ibantools ライブラリで確かめています。銀行まで調べるサービスでは、銀行コードがランダムなので、ふつう拒否されます。\"}},{\"@type\":\"Question\",\"name\":\"実在の口座と一致することはありますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"まずありませんが、誰にも否定はできません。銀行コードと口座番号はランダムで、このツールは実在の番号の一覧を持っていないからです。だからこそ、テスト用のシステムの中だけで使ってください。\"}},{\"@type\":\"Question\",\"name\":\"プライバシーは守られますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"すべてブラウザー内で動作します。\"}}]}"}</script>
+</head>
+
+## 使いどころ
+
+### フォームの検証をテストする
+
+支払いのフォームが IBAN の形式を検証する。例外的なケースも試せるように、いろいろな国の有効なサンプルが 50 件必要。
+
+### データベースのテストデータ
+
+統合テストには、本物らしく見えて、顧客の記録から取ったものではない IBAN を入れましょう。
+
+### API の契約テスト
+
+決済 API のモックの応答には、IBAN の形をした文字列が必要です。生成した値は検証を通り、想定どおりに動きます。
+
+### 画面とアクセシビリティの確認
+
+長い IBAN がフォームの欄に収まるか試しましょう。マルタの IBAN は 31 文字、ノルウェーは 15 文字しかありません。
+
+## 仕組み
+
+1. <strong>国を選ぶ</strong>：35 か国から 1 つを選ぶか、「複数の国」で行ごとにランダムな国にします。
+2. <strong>件数を選ぶ</strong>：1 回に 1、5、10、25、50、100 件です。「詳細設定」で、4 文字ごとにスペースを入れる表示と、スペースのない詰めた表示を切り替えられます。
+3. <strong>生成する</strong>：口座の部分はその国の形式に合わせたランダムな文字で埋められ、2 桁のチェックディジットは MOD-97 で計算されます。フランス、スペイン、ベルギーのように国内用のチェックもある国では、それも正しくなります。
+4. <strong>コピーかダウンロードをする</strong>：1 件だけコピーするか、「すべてコピー」を使うか、1 行に 1 件ずつの fake-ibans.txt をダウンロードします。こうした IBAN に振り込んでも、開設された口座ではないので失敗するはずです。
+
+## 例
+
+<p><strong>入力：</strong> <bdi lang="en" dir="ltr" translate="no">{"Country: GB (UK)"}</bdi></p>
+
+<p><strong>出力：</strong> <bdi lang="en" dir="ltr" translate="no">{"GB17 JYRY 1966 0500 5055 20: 22 characters, with 4 letters for the bank. Yours will differ each time."}</bdi></p>
+
+---
+
+<p><strong>入力：</strong> <bdi lang="en" dir="ltr" translate="no">{"Country: DE (Germany)"}</bdi></p>
+
+<p><strong>出力：</strong> <bdi lang="en" dir="ltr" translate="no">{"DE22 3648 4850 1082 9815 61: 22 characters, all digits after the country code."}</bdi></p>
+
+---
+
+<p><strong>入力：</strong> <bdi lang="en" dir="ltr" translate="no">{"Country: NO (Norway)"}</bdi></p>
+
+<p><strong>出力：</strong> <bdi lang="en" dir="ltr" translate="no">{"NO33 2981 5396 853: 15 characters, the shortest IBAN there is."}</bdi></p>
+
+---
+
+<p><strong>入力：</strong> <bdi lang="en" dir="ltr" translate="no">{"Country: MT (Malta)"}</bdi></p>
+
+<p><strong>出力：</strong> <bdi lang="en" dir="ltr" translate="no">{"MT69 RWOT 8680 3QWF KFML O5WA I16U M8R: 31 characters, the longest of the 35 countries."}</bdi></p>
+
+## よくある質問
+
+<details>
+<summary><strong>この IBAN を使っても安全ですか？</strong></summary>
+
+テストに使うなら安全です。ランダムに作ったもので、実在の口座と照らし合わせてはいません。テスト用のシステムの中だけで使い、決して送金しないでください。
+
+</details>
+
+<details>
+<summary><strong>自分の検証を通りますか？</strong></summary>
+
+形式と MOD-97 のチェックサムを調べるものなら通ります。どの IBAN も、表示する前に ibantools ライブラリで確かめています。銀行まで調べるサービスでは、銀行コードがランダムなので、ふつう拒否されます。
+
+</details>
+
+<details>
+<summary><strong>実在の口座と一致することはありますか？</strong></summary>
+
+まずありませんが、誰にも否定はできません。銀行コードと口座番号はランダムで、このツールは実在の番号の一覧を持っていないからです。だからこそ、テスト用のシステムの中だけで使ってください。
+
+</details>
+
+<details>
+<summary><strong>プライバシーは守られますか？</strong></summary>
+
+すべてブラウザー内で動作します。
+
+</details>
+
+## ヒント
+
+- テストデータには、必ず「TEST_ONLY」とはっきり書いておきましょう。架空の IBAN が本番のログに混ざると、不具合を調べるときに混乱します。
+- もっと多く必要なら、100 件ずつ生成してファイルをつなげましょう。「複数の国」なら、1 つのファイルにいろいろな長さが入ります。
+- 画面の例外的なケースを試すなら、短い国（ノルウェー、ベルギー）と長い国（マルタ、キプロス）の IBAN で、欄の幅を確かめましょう。
+- フォームがスペースを受け付けないなら、コピーする前に「表示の形式」を「詰めて表示」に切り替えましょう。
+
+## 今すぐ試す
+
+<strong>[https://ztools.zaions.com/ja/fake-iban-generator](https://ztools.zaions.com/ja/fake-iban-generator)</strong>でテスト用 IBAN 生成を開いて使います。
+
+[ツールを開く ↗](https://ztools.zaions.com/ja/fake-iban-generator)
+
+---
+
+<small>最終更新：2026-12-26 · 執筆：ZTools チーム · [このページを GitHub で編集](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/ja/docusaurus-plugin-content-docs/current/tools/generator/fake-iban-generator.mdx)</small>

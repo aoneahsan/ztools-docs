@@ -1,26 +1,24 @@
 ---
 id: punycode
 title: "Punycode Converter — Unicode IDN ↔ ASCII (xn--) Domain Names"
-description: "Convert internationalised domain names (IDN) to and from punycode (xn--). Detects homograph attacks: a label that mixes scripts is flagged, so a fake shows."
+description: "Convert internationalised domain names (IDN) to and from punycode (xn--), as a domain or a full URL. See each label on its own and spot lookalike letters."
 sidebar_label: "Punycode Converter"
 keywords:
   - "punycode converter"
   - "idn converter"
   - "xn-- domain"
   - "unicode domain"
-  - "homograph attack detector"
   - "free punycode tool"
-  - "idna2008"
 last_update:
-  date: 2026-05-05
-  author: The ZTools team
+  date: 2026-12-27
+  author: "The ZTools team"
 ---
 
 import ToolCTA from '@site/src/components/ToolCTA';
 
 # Punycode Converter
 
-Punycode is the ASCII-compatible encoding (RFC 3492) used to represent Unicode domain names — letting browsers and DNS resolvers handle IDNs like `bücher.de` by translating to `xn--bcher-kva.de` for transport — and converting between the two is essential when working with international web traffic, registering IDN domains, debugging email DNS, or detecting homograph phishing attacks where an attacker registers `аррle.com` (Cyrillic а / Latin a) hoping victims will not notice. The ZTools Punycode Converter encodes and decodes any IDN, detects mixed-script labels (a homograph red flag), and runs in the browser without sending domain names to any server.
+Punycode is the ASCII-compatible encoding (RFC 3492) used to represent Unicode domain names — letting browsers and DNS resolvers handle IDNs like `bücher.de` by translating to `xn--bcher-kva.de` for transport — and converting between the two is essential when working with international web traffic, registering IDN domains, debugging email DNS, or detecting homograph phishing attacks where an attacker registers `аррle.com` (Cyrillic а and р, Latin l and e) hoping victims will not notice. The ZTools Punycode Converter works on a domain, a full URL or a single label, shows how each label was converted, and runs in your browser without sending the name to any server.
 
 <ToolCTA href="https://ztools.zaions.com/punycode" toolName="Punycode Converter" kind="browser" />
 
@@ -28,7 +26,7 @@ Punycode is the ASCII-compatible encoding (RFC 3492) used to represent Unicode d
 
 ### Registering international domains
 
-A German bookseller registers `bücher.de`. Most registrar UIs require the punycode form. Convert once and submit.
+A German bookseller registers `bücher.de`. Some registrar and DNS forms accept only the punycode form. Convert once and submit.
 
 ### Debugging email DNS
 
@@ -36,77 +34,77 @@ Email at `测试.中国` bounces. Convert to punycode (`xn--0zwm56d.xn--fiqs8s`)
 
 ### Phishing / homograph detection
 
-Suspicious URL in an email. Decode the punycode form; if the displayed Unicode looks visually similar to a known brand but uses Cyrillic / Greek lookalikes, flag as phishing.
+A link in an email looks right but feels wrong. Paste it with Encode on and Full URL selected. If the address of a brand you know turns into something starting with xn--, at least one letter is not the one you think it is.
 
-### Logging and search-engine SEO
+### Logs and reports
 
 Logs sometimes show punycode; humans want Unicode. Convert for reports and dashboards.
 
 ## How it works
 
-1. **Paste a domain** — Either Unicode form (`bücher.de`) or punycode (`xn--bcher-kva.de`). Auto-detect handles either.
-2. **Convert** — Each label converts independently — TLDs and subdomains may have different scripts.
-3. **Inspect script mix** — Mixed-script labels (Latin + Cyrillic in one label) are flagged as potential homograph attacks.
-4. **Validate** — Confirms each label is ≤ 63 chars (DNS limit) and the full domain ≤ 253 chars.
-5. **Copy** — Either Unicode or punycode form to clipboard.
+1. <strong>Pick a direction and paste</strong> — Encode turns Unicode (`bücher.de`) into punycode; Decode turns `xn--bcher-kva.de` back. Swap flips the direction and reuses the result.
+2. <strong>Convert</strong> — The result appears as you type. Each label converts on its own, and plain ASCII labels such as "com" stay as they are.
+3. <strong>Read the label breakdown</strong> — A list shows every part of the name with its converted form and marks it "converted" or "unchanged", so you see which part holds the unusual letters.
+4. <strong>Choose the input type</strong> — Advanced settings offer Domain, Full URL (only the host changes; the path and query stay) and Single label (raw), which leaves out the xn-- prefix.
+5. <strong>Copy</strong> — Copy the result or download it as a text file.
 
 ## Examples
 
-**Input:** bücher.de
+<strong>Input:</strong> bücher.de
 
-**Output:** xn--bcher-kva.de
-
----
-
-**Input:** xn--0zwm56d.xn--fiqs8s
-
-**Output:** 测试.中国
+<strong>Output:</strong> xn--bcher-kva.de
 
 ---
 
-**Input:** аррle.com (Cyrillic а)
+<strong>Input:</strong> xn--0zwm56d.xn--fiqs8s
 
-**Output:** xn--80akhbyknj4f.com — flagged as mixed-script homograph
+<strong>Output:</strong> 测试.中国
+
+---
+
+<strong>Input:</strong> аррle.com (Cyrillic а, р, р)
+
+<strong>Output:</strong> xn--le-6kc8da.com (the real apple.com would stay apple.com)
 
 ## Frequently asked questions
 
 <details>
-<summary>**Why does the browser show Unicode while servers see punycode?**</summary>
+<summary><strong>Why does the browser show Unicode while servers see punycode?</strong></summary>
 
 DNS only carries ASCII. Browsers convert IDN displayed in the address bar to punycode before resolving. The user sees `bücher.de`; the resolver receives `xn--bcher-kva.de`.
 
 </details>
 
 <details>
-<summary>**Are all browsers consistent in showing Unicode?**</summary>
+<summary><strong>Are all browsers consistent in showing Unicode?</strong></summary>
 
 No — browsers selectively show punycode for suspicious mixed-script domains to defeat homograph attacks. Chrome, Firefox, Safari all have policies that reveal punycode in those cases.
 
 </details>
 
 <details>
-<summary>**How can I tell if a domain is a homograph attack?**</summary>
+<summary><strong>How can I tell if a domain is a homograph attack?</strong></summary>
 
-Mixed scripts in a single label (Latin + Cyrillic) is the strongest signal. The tool flags these. Single-script Cyrillic-only domains are not attacks per se but require human judgement.
+Encode it here. A name made only of plain ASCII letters does not change; a name with a lookalike letter gains xn--. Then compare the punycode with the real address. The tool does not judge for you, and an honest foreign-language domain has an xn-- form too.
 
 </details>
 
 <details>
-<summary>**Are emoji domains legal?**</summary>
+<summary><strong>Are emoji domains legal?</strong></summary>
 
 A handful of TLDs (.ws, .to) accept emoji. Most do not. Punycode encodes them but the registry must allow it.
 
 </details>
 
 <details>
-<summary>**Why does my conversion fail?**</summary>
+<summary><strong>Why does my conversion fail?</strong></summary>
 
-Likely the input is not a valid punycode label (must start with xn--, encode rules) OR the Unicode contains forbidden characters (zero-width joiners, etc.).
+When decoding, something after xn-- is not valid punycode, usually a missing or extra character. When encoding, check that the input type fits: a whole web address needs Full URL.
 
 </details>
 
 <details>
-<summary>**Are subdomain conversions independent?**</summary>
+<summary><strong>Are subdomain conversions independent?</strong></summary>
 
 Yes — each label converts separately. Mixing Unicode and ASCII labels is fine (Unicode subdomain on ASCII root).
 
@@ -114,18 +112,18 @@ Yes — each label converts separately. Mixing Unicode and ASCII labels is fine 
 
 ## Tips
 
-- When auditing security, decode all punycode in URLs before clicking — homograph attacks are a real and growing phishing vector.
-- For SEO, register both punycode and direct-match-Unicode variants when possible — search engines treat them as one.
-- Use IDN-aware logging tools — pure-ASCII logs hide useful context for international traffic.
-- For email, ensure SPF / DKIM records cover both punycode and Unicode forms — some receivers check one, some the other.
-- Always verify mixed-script labels manually — they are the highest-risk category.
+- When auditing security, encode a suspicious address before you click it. An xn-- result where you expected plain letters is a reason to stop.
+- Capital letters make no difference: `BÜCHER.de` and `bücher.de` both give `xn--bcher-kva.de`, just as in a browser.
+- Logs usually keep the xn-- form. Decode it before you put the name in a report.
+- DNS stores the punycode form, so look up MX, SPF and DKIM records under the xn-- name.
+- This page does not check whether a name can be registered or is short enough; DNS allows 63 characters per label.
 
 ## Try it now
 
-Open Punycode Converter at **[https://ztools.zaions.com/punycode](https://ztools.zaions.com/punycode)** to use the tool.
+Open Punycode Converter at <strong>[https://ztools.zaions.com/punycode](https://ztools.zaions.com/punycode)</strong> to use the tool.
 
 [Open the tool ↗](https://ztools.zaions.com/punycode)
 
 ---
 
-*Last updated: 2026-05-05 · Author: The ZTools team · [Edit this page on GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/docs/tools/encoding/punycode.mdx)*
+<small>Last updated: 2026-12-27 · Author: The ZTools team · [Edit this page on GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/docs/tools/encoding/punycode.mdx)</small>

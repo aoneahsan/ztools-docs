@@ -1,7 +1,7 @@
 ---
 id: phone-number-validator
 title: "Phone Number Validator — Country-Aware E.164 Format Checker"
-description: "Validate phone numbers against country-specific rules. Returns E.164 format, line type, country. Bulk check. Free, in-browser. Covers more than 200 countries."
+description: "Check a phone number against the rules of its country. Shows E.164, national and international format, line type and country. Covers more than 200 countries."
 sidebar_label: "Phone Number Validator"
 keywords:
   - "phone number validator"
@@ -9,18 +9,17 @@ keywords:
   - "e164 phone format"
   - "libphonenumber online"
   - "mobile or landline checker"
-  - "bulk phone validator"
   - "free phone validator"
 last_update:
-  date: 2026-05-05
-  author: The ZTools team
+  date: 2026-12-26
+  author: "The ZTools team"
 ---
 
 import ToolCTA from '@site/src/components/ToolCTA';
 
 # Phone Number Validator
 
-A phone number validator parses a phone string under a chosen country's rules, normalizes it to E.164 international format (+countrycode followed by digits), classifies it as mobile / fixed-line / VoIP / toll-free / premium-rate, and detects obvious errors like wrong digit counts or invalid prefixes — using Google's libphonenumber rules so the verdict matches what carriers actually deliver. The ZTools Phone Validator runs entirely in the browser, supports 200+ countries, validates bulk lists up to 1,000 entries at once, exports labelled CSV / JSON, and exposes country-specific format hints so users see why a number was rejected and how to fix it.
+A phone number validator parses a phone string under a chosen country's rules, normalizes it to E.164 international format (+countrycode followed by digits), classifies it as mobile / fixed-line / VoIP / toll-free / premium-rate, and detects obvious errors like wrong digit counts or invalid prefixes — using the rules of Google's libphonenumber. The ZTools Phone Validator runs entirely in the browser, covers more than 200 countries, checks one number at a time as you type, tells you whether it is too short, too long or in a range that is not in use, and gives you each format with its own copy button.
 
 <ToolCTA href="https://ztools.zaions.com/phone-number-validator" toolName="Phone Number Validator" kind="browser" />
 
@@ -28,85 +27,85 @@ A phone number validator parses a phone string under a chosen country's rules, n
 
 ### Form input validation
 
-Sign-up forms ask for phone. Validate against the user's declared country; offer country-specific error messages.
+Sign-up forms ask for phone. Try real entries here to see which formats people type and what your form must accept.
 
 ### CRM list cleanup
 
-Sales lists accumulate sloppy phone formats. Bulk-validate and emit clean E.164 strings for telephony / SMS APIs.
+Sales lists accumulate sloppy phone formats. Paste a doubtful number, pick the country, and copy the clean E.164 form back into the record.
 
 ### SMS pre-flight check
 
-Before sending SMS at scale, dedupe and normalise phone numbers. Invalid ones cost money and never deliver.
+A text to a landline or a mistyped number may never arrive. Check the format and the line type before you send.
 
-### Lead-form quality scoring
+### Reading a foreign number
 
-Lead with valid mobile + valid email + matched country = high-quality. Validator output feeds a scoring rule.
+A number starting with +254 on a business card: paste it with the + and you see the country, the line type and how to dial it.
 
 ## How it works
 
-1. **Pick the default country** — Affects how leading digits are interpreted (e.g. "020 ..." parses as UK landline given GB default).
-2. **Paste number(s)** — Single or bulk. Both spaces and dashes acceptable; the parser strips formatting.
-3. **Parse and validate** — libphonenumber rules return: valid yes/no, country, line type, E.164 form, national display form.
-4. **Inspect line type** — mobile, fixed_line, voip, toll_free, premium_rate, shared_cost, unknown.
-5. **Export** — CSV with: input, valid, country, line_type, e164, national_format. JSON also available.
+1. <strong>Pick the default country</strong> — Affects how leading digits are interpreted (e.g. "020 ..." is a London number when the United Kingdom is picked). A number with + in front brings its own country.
+2. <strong>Type or paste the number</strong> — One number at a time. Spaces, dashes and brackets are fine. "Example" fills in a valid mobile number for the country.
+3. <strong>Read the verdict</strong> — Valid number, possible but not confirmed (right length, unknown range), or invalid with the reason, such as too short.
+4. <strong>Check the line type</strong> — Mobile, fixed line, fixed line or mobile, VoIP, toll-free, premium rate, shared cost and a few rarer ones.
+5. <strong>Copy the format you need</strong> — E.164, national, international and the tel: link each have a copy button. "Call" opens the number in your phone app.
 
 ## Examples
 
-**Input:** +1 415 555 0123 (US)
+<strong>Input:</strong> +1 415 555 2671
 
-**Output:** valid=true, country=US, line=mobile, e164=+14155550123
-
----
-
-**Input:** 020 7946 0958 (GB default)
-
-**Output:** valid=true, country=GB, line=fixed_line, e164=+442079460958
+<strong>Output:</strong> Valid number, United States, fixed line or mobile, +14155552671
 
 ---
 
-**Input:** 0800 123456 (DE default)
+<strong>Input:</strong> 020 7946 0958, United Kingdom picked
 
-**Output:** valid=true, country=DE, line=toll_free
+<strong>Output:</strong> Valid number, fixed line, +442079460958
+
+---
+
+<strong>Input:</strong> 0800 1234567, Germany picked
+
+<strong>Output:</strong> Valid number, toll-free, +498001234567
 
 ## Frequently asked questions
 
 <details>
-<summary>**What is E.164?**</summary>
+<summary><strong>What is E.164?</strong></summary>
 
-The international phone-number format: + then country code then national number. Maximum 15 digits. SMS / VoIP APIs require E.164 — non-E.164 input often silently fails.
-
-</details>
-
-<details>
-<summary>**Can it tell mobile from landline?**</summary>
-
-For most countries yes — libphonenumber maintains range databases. Some countries have ported numbers (mobile to landline), so the verdict is "intended type at allocation", not necessarily "current type".
+The international phone-number format: + then country code then national number. Maximum 15 digits. Most SMS and calling services ask for it.
 
 </details>
 
 <details>
-<summary>**Why is "555-0100" invalid?**</summary>
+<summary><strong>Can it tell mobile from landline?</strong></summary>
 
-In North America, 555-01xx is reserved for fictional use (TV / movies). Real assignments do not use that range. The validator correctly flags it as invalid.
-
-</details>
-
-<details>
-<summary>**Does it call the number?**</summary>
-
-No — pure offline rule-based parsing. No tariffs, no API calls, no live dial.
+In many countries yes, because mobiles have their own ranges. In the US and Canada they share ranges with landlines, so the answer is "Fixed line or mobile". The type is the one the range was set up for; a moved number may differ.
 
 </details>
 
 <details>
-<summary>**What about VoIP numbers?**</summary>
+<summary><strong>Why is "555-0100" invalid?</strong></summary>
 
-Detected when the country exposes VoIP ranges (US tollfree, UK 070, etc.). For most countries the verdict is "fixed_line_or_mobile" because the data is not segmented.
+It has no area code, so it is too short for a US number. With one, as in 212-555-0100, it passes as valid, although 555-0100 to 555-0199 are set aside for films and examples and ring nowhere.
 
 </details>
 
 <details>
-<summary>**Are international roaming numbers handled?**</summary>
+<summary><strong>Does it call the number?</strong></summary>
+
+No, not by itself. It compares the number with the rules in your browser and sends it nowhere. Only the "Call" button hands it to your phone app, and only when you press it.
+
+</details>
+
+<details>
+<summary><strong>What about VoIP numbers?</strong></summary>
+
+They show as VoIP where the country gives them their own range, such as 056 in the UK. Elsewhere they look like ordinary landlines or mobiles.
+
+</details>
+
+<details>
+<summary><strong>Are international roaming numbers handled?</strong></summary>
 
 Roaming uses the home E.164. The validator returns the home country regardless of where the device is currently connected.
 
@@ -116,16 +115,16 @@ Roaming uses the home E.164. The validator returns the home country regardless o
 
 - Always validate at form-submit AND before any SMS API call — formats drift between the two.
 - For multi-country forms, capture country first, then phone — the parser is dramatically more accurate with a default country.
-- Use E.164 as the canonical form in your database; render national format only for display.
-- Reject premium-rate and unknown line types on signup forms — they are usually fraud-prone.
-- When users mistype, show the country-specific format hint instead of a generic "invalid phone".
+- Store numbers as E.164 and use the national format only for display.
+- Look twice at premium-rate numbers on signup forms; calling or texting them can cost you money.
+- When users mistype, show them an example number for their country instead of a bare "invalid phone".
 
 ## Try it now
 
-Open Phone Number Validator at **[https://ztools.zaions.com/phone-number-validator](https://ztools.zaions.com/phone-number-validator)** to use the tool.
+Open Phone Number Validator at <strong>[https://ztools.zaions.com/phone-number-validator](https://ztools.zaions.com/phone-number-validator)</strong> to use the tool.
 
 [Open the tool ↗](https://ztools.zaions.com/phone-number-validator)
 
 ---
 
-*Last updated: 2026-05-05 · Author: The ZTools team · [Edit this page on GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/docs/tools/utility/phone-number-validator.mdx)*
+<small>Last updated: 2026-12-26 · Author: The ZTools team · [Edit this page on GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/docs/tools/utility/phone-number-validator.mdx)</small>

@@ -1,0 +1,133 @@
+---
+id: diff-merger
+title: "文本对比：在线比较两个版本的文本，免费"
+description: "逐行或逐词比较两段文本。用并排或行内视图查看新增、移除和更改的内容，再把差异复制为 diff。"
+sidebar_label: "文本对比"
+keywords:
+  - "diff viewer online"
+  - "compare two texts online"
+  - "text diff online"
+  - "word by word diff"
+  - "side by side text comparison"
+last_update:
+  date: 2026-12-27
+  author: "ZTools 团队"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# 文本对比
+
+对比工具显示一段文本的两个版本，并标出不同之处，把两者合到一起时该保留哪些，你心里就有数了。ZTools 文本对比在浏览器中比较原始文本和更改后的文本。更改的行左右并排，改动的词会标出来；也可以切换到行内视图，或按词对比。它适用于任何纯文本：代码、配置、JSON、YAML 或文章。它不会替你写出合并后的版本，这一步由你参照差异自己完成。
+
+<ToolCTA href="https://ztools.zaions.com/diff-merger" toolName="文本对比" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"它能理解 JSON / YAML 的含义吗？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"不能，它只比较文本。同样的 JSON，键的顺序不同，也会显示为已更改。请先把两个文件格式化成同样的样式，例如用 JSON 格式化，这样虚假的差异会少一些。\"}},{\"@type\":\"Question\",\"name\":\"它会替我合并两段文本吗？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"不会。它显示并导出差异，合并后的版本由你在自己的编辑器中写。想用按钮合并，请使用 VS Code 的合并编辑器，或运行 git mergetool。\"}},{\"@type\":\"Question\",\"name\":\"导出的 diff 能用 git apply 应用吗？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"可以，只要写上你的文件名。请按行对比，并关闭各个忽略选项。前两行写的是 a/file.txt 和 b/file.txt，把两处的 file.txt 都改成你自己的路径。patch 命令不用改就能使用：patch notes.txt \\u003c changes.diff。\"}},{\"@type\":\"Question\",\"name\":\"如果两段输入完全不同呢？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"全部标为已更改，一行对一行。这没有错，只是看不出什么。\"}},{\"@type\":\"Question\",\"name\":\"可以忽略空白吗？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"可以，在“高级设置”中打开“忽略空白”“忽略大小写”或“忽略空行”。文章只是换行位置变了时，还可以改为按词对比。\"}},{\"@type\":\"Question\",\"name\":\"隐私方面呢？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"全部对比都在你的浏览器中进行，粘贴的内容不会上传。\"}}]}"}</script>
+</head>
+
+## 适用场景
+
+### 看懂 Git 合并冲突
+
+把冲突的两边分别粘贴到两个输入框，看看哪些词不同。然后在编辑器中留下正确的行，删掉冲突标记。
+
+### 合并两个配置文件
+
+两位工程师各自改了同一个 .eslintrc。对比两个文件，看看各自加了什么，合并时就不会漏掉。
+
+### 对比两份 API 契约
+
+OpenAPI v1 和 v2：看看改了什么、删了什么、重命名了什么。发布弃用说明之前很有用。
+
+### 对比同一文档的两次修改
+
+两位审阅者改了同一份文档。先逐词对比他们的版本，看看哪里意见不同，再定稿。
+
+## 工作原理
+
+1. <strong>粘贴两段文本</strong>：第一个版本放在“原始”下面，第二个放在“已更改”下面。“交换两侧”可以把它们对调。
+2. <strong>显示差异</strong>：用 Myers diff 算法逐行对齐，Git 用的也是这种算法。新增、移除和更改的行用颜色区分。
+3. <strong>调整对比方式</strong>：在“高级设置”中，可以按行或按词对比，选择并排或行内视图，以及忽略空白、大小写或空行。
+4. <strong>复制或下载差异</strong>：“复制差异”给出每一行，前面带空格、+ 或 -。“下载”把同样的文本存为 changes.diff。你的两段文本保持不变。
+
+## 示例
+
+<strong>输入：</strong>
+
+<pre className="typedSample" lang="en" dir="ltr" translate="no">{"Left: line A, line B, line C\nRight: line A, line B-edit, line C"}</pre>
+
+<p><strong>输出：</strong> <bdi lang="en" dir="ltr" translate="no">{"Line B is marked as changed, with \"-edit\" highlighted on the right. The badges read 1 added, 1 removed, 2 unchanged."}</bdi></p>
+
+---
+
+<p><strong>输入：</strong> <bdi lang="en" dir="ltr" translate="no">{"Original: Ship on Monday. Changed: Ship on Friday. Compared by words"}</bdi></p>
+
+<p><strong>输出：</strong> <bdi lang="en" dir="ltr" translate="no">{"Ship on, then Monday struck through in red and Friday in green. 1 added, 1 removed."}</bdi></p>
+
+---
+
+<p><strong>输入：</strong> <bdi lang="en" dir="ltr" translate="no">{"Original: ABC. Changed: abc. \"Ignore case\" on"}</bdi></p>
+
+<p><strong>输出：</strong> <bdi lang="en" dir="ltr" translate="no">{"\"No differences (with the active ignore options) — the two texts match.\""}</bdi></p>
+
+## 常见问题
+
+<details>
+<summary><strong>它能理解 JSON / YAML 的含义吗？</strong></summary>
+
+不能，它只比较文本。同样的 JSON，键的顺序不同，也会显示为已更改。请先把两个文件格式化成同样的样式，例如用 JSON 格式化，这样虚假的差异会少一些。
+
+</details>
+
+<details>
+<summary><strong>它会替我合并两段文本吗？</strong></summary>
+
+不会。它显示并导出差异，合并后的版本由你在自己的编辑器中写。想用按钮合并，请使用 VS Code 的合并编辑器，或运行 git mergetool。
+
+</details>
+
+<details>
+<summary><strong>导出的 diff 能用 git apply 应用吗？</strong></summary>
+
+可以，只要写上你的文件名。请按行对比，并关闭各个忽略选项。前两行写的是 a/file.txt 和 b/file.txt，把两处的 file.txt 都改成你自己的路径。patch 命令不用改就能使用：patch notes.txt &lt; changes.diff。
+
+</details>
+
+<details>
+<summary><strong>如果两段输入完全不同呢？</strong></summary>
+
+全部标为已更改，一行对一行。这没有错，只是看不出什么。
+
+</details>
+
+<details>
+<summary><strong>可以忽略空白吗？</strong></summary>
+
+可以，在“高级设置”中打开“忽略空白”“忽略大小写”或“忽略空行”。文章只是换行位置变了时，还可以改为按词对比。
+
+</details>
+
+<details>
+<summary><strong>隐私方面呢？</strong></summary>
+
+全部对比都在你的浏览器中进行，粘贴的内容不会上传。
+
+</details>
+
+## 技巧
+
+- 处理 Git 冲突时，把 &lt;&lt;&lt;&lt;&lt;&lt;&lt; 和 ======= 之间的部分粘贴到一个框，把 ======= 和 &gt;&gt;&gt;&gt;&gt;&gt;&gt; 之间的部分粘贴到另一个框。
+- 有三个版本时，把每个修改版分别与原始版本对比。这样你能看到每个人改了什么，而不只是两个修改版的差别。
+- 每一侧最多 2,000 行。文件更长时，请分段对比，或使用 KDiff3、Beyond Compare 等桌面工具。
+- 合并代码后，要再运行格式化工具和测试。文本合并得很干净，仍可能带来语义错误。
+
+## 立即试用
+
+前往 <strong>[https://ztools.zaions.com/zh-Hans/diff-merger](https://ztools.zaions.com/zh-Hans/diff-merger)</strong> 打开并使用“文本对比”。
+
+[打开工具 ↗](https://ztools.zaions.com/zh-Hans/diff-merger)
+
+---
+
+<small>最近更新：2026-12-27 · 作者：ZTools 团队 · [在 GitHub 上编辑此页](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/zh-Hans/docusaurus-plugin-content-docs/current/tools/data/diff-merger.mdx)</small>

@@ -1,25 +1,25 @@
 ---
 id: vigenere-cipher
 title: "Vigenère Cipher — Polyalphabetic Cipher with Keyword (Free)"
-description: "Encrypt or decrypt with the Vigenère cipher using a keyword. Tableau view. Kasiski analysis. See how the keyword lines up with the text as you type."
+description: "Encrypt or decrypt with the Vigenère cipher using a keyword, or the autokey variant. The result follows as you type; letter case and punctuation stay put."
 sidebar_label: "Vigenère Cipher"
 keywords:
   - "vigenere cipher"
   - "vigenère cipher"
   - "polyalphabetic cipher"
   - "keyword cipher"
-  - "kasiski analysis"
+  - "autokey cipher"
   - "free vigenere tool"
 last_update:
-  date: 2026-05-05
-  author: The ZTools team
+  date: 2026-12-26
+  author: "The ZTools team"
 ---
 
 import ToolCTA from '@site/src/components/ToolCTA';
 
 # Vigenère Cipher
 
-The Vigenère cipher (16th century, popularised by Blaise de Vigenère) is a polyalphabetic substitution cipher that uses a repeating keyword to drive a per-letter Caesar shift — making it harder to break than a fixed-shift Caesar but still vulnerable to Kasiski-test or Friedman-test attacks once the keyword length is known. The ZTools Vigenère Cipher encodes / decodes with any keyword, displays the classic Vigenère tableau (alphabet × alphabet), supports brute-force keyword-length detection via Kasiski analysis, and is the canonical "second cipher" after Caesar in cryptography learning.
+The Vigenère cipher (first described by Giovan Battista Bellaso in 1553, later credited to Blaise de Vigenère) is a polyalphabetic substitution cipher that uses a repeating keyword to drive a per-letter Caesar shift — making it harder to break than a fixed-shift Caesar but still vulnerable to Kasiski-test or Friedman-test attacks once the keyword length is known. The ZTools Vigenère Cipher encodes and decodes with any keyword, and has an autokey variant that extends the key with the message itself. In cryptography lessons it usually comes right after Caesar.
 
 <ToolCTA href="https://ztools.zaions.com/vigenere-cipher" toolName="Vigenère Cipher" kind="browser" />
 
@@ -31,7 +31,7 @@ Demonstrate polyalphabetic substitution after teaching Caesar. Show that mid-19t
 
 ### Puzzles and CTFs
 
-Many capture-the-flag challenges use Vigenère. The keyword is the puzzle. Provide a key in puzzle context.
+Many capture-the-flag challenges use Vigenère. The keyword is the puzzle. Once you have a guess, switch to Decode and type it to see whether the text makes sense.
 
 ### Historical re-creation
 
@@ -43,69 +43,69 @@ Two parties share a keyword in advance; messages between them remain unreadable 
 
 ## How it works
 
-1. **Pick mode** — Encrypt, decrypt, or analyse (Kasiski test for keyword length).
-2. **Enter keyword** — Any letter sequence (LEMON, KEY, etc.). Repeats to match plaintext length.
-3. **Apply per-letter shift** — Each plaintext letter shifts by the corresponding keyword letter's position (A=0, B=1, ..., Z=25).
-4. **View tableau** — Optional Vigenère table view shows the per-key-letter alphabet shifts visually.
-5. **Analyse (optional)** — Kasiski test finds repeated trigrams / quadgrams in ciphertext to estimate keyword length.
+1. <strong>Pick mode</strong> — Encode or Decode. Swap flips the mode and moves the result into the input.
+2. <strong>Enter keyword</strong> — Any letter sequence (LEMON, KEY, etc.). It repeats to match the length of the text. Case, digits and symbols in the keyword are ignored.
+3. <strong>Read the result</strong> — Each plaintext letter shifts by the corresponding keyword letter's position (A=0, B=1, ..., Z=25).
+4. <strong>Adjust the rules</strong> — Advanced settings offer the autokey variant, all-uppercase output, letters only, and a switch that lets spaces and symbols use up key letters too.
+5. <strong>Copy or download</strong> — Take the result with you as text or as a .txt file. A badge shows how many letters were changed.
 
 ## Examples
 
-**Input:** ATTACKATDAWN, key LEMON
+<strong>Input:</strong> ATTACKATDAWN, key LEMON
 
-**Output:** LXFOPVEFRNHR (L+A=L, E+T=X, M+T=F, ...)
-
----
-
-**Input:** LXFOPVEFRNHR, key LEMON (decrypt)
-
-**Output:** ATTACKATDAWN
+<strong>Output:</strong> LXFOPVEFRNHR (L+A=L, E+T=X, M+T=F, ...)
 
 ---
 
-**Input:** Kasiski on long ciphertext
+<strong>Input:</strong> LXFOPVEFRNHR, key LEMON (decrypt)
 
-**Output:** Predicted keyword length: 5 (matches LEMON)
+<strong>Output:</strong> ATTACKATDAWN
+
+---
+
+<strong>Input:</strong> ATTACKATDAWN, key QUEENLY, autokey on
+
+<strong>Output:</strong> QNXEPVYTWTWP
 
 ## Frequently asked questions
 
 <details>
-<summary>**How is Vigenère different from Caesar?**</summary>
+<summary><strong>How is Vigenère different from Caesar?</strong></summary>
 
 Caesar uses one fixed shift for all letters. Vigenère cycles through multiple shifts driven by the keyword. A 6-letter keyword effectively performs 6 Caesar ciphers in rotation.
 
 </details>
 
 <details>
-<summary>**Why was Vigenère thought to be unbreakable?**</summary>
+<summary><strong>Why was Vigenère thought to be unbreakable?</strong></summary>
 
 Frequency analysis fails on simple polyalphabetic ciphers because the same plaintext letter encrypts to different ciphertext letters depending on position. Kasiski (1863) showed that repeated patterns reveal keyword length, breaking the spell.
 
 </details>
 
 <details>
-<summary>**How does Kasiski analysis work?**</summary>
+<summary><strong>How does Kasiski analysis work?</strong></summary>
 
-Find repeated trigrams / quadgrams in the ciphertext. The distance between repetitions is likely a multiple of the keyword length. Take the GCD of distances; that is the keyword length.
+Find groups of three or four letters that repeat in the ciphertext. The distance between two of them is often a multiple of the keyword length, so a number that divides most of the distances is a good guess. This tool does not do it for you.
 
 </details>
 
 <details>
-<summary>**Once keyword length is known, how do you find the key?**</summary>
+<summary><strong>Once keyword length is known, how do you find the key?</strong></summary>
 
 Slice the ciphertext into N columns (one per keyword letter). Each column is encrypted with a single Caesar shift. Frequency analysis on each column reveals the shift, and combining gives the keyword.
 
 </details>
 
 <details>
-<summary>**Is Vigenère secure today?**</summary>
+<summary><strong>Is Vigenère secure today?</strong></summary>
 
 No. Modern computers break it in milliseconds. Use only for puzzles and learning.
 
 </details>
 
 <details>
-<summary>**What is "running-key Vigenère"?**</summary>
+<summary><strong>What is "running-key Vigenère"?</strong></summary>
 
 Instead of a short repeating keyword, use an entire book chapter as the key. Vastly harder to break, though still vulnerable to advanced statistical attacks.
 
@@ -114,17 +114,17 @@ Instead of a short repeating keyword, use an entire book chapter as the key. Vas
 ## Tips
 
 - Keep keys short for puzzles, long for less trivial challenges.
-- Avoid simple words — KASISKI works best on natural-language keys.
-- For learning, pair encryption with Kasiski analysis — break your own message to see the attack.
-- Use uppercase only for clean output; mixed case complicates manual analysis.
+- Avoid a simple dictionary word as the key; it is the first thing a solver tries.
+- For learning, encode a long text with a short key, then hunt for repeated letter groups by hand to see how the attack starts.
+- Turn off "Preserve letter case" for classic all-uppercase output that is easier to analyse by hand.
 - For real security, use AES-GCM or ChaCha20 — Vigenère is for puzzles only.
 
 ## Try it now
 
-Open Vigenère Cipher at **[https://ztools.zaions.com/vigenere-cipher](https://ztools.zaions.com/vigenere-cipher)** to use the tool.
+Open Vigenère Cipher at <strong>[https://ztools.zaions.com/vigenere-cipher](https://ztools.zaions.com/vigenere-cipher)</strong> to use the tool.
 
 [Open the tool ↗](https://ztools.zaions.com/vigenere-cipher)
 
 ---
 
-*Last updated: 2026-05-05 · Author: The ZTools team · [Edit this page on GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/docs/tools/encoding/vigenere-cipher.mdx)*
+<small>Last updated: 2026-12-26 · Author: The ZTools team · [Edit this page on GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/docs/tools/encoding/vigenere-cipher.mdx)</small>

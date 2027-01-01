@@ -1,0 +1,117 @@
+---
+id: utf8-validator
+title: "UTF-8 वैलिडेटर — एनकोडिंग जाँचें, मुफ़्त"
+description: "टेक्स्ट, hex या एस्केप किए बाइट की UTF-8 एनकोडिंग जाँचें। ग़लत क्रम और BOM पकड़ें, और देखें कि ठीक किस बाइट पर टूटता है और क्यों।"
+sidebar_label: "UTF-8 वैलिडेटर"
+keywords:
+  - "utf-8 validator online"
+  - "check utf8 encoding"
+  - "detect mojibake"
+  - "utf8 byte validator"
+  - "utf-8 bom check"
+last_update:
+  date: 2026-12-26
+  author: "ZTools टीम"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# UTF-8 वैलिडेटर
+
+UTF-8 आज के वेब की सबसे चलने वाली टेक्स्ट एनकोडिंग है। वह ASCII के साथ चलती है, हर Unicode अक्षर लिख सकती है, और हर कोड पॉइंट में 1 से 4 बाइट लेती है। बाइट ग़लत एनकोडिंग से पढ़े जाएँ, तो अक्षर बिगड़ जाते हैं ("mojibake"), और ग़लत UTF-8 पर सख़्त पार्सर (Python, Rust, JSON पार्सर) सीधे त्रुटि देते हैं। ZTools का UTF-8 वैलिडेटर टेक्स्ट, hex बाइट या \\xC3\\xA9 जैसे एस्केप किए बाइट जाँचता है, पहले ग़लत बाइट पर उँगली रखकर वजह बताता है, और byte-order mark भी पकड़ता है।
+
+<ToolCTA href="https://ztools.zaions.com/utf8-validator" toolName="UTF-8 वैलिडेटर" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"mojibake क्या है?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"एनकोड और डिकोड अलग तरीक़े से होने पर बिगड़े हुए अक्षर। \\\"é\\\" के दो UTF-8 बाइट Latin-1 मानकर पढ़े जाएँ, तो \\\"Ã©\\\" दिखता है। बाइट व्यू से समझ आता है कि हुआ क्या।\"}},{\"@type\":\"Question\",\"name\":\"BOM — रखूँ या हटाऊँ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"UTF-8 में BOM ज़रूरी नहीं है, और आज के ज़्यादातर पार्सर उसे सँभाल लेते हैं। कुछ नहीं सँभालते: Python उसे CSV के पहले कॉलम के नाम में छोड़ देता है, जब तक फ़ाइल utf-8-sig से न खोलें। पक्का न हो, तो हटा दें।\"}},{\"@type\":\"Question\",\"name\":\"ज़रूरत से लंबी एनकोडिंग (overlong)?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"अक्षर को ज़रूरत से ज़्यादा बाइट में लिखना, जैसे \\\"/\\\" (0x2F) को C0 AF। पुराने कुछ डिकोडर इसे मान लेते थे, और हमलावर पाथ की जाँच से बच निकलते थे। मानक में यह मना है, और वैलिडेटर इसे पकड़ता है।\"}},{\"@type\":\"Question\",\"name\":\"निजता?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"सब ब्राउज़र में।\"}}]}"}</script>
+</head>
+
+## कहाँ काम आता है
+
+### इकट्ठा किए टेक्स्ट में बिगड़े अक्षर समझना
+
+टेक्स्ट में "é" की जगह "Ã©" दिखता है। उसे पेस्ट करें और बाइट व्यू में C3 83 C2 A9 दिखेगा: UTF-8 सही है, पर दो बार एनकोड हुआ है, क्योंकि अकेला é C3 A9 होता है।
+
+### नाकाम इंपोर्ट के बाइट जाँचना
+
+इंपोर्ट किसी ख़राब अक्षर पर रुक जाता है। hex व्यूअर से उसके आसपास के बाइट कॉपी करें, "Hex बाइट" चुनें, और देखें कि कौन-सा बाइट नियम तोड़ता है।
+
+### BOM (Byte Order Mark) देखना
+
+कुछ टूल UTF-8 में BOM (0xEF 0xBB 0xBF) जोड़ देते हैं। ज़्यादातर पार्सर उसे सँभाल लेते हैं; कुछ अटक जाते हैं। वैलिडेटर बताता है कि वह मौजूद है या नहीं।
+
+### देखना कि बाइट टेक्स्ट हैं या नहीं
+
+बेतरतीब बाइनरी कम ही सही UTF-8 निकलती है। उसका एक टुकड़ा hex में पेस्ट करें: शुरू में ही गड़बड़ी आए, तो वह शायद UTF-8 टेक्स्ट नहीं है।
+
+## यह कैसे काम करता है
+
+1. <strong>टेक्स्ट या बाइट लिखें</strong> — शुरू में टेक्स्ट माना जाता है। बाइट हों, तो उन्नत सेटिंग के "इनपुट को क्या मानें" में "Hex बाइट" या "एस्केप किए बाइट (\\xNN)" चुनें, या किसी उदाहरण पर क्लिक करें।
+2. <strong>जाँच</strong> — बाइट एक-एक करके देखे जाते हैं। UTF-8 के नियम: ASCII (0xxxxxxx), 2 बाइट (110xxxxx 10xxxxxx), 3 बाइट, 4 बाइट। आगे का हर बाइट 10 से शुरू होता है।
+3. <strong>गड़बड़ियाँ पकड़ी जाती हैं</strong> — ग़लत पहला बाइट, आगे के बाइट ग़ायब या ग़लत, ज़रूरत से लंबी एनकोडिंग, surrogate, और U+10FFFF से ऊपर के मान।
+4. <strong>नतीजा</strong> — सही हो: बाइट और कोड पॉइंट की गिनती, और पहले 48 अक्षर अपने बाइट के साथ। सही न हो: बाइट की जगह और वजह। "रिपोर्ट कॉपी करें" टेक्स्ट में सार देता है।
+
+## उदाहरण
+
+<p><strong>इनपुट:</strong> <bdi lang="en" dir="ltr" translate="no">{"Hex \"C3 A9\" (é in UTF-8)"}</bdi></p>
+
+<p><strong>आउटपुट:</strong> <bdi lang="en" dir="ltr" translate="no">{"Valid. 2 bytes, 1 code point: \"é\" (U+00E9)."}</bdi></p>
+
+---
+
+<p><strong>इनपुट:</strong> <bdi lang="en" dir="ltr" translate="no">{"Hex \"E9\" (é in Latin-1)"}</bdi></p>
+
+<p><strong>आउटपुट:</strong> <bdi lang="en" dir="ltr" translate="no">{"Invalid UTF-8: E9 starts a 3-byte sequence, and the input ends before the other two bytes. A lone E9 often means Latin-1 / Windows-1252."}</bdi></p>
+
+---
+
+<p><strong>इनपुट:</strong> <bdi lang="en" dir="ltr" translate="no">{"Hex \"EF BB BF E2 9C 93\""}</bdi></p>
+
+<p><strong>आउटपुट:</strong> <bdi lang="en" dir="ltr" translate="no">{"Valid UTF-8 with BOM (EF BB BF) prefix. The breakdown shows the BOM, then \"✓\"."}</bdi></p>
+
+## अक्सर पूछे जाने वाले सवाल
+
+<details>
+<summary><strong>mojibake क्या है?</strong></summary>
+
+एनकोड और डिकोड अलग तरीक़े से होने पर बिगड़े हुए अक्षर। "é" के दो UTF-8 बाइट Latin-1 मानकर पढ़े जाएँ, तो "Ã©" दिखता है। बाइट व्यू से समझ आता है कि हुआ क्या।
+
+</details>
+
+<details>
+<summary><strong>BOM — रखूँ या हटाऊँ?</strong></summary>
+
+UTF-8 में BOM ज़रूरी नहीं है, और आज के ज़्यादातर पार्सर उसे सँभाल लेते हैं। कुछ नहीं सँभालते: Python उसे CSV के पहले कॉलम के नाम में छोड़ देता है, जब तक फ़ाइल utf-8-sig से न खोलें। पक्का न हो, तो हटा दें।
+
+</details>
+
+<details>
+<summary><strong>ज़रूरत से लंबी एनकोडिंग (overlong)?</strong></summary>
+
+अक्षर को ज़रूरत से ज़्यादा बाइट में लिखना, जैसे "/" (0x2F) को C0 AF। पुराने कुछ डिकोडर इसे मान लेते थे, और हमलावर पाथ की जाँच से बच निकलते थे। मानक में यह मना है, और वैलिडेटर इसे पकड़ता है।
+
+</details>
+
+<details>
+<summary><strong>निजता?</strong></summary>
+
+सब ब्राउज़र में।
+
+</details>
+
+## सुझाव
+
+- "mojibake" में कड़ी आम तौर पर यह होती है: मूल एनकोडिंग → ग़लती से X मानकर डिकोड → Y में फिर एनकोड। बाइट को सही अक्षर के बाइट से मिलाएँ, तो पता चल जाता है कि कौन-सा क़दम बिगड़ा।
+- UTF-8 फ़ाइलें जोड़ते समय BOM हमेशा हटाएँ — फ़ाइल के बीच में आया BOM वहाँ न दिखने वाला अक्षर बनकर रह जाता है।
+- यूज़र की अपलोड की फ़ाइलें काम में लेने से पहले जाँचें। ग़लत UTF-8 को दरवाज़े पर ही रोकें, अंदर गहरे में नहीं।
+- आते-जाते डेटा न बिगड़े, इसके लिए सख़्त UTF-8 डिकोडर लें (overlong नहीं, surrogate नहीं), जैसा RFC 3629 माँगता है।
+
+## अभी आज़माएँ
+
+टूल इस्तेमाल करने के लिए "UTF-8 वैलिडेटर" को <strong>[https://ztools.zaions.com/hi/utf8-validator](https://ztools.zaions.com/hi/utf8-validator)</strong> पर खोलें।
+
+[टूल खोलें ↗](https://ztools.zaions.com/hi/utf8-validator)
+
+---
+
+<small>पिछला अपडेट: 2026-12-26 · लेखक: ZTools टीम · [इस पेज को GitHub पर बदलें](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/hi/docusaurus-plugin-content-docs/current/tools/encoding/utf8-validator.mdx)</small>

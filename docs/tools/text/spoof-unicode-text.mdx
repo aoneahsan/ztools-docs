@@ -1,7 +1,7 @@
 ---
 id: spoof-unicode-text
 title: "Spoof Unicode Text — Lookalike Character Replacer (Free)"
-description: "Replace Latin letters with visually-identical Unicode lookalikes (Cyrillic, Greek). For research and demos of homoglyph attacks. Free, ethical use."
+description: "Replace Latin letters with Unicode lookalikes, mostly Cyrillic, and see each code point. For research and demos of homoglyph attacks. Use ethically."
 sidebar_label: "Spoof Unicode Text"
 keywords:
   - "unicode spoof"
@@ -11,15 +11,15 @@ keywords:
   - "confusable text"
   - "unicode confusables"
 last_update:
-  date: 2026-05-06
-  author: The ZTools team
+  date: 2026-12-27
+  author: "The ZTools team"
 ---
 
 import ToolCTA from '@site/src/components/ToolCTA';
 
 # Spoof Unicode Text
 
-Unicode "spoofing" or "homoglyph substitution" replaces Latin characters with visually-identical characters from other scripts — Cyrillic "а" (U+0430) for Latin "a" (U+0061), Greek "ο" (U+03BF) for Latin "o" (U+006F), Cherokee "ᴀ" for Latin "A". The result looks identical to the eye but is a different string under the hood. Used by security researchers and educators to demonstrate IDN (internationalised domain name) homograph attacks, phishing risk, and Unicode-confusable detection in software. The ZTools tool is for research, awareness, and testing — not for malicious deception. Do not use to deceive real users.
+Unicode "spoofing" or "homoglyph substitution" replaces Latin characters with near-identical characters from other scripts — Cyrillic "а" (U+0430) for Latin "a" (U+0061), Cyrillic "о" (U+043E) for Latin "o" (U+006F), Greek "Υ" (U+03A5) for Latin "Y" (U+0059). The result looks the same to the eye but is a different string under the hood. Used by security researchers and educators to demonstrate IDN (internationalised domain name) homograph attacks, phishing risk, and Unicode-confusable detection in software. The ZTools tool is for research, awareness, and testing — not for malicious deception. Do not use to deceive real users.
 
 <ToolCTA href="https://ztools.zaions.com/spoof-unicode-text" toolName="Spoof Unicode Text" kind="browser" />
 
@@ -27,7 +27,7 @@ Unicode "spoofing" or "homoglyph substitution" replaces Latin characters with vi
 
 ### Security training & awareness demos
 
-Show colleagues why "раураl.com" (Cyrillic "р" + "а") is not "paypal.com". Visual-identical strings are how phishing campaigns trick users; live demos are more memorable than slide-deck warnings.
+Show colleagues why "раураl.com" (Cyrillic "р", "а" and "у") is not "paypal.com". Lookalike strings are how phishing campaigns trick users; live demos are more memorable than slide-deck warnings.
 
 ### Anti-phishing research
 
@@ -39,91 +39,91 @@ Some services normalise lookalikes; some don't. Test whether your platform allow
 
 ### Bug bounty & pentesting
 
-Authorised pentesting only: probe whether an application's identity comparison is byte-level or normalised. Documenting findings.
+Authorised pentesting only: probe whether an application's identity comparison is byte-level or normalised, and copy the code points from the mapping list into your findings.
 
 ## How it works
 
-1. **Paste plain ASCII** — Latin letters with confusable counterparts in other scripts.
-2. **Pick a substitution profile** — Aggressive (replace everything that has any lookalike) vs Conservative (replace only characters with very-close confusables — Unicode TR39 "single-script confusable" set).
-3. **Generate** — Each Latin character is replaced by its homoglyph (Cyrillic, Greek, Cherokee, Latin Extended).
-4. **Inspect side-by-side** — The tool shows both strings + per-character source script + Unicode code point.
+1. <strong>Type or paste text</strong> — Load sample and four examples (a domain, an email, a login URL and digits) are there if you only want to try it.
+2. <strong>Pick a style</strong> — Homoglyph swaps letters for Cyrillic or Greek lookalikes. Fullwidth (ａｂｃ) and Circled (ⓐⓑⓒ) are decorative and easy to spot.
+3. <strong>Set the intensity</strong> — At 100% every letter with a lookalike is swapped. Lower it in Advanced settings to swap a random share, and press Re-randomize for a different share.
+4. <strong>Inspect the mappings</strong> — Original and spoofed text sit side by side. Below them, each letter is listed with its lookalike and both code points, for example U+0061 → U+0430. Copy or download the result.
 
 ## Examples
 
-**Input:** "paypal" — aggressive
+<strong>Input:</strong> "paypal" — Homoglyph, 100%
 
-**Output:** "раураӏ" — Cyrillic р, а, у, а, ӏ. Looks identical; bytes differ.
-
----
-
-**Input:** "admin" — conservative
-
-**Output:** "аdmin" — only "a" replaced (Cyrillic а); rest unchanged.
+<strong>Output:</strong> "раураӏ" — six Cyrillic letters: р, а, у, р, а and ӏ.
 
 ---
 
-**Input:** "google.com" — domain-spoofing demo
+<strong>Input:</strong> "admin" — Homoglyph, 100%
 
-**Output:** "gооgle.com" — both "o"s Cyrillic; 100% visual match in most fonts.
+<strong>Output:</strong> "аdmіn" — "a" and "i" are now Cyrillic; d, m and n are unchanged.
+
+---
+
+<strong>Input:</strong> "google.com" — domain-spoofing demo
+
+<strong>Output:</strong> "ɡооɡӏе.соm" — 8 characters replaced. The "ɡ" is U+0261, a phonetic letter, and can look slightly different from g in some fonts.
 
 ## Frequently asked questions
 
 <details>
-<summary>**Is this legal to use?**</summary>
+<summary><strong>Is this legal to use?</strong></summary>
 
 The tool itself is legal. Using output to deceive users (phishing, fraud) is illegal in most jurisdictions (CFAA, computer-misuse acts). Use for training, research, security testing, and awareness only.
 
 </details>
 
 <details>
-<summary>**Why does a Cyrillic а look identical to Latin a?**</summary>
+<summary><strong>Why does a Cyrillic а look identical to Latin a?</strong></summary>
 
-Cyrillic and Latin scripts share Greek ancestry. Many cursive lowercase forms converged. Modern Unicode keeps them as separate characters because they have different uppercases (А/A) and behave differently in their respective languages.
-
-</details>
-
-<details>
-<summary>**How do I detect homoglyph attacks in my app?**</summary>
-
-Use Unicode TR39 Confusables data + Punycode normalisation for domains. Many libraries (uts39, confusable_homoglyphs) implement this.
+The two scripts share Greek ancestry, and type designers draw these letters the same way. Unicode still encodes them as separate characters because they belong to different alphabets, so software sees two different letters.
 
 </details>
 
 <details>
-<summary>**Will browsers warn me about a homoglyph URL?**</summary>
+<summary><strong>How do I detect homoglyph attacks in my app?</strong></summary>
 
-Modern browsers (Chrome, Firefox, Safari) detect mixed-script IDN domains and force Punycode display ("xn--..."). Single-script all-Cyrillic domains are NOT auto-flagged — visual deception is still possible.
-
-</details>
-
-<details>
-<summary>**Why aren't emoji available as substitutes?**</summary>
-
-Emoji aren't typographic letterforms; they're pictograms. Confusable detection focuses on letter-shape lookalikes only.
+Use the confusables data from Unicode UTS #39 and flag names that mix scripts. For domains, compare the Punycode form. Libraries such as confusable_homoglyphs for Python implement part of this.
 
 </details>
 
 <details>
-<summary>**Does this work on iOS / Android?**</summary>
+<summary><strong>Will browsers warn me about a homoglyph URL?</strong></summary>
 
-Yes — Unicode is universal. Some keyboards make typing non-Latin scripts harder, which is part of the defence-in-depth.
+Often. Chrome, Firefox and Safari show many mixed-script domains as Punycode ("xn--..."), and Chrome also checks names made only of Cyrillic lookalikes. The rules differ between browsers and do not cover everything, so check the address yourself.
+
+</details>
+
+<details>
+<summary><strong>Why aren't emoji available as substitutes?</strong></summary>
+
+Emoji aren't typographic letterforms; they're pictograms. The tool swaps only letters and digits.
+
+</details>
+
+<details>
+<summary><strong>Does this work on a phone?</strong></summary>
+
+Yes, in the phone browser. The spoofed text is normal Unicode, so it can be copied into other apps, though the font there decides how close the lookalikes appear.
 
 </details>
 
 ## Tips
 
 - Always disclose when sharing spoofed strings — never use to mislead.
-- For demos, show both the visible string and a hex dump side-by-side; the byte-level reality lands harder than the warning.
+- For demos, show the text next to its mapping list; seeing U+0061 turn into U+0430 lands harder than the warning.
 - If your app accepts usernames, normalise to NFKC + script-mixing detection at signup.
 - Brand-protection: monitor IDN registrations of your trademark via tools like DNStwist; homoglyph squatting is common.
-- For password fields, browsers normalise differently — test homoglyph passwords against your auth system.
+- Digits stay as they are in Homoglyph style: no other script has digits that look the same.
 
 ## Try it now
 
-Open Spoof Unicode Text at **[https://ztools.zaions.com/spoof-unicode-text](https://ztools.zaions.com/spoof-unicode-text)** to use the tool.
+Open Spoof Unicode Text at <strong>[https://ztools.zaions.com/spoof-unicode-text](https://ztools.zaions.com/spoof-unicode-text)</strong> to use the tool.
 
 [Open the tool ↗](https://ztools.zaions.com/spoof-unicode-text)
 
 ---
 
-*Last updated: 2026-05-06 · Author: The ZTools team · [Edit this page on GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/docs/tools/text/spoof-unicode-text.mdx)*
+<small>Last updated: 2026-12-27 · Author: The ZTools team · [Edit this page on GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/docs/tools/text/spoof-unicode-text.mdx)</small>

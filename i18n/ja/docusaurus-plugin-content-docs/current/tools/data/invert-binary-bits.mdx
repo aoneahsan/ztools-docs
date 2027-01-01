@@ -1,0 +1,116 @@
+---
+id: invert-binary-bits
+title: "2 進数のビット反転 — ビットごとの NOT、1 の補数、無料"
+description: "2 進数の文字列のすべてのビットを、ブラウザー内で反転（NOT）します。変更前と変更後のビットを 1 バイトずつ、符号なしの 10 進数の値と一緒に確かめられます。"
+sidebar_label: "2 進数のビット反転"
+keywords:
+  - "invert binary bits"
+  - "bitwise NOT online"
+  - "ones complement calculator"
+  - "flip bits tool"
+  - "binary inverter"
+last_update:
+  date: 2026-12-27
+  author: "ZTools チーム"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# 2 進数のビット反転
+
+ビットの反転とは、0 をすべて 1 に、1 をすべて 0 にすることです。ビットごとの NOT（~）で、1 の補数とも呼ばれます。結果はビットの幅で変わります。0 の NOT は、1 ビットなら 1、8 ビットなら 11111111（255）です。ZTools の「2 進数のビット反転」は、入力した 2 進数の桁を反転するので、桁数がそのまま幅になります。変更前と変更後のビットを 8 桁ごとに並べ、256 ビットまでは、両方の符号なしの 10 進数の値も表示します。ビットマスクを作る、2 の補数を学ぶ、ビット演算のコードを確かめる、といったときに役立ちます。
+
+<ToolCTA href="https://ztools.zaions.com/invert-binary-bits" toolName="2 進数のビット反転" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"結果が幅で変わるのはなぜですか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"NOT(5) は 1...11010 で、先頭に 1 がいくつ並ぶかが幅で決まるからです。8 ビットなら 250（符号付きでは −6）、16 ビットなら 65530（符号付きでは −6）、32 ビットなら 4294967290（符号付きでは −6）です。このツールは入力した桁数をそのまま使い、符号なしの値を表示します。\"}},{\"@type\":\"Question\",\"name\":\"JavaScript で ~5 が -6 になるのはなぜですか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"JavaScript のビット演算では、32 ビットの符号付き整数を使うからです。~5 は 0xFFFFFFFA で、符号付きの値としては −6 です。ここで確かめるには、5 を 32 桁で入力してください。反転した値は 4294967290 で、同じビットを符号なしで読んだものです。\"}},{\"@type\":\"Question\",\"name\":\"1 の補数と 2 の補数はどう違いますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"1 の補数は NOT（すべてのビットを反転するだけ）です。2 の補数は NOT + 1 で、きちんと符号を反転した値になります。今のコンピューターは、負の数に 2 の補数を使います。\"}},{\"@type\":\"Question\",\"name\":\"プライバシーは守られますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"すべてブラウザー内で動作します。\"}}]}"}</script>
+</head>
+
+## 使いどころ
+
+### ビットをクリアするマスクを作る
+
+値の 2、3、5 番のビットをクリアしたいとき。0b00101100 のマスクを作り、NOT を取って（0b11010011）、値と AND を計算しましょう。
+
+### 2 の補数を学ぶ
+
+n の 2 の補数は、NOT(n) + 1 です（幅が決まっているとき）。このツールで NOT を求め、1 は自分で足しましょう。
+
+### コードの NOT を確かめる
+
+C、Rust、Python、JavaScript では、NOT の幅と符号が違います。コードと同じ幅で桁を入力し、ビットを見比べましょう。
+
+### すべて 1 のパターンを作る
+
+NOT(0) は、すべてのビットが 1 です。マスクにするなら、0 を 32 個入力して、1 が 32 個並んだ結果をコピーしましょう。
+
+## 仕組み
+
+1. <strong>2 進数を入力する</strong>：使えるのは 2 進数だけです。16 進数や 10 進数は、先に変換してください。スペースがあってもかまいません。ほかの文字は無視されます。
+2. <strong>ゼロで幅を決める</strong>：幅を選ぶメニューはありません。5 の 8 ビットの NOT なら、101 ではなく 00000101 と入力します。
+3. <strong>反転した出力を読む</strong>：入力に合わせて、0 はすべて 1 に、1 はすべて 0 になります。「詳細設定」で、出力を 4 桁か 8 桁ごとに区切るか、自分で入れたスペースをそのまま保てます。
+4. <strong>見比べてコピーする</strong>：元のバイトと反転したバイトが上下に並び、それぞれの符号なしの 10 進数の値も表示されます。結果をコピーするか、テキストファイルでダウンロードします。
+
+## 例
+
+<p><strong>入力：</strong> <bdi lang="en" dir="ltr" translate="no">{"00000101 (5 in 8 bits)"}</bdi></p>
+
+<p><strong>出力：</strong> <bdi lang="en" dir="ltr" translate="no">{"11111010. Input = 5, inverted = 250. Read as a signed byte, that is −6."}</bdi></p>
+
+---
+
+<p><strong>入力：</strong> <bdi lang="en" dir="ltr" translate="no">{"11110000 (hex 0xF0)"}</bdi></p>
+
+<p><strong>出力：</strong> <bdi lang="en" dir="ltr" translate="no">{"00001111, which is 0x0F. Input = 240, inverted = 15."}</bdi></p>
+
+---
+
+<p><strong>入力：</strong> <bdi lang="en" dir="ltr" translate="no">{"32 ones (hex 0xFFFFFFFF)"}</bdi></p>
+
+<p><strong>出力：</strong> <bdi lang="en" dir="ltr" translate="no">{"32 zeros. NOT of all-1s is all-0s, regardless of width."}</bdi></p>
+
+## よくある質問
+
+<details>
+<summary><strong>結果が幅で変わるのはなぜですか？</strong></summary>
+
+NOT(5) は 1...11010 で、先頭に 1 がいくつ並ぶかが幅で決まるからです。8 ビットなら 250（符号付きでは −6）、16 ビットなら 65530（符号付きでは −6）、32 ビットなら 4294967290（符号付きでは −6）です。このツールは入力した桁数をそのまま使い、符号なしの値を表示します。
+
+</details>
+
+<details>
+<summary><strong>JavaScript で ~5 が -6 になるのはなぜですか？</strong></summary>
+
+JavaScript のビット演算では、32 ビットの符号付き整数を使うからです。~5 は 0xFFFFFFFA で、符号付きの値としては −6 です。ここで確かめるには、5 を 32 桁で入力してください。反転した値は 4294967290 で、同じビットを符号なしで読んだものです。
+
+</details>
+
+<details>
+<summary><strong>1 の補数と 2 の補数はどう違いますか？</strong></summary>
+
+1 の補数は NOT（すべてのビットを反転するだけ）です。2 の補数は NOT + 1 で、きちんと符号を反転した値になります。今のコンピューターは、負の数に 2 の補数を使います。
+
+</details>
+
+<details>
+<summary><strong>プライバシーは守られますか？</strong></summary>
+
+すべてブラウザー内で動作します。
+
+</details>
+
+## ヒント
+
+- 使う型の幅まで、ゼロで埋めましょう（Java の int は 32 ビット、long は 64 ビット）。
+- ビットをクリアするマスクを作るには、クリアするビットを 1 にして、すべての桁を入力し、反転しましょう。
+- 先頭の 0b は無視されるので、0b0101 は 1010 になります。
+
+## 今すぐ試す
+
+<strong>[https://ztools.zaions.com/ja/invert-binary-bits](https://ztools.zaions.com/ja/invert-binary-bits)</strong>で2 進数のビット反転を開いて使います。
+
+[ツールを開く ↗](https://ztools.zaions.com/ja/invert-binary-bits)
+
+---
+
+<small>最終更新：2026-12-27 · 執筆：ZTools チーム · [このページを GitHub で編集](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/ja/docusaurus-plugin-content-docs/current/tools/data/invert-binary-bits.mdx)</small>

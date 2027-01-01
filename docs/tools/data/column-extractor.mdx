@@ -10,15 +10,15 @@ keywords:
   - "csv field extractor"
   - "csv to list"
 last_update:
-  date: 2026-05-06
-  author: The ZTools team
+  date: 2026-12-27
+  author: "The ZTools team"
 ---
 
 import ToolCTA from '@site/src/components/ToolCTA';
 
 # Column Extractor
 
-Extracting a column from a CSV pulls a single field across all rows — turning a 2D grid into a 1D list. The use case: "I just need the email column from this 50-column CSV." Excel can do it; opening Excel for a one-off extraction is overkill. The ZTools Column Extractor tool parses the CSV in the browser, lets you pick the column by index (0-based or 1-based) or header name, and outputs the values as a plain list (one per line) or JSON array. Handles quoted fields, custom delimiters (CSV, TSV, semicolons, pipes), and optional dedup / trim.
+Extracting a column from a CSV pulls a single field across all rows — turning a 2D grid into a 1D list. The use case: "I just need the email column from this 50-column CSV." Excel can do it; opening Excel for a one-off extraction is overkill. The ZTools Column Extractor reads the CSV in the browser and shows its columns as buttons. Click one, or several, and you get the values with one row per line, in the column order you choose. It handles quoted fields, detects the separator (comma, tab, semicolon or pipe), and can trim spaces.
 
 <ToolCTA href="https://ztools.zaions.com/column-extractor" toolName="Column Extractor" kind="browser" />
 
@@ -30,7 +30,7 @@ A 30-column export from CRM. You only need emails. Extract the column, paste int
 
 ### Extract IDs for a SQL IN clause
 
-Need WHERE id IN (...). Extract the id column, comma-join, paste into the query.
+Need WHERE id IN (...). Extract the id column, then replace the line breaks with commas in your editor and paste the result into the query.
 
 ### Diff two columns from different files
 
@@ -38,65 +38,65 @@ Extract column "name" from each, compare with array operations. Quick spot-check
 
 ### Build a lookup list
 
-Spreadsheet has 5000 rows; you need the first column as a Set membership test in code. Extract, paste as JSON array.
+Spreadsheet has 5000 rows; you need the first column as a list in your code. Extract it with one value per line and save it as a text file your code can read.
 
 ## How it works
 
-1. **Paste CSV / TSV** — Tool parses with PapaParse-style logic. First row treated as header by default.
-2. **Pick column** — By index (0-based, e.g. 2) or by header name (e.g. "email"). Header names case-insensitive.
-3. **Configure output** — List (one per line), JSON array, comma-separated, semicolon-separated. Trim values, dedupe, drop blanks.
-4. **Copy or download** — Output text area with copy and download-as-txt buttons.
+1. <strong>Paste CSV / TSV</strong> — The tool reads it with PapaParse. The first row is treated as a header by default, and its names become the column buttons.
+2. <strong>Pick columns</strong> — Click a column to add it and click again to remove it. Or type numbers, ranges or names under Advanced settings, such as 1,3 or 2-4 or email. Numbers start at 1.
+3. <strong>Configure output</strong> — Choose what goes between columns: comma, tab, semicolon, pipe, your own text, or one value per line. You can also trim cells and skip empty rows.
+4. <strong>Copy or download</strong> — Copy the result, or download it as a .csv file. The header row is not included.
 
 ## Examples
 
-**Input:** name,email,age\\nAlice,alice@x.com,30\\nBob,bob@y.com,25
+<strong>Input:</strong> name,email,age\\nAlice,alice@x.com,30\\nBob,bob@y.com,25
 
-**Output:** Extract column "email": [alice@x.com, bob@y.com].
-
----
-
-**Input:** TSV with tab delimiter
-
-**Output:** Toggle "delimiter: tab" — same flow.
+<strong>Output:</strong> Column "email": alice@x.com and bob@y.com, each on its own line.
 
 ---
 
-**Input:** Quoted field: "Smith, John",jsmith@x.com,40
+<strong>Input:</strong> TSV with tab delimiter
 
-**Output:** Extract name: [Smith, John] — quoted comma preserved as part of the value, not as a delimiter.
+<strong>Output:</strong> Detected automatically. If the guess is ever wrong, set "Input delimiter" to Tab.
+
+---
+
+<strong>Input:</strong> Quoted field: "Smith, John",jsmith@x.com,40
+
+<strong>Output:</strong> Extract name: "Smith, John" stays one value. It keeps its quotes while the output separator is a comma; choose one value per line to get it without them.
 
 ## Frequently asked questions
 
 <details>
-<summary>**How does it handle quoted fields?**</summary>
+<summary><strong>How does it handle quoted fields?</strong></summary>
 
 RFC 4180-compliant parsing — commas inside quotes don't split, doubled quotes inside quoted values escape to a literal quote.
 
 </details>
 
 <details>
-<summary>**Can I extract multiple columns?**</summary>
+<summary><strong>Can I extract multiple columns?</strong></summary>
 
-Pick a single column at a time. For multiple columns, use the CSV-to-text-columns or CSV column mapper tools.
+Yes. Click as many as you need and use the arrows to set their order. A value that holds the separator is put in quotes, so the result opens correctly as CSV.
 
 </details>
 
 <details>
-<summary>**Header detection?**</summary>
+<summary><strong>Header detection?</strong></summary>
 
 First row treated as header by default — toggle off if your CSV has no header.
 
 </details>
 
 <details>
-<summary>**What delimiters are supported?**</summary>
+<summary><strong>What delimiters are supported?</strong></summary>
 
-Comma, tab, semicolon, pipe, and any single-character custom delimiter. Auto-detect tries to guess from the first line.
+Comma, tab, semicolon, pipe, whitespace, and any single character of your own. Auto-detect works out the usual ones from your data.
 
 </details>
 
 <details>
-<summary>**Privacy?**</summary>
+<summary><strong>Privacy?</strong></summary>
 
 All parsing in the browser. CSV never uploaded.
 
@@ -104,17 +104,17 @@ All parsing in the browser. CSV never uploaded.
 
 ## Tips
 
-- For very large CSVs (&gt;100k rows), use a CLI tool (csvkit, miller). Browser-based extraction works but renders all rows in memory.
-- Always trim — exported CSVs often have trailing spaces in cells.
-- Use "drop blanks" to remove empty cells from the output list — common when a column is sparsely filled.
-- When the header name has special characters (spaces, unicode), match case-insensitive plus use exact-match toggle.
+- The result box shows the first 500 rows; Copy and Download include every row. For files with hundreds of thousands of rows, a command-line tool such as csvkit or Miller is a better fit.
+- If the export has stray spaces, turn on "Trim whitespace from cells". It is off by default.
+- Empty cells stay as empty lines, so the list keeps the same order and length as your rows.
+- Names typed under "Select columns by text" match in any case, so EMAIL finds email. If a name contains a comma, click the column instead.
 
 ## Try it now
 
-Open Column Extractor at **[https://ztools.zaions.com/column-extractor](https://ztools.zaions.com/column-extractor)** to use the tool.
+Open Column Extractor at <strong>[https://ztools.zaions.com/column-extractor](https://ztools.zaions.com/column-extractor)</strong> to use the tool.
 
 [Open the tool ↗](https://ztools.zaions.com/column-extractor)
 
 ---
 
-*Last updated: 2026-05-06 · Author: The ZTools team · [Edit this page on GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/docs/tools/data/column-extractor.mdx)*
+<small>Last updated: 2026-12-27 · Author: The ZTools team · [Edit this page on GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/docs/tools/data/column-extractor.mdx)</small>

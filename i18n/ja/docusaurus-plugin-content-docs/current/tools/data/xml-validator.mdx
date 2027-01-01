@@ -1,0 +1,126 @@
+---
+id: xml-validator
+title: "XML の検証 — 整形式かどうかと構文エラーの確認（無料）"
+description: "XML が整形式かどうかを確認します：一致しないタグ、エスケープされていない文字、引用符のない属性。最初のエラーを、その行と列とともに表示します。"
+sidebar_label: "XML の検証"
+keywords:
+  - "xml validator"
+  - "check xml syntax"
+  - "validate xml online"
+  - "xml well-formed checker"
+  - "xml syntax error"
+  - "free xml validator"
+last_update:
+  date: 2026-12-26
+  author: "ZTools チーム"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# XML の検証
+
+XML の検証ツールは、文書が XML の整形式の規則（すべてのタグが閉じている、属性が引用符で囲まれている、名前が正しい、特殊文字がエスケープされている）に従っているかを確かめ、後のパーサーにファイルを拒否される前に間違いを直せるようにします。ZTools の「XML の検証」は、すべてブラウザー内で動き、ブラウザー自身の XML パーサーを使います。入力に合わせて有効か無効かを示し、最初のエラーの行と列を表示し、正しい文書では要素の数、属性の数、深さを数えます。
+
+<ToolCTA href="https://ztools.zaions.com/xml-formatter" toolName="XML の検証" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"XML の「整形式」とは、どういう意味ですか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"整形式の XML 文書は、構造の規則を満たしています。ルート要素が 1 つだけで、すべてのタグが閉じて正しく入れ子になり、属性は必ず引用符で囲まれ、特殊文字はエスケープされ、使える文字だけでできています。整形式は最低限の条件で、スキーマの検証（DTD/XSD）は、さらに厳しい追加の確認です。\"}},{\"@type\":\"Question\",\"name\":\"整形式と妥当は、どう違いますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"「整形式」は、XML の構文に従っていることです。「妥当」は、それに加えて、必須の要素、属性、型を定めた特定のスキーマ（DTD か XSD）にも合っていることです。整形式の文書でも、スキーマに照らすと妥当でないことがあります。\"}},{\"@type\":\"Question\",\"name\":\"XML で最もよくあるエラーは何ですか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"1) エスケープされていないアンパサンド（& は &amp; と書く）。2) 一致しない閉じタグ。3) ルート要素がない（XML にはちょうど 1 つ必要）。4) 引用符のない属性。5) 要素名に使えない文字（文字か _ で始まり、スペースは不可）。\"}},{\"@type\":\"Question\",\"name\":\"XML Schema（XSD）の検証に対応していますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"この軽いツールでは対応していません。XSD の検証にはスキーマのファイルが必要で、処理も重くなります。本格的な XSD の検証には、xmllint のようなサーバー側の検証ツールか、専用の XML エディターを使ってください。\"}},{\"@type\":\"Question\",\"name\":\"エラーを自動で直してくれますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"いいえ。何がどこで間違っているかを示すので、入力欄で自分で直してください。編集するたびに、確認が自動でやり直されます。\"}}]}"}</script>
+</head>
+
+## 使いどころ
+
+### 厳しい API に XML を送る前の確認
+
+銀行、行政、EDI のシステムの多くは、形式の正しくない XML をはじめから受け付けません。先にここで確かめましょう。エスケープを 1 つ間違えただけで、最初から出し直しになることがあります。
+
+### 「premature end of file」というパーサーのエラーを調べる
+
+パーサーが文書の途中で止まる。読み取りに失敗した行と列が表示されるので、足りない閉じタグや余計な文字にたどり着けます。
+
+### 手で書いた設定ファイルを確かめる
+
+Spring、Maven、昔ながらの XML の設定は、打ち間違えやすいものです。わかりにくい実行時エラーに時間を取られる前に、うっかりした間違いを見つけられます。
+
+### 手で編集した XML データを見直す
+
+チームで XML のデータファイルを手で編集しているなら、承認する前に、変更したファイルをここに貼り付けましょう。壊れたタグが、マージの後ではなくレビューの段階で見つかります。
+
+## 仕組み
+
+1. <strong>XML を貼り付ける</strong>：入力や貼り付けに合わせて確認するので、押すボタンはありません。「サンプルを読み込む」で、比べるための正しい文書が入ります。
+2. <strong>ブラウザーの XML パーサーが読み取る</strong>：確かめるのは整形式かどうかだけです。DOCTYPE があっても構いませんが、文書をその DTD に照らした確認はしません。
+3. <strong>文書全体を調べる</strong>：開始タグと終了タグ、属性の構文、使える文字、文字のエスケープ、処理命令、コメント、CDATA セクションのすべてが、XML の規則に従っている必要があります。
+4. <strong>判定を読む</strong>：正しい文書では「整形式の XML」と、要素の数、属性の数、深さが表示されます。正しくない文書では、理由が行と列とともに表示されます。
+5. <strong>直して、もう一度見る</strong>：パーサーは最初のエラーで止まるので、それを直すと次が現れます。バッジが「有効」になるまで続けてください。必要なら、整えた文書をコピーまたはダウンロードできます。
+
+## 例
+
+<p><strong>入力：</strong> <bdi lang="en" dir="ltr" translate="no">{"<root><a></b></root>"}</bdi></p>
+
+<p><strong>出力：</strong> <bdi lang="en" dir="ltr" translate="no">{"Invalid, line 1: the closing tag </b> does not match the open <a>."}</bdi></p>
+
+---
+
+<p><strong>入力：</strong> <bdi lang="en" dir="ltr" translate="no">{"<r attr=\"value with \" inside\">x</r>"}</bdi></p>
+
+<p><strong>出力：</strong> <bdi lang="en" dir="ltr" translate="no">{"Invalid, line 1: the second quote ends the value, so the word after it cannot be read as an attribute. Use &quot; or put single quotes around the value."}</bdi></p>
+
+---
+
+<p><strong>入力：</strong> <bdi lang="en" dir="ltr" translate="no">{"<note>Tom & Jerry</note>"}</bdi></p>
+
+<p><strong>出力：</strong> <bdi lang="en" dir="ltr" translate="no">{"Invalid, line 1: a bare & starts an entity name. Write &amp; instead."}</bdi></p>
+
+## よくある質問
+
+<details>
+<summary><strong>XML の「整形式」とは、どういう意味ですか？</strong></summary>
+
+整形式の XML 文書は、構造の規則を満たしています。ルート要素が 1 つだけで、すべてのタグが閉じて正しく入れ子になり、属性は必ず引用符で囲まれ、特殊文字はエスケープされ、使える文字だけでできています。整形式は最低限の条件で、スキーマの検証（DTD/XSD）は、さらに厳しい追加の確認です。
+
+</details>
+
+<details>
+<summary><strong>整形式と妥当は、どう違いますか？</strong></summary>
+
+「整形式」は、XML の構文に従っていることです。「妥当」は、それに加えて、必須の要素、属性、型を定めた特定のスキーマ（DTD か XSD）にも合っていることです。整形式の文書でも、スキーマに照らすと妥当でないことがあります。
+
+</details>
+
+<details>
+<summary><strong>XML で最もよくあるエラーは何ですか？</strong></summary>
+
+1) エスケープされていないアンパサンド（& は &amp; と書く）。2) 一致しない閉じタグ。3) ルート要素がない（XML にはちょうど 1 つ必要）。4) 引用符のない属性。5) 要素名に使えない文字（文字か _ で始まり、スペースは不可）。
+
+</details>
+
+<details>
+<summary><strong>XML Schema（XSD）の検証に対応していますか？</strong></summary>
+
+この軽いツールでは対応していません。XSD の検証にはスキーマのファイルが必要で、処理も重くなります。本格的な XSD の検証には、xmllint のようなサーバー側の検証ツールか、専用の XML エディターを使ってください。
+
+</details>
+
+<details>
+<summary><strong>エラーを自動で直してくれますか？</strong></summary>
+
+いいえ。何がどこで間違っているかを示すので、入力欄で自分で直してください。編集するたびに、確認が自動でやり直されます。
+
+</details>
+
+## ヒント
+
+- 外部の API に送る前に検証しましょう。ファイルを拒否されるほうが、ここに貼り付けるより時間がかかります。
+- 利用者が書いた内容を含む XML では、& &lt; &gt; " を自動でエスケープする処理を用意しましょう。手作業のエスケープは間違いのもとです。
+- 問題のなさそうな行がエラーになったら、その上の行を確かめましょう。前のほうで閉じ忘れたタグは、次の閉じタグで初めて見つかることがよくあります。
+- スキーマの検証では、DTD より XSD を選びましょう。XSD は表現力が高く、現在の標準です。
+
+## 今すぐ試す
+
+<strong>[https://ztools.zaions.com/ja/xml-formatter](https://ztools.zaions.com/ja/xml-formatter)</strong>でXML の検証を開いて使います。
+
+[ツールを開く ↗](https://ztools.zaions.com/ja/xml-formatter)
+
+---
+
+<small>最終更新：2026-12-26 · 執筆：ZTools チーム · [このページを GitHub で編集](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/ja/docusaurus-plugin-content-docs/current/tools/data/xml-validator.mdx)</small>

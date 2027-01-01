@@ -1,0 +1,135 @@
+---
+id: url-validator
+title: "URL 検証ツール — 構文を確かめ、各部分を見る"
+description: "URL が正しく書かれているかを確かめ、スキーム、ホスト、ポート、パス、クエリに分けます。一度に最大 500 件を貼り付けられます。リンクは開きません。"
+sidebar_label: "URL 検証ツール"
+keywords:
+  - "url validator"
+  - "link validator"
+  - "url parser"
+  - "url syntax check"
+  - "bulk url validator"
+  - "query string parser"
+  - "free url checker"
+last_update:
+  date: 2026-12-26
+  author: "ZTools チーム"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# URL 検証ツール
+
+URL 検証ツールは、文字列が構文として正しい URL か（WHATWG URL の仕様に従い、スキーム、ホスト、ポート、パス、クエリ、フラグメントが正しいか）を確かめ、それぞれの部分を示すツールです。ZTools の URL 検証ツールは、1 つの URL の詳しい内訳を見ることも、最大 500 件のリストを調べることもできます。http、https、ftp、mailto、tel などのスキームに対応し、無効なら理由を示します。スキームを必須にする、http と https だけに限る、正しいドメインの末尾を求める、といった設定もできます。読むのは文字だけでアドレスは決して開かないので、ページがまだあるかどうかはわかりません。
+
+<ToolCTA href="https://ztools.zaions.com/url-validator" toolName="URL 検証ツール" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"リンク切れかどうかわかりますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"いいえ。URL を開かないので、完璧に書かれたリンクでも、ページがないことがあります。確実に知るには、タブで開いてください。\"}},{\"@type\":\"Question\",\"name\":\"変なアドレスが有効になるのはなぜですか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"URL の標準がゆるやかだからです。foo:bar も http://localhost も有効な URL です。普通のウェブアドレスだけにしたいなら、「http / https のみ」と「TLD を必須にする」をオンにしてください。\"}},{\"@type\":\"Question\",\"name\":\"HTTPS の証明書の問題はわかりますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"サイトに接続しないので、確かめません。「安全（HTTPS）」は、アドレスが https で始まるという意味だけです。\"}},{\"@type\":\"Question\",\"name\":\"記事を丸ごと貼り付けられますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"いいえ。1 行を 1 つの URL として扱います。先にリンクを取り出し、1 行に 1 つずつ貼り付けてください。\"}},{\"@type\":\"Question\",\"name\":\"国際化ドメイン名に対応していますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"はい。münchen.de は、ブラウザーが使う形の xn--mnchen-3ya.de として読み、そのことを注記します。\"}},{\"@type\":\"Question\",\"name\":\"データはアップロードされますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"いいえ。検査はブラウザー内で行われ、ZTools にも、リストにあるサイトにも、何も伝わりません。\"}}]}"}</script>
+</head>
+
+## 使いどころ
+
+### CMS のコンテンツの点検
+
+編集者は何百ものリンクを貼り付けます。「http / https のみ」と「TLD を必須にする」をオンにしてリストを調べれば、"htttp://" や .com の抜けに、読者より先に気づけます。
+
+### CSV や表計算ファイルの整理
+
+表計算ファイルの「リンク」の列が乱れているとき。貼り付けて、無効なものの理由を読み、「有効なものをコピー」で、正しいものを正規化した形で取り出しましょう。
+
+### 長いリンクを分解する
+
+パラメーターが 10 個もあるキャンペーンのリンクは読みにくいものです。内訳には、パラメーターと値がデコードされた形で 1 つずつ並びます。
+
+### フォームの入力の検証
+
+ホームページのアドレスを入力するフォームを作るなら、変わった入力をここで試し、ブラウザーがどう読むかを確かめましょう。
+
+## 仕組み
+
+1. <strong>URL を貼り付ける</strong>：「1 つの URL」か、1 行に 1 つずつ最大 500 件の「一括」を選びます。スキームがなければ https:// とみなし、そのことを注記します。
+2. <strong>判定を読む</strong>：URL を読むのは、ブラウザー自身のパーサーです。有効か無効かと理由、http:// を使っていることや、リンクの中にパスワードがあることなどの注記が表示されます。
+3. <strong>各部分を見る</strong>：「1 つの URL」では、正規化した URL、スキーム、ユーザー名、パスワード、ホスト、ポート、パス、クエリ、フラグメント、オリジン、そしてクエリパラメーターの一覧が表示されます。
+4. <strong>ルールを厳しくする（任意）</strong>：「詳細設定」で、プロトコルを必須にする、http と https だけを許可する、TLD を必須にする、localhost と IP アドレスを拒否する、を選べます。
+5. <strong>コピーまたはダウンロードする</strong>：1 つの URL なら内訳をコピーします。リストなら、有効なものをコピーするか、1 件 1 行の .txt のレポートをダウンロードします。
+
+## 例
+
+<p><strong>入力：</strong> <bdi lang="en" dir="ltr" translate="no">{"https://example.com/path?q=1#top"}</bdi></p>
+
+<p><strong>出力：</strong> <bdi lang="en" dir="ltr" translate="no">{"Valid: https, example.com, port 443 (default), path /path, query q=1, fragment #top"}</bdi></p>
+
+---
+
+<p><strong>入力：</strong> <bdi lang="en" dir="ltr" translate="no">{"htttp://broken-typo.com, with \"http / https only\" on"}</bdi></p>
+
+<p><strong>出力：</strong> <bdi lang="en" dir="ltr" translate="no">{"Invalid: scheme \"htttp\" is not allowed, only http and https are"}</bdi></p>
+
+---
+
+<p><strong>入力：</strong> <bdi lang="en" dir="ltr" translate="no">{"münchen.de/straße"}</bdi></p>
+
+<p><strong>出力：</strong> <bdi lang="en" dir="ltr" translate="no">{"Valid, https:// assumed: https://xn--mnchen-3ya.de/stra%C3%9Fe"}</bdi></p>
+
+## よくある質問
+
+<details>
+<summary><strong>リンク切れかどうかわかりますか？</strong></summary>
+
+いいえ。URL を開かないので、完璧に書かれたリンクでも、ページがないことがあります。確実に知るには、タブで開いてください。
+
+</details>
+
+<details>
+<summary><strong>変なアドレスが有効になるのはなぜですか？</strong></summary>
+
+URL の標準がゆるやかだからです。foo:bar も http://localhost も有効な URL です。普通のウェブアドレスだけにしたいなら、「http / https のみ」と「TLD を必須にする」をオンにしてください。
+
+</details>
+
+<details>
+<summary><strong>HTTPS の証明書の問題はわかりますか？</strong></summary>
+
+サイトに接続しないので、確かめません。「安全（HTTPS）」は、アドレスが https で始まるという意味だけです。
+
+</details>
+
+<details>
+<summary><strong>記事を丸ごと貼り付けられますか？</strong></summary>
+
+いいえ。1 行を 1 つの URL として扱います。先にリンクを取り出し、1 行に 1 つずつ貼り付けてください。
+
+</details>
+
+<details>
+<summary><strong>国際化ドメイン名に対応していますか？</strong></summary>
+
+はい。münchen.de は、ブラウザーが使う形の xn--mnchen-3ya.de として読み、そのことを注記します。
+
+</details>
+
+<details>
+<summary><strong>データはアップロードされますか？</strong></summary>
+
+いいえ。検査はブラウザー内で行われ、ZTools にも、リストにあるサイトにも、何も伝わりません。
+
+</details>
+
+## ヒント
+
+- 有効な URL が、つながる URL とは限りません。コンテンツの点検では、リンクも開いてみましょう。
+- CMS への取り込みでは、無効なものをレポートの理由とともに編集者に戻しましょう。ほとんどは小さな書き間違いです。
+- 注記を見ましょう。ユーザー名とパスワードが入った URL は、決して共有してはいけません。
+- リンクを人に渡す前に、パラメーターの一覧で utm_source などの追跡タグを確かめましょう。
+- 記録には正規化した URL を使いましょう。同じアドレスが、違う書き方で二重に保存されずに済みます。
+
+## 今すぐ試す
+
+<strong>[https://ztools.zaions.com/ja/url-validator](https://ztools.zaions.com/ja/url-validator)</strong>でURL 検証ツールを開いて使います。
+
+[ツールを開く ↗](https://ztools.zaions.com/ja/url-validator)
+
+---
+
+<small>最終更新：2026-12-26 · 執筆：ZTools チーム · [このページを GitHub で編集](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/ja/docusaurus-plugin-content-docs/current/tools/utility/url-validator.mdx)</small>

@@ -1,0 +1,135 @@
+---
+id: quoted-printable-encoder
+title: "Quoted-Printable エンコーダー — メールに安全な MIME のエンコード／デコード"
+description: "Quoted-Printable（RFC 2045）のエンコードとデコード。メールの生のソースを、アクセント付きの文字を戻し、ソフト改行を取り除いて読めます。常に UTF-8 です。"
+sidebar_label: "Quoted-Printable エンコーダー"
+keywords:
+  - "quoted printable encoder"
+  - "qp encoder"
+  - "qp decoder"
+  - "mime encoding"
+  - "rfc 2045"
+  - "email encoding"
+  - "free quoted printable tool"
+last_update:
+  date: 2026-12-26
+  author: "ZTools チーム"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# Quoted-Printable エンコーダー
+
+Quoted-Printable（QP）は、8 ビットのデータを、印字できる ASCII だけで表す MIME のエンコード（RFC 2045）です。途中の中継で 8 ビットの内容を今も確実に扱えないことがあるメールのしくみで必要とされます。印字できないバイトや特別なバイトを `=NN`（NN はバイトの 16 進数の値）に置き換え、長い行を折り返します。ZTools の Quoted-Printable エンコーダーは、エンコードとデコードの両方ができ、ソフト改行の規則（1 行 76 文字以内、続く行の印は `=`）に対応し、UTF-8 の複数バイトの文字も正しく保ちます。メールの生のソースを調べるとき、安全なメール本文を作るときに使うツールです。
+
+<ToolCTA href="https://ztools.zaions.com/tools/quoted-printable-encoder" toolName="Quoted-Printable エンコーダー" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"QP は Base64 とどう違いますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Base64 は、どんなバイナリでも安全に扱えますが、サイズが 33% 増え、人には読みにくくなります。QP は、ほとんどが ASCII で、ところどころにそれ以外の文字があるテキストに向いています（増えるのは特別なバイトだけです）。内容のほとんどは、そのまま読めます。\"}},{\"@type\":\"Question\",\"name\":\"「ソフト改行」とは何ですか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"=\\\\r\\\\n（CRLF の場合）か =\\\\n（LF）で終わる行です。デコードすると取り除かれ、1 本の長い行になります。内容を壊さずに、1 行 76 文字の規則を守るために使います。\"}},{\"@type\":\"Question\",\"name\":\"\\\"=\\\" は \\\"=3D\\\" にエンコードすべきですか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"はい、必ずそうします。このツールが自動で行います。\"}},{\"@type\":\"Question\",\"name\":\"空白はどうなりますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"行末のスペースとタブは、必ずエンコードします（=20 / =09）。メールの中継サーバーが、行末の空白を取り除くことがあるからです。このツールは、すべての行でそうします。\"}},{\"@type\":\"Question\",\"name\":\"UTF-8 は保たれますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"はい。UTF-8 の複数バイトの文字は、1 バイトずつエンコードします（例：é = 0xC3 0xA9 → =C3=A9）。\"}},{\"@type\":\"Question\",\"name\":\"メールをデコードするとエラーになるのはなぜですか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"= のあとに 2 桁の 16 進数でも改行でもないものがあるか（メッセージに位置が出ます）、バイトが UTF-8 ではないかのどちらかです。文字コードが ISO-8859-1 の古いメールでは、é が =E9 と書かれていて、これだけでは有効な UTF-8 になりません。\"}}]}"}</script>
+</head>
+
+## 使いどころ
+
+### メールの生のソースを読む
+
+メールソフトで「Content-Transfer-Encoding: quoted-printable」とあり、本文のあちこちに =E2=82=AC があるとき。デコードすれば、元の Unicode のメッセージが読めます。
+
+### プログラムでメールを作る
+
+自作のメール送信スクリプトでは、ASCII 以外の内容を QP にする必要があります。MIME メッセージを組み立てる前に、本文をエンコードしましょう。
+
+### メールの文字化けの調査
+
+届いたメールで、アクセント付きの文字が化けているとき。生のテキストをここでデコードしましょう。正しく読めれば、エンコードは問題なく、宣言された文字コードが間違っています。UTF-8 のエラーが出れば、メールは別の文字コードで送られています。
+
+### メールのフォレンジック調査
+
+調査では、生の `.eml` ファイルを読みます。QP をデコードすれば、人が読める内容になります。
+
+## 仕組み
+
+1. <strong>モードを選ぶ</strong>：エンコード（元のテキスト → QP）か、デコード（QP → 元のテキスト）です。
+2. <strong>内容を貼り付ける</strong>：エンコードなら普通のテキスト、デコードならメールの Quoted-Printable の本文です。文字コードは常に UTF-8 です。
+3. <strong>結果を読む</strong>：エンコードでは、33〜60 と 62〜126 のバイトと、行の途中のスペースはそのまま、それ以外は `=NN` になります。76 文字で、`=` のソフト改行で折り返します。デコードはその逆で、ソフト改行で分かれた行をつなぎます。
+4. <strong>折り返しを変える</strong>：「詳細設定」で、1 行を 76、72、64 文字にするか、折り返しをなしにでき、すべてのスペースとタブをエンコードするスイッチもあります。
+5. <strong>コピーまたはダウンロードする</strong>：結果をコピーするか、.txt ファイルで保存します。入れ替えの矢印を押すと入力に戻るので、確かめられます。
+
+## 例
+
+<p><strong>入力：</strong> <bdi lang="en" dir="ltr" translate="no">{"Hello, world! → encode"}</bdi></p>
+
+<p><strong>出力：</strong> <bdi lang="en" dir="ltr" translate="no">{"Hello, world! (no special chars; passes through)"}</bdi></p>
+
+---
+
+<p><strong>入力：</strong> <bdi lang="en" dir="ltr" translate="no">{"café → encode (UTF-8)"}</bdi></p>
+
+<p><strong>出力：</strong> <bdi lang="en" dir="ltr" translate="no">{"caf=C3=A9"}</bdi></p>
+
+---
+
+<p><strong>入力：</strong> <bdi lang="en" dir="ltr" translate="no">{"caf=C3=A9 → decode"}</bdi></p>
+
+<p><strong>出力：</strong> <bdi lang="en" dir="ltr" translate="no">{"café"}</bdi></p>
+
+## よくある質問
+
+<details>
+<summary><strong>QP は Base64 とどう違いますか？</strong></summary>
+
+Base64 は、どんなバイナリでも安全に扱えますが、サイズが 33% 増え、人には読みにくくなります。QP は、ほとんどが ASCII で、ところどころにそれ以外の文字があるテキストに向いています（増えるのは特別なバイトだけです）。内容のほとんどは、そのまま読めます。
+
+</details>
+
+<details>
+<summary><strong>「ソフト改行」とは何ですか？</strong></summary>
+
+`=\\r\\n`（CRLF の場合）か `=\\n`（LF）で終わる行です。デコードすると取り除かれ、1 本の長い行になります。内容を壊さずに、1 行 76 文字の規則を守るために使います。
+
+</details>
+
+<details>
+<summary><strong>"=" は "=3D" にエンコードすべきですか？</strong></summary>
+
+はい、必ずそうします。このツールが自動で行います。
+
+</details>
+
+<details>
+<summary><strong>空白はどうなりますか？</strong></summary>
+
+行末のスペースとタブは、必ずエンコードします（=20 / =09）。メールの中継サーバーが、行末の空白を取り除くことがあるからです。このツールは、すべての行でそうします。
+
+</details>
+
+<details>
+<summary><strong>UTF-8 は保たれますか？</strong></summary>
+
+はい。UTF-8 の複数バイトの文字は、1 バイトずつエンコードします（例：`é` = 0xC3 0xA9 → `=C3=A9`）。
+
+</details>
+
+<details>
+<summary><strong>メールをデコードするとエラーになるのはなぜですか？</strong></summary>
+
+= のあとに 2 桁の 16 進数でも改行でもないものがあるか（メッセージに位置が出ます）、バイトが UTF-8 ではないかのどちらかです。文字コードが ISO-8859-1 の古いメールでは、é が =E9 と書かれていて、これだけでは有効な UTF-8 になりません。
+
+</details>
+
+## ヒント
+
+- プログラムでメールを作るときは、QP を手でエンコードせず、お使いの言語の MIME ライブラリを使いましょう。
+- メールの文字化けを調べるときは、先に QP をデコードし、そのあとで文字コードを確かめましょう。順番が大切です。
+- 生のソースは、改行をそのまま残してコピーしましょう。Windows、Unix、古い Mac の改行と、ソフト改行のあとのスペースは、どれも受け付けます。
+- エンコードしたあとは元に戻して、何も失われていないことを確かめましょう。
+- どんな内容かわからないバイナリには、Base64 を選びましょう。Quoted-Printable は、ほとんどが普通の英字のテキストに向いています。
+
+## 今すぐ試す
+
+<strong>[https://ztools.zaions.com/ja/tools/quoted-printable-encoder](https://ztools.zaions.com/ja/tools/quoted-printable-encoder)</strong>でQuoted-Printable エンコーダーを開いて使います。
+
+[ツールを開く ↗](https://ztools.zaions.com/ja/tools/quoted-printable-encoder)
+
+---
+
+<small>最終更新：2026-12-26 · 執筆：ZTools チーム · [このページを GitHub で編集](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/ja/docusaurus-plugin-content-docs/current/tools/encoding/quoted-printable-encoder.mdx)</small>

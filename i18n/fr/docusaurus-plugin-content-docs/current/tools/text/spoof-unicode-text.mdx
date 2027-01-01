@@ -1,0 +1,133 @@
+---
+id: spoof-unicode-text
+title: "Imiter un texte en Unicode : des lettres sosies"
+description: "Remplacez les lettres latines par des sosies Unicode, surtout cyrilliques, et voyez chaque point de code. Pour étudier et montrer les attaques homoglyphes."
+sidebar_label: "Imiter un texte en Unicode"
+keywords:
+  - "unicode spoof"
+  - "homoglyph generator"
+  - "lookalike text"
+  - "idn homograph"
+  - "confusable text"
+  - "unicode confusables"
+last_update:
+  date: 2026-12-27
+  author: "L’équipe ZTools"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# Imiter un texte en Unicode
+
+L’imitation Unicode, ou « substitution par homoglyphes », remplace des lettres latines par des caractères presque identiques d’autres écritures : le « а » cyrillique (U+0430) pour le « a » latin (U+0061), le « о » cyrillique (U+043E) pour le « o » latin (U+006F), le « Υ » grec (U+03A5) pour le « Y » latin (U+0059). À l’œil, rien ne change ; pour un programme, c’est une autre chaîne. Chercheurs en sécurité et formateurs s’en servent pour montrer les attaques homographes sur les IDN (noms de domaine internationalisés), le risque d’hameçonnage et la détection des caractères trompeurs dans un logiciel. L’outil de ZTools sert à la recherche, à la sensibilisation et aux tests, pas à tromper avec malveillance. Ne l’utilisez pas pour tromper de vrais utilisateurs.
+
+<ToolCTA href="https://ztools.zaions.com/spoof-unicode-text" toolName="Imiter un texte en Unicode" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"Est-ce légal ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"L’outil lui-même est légal. Se servir du résultat pour tromper des utilisateurs (hameçonnage, fraude) est illégal dans la plupart des pays (CFAA, lois sur la fraude informatique). Réservez-le à la formation, à la recherche, aux tests de sécurité et à la sensibilisation.\"}},{\"@type\":\"Question\",\"name\":\"Pourquoi le « а » cyrillique ressemble-t-il tant au « a » latin ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Les deux écritures descendent du grec, et les créateurs de polices dessinent ces lettres de la même façon. L’Unicode les code quand même séparément, car elles appartiennent à deux alphabets ; un logiciel y voit donc deux lettres différentes.\"}},{\"@type\":\"Question\",\"name\":\"Comment détecter ces attaques dans mon application ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Utilisez les données « confusables » de la norme Unicode UTS #39 et signalez les noms qui mélangent des écritures. Pour les domaines, comparez la forme Punycode. Des bibliothèques comme confusable_homoglyphs pour Python en couvrent une partie.\"}},{\"@type\":\"Question\",\"name\":\"Mon navigateur m’avertira-t-il d’une URL homoglyphe ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Souvent. Chrome, Firefox et Safari montrent beaucoup de domaines à écritures mêlées en Punycode (« xn--... »), et Chrome vérifie aussi les noms faits uniquement de sosies cyrilliques. Les règles changent d’un navigateur à l’autre et ne couvrent pas tout ; vérifiez l’adresse vous-même.\"}},{\"@type\":\"Question\",\"name\":\"Pourquoi pas d’emojis en remplacement ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Un emoji n’est pas une lettre, c’est un pictogramme. L’outil ne remplace que les lettres et les chiffres.\"}},{\"@type\":\"Question\",\"name\":\"Cela marche-t-il sur un téléphone ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Oui, dans le navigateur du téléphone. Le texte imité est de l’Unicode normal, à copier dans d’autres applications ; la police utilisée là-bas décide de la ressemblance.\"}}]}"}</script>
+</head>
+
+## Cas d’utilisation
+
+### Formations et démonstrations de sécurité
+
+Montrez à vos collègues pourquoi « раураl.com » (« р », « а » et « у » cyrilliques) n’est pas « paypal.com ». Les campagnes d’hameçonnage trompent avec ces chaînes sosies ; une démonstration marque plus qu’une diapositive.
+
+### Recherche contre l’hameçonnage
+
+Produisez des chaînes de test pour valider vos règles de détection d’homoglyphes dans les filtres d’URL, les passerelles d’e-mail et les outils de protection de marque.
+
+### Tests d’usurpation de noms d’utilisateur
+
+Certains services normalisent les sosies, d’autres non. Vérifiez si votre plateforme accepte des variantes homoglyphes des noms d’administrateurs ou d’employés, et corrigez si c’est le cas.
+
+### Bug bounty et tests d’intrusion
+
+Tests d’intrusion autorisés seulement : vérifiez si une application compare les identités octet par octet ou après normalisation, et copiez les points de code de la liste dans votre rapport.
+
+## Comment ça marche
+
+1. <strong>Tapez ou collez le texte</strong> : Charger un exemple et quatre modèles (un domaine, un e-mail, une URL de connexion et des chiffres) sont là si vous voulez juste essayer.
+2. <strong>Choisissez un style</strong> : Homoglyphe échange les lettres contre des sosies cyrilliques ou grecs. Pleine largeur (ａｂｃ) et Cerclé (ⓐⓑⓒ) sont décoratifs et se repèrent facilement.
+3. <strong>Réglez l’intensité</strong> : À 100%, chaque lettre qui a un sosie est remplacée. Baissez l’intensité dans les paramètres avancés pour n’en remplacer qu’une part au hasard, et pressez Nouveau tirage pour une autre part.
+4. <strong>Examinez les correspondances</strong> : Le texte d’origine et le texte imité sont côte à côte. Dessous, chaque lettre est listée avec son sosie et les deux points de code, par exemple U+0061 → U+0430. Copiez ou téléchargez le résultat.
+
+## Exemples
+
+<p><strong>Saisie :</strong> <bdi lang="en" dir="ltr" translate="no">{"\"paypal\" — Homoglyph, 100%"}</bdi></p>
+
+<p><strong>Résultat :</strong> <bdi lang="en" dir="ltr" translate="no">{"\"раураӏ\" — six Cyrillic letters: р, а, у, р, а and ӏ."}</bdi></p>
+
+---
+
+<p><strong>Saisie :</strong> <bdi lang="en" dir="ltr" translate="no">{"\"admin\" — Homoglyph, 100%"}</bdi></p>
+
+<p><strong>Résultat :</strong> <bdi lang="en" dir="ltr" translate="no">{"\"аdmіn\" — \"a\" and \"i\" are now Cyrillic; d, m and n are unchanged."}</bdi></p>
+
+---
+
+<p><strong>Saisie :</strong> <bdi lang="en" dir="ltr" translate="no">{"\"google.com\" — domain-spoofing demo"}</bdi></p>
+
+<p><strong>Résultat :</strong> <bdi lang="en" dir="ltr" translate="no">{"\"ɡооɡӏе.соm\" — 8 characters replaced. The \"ɡ\" is U+0261, a phonetic letter, and can look slightly different from g in some fonts."}</bdi></p>
+
+## Questions fréquentes
+
+<details>
+<summary><strong>Est-ce légal ?</strong></summary>
+
+L’outil lui-même est légal. Se servir du résultat pour tromper des utilisateurs (hameçonnage, fraude) est illégal dans la plupart des pays (CFAA, lois sur la fraude informatique). Réservez-le à la formation, à la recherche, aux tests de sécurité et à la sensibilisation.
+
+</details>
+
+<details>
+<summary><strong>Pourquoi le « а » cyrillique ressemble-t-il tant au « a » latin ?</strong></summary>
+
+Les deux écritures descendent du grec, et les créateurs de polices dessinent ces lettres de la même façon. L’Unicode les code quand même séparément, car elles appartiennent à deux alphabets ; un logiciel y voit donc deux lettres différentes.
+
+</details>
+
+<details>
+<summary><strong>Comment détecter ces attaques dans mon application ?</strong></summary>
+
+Utilisez les données « confusables » de la norme Unicode UTS #39 et signalez les noms qui mélangent des écritures. Pour les domaines, comparez la forme Punycode. Des bibliothèques comme confusable_homoglyphs pour Python en couvrent une partie.
+
+</details>
+
+<details>
+<summary><strong>Mon navigateur m’avertira-t-il d’une URL homoglyphe ?</strong></summary>
+
+Souvent. Chrome, Firefox et Safari montrent beaucoup de domaines à écritures mêlées en Punycode (« xn--... »), et Chrome vérifie aussi les noms faits uniquement de sosies cyrilliques. Les règles changent d’un navigateur à l’autre et ne couvrent pas tout ; vérifiez l’adresse vous-même.
+
+</details>
+
+<details>
+<summary><strong>Pourquoi pas d’emojis en remplacement ?</strong></summary>
+
+Un emoji n’est pas une lettre, c’est un pictogramme. L’outil ne remplace que les lettres et les chiffres.
+
+</details>
+
+<details>
+<summary><strong>Cela marche-t-il sur un téléphone ?</strong></summary>
+
+Oui, dans le navigateur du téléphone. Le texte imité est de l’Unicode normal, à copier dans d’autres applications ; la police utilisée là-bas décide de la ressemblance.
+
+</details>
+
+## Astuces
+
+- Prévenez toujours quand vous partagez une chaîne imitée ; ne vous en servez jamais pour tromper.
+- En démonstration, montrez le texte à côté de sa liste de correspondances ; voir U+0061 devenir U+0430 frappe plus que l’avertissement.
+- Si votre application accepte des noms d’utilisateur, normalisez en NFKC et détectez le mélange d’écritures à l’inscription.
+- Protection de marque : surveillez les dépôts d’IDN proches de votre marque avec un outil comme DNStwist ; le squattage par homoglyphes est courant.
+- Dans le style Homoglyphe, les chiffres restent tels quels : aucune autre écriture n’a de chiffres d’aspect identique.
+
+## Essayer maintenant
+
+Ouvrez Imiter un texte en Unicode sur <strong>[https://ztools.zaions.com/fr/spoof-unicode-text](https://ztools.zaions.com/fr/spoof-unicode-text)</strong> pour utiliser l’outil.
+
+[Ouvrir l’outil ↗](https://ztools.zaions.com/fr/spoof-unicode-text)
+
+---
+
+<small>Dernière mise à jour : 2026-12-27 · Auteur : L’équipe ZTools · [Modifier cette page sur GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/fr/docusaurus-plugin-content-docs/current/tools/text/spoof-unicode-text.mdx)</small>

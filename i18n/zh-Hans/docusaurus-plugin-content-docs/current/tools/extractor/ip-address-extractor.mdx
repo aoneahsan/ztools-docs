@@ -1,0 +1,134 @@
+---
+id: ip-address-extractor
+title: "IP 地址提取：从日志和文本中提取 IPv4 与 IPv6"
+description: "从日志、文本或 HTML 中提取 IPv4 和 IPv6 地址。验证八位组，去除重复。粘贴服务器日志，就能复制一份干净的访问者列表。"
+sidebar_label: "IP 地址提取"
+keywords:
+  - "ip address extractor"
+  - "extract ip from logs"
+  - "ipv4 extractor"
+  - "ipv6 extractor"
+  - "free ip parser"
+  - "log ip extractor"
+last_update:
+  date: 2026-12-27
+  author: "ZTools 团队"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# IP 地址提取
+
+IP 地址提取工具扫描文本，例如服务器日志、防火墙报告、抓包数据、支持工单，取出有效的 IPv4 地址（例如 192.168.1.1）和 IPv6 地址（例如 2001:db8:0:0:0:0:0:1），逐个按地址格式验证并去重。ZTools IP 地址提取完全在浏览器中运行，支持两种协议版本，丢掉八位组超出范围的地址，把每个地址标为公共、私有、环回等，并导出干净的列表，可用于防火墙、允许/拒绝列表、IP 归属地查询或事件响应。
+
+<ToolCTA href="https://ztools.zaions.com/ip-address-extractor" toolName="IP 地址提取" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"能处理 IPv6 的压缩写法吗？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"能。fe80::1ff:fe23:4567:890a 和 ::1 会完整读取，并按原样列出。同一个地址一次写全、一次缩写，会算作两条，统计前请留意。\"}},{\"@type\":\"Question\",\"name\":\"CIDR 网段（10.0.0.0/24）怎么处理？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"只提取地址：10.0.0.0/24 得到 10.0.0.0，不含前缀长度。\"}},{\"@type\":\"Question\",\"name\":\"为什么有些“看起来有效”的 IP 被丢掉了？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"因为八位组验证：每组必须是 0–255，所以“256.1.1.1”会被拒绝。反过来的情况也有：1.2.3.4 这样的四段版本号看起来像地址，也会列出来。\"}},{\"@type\":\"Question\",\"name\":\"可以提取 MAC 地址吗？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"不可以，格式不同。请使用正则或专门的 MAC 地址提取工具。（MAC = 00:1A:2B:3C:4D:5E 这样的十六进制形式。）\"}},{\"@type\":\"Question\",\"name\":\"输入会上传吗？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"不会，只在你的设备上处理。日志可能含有敏感信息，工具在本地处理。\"}},{\"@type\":\"Question\",\"name\":\"应该相信提取出的列表吗？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"采取行动（封禁、放行、计费）之前一定要核实。日志中可能有伪造的 IP，归属地查询比单纯提取更可靠。\"}}]}"}</script>
+</head>
+
+## 适用场景
+
+### 分析日志
+
+载入最大 15 MB 的 nginx 访问日志，工具会取出其中每个 IPv4 地址，再用于归属地查询或限流规则。
+
+### 事件响应
+
+一次收集入侵告警中的可疑 IP。封禁之前，先交给威胁情报查询。
+
+### 生成防火墙规则
+
+可信 IP 散落在一份配置文档各处。提取一次，再整理成 iptables 或 Cloudflare 的允许列表规则。
+
+### 审查流量来源
+
+应用日志中夹着 IP。提取后按数值排序，同一子网的地址会排在一起，大的来源集群就显出来了。
+
+## 工作原理
+
+1. <strong>粘贴源文本</strong>：日志、配置、JSON 数据，可以粘贴，也可以载入最大 15 MB 的文本文件。
+2. <strong>匹配 IPv4 模式</strong>：四个 0–255 的八位组，以点分隔。严格的八位组验证会丢掉“999.999.999.999”之类的垃圾。
+3. <strong>匹配 IPv6 模式</strong>：完整书写的地址（8 组十六进制数，以冒号分隔）和缩写的地址（例如 2001:db8::1 和 ::1）都能完整读取。
+4. <strong>去重和排序</strong>：精确去重。可选的数值排序会把 10.0.0.2 排在 10.0.0.10 前面。也可以只显示 IPv4、只显示 IPv6、只显示公共地址或只显示非公共地址。
+5. <strong>导出</strong>：纯列表、JSON，或包含版本、作用域（公共、私有等）和 IPv4 类别的 CSV。
+
+## 示例
+
+<p><strong>输入：</strong> <bdi lang="en" dir="ltr" translate="no">{"nginx log: \"192.168.1.1 - - [date] GET /…\""}</bdi></p>
+
+<p><strong>输出：</strong> <bdi lang="en" dir="ltr" translate="no">{"192.168.1.1"}</bdi></p>
+
+---
+
+<p><strong>输入：</strong> <bdi lang="en" dir="ltr" translate="no">{"Mixed: \"Client 10.0.0.1, server 2001:db8:0:0:0:0:0:1, fail 999.1.1.1\""}</bdi></p>
+
+<p><strong>输出：</strong> <bdi lang="en" dir="ltr" translate="no">{"10.0.0.1, 2001:db8:0:0:0:0:0:1 (the 999. address rejected by octet validation)"}</bdi></p>
+
+---
+
+<p><strong>输入：</strong> <bdi lang="en" dir="ltr" translate="no">{"10k log lines from a web server"}</bdi></p>
+
+<p><strong>输出：</strong> <bdi lang="en" dir="ltr" translate="no">{"Each address once, with badges counting IPv4, IPv6, public and non-public."}</bdi></p>
+
+## 常见问题
+
+<details>
+<summary><strong>能处理 IPv6 的压缩写法吗？</strong></summary>
+
+能。fe80::1ff:fe23:4567:890a 和 ::1 会完整读取，并按原样列出。同一个地址一次写全、一次缩写，会算作两条，统计前请留意。
+
+</details>
+
+<details>
+<summary><strong>CIDR 网段（10.0.0.0/24）怎么处理？</strong></summary>
+
+只提取地址：10.0.0.0/24 得到 10.0.0.0，不含前缀长度。
+
+</details>
+
+<details>
+<summary><strong>为什么有些“看起来有效”的 IP 被丢掉了？</strong></summary>
+
+因为八位组验证：每组必须是 0–255，所以“256.1.1.1”会被拒绝。反过来的情况也有：1.2.3.4 这样的四段版本号看起来像地址，也会列出来。
+
+</details>
+
+<details>
+<summary><strong>可以提取 MAC 地址吗？</strong></summary>
+
+不可以，格式不同。请使用正则或专门的 MAC 地址提取工具。（MAC = 00:1A:2B:3C:4D:5E 这样的十六进制形式。）
+
+</details>
+
+<details>
+<summary><strong>输入会上传吗？</strong></summary>
+
+不会，只在你的设备上处理。日志可能含有敏感信息，工具在本地处理。
+
+</details>
+
+<details>
+<summary><strong>应该相信提取出的列表吗？</strong></summary>
+
+采取行动（封禁、放行、计费）之前一定要核实。日志中可能有伪造的 IP，归属地查询比单纯提取更可靠。
+
+</details>
+
+## 技巧
+
+- 按数值排序，可以看出子网层面的规律（许多地址来自同一网段）。
+- 分析滥用或欺诈时，请结合归属地和威胁情报查询，单凭 IP 能说明的有限。
+- 处理外部流量日志时，把作用域筛选设为“公共”，专注于真正来自互联网的来源。
+- 想找出最繁忙的地址，请关闭“去除重复项”，下载 CSV，在电子表格中统计重复次数。
+- 把 IP 加进拒绝列表前要谨慎，误判会把共用 NAT 或代理的正常用户挡在门外。
+
+## 立即试用
+
+前往 <strong>[https://ztools.zaions.com/zh-Hans/ip-address-extractor](https://ztools.zaions.com/zh-Hans/ip-address-extractor)</strong> 打开并使用“IP 地址提取”。
+
+[打开工具 ↗](https://ztools.zaions.com/zh-Hans/ip-address-extractor)
+
+---
+
+<small>最近更新：2026-12-27 · 作者：ZTools 团队 · [在 GitHub 上编辑此页](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/zh-Hans/docusaurus-plugin-content-docs/current/tools/extractor/ip-address-extractor.mdx)</small>

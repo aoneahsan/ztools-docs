@@ -1,0 +1,130 @@
+---
+id: multiple-whitespace-remover
+title: "多余空白移除：合并空格、制表符和换行"
+description: "移除粘贴文本中多余的空格、制表符和空行。把重复空格变成一个，修正不换行空格，保留段落分隔。"
+sidebar_label: "多余空白移除"
+keywords:
+  - "multiple whitespace remover"
+  - "remove extra spaces"
+  - "collapse whitespace"
+  - "normalize spaces"
+  - "remove blank lines"
+  - "whitespace cleanup"
+  - "free whitespace tool"
+last_update:
+  date: 2026-12-27
+  author: "ZTools 团队"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# 多余空白移除
+
+多余空白移除工具把连续的空白字符（空格、制表符、换行）合并为一个空格或一个换行，解决粘贴的文档、OCR 输出和复制的网页内容中常见的“双空格”问题。ZTools 多余空白移除为每项工作各设一个开关：合并空格、转换制表符、合并空行、去除每行首尾空白，或把所有内容合并为一行。它还会把不换行空格和其他 Unicode 空格变成普通空格，并去掉零宽字符，许多奇怪的间隔正是由它们造成的。
+
+<ToolCTA href="https://ztools.zaions.com/multiple-whitespace-remover" toolName="多余空白移除" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"合并空格与合并为一行有什么区别？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"合并空格在每一行内部进行，所以“Hello   world\\\\n\\\\nGoodbye”仍是两个段落。“合并为一行”连换行也会替换，得到“Hello world Goodbye”。\"}},{\"@type\":\"Question\",\"name\":\"会移除不换行空格吗？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"它会把不换行空格（U+00A0）和其他 Unicode 空格变成普通空格，并删除零宽字符。如果想保留，请关闭“修正特殊空格”（例如法语排版就会特意使用它们）。\"}},{\"@type\":\"Question\",\"name\":\"会保留代码的缩进吗？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"不会。“去除每行首尾空白”会移除缩进；即使关闭它，“合并空格”也会把四个空格的缩进减为一个。不要用它处理 Python 或 YAML。\"}},{\"@type\":\"Question\",\"name\":\"这与“文本修整”有什么不同？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"两者有重叠。“文本修整”默认去掉所有空行，并有现成的清理方式。这个工具默认在段落之间保留一个空行，适合文章。\"}},{\"@type\":\"Question\",\"name\":\"会合并段落吗？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"默认不会：“保留一个空行”会在段落之间留下一个空行。关闭它，段落就会上下相邻。“合并为一行”则会把段落合并。\"}}]}"}</script>
+</head>
+
+## 适用场景
+
+### 清理从 PDF 复制的文本
+
+从 PDF 复制的文本常在单词之间有多余的空格，每个印刷行的末尾还有换行。默认设置会修正空格；“合并为一行”会移除换行，所以请一次处理一个段落。
+
+### 修正 OCR 输出
+
+OCR 输出常有双空格和连续的空行，两者一次就能去掉。单词内部的空格（“w o r d”）和单词之间缺少的空格不会修复，需要通读一遍。
+
+### 整理用户提交的表单文本
+
+用户输入了“Hello   world”，单词之间有三个空格。存储前合并为一个空格，就少一个显示问题。
+
+### 搜索或对比前的预处理
+
+两个几乎相同的段落，只有连续空白不同。先统一，再做差异对比，真正的内容差别就一目了然。
+
+## 工作原理
+
+1. <strong>粘贴文本</strong>：打开时带有一段杂乱的示例，点击“清除”或直接粘贴覆盖。清理后的文本在旁边，边输入边更新。
+2. <strong>查看会合并哪些内容</strong>：一开始就打开的有：“合并空格”“转换制表符”“修正特殊空格”“合并空行”“保留一个空行”“去除每行首尾空白”和“去除全文首尾空白”。只有空格的行算作空行。不需要的可以在“高级设置”中关闭。
+3. <strong>需要时更进一步</strong>：“合并为一行”把每个换行替换为空格。“移除所有空白”去掉全部空白，并优先于其他开关。“重置选项”恢复默认设置。
+4. <strong>查看清理后的输出</strong>：前后对照并排显示，并给出移除的字符数。复制结果，或下载为 cleaned-text.txt。
+
+## 示例
+
+<strong>输入：</strong>
+
+<pre className="typedSample" lang="en" dir="ltr" translate="no">{"\"Hello    world\\n\\n\\nGoodbye\""}</pre>
+
+<p><strong>输出：</strong> <bdi lang="en" dir="ltr" translate="no">{"\"Hello world\\n\\nGoodbye\" (default settings)"}</bdi></p>
+
+---
+
+<strong>输入：</strong>
+
+<pre className="typedSample" lang="en" dir="ltr" translate="no">{"\"Line 1.   Line 2.    Line 3.\""}</pre>
+
+<p><strong>输出：</strong> <bdi lang="en" dir="ltr" translate="no">{"\"Line 1. Line 2. Line 3.\" (single spaces between sentences)"}</bdi></p>
+
+---
+
+<p><strong>输入：</strong> <bdi lang="en" dir="ltr" translate="no">{"PDF-pasted paragraph with random extra spaces"}</bdi></p>
+
+<p><strong>输出：</strong> <bdi lang="en" dir="ltr" translate="no">{"The same paragraph with one space between words. The line breaks stay unless you turn on \"Join into one line\"."}</bdi></p>
+
+## 常见问题
+
+<details>
+<summary><strong>合并空格与合并为一行有什么区别？</strong></summary>
+
+合并空格在每一行内部进行，所以“Hello   world\\n\\nGoodbye”仍是两个段落。“合并为一行”连换行也会替换，得到“Hello world Goodbye”。
+
+</details>
+
+<details>
+<summary><strong>会移除不换行空格吗？</strong></summary>
+
+它会把不换行空格（U+00A0）和其他 Unicode 空格变成普通空格，并删除零宽字符。如果想保留，请关闭“修正特殊空格”（例如法语排版就会特意使用它们）。
+
+</details>
+
+<details>
+<summary><strong>会保留代码的缩进吗？</strong></summary>
+
+不会。“去除每行首尾空白”会移除缩进；即使关闭它，“合并空格”也会把四个空格的缩进减为一个。不要用它处理 Python 或 YAML。
+
+</details>
+
+<details>
+<summary><strong>这与“文本修整”有什么不同？</strong></summary>
+
+两者有重叠。“文本修整”默认去掉所有空行，并有现成的清理方式。这个工具默认在段落之间保留一个空行，适合文章。
+
+</details>
+
+<details>
+<summary><strong>会合并段落吗？</strong></summary>
+
+默认不会：“保留一个空行”会在段落之间留下一个空行。关闭它，段落就会上下相邻。“合并为一行”则会把段落合并。
+
+</details>
+
+## 技巧
+
+- 处理 PDF 和 OCR 文本时，先用默认设置。只有处理单个段落时才打开“合并为一行”，否则会丢失段落分隔。
+- 不要用它处理代码。对代码来说，使用“文本修整”并只打开“去除行尾空白”才安全。
+- 复制来的卡号、IBAN 或密钥带有空格时，“移除所有空白”很方便。
+- 从 Word 和富文本编辑器复制时，注意不换行空格；它们看着像空格，作用却不同。
+
+## 立即试用
+
+前往 <strong>[https://ztools.zaions.com/zh-Hans/multiple-whitespace-remover](https://ztools.zaions.com/zh-Hans/multiple-whitespace-remover)</strong> 打开并使用“多余空白移除”。
+
+[打开工具 ↗](https://ztools.zaions.com/zh-Hans/multiple-whitespace-remover)
+
+---
+
+<small>最近更新：2026-12-27 · 作者：ZTools 团队 · [在 GitHub 上编辑此页](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/zh-Hans/docusaurus-plugin-content-docs/current/tools/text/multiple-whitespace-remover.mdx)</small>

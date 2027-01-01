@@ -1,0 +1,116 @@
+---
+id: count-binary-zeros
+title: "2 進数の 0 を数える — ブラウザー内で完結、無料"
+description: "2 進数の文字列に含まれる 0 のビットを、入力に合わせて数えます。0 の割合、0 の最長の連続、すべての 0 に印を付けたプレビューも表示します。"
+sidebar_label: "2 進数の 0 を数える"
+keywords:
+  - "count binary zeros"
+  - "count 0 bits"
+  - "longest run of zeros"
+  - "percentage of zero bits"
+  - "bit count zeros"
+last_update:
+  date: 2026-12-27
+  author: "ZTools チーム"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# 2 進数の 0 を数える
+
+0 のビットを数えるのは、ポップカウントの逆で、合計のビット数からポップカウントを引いた数になります。答えは、何桁で書くかによって変わります。5 は、101 と書けば 0 が 1 つですが、8 ビット（00000101）なら 6 つです。ZTools の「2 進数の 0 を数える」は、貼り付けた桁だけを数えるので、幅が大事なときは先頭のゼロも書いてください。2 進数だけに対応し、0 の数、1 の数、合計、両方の割合、0 の最長の連続を表示します。ビットマップの密度、パディング、ビットマスクの確認に役立ちます。
+
+<ToolCTA href="https://ztools.zaions.com/count-binary-zeros" toolName="2 進数の 0 を数える" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"幅がそれほど大事なのはなぜですか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"幅の決まった領域（8、16、32、64）では、先頭のゼロも本物のビットです。幅の決まっていない整数では、先頭のゼロは書かれず、数えません。領域の桁数どおりに入力してください。\"}},{\"@type\":\"Question\",\"name\":\"末尾の 0 と先頭の 0 はどう違いますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"末尾は、いちばん下の 1 より後ろにある 0 の数です（CTZ 命令）。先頭は、いちばん上の 1 より前にある 0 の数です（CLZ 命令）。このツールは 2 つを区別しません。合計と、どこにあっても最も長い連続を表示します。\"}},{\"@type\":\"Question\",\"name\":\"2 のべき乗かどうかを確かめられますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"1 のビットがちょうど 1 つなら、2 のべき乗です。確かめるには、0 ではなく、「2 進数の 1 を数える」を使ってください。\"}},{\"@type\":\"Question\",\"name\":\"プライバシーは守られますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"すべてブラウザー内で動作します。\"}}]}"}</script>
+</head>
+
+## 使いどころ
+
+### アラインメントと 2 のべき乗を確かめる
+
+2 のべき乗は、1 の後ろに 0 が並んだ数です。先頭のゼロなしで貼り付けると、0 の最長の連続がアラインメントを表します。1000000 には 0 が 6 つあるので、64 の境界にそろっています。
+
+### まばらなビットマップを調べる
+
+64 ビットの領域に 1 が 10 個なら、0 は 54 個です。ビットマップの密度をすばやく確かめられます。
+
+### ビット演算を確かめる
+
+ビットをクリアしたら、前と後で 0 を数えて、いくつ変わったかを確かめましょう。
+
+### ハミング距離の反対側を求める
+
+同じビットの数 = 合計 − ハミング距離です。符号理論で役に立つことがあります。
+
+## 仕組み
+
+1. <strong>2 進数を貼り付ける</strong>：数えるのは 0 と 1 だけです。スペースがあってもかまいません。ほかの文字は飛ばされ、いくつあったかが注記に表示されます。
+2. <strong>すべての桁を書く</strong>：幅の設定はありません。8 ビットで数えるなら、先頭のゼロも含めて 8 桁すべてを入力します。そうしないと、「0 の数」が 1 つに決まりません。
+3. <strong>結果を読む</strong>：0 の数、全ビットに占める割合、0 と 1 を比べる棒が、入力に合わせて更新されます。
+4. <strong>コピーするかダウンロードする</strong>：数だけをコピーするか、概要をコピーするか、テキストファイルでダウンロードします。プレビューでは、最初の 512 ビットの 0 すべてに印が付きます。
+
+## 例
+
+<p><strong>入力：</strong> <bdi lang="en" dir="ltr" translate="no">{"00000101 (decimal 5 in 8 bits)"}</bdi></p>
+
+<p><strong>出力：</strong> <bdi lang="en" dir="ltr" translate="no">{"0-bits: 6. 1-bits: 2. Longest run of 0s: 5."}</bdi></p>
+
+---
+
+<p><strong>入力：</strong> <bdi lang="en" dir="ltr" translate="no">{"0000000000000101 (decimal 5 in 16 bits)"}</bdi></p>
+
+<p><strong>出力：</strong> <bdi lang="en" dir="ltr" translate="no">{"0-bits: 14. 1-bits: 2. Same number, different width."}</bdi></p>
+
+---
+
+<p><strong>入力：</strong> <bdi lang="en" dir="ltr" translate="no">{"11110000 (hex 0xF0)"}</bdi></p>
+
+<p><strong>出力：</strong> <bdi lang="en" dir="ltr" translate="no">{"0-bits: 4. 1-bits: 4. Both are 50%."}</bdi></p>
+
+## よくある質問
+
+<details>
+<summary><strong>幅がそれほど大事なのはなぜですか？</strong></summary>
+
+幅の決まった領域（8、16、32、64）では、先頭のゼロも本物のビットです。幅の決まっていない整数では、先頭のゼロは書かれず、数えません。領域の桁数どおりに入力してください。
+
+</details>
+
+<details>
+<summary><strong>末尾の 0 と先頭の 0 はどう違いますか？</strong></summary>
+
+末尾は、いちばん下の 1 より後ろにある 0 の数です（CTZ 命令）。先頭は、いちばん上の 1 より前にある 0 の数です（CLZ 命令）。このツールは 2 つを区別しません。合計と、どこにあっても最も長い連続を表示します。
+
+</details>
+
+<details>
+<summary><strong>2 のべき乗かどうかを確かめられますか？</strong></summary>
+
+1 のビットがちょうど 1 つなら、2 のべき乗です。確かめるには、0 ではなく、「2 進数の 1 を数える」を使ってください。
+
+</details>
+
+<details>
+<summary><strong>プライバシーは守られますか？</strong></summary>
+
+すべてブラウザー内で動作します。
+
+</details>
+
+## ヒント
+
+- 先頭の 0b は残したままでかまいません。0b の 0 は数えないので、0b1011 の 0 は 1 つです。
+- アラインメントを確かめるなら、末尾の 0 を数えましょう。末尾に 0 が k 個以上あれば、n は 2^k の境界にそろっています。
+- まばらなビットマップの密度は、0 の割合を見ましょう。概要には両方の割合が入っています。
+
+## 今すぐ試す
+
+<strong>[https://ztools.zaions.com/ja/count-binary-zeros](https://ztools.zaions.com/ja/count-binary-zeros)</strong>で2 進数の 0 を数えるを開いて使います。
+
+[ツールを開く ↗](https://ztools.zaions.com/ja/count-binary-zeros)
+
+---
+
+<small>最終更新：2026-12-27 · 執筆：ZTools チーム · [このページを GitHub で編集](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/ja/docusaurus-plugin-content-docs/current/tools/data/count-binary-zeros.mdx)</small>

@@ -1,0 +1,128 @@
+---
+id: react-native-shadow-generator
+title: "React Native 阴影生成器：iOS + Android，免费"
+description: "用滑块设计 React Native 阴影，并排查看 iOS 和 Android 效果，再复制代码：iOS 阴影属性、Android elevation，或适用于 RN 0.76+ 的 boxShadow。"
+sidebar_label: "React Native 阴影生成器"
+keywords:
+  - "react native shadow generator"
+  - "rn shadow ios android"
+  - "react native elevation"
+  - "cross platform shadow rn"
+  - "box shadow react native"
+last_update:
+  date: 2026-12-26
+  author: "ZTools 团队"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# React Native 阴影生成器
+
+React Native 的阴影在不同平台上并不一致。iOS 使用 shadowColor、shadowOffset、shadowOpacity 和 shadowRadius。Android 使用 elevation，偏移、不透明度和半径在那里不起作用，shadowColor 也只能给阴影着色，而且要 Android 9 及以上。ZTools React Native 阴影生成器在一个页面上设置两边：几个滑块控制 iOS 阴影，一个滑块控制 Android 的 elevation，各有预览，代码可以复制。它还能写出适用于 React Native 0.76 及以上版本的新 boxShadow 语句。
+
+<ToolCTA href="https://ztools.zaions.com/react-native-shadow-generator" toolName="React Native 阴影生成器" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"Android 的阴影可以有颜色吗？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Android 9（API 28）及以上可以：shadowColor 会给 elevation 阴影着色。更早的版本总是黑色。颜色有多明显由 Android 决定。\"}},{\"@type\":\"Question\",\"name\":\"为什么我的 iOS 阴影不显示？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"检查两点：shadowOpacity 必须大于 0，视图需要不透明的 backgroundColor。没有背景色时，iOS 会沿着里面的内容绘制阴影。同一视图上的 overflow: 'hidden' 也会把阴影裁掉。\"}},{\"@type\":\"Question\",\"name\":\"该用 boxShadow 还是 shadow*？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"如果应用是 0.76 及以上版本，并使用新架构，boxShadow 更简单：一行代码适用于两个平台。较旧的版本请使用阴影属性加 elevation。不要在同一视图上同时使用，否则可能出现两层阴影。\"}},{\"@type\":\"Question\",\"name\":\"怎样和 Figma 的阴影完全一致？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"做不到每个像素都一致。这里的预览是在浏览器中用 CSS 绘制的，请在手机上做最后确认。\"}},{\"@type\":\"Question\",\"name\":\"隐私有保障吗？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"有。代码在你的浏览器中生成，不会上传任何内容。\"}}]}"}</script>
+</head>
+
+## 适用场景
+
+### 给组件加上卡片阴影
+
+从“卡片”预设开始：柔和的 iOS 阴影，配上 Android 的 elevation 4。调到两边的预览都满意，再复制一个样式对象。
+
+### 还原 Figma 设计稿
+
+从 Figma 复制颜色、不透明度以及 X 和 Y 偏移，模糊用“半径”滑块设置。没有扩展的控件，因为 iOS 属性里没有它。
+
+### 给只适配 Android 的样式补上 iOS
+
+旧代码只写了 elevation: 4，所以卡片在 iPhone 上是平的。在这里设同样的 elevation，在旁边调好 iOS 阴影，两者一起复制。
+
+### 试试 boxShadow（RN 0.76+）
+
+使用新架构时，React Native 在两个平台上都接受 CSS 风格的 boxShadow。阴影只要设计一次，再把输出切换为 boxShadow，就能得到那一行代码。
+
+## 工作原理
+
+1. <strong>从预设开始</strong>：柔和、卡片、中、强和悬浮。每个预设都会设置 iOS 阴影和对应的 elevation。
+2. <strong>调整滑块</strong>：iOS：颜色、不透明度、半径（0 到 50）以及 X 和 Y 偏移（−30 到 30）；Android：elevation 0 到 24。每个滑块都标有所属平台。
+3. <strong>对比预览</strong>：可以看 iOS、Android 或两者。“高级设置”可以更改方框的颜色、圆角和背景（浅色、深色或棋盘格）。Android 的预览是近似效果。
+4. <strong>复制代码</strong>：选择完整 StyleSheet、仅 iOS、仅 Android 或 boxShadow，然后复制，或下载 .js 文件。
+
+## 示例
+
+<p><strong>输入：</strong> <bdi lang="en" dir="ltr" translate="no">{"The Card preset: offset (0, 2), radius 8, opacity 0.18, elevation 4, black"}</bdi></p>
+
+<strong>输出：</strong>
+
+<pre className="typedSample" lang="en" dir="ltr" translate="no">{"shadowColor: '#000000',\nshadowOffset: { width: 0, height: 2 },\nshadowOpacity: 0.18,\nshadowRadius: 8,\nelevation: 4,"}</pre>
+
+---
+
+<p><strong>输入：</strong> <bdi lang="en" dir="ltr" translate="no">{"The same as boxShadow"}</bdi></p>
+
+<p><strong>输出：</strong> <bdi lang="en" dir="ltr" translate="no">{"boxShadow: '0px 2px 8px rgba(0, 0, 0, 0.18)', // React Native 0.76+ with the New Architecture"}</bdi></p>
+
+---
+
+<p><strong>输入：</strong> <bdi lang="en" dir="ltr" translate="no">{"The Floating preset, for a button above the page"}</bdi></p>
+
+<strong>输出：</strong>
+
+<pre className="typedSample" lang="en" dir="ltr" translate="no">{"shadowColor: '#000000',\nshadowOffset: { width: 0, height: 12 },\nshadowOpacity: 0.28,\nshadowRadius: 28,\nelevation: 24,"}</pre>
+
+## 常见问题
+
+<details>
+<summary><strong>Android 的阴影可以有颜色吗？</strong></summary>
+
+Android 9（API 28）及以上可以：shadowColor 会给 elevation 阴影着色。更早的版本总是黑色。颜色有多明显由 Android 决定。
+
+</details>
+
+<details>
+<summary><strong>为什么我的 iOS 阴影不显示？</strong></summary>
+
+检查两点：shadowOpacity 必须大于 0，视图需要不透明的 backgroundColor。没有背景色时，iOS 会沿着里面的内容绘制阴影。同一视图上的 overflow: 'hidden' 也会把阴影裁掉。
+
+</details>
+
+<details>
+<summary><strong>该用 boxShadow 还是 shadow*？</strong></summary>
+
+如果应用是 0.76 及以上版本，并使用新架构，boxShadow 更简单：一行代码适用于两个平台。较旧的版本请使用阴影属性加 elevation。不要在同一视图上同时使用，否则可能出现两层阴影。
+
+</details>
+
+<details>
+<summary><strong>怎样和 Figma 的阴影完全一致？</strong></summary>
+
+做不到每个像素都一致。这里的预览是在浏览器中用 CSS 绘制的，请在手机上做最后确认。
+
+</details>
+
+<details>
+<summary><strong>隐私有保障吗？</strong></summary>
+
+有。代码在你的浏览器中生成，不会上传任何内容。
+
+</details>
+
+## 技巧
+
+- 给每个带阴影的视图设置 backgroundColor。两个平台都需要它，才能沿着方框绘制阴影。
+- 整个应用只用两三种 elevation，例如卡片用 2，菜单用 8，对话框用 16。这样高低层次才有意义。
+- 在两个平台上都要测试。同一样式在一边看着柔和，在另一边可能显得很重。
+- 在深色界面上，黑色阴影几乎看不见。把预览背景设为“深色”，赶在用户之前发现这个问题。
+
+## 立即试用
+
+前往 <strong>[https://ztools.zaions.com/zh-Hans/react-native-shadow-generator](https://ztools.zaions.com/zh-Hans/react-native-shadow-generator)</strong> 打开并使用“React Native 阴影生成器”。
+
+[打开工具 ↗](https://ztools.zaions.com/zh-Hans/react-native-shadow-generator)
+
+---
+
+<small>最近更新：2026-12-26 · 作者：ZTools 团队 · [在 GitHub 上编辑此页](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/zh-Hans/docusaurus-plugin-content-docs/current/tools/generator/react-native-shadow-generator.mdx)</small>

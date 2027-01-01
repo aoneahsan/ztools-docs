@@ -1,7 +1,7 @@
 ---
 id: shuffle-lines
 title: "Shuffle Lines — Randomly Reorder Lines of Text Free"
-description: "Randomly reorder lines of text or list items with a Fisher–Yates shuffle. Randomise playlists, quiz options and study cards. Trims and removes duplicates first."
+description: "Randomly reorder lines of text or list items with a Fisher–Yates shuffle. Randomise playlists, quiz options and study cards. Can trim and remove duplicates."
 sidebar_label: "Shuffle Lines"
 keywords:
   - "shuffle lines"
@@ -11,15 +11,15 @@ keywords:
   - "shuffle text lines"
   - "line randomiser"
 last_update:
-  date: 2026-05-06
-  author: The ZTools team
+  date: 2026-12-26
+  author: "The ZTools team"
 ---
 
 import ToolCTA from '@site/src/components/ToolCTA';
 
 # Shuffle Lines
 
-A line shuffler randomly reorders the lines of any pasted text using a Fisher–Yates uniform-random permutation. Common uses: randomising playlists, shuffling quiz answer options to prevent answer-position bias, scrambling flashcard order for study, generating random subsets, raffle/lottery picking, and A/B test sequencing. The ZTools Shuffle Lines tool uses crypto.getRandomValues() for cryptographically-strong randomness when available, supports trim/dedupe/empty-line-removal pre-processing, and preserves the exact original lines (just in a new order). Pure client-side — your list never leaves the browser.
+A line shuffler randomly reorders the lines of any pasted text using a Fisher–Yates permutation. Common uses: randomising playlists, shuffling quiz answer options to prevent answer-position bias, scrambling flashcard order for study, picking names, and A/B test sequencing. The ZTools Shuffle Lines tool draws a new random seed each time you press Shuffle, and shows it, so the same order can be brought back later. It can also trim lines, remove empty ones and remove duplicates first. The lines themselves are not changed, and your list stays in the browser.
 
 <ToolCTA href="https://ztools.zaions.com/shuffle-lines" toolName="Shuffle Lines" kind="browser" />
 
@@ -31,7 +31,7 @@ Multiple-choice answer-position bias is a real test-design issue (correct answer
 
 ### Playlist shuffle export
 
-Export a Spotify/YouTube playlist as text, shuffle lines, paste back into a custom-order playlist. Useful when the app's built-in shuffle is biased or non-uniform.
+Paste a list of songs, one per line, shuffle it, and use it as the running order for a party or a radio show. This gives you a fixed order you can print or share.
 
 ### Flashcard study order
 
@@ -39,7 +39,7 @@ Anki-style spaced repetition is best for retention, but for quick review, random
 
 ### Raffle / random picking
 
-Paste a list of names, shuffle, take the first N. Auditable randomness for office events, giveaway draws, etc.
+Agree on a seed number first, paste the names, type the seed, and take the top N. Anyone with the same list and seed gets the same order and can check the draw.
 
 ### A/B test ordering
 
@@ -47,88 +47,88 @@ For experiments where presentation order matters, shuffle test conditions per pa
 
 ## How it works
 
-1. **Paste lines** — One item per line. Up to ~100,000 lines tested; performance stays fast.
-2. **Pre-process options** — Trim whitespace, remove duplicates, drop empty lines, lowercase before shuffle (toggleable).
-3. **Shuffle** — Fisher–Yates iterates from end to start; each click reshuffles uniformly.
-4. **Optional take-N** — Show first N lines after shuffle — for picking random subsets.
-5. **Copy / download** — Clipboard or .txt download.
+1. <strong>Paste lines</strong> — One item per line. A sample list is already there; Clear empties it.
+2. <strong>Clean up the list</strong> — Advanced settings has Remove empty lines, Trim lines and Remove duplicates. All three start off. Duplicates must match exactly, capitals included.
+3. <strong>Shuffle</strong> — Each press draws a new random seed and reorders the lines with Fisher–Yates.
+4. <strong>Repeat an order (optional)</strong> — Type a number in the Seed box. The same seed, lines and options always give the same order.
+5. <strong>Copy / download</strong> — Copy the result, or download it as shuffled-lines.txt.
 
 ## Examples
 
-**Input:** 50-name raffle list
+<strong>Input:</strong> 50-name raffle list
 
-**Output:** Same 50 names, uniformly randomised order. Take first 5 = 5 winners with no bias.
-
----
-
-**Input:** Multiple-choice options A/B/C/D
-
-**Output:** Repeat per quiz question; answer-position uniform across the test.
+<strong>Output:</strong> The same 50 names in a random order. Take the first 5 as the winners.
 
 ---
 
-**Input:** 500-line CSV header excluded
+<strong>Input:</strong> Ann, Ben, Cal, Dee, Eli, Fay on six lines, seed 2026
 
-**Output:** Use "skip first line" option to preserve headers while shuffling rows.
+<strong>Output:</strong> Dee, Ann, Eli, Fay, Ben, Cal — every time, on any device.
+
+---
+
+<strong>Input:</strong> 500-line CSV
+
+<strong>Output:</strong> Rows move whole. Leave the header row out before you paste and put it back on top afterwards, because every line is shuffled.
 
 ## Frequently asked questions
 
 <details>
-<summary>**Is the shuffle truly random?**</summary>
+<summary><strong>Is the shuffle truly random?</strong></summary>
 
-Fisher–Yates with crypto.getRandomValues() produces uniform-random permutations indistinguishable from true randomness. For most use cases (raffles, quizzes), it's overkill in the best way.
-
-</details>
-
-<details>
-<summary>**Does it modify line content?**</summary>
-
-No — only the order changes (unless you enable trim/dedupe/lowercase pre-processing, which transforms the lines before shuffle).
+It is random enough for quizzes, playlists and office raffles. Shuffle picks a random seed, and a seeded generator then drives Fisher–Yates. For a legally regulated draw, use a certified method.
 
 </details>
 
 <details>
-<summary>**How is this different from `sort -R` in Unix?**</summary>
+<summary><strong>Does it modify line content?</strong></summary>
 
-Same conceptual operation. ZTools is browser-native, no terminal access needed; also offers pre-processing and take-N in one step.
-
-</details>
-
-<details>
-<summary>**Can I get the same shuffle twice?**</summary>
-
-No without a seeded PRNG (not exposed in this tool). For reproducibility, copy the result; for fresh random, click shuffle again.
+No — only the order changes, unless you turn on Trim lines, which strips spaces at both ends. Remove empty lines and Remove duplicates drop whole lines.
 
 </details>
 
 <details>
-<summary>**What's the line limit?**</summary>
+<summary><strong>How is this different from `sort -R` in Unix?</strong></summary>
 
-~100,000 lines is comfortable. Beyond that, browser memory/UI lag becomes noticeable. For million-line shuffles, do it server-side.
+`sort -R` puts identical lines next to each other; `shuf` is the closer match. This page needs no terminal and can trim and remove duplicates in the same step.
 
 </details>
 
 <details>
-<summary>**Will it preserve column data (CSV)?**</summary>
+<summary><strong>Can I get the same shuffle twice?</strong></summary>
 
-Yes — each line is treated as opaque. CSV rows shuffle as whole rows. Use the "skip first N" option to keep headers in place.
+Yes. Note the seed shown in the Seed box, then type it again with the same lines and options. Pressing Shuffle always picks a new seed.
+
+</details>
+
+<details>
+<summary><strong>What's the line limit?</strong></summary>
+
+The page sets no limit. Lists of a few thousand lines are no trouble; very long ones depend on your device's memory and make the text boxes slow. For millions of lines, use `shuf` on the command line.
+
+</details>
+
+<details>
+<summary><strong>Will it preserve column data (CSV)?</strong></summary>
+
+Yes — each line is moved whole, so the columns stay together. There is no option to keep a header in place, so leave that row out and add it back afterwards.
 
 </details>
 
 ## Tips
 
-- For raffles, shuffle once and screen-share the result — auditable, transparent, no one can claim the draw was rigged.
-- For quizzes, generate a different shuffle per student to deter copying from a neighbour.
-- Use "skip first line" for CSVs so the header row stays at the top.
+- For raffles, announce the seed number before you shuffle — anyone can then repeat the draw and check it.
+- For quizzes, use a different seed per student to deter copying from a neighbour, and note the seeds for marking.
+- Turn on Trim lines together with Remove duplicates; otherwise "Ann" and "Ann " with a space count as two names.
 - For statistical sampling, shuffle then take first N; this is mathematically equivalent to uniform random sample without replacement.
 - Pair with shuffle-words for two-axis text scrambling (rare but useful for specific creative-writing exercises).
 
 ## Try it now
 
-Open Shuffle Lines at **[https://ztools.zaions.com/shuffle-lines](https://ztools.zaions.com/shuffle-lines)** to use the tool.
+Open Shuffle Lines at <strong>[https://ztools.zaions.com/shuffle-lines](https://ztools.zaions.com/shuffle-lines)</strong> to use the tool.
 
 [Open the tool ↗](https://ztools.zaions.com/shuffle-lines)
 
 ---
 
-*Last updated: 2026-05-06 · Author: The ZTools team · [Edit this page on GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/docs/tools/text/shuffle-lines.mdx)*
+<small>Last updated: 2026-12-26 · Author: The ZTools team · [Edit this page on GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/docs/tools/text/shuffle-lines.mdx)</small>

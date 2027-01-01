@@ -1,0 +1,133 @@
+---
+id: css-loader-generator
+title: "CSS लोडर जनरेटर — स्पिनर, बिंदियाँ, पट्टियाँ (मुफ़्त)"
+description: "सिर्फ़ CSS से लोडिंग स्पिनर, बिंदियाँ, पट्टियाँ, धड़कन और लहर बनाएँ। न SVG, न इमेज। रंग, आकार और रफ़्तार तय करें, फिर CSS और HTML कॉपी करें।"
+sidebar_label: "CSS लोडर जनरेटर"
+keywords:
+  - "css loader generator"
+  - "css spinner"
+  - "pure css loader"
+  - "css loading animation"
+  - "css dots loader"
+  - "css spinner generator"
+last_update:
+  date: 2026-12-27
+  author: "ZTools टीम"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# CSS लोडर जनरेटर
+
+CSS लोडर जनरेटर सिर्फ़ CSS से चलते हुए लोडिंग निशान बनाता है — keyframes, transform और बॉर्डर से — बिना SVG, बिना GIF, बिना इमेज फ़ाइल। ऐसा लोडर आपकी स्टाइलशीट में कुछ सौ बाइट का होता है और हर DPI पर साफ़ रहता है। ZTools के जनरेटर में छह शैलियाँ हैं: स्पिनर, बिंदियाँ, पट्टियाँ, धड़कन, दोहरा घेरा और लहर। रंग, आकार और रफ़्तार तय करें, नतीजा हल्की, गहरी या चारख़ाने वाली पृष्ठभूमि पर देखें, फिर CSS और उससे मेल खाता HTML कॉपी करें।
+
+<ToolCTA href="https://ztools.zaions.com/css-loader-generator" toolName="CSS लोडर जनरेटर" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"SVG / GIF की जगह CSS क्यों?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"CSS लोडर छोटे होते हैं (कोई फ़ाइल नहीं), हर DPI पर साफ़ रहते हैं, और hex कोड की जगह currentColor रखें, तो उसी से रंग ले लेते हैं। SVG भी अच्छा है (और उसमें ज़्यादा पेचीदा आकृतियाँ बनती हैं); GIF सबसे कमज़ोर है (पिक्सेल वाला, तय आकार, रंग नहीं बदलता, भारी)।\"}},{\"@type\":\"Question\",\"name\":\"क्या ये JavaScript के बिना चलते हैं?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"हाँ — शुद्ध CSS ऐनिमेशन। एलिमेंट DOM में आते ही शुरू हो जाते हैं, JS की हालत कुछ भी हो।\"}},{\"@type\":\"Question\",\"name\":\"इन्हें दिखाऊँ और छिपाऊँ कैसे?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"लोडिंग शुरू होते ही एलिमेंट जोड़ें और ख़त्म होते ही हटाएँ। या parent पर aria-busy सही रखें और लोडर को [aria-busy=\\\"false\\\"] .loader-spinner { display: none } से छिपाएँ।\"}},{\"@type\":\"Question\",\"name\":\"स्क्रीन रीडर का क्या?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"कॉपी किए HTML में role=\\\"status\\\" है और स्क्रीन रीडर के लिए आँखों से छिपा हुआ शब्द \\\"Loading\\\"। उसे अपने पेज की भाषा में बदल दें।\"}},{\"@type\":\"Question\",\"name\":\"मेरे keyframes दूसरे लोडर से क्यों टकराते हैं?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"दो ऐनिमेशन का @keyframes नाम एक ही है। जनरेटर नाम शैली से रखता है, जैसे spinner-rotate या dots-bounce, इसलिए अलग शैलियाँ नहीं टकरातीं। एक ही शैली दो आकारों में लें, तो एक में class और keyframes का नाम बदल दें।\"}},{\"@type\":\"Question\",\"name\":\"क्या यह कम हलचल वाली सेटिंग मानता है?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"हाँ। कॉपी किए CSS में @media (prefers-reduced-motion: reduce) का नियम है, जिससे लोडर पाँच गुना धीमा चलता है। आकृति बिल्कुल न हिले, इसके लिए वहाँ अवधि की जगह animation: none रखें।\"}}]}"}</script>
+</head>
+
+## कहाँ काम आता है
+
+### ऐप खुलते समय का लोडर
+
+JS बंडल तैयार होने से पहले दिखाएँ। सिर्फ़ CSS वाला लोडर JS आने से पहले भी चलता है — SPA का ढाँचा लोड होने वाले पल के लिए एकदम सही।
+
+### फ़ॉर्म भेजते समय
+
+नेटवर्क अनुरोध के दौरान बटन के लेबल की जगह छोटा सा स्पिनर रखें। इससे पता चलता है कि क्लिक दर्ज हुआ, और फ़ॉर्म दो बार नहीं जाता।
+
+### डेटा का इंतज़ार करते कार्ड और पैनल
+
+डैशबोर्ड के हर कार्ड के बीच में "धड़कन" या "पट्टियाँ" वाला लोडर रखें, जब तक उसका डेटा आए। हर कार्ड अपनी हालत दिखाता है, इसलिए एक धीमा अनुरोध पूरे पेज को नहीं रोकता।
+
+### ध्यान खींचने वाला बटन
+
+डेटा पुराना हो, तो "अभी सिंक करें" बटन पर छोटी सी धड़कन — शोर किए बिना क्लिक का न्योता।
+
+## यह कैसे काम करता है
+
+1. <strong>लोडर की शैली चुनें</strong> — स्पिनर, बिंदियाँ, पट्टियाँ, धड़कन, दोहरा घेरा या लहर। हर शैली चुनते समय ही चलती दिखती है, और छह प्रीसेट विकल्प ख़ुद तय कर देते हैं।
+2. <strong>आकार और रंग तय करें</strong> — आकार 20 से 120 px और एक मुख्य रंग। स्पिनर में घेरे के ख़ाली हिस्से के लिए ट्रैक का रंग भी है।
+3. <strong>ऐनिमेशन की रफ़्तार तय करें</strong> — हर चक्कर 0.3s से 3s। तेज़ = जल्दी; धीमा = "पीछे काम चल रहा है, इत्मीनान रखें"।
+4. <strong>CSS और HTML कॉपी करें</strong> — CSS में `.loader-spinner` जैसा class और उसका @keyframes है; HTML में उससे मेल खाते एलिमेंट। JS नहीं चाहिए। डेमो पेज डाउनलोड भी किया जा सकता है।
+
+## उदाहरण
+
+<p><strong>इनपुट:</strong> <bdi lang="en" dir="ltr" translate="no">{"Spinner, 32px, color #6366f1, 1s"}</bdi></p>
+
+<p><strong>आउटपुट:</strong> <bdi lang="en" dir="ltr" translate="no">{"`.loader-spinner { width: 32px; height: 32px; border: 3px solid #e5e7eb; border-top-color: #6366f1; border-radius: 50%; animation: spinner-rotate 1s linear infinite; }` plus its @keyframes and a reduced-motion rule."}</bdi></p>
+
+---
+
+<p><strong>इनपुट:</strong> <bdi lang="en" dir="ltr" translate="no">{"Dots, 32px, color #3b82f6"}</bdi></p>
+
+<p><strong>आउटपुट:</strong> <bdi lang="en" dir="ltr" translate="no">{"Three 8px blue dots, 6px apart, that grow and shrink one after another, like a \"thinking\" indicator in a chat."}</bdi></p>
+
+---
+
+<p><strong>इनपुट:</strong> <bdi lang="en" dir="ltr" translate="no">{"Bars, 40px, color #ec4899"}</bdi></p>
+
+<p><strong>आउटपुट:</strong> <bdi lang="en" dir="ltr" translate="no">{"Four pink bars, each 5px wide and 40px high, stretching in turn like an audio equalizer."}</bdi></p>
+
+## अक्सर पूछे जाने वाले सवाल
+
+<details>
+<summary><strong>SVG / GIF की जगह CSS क्यों?</strong></summary>
+
+CSS लोडर छोटे होते हैं (कोई फ़ाइल नहीं), हर DPI पर साफ़ रहते हैं, और hex कोड की जगह `currentColor` रखें, तो उसी से रंग ले लेते हैं। SVG भी अच्छा है (और उसमें ज़्यादा पेचीदा आकृतियाँ बनती हैं); GIF सबसे कमज़ोर है (पिक्सेल वाला, तय आकार, रंग नहीं बदलता, भारी)।
+
+</details>
+
+<details>
+<summary><strong>क्या ये JavaScript के बिना चलते हैं?</strong></summary>
+
+हाँ — शुद्ध CSS ऐनिमेशन। एलिमेंट DOM में आते ही शुरू हो जाते हैं, JS की हालत कुछ भी हो।
+
+</details>
+
+<details>
+<summary><strong>इन्हें दिखाऊँ और छिपाऊँ कैसे?</strong></summary>
+
+लोडिंग शुरू होते ही एलिमेंट जोड़ें और ख़त्म होते ही हटाएँ। या parent पर `aria-busy` सही रखें और लोडर को `[aria-busy="false"] .loader-spinner \{ display: none \}` से छिपाएँ।
+
+</details>
+
+<details>
+<summary><strong>स्क्रीन रीडर का क्या?</strong></summary>
+
+कॉपी किए HTML में `role="status"` है और स्क्रीन रीडर के लिए आँखों से छिपा हुआ शब्द "Loading"। उसे अपने पेज की भाषा में बदल दें।
+
+</details>
+
+<details>
+<summary><strong>मेरे keyframes दूसरे लोडर से क्यों टकराते हैं?</strong></summary>
+
+दो ऐनिमेशन का @keyframes नाम एक ही है। जनरेटर नाम शैली से रखता है, जैसे `spinner-rotate` या `dots-bounce`, इसलिए अलग शैलियाँ नहीं टकरातीं। एक ही शैली दो आकारों में लें, तो एक में class और keyframes का नाम बदल दें।
+
+</details>
+
+<details>
+<summary><strong>क्या यह कम हलचल वाली सेटिंग मानता है?</strong></summary>
+
+हाँ। कॉपी किए CSS में `@media (prefers-reduced-motion: reduce)` का नियम है, जिससे लोडर पाँच गुना धीमा चलता है। आकृति बिल्कुल न हिले, इसके लिए वहाँ अवधि की जगह `animation: none` रखें।
+
+</details>
+
+## सुझाव
+
+- कॉपी किए CSS में hex कोड की जगह `currentColor` रखें, और एक ही CSS class हर बटन के टेक्स्ट के रंग में ढल जाता है।
+- लोडर की रफ़्तार काम की जल्दी के हिसाब से रखें: बटन के अंदर 0.6s; पूरे पेज के लिए 1.2s।
+- लोडर के container को उतनी ही ऊँचाई दें जितनी उसकी जगह आने वाली सामग्री की होगी — इससे लेआउट नहीं खिसकता।
+- कॉपी किए CSS के आख़िर का `@media (prefers-reduced-motion: reduce)` नियम रहने दें; जो लोग कम हलचल चाहते हैं, उनके लिए वह लोडर धीमा करता है।
+- बटन के अंदर लोडर ≤ 24px रखें; 64–80px वाले बड़े लोडर पूरे पेज या पूरे डायलॉग के लिए।
+
+## अभी आज़माएँ
+
+टूल इस्तेमाल करने के लिए "CSS लोडर जनरेटर" को <strong>[https://ztools.zaions.com/hi/css-loader-generator](https://ztools.zaions.com/hi/css-loader-generator)</strong> पर खोलें।
+
+[टूल खोलें ↗](https://ztools.zaions.com/hi/css-loader-generator)
+
+---
+
+<small>पिछला अपडेट: 2026-12-27 · लेखक: ZTools टीम · [इस पेज को GitHub पर बदलें](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/hi/docusaurus-plugin-content-docs/current/tools/generator/css-loader-generator.mdx)</small>

@@ -1,7 +1,7 @@
 ---
 id: duplicate-image-finder
 title: "Duplicate Image Finder — Exact and Similar Photos"
-description: "Find exact and visually similar duplicate images in a folder. Perceptual hashing detects rotated, resized, recompressed copies. Free, in-browser."
+description: "Find duplicate and near-duplicate photos among up to 500 images. Perceptual hashing spots resized and recompressed copies. Runs in your browser, no upload."
 sidebar_label: "Duplicate Image Finder"
 keywords:
   - "duplicate image finder"
@@ -11,15 +11,15 @@ keywords:
   - "free duplicate finder"
   - "photo library cleanup"
 last_update:
-  date: 2026-05-05
-  author: The ZTools team
+  date: 2026-12-26
+  author: "The ZTools team"
 ---
 
 import ToolCTA from '@site/src/components/ToolCTA';
 
 # Duplicate Image Finder
 
-A duplicate image finder scans a set of images and groups exact and visually similar duplicates together — using both byte-level hashing (catches identical files copied to multiple folders) and perceptual hashing (catches resized, recompressed, slightly cropped, or rotated copies) — so you can reclaim disk space, deduplicate a photo library, or audit a content folder before uploading it to a CMS or marketplace. The ZTools Duplicate Image Finder runs entirely in the browser using a fast perceptual hash (pHash / dHash) over a sampled grid of every image, surfaces clusters of near-duplicates with a similarity score, and lets you preview side-by-side before deciding which copies to keep.
+A duplicate image finder scans a set of images and groups identical and visually similar ones together — using perceptual hashing, which compares how pictures look instead of their bytes and so catches resized and recompressed copies — so you can reclaim disk space, deduplicate a photo library, or audit a content folder before uploading it to a CMS or marketplace. The ZTools Duplicate Image Finder runs entirely in the browser, takes up to 500 images, makes a 64-bit fingerprint of each one (pHash, dHash or aHash), and shows groups of near-duplicates with a similarity score, so you can decide which copies to keep.
 
 <ToolCTA href="https://ztools.zaions.com/tools/duplicate-image-finder" toolName="Duplicate Image Finder" kind="browser" />
 
@@ -31,100 +31,100 @@ Years of phone backups accumulate burst-shots and forwarded WhatsApp copies of t
 
 ### Catalogue audit before marketplace upload
 
-Sellers sometimes accidentally upload the same product photo twice or a slightly cropped variant. Run the duplicate finder before the catalogue goes live.
+Sellers sometimes accidentally upload the same product photo twice, or once more in another size. Run the duplicate finder before the catalogue goes live.
 
 ### Reclaiming disk space
 
-Designers keep multiple versions of the same hero image. Find duplicates, delete redundant copies, save 50%+ of folder size.
+Designers keep multiple versions of the same hero image. The summary shows how much space you would save by keeping only the largest copy in each group.
 
 ### Plagiarism / re-use audits
 
-Compare a folder of submissions against a reference library to spot copied or lightly-edited reuse.
+Add the submissions and your reference images together, up to 500 in all, to spot copied or lightly edited reuse.
 
 ## How it works
 
-1. **Drop a folder of images** — JPG, PNG, WebP, HEIC. The browser reads files locally — nothing uploads.
-2. **Compute hashes** — Byte-level SHA-256 for exact-match detection. pHash / dHash on a 32x32 greyscale sample for perceptual similarity.
-3. **Cluster by similarity** — Hamming distance between perceptual hashes groups near-duplicates. Threshold slider chooses how strict similarity must be.
-4. **Review clusters** — Each group shows thumbnails side-by-side with file size, dimensions, and similarity %.
-5. **Mark and act** — Tick which copies to keep / delete. Export a CSV of decisions; or download a ZIP of survivors.
+1. <strong>Add your images</strong> — Open the folder, select the files and drop them in: JPG, PNG, GIF or WebP, up to 500 images of 30 MB each. The browser reads them locally — nothing uploads.
+2. <strong>Compute hashes</strong> — Each image is shrunk to a tiny greyscale grid and turned into a 64-bit fingerprint. pHash is the default; dHash and aHash are under Advanced settings.
+3. <strong>Cluster by similarity</strong> — Images whose fingerprints differ in only a few bits go into one group. The similarity slider runs from 50 to 100% and starts at 90%, or switch on exact duplicates only.
+4. <strong>Review clusters</strong> — Each group shows thumbnails with file size, dimensions and similarity. The largest file is marked to keep. Pairwise view lists every matching pair.
+5. <strong>Mark, then delete them yourself</strong> — Press Mark to delete on the copies you do not need, then remove those files in your own folder. The marks are a reminder on the page only.
 
 ## Examples
 
-**Input:** 500 phone photos including 80 burst-shots
+<strong>Input:</strong> photo.jpg (4 MB) and photo-copy.jpg, the same file twice
 
-**Output:** ~30 clusters; e.g. one cluster of 7 near-duplicate burst-shots of the same scene
-
----
-
-**Input:** Marketplace catalogue, 200 product photos
-
-**Output:** 5 clusters of accidentally re-uploaded products
+<strong>Output:</strong> One group of 2 at 100% match, with 4 MB to save
 
 ---
 
-**Input:** Original + resized + recompressed copy
+<strong>Input:</strong> Two images whose fingerprints differ in 6 of 64 bits
 
-**Output:** All three flagged as the same cluster at &gt;95% similarity
+<strong>Output:</strong> 91% match: grouped at the default 90%, separate at 91% or higher
+
+---
+
+<strong>Input:</strong> Original + resized + recompressed copy
+
+<strong>Output:</strong> Usually one group of three, because size and compression barely change the fingerprint
 
 ## Frequently asked questions
 
 <details>
-<summary>**How does it detect resized or rotated duplicates?**</summary>
+<summary><strong>How does it detect resized duplicates?</strong></summary>
 
-Perceptual hashing reduces each image to a small grayscale grid and hashes the pattern. Resize, recompression, and small rotations preserve the pattern, so the hashes stay close.
-
-</details>
-
-<details>
-<summary>**What similarity threshold should I use?**</summary>
-
-Hamming distance ≤ 5 (about 95% similar) is safe for "almost certainly the same". 6–10 catches more aggressive crops; &gt; 10 starts including merely "thematically similar" photos.
+Perceptual hashing reduces each image to a small grayscale grid and hashes the pattern. Resizing and recompression keep the pattern, so the hashes stay close. A copy turned by 90° has a different pattern and is not matched.
 
 </details>
 
 <details>
-<summary>**Will it detect mirrored copies?**</summary>
+<summary><strong>What similarity threshold should I use?</strong></summary>
 
-Optional — a "check flips" toggle hashes mirrored variants too. Slows the scan.
-
-</details>
-
-<details>
-<summary>**Does it actually delete files?**</summary>
-
-No — the tool only flags duplicates and lets you mark decisions. You delete locally on your file system. Safer that way.
+Keep the default 90% for most sets: it allows 6 different bits out of 64. Raise it to 95% or more for near-certain copies only. Below about 80%, pictures that merely look alike start to join.
 
 </details>
 
 <details>
-<summary>**How big a folder can it handle?**</summary>
+<summary><strong>Will it detect mirrored copies?</strong></summary>
 
-Tested up to ~5,000 images on a modern laptop. Larger libraries should be batched per folder.
+No. A mirrored picture gives a different fingerprint. To check one, flip it with the Image Rotate & Flip tool and add the flipped copy.
 
 </details>
 
 <details>
-<summary>**Are RAW files supported?**</summary>
+<summary><strong>Does it actually delete files?</strong></summary>
 
-JPG previews extracted from RAW are usually compared. Pure RAW (CR2, NEF, ARW) decoding is limited; convert to JPG first for best results.
+No — the tool only flags duplicates and lets you mark the ones to delete. You delete the files yourself in your own folder.
+
+</details>
+
+<details>
+<summary><strong>How big a folder can it handle?</strong></summary>
+
+Up to 500 images at a time, 30 MB each. Check a larger library in parts, for example one month or one folder at a time.
+
+</details>
+
+<details>
+<summary><strong>Are RAW files supported?</strong></summary>
+
+No. Browsers cannot open CR2, NEF or ARW files, so export JPG copies first. HEIC photos also need converting to JPG in most browsers.
 
 </details>
 
 ## Tips
 
-- Run on a copy of the folder until you trust the tool — then run on the master once.
-- Keep the highest-resolution / most-recent copy; delete the rest.
-- Tighten the threshold to ≤ 5 for safety; loosen only when you actively want to find re-edits.
-- For catalogue audits, export the CSV and review before deleting — accidental deletes are painful.
+- The tool never changes your files, so you can run it straight on your originals.
+- Compare the pixel dimensions before you delete — the largest file is marked to keep, but it is not always the highest resolution.
+- Raise the similarity to 95% or more when you want safe matches; lower it only when you want to find re-edits.
+- For catalogue audits, look at every group at full size before deleting — accidental deletes are painful.
 - Re-run periodically — duplicates accumulate quietly over time.
 
 ## Try it now
 
-Open Duplicate Image Finder at **[https://ztools.zaions.com/tools/duplicate-image-finder](https://ztools.zaions.com/tools/duplicate-image-finder)** to use the tool.
+Open Duplicate Image Finder at <strong>[https://ztools.zaions.com/tools/duplicate-image-finder](https://ztools.zaions.com/tools/duplicate-image-finder)</strong> to use the tool.
 
 [Open the tool ↗](https://ztools.zaions.com/tools/duplicate-image-finder)
 
 ---
 
-*Last updated: 2026-05-05 · Author: The ZTools team · [Edit this page on GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/docs/tools/image/duplicate-image-finder.mdx)*
+<small>Last updated: 2026-12-26 · Author: The ZTools team · [Edit this page on GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/docs/tools/image/duplicate-image-finder.mdx)</small>

@@ -1,0 +1,134 @@
+---
+id: number-extractor
+title: "Extrator de números — tire inteiros, decimais e preços"
+description: "Extraia inteiros, decimais, porcentagens, moedas e frações de um texto. Lê $1,234.56 e 1.5e6 e diz de que tipo é cada número. Exporte para CSV."
+sidebar_label: "Extrator de números"
+keywords:
+  - "number extractor"
+  - "extract numbers from text"
+  - "currency extractor"
+  - "percentage extractor"
+  - "free number parser"
+  - "numeric extraction tool"
+last_update:
+  date: 2026-12-26
+  author: "Equipe do ZTools"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# Extrator de números
+
+Um extrator de números percorre um texto e separa os valores numéricos: inteiros, decimais, porcentagens, valores em moeda, frações e notação científica. O Extrator de números do ZTools roda inteiro no navegador e lê a convenção dos EUA (vírgula para milhares, ponto para decimais). Ele classifica cada valor (inteiro, decimal, porcentagem, moeda, fração, científico) e exporta uma lista. Nela, dá para tirar duplicatas, ordenar por valor e limitar a uma faixa.
+
+<ToolCTA href="https://ztools.zaions.com/number-extractor" toolName="Extrator de números" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"Ele ignora datas e telefones?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Não. Eles saem em pedaços: 5/1/24 dá 5, 1 e 24, e 555-1234 dá 555 e 1234. Apague-os antes do texto ou use os valores mínimo e máximo e os tipos para reduzir a lista.\"}},{\"@type\":\"Question\",\"name\":\"E a notação científica?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"“1.5e6” e “6.02E23” são lidos como um número só. “1.5×10^6”, não: sai como 1.5, 10 e 6.\"}},{\"@type\":\"Question\",\"name\":\"Quais moedas ele reconhece?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"$, €, £, ¥, ₹, ₨, ₩, ₽, Rs, A$, C$, R$, CHF, kr e zł, quando vêm antes do número. Depois do número, ou em código como USD, o número entra na lista, mas sem a moeda.\"}},{\"@type\":\"Question\",\"name\":\"Como ele trata os separadores de milhares?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"A vírgula é sempre separador de milhares, e o ponto, sempre o decimal: 1,234.56 dá 1234.56. Números no formato brasileiro ou europeu, como 1.234,56, são divididos errado, então troque antes os separadores.\"}},{\"@type\":\"Question\",\"name\":\"O texto é enviado?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Não, tudo acontece no seu dispositivo.\"}},{\"@type\":\"Question\",\"name\":\"Por que alguns números não aparecem?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Números iguais aparecem uma vez só, a menos que você desative “Remover duplicatas”. Dígitos grudados em letras (v2, A4) são ignorados de propósito, e um tipo desativado fica oculto.\"}}]}"}</script>
+</head>
+
+## Casos de uso
+
+### Extrair totais de faturas e recibos
+
+Cole um recibo que passou por OCR e o extrator tira todos os valores em moeda. Confira depressa se subtotais + impostos batem com o esperado.
+
+### Extrair dados de um artigo científico
+
+Leve todos os valores numéricos (estatísticas, valores de p, tamanhos de amostra) da seção de métodos para um CSV e faça sua metanálise.
+
+### Limpar números em massa
+
+Uma pesquisa de satisfação com notas perdidas no meio do texto livre. Desative “Remover duplicatas” para que as notas repetidas contem todas e leia a média acima da lista.
+
+### Extrair especificações de produto
+
+Cole a descrição de um produto e extraia dimensões, pesos e capacidades para comparar em tabela. As unidades não são salvas, então mantenha o texto original ao lado da lista.
+
+## Como funciona
+
+1. <strong>Cole o texto</strong> — Texto livre, um documento colado ou um arquivo de texto de até 15 MB.
+2. <strong>Os padrões numéricos são procurados</strong> — Inteiros, decimais, científicos (1e6), moeda ($1,234.56), porcentagem (45%), frações (3/4).
+3. <strong>Cada valor é classificado</strong> — Inteiro, decimal, porcentagem, moeda, fração ou científico, com o código da moeda para símbolos como $, € e ₹.
+4. <strong>Filtre</strong> — Ative ou desative qualquer tipo, defina um valor mínimo e um máximo, deixe de fora os negativos, ordene por valor.
+5. <strong>Exporte</strong> — Lista simples, JSON ou CSV com o texto original, o valor, o tipo e a moeda.
+
+## Exemplos
+
+<p><strong>Entrada:</strong> <bdi lang="en" dir="ltr" translate="no">{"\"$1,234.56 invoice with 8.5% tax = $1,339.50\""}</bdi></p>
+
+<p><strong>Saída:</strong> <bdi lang="en" dir="ltr" translate="no">{"1234.56 (currency, USD), 8.5 (percentage), 1339.5 (currency, USD)."}</bdi></p>
+
+---
+
+<p><strong>Entrada:</strong> <bdi lang="en" dir="ltr" translate="no">{"\"Sample n=42, p<0.001, age 24.3 ± 3.1 years\""}</bdi></p>
+
+<p><strong>Saída:</strong> <bdi lang="en" dir="ltr" translate="no">{"42, 0.001, 24.3, 3.1."}</bdi></p>
+
+---
+
+<p><strong>Entrada:</strong> <bdi lang="en" dir="ltr" translate="no">{"\"Released v1.2.3 in 2024 with 10000 users\""}</bdi></p>
+
+<p><strong>Saída:</strong> <bdi lang="en" dir="ltr" translate="no">{"2024 and 10000. \"v1.2.3\" is skipped because a letter touches it; the year is kept, since it is a number too."}</bdi></p>
+
+## Perguntas frequentes
+
+<details>
+<summary><strong>Ele ignora datas e telefones?</strong></summary>
+
+Não. Eles saem em pedaços: 5/1/24 dá 5, 1 e 24, e 555-1234 dá 555 e 1234. Apague-os antes do texto ou use os valores mínimo e máximo e os tipos para reduzir a lista.
+
+</details>
+
+<details>
+<summary><strong>E a notação científica?</strong></summary>
+
+“1.5e6” e “6.02E23” são lidos como um número só. “1.5×10^6”, não: sai como 1.5, 10 e 6.
+
+</details>
+
+<details>
+<summary><strong>Quais moedas ele reconhece?</strong></summary>
+
+$, €, £, ¥, ₹, ₨, ₩, ₽, Rs, A$, C$, R$, CHF, kr e zł, quando vêm antes do número. Depois do número, ou em código como USD, o número entra na lista, mas sem a moeda.
+
+</details>
+
+<details>
+<summary><strong>Como ele trata os separadores de milhares?</strong></summary>
+
+A vírgula é sempre separador de milhares, e o ponto, sempre o decimal: 1,234.56 dá 1234.56. Números no formato brasileiro ou europeu, como 1.234,56, são divididos errado, então troque antes os separadores.
+
+</details>
+
+<details>
+<summary><strong>O texto é enviado?</strong></summary>
+
+Não, tudo acontece no seu dispositivo.
+
+</details>
+
+<details>
+<summary><strong>Por que alguns números não aparecem?</strong></summary>
+
+Números iguais aparecem uma vez só, a menos que você desative “Remover duplicatas”. Dígitos grudados em letras (v2, A4) são ignorados de propósito, e um tipo desativado fica oculto.
+
+</details>
+
+## Dicas
+
+- Veja como a fonte escreve os decimais antes de extrair: em 1.234,56, é preciso trocar antes a vírgula e o ponto.
+- Use a coluna com o texto original do CSV para conferir com a fonte as extrações importantes.
+- Em dados financeiros, compare as somas com os totais esperados; um número a menos ou em dobro dá um total errado.
+- Deixe só um tipo ativado (moeda, porcentagens) para uma análise mais limpa depois.
+- Para médias e totais, desative antes “Remover duplicatas”, senão valores iguais contam uma vez só.
+
+## Testar agora
+
+Abra Extrator de números em <strong>[https://ztools.zaions.com/pt-BR/number-extractor](https://ztools.zaions.com/pt-BR/number-extractor)</strong> para usar a ferramenta.
+
+[Abrir a ferramenta ↗](https://ztools.zaions.com/pt-BR/number-extractor)
+
+---
+
+<small>Última atualização: 2026-12-26 · Autoria: Equipe do ZTools · [Editar esta página no GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/pt-BR/docusaurus-plugin-content-docs/current/tools/extractor/number-extractor.mdx)</small>

@@ -1,0 +1,128 @@
+---
+id: hash-generator
+title: "Générateur d’empreintes : MD5, SHA-1, SHA-256, SHA-512"
+description: "Tapez un texte et obtenez MD5, SHA-1, SHA-256, SHA-384 et SHA-512 d’un coup, plus SHA-224, Keccak, RIPEMD-160 et HMAC. En hex ou Base64, dans votre navigateur."
+sidebar_label: "Générateur d’empreintes"
+keywords:
+  - "hash generator"
+  - "sha256 generator"
+  - "md5 generator"
+  - "sha1 generator"
+  - "sha512 hash"
+  - "hash calculator"
+  - "webcrypto hash"
+last_update:
+  date: 2026-12-26
+  author: "L’équipe ZTools"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# Générateur d’empreintes
+
+Une fonction de hachage transforme des données quelconques en une suite d’octets de longueur fixe : la même entrée donne toujours le même résultat, mais on ne peut pas retrouver l’entrée à partir du résultat. Le Générateur d’empreintes de ZTools hache votre texte avec plusieurs algorithmes à la fois : MD5, SHA-1, SHA-256, SHA-384 et SHA-512 pour commencer, et SHA-224, Keccak-256, Keccak-512 et RIPEMD-160 si vous les sélectionnez. SHA-1, SHA-256, SHA-384 et SHA-512 passent par l’API Web Crypto du navigateur ; les autres par la bibliothèque noble-hashes, car Web Crypto ne les propose pas. Le résultat s’affiche en hex minuscules, en hex majuscules ou en Base64, et une clé secrète change chaque empreinte en HMAC.
+
+<ToolCTA href="https://ztools.zaions.com/hash-generator" toolName="Générateur d’empreintes" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"Dois-je utiliser MD5 ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Seulement pour un contrôle d’intégrité sans enjeu de sécurité (somme de contrôle de fichier, clé de déduplication). MD5 est cassé sur le plan cryptographique depuis 2004 : on fabrique des collisions en quelques secondes. Ne l’utilisez jamais pour hacher des mots de passe, pour des signatures, ni là où un attaquant pourrait exploiter une collision.\"}},{\"@type\":\"Question\",\"name\":\"SHA-256 est-il sûr pour hacher des mots de passe ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Non. SHA-256 seul est trop rapide : un attaquant en calcule des milliards par seconde sur un GPU. Pour les mots de passe, utilisez bcrypt, scrypt ou argon2, tous volontairement lents et salés. SHA-256 convient à l’intégrité de fichiers, pas au stockage de mots de passe.\"}},{\"@type\":\"Question\",\"name\":\"Quelle est la différence entre SHA-256 et SHA-512 ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Les deux appartiennent à la famille SHA-2. SHA-256 produit 256 bits (32 octets), SHA-512 en produit 512 (64 octets). SHA-512 est plus rapide sur du matériel 64 bits (il travaille nativement sur des mots de 64 bits). Dans la plupart des cas, SHA-256 suffit et il est mieux pris en charge. Certains processeurs ont des instructions SHA-256 ; SHA-256 peut alors être le plus rapide des deux.\"}},{\"@type\":\"Question\",\"name\":\"Peut-on inverser une empreinte pour retrouver l’entrée d’origine ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Non, c’est voulu. Le hachage est une fonction à sens unique. Le seul moyen de « l’inverser » est la force brute ou une table arc-en-ciel, praticables seulement si l’espace d’entrée est petit et sans sel (d’où l’importance de saler les mots de passe).\"}},{\"@type\":\"Question\",\"name\":\"Pourquoi mes empreintes diffèrent-elles de celles d’un autre outil ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"En général parce que les octets diffèrent, même si le texte paraît identique. Nous encodons toujours le texte en UTF-8 avant de le hacher. Certains outils utilisent par défaut UTF-16 ou Latin-1 sous Windows. L’autre cause habituelle est un saut de ligne caché à la fin : echo hello | sha256sum hache aussi le saut de ligne, printf hello | sha256sum non.\"}},{\"@type\":\"Question\",\"name\":\"Mon texte ou ma clé secrète sont-ils envoyés quelque part ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Non. Les deux sont traités dans votre navigateur et aucun n’est enregistré. Ouvrez outils de développement → Réseau pendant la saisie pour vérifier.\"}}]}"}</script>
+</head>
+
+## Cas d’utilisation
+
+### Vérifier la signature d’un webhook
+
+Beaucoup de services signent leurs webhooks avec un HMAC-SHA256 du corps brut de la requête. Activez HMAC dans Paramètres avancés, saisissez le secret de signature, collez le corps exactement tel qu’il est arrivé et comparez la ligne SHA-256 à l’en-tête de signature. Une seule espace ou un seul saut de ligne en trop change le résultat ; vous voyez donc aussi si votre code a modifié le corps.
+
+### Générer des ETag pour le cache HTTP
+
+Le SHA-256 du corps d’une réponse fait un ETag fort : les clients gardent la réponse en cache et, avec `If-None-Match`, évitent de la retélécharger quand le contenu n’a pas changé. Collez un corps de réponse ici pour vérifier la valeur qu’envoie votre serveur.
+
+### Adressage par contenu dans une base ou un système de fichiers
+
+Au lieu de stocker des fichiers en double, hachez chacun avec SHA-256 et utilisez l’empreinte comme clé de stockage. Les fichiers identiques partagent la même place. Git, IPFS et les couches d’images Docker reposent tous sur cette idée.
+
+### Détecter les changements dans de gros blocs de texte
+
+Hacher deux gros fichiers de configuration et comparer les empreintes va plus vite que lire toutes les différences quand vous voulez seulement savoir s’ils diffèrent. Utile en intégration continue, quand la question est « quelque chose a-t-il changé ? ».
+
+## Comment ça marche
+
+1. <strong>Choisissez les algorithmes</strong> : Cinq sont actifs au départ : MD5 et SHA-1 (tous deux cassés, à réserver aux sommes de contrôle) ainsi que SHA-256, SHA-384 et SHA-512 (normes actuelles). Quatre autres se sélectionnent dans Paramètres avancés. Chaque carte porte une mention comme Non sûr ou Recommandé.
+2. <strong>Tapez ou collez votre texte</strong> : Le texte est converti en octets UTF-8 avant le hachage. Les espaces et les sauts de ligne comptent. Pour hacher un fichier, utilisez notre Calculateur d’empreinte de fichier.
+3. <strong>Lisez les empreintes</strong> : Aucun bouton à presser. Chaque algorithme sélectionné a sa ligne, avec sa taille en bits, et les lignes se mettent à jour pendant la saisie.
+4. <strong>Copiez dans le format voulu</strong> : Hex en minuscules (le plus courant pour les sommes de contrôle), hex en majuscules ou Base64 (courant dans les en-têtes). Copiez une ligne ou toutes à la fois.
+5. <strong>Ajoutez une clé secrète si besoin</strong> : Activez HMAC et saisissez une clé pour obtenir des empreintes avec clé, qui authentifient un message. Les deux options Keccak n’ont pas de HMAC ici et sont ignorées.
+
+## Exemples
+
+<p><strong>Saisie :</strong> <bdi lang="en" dir="ltr" translate="no">{"Algorithm: SHA-256. Input: \"hello\""}</bdi></p>
+
+<p><strong>Résultat :</strong> <bdi lang="en" dir="ltr" translate="no">{"2cf24dba5fb0a30e26e83b2ac5b9e29e1b161e5c1fa7425e73043362938b9824"}</bdi></p>
+
+---
+
+<p><strong>Saisie :</strong> <bdi lang="en" dir="ltr" translate="no">{"Algorithm: MD5. Input: \"hello\""}</bdi></p>
+
+<p><strong>Résultat :</strong> <bdi lang="en" dir="ltr" translate="no">{"5d41402abc4b2a76b9719d911017c592"}</bdi></p>
+
+## Questions fréquentes
+
+<details>
+<summary><strong>Dois-je utiliser MD5 ?</strong></summary>
+
+Seulement pour un contrôle d’intégrité sans enjeu de sécurité (somme de contrôle de fichier, clé de déduplication). MD5 est cassé sur le plan cryptographique depuis 2004 : on fabrique des collisions en quelques secondes. Ne l’utilisez jamais pour hacher des mots de passe, pour des signatures, ni là où un attaquant pourrait exploiter une collision.
+
+</details>
+
+<details>
+<summary><strong>SHA-256 est-il sûr pour hacher des mots de passe ?</strong></summary>
+
+Non. SHA-256 seul est trop rapide : un attaquant en calcule des milliards par seconde sur un GPU. Pour les mots de passe, utilisez bcrypt, scrypt ou argon2, tous volontairement lents et salés. SHA-256 convient à l’intégrité de fichiers, pas au stockage de mots de passe.
+
+</details>
+
+<details>
+<summary><strong>Quelle est la différence entre SHA-256 et SHA-512 ?</strong></summary>
+
+Les deux appartiennent à la famille SHA-2. SHA-256 produit 256 bits (32 octets), SHA-512 en produit 512 (64 octets). SHA-512 est plus rapide sur du matériel 64 bits (il travaille nativement sur des mots de 64 bits). Dans la plupart des cas, SHA-256 suffit et il est mieux pris en charge. Certains processeurs ont des instructions SHA-256 ; SHA-256 peut alors être le plus rapide des deux.
+
+</details>
+
+<details>
+<summary><strong>Peut-on inverser une empreinte pour retrouver l’entrée d’origine ?</strong></summary>
+
+Non, c’est voulu. Le hachage est une fonction à sens unique. Le seul moyen de « l’inverser » est la force brute ou une table arc-en-ciel, praticables seulement si l’espace d’entrée est petit et sans sel (d’où l’importance de saler les mots de passe).
+
+</details>
+
+<details>
+<summary><strong>Pourquoi mes empreintes diffèrent-elles de celles d’un autre outil ?</strong></summary>
+
+En général parce que les octets diffèrent, même si le texte paraît identique. Nous encodons toujours le texte en UTF-8 avant de le hacher. Certains outils utilisent par défaut UTF-16 ou Latin-1 sous Windows. L’autre cause habituelle est un saut de ligne caché à la fin : `echo hello | sha256sum` hache aussi le saut de ligne, `printf hello | sha256sum` non.
+
+</details>
+
+<details>
+<summary><strong>Mon texte ou ma clé secrète sont-ils envoyés quelque part ?</strong></summary>
+
+Non. Les deux sont traités dans votre navigateur et aucun n’est enregistré. Ouvrez outils de développement → Réseau pendant la saisie pour vérifier.
+
+</details>
+
+## Astuces
+
+- Pour tout nouvel usage, prenez SHA-256 par défaut. Il est rapide, sûr et pris en charge partout.
+- Si vous publiez une somme de contrôle, publiez aussi une signature GPG du fichier qui la contient ; l’empreinte seule ne prouve rien si la page elle-même a été falsifiée.
+- Servez-vous du MD5 en hex comme générateur d’identifiants déterministe (une collision accidentelle est très improbable, mais n’importe qui peut en provoquer une exprès).
+- Pour des mots de passe, n’utilisez jamais cet outil. Utilisez bcrypt/argon2 dans le code de votre application.
+
+## Essayer maintenant
+
+Ouvrez Générateur d’empreintes sur <strong>[https://ztools.zaions.com/fr/hash-generator](https://ztools.zaions.com/fr/hash-generator)</strong> pour utiliser l’outil.
+
+[Ouvrir l’outil ↗](https://ztools.zaions.com/fr/hash-generator)
+
+---
+
+<small>Dernière mise à jour : 2026-12-26 · Auteur : L’équipe ZTools · [Modifier cette page sur GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/fr/docusaurus-plugin-content-docs/current/tools/encoding/hash-generator.mdx)</small>

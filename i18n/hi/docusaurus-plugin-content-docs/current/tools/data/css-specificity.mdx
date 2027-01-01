@@ -1,0 +1,123 @@
+---
+id: css-specificity
+title: "CSS स्पेसिफ़िसिटी कैलकुलेटर — ऑनलाइन, मुफ़्त"
+description: "किसी भी CSS सेलेक्टर की स्पेसिफ़िसिटी (a, b, c) निकालें और देखें कि कौन-सा नियम जीतता है। कॉमा लगाकर दो या ज़्यादा लिखें और जानें कि स्टाइल क्यों नहीं लग रही।"
+sidebar_label: "CSS स्पेसिफ़िसिटी कैलकुलेटर"
+keywords:
+  - "css specificity calculator"
+  - "compare css selectors specificity"
+  - "css cascade tool"
+  - "css selector weight"
+  - "css specificity tuple"
+last_update:
+  date: 2026-12-26
+  author: "ZTools टीम"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# CSS स्पेसिफ़िसिटी कैलकुलेटर
+
+एक ही एलिमेंट पर कई सेलेक्टर लगते हों, तो कौन-सा नियम जीतेगा, यह CSS स्पेसिफ़िसिटी से तय होता है। वह तीन संख्याओं में लिखी जाती है, (a, b, c): a में ID सेलेक्टर गिने जाते हैं, b में क्लास, एट्रिब्यूट और pseudo-class, और c में एलिमेंट और pseudo-element। तुलना बाईं ओर से होती है, और बराबरी हो, तो वह नियम जीतता है जो कोड में बाद में आया। inline स्टाइल, जिसे अक्सर (1, 0, 0, 0) लिखते हैं, हर सेलेक्टर से ऊपर है, और !important आम नियमों से ऊपर। ZTools का CSS स्पेसिफ़िसिटी कैलकुलेटर किसी भी सेलेक्टर को पढ़कर उसकी तीनों संख्याएँ दिखाता है। कॉमा लगाकर कई लिखें, तो सबसे ज़्यादा स्पेसिफ़िक पर निशान लगाता है।
+
+<ToolCTA href="https://ztools.zaions.com/css-specificity-calculator" toolName="CSS स्पेसिफ़िसिटी कैलकुलेटर" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"!important का इसमें क्या काम है?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"!important नियम को cascade के ऊँचे स्तर पर ले जाता है। उस स्तर के भीतर स्पेसिफ़िसिटी फिर भी चलती है। कैलकुलेटर सिर्फ़ सेलेक्टर के अंक देता है, इसलिए !important और inline स्टाइल का हिसाब आप ख़ुद रखें।\"}},{\"@type\":\"Question\",\"name\":\":is() और :where() का क्या?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\":is(), :not() और :has() अपने अंदर के सबसे ऊँचे सेलेक्टर की स्पेसिफ़िसिटी लेते हैं। :where() हमेशा (0, 0, 0) है — वह बना ही इसलिए है।\"}},{\"@type\":\"Question\",\"name\":\"pseudo-element और pseudo-class में क्या फ़र्क़ है?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"pseudo-class (:hover, :focus) क्लास में गिने जाते हैं (b)। pseudo-element (::before, ::after) एलिमेंट में (c)।\"}},{\"@type\":\"Question\",\"name\":\"निजता?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"सब ब्राउज़र में।\"}}]}"}</script>
+</head>
+
+## कहाँ काम आता है
+
+### जो CSS नियम नहीं लग रहा, उसकी वजह ढूँढना
+
+"मेरा color: red वाला नियम काम नहीं करता।" अपना सेलेक्टर और ब्राउज़र के स्टाइल पैनल वाला सेलेक्टर, कॉमा लगाकर पेस्ट करें। निशान दूसरे पर लगे, तो वजह वही है।
+
+### ज़रूरत से ज़्यादा भारी सेलेक्टर सुधारना
+
+#main .nav .item.active a — अंक (1, 3, 1)। इसे .nav__link--active बनाएँ — अंक (0, 1, 0)। बाद में बदलना आसान रहेगा।
+
+### CSS cascade सिखाना
+
+"स्पेसिफ़िसिटी की लड़ाई" के पीछे की असली संख्याएँ छात्रों को दिखाएँ। हवा में समझाने से संख्याएँ बेहतर हैं।
+
+### बेवजह का !important टालना
+
+!important लगाने से पहले अपने सेलेक्टर की तुलना उससे करें जो उसे हरा रहा है। अक्सर एक और क्लास काफ़ी होती है।
+
+## यह कैसे काम करता है
+
+1. <strong>सेलेक्टर लिखें</strong> — कोई भी सही CSS सेलेक्टर: .foo, #bar, div, .a .b &gt; .c, [data-x], :hover, ::before।
+2. <strong>पढ़ा जाता है</strong> — css-tree पार्सर सेलेक्टर पढ़कर ID (a), क्लास/एट्रिब्यूट/pseudo-class (b) और एलिमेंट/pseudo-element (c) गिनता है।
+3. <strong>नतीजा दिखता है</strong> — (a, b, c) के रूप में, बाएँ से दाएँ तुलना के लिए। एक ही सेलेक्टर हो, तो रंग बताते हैं कि कौन-सा हिस्सा किस संख्या में गया।
+4. <strong>कई सेलेक्टर की तुलना करें</strong> — उनके बीच कॉमा लगाएँ। हर एक की अपनी पंक्ति होती है, और जीतने वाले पर "सबसे ज़्यादा स्पेसिफ़िक" लिखा होता है। बराबरी हो, तो वह भी बताई जाती है; तब आपके CSS में बाद वाला नियम जीतता है।
+
+## उदाहरण
+
+<p><strong>इनपुट:</strong> <bdi lang="en" dir="ltr" translate="no">{".button"}</bdi></p>
+
+<p><strong>आउटपुट:</strong> <bdi lang="en" dir="ltr" translate="no">{"Specificity: (0, 1, 0)."}</bdi></p>
+
+---
+
+<p><strong>इनपुट:</strong> <bdi lang="en" dir="ltr" translate="no">{"#main .nav .item.active a"}</bdi></p>
+
+<p><strong>आउटपुट:</strong> <bdi lang="en" dir="ltr" translate="no">{"(1, 3, 1) — 1 ID, 3 classes, 1 element."}</bdi></p>
+
+---
+
+<p><strong>इनपुट:</strong> <bdi lang="en" dir="ltr" translate="no">{"a.link, .button"}</bdi></p>
+
+<p><strong>आउटपुट:</strong> <bdi lang="en" dir="ltr" translate="no">{"a.link is (0, 1, 1). .button is (0, 1, 0). The first two numbers tie, so the extra element makes a.link the most specific."}</bdi></p>
+
+---
+
+<p><strong>इनपुट:</strong> <bdi lang="en" dir="ltr" translate="no">{":is(#main, .sidebar) .btn"}</bdi></p>
+
+<p><strong>आउटपुट:</strong> <bdi lang="en" dir="ltr" translate="no">{"(1, 1, 0). :is() counts as its strongest argument, here the ID, even when the element matched through .sidebar."}</bdi></p>
+
+## अक्सर पूछे जाने वाले सवाल
+
+<details>
+<summary><strong>!important का इसमें क्या काम है?</strong></summary>
+
+!important नियम को cascade के ऊँचे स्तर पर ले जाता है। उस स्तर के भीतर स्पेसिफ़िसिटी फिर भी चलती है। कैलकुलेटर सिर्फ़ सेलेक्टर के अंक देता है, इसलिए !important और inline स्टाइल का हिसाब आप ख़ुद रखें।
+
+</details>
+
+<details>
+<summary><strong>:is() और :where() का क्या?</strong></summary>
+
+:is(), :not() और :has() अपने अंदर के सबसे ऊँचे सेलेक्टर की स्पेसिफ़िसिटी लेते हैं। :where() हमेशा (0, 0, 0) है — वह बना ही इसलिए है।
+
+</details>
+
+<details>
+<summary><strong>pseudo-element और pseudo-class में क्या फ़र्क़ है?</strong></summary>
+
+pseudo-class (:hover, :focus) क्लास में गिने जाते हैं (b)। pseudo-element (::before, ::after) एलिमेंट में (c)।
+
+</details>
+
+<details>
+<summary><strong>निजता?</strong></summary>
+
+सब ब्राउज़र में।
+
+</details>
+
+## सुझाव
+
+- (0, 1, 0) का लक्ष्य रखें — सिर्फ़ क्लास वाले सेलेक्टर। ID उन एलिमेंट के लिए रखें जो सचमुच अकेले हों।
+- आपका नियम हार रहा हो, तो उसमें एक क्लास जोड़ें या दूसरा सेलेक्टर सादा करें। !important आख़िरी उपाय रहे।
+- utility-first CSS (Tailwind) में ज़्यादातर क्लास (0, 1, 0) होती हैं, और hover: जैसे रूप एक और जोड़ते हैं। बराबरी में फ़ैसला स्टाइलशीट का क्रम करता है।
+- बिना स्पेसिफ़िसिटी वाला रैपर चाहिए, तो :where() लें।
+
+## अभी आज़माएँ
+
+टूल इस्तेमाल करने के लिए "CSS स्पेसिफ़िसिटी कैलकुलेटर" को <strong>[https://ztools.zaions.com/hi/css-specificity-calculator](https://ztools.zaions.com/hi/css-specificity-calculator)</strong> पर खोलें।
+
+[टूल खोलें ↗](https://ztools.zaions.com/hi/css-specificity-calculator)
+
+---
+
+<small>पिछला अपडेट: 2026-12-26 · लेखक: ZTools टीम · [इस पेज को GitHub पर बदलें](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/hi/docusaurus-plugin-content-docs/current/tools/data/css-specificity.mdx)</small>

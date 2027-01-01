@@ -1,0 +1,129 @@
+---
+id: pdf-to-image
+title: "PDF→画像変換 — PDF のページを JPG、PNG、WebP に"
+description: "PDF のページを JPG、PNG、WebP の画像に変えます。解像度は 72〜288 DPI、画質も選べます。1 ページだけでも、全ページを ZIP でも保存できます。"
+sidebar_label: "PDF→画像変換"
+keywords:
+  - "pdf to image"
+  - "pdf to jpg"
+  - "pdf to png"
+  - "convert pdf to image"
+  - "pdf to webp"
+  - "pdf page to image"
+  - "pdf renderer"
+  - "free pdf to image converter"
+last_update:
+  date: 2026-12-27
+  author: "ZTools チーム"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# PDF→画像変換
+
+PDF から画像への変換は、PDF の各ページを、フォント、画像、ベクター図形の見た目を保ったまま、独立したラスター画像（JPG、PNG、WebP）にします。ZTools の「PDF→画像変換」は、`pdf.js`（Firefox と同じエンジン）で各ページを 1〜4 倍（72〜288 DPI）で描き、Canvas API でエンコードします。1 ページずつでも、すべてを ZIP でも保存できます。サムネイルを作る、PDF をその場で表示しないサービスでプレビューを共有する、図をスライドに取り込む、といった用途に役立ちます。
+
+<ToolCTA href="https://ztools.zaions.com/pdf-to-image" toolName="PDF→画像変換" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"DPI はどれを選べばよいですか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Web 用なら、たいてい 1 倍（72 DPI）か 1.5 倍で足り、高精細の画面でも 2 倍なら鮮明です。印刷には 4 倍を使ってください。288 DPI で、一般的な 300 に近い値です。倍率を上げるほど、ファイルは大きく、処理は遅くなります。\"}},{\"@type\":\"Question\",\"name\":\"文字はくっきりしますか？ぼやけた画像になりますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"くっきりします。pdf.js は、画面を写し取るのではなく、選んだ倍率で本物のフォントの字形を描くからです。ページ自体がスキャンなら、画像の鮮明さはスキャンの限りになります。\"}},{\"@type\":\"Question\",\"name\":\"PDF はアップロードされますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"いいえ。描画はブラウザー内で行います。DevTools → Network を開くと、PDF がどこにも送信されていないことがわかります。\"}},{\"@type\":\"Question\",\"name\":\"1 ページだけ取り出せますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"はい。そのページのダウンロードボタンを押してください。数ページを ZIP に入れるなら、「含めるページ」に「1, 3, 7」のように入力します。\"}},{\"@type\":\"Question\",\"name\":\"出力がとても大きいのはなぜですか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"高い倍率で PNG にすると、ファイルは大きくなります。写真やスキャンなら、品質 85% 前後の JPEG に切り替えるか、倍率を下げてください。\"}},{\"@type\":\"Question\",\"name\":\"ベクターの要素（グラフや線画）は、くっきりした線のまま残りますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"選んだ倍率のピクセルになります。4 倍ならくっきり、1 倍では少しぼやけます。長いほうの辺は最大 5000 ピクセルです。本物のベクターのまま残すには、PDF から SVG に変換するツールで書き出してください。\"}}]}"}</script>
+</head>
+
+## 使いどころ
+
+### PDF の一覧やダウンロードページ用にサムネイルを作る
+
+ダウンロードの一覧には、PDF ごとのプレビュー画像がほしくなります。最初のページを標準の 2 倍で描き、JPG で保存して `/thumbnails/` フォルダーに入れてください。プレビューなら、たいてい 1 ページ目で足ります。
+
+### SNS やチャットアプリで PDF のプレビューを共有する
+
+チャットアプリは画像をその場で表示しますが、PDF は添付ファイル扱いになりがちです。最初のページを JPG にして投稿すれば、ダウンロードする前に何の文書かがわかります。PNG にするなら「用紙を白にする」をオンのままにしておくと、暗い画面のチャットでも黒い文字が読めます。
+
+### ブログ記事やドキュメントに PDF の一部を載せる
+
+必要なページを描き出し、`&lt;img&gt;` で埋め込みます。PDF.js のビューアーを読み込む負担がなく、どのブラウザーや CMS でも表示できます。「用紙を白にする」をオフにした PNG なら、ページの色が透けて見えます。JPEG と WebP の背景は、必ず塗りつぶされます。
+
+### 論文から図やグラフだけを取り出す
+
+ページを 4 倍（288 DPI）で描き、「画像の切り抜き」で必要な図を切り抜きます。画面の解像度しかないスクリーンショットより鮮明です。
+
+## 仕組み
+
+1. <strong>PDF をドラッグ＆ドロップする</strong>：ファイルはブラウザーのメモリに読み込まれ、デバイスの外に出ません。上限は 100 MB です。
+2. <strong>形式と解像度を選ぶ</strong>：PNG（可逆、文字や線画に最適、オフにしない限り用紙は白）、JPEG（小さめ、写真向き）、WebP（最小、書き出しに対応したブラウザーで）があります。JPEG と WebP の用紙は、選んだ背景色で塗られます。「解像度の倍率」は「詳細設定」にあり、1 倍は 72 DPI、標準の 2 倍は 144、4 倍は 288 です。
+3. <strong>必要ならページの範囲を選ぶ</strong>：「含めるページ」を空欄にするとすべてのページ、一覧を入力すると（例：「1, 3-5, 8」）そのページだけが ZIP に入ります。
+4. <strong>「すべてを ZIP でダウンロード」のボタンを押す</strong>：`pdf.js` が各ページを選んだ倍率でキャンバスに描き、それを選んだ形式にエンコードして、画像を ZIP にまとめます。1 つの ZIP には 200 ページまで入ります。
+5. <strong>または 1 ページだけ保存する</strong>：ページごとにダウンロードボタンがあり、その画像だけを保存できます。ファイルにはページ番号が付きます：`report-page-1.png`、`report-page-2.png` など。
+
+## 例
+
+<p><strong>入力：</strong> <bdi lang="en" dir="ltr" translate="no">{"20-page report at 4× (288 DPI), PNG"}</bdi></p>
+
+<p><strong>出力：</strong> <bdi lang="en" dir="ltr" translate="no">{"`report-images.zip` with 20 PNG files, `report-page-1.png` to `report-page-20.png`; an A4 page comes out at about 2380 × 3368 pixels"}</bdi></p>
+
+---
+
+<p><strong>入力：</strong> <bdi lang="en" dir="ltr" translate="no">{"Single-page A4 `contract.pdf` at 2× (144 DPI), JPEG"}</bdi></p>
+
+<p><strong>出力：</strong> <bdi lang="en" dir="ltr" translate="no">{"`contract-page-1.jpg`, about 1190 × 1683 pixels, a good size for a preview"}</bdi></p>
+
+## よくある質問
+
+<details>
+<summary><strong>DPI はどれを選べばよいですか？</strong></summary>
+
+Web 用なら、たいてい 1 倍（72 DPI）か 1.5 倍で足り、高精細の画面でも 2 倍なら鮮明です。印刷には 4 倍を使ってください。288 DPI で、一般的な 300 に近い値です。倍率を上げるほど、ファイルは大きく、処理は遅くなります。
+
+</details>
+
+<details>
+<summary><strong>文字はくっきりしますか？ぼやけた画像になりますか？</strong></summary>
+
+くっきりします。`pdf.js` は、画面を写し取るのではなく、選んだ倍率で本物のフォントの字形を描くからです。ページ自体がスキャンなら、画像の鮮明さはスキャンの限りになります。
+
+</details>
+
+<details>
+<summary><strong>PDF はアップロードされますか？</strong></summary>
+
+いいえ。描画はブラウザー内で行います。DevTools → Network を開くと、PDF がどこにも送信されていないことがわかります。
+
+</details>
+
+<details>
+<summary><strong>1 ページだけ取り出せますか？</strong></summary>
+
+はい。そのページのダウンロードボタンを押してください。数ページを ZIP に入れるなら、「含めるページ」に「1, 3, 7」のように入力します。
+
+</details>
+
+<details>
+<summary><strong>出力がとても大きいのはなぜですか？</strong></summary>
+
+高い倍率で PNG にすると、ファイルは大きくなります。写真やスキャンなら、品質 85% 前後の JPEG に切り替えるか、倍率を下げてください。
+
+</details>
+
+<details>
+<summary><strong>ベクターの要素（グラフや線画）は、くっきりした線のまま残りますか？</strong></summary>
+
+選んだ倍率のピクセルになります。4 倍ならくっきり、1 倍では少しぼやけます。長いほうの辺は最大 5000 ピクセルです。本物のベクターのまま残すには、PDF から SVG に変換するツールで書き出してください。
+
+</details>
+
+## ヒント
+
+- サムネイルには、1 倍か 2 倍の JPEG なら、小さいファイルではっきりしたプレビューになります。
+- 印刷する図には、4 倍の PNG を使いましょう。
+- SNS のプレビューには、表紙を JPG にして、そのまま投稿しましょう。
+- 変換した後のファイルサイズが気になるなら、「画像圧縮」と組み合わせましょう。
+
+## 今すぐ試す
+
+<strong>[https://ztools.zaions.com/ja/pdf-to-image](https://ztools.zaions.com/ja/pdf-to-image)</strong>でPDF→画像変換を開いて使います。
+
+[ツールを開く ↗](https://ztools.zaions.com/ja/pdf-to-image)
+
+---
+
+<small>最終更新：2026-12-27 · 執筆：ZTools チーム · [このページを GitHub で編集](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/ja/docusaurus-plugin-content-docs/current/tools/pdf/pdf-to-image.mdx)</small>

@@ -1,0 +1,132 @@
+---
+id: json-yaml
+title: "JSON 转 YAML 转换器：也能把 YAML 转为 JSON"
+description: "在 JSON 和 YAML 之间双向转换。显示错误所在的行，数字和布尔值保持原样，缩进可以自己设定。"
+sidebar_label: "JSON 转 YAML 转换器"
+keywords:
+  - "json to yaml"
+  - "yaml to json"
+  - "json yaml converter"
+  - "kubernetes yaml"
+  - "openapi converter"
+  - "config converter"
+  - "free json yaml tool"
+last_update:
+  date: 2026-12-27
+  author: "ZTools 团队"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# JSON 转 YAML 转换器
+
+这个转换器在两种最常用的、人能读懂的结构化数据格式之间双向转换：JSON 简洁，用大括号分隔，程序员用着顺手；YAML 靠缩进表示层级，更便于人阅读，大量用于配置文件。ZTools JSON/YAML 转换器两个方向都支持，转换前先验证输入，保留类型（数字仍是数字，布尔值仍是布尔值），写出 JSON 时展开 YAML 的锚点和别名，还能选择缩进（2 或 4 个空格）并对键排序。
+
+<ToolCTA href="https://ztools.zaions.com/json-yaml" toolName="JSON 转 YAML 转换器" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"什么时候用 JSON，什么时候用 YAML？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"JSON：程序处理的数据、API 请求和响应、机器之间通信。优点是规范更简单，解析更快，没有缩进陷阱。YAML：人工编写的配置文件（Kubernetes、CI、OpenAPI）。优点是易读，支持注释，标点干扰少。\"}},{\"@type\":\"Question\",\"name\":\"YAML 能表达 JSON 不能表达的内容吗？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"能：注释、锚点和别名（避免重复的引用）、带字面/折叠运算符的多行字符串，以及带标签的类型（例如 !!int \\\"123\\\"）。YAML → JSON 转换会丢失这些：锚点会展开，注释会去掉。\"}},{\"@type\":\"Question\",\"name\":\"有没有 JSON 能做而 YAML 不能做的？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"实际上 YAML 1.2 是 JSON 的超集，有效的 JSON 都是有效的 YAML。JSON → YAML 会保留全部数据，包括很长的数字，不过较旧的浏览器可能会舍入超过 15 位的整数。反方向会丢失注释等 YAML 独有的特性，超过 15 位的整数如果不加引号也会被舍入。\"}},{\"@type\":\"Question\",\"name\":\"日期怎样处理？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"JSON 没有日期类型，日期通常写成 ISO 字符串。YAML 1.1 有时间戳类型，这个转换器会识别它：YAML 中不加引号的 2026-05-05，到 JSON 里会变成 \\\"2026-05-05T00:00:00.000Z\\\"。给日期加上引号，就能保持原样。从 JSON 到 YAML，日期字符串仍是字符串，并会加上引号。\"}},{\"@type\":\"Question\",\"name\":\"有重复的键会怎样？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"在 YAML 中这是错误：转换器会停下，并显示“Duplicated mapping key”和所在行。在 JSON 中，最后一个值生效，前面的会被去掉，没有任何提示，因为 JSON.parse 就是这样工作的。\"}}]}"}</script>
+</head>
+
+## 适用场景
+
+### 在项目之间切换配置格式
+
+GitHub Actions 使用 YAML，较老的 CI 工具使用 JSON。迁移系统时，把现有配置转换过去。
+
+### 以 YAML 阅读 API 响应
+
+JSON 格式的 API 响应密密麻麻，不好浏览。代码审查和事故复盘时转换为 YAML，读起来更轻松。
+
+### 用 JSON 编写 Kubernetes 配置，以 YAML 部署
+
+JSON 更便于用工具生成，YAML 则是 kubectl 常用的格式。用 JSON 编写，部署时再转换。
+
+### 转换 OpenAPI / Swagger 规范
+
+OpenAPI 规范两种格式都能用。有的团队喜欢用 YAML 编写，有的喜欢用 JSON 看差异。团队用哪种就转换成哪种。
+
+## 工作原理
+
+1. <strong>选择方向</strong>：JSON → YAML 或 YAML → JSON，用顶部的两个按钮选择。“交换”会反转方向，并把结果移到输入框。
+2. <strong>粘贴数据</strong>：边输入边检查。JSON 或 YAML 格式有误时会显示错误；解析器能报告位置时，还会给出行号和列号。
+3. <strong>设置输出格式</strong>：YAML 输出：缩进（2 或 4 个空格），块样式（每项一行）或流样式（紧凑，行内）。JSON 输出：2 个空格、4 个空格、一个制表符，或压缩。两种输出都可以按 A 到 Z 对键排序。
+4. <strong>查看转换后的输出</strong>：输入和输出并排显示。可以复制输出，或下载为 converted.yaml 或 converted.json。
+
+## 示例
+
+<p><strong>输入：</strong> <bdi lang="en" dir="ltr" translate="no">{"JSON: {\"name\":\"Alice\",\"tags\":[\"admin\",\"user\"]}"}</bdi></p>
+
+<strong>输出：</strong>
+
+<pre className="typedSample" lang="en" dir="ltr" translate="no">{"YAML:\nname: Alice\ntags:\n  - admin\n  - user"}</pre>
+
+---
+
+<strong>输入：</strong>
+
+<pre className="typedSample" lang="en" dir="ltr" translate="no">{"YAML: a: 1\nb: 2"}</pre>
+
+<p><strong>输出：</strong> <bdi lang="en" dir="ltr" translate="no">{"JSON: {\"a\":1,\"b\":2} (with \"Minify JSON\" on)"}</bdi></p>
+
+---
+
+<strong>输入：</strong>
+
+<pre className="typedSample" lang="en" dir="ltr" translate="no">{"YAML with anchor: defaults: &d\n  retries: 3\nprod: *d"}</pre>
+
+<p><strong>输出：</strong> <bdi lang="en" dir="ltr" translate="no">{"JSON: {\"defaults\":{\"retries\":3},\"prod\":{\"retries\":3}}"}</bdi></p>
+
+## 常见问题
+
+<details>
+<summary><strong>什么时候用 JSON，什么时候用 YAML？</strong></summary>
+
+JSON：程序处理的数据、API 请求和响应、机器之间通信。优点是规范更简单，解析更快，没有缩进陷阱。YAML：人工编写的配置文件（Kubernetes、CI、OpenAPI）。优点是易读，支持注释，标点干扰少。
+
+</details>
+
+<details>
+<summary><strong>YAML 能表达 JSON 不能表达的内容吗？</strong></summary>
+
+能：注释、锚点和别名（避免重复的引用）、带字面/折叠运算符的多行字符串，以及带标签的类型（例如 !!int "123"）。YAML → JSON 转换会丢失这些：锚点会展开，注释会去掉。
+
+</details>
+
+<details>
+<summary><strong>有没有 JSON 能做而 YAML 不能做的？</strong></summary>
+
+实际上 YAML 1.2 是 JSON 的超集，有效的 JSON 都是有效的 YAML。JSON → YAML 会保留全部数据，包括很长的数字，不过较旧的浏览器可能会舍入超过 15 位的整数。反方向会丢失注释等 YAML 独有的特性，超过 15 位的整数如果不加引号也会被舍入。
+
+</details>
+
+<details>
+<summary><strong>日期怎样处理？</strong></summary>
+
+JSON 没有日期类型，日期通常写成 ISO 字符串。YAML 1.1 有时间戳类型，这个转换器会识别它：YAML 中不加引号的 2026-05-05，到 JSON 里会变成 "2026-05-05T00:00:00.000Z"。给日期加上引号，就能保持原样。从 JSON 到 YAML，日期字符串仍是字符串，并会加上引号。
+
+</details>
+
+<details>
+<summary><strong>有重复的键会怎样？</strong></summary>
+
+在 YAML 中这是错误：转换器会停下，并显示“Duplicated mapping key”和所在行。在 JSON 中，最后一个值生效，前面的会被去掉，没有任何提示，因为 JSON.parse 就是这样工作的。
+
+</details>
+
+## 技巧
+
+- 机器之间通信用 JSON，人工编辑的配置用 YAML。
+- YAML 对缩进要求严格，空格稍有差错就无法解析。先看错误中的行号，再把那一行改好。
+- YAML 转 JSON 会丢失注释，如果注释重要，请保留 YAML 版本。
+- 为了让输出一致，每个项目只用一种样式（YAML 的块样式或流样式），不要混用。
+
+## 立即试用
+
+前往 <strong>[https://ztools.zaions.com/zh-Hans/json-yaml](https://ztools.zaions.com/zh-Hans/json-yaml)</strong> 打开并使用“JSON 转 YAML 转换器”。
+
+[打开工具 ↗](https://ztools.zaions.com/zh-Hans/json-yaml)
+
+---
+
+<small>最近更新：2026-12-27 · 作者：ZTools 团队 · [在 GitHub 上编辑此页](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/zh-Hans/docusaurus-plugin-content-docs/current/tools/conversion/json-yaml.mdx)</small>

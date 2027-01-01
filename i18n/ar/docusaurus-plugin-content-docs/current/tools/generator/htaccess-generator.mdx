@@ -1,0 +1,134 @@
+---
+id: htaccess-generator
+title: "منشئ ‎.htaccess: إعادة توجيه وHTTPS وتخزين مؤقت مجانًا"
+description: "أنشئ ملف ‎.htaccess لـ Apache: ‏HTTPS وwww وإعادة توجيه وGZIP وتخزين مؤقت وترويسات أمان ومنع ربط مباشر وصفحات خطأ. فعّل ما تحتاجه وانسخ."
+sidebar_label: "منشئ ‎.htaccess"
+keywords:
+  - "htaccess generator"
+  - "apache redirect generator"
+  - "force https htaccess"
+  - "htaccess rules online"
+  - "apache config generator"
+last_update:
+  date: 2026-12-26
+  author: "فريق ZTools"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# منشئ ‎.htaccess
+
+‏‎.htaccess هو ملف إعدادات Apache لكل مجلد. يتحكم في إعادة التوجيه وHTTPS ومدد التخزين المؤقت والضغط وترويسات الأمان ومنع الربط المباشر وصفحات الخطأ. وصياغته لا ترحم: كلمة خاطئة واحدة ويعيد الموقع الخطأ 500. في منشئ ‎.htaccess من ZTools مفاتيح للقواعد الشائعة، ويكتب الملف كلما غيّرتها، مع تعليق قصير فوق كل كتلة. وهو يكتب بصياغة Apache 2.4. ولا يستطيع اختبار الملف على خادمك، فاحتفظ بنسخة من القديم.
+
+<ToolCTA href="https://ztools.zaions.com/htaccess-generator" toolName="منشئ ‎.htaccess" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"هل يعمل على Nginx؟\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"لا، فإعدادات Nginx بصياغة مختلفة تمامًا، و‎.htaccess خاص بـ Apache. وفي Nginx استخدم ما يقابلها من كتل location وserver.\"}},{\"@type\":\"Question\",\"name\":\"هل تسمح استضافتي بملف ‎.htaccess؟\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"تسمح به معظم الاستضافات المشتركة التي تعمل بـ Apache أو LiteSpeed. ويقرر إعداد AllowOverride في الخادم أي القواعد تُقبل، فاسأل مزود الاستضافة إذا لم يكن لقاعدة أثر.\"}},{\"@type\":\"Question\",\"name\":\"كيف أرجع إذا تعطل شيء؟\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"أعد النسخة المحفوظة من الملف القديم. يقرأ Apache ملف ‎.htaccess مع كل طلب، فيسري التغيير فورًا.\"}},{\"@type\":\"Question\",\"name\":\"هل mod_rewrite متاح دائمًا؟\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"عادةً. القواعد هنا موضوعة داخل فحص IfModule، فيتخطاها الخادم الذي ليس فيه mod_rewrite دون خطأ. وإذا لم تفعل إعادة توجيه شيئًا فاسأل مزود الاستضافة عن الوحدة.\"}},{\"@type\":\"Question\",\"name\":\"ماذا عن الخصوصية؟\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"نعم. يُنشأ الملف في متصفحك ولا يُرفع ما تكتبه. ولا يُطلب منك دخول إلى الاستضافة.\"}}]}"}</script>
+</head>
+
+## حالات الاستخدام
+
+### فرض HTTPS على الموقع كله
+
+يضيف مفتاح واحد قاعدة mod_rewrite التي ترسل كل عنوان http إلى https بالرمز 301. ويمكن إضافة HSTS فوقها حين يعمل HTTPS في كل مكان.
+
+### إعادة التوجيه من نطاق قديم إلى جديد
+
+تنقل موقعًا؟ أضف إعادة توجيه 301 من ‎/‎ إلى ‎https://newdomain.com/‎ في ملف الموقع القديم. يحتفظ Apache ببقية المسار، فيصل ‎/about إلى newdomain.com/about.
+
+### ترويسات التخزين المؤقت في المتصفح
+
+اختر كم يحتفظ المتصفح بملفات HTML وCSS وJavaScript والصور والخطوط، من ساعة واحدة إلى سنة واحدة. فينزّل الزائر العائد أقل.
+
+### إغلاق الملفات الخاصة
+
+يرفض «حماية الملفات الحساسة» طلبات ملفات ‎.env و‎.htpasswd و‎.log و‎.sql و‎.bak. وعرض محتوى المجلدات متوقف من البداية.
+
+### منع الربط المباشر بالصور
+
+امنع المواقع الأخرى من عرض صورك على حساب نقل بياناتك. أدخل نطاقك، فلا يستطيع تحميلها إلا هو والزيارات المباشرة.
+
+## طريقة العمل
+
+1. <strong>فعّل القواعد الشائعة</strong> — فرض HTTPS وGZIP والتخزين المؤقت في المتصفح وإيقاف عرض المجلدات، ومع www أو بلا www.
+2. <strong>افتح «إعدادات متقدمة» للباقي</strong> — مدة التخزين المؤقت لكل نوع ملف، وترويسات الأمان، وحماية الملفات، ومنع الربط المباشر، وإعادة التوجيه (301 أو 302)، وصفحاتك لأخطاء 403 و404 و500.
+3. <strong>انسخ الملف أو نزّله</strong> — يُعاد بناء الملف مع كل تغيير، ومعه عدد أسطره وحجمه. انسخه إلى ملف ‎.htaccess الموجود أو نزّل ملفًا جديدًا.
+4. <strong>اختبر قبل النشر</strong> — يظهر الخطأ في ‎.htaccess فورًا بالرمز 500. جرّبه في موقع تجريبي أو مجلد فرعي أولًا.
+
+## أمثلة
+
+<p><strong>الإدخال:</strong> <bdi lang="en" dir="ltr" translate="no">{"Force HTTPS"}</bdi></p>
+
+<strong>الناتج:</strong>
+
+<pre className="typedSample" lang="en" dir="ltr" translate="no">{"<IfModule mod_rewrite.c>\n  RewriteEngine On\n  RewriteCond %{HTTPS} off\n  RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]\n</IfModule>"}</pre>
+
+---
+
+<p><strong>الإدخال:</strong> <bdi lang="en" dir="ltr" translate="no">{"Browser caching, CSS and JavaScript set to 1 year"}</bdi></p>
+
+<strong>الناتج:</strong>
+
+<pre className="typedSample" lang="en" dir="ltr" translate="no">{"<IfModule mod_expires.c>\n  ExpiresActive On\n  ExpiresByType text/css \"access plus 31536000 seconds\"\n  ExpiresByType application/javascript \"access plus 31536000 seconds\"\n</IfModule>, with lines for HTML, images and fonts too"}</pre>
+
+---
+
+<p><strong>الإدخال:</strong> <bdi lang="en" dir="ltr" translate="no">{"Image hotlinking blocked for example.com"}</bdi></p>
+
+<strong>الناتج:</strong>
+
+<pre className="typedSample" lang="en" dir="ltr" translate="no">{"RewriteCond %{HTTP_REFERER} !^$\nRewriteCond %{HTTP_REFERER} !^https?://(www\\.)?example\\.com/ [NC]\nRewriteRule \\.(jpe?g|png|gif|webp|svg|bmp)$ - [F,NC,L]"}</pre>
+
+## الأسئلة الشائعة
+
+<details>
+<summary><strong>هل يعمل على Nginx؟</strong></summary>
+
+لا، فإعدادات Nginx بصياغة مختلفة تمامًا، و‎.htaccess خاص بـ Apache. وفي Nginx استخدم ما يقابلها من كتل location وserver.
+
+</details>
+
+<details>
+<summary><strong>هل تسمح استضافتي بملف ‎.htaccess؟</strong></summary>
+
+تسمح به معظم الاستضافات المشتركة التي تعمل بـ Apache أو LiteSpeed. ويقرر إعداد AllowOverride في الخادم أي القواعد تُقبل، فاسأل مزود الاستضافة إذا لم يكن لقاعدة أثر.
+
+</details>
+
+<details>
+<summary><strong>كيف أرجع إذا تعطل شيء؟</strong></summary>
+
+أعد النسخة المحفوظة من الملف القديم. يقرأ Apache ملف ‎.htaccess مع كل طلب، فيسري التغيير فورًا.
+
+</details>
+
+<details>
+<summary><strong>هل mod_rewrite متاح دائمًا؟</strong></summary>
+
+عادةً. القواعد هنا موضوعة داخل فحص IfModule، فيتخطاها الخادم الذي ليس فيه mod_rewrite دون خطأ. وإذا لم تفعل إعادة توجيه شيئًا فاسأل مزود الاستضافة عن الوحدة.
+
+</details>
+
+<details>
+<summary><strong>ماذا عن الخصوصية؟</strong></summary>
+
+نعم. يُنشأ الملف في متصفحك ولا يُرفع ما تكتبه. ولا يُطلب منك دخول إلى الاستضافة.
+
+</details>
+
+## نصائح
+
+- احفظ أولًا نسخة من ملف ‎.htaccess الموجود. يحتفظ WordPress بقواعده فيه، فأضف إلى ذلك الملف بدل استبداله.
+- استخدم 301 للنقل الدائم و302 للمؤقت. وتتذكر المتصفحات 301 مدة طويلة، فاختبر بـ 302.
+- ظهر خطأ 500؟ أوقف «تعطيل عرض محتوى المجلدات» أولًا، فبعض الاستضافات لا تسمح بسطر Options الذي يحتاجه.
+- فعّل HSTS أخيرًا. تتذكره المتصفحات سنة، ولكل النطاقات الفرعية، والتراجع عنه صعب.
+
+## جرّبها الآن
+
+افتح «منشئ ‎.htaccess» على <strong>[https://ztools.zaions.com/ar/htaccess-generator](https://ztools.zaions.com/ar/htaccess-generator)</strong> لاستخدام الأداة.
+
+[فتح الأداة ↗](https://ztools.zaions.com/ar/htaccess-generator)
+
+---
+
+<small>آخر تحديث: 2026-12-26 · الكاتب: فريق ZTools · [تعديل هذه الصفحة على GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/ar/docusaurus-plugin-content-docs/current/tools/generator/htaccess-generator.mdx)</small>

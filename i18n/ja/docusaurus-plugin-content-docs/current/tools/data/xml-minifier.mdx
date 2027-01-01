@@ -1,0 +1,129 @@
+---
+id: xml-minifier
+title: "XML の圧縮 — 空白を取り除いて XML 文書を小さく"
+description: "タグの間の空白、コメント、改行を取り除いて XML を圧縮します。必要ならコメントを残せます。減ったバイト数を表示し、XML の整形もできます。無料。"
+sidebar_label: "XML の圧縮"
+keywords:
+  - "xml minifier"
+  - "compress xml"
+  - "xml minify online"
+  - "xml compression"
+  - "remove xml whitespace"
+  - "free xml minifier"
+last_update:
+  date: 2026-12-27
+  author: "ZTools チーム"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# XML の圧縮
+
+XML の圧縮ツールは、人が XML を読む助けにはなっても、転送や保存では場所を取るだけの空白とコメントを取り除きます。ZTools の「XML の圧縮」は、タグの間の字下げと、タグの中の余分なスペースを取り除き、残すと決めない限りコメントも削除します。属性の値、CDATA セクション、要素の中のテキストはそのままです。前後の大きさと、減ったバイト数と割合を表示します。モードを「整形」に切り替えれば、同じページで XML をまた字下げできます。
+
+<ToolCTA href="https://ztools.zaions.com/xml-minifier" toolName="XML の圧縮" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"圧縮すると、XML の意味が変わりますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"いいえ、要素、属性、テキストの値は同じままです。文の途中にタグのある文書では、2 つのタグの間のスペースが 1 つ残ります。テキストを変えるスイッチは「テキスト内の空白をまとめる」で、オンにするまではオフです。\"}},{\"@type\":\"Question\",\"name\":\"コメントは残りますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"初期設定では残りません。先頭に、残しておくべき著作権やライセンスのコメントがある XML ファイルもあります。その場合は、設定を開いて「コメントを削除」をオフにしてください。\"}},{\"@type\":\"Question\",\"name\":\"圧縮した XML は、解析が速くなりますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"読むデータが減る分、少しだけ速くなります。効果が大きいのは、転送と保存です。\"}},{\"@type\":\"Question\",\"name\":\"gzip などの XML のデータ圧縮とは、どう違いますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"このツールの圧縮は空白を取り除くだけで、結果は普通のテキストです。データ圧縮（gzip、EXI）は、バイトをより小さなバイナリ形式に詰め込みます。両者は補い合うものです。最も小さくするには、先に空白を取り除き、それからデータ圧縮をかけてください。\"}},{\"@type\":\"Question\",\"name\":\"圧縮してから、また整形して元に戻せますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"はい。「整形」を選び、圧縮した XML を貼り付けると、スペース 2 個、4 個、タブのどれかでまた字下げされます。削除したコメントは戻りません。\"}}]}"}</script>
+</head>
+
+## 使いどころ
+
+### SOAP/REST API のデータ量を減らす
+
+きれいに字下げした SOAP リクエストには、たくさんのスペースと改行が含まれています。取り除いても、相手のサービスには同じ要素と値が、より少ないバイト数で届きます。
+
+### XML の設定を本番環境に配置する
+
+書くときは見直しのために整形した XML を使い、本番環境には圧縮版を組み込んで、起動時の解析時間とディスク容量を節約します。
+
+### XML をデータベースやログの欄に保存する
+
+冗長な XML は、VARCHAR(2048) の列に収まらないことがあります。先に圧縮して、表示される大きさを確かめましょう。読む必要があるときは、また整形してください。
+
+### XML を JSON や CDATA の中に埋め込む
+
+XML を別の形式の値として入れるときは、圧縮版のほうがずっと扱いやすくなります。エスケープする改行がはるかに少ないからです。
+
+## 仕組み
+
+1. <strong>XML を貼り付ける</strong>：整形済みでもそうでなくても、どんな XML でも構いません。整形式でなければ、理由の付いた警告が表示されます。圧縮はそのまま行いますが、結果を確かめてください。
+2. <strong>取り除くものを選ぶ</strong>：タグの間の字下げは、必ず取り除かれます。「コメントを削除」はオンなので、ライセンスの見出しを残すならオフにしてください。「テキスト内の空白をまとめる」は、テキストそのものを変えるため、オフになっています。
+3. <strong>スペースに意味のある文書を確かめる</strong>：「  hi  」のようなテキストのスペースは残ります。文の途中にある 2 つのタグの間のすき間は、なくなるのではなく、スペース 1 つに縮まります。xml:space="preserve" の付いた要素の中では、テキストもすき間もそのまま残ります。
+4. <strong>圧縮した出力と減った量を読む</strong>：圧縮した XML が入力に合わせて表示され、その上に 36 B → 29 B、−7 B（19%）のような大きさの行が出ます。コピーするか、minified.xml をダウンロードしてください。
+
+## 例
+
+<strong>入力：</strong>
+
+<pre className="typedSample" lang="en" dir="ltr" translate="no">{"<root>\n  <a>x</a>\n  <b>y</b>\n</root>"}</pre>
+
+<p><strong>出力：</strong> <bdi lang="en" dir="ltr" translate="no">{"<root><a>x</a><b>y</b></root>"}</bdi></p>
+
+---
+
+<strong>入力：</strong>
+
+<pre className="typedSample" lang="en" dir="ltr" translate="no">{"<!-- v2 -->\n<a  x=\"1\"   />"}</pre>
+
+<p><strong>出力：</strong> <bdi lang="en" dir="ltr" translate="no">{"<a x=\"1\"/>"}</bdi></p>
+
+---
+
+<p><strong>入力：</strong> <bdi lang="en" dir="ltr" translate="no">{"<p>Hello <b>big</b> <i>world</i></p>"}</bdi></p>
+
+<p><strong>出力：</strong> <bdi lang="en" dir="ltr" translate="no">{"<p>Hello <b>big</b> <i>world</i></p>. Nothing changes: the space between the two inline tags stays, so \"big\" and \"world\" don't touch."}</bdi></p>
+
+## よくある質問
+
+<details>
+<summary><strong>圧縮すると、XML の意味が変わりますか？</strong></summary>
+
+いいえ、要素、属性、テキストの値は同じままです。文の途中にタグのある文書では、2 つのタグの間のスペースが 1 つ残ります。テキストを変えるスイッチは「テキスト内の空白をまとめる」で、オンにするまではオフです。
+
+</details>
+
+<details>
+<summary><strong>コメントは残りますか？</strong></summary>
+
+初期設定では残りません。先頭に、残しておくべき著作権やライセンスのコメントがある XML ファイルもあります。その場合は、設定を開いて「コメントを削除」をオフにしてください。
+
+</details>
+
+<details>
+<summary><strong>圧縮した XML は、解析が速くなりますか？</strong></summary>
+
+読むデータが減る分、少しだけ速くなります。効果が大きいのは、転送と保存です。
+
+</details>
+
+<details>
+<summary><strong>gzip などの XML のデータ圧縮とは、どう違いますか？</strong></summary>
+
+このツールの圧縮は空白を取り除くだけで、結果は普通のテキストです。データ圧縮（gzip、EXI）は、バイトをより小さなバイナリ形式に詰め込みます。両者は補い合うものです。最も小さくするには、先に空白を取り除き、それからデータ圧縮をかけてください。
+
+</details>
+
+<details>
+<summary><strong>圧縮してから、また整形して元に戻せますか？</strong></summary>
+
+はい。「整形」を選び、圧縮した XML を貼り付けると、スペース 2 個、4 個、タブのどれかでまた字下げされます。削除したコメントは戻りません。
+
+</details>
+
+## ヒント
+
+- サーバーが対応しているなら、圧縮した XML にさらに gzip をかけましょう。繰り返されるタグ名は、とてもよく縮みます。
+- 混在コンテンツ（ほかの要素を含む要素の中のテキスト）のあるデータでは、スペースも改行もすべて大切な要素に xml:space="preserve" を付けましょう。その部分は変更されません。
+- ソース管理には人が読める XML を残し、圧縮はビルドのときに行いましょう。圧縮したファイルはコミットしないでください。
+- XML のバイナリ形式である EXI は、gzip をかけたテキストよりさらに小さくなることがありますが、読めるツールははるかに少なくなります。
+
+## 今すぐ試す
+
+<strong>[https://ztools.zaions.com/ja/xml-minifier](https://ztools.zaions.com/ja/xml-minifier)</strong>でXML の圧縮を開いて使います。
+
+[ツールを開く ↗](https://ztools.zaions.com/ja/xml-minifier)
+
+---
+
+<small>最終更新：2026-12-27 · 執筆：ZTools チーム · [このページを GitHub で編集](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/ja/docusaurus-plugin-content-docs/current/tools/data/xml-minifier.mdx)</small>

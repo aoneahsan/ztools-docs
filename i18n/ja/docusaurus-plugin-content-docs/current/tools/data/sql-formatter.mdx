@@ -1,0 +1,134 @@
+---
+id: sql-formatter
+title: "SQL フォーマッター：PostgreSQL、MySQL、T-SQL を字下げして整える"
+description: "乱れた SQL を、字下げされた読みやすいクエリに整えます。PostgreSQL、MySQL、SQL Server、SQLite、Oracle に対応。1 行に圧縮することもできます。"
+sidebar_label: "SQL フォーマッター"
+keywords:
+  - "sql formatter"
+  - "sql beautifier"
+  - "pretty print sql"
+  - "format sql online"
+  - "postgresql formatter"
+  - "mysql formatter"
+  - "tsql formatter"
+  - "sql indent"
+  - "free sql tool"
+last_update:
+  date: 2026-12-27
+  author: "ZTools チーム"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# SQL フォーマッター
+
+SQL フォーマッターは、クエリを、字下げ、キーワードの大文字/小文字、改行のそろった形に書き直します。ZTools の SQL フォーマッターは、PostgreSQL、MySQL、T-SQL（SQL Server）、SQLite、Oracle、標準 SQL の方言に対応しています。どの語をキーワードとみなすか、引用符とコメントをどう読むかは、方言で決まります。ログからコピーしたクエリの整理、コードレビュー用に複数行の WHERE 句を整える作業、ストアドプロシージャやマイグレーションに貼り付ける前の準備に役立ちます。
+
+<ToolCTA href="https://ztools.zaions.com/sql-formatter" toolName="SQL フォーマッター" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"整形すると SQL の意味は変わりますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"「整形」が変えるのは、スペース、改行、キーワードの大文字/小文字だけです。引用符で囲んだ名前やテキストには触れません。date のように、キーワードと同じ名前の列が引用符で囲まれていなければ、その大文字/小文字も変わります。それが問題になるなら「入力のまま」を選んでください。「圧縮」ではコメントも取り除かれ、/*+ ... */ と書いたオプティマイザーのヒントも消えます。\"}},{\"@type\":\"Question\",\"name\":\"どの方言に対応していますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"標準 SQL、MySQL、PostgreSQL、SQLite、SQL Server（T-SQL）、Oracle です。それ以外では、いちばん近いものを選んでください。MariaDB なら MySQL、Redshift なら PostgreSQL、残りは標準 SQL です。\"}},{\"@type\":\"Question\",\"name\":\"プレースホルダーのある動的 SQL を整形できますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"はい。?、$1、:name、@var、?N のプレースホルダーを認識し、そのまま残します。\"}},{\"@type\":\"Question\",\"name\":\"コメントはどう扱われますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"整形では、-- single line も /* block */ も、同じ語の間に残ります。圧縮では取り除かれます。\"}},{\"@type\":\"Question\",\"name\":\"SQL はアップロードされますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"いいえ。整形はすべてブラウザー内の JavaScript で行い、クエリがどこかに送信されることはありません。\"}},{\"@type\":\"Question\",\"name\":\"整形したクエリがおかしく見えるのはなぜですか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"まず、引用符や括弧の警告が出ていないか見てください。次に方言を確かめます。# のコメントには MySQL、[names] には SQL Server が必要です。\"}}]}"}</script>
+</head>
+
+## 使いどころ
+
+### アプリのログからコピーしたクエリを整える
+
+ORM が生成する SQL は、空白のない 500 文字の 1 行であることがよくあります。フォーマッターに貼り付けると、句、列、結合がそれぞれ別の行になった、字下げ付きのクエリになります。
+
+### コードレビューやプルリクエストの前にクエリを整える
+
+コード（Python、Java、Go）に埋め込まれた長いクエリにも、まわりのコードと同じ手入れが必要です。クエリを外で整形し、複数行の文字列として貼り戻せば、レビューする人は横にスクロールせずに論理の誤りを見つけられます。
+
+### チームで SQL の書き方をそろえる
+
+フォーマッターで方言と字下げの設定を 1 つずつ決め、コミットする前にクエリを通しましょう。「SELECT」か「select」かの議論は終わりです。
+
+### 生成されたマイグレーションファイルを整形する
+
+ORM のマイグレーション生成（Alembic、Knex、Prisma migrate）では、長い SQL の行ができることがあります。整形が特に役立つのは、中にある SELECT、INSERT、UPDATE です。CREATE TABLE 文はここでは 1 行のままなので、列は手で改行してください。
+
+## 仕組み
+
+1. <strong>入力欄に SQL を貼り付ける</strong>：文は 1 つでも、セミコロンで区切った複数でも構いません。「サンプルを読み込む」で例が入ります。
+2. <strong>「SQL の方言」を選ぶ</strong>：標準 SQL、MySQL、PostgreSQL、SQLite、MS SQL Server、Oracle から選びます。SQL Server の `TOP` や PostgreSQL の `ILIKE` のように、それぞれ独自のキーワードが加わります。
+3. <strong>字下げの幅とキーワードの大文字/小文字を決める</strong>：「詳細設定」で、字下げはスペース 2、4、8 個かタブ、キーワードは大文字、小文字、入力のままから選べます。カンマは行末に置かれます。
+4. <strong>「整形」か「圧縮」を選ぶ</strong>：結果は入力に合わせて表示されます。クエリを語、文字列、記号に分け、並べ直します。文法は検査しませんが、対応していない括弧や、閉じていない引用符とコメントは警告します。
+5. <strong>確認してコピーする</strong>：元の SQL と整形した出力が左右に並びます。1 クリックでコピーするか、`formatted.sql` としてダウンロードします。元の SQL は残るので、設定を変えて整形し直せます。
+
+## 例
+
+<p><strong>入力：</strong> <bdi lang="en" dir="ltr" translate="no">{"select id,name,email from users where active=true and created_at > '2024-01-01' order by created_at desc limit 10;"}</bdi></p>
+
+<strong>出力：</strong>
+
+<pre className="typedSample" lang="en" dir="ltr" translate="no">{"SELECT\n  id,\n  name,\n  email\nFROM\n  users\nWHERE\n  active = true\n  AND created_at > '2024-01-01'\nORDER BY\n  created_at DESC\nLIMIT 10;"}</pre>
+
+---
+
+<p><strong>入力：</strong> <bdi lang="en" dir="ltr" translate="no">{"WITH active_users AS (SELECT id FROM users WHERE active=true) SELECT count(*) FROM orders o JOIN active_users a ON o.user_id=a.id;"}</bdi></p>
+
+<strong>出力：</strong>
+
+<pre className="typedSample" lang="en" dir="ltr" translate="no">{"WITH active_users AS (\n  SELECT\n    id\n  FROM\n    users\n  WHERE\n    active = true\n)\nSELECT\n  COUNT(*)\nFROM\n  orders o\n  JOIN active_users a ON o.user_id = a.id;"}</pre>
+
+## よくある質問
+
+<details>
+<summary><strong>整形すると SQL の意味は変わりますか？</strong></summary>
+
+「整形」が変えるのは、スペース、改行、キーワードの大文字/小文字だけです。引用符で囲んだ名前やテキストには触れません。date のように、キーワードと同じ名前の列が引用符で囲まれていなければ、その大文字/小文字も変わります。それが問題になるなら「入力のまま」を選んでください。「圧縮」ではコメントも取り除かれ、`/*+ ... */` と書いたオプティマイザーのヒントも消えます。
+
+</details>
+
+<details>
+<summary><strong>どの方言に対応していますか？</strong></summary>
+
+標準 SQL、MySQL、PostgreSQL、SQLite、SQL Server（T-SQL）、Oracle です。それ以外では、いちばん近いものを選んでください。MariaDB なら MySQL、Redshift なら PostgreSQL、残りは標準 SQL です。
+
+</details>
+
+<details>
+<summary><strong>プレースホルダーのある動的 SQL を整形できますか？</strong></summary>
+
+はい。`?`、`$1`、`:name`、`@var`、`?N` のプレースホルダーを認識し、そのまま残します。
+
+</details>
+
+<details>
+<summary><strong>コメントはどう扱われますか？</strong></summary>
+
+整形では、`-- single line` も `/* block */` も、同じ語の間に残ります。圧縮では取り除かれます。
+
+</details>
+
+<details>
+<summary><strong>SQL はアップロードされますか？</strong></summary>
+
+いいえ。整形はすべてブラウザー内の JavaScript で行い、クエリがどこかに送信されることはありません。
+
+</details>
+
+<details>
+<summary><strong>整形したクエリがおかしく見えるのはなぜですか？</strong></summary>
+
+まず、引用符や括弧の警告が出ていないか見てください。次に方言を確かめます。`#` のコメントには MySQL、`[names]` には SQL Server が必要です。
+
+</details>
+
+## ヒント
+
+- チームで方言と書き方を 1 つに決め、それを守りましょう。個人の好みより、そろっていることが大切です。
+- レビューする人が差分で読めるように、マイグレーションはコミットする前に SQL を整形しておきましょう。
+- とても長いクエリは CTE に分けましょう。読みやすくなり、最適化もしやすくなることがよくあります。
+- CI でもっと厳しく書き方を守らせるなら、sqlfluff のようなリンターと組み合わせてください。
+
+## 今すぐ試す
+
+<strong>[https://ztools.zaions.com/ja/sql-formatter](https://ztools.zaions.com/ja/sql-formatter)</strong>でSQL フォーマッターを開いて使います。
+
+[ツールを開く ↗](https://ztools.zaions.com/ja/sql-formatter)
+
+---
+
+<small>最終更新：2026-12-27 · 執筆：ZTools チーム · [このページを GitHub で編集](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/ja/docusaurus-plugin-content-docs/current/tools/data/sql-formatter.mdx)</small>

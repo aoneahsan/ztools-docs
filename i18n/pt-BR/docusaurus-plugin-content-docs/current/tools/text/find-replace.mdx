@@ -1,0 +1,128 @@
+---
+id: find-replace
+title: "Localizar e substituir texto — edição em lote com regex"
+description: "Localize e substitua texto com opções de maiúsculas, palavra inteira e regex. Conta as ocorrências ao vivo e as marca no texto original enquanto você digita."
+sidebar_label: "Localizar e substituir"
+keywords:
+  - "find and replace"
+  - "bulk text replace"
+  - "regex replace"
+  - "replace text online"
+  - "text editor find replace"
+  - "free find replace tool"
+last_update:
+  date: 2026-12-26
+  author: "Equipe do ZTools"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# Localizar e substituir
+
+Uma ferramenta de localizar e substituir procura em um texto uma sequência ou um padrão e o troca pelo texto que você quiser, com opção de diferenciar maiúsculas, limites de palavra inteira e expressões regulares para padrões avançados. A ferramenta Localizar e substituir do ZTools atualiza o resultado enquanto você digita, mostra quantas ocorrências encontrou, marca-as em uma cópia do texto original e, no modo regex, aceita referências ($1, $2), para você reorganizar o que foi encontrado em vez de só trocar textos fixos — útil para renomear variáveis, corrigir formatação inconsistente e limpar exportações de dados.
+
+<ToolCTA href="https://ztools.zaions.com/find-replace" toolName="Localizar e substituir" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"Qual é a diferença entre buscar por texto simples e por regex?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"O texto simples procura exatamente o que você digita. A regex trata a entrada como um padrão, em que caracteres como . * ? + [ ] ^ $ têm significado especial. A regex é mais poderosa, mas exige conhecer a sintaxe.\"}},{\"@type\":\"Question\",\"name\":\"Como procuro um caractere especial literal com regex?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Escape-o com uma barra invertida: \\\\. encontra um ponto literal, \\\\* encontra um asterisco literal, \\\\\\\\ encontra uma barra invertida literal. Se só precisa de busca literal, deixe “Usar regex” desativado e digite os caracteres como são.\"}},{\"@type\":\"Question\",\"name\":\"Por que minha substituição não funciona?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Causas comuns: Diferenciar maiúsculas de minúsculas está ativado e as maiúsculas não batem, Palavra inteira está excluindo ocorrências parciais ou a regex tem um erro de sintaxe (a página então diz o que há de errado). $1 só funciona como grupo com “Usar regex” ativado; em texto simples, é inserido literalmente. Se a contagem é zero, o problema está no texto a localizar.\"}},{\"@type\":\"Question\",\"name\":\"Posso fazer várias substituições de uma vez?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Não de uma só vez: é uma busca e uma substituição por vez. Copie o resultado de volta para a caixa do original e rode o próximo par. A ordem importa (substituir \\\"AB\\\" e depois \\\"B\\\" é diferente de \\\"B\\\" e depois \\\"AB\\\"). Para várias palavras fixas com a mesma substituição, uma regex resolve: (client|customer).\"}},{\"@type\":\"Question\",\"name\":\"A ferramenta envia meu texto a um servidor?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Não. A busca e a substituição rodam no seu navegador, e o texto não é enviado para lugar nenhum, o que importa para documentos sensíveis, código-fonte e dados confidenciais.\"}}]}"}</script>
+</head>
+
+## Casos de uso
+
+### Renomear uma variável em um trecho de código
+
+Cole uma função do projeto, localize cada `userId` e substitua por `accountId`. Ative Palavra inteira para `userIdValue` não ser tocado e Diferenciar maiúsculas de minúsculas para `userID` também não.
+
+### Corrigir termos inconsistentes em um documento
+
+Um rascunho usa "client", "customer" e "user" como se fossem a mesma coisa. Substitua um termo por vez até ficar com uma só palavra. A substituição entra exatamente como você digitou, então, com Diferenciar maiúsculas de minúsculas ativado, faça "Customer" e "customer" em duas passagens separadas.
+
+### Limpar uma exportação CSV com delimitadores errados
+
+Um fornecedor exporta CSVs com ponto e vírgula em vez de vírgula, espaços duplos entre colunas e espaços no fim das linhas. Três passagens curtas resolvem: `;` por `,`, depois ` \{2,\}` por um único espaço, depois `\\s+$` com Várias linhas ativado por nada. Antes, confira se nenhum valor já contém uma vírgula.
+
+### Atualizar datas ou versões em lote
+
+Passe uma documentação de "v2.3" para "v2.4" em centenas de referências. A regex \\bv2\\.3\\.(\\d+)\\b com a substituição v2.4.$1 resolve de "v2.3.0" a "v2.3.99" em uma passagem.
+
+## Como funciona
+
+1. <strong>Cole o texto original</strong> — Ela abre com um exemplo curto; aperte Limpar ou cole por cima. O texto fica no seu navegador, então o único limite de tamanho é a memória dele. A marcação das ocorrências é desligada acima de 20.000 caracteres para a substituição continuar rápida.
+2. <strong>Digite o que localizar</strong> — Texto simples por padrão. Ative “Usar regex” para buscar padrões com metacaracteres como \\d, \\w, ^, $, [...] e grupos de captura (...).
+3. <strong>Configure as opções de busca</strong> — Diferenciar maiúsculas de minúsculas (desativado por padrão), Palavra inteira (só em texto simples), Substituir tudo (desativado, muda só a primeira ocorrência) e duas opções de regex: Várias linhas, em que ^ e $ valem em cada linha, e O ponto inclui a quebra de linha.
+4. <strong>Digite a substituição</strong> — Texto simples ou, com regex ativado, referências como $1, $2 para remontar os grupos encontrados. Uma substituição vazia apaga as ocorrências.
+5. <strong>Confira e copie</strong> — O resultado atualiza enquanto você digita, com a contagem de ocorrências ao lado da caixa Localizar e cada uma marcada em uma cópia do original. Copie o resultado ou baixe como find-replace-result.txt.
+
+## Exemplos
+
+<p><strong>Entrada:</strong> <bdi lang="en" dir="ltr" translate="no">{"\"color, Color, colorful\" · Find: color → Replace: colour (Case sensitive on)"}</bdi></p>
+
+<p><strong>Saída:</strong> <bdi lang="en" dir="ltr" translate="no">{"\"colour, Color, colourful\". 2 matches replaced; \"Color\" stays, and Whole word would have spared \"colorful\" too."}</bdi></p>
+
+---
+
+<p><strong>Entrada:</strong> <bdi lang="en" dir="ltr" translate="no">{"Regex find: \\b(\\d{3})-(\\d{4})\\b → Replace: $1.$2"}</bdi></p>
+
+<p><strong>Saída:</strong> <bdi lang="en" dir="ltr" translate="no">{"Phone numbers like \"555-1234\" become \"555.1234\". Whole-word boundary prevents matching inside longer numbers."}</bdi></p>
+
+---
+
+<p><strong>Entrada:</strong> <bdi lang="en" dir="ltr" translate="no">{"Regex find: \" {2,}\" (two or more spaces) → Replace: \" \" (one space)"}</bdi></p>
+
+<strong>Saída:</strong>
+
+<pre className="typedSample" lang="en" dir="ltr" translate="no">{"\"a    b  c\" becomes \"a b c\". Useful for cleaning copy-pasted text."}</pre>
+
+## Perguntas frequentes
+
+<details>
+<summary><strong>Qual é a diferença entre buscar por texto simples e por regex?</strong></summary>
+
+O texto simples procura exatamente o que você digita. A regex trata a entrada como um padrão, em que caracteres como . * ? + [ ] ^ $ têm significado especial. A regex é mais poderosa, mas exige conhecer a sintaxe.
+
+</details>
+
+<details>
+<summary><strong>Como procuro um caractere especial literal com regex?</strong></summary>
+
+Escape-o com uma barra invertida: \\. encontra um ponto literal, \\* encontra um asterisco literal, \\\\ encontra uma barra invertida literal. Se só precisa de busca literal, deixe “Usar regex” desativado e digite os caracteres como são.
+
+</details>
+
+<details>
+<summary><strong>Por que minha substituição não funciona?</strong></summary>
+
+Causas comuns: Diferenciar maiúsculas de minúsculas está ativado e as maiúsculas não batem, Palavra inteira está excluindo ocorrências parciais ou a regex tem um erro de sintaxe (a página então diz o que há de errado). $1 só funciona como grupo com “Usar regex” ativado; em texto simples, é inserido literalmente. Se a contagem é zero, o problema está no texto a localizar.
+
+</details>
+
+<details>
+<summary><strong>Posso fazer várias substituições de uma vez?</strong></summary>
+
+Não de uma só vez: é uma busca e uma substituição por vez. Copie o resultado de volta para a caixa do original e rode o próximo par. A ordem importa (substituir "AB" e depois "B" é diferente de "B" e depois "AB"). Para várias palavras fixas com a mesma substituição, uma regex resolve: (client|customer).
+
+</details>
+
+<details>
+<summary><strong>A ferramenta envia meu texto a um servidor?</strong></summary>
+
+Não. A busca e a substituição rodam no seu navegador, e o texto não é enviado para lugar nenhum, o que importa para documentos sensíveis, código-fonte e dados confidenciais.
+
+</details>
+
+## Dicas
+
+- Olhe a contagem de ocorrências antes de copiar — um número surpreendente em geral significa que o padrão pega mais do que você esperava.
+- Use limites de palavra (\\b na regex, a opção Palavra inteira no texto simples) para evitar desastres com ocorrências parciais.
+- Para padrões linha a linha, ative Várias linhas para que ^ e $ valham em cada linha, não só no início e no fim do texto.
+- Guarde em uma nota sua os padrões de regex que você reutiliza — a página não se lembra deles depois que você sai.
+
+## Testar agora
+
+Abra Localizar e substituir em <strong>[https://ztools.zaions.com/pt-BR/find-replace](https://ztools.zaions.com/pt-BR/find-replace)</strong> para usar a ferramenta.
+
+[Abrir a ferramenta ↗](https://ztools.zaions.com/pt-BR/find-replace)
+
+---
+
+<small>Última atualização: 2026-12-26 · Autoria: Equipe do ZTools · [Editar esta página no GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/pt-BR/docusaurus-plugin-content-docs/current/tools/text/find-replace.mdx)</small>

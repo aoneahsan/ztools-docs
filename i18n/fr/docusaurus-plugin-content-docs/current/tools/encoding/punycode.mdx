@@ -1,0 +1,133 @@
+---
+id: punycode
+title: "Convertisseur Punycode : domaines Unicode IDN ↔ ASCII (xn--)"
+description: "Convertissez des noms de domaine internationalisés (IDN) en punycode (xn--) et inversement, domaine ou URL complète. Voyez chaque label et repérez les lettres sosies."
+sidebar_label: "Convertisseur Punycode"
+keywords:
+  - "punycode converter"
+  - "idn converter"
+  - "xn-- domain"
+  - "unicode domain"
+  - "free punycode tool"
+last_update:
+  date: 2026-12-27
+  author: "L’équipe ZTools"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# Convertisseur Punycode
+
+Le punycode est l’encodage compatible ASCII (RFC 3492) qui représente les noms de domaine Unicode : il permet aux navigateurs et aux résolveurs DNS de gérer des IDN comme `bücher.de` en les traduisant en `xn--bcher-kva.de` pour le transport. Passer de l’un à l’autre est indispensable pour travailler avec un trafic web international, enregistrer un domaine IDN, déboguer le DNS d’un e-mail ou détecter une attaque par homographe, quand un pirate enregistre `аррle.com` (а et р cyrilliques, l et e latins) en espérant que ses victimes ne verront rien. Le Convertisseur Punycode de ZTools traite un domaine, une URL complète ou un label seul, montre comment chaque label a été converti et tourne dans votre navigateur, sans envoyer le nom à un serveur.
+
+<ToolCTA href="https://ztools.zaions.com/punycode" toolName="Convertisseur Punycode" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"Pourquoi le navigateur montre-t-il de l’Unicode quand les serveurs voient du punycode ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Le DNS ne transporte que de l’ASCII. Le navigateur convertit en punycode l’IDN de la barre d’adresse avant de le résoudre. L’utilisateur voit bücher.de ; le résolveur reçoit xn--bcher-kva.de.\"}},{\"@type\":\"Question\",\"name\":\"Tous les navigateurs affichent-ils l’Unicode de la même façon ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Non, ils montrent le punycode pour les domaines suspects qui mélangent les écritures, afin de déjouer les attaques par homographe. Chrome, Firefox et Safari ont tous des règles qui révèlent le punycode dans ces cas.\"}},{\"@type\":\"Question\",\"name\":\"Comment savoir si un domaine est une attaque par homographe ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Encodez-le ici. Un nom composé seulement de lettres ASCII simples ne change pas ; un nom avec une lettre sosie gagne un xn--. Comparez ensuite le punycode avec la vraie adresse. L’outil ne juge pas à votre place, et un domaine étranger honnête a lui aussi une forme en xn--.\"}},{\"@type\":\"Question\",\"name\":\"Les domaines à emojis sont-ils permis ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Une poignée de TLD (.ws, .to) les acceptent. La plupart non. Le punycode les encode, mais le registre doit l’autoriser.\"}},{\"@type\":\"Question\",\"name\":\"Pourquoi ma conversion échoue-t-elle ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Au décodage, ce qui suit xn-- n’est pas du punycode valide, en général à cause d’un caractère manquant ou en trop. À l’encodage, vérifiez que le type d’entrée convient : une adresse web entière demande URL complète.\"}},{\"@type\":\"Question\",\"name\":\"Les sous-domaines se convertissent-ils indépendamment ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Oui, chaque label se convertit séparément. Vous pouvez mélanger des labels Unicode et ASCII (un sous-domaine Unicode sur une racine ASCII).\"}}]}"}</script>
+</head>
+
+## Cas d’utilisation
+
+### Enregistrer un domaine international
+
+Un libraire allemand enregistre `bücher.de`. Certains formulaires de bureaux d’enregistrement et de DNS n’acceptent que la forme punycode. Convertissez une fois et envoyez.
+
+### Déboguer le DNS d’un e-mail
+
+Les e-mails vers `测试.中国` sont rejetés. Convertissez en punycode (`xn--0zwm56d.xn--fiqs8s`) pour examiner les enregistrements MX avec des outils DNS ordinaires.
+
+### Détecter l’hameçonnage et les homographes
+
+Un lien dans un e-mail a l’air juste mais quelque chose cloche. Collez-le avec Encoder activé et URL complète sélectionnée. Si l’adresse d’une marque que vous connaissez devient un nom commençant par xn--, au moins une lettre n’est pas celle que vous croyez.
+
+### Journaux et rapports
+
+Les journaux montrent parfois du punycode ; les humains veulent de l’Unicode. Convertissez pour les rapports et les tableaux de bord.
+
+## Comment ça marche
+
+1. <strong>Choisissez un sens et collez</strong> : Encoder transforme l’Unicode (`bücher.de`) en punycode ; Décoder ramène `xn--bcher-kva.de` à l’original. Inverser change le sens et reprend le résultat.
+2. <strong>Convertissez</strong> : Le résultat apparaît pendant la saisie. Chaque label se convertit séparément, et les labels en ASCII simple comme « com » restent tels quels.
+3. <strong>Lisez le détail des labels</strong> : Une liste montre chaque partie du nom avec sa forme convertie et la marque « converti » ou « inchangé » : vous voyez laquelle contient les lettres inhabituelles.
+4. <strong>Choisissez le type d’entrée</strong> : Les paramètres avancés proposent Domaine, URL complète (seul l’hôte change ; le chemin et la requête restent) et Label seul (brut), qui omet le préfixe xn--.
+5. <strong>Copiez</strong> : Copiez le résultat ou téléchargez-le en fichier texte.
+
+## Exemples
+
+<p><strong>Saisie :</strong> <bdi lang="en" dir="ltr" translate="no">{"bücher.de"}</bdi></p>
+
+<p><strong>Résultat :</strong> <bdi lang="en" dir="ltr" translate="no">{"xn--bcher-kva.de"}</bdi></p>
+
+---
+
+<p><strong>Saisie :</strong> <bdi lang="en" dir="ltr" translate="no">{"xn--0zwm56d.xn--fiqs8s"}</bdi></p>
+
+<p><strong>Résultat :</strong> <bdi lang="en" dir="ltr" translate="no">{"测试.中国"}</bdi></p>
+
+---
+
+<p><strong>Saisie :</strong> <bdi lang="en" dir="ltr" translate="no">{"аррle.com (Cyrillic а, р, р)"}</bdi></p>
+
+<p><strong>Résultat :</strong> <bdi lang="en" dir="ltr" translate="no">{"xn--le-6kc8da.com (the real apple.com would stay apple.com)"}</bdi></p>
+
+## Questions fréquentes
+
+<details>
+<summary><strong>Pourquoi le navigateur montre-t-il de l’Unicode quand les serveurs voient du punycode ?</strong></summary>
+
+Le DNS ne transporte que de l’ASCII. Le navigateur convertit en punycode l’IDN de la barre d’adresse avant de le résoudre. L’utilisateur voit `bücher.de` ; le résolveur reçoit `xn--bcher-kva.de`.
+
+</details>
+
+<details>
+<summary><strong>Tous les navigateurs affichent-ils l’Unicode de la même façon ?</strong></summary>
+
+Non, ils montrent le punycode pour les domaines suspects qui mélangent les écritures, afin de déjouer les attaques par homographe. Chrome, Firefox et Safari ont tous des règles qui révèlent le punycode dans ces cas.
+
+</details>
+
+<details>
+<summary><strong>Comment savoir si un domaine est une attaque par homographe ?</strong></summary>
+
+Encodez-le ici. Un nom composé seulement de lettres ASCII simples ne change pas ; un nom avec une lettre sosie gagne un xn--. Comparez ensuite le punycode avec la vraie adresse. L’outil ne juge pas à votre place, et un domaine étranger honnête a lui aussi une forme en xn--.
+
+</details>
+
+<details>
+<summary><strong>Les domaines à emojis sont-ils permis ?</strong></summary>
+
+Une poignée de TLD (.ws, .to) les acceptent. La plupart non. Le punycode les encode, mais le registre doit l’autoriser.
+
+</details>
+
+<details>
+<summary><strong>Pourquoi ma conversion échoue-t-elle ?</strong></summary>
+
+Au décodage, ce qui suit xn-- n’est pas du punycode valide, en général à cause d’un caractère manquant ou en trop. À l’encodage, vérifiez que le type d’entrée convient : une adresse web entière demande URL complète.
+
+</details>
+
+<details>
+<summary><strong>Les sous-domaines se convertissent-ils indépendamment ?</strong></summary>
+
+Oui, chaque label se convertit séparément. Vous pouvez mélanger des labels Unicode et ASCII (un sous-domaine Unicode sur une racine ASCII).
+
+</details>
+
+## Astuces
+
+- Lors d’un audit de sécurité, encodez une adresse suspecte avant de cliquer dessus. Un résultat en xn-- là où vous attendiez des lettres simples est une raison de s’arrêter.
+- Les majuscules ne changent rien : `BÜCHER.de` et `bücher.de` donnent tous deux `xn--bcher-kva.de`, comme dans un navigateur.
+- Les journaux gardent en général la forme xn--. Décodez-la avant de mettre le nom dans un rapport.
+- Le DNS enregistre la forme punycode ; cherchez donc les enregistrements MX, SPF et DKIM sous le nom en xn--.
+- Cette page ne vérifie pas si un nom peut être enregistré ni s’il est assez court ; le DNS autorise 63 caractères par label.
+
+## Essayer maintenant
+
+Ouvrez Convertisseur Punycode sur <strong>[https://ztools.zaions.com/fr/punycode](https://ztools.zaions.com/fr/punycode)</strong> pour utiliser l’outil.
+
+[Ouvrir l’outil ↗](https://ztools.zaions.com/fr/punycode)
+
+---
+
+<small>Dernière mise à jour : 2026-12-27 · Auteur : L’équipe ZTools · [Modifier cette page sur GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/fr/docusaurus-plugin-content-docs/current/tools/encoding/punycode.mdx)</small>

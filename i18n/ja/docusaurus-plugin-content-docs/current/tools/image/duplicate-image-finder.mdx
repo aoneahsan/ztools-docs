@@ -1,0 +1,134 @@
+---
+id: duplicate-image-finder
+title: "重複画像の検出 — 完全に同じ写真と似た写真"
+description: "最大 500 枚の画像から、重複した写真や似た写真を発見。知覚ハッシュが、サイズ変更や再圧縮をしたコピーも見つけます。ブラウザー内で動作し、アップロードはありません。"
+sidebar_label: "重複画像の検出"
+keywords:
+  - "duplicate image finder"
+  - "find duplicate photos"
+  - "similar image finder"
+  - "phash photo deduplicator"
+  - "free duplicate finder"
+  - "photo library cleanup"
+last_update:
+  date: 2026-12-26
+  author: "ZTools チーム"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# 重複画像の検出
+
+重複画像の検出は、たくさんの画像を調べて、同じものや見た目の似たものをグループにまとめるツールです。使うのは知覚ハッシュで、バイトではなく見た目を比べるため、サイズ変更や再圧縮をしたコピーも見つかります。ディスクの空きを増やす、写真の重複を整理する、CMS やマーケットプレイスにアップロードする前にフォルダーを点検する、といった場面で使えます。ZTools の重複画像の検出は、すべてブラウザー内で動作します。最大 500 枚の画像から 1 枚ごとに 64 ビットの指紋（pHash、dHash、aHash）を作り、似た画像のグループを類似度とともに表示するので、どのコピーを残すかを決められます。
+
+<ToolCTA href="https://ztools.zaions.com/tools/duplicate-image-finder" toolName="重複画像の検出" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"サイズを変えた重複をどうやって見つけるのですか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"知覚ハッシュは、画像を小さなグレースケールの格子に縮めて、その模様をハッシュにします。サイズ変更や再圧縮では模様が変わらないので、ハッシュは近いままです。90° 回したコピーは模様が変わるため、一致しません。\"}},{\"@type\":\"Question\",\"name\":\"類似度のしきい値はどれくらいがよいですか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"たいていは標準の 90% のままで大丈夫です。64 ビットのうち 6 ビットまでの違いを許します。ほぼ確実なコピーだけにしたいなら、95% 以上に上げてください。80% ほどを下回ると、ただ似ているだけの画像も混ざり始めます。\"}},{\"@type\":\"Question\",\"name\":\"左右反転したコピーは見つかりますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"いいえ。反転した画像の指紋は別のものになります。確かめるには、「画像の回転と反転」で反転し、そのコピーを追加してください。\"}},{\"@type\":\"Question\",\"name\":\"実際にファイルを削除しますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"いいえ。このツールは重複を知らせ、削除したいものに印を付けられるようにするだけです。ファイルは、自分のフォルダーからご自身で削除してください。\"}},{\"@type\":\"Question\",\"name\":\"どれくらい大きなフォルダーまで扱えますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"一度に 500 枚まで、1 枚 30 MB までです。もっと多いときは、1 か月分ずつ、1 フォルダーずつのように分けて調べてください。\"}},{\"@type\":\"Question\",\"name\":\"RAW ファイルに対応していますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"いいえ。ブラウザーは CR2、NEF、ARW を開けないので、先に JPG を書き出してください。HEIC の写真も、多くのブラウザーでは JPG への変換が必要です。\"}}]}"}</script>
+</head>
+
+## 使いどころ
+
+### スマートフォンの写真のバックアップを整理する
+
+何年分ものバックアップには、連写や、WhatsApp で転送された同じ写真のコピーがたまります。グループを見つけて、それぞれ 1 枚だけ残しましょう。
+
+### 出品前にカタログを点検する
+
+同じ商品写真を誤って 2 回、あるいは別のサイズでもう 1 回アップロードしてしまうことがあります。カタログを公開する前に、重複を調べましょう。
+
+### ディスクの空きを増やす
+
+デザイナーの手元には、同じヒーロー画像がいくつもの版で残りがちです。各グループで最も大きいコピーだけを残したときに、どれだけ容量を節約できるかが、まとめに表示されます。
+
+### 盗用や使い回しの点検
+
+提出された画像と手元の参照画像を、合わせて 500 枚まで一緒に追加すると、写しや、少し手を加えた使い回しを見つけられます。
+
+## 仕組み
+
+1. <strong>画像を追加する</strong>：フォルダーを開いてファイルを選び、ドロップします。JPG、PNG、GIF、WebP を、1 枚 30 MB まで、500 枚まで追加できます。ブラウザーが手元で読み取り、何もアップロードされません。
+2. <strong>ハッシュを計算する</strong>：画像を 1 枚ずつ小さなグレースケールの格子に縮め、64 ビットの指紋に変えます。標準は pHash で、dHash と aHash は「詳細設定」にあります。
+3. <strong>似たものをまとめる</strong>：指紋の違いが数ビットしかない画像が、1 つのグループになります。類似度のスライダーは 50〜100% で、最初は 90% です。「完全な重複のみ」をオンにすることもできます。
+4. <strong>グループを確かめる</strong>：グループごとに、サムネイル、ファイルサイズ、縦横サイズ、類似度が表示されます。いちばん大きいファイルに「残す」の印が付きます。「組ごと」の表示では、一致した組がすべて並びます。
+5. <strong>印を付けて、自分で削除する</strong>：要らないコピーの「削除の印を付ける」を押し、そのファイルを自分のフォルダーから削除します。印は、このページの中だけの覚え書きです。
+
+## 例
+
+<p><strong>入力：</strong> <bdi lang="en" dir="ltr" translate="no">{"photo.jpg (4 MB) and photo-copy.jpg, the same file twice"}</bdi></p>
+
+<p><strong>出力：</strong> <bdi lang="en" dir="ltr" translate="no">{"One group of 2 at 100% match, with 4 MB to save"}</bdi></p>
+
+---
+
+<p><strong>入力：</strong> <bdi lang="en" dir="ltr" translate="no">{"Two images whose fingerprints differ in 6 of 64 bits"}</bdi></p>
+
+<p><strong>出力：</strong> <bdi lang="en" dir="ltr" translate="no">{"91% match: grouped at the default 90%, separate at 91% or higher"}</bdi></p>
+
+---
+
+<p><strong>入力：</strong> <bdi lang="en" dir="ltr" translate="no">{"Original + resized + recompressed copy"}</bdi></p>
+
+<p><strong>出力：</strong> <bdi lang="en" dir="ltr" translate="no">{"Usually one group of three, because size and compression barely change the fingerprint"}</bdi></p>
+
+## よくある質問
+
+<details>
+<summary><strong>サイズを変えた重複をどうやって見つけるのですか？</strong></summary>
+
+知覚ハッシュは、画像を小さなグレースケールの格子に縮めて、その模様をハッシュにします。サイズ変更や再圧縮では模様が変わらないので、ハッシュは近いままです。90° 回したコピーは模様が変わるため、一致しません。
+
+</details>
+
+<details>
+<summary><strong>類似度のしきい値はどれくらいがよいですか？</strong></summary>
+
+たいていは標準の 90% のままで大丈夫です。64 ビットのうち 6 ビットまでの違いを許します。ほぼ確実なコピーだけにしたいなら、95% 以上に上げてください。80% ほどを下回ると、ただ似ているだけの画像も混ざり始めます。
+
+</details>
+
+<details>
+<summary><strong>左右反転したコピーは見つかりますか？</strong></summary>
+
+いいえ。反転した画像の指紋は別のものになります。確かめるには、「画像の回転と反転」で反転し、そのコピーを追加してください。
+
+</details>
+
+<details>
+<summary><strong>実際にファイルを削除しますか？</strong></summary>
+
+いいえ。このツールは重複を知らせ、削除したいものに印を付けられるようにするだけです。ファイルは、自分のフォルダーからご自身で削除してください。
+
+</details>
+
+<details>
+<summary><strong>どれくらい大きなフォルダーまで扱えますか？</strong></summary>
+
+一度に 500 枚まで、1 枚 30 MB までです。もっと多いときは、1 か月分ずつ、1 フォルダーずつのように分けて調べてください。
+
+</details>
+
+<details>
+<summary><strong>RAW ファイルに対応していますか？</strong></summary>
+
+いいえ。ブラウザーは CR2、NEF、ARW を開けないので、先に JPG を書き出してください。HEIC の写真も、多くのブラウザーでは JPG への変換が必要です。
+
+</details>
+
+## ヒント
+
+- このツールがファイルを変えることはないので、元のファイルにそのまま使えます。
+- 削除する前に、縦横のピクセル数を比べましょう。印が付くのは最も大きいファイルで、解像度が最も高いとは限りません。
+- 確実な一致だけがほしいときは、類似度を 95% 以上に上げましょう。下げるのは、手を加えた版を探すときだけにします。
+- カタログの点検では、削除する前にどのグループも原寸で見ましょう。誤って消すと、あとがたいへんです。
+- 定期的に調べ直しましょう。重複は気づかないうちにたまります。
+
+## 今すぐ試す
+
+<strong>[https://ztools.zaions.com/ja/tools/duplicate-image-finder](https://ztools.zaions.com/ja/tools/duplicate-image-finder)</strong>で重複画像の検出を開いて使います。
+
+[ツールを開く ↗](https://ztools.zaions.com/ja/tools/duplicate-image-finder)
+
+---
+
+<small>最終更新：2026-12-26 · 執筆：ZTools チーム · [このページを GitHub で編集](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/ja/docusaurus-plugin-content-docs/current/tools/image/duplicate-image-finder.mdx)</small>

@@ -1,0 +1,130 @@
+---
+id: list-shuffler
+title: "列表打乱：在线随机排列顺序，公平打乱，免费"
+description: "用公平的 Fisher-Yates 洗牌算法和安全随机数，把任何列表打乱成随机顺序。粘贴名字或任务，打乱，再复制新的顺序。"
+sidebar_label: "列表打乱"
+keywords:
+  - "list shuffler online"
+  - "randomize list order"
+  - "fisher yates shuffle"
+  - "shuffle names raffle"
+  - "random list order"
+last_update:
+  date: 2026-12-26
+  author: "ZTools 团队"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# 列表打乱
+
+列表打乱工具把各项重新排成随机顺序。算法公平的话，每种排列出现的可能性都相同。常见的偷懒做法是用随机比较来排序，这样会有偏差；正确的算法是 Fisher-Yates（也叫 Knuth 洗牌），它从末尾开始，把每个元素与它自己或前面随机一个元素交换。ZTools 列表打乱每次都用 Fisher-Yates，随机数来自浏览器中密码学安全的生成器 crypto.getRandomValues。你还可以移除重复项，给结果编号，或只显示前几名作为获奖者。
+
+<ToolCTA href="https://ztools.zaions.com/list-shuffler" toolName="列表打乱" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"为什么不按随机数排序？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"用随机比较来排序，某些顺序会比其他顺序更常出现，因为排序算法要求比较结果前后一致。Fisher-Yates 让每种顺序的可能性都相同。\"}},{\"@type\":\"Question\",\"name\":\"Math.random 够好吗？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"用于游戏和测试可以。如果有人猜中结果就能得利，这种抽取就不适合用它，所以这个工具不用。每次打乱的随机数都来自 crypto.getRandomValues。\"}},{\"@type\":\"Question\",\"name\":\"有人能反推出结果吗？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"不能。随机数来自密码学安全的生成器，没有人能根据之前的结果预测下一次。\"}},{\"@type\":\"Question\",\"name\":\"这个工具会记录我的列表吗？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"不会，全部在浏览器中完成，列表绝不会离开你的设备。\"}},{\"@type\":\"Question\",\"name\":\"最大能处理多长的列表？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"没有固定限制。耗时随项数成比例增加，上限取决于你设备的内存。\"}},{\"@type\":\"Question\",\"name\":\"它和列表随机排序有什么不同？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"打乱的方法相同。列表随机排序另有按 A → Z 和 Z → A 排序的按钮，这个工具可以给结果编号。\"}}]}"}</script>
+</head>
+
+## 适用场景
+
+### 公平抽奖
+
+粘贴名单，把“抽取获奖者（前 N 名）”设为奖品数量，然后打乱。每一项的机会都相同。
+
+### 打乱测验题目
+
+题目的顺序不应透露规律。每场测验都把答案列表打乱一次。
+
+### 随机分配工作
+
+结对编程轮换：先打乱，再分组，“谁和谁搭档”就不会有偏向。
+
+### 打乱播放列表
+
+有些音乐应用会把同一歌手的歌隔开，并不是真正随机。用 Fisher-Yates 打乱曲目列表，得到的才是真正的随机顺序，所以同一歌手的两首歌也可能挨在一起。
+
+## 工作原理
+
+1. <strong>粘贴列表</strong>：每行一项。空行保留还是跳过，由开关决定。
+2. <strong>设置选项（可选）</strong>：在“高级设置”中，可以移除重复项、为输出编号，或只显示前 N 项作为获奖者。
+3. <strong>打乱</strong>：点击“打乱列表”。点击“再次打乱”会得到新的顺序，与上一次毫无关系。
+4. <strong>复制结果</strong>：复制打乱后的列表，或下载为文本文件。原来的列表仍留在旁边。
+
+## 示例
+
+<p><strong>输入：</strong> <bdi lang="en" dir="ltr" translate="no">{"[A, B, C, D, E]"}</bdi></p>
+
+<p><strong>输出：</strong> <bdi lang="en" dir="ltr" translate="no">{"One shuffle: [C, A, E, B, D]. Another shuffle: [B, D, A, C, E]. All 120 permutations equally likely."}</bdi></p>
+
+---
+
+<p><strong>输入：</strong> <bdi lang="en" dir="ltr" translate="no">{"500 names, pick 3 winners"}</bdi></p>
+
+<p><strong>输出：</strong> <bdi lang="en" dir="ltr" translate="no">{"The first 3 names after a full shuffle, with a \"Picked 3 of 500\" badge. Every group of 3 is equally likely."}</bdi></p>
+
+---
+
+<p><strong>输入：</strong> <bdi lang="en" dir="ltr" translate="no">{"Cryptographic shuffle of a 1,000-item raffle"}</bdi></p>
+
+<p><strong>输出：</strong> <bdi lang="en" dir="ltr" translate="no">{"crypto.getRandomValues backs the RNG; an attacker can't predict the result without compromising the OS RNG."}</bdi></p>
+
+## 常见问题
+
+<details>
+<summary><strong>为什么不按随机数排序？</strong></summary>
+
+用随机比较来排序，某些顺序会比其他顺序更常出现，因为排序算法要求比较结果前后一致。Fisher-Yates 让每种顺序的可能性都相同。
+
+</details>
+
+<details>
+<summary><strong>Math.random 够好吗？</strong></summary>
+
+用于游戏和测试可以。如果有人猜中结果就能得利，这种抽取就不适合用它，所以这个工具不用。每次打乱的随机数都来自 crypto.getRandomValues。
+
+</details>
+
+<details>
+<summary><strong>有人能反推出结果吗？</strong></summary>
+
+不能。随机数来自密码学安全的生成器，没有人能根据之前的结果预测下一次。
+
+</details>
+
+<details>
+<summary><strong>这个工具会记录我的列表吗？</strong></summary>
+
+不会，全部在浏览器中完成，列表绝不会离开你的设备。
+
+</details>
+
+<details>
+<summary><strong>最大能处理多长的列表？</strong></summary>
+
+没有固定限制。耗时随项数成比例增加，上限取决于你设备的内存。
+
+</details>
+
+<details>
+<summary><strong>它和列表随机排序有什么不同？</strong></summary>
+
+打乱的方法相同。列表随机排序另有按 A → Z 和 Z → A 排序的按钮，这个工具可以给结果编号。
+
+</details>
+
+## 技巧
+
+- 抽奖时，请共享屏幕再按按钮，并把列表和结果一起截图。打乱无法重现，截图就是你的记录。
+- 先把列表整理好再打乱。编辑列表，或更改去除空白、空行、重复项的设置，都会清除打乱的结果。
+- 要抽出 N 名获奖者，把“抽取获奖者（前 N 名）”设为 N。如果同一个名字可以中奖两次，请使用随机抽取，它可以允许重复。
+
+## 立即试用
+
+前往 <strong>[https://ztools.zaions.com/zh-Hans/list-shuffler](https://ztools.zaions.com/zh-Hans/list-shuffler)</strong> 打开并使用“列表打乱”。
+
+[打开工具 ↗](https://ztools.zaions.com/zh-Hans/list-shuffler)
+
+---
+
+<small>最近更新：2026-12-26 · 作者：ZTools 团队 · [在 GitHub 上编辑此页](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/zh-Hans/docusaurus-plugin-content-docs/current/tools/data/list-shuffler.mdx)</small>

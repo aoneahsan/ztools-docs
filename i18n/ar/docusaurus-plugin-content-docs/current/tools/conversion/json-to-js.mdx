@@ -1,0 +1,133 @@
+---
+id: json-to-js
+title: "محوّل JSON إلى JavaScript: إنشاء كائن JavaScript مجانًا"
+description: "حوّل JSON إلى كائن JavaScript بصياغة أنظف: مفاتيح بلا اقتباس، واقتباس مفرد، وبادئة const اختيارية. الصق استجابة API وضعها في الكود."
+sidebar_label: "محوّل JSON إلى JavaScript"
+keywords:
+  - "json to js"
+  - "json to javascript"
+  - "json to object literal"
+  - "json to js object"
+  - "json to js converter"
+last_update:
+  date: 2026-12-26
+  author: "فريق ZTools"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# محوّل JSON إلى JavaScript
+
+يحوّل محوّل JSON إلى JavaScript صيغة JSON الصارمة إلى كائن حرفي في JavaScript: مفاتيح بلا اقتباس (حيث يكون الاسم معرّفًا صالحًا)، واقتباس مفرد (الأقرب إلى أسلوب JavaScript)، وتصريح `const` أو `export const` أو `module.exports`، ومسافة بادئة تختارها. يفيدك حين تلصق إعدادات JSON في ملف JavaScript بصياغة أنظف، وحين تصنع بيانات اختبار من استجابات API، وحين تريد من JSON مصدرًا أسهل قراءة. ويهرّب المحوّل في ZTools فواصل الأسطر وأحرف التحكم داخل السلاسل، ويضع بين علامتي اقتباس كل مفتاح ليس معرّفًا بسيطًا، وينبهك إذا كان عدد صحيح أكبر مما يحمله JavaScript بدقة.
+
+<ToolCTA href="https://ztools.zaions.com/json-to-js" toolName="محوّل JSON إلى JavaScript" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"متى يبقى المفتاح بين علامتي اقتباس؟\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"حين يبدأ برقم، أو يحتوي على شرطات أو مسافات، أو يكون كلمة محجوزة، أو تكون فيه حروف خارج الإنجليزية البسيطة. يسمح JavaScript ببعضها دون اقتباس، لكن الاقتباس آمن دائمًا.\"}},{\"@type\":\"Question\",\"name\":\"الاقتباس المفرد أم المزدوج؟\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"كلاهما صالح. تستخدم مشاريع JavaScript وTypeScript كثيرة المفرد، والافتراضي في Prettier هو المزدوج. وتبدأ الأداة بالمفرد، ولك أن تغيّره.\"}},{\"@type\":\"Question\",\"name\":\"هل يجتاز الناتج فحص ESLint؟\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"بحسب قواعدك. في الناتج فواصل منقوطة، ولا فواصل ختامية، ومفاتيح بلا اقتباس حيث أمكن. شغّل eslint --fix أو Prettier بعد اللصق ليوافق مشروعك.\"}},{\"@type\":\"Question\",\"name\":\"هل يمكن تحليل الناتج من جديد؟\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"نعم، الناتج كود JavaScript صالح يعطي البيانات نفسها عند تشغيله. ولإعادته إلى JSON الصق الجزء من { إلى } في محوّل JavaScript إلى JSON.\"}},{\"@type\":\"Question\",\"name\":\"هل تتحول تواريخ ISO إلى كائنات Date؟\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"لا. ليس في JSON نوع للتاريخ، فهو سلسلة ويبقى سلسلة. استدعِ new Date(data.created) في كودك حين تحتاج إلى الكائن.\"}},{\"@type\":\"Question\",\"name\":\"ماذا عن الأعداد الكبيرة جدًا؟\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"لا يحمل JavaScript بدقة الأعداد الصحيحة فوق 9,007,199,254,740,991، فتُقرَّب وتنبهك الأداة. أبقِ المعرّفات الطويلة سلاسل في JSON.\"}}]}"}</script>
+</head>
+
+## حالات الاستخدام
+
+### من إعدادات JSON إلى وحدة JavaScript
+
+إعدادات في ملف `.json` تنتقل إلى وحدة `.js` لتقبل التعليقات والقيم المحسوبة: اختر «تصدير ES6»، وسمّها config، فتحصل على `export const config = \{...\};`.
+
+### من استجابة API إلى بيانات اختبار
+
+لديك استجابة JSON من API وتريدها بيانات اختبار بصيغة JavaScript. الصقها، وانسخ النتيجة، وأضف تعليقاتك.
+
+### من كتلة JSON إلى JavaScript مقروء
+
+إعدادات JSON من 200 سطر صعبة القراءة. وكائن JavaScript بمفاتيح بلا اقتباس وعلامات مفردة ألطف للعين.
+
+### الترحيل من JSON إلى وحدة CommonJS
+
+اختر `module.exports` فيصبح JSON ملف CommonJS تستدعيه بـ`require` وتعلّق عليه وتوسّعه.
+
+## طريقة العمل
+
+1. <strong>الصق JSON</strong> — ‏JSON صارم وصالح، أو اضغط «تحميل عيّنة». ويعرض JSON غير الصالح رسالة خطأ المحلل.
+2. <strong>اختر نمط الناتج</strong> — ‏`const` أو `module.exports` أو «تصدير ES6». وللأول والأخير اكتب اسم المتغير (الافتراضي data).
+3. <strong>اضبط الاقتباس والمفاتيح (اختياري)</strong> — في «إعدادات متقدمة»: اقتباس مفرد أو مزدوج، ومفاتيح مقتبسة أو بلا اقتباس، ومسافتان أو 4 مسافات أو علامة جدولة.
+4. <strong>اقرأ النتيجة</strong> — يتحدث أثناء الكتابة. ويظهر تنبيه إذا قُرّب عدد صحيح كبير جدًا.
+5. <strong>انسخ أو نزّل</strong> — الحافظة، أو ملف باسم converted.js.
+
+## أمثلة
+
+<p><strong>الإدخال:</strong> <bdi lang="en" dir="ltr" translate="no">{"`{\"name\":\"Alice\",\"age\":30,\"active\":true}`"}</bdi></p>
+
+<p><strong>الناتج:</strong> <bdi lang="en" dir="ltr" translate="no">{"`const data = { name: 'Alice', age: 30, active: true };` with one property per line — keys unquoted, single quotes, idiomatic JS."}</bdi></p>
+
+---
+
+<p><strong>الإدخال:</strong> <bdi lang="en" dir="ltr" translate="no">{"`{\"created\":\"2026-05-06T10:00:00Z\"}`"}</bdi></p>
+
+<p><strong>الناتج:</strong> <bdi lang="en" dir="ltr" translate="no">{"`const data = { created: '2026-05-06T10:00:00Z' };` — dates stay strings. Wrap one in `new Date(...)` yourself where you need it."}</bdi></p>
+
+---
+
+<p><strong>الإدخال:</strong> <bdi lang="en" dir="ltr" translate="no">{"JSON with `\"2nd-key\": ...`"}</bdi></p>
+
+<p><strong>الناتج:</strong> <bdi lang="en" dir="ltr" translate="no">{"`'2nd-key'` stays quoted (not a valid JS identifier)."}</bdi></p>
+
+## الأسئلة الشائعة
+
+<details>
+<summary><strong>متى يبقى المفتاح بين علامتي اقتباس؟</strong></summary>
+
+حين يبدأ برقم، أو يحتوي على شرطات أو مسافات، أو يكون كلمة محجوزة، أو تكون فيه حروف خارج الإنجليزية البسيطة. يسمح JavaScript ببعضها دون اقتباس، لكن الاقتباس آمن دائمًا.
+
+</details>
+
+<details>
+<summary><strong>الاقتباس المفرد أم المزدوج؟</strong></summary>
+
+كلاهما صالح. تستخدم مشاريع JavaScript وTypeScript كثيرة المفرد، والافتراضي في Prettier هو المزدوج. وتبدأ الأداة بالمفرد، ولك أن تغيّره.
+
+</details>
+
+<details>
+<summary><strong>هل يجتاز الناتج فحص ESLint؟</strong></summary>
+
+بحسب قواعدك. في الناتج فواصل منقوطة، ولا فواصل ختامية، ومفاتيح بلا اقتباس حيث أمكن. شغّل `eslint --fix` أو Prettier بعد اللصق ليوافق مشروعك.
+
+</details>
+
+<details>
+<summary><strong>هل يمكن تحليل الناتج من جديد؟</strong></summary>
+
+نعم، الناتج كود JavaScript صالح يعطي البيانات نفسها عند تشغيله. ولإعادته إلى JSON الصق الجزء من `\{` إلى `\}` في محوّل JavaScript إلى JSON.
+
+</details>
+
+<details>
+<summary><strong>هل تتحول تواريخ ISO إلى كائنات Date؟</strong></summary>
+
+لا. ليس في JSON نوع للتاريخ، فهو سلسلة ويبقى سلسلة. استدعِ `new Date(data.created)` في كودك حين تحتاج إلى الكائن.
+
+</details>
+
+<details>
+<summary><strong>ماذا عن الأعداد الكبيرة جدًا؟</strong></summary>
+
+لا يحمل JavaScript بدقة الأعداد الصحيحة فوق 9,007,199,254,740,991، فتُقرَّب وتنبهك الأداة. أبقِ المعرّفات الطويلة سلاسل في JSON.
+
+</details>
+
+## نصائح
+
+- اقتباس مفرد ومفاتيح بلا اقتباس ومسافة بادئة من مسافتين: هذا أسلوب JavaScript الحديث.
+- حدد اسم المتغير قبل النسخ، وتخبرك الأداة إذا كان كلمة محجوزة أو يبدأ برقم.
+- في TypeScript استخدم أداة «JSON إلى TypeScript» للأنواع، وهذه للبيانات.
+- في ملفات JSON الكبيرة جدًا (أكثر من 10 آلاف سطر) فكّر في إبقائها كما هي مع `import json from "./data.json"`.
+- الكائنات ذات المفاتيح المتغيرة قد يخرج فيها كثير من المفاتيح المقتبسة، وهذا طبيعي بحكم قواعد JavaScript.
+
+## جرّبها الآن
+
+افتح «محوّل JSON إلى JavaScript» على <strong>[https://ztools.zaions.com/ar/json-to-js](https://ztools.zaions.com/ar/json-to-js)</strong> لاستخدام الأداة.
+
+[فتح الأداة ↗](https://ztools.zaions.com/ar/json-to-js)
+
+---
+
+<small>آخر تحديث: 2026-12-26 · الكاتب: فريق ZTools · [تعديل هذه الصفحة على GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/ar/docusaurus-plugin-content-docs/current/tools/conversion/json-to-js.mdx)</small>

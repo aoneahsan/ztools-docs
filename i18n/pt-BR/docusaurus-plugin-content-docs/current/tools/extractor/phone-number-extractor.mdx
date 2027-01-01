@@ -1,0 +1,133 @@
+---
+id: phone-number-extractor
+title: "Extrator de números de telefone — tire telefones de um texto"
+description: "Extraia telefones de um texto. Lê formatos dos EUA, do Reino Unido, da UE e outros internacionais, põe o código do país e marca cada número como válido ou não verificado."
+sidebar_label: "Extrator de números de telefone"
+keywords:
+  - "phone number extractor"
+  - "extract phone numbers"
+  - "phone scraper"
+  - "free phone extractor"
+  - "phone parser online"
+last_update:
+  date: 2026-12-26
+  author: "Equipe do ZTools"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# Extrator de números de telefone
+
+Um extrator de telefones procura em um texto os formatos mais comuns: EUA ((555) 123-4567), Reino Unido (+44 20 7946 0958), internacional corrido (+1 555 123 4567), com vários separadores. A lista sai sem duplicatas e com o código do país (+1 415 555 2671). O Extrator de números de telefone do ZTools roda inteiro no navegador, com a biblioteca libphonenumber-js. Ele lê os números conforme o país que você indicar (o padrão são os EUA, e há mais 24 para escolher), mostra o país e o tipo de linha e marca cada número como válido ou não verificado. Exporta em CSV, JSON ou texto simples.
+
+<ToolCTA href="https://ztools.zaions.com/phone-number-extractor" toolName="Extrator de números de telefone" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"Como ele sabe qual é o país?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Números com + na frente já dizem. Os outros seguem o país que você selecionou. Em textos com vários países, escolha o mais comum e deixe o + resolver o resto.\"}},{\"@type\":\"Question\",\"name\":\"E os ramais?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"São reconhecidos nas formas usuais (“ext 123”, “x123”) e ficam no fim do número internacional, por exemplo +1 415 555 2671 ext. 99.\"}},{\"@type\":\"Question\",\"name\":\"Ele acha números curtos (ex.: 911, 311)?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Não. É preciso ter pelo menos 7 dígitos, porque em um texto não dá para distinguir um código de três dígitos de um número qualquer.\"}},{\"@type\":\"Question\",\"name\":\"Ele aceita números de fora da América do Norte e da UE?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Sim. Você pode escolher entre 25 países, como Índia, Paquistão, Japão, Brasil e Nigéria. Números de qualquer outro país são lidos corretamente quando escritos com + e o código do país.\"}},{\"@type\":\"Question\",\"name\":\"O texto é enviado?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Não, tudo acontece no seu dispositivo. A privacidade faz parte do projeto.\"}},{\"@type\":\"Question\",\"name\":\"E números escritos com letras?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Não são convertidos. Um número com letras (1-800-FLOWERS) é ignorado, então troque antes as letras por dígitos (1-800-356-9377).\"}}]}"}</script>
+</head>
+
+## Casos de uso
+
+### Limpeza de CRM
+
+As observações dos clientes têm telefones em vários formatos. O extrator junta tudo em uma lista padronizada para discagem direta ou envio de SMS.
+
+### Lista de palestrantes de um evento
+
+Biografias públicas de palestrantes, com telefone. Extraia uma vez para a logística da organização, não para marketing sem consentimento.
+
+### Backup da agenda pessoal
+
+Uma conversa por e-mail com vários telefones nas assinaturas. Extraia para importar nos contatos.
+
+### Lista de uma equipe em vários países
+
+Números dos EUA + Reino Unido + UE misturados. Os escritos com + e código do país são reconhecidos, seja qual for o país que você definir; a saída sempre mostra o código, então ninguém precisa adivinhar.
+
+## Como funciona
+
+1. <strong>Cole o texto de origem</strong> — Texto simples ou formatado (parênteses, traços, pontos e espaços são todos aceitos).
+2. <strong>Escolha o país presumido</strong> — Números sem código do país são lidos como deste país. Os internacionais (+44, +91) são sempre lidos corretamente, seja qual for o padrão.
+3. <strong>Procure e confira</strong> — A libphonenumber acha os números; uma segunda passada, mais folgada, acrescenta tudo o que tiver pelo menos 7 dígitos e marca como não verificado. Anos de quatro dígitos são curtos demais para entrar. Ative “Só números válidos” para tirar números de pedido, endereços IP e datas longas.
+4. <strong>Formate os números</strong> — Cada número aparece como foi escrito, na forma internacional (+1 415 555 2671) e na nacional ((415) 555-2671), com o país e o tipo de linha quando são conhecidos.
+5. <strong>Exporte</strong> — CSV com as formas original, internacional e nacional, país, tipo e validade; ou JSON, ou texto simples.
+
+## Exemplos
+
+<p><strong>Entrada:</strong> <bdi lang="en" dir="ltr" translate="no">{"\"Call (415) 555-2671 or +44 20 7946 0958 for support\""}</bdi></p>
+
+<p><strong>Saída:</strong> <bdi lang="en" dir="ltr" translate="no">{"+1 415 555 2671 (US, valid) and +44 20 7946 0958 (GB, valid)"}</bdi></p>
+
+---
+
+<p><strong>Entrada:</strong> <bdi lang="en" dir="ltr" translate="no">{"\"Phone: (415) 555-2671 ext 99\""}</bdi></p>
+
+<p><strong>Saída:</strong> <bdi lang="en" dir="ltr" translate="no">{"+1 415 555 2671 ext. 99"}</bdi></p>
+
+---
+
+<p><strong>Entrada:</strong> <bdi lang="en" dir="ltr" translate="no">{"\"Anniversary: 1985, model 4567\""}</bdi></p>
+
+<p><strong>Saída:</strong> <bdi lang="en" dir="ltr" translate="no">{"Nothing found: both numbers have fewer than 7 digits."}</bdi></p>
+
+## Perguntas frequentes
+
+<details>
+<summary><strong>Como ele sabe qual é o país?</strong></summary>
+
+Números com + na frente já dizem. Os outros seguem o país que você selecionou. Em textos com vários países, escolha o mais comum e deixe o + resolver o resto.
+
+</details>
+
+<details>
+<summary><strong>E os ramais?</strong></summary>
+
+São reconhecidos nas formas usuais (“ext 123”, “x123”) e ficam no fim do número internacional, por exemplo +1 415 555 2671 ext. 99.
+
+</details>
+
+<details>
+<summary><strong>Ele acha números curtos (ex.: 911, 311)?</strong></summary>
+
+Não. É preciso ter pelo menos 7 dígitos, porque em um texto não dá para distinguir um código de três dígitos de um número qualquer.
+
+</details>
+
+<details>
+<summary><strong>Ele aceita números de fora da América do Norte e da UE?</strong></summary>
+
+Sim. Você pode escolher entre 25 países, como Índia, Paquistão, Japão, Brasil e Nigéria. Números de qualquer outro país são lidos corretamente quando escritos com + e o código do país.
+
+</details>
+
+<details>
+<summary><strong>O texto é enviado?</strong></summary>
+
+Não, tudo acontece no seu dispositivo. A privacidade faz parte do projeto.
+
+</details>
+
+<details>
+<summary><strong>E números escritos com letras?</strong></summary>
+
+Não são convertidos. Um número com letras (1-800-FLOWERS) é ignorado, então troque antes as letras por dígitos (1-800-356-9377).
+
+</details>
+
+## Dicas
+
+- Para armazenar, E.164 (sem espaços, +14155552671) é a forma mais segura: tire os espaços da coluna internacional em uma planilha.
+- Antes de discar em massa, valide os números na API de um provedor de SMS ou voz; a extração não garante que o número esteja em uso.
+- Consentimento importa. Números extraídos ≠ permissão para ligar ou mandar mensagem. Valem as leis locais (TCPA etc.).
+- Em listas com vários países, mantenha a coluna de país do CSV para decidir a rota.
+- Tire os ramais para discagem automática; mantenha-os só quando o destino aceitar DTMF depois da ligação.
+
+## Testar agora
+
+Abra Extrator de números de telefone em <strong>[https://ztools.zaions.com/pt-BR/phone-number-extractor](https://ztools.zaions.com/pt-BR/phone-number-extractor)</strong> para usar a ferramenta.
+
+[Abrir a ferramenta ↗](https://ztools.zaions.com/pt-BR/phone-number-extractor)
+
+---
+
+<small>Última atualização: 2026-12-26 · Autoria: Equipe do ZTools · [Editar esta página no GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/pt-BR/docusaurus-plugin-content-docs/current/tools/extractor/phone-number-extractor.mdx)</small>

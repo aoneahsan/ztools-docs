@@ -1,0 +1,138 @@
+---
+id: split-string
+title: "Dividir texto — separe em linhas por qualquer separador, grátis"
+description: "Divida um texto por vírgula, barra vertical, regex ou tamanho fixo em linhas, lista numerada, array JSON ou linha CSV. Apara as partes e descarta as vazias."
+sidebar_label: "Dividir texto"
+keywords:
+  - "split string"
+  - "string splitter"
+  - "split by separator"
+  - "csv split tool"
+  - "text splitter"
+  - "split by delimiter"
+last_update:
+  date: 2026-12-27
+  author: "Equipe do ZTools"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# Dividir texto
+
+Dividir texto é separar uma entrada em uma lista de partes, por um separador (um caractere, vários ou um padrão regex), por tamanho fixo ou por caractere. É o inverso de Unir textos. Na prática, serve para transformar configurações separadas por vírgula de novo em lista, abrir URLs longas em parâmetros, separar destinatários de e-mail e tratar linhas de log. A ferramenta Dividir texto do ZTools aceita separadores literais (vírgula, barra vertical, ponto e vírgula, tabulação, o seu), regex, blocos de tamanho fixo e divisão caractere por caractere. Ela pode aparar cada parte e descartar as vazias, e entrega linhas, uma lista numerada, um array JSON ou uma linha CSV.
+
+<ToolCTA href="https://ztools.zaions.com/split-string" toolName="Dividir texto" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"Aceita separadores em regex?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Sim, com a sintaxe de regex do JavaScript. Serve para dividir por sequências de espaços (\\\\s+) ou por “qualquer um de [,;|]” com [,;|].\"}},{\"@type\":\"Question\",\"name\":\"Como mantenho o separador?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Use uma regex com grupo de captura, como ([,;]): “a,b;c” dá a, “,”, b, “;”, c. O split do JavaScript põe entre as partes o que o grupo encontrou.\"}},{\"@type\":\"Question\",\"name\":\"E as células de CSV entre aspas?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Dividir só por vírgula falha em células como \\\"a, b\\\", c, d (dá 4 quando você queria 3). Para CSV no padrão RFC-4180, use um leitor de CSV de verdade, não a divisão por vírgula.\"}},{\"@type\":\"Question\",\"name\":\"Posso dividir em um array JSON?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Sim. Escolha “Array JSON” em Formato de saída. O resultado traz um item entre aspas por linha, dentro de colchetes, pronto para colar no código.\"}},{\"@type\":\"Question\",\"name\":\"Qual é a diferença para sed/awk?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"A operação é a mesma. O ZTools roda no navegador, sem precisar de terminal, e reúne em uma página delimitador, regex, tamanho fixo e divisão por caractere.\"}},{\"@type\":\"Question\",\"name\":\"O que acontece com as partes vazias?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Separadores no começo, no fim ou repetidos (por exemplo, ,a,b,,c,) geram partes vazias. Elas são removidas por padrão; desative “Remover partes vazias” para mantê-las, por exemplo quando a posição importa.\"}}]}"}</script>
+</head>
+
+## Casos de uso
+
+### Ler variáveis de ambiente e configurações
+
+Variáveis como `ALLOWED_ORIGINS=a.com,b.com,c.com` → lista de hosts para revisar ou colar em outro formato.
+
+### Separar destinatários de e-mail
+
+Um campo “Para:” comprido, com 50 e-mails → lista com um por linha, para revisar ou levar a uma ferramenta de listas. A contagem de partes mostra quantos são.
+
+### Abrir uma célula de CSV
+
+Uma célula de CSV com a lista de tags `red;green;blue` → divida por `;` em tags separadas para normalizar.
+
+### Ver os parâmetros de uma URL
+
+Divida `?a=1&b=2&c=3` por `&` para ver cada parâmetro na sua linha. Ajuda a depurar URLs longas de redirecionamento.
+
+### Blocos de tamanho fixo
+
+Quebre um hash hex de 64 caracteres em 16 grupos de 4, para duas pessoas compararem com os olhos ou lerem por telefone.
+
+## Como funciona
+
+1. <strong>Cole o texto</strong> — De uma ou várias linhas; a ferramenta trata a entrada inteira como um só texto antes de dividir.
+2. <strong>Escolha o modo de divisão</strong> — Configurações avançadas, “Dividir por”: Delimitador (padrão), Regex, Tamanho fixo (a cada N caracteres) ou Cada caractere. Para espaços em branco, use Regex, que começa com `\\s+`.
+3. <strong>Indique o separador</strong> — Botões para vírgula, ponto e vírgula, barra vertical, espaço, tabulação e quebra de linha, ou digite seu próprio texto. No modo Regex, digite o padrão sem as barras.
+4. <strong>Defina limpeza e formato</strong> — “Aparar partes” e “Remover partes vazias” já vêm ativados. O Formato de saída pode ser Linhas, Numerada, Array JSON ou Linha CSV.
+5. <strong>Copie ou baixe</strong> — Copie o resultado ou baixe em .txt, .json ou .csv, conforme o formato.
+
+## Exemplos
+
+<p><strong>Entrada:</strong> <bdi lang="en" dir="ltr" translate="no">{"\"alice@x.com, bob@x.com,carol@x.com\" — split by \",\""}</bdi></p>
+
+<p><strong>Saída:</strong> <bdi lang="en" dir="ltr" translate="no">{"3 lines: alice@x.com, bob@x.com, carol@x.com. The space before \"bob\" is trimmed."}</bdi></p>
+
+---
+
+<p><strong>Entrada:</strong> <bdi lang="en" dir="ltr" translate="no">{"\"abcdefgh\" — split every 2 chars"}</bdi></p>
+
+<p><strong>Saída:</strong> <bdi lang="en" dir="ltr" translate="no">{"4 lines: \"ab\", \"cd\", \"ef\", \"gh\"."}</bdi></p>
+
+---
+
+<p><strong>Entrada:</strong> <bdi lang="en" dir="ltr" translate="no">{"\"key1=v1&key2=v2&key3=v3\" — regex [&=]"}</bdi></p>
+
+<p><strong>Saída:</strong> <bdi lang="en" dir="ltr" translate="no">{"6 lines: key1, v1, key2, v2, key3, v3. Splitting by \"&\" alone gives the 3 pairs."}</bdi></p>
+
+## Perguntas frequentes
+
+<details>
+<summary><strong>Aceita separadores em regex?</strong></summary>
+
+Sim, com a sintaxe de regex do JavaScript. Serve para dividir por sequências de espaços (`\\s+`) ou por “qualquer um de [,;|]” com `[,;|]`.
+
+</details>
+
+<details>
+<summary><strong>Como mantenho o separador?</strong></summary>
+
+Use uma regex com grupo de captura, como `([,;])`: “a,b;c” dá a, “,”, b, “;”, c. O split do JavaScript põe entre as partes o que o grupo encontrou.
+
+</details>
+
+<details>
+<summary><strong>E as células de CSV entre aspas?</strong></summary>
+
+Dividir só por vírgula falha em células como `"a, b", c, d` (dá 4 quando você queria 3). Para CSV no padrão RFC-4180, use um leitor de CSV de verdade, não a divisão por vírgula.
+
+</details>
+
+<details>
+<summary><strong>Posso dividir em um array JSON?</strong></summary>
+
+Sim. Escolha “Array JSON” em Formato de saída. O resultado traz um item entre aspas por linha, dentro de colchetes, pronto para colar no código.
+
+</details>
+
+<details>
+<summary><strong>Qual é a diferença para sed/awk?</strong></summary>
+
+A operação é a mesma. O ZTools roda no navegador, sem precisar de terminal, e reúne em uma página delimitador, regex, tamanho fixo e divisão por caractere.
+
+</details>
+
+<details>
+<summary><strong>O que acontece com as partes vazias?</strong></summary>
+
+Separadores no começo, no fim ou repetidos (por exemplo, `,a,b,,c,`) geram partes vazias. Elas são removidas por padrão; desative “Remover partes vazias” para mantê-las, por exemplo quando a posição importa.
+
+</details>
+
+## Dicas
+
+- Deixe “Aparar partes” e “Remover partes vazias” ativados em textos digitados por pessoas: eles limpam a maioria dos espaços e vírgulas perdidos.
+- Para CSV, use um leitor de verdade (Papa Parse ou o Conversor de CSV para JSON); a divisão por vírgula não é segura em células com aspas.
+- Em divisões por regex, olhe a contagem de partes e as primeiras linhas antes de copiar; um padrão que pega demais ainda dá uma lista com cara de certa.
+- Combine com Unir textos para ir e voltar (dividir → modificar → unir de novo).
+- Nas divisões por tamanho fixo e por caractere, todos os caracteres são mantidos, até os espaços, então “Aparar partes” e “Remover partes vazias” não são usados.
+
+## Testar agora
+
+Abra Dividir texto em <strong>[https://ztools.zaions.com/pt-BR/split-string](https://ztools.zaions.com/pt-BR/split-string)</strong> para usar a ferramenta.
+
+[Abrir a ferramenta ↗](https://ztools.zaions.com/pt-BR/split-string)
+
+---
+
+<small>Última atualização: 2026-12-27 · Autoria: Equipe do ZTools · [Editar esta página no GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/pt-BR/docusaurus-plugin-content-docs/current/tools/text/split-string.mdx)</small>

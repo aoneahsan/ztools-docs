@@ -1,0 +1,128 @@
+---
+id: json-schema-generator
+title: "‏JSON اسکیما جنریٹر — نمونے کے ڈیٹا سے اسکیما بنائیں"
+description: "کسی بھی JSON نمونے سے JSON اسکیما بنائیں۔ قسمیں، لازمی خانے، اور ای میل اور تاریخ جیسے فارمیٹ خود نکالتا ہے۔ Draft 7، ‏2020-12 اور Draft 4 کے لیے۔"
+sidebar_label: "JSON اسکیما جنریٹر"
+keywords:
+  - "json schema generator"
+  - "infer json schema"
+  - "json to schema"
+  - "json schema draft 2020-12"
+  - "json schema from sample"
+  - "free json schema tool"
+  - "json to json schema"
+last_update:
+  date: 2026-12-27
+  author: "‏ZTools کی ٹیم"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# JSON اسکیما جنریٹر
+
+‏JSON اسکیما جنریٹر JSON کا نمونہ پڑھ کر اس سے ملتا JSON اسکیما لکھتا ہے — ڈیٹا کی شکل کی باقاعدہ تعریف، جو چلتے وقت کی جانچ، API دستاویزات اور کوڈ بنانے میں کام آتی ہے۔ ZTools کا JSON اسکیما جنریٹر قسمیں، لازمی اور اختیاری خانے (جو کلید ایرے کے کچھ آبجیکٹ میں نہ ہو وہ اختیاری ہے)، اور فارمیٹ کے اشارے (`date-time`، ‏`date`، ‏`email`، ‏`uuid`، ‏`uri` اور IP پتے، خود متن سے) نکالتا ہے۔ نتیجے پر Draft 7 (شروع سے یہی)، ‏Draft 2020-12 (تازہ ترین) یا Draft 4 (پرانا) لکھوا سکتے ہیں۔
+
+<ToolCTA href="https://ztools.zaions.com/tools/json-schema-generator" toolName="JSON اسکیما جنریٹر" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"ٹول کیسے طے کرتا ہے کہ کون سے خانے لازمی ہیں؟\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"کلید تب لازمی ہے جب ایک ہی ایرے کے ہر آبجیکٹ میں ہو۔ اکیلا آبجیکٹ ہو تو اس کی سب کلیدیں، اس لیے کچھ خانے اختیاری ہوں تو ریکارڈز کی ایرے پیسٹ کریں۔ جس کلید کی قدر null ہو وہ بھی موجود گنی جاتی ہے۔\"}},{\"@type\":\"Question\",\"name\":\"‏JSON Schema کے draft میں کیا فرق ہے؟\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"‏Draft 4 پرانا ہے (2013)؛ ‏Draft 7 ‏(2018) زیادہ تر جانچنے والوں میں چلتا ہے، Ajv سمیت؛ Draft 2020-12 موجودہ ہے اور OpenAPI 3.1 یہی استعمال کرتا ہے۔ یہاں بنے اسکیما میں وہ بنیادی کلیدی الفاظ ہیں جن کا مطلب تینوں میں ایک ہے، اس لیے وہی draft چنیں جو آپ کا جانچنے والا مانگتا ہے۔\"}},{\"@type\":\"Question\",\"name\":\"کیا بنے ہوئے اسکیما سے جانچ کر سکتا ہوں؟\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"جی ہاں — اسے Ajv ‏(Node.js / براؤزر)، ‏Python ‏jsonschema، ‏Go ‏xeipuuv/gojsonschema یا کسی بھی JSON Schema جانچنے والے کو دیں۔ Ajv میں ajv-formats پیکیج بھی لگائیں تاکہ format جانچا جائے۔\"}},{\"@type\":\"Question\",\"name\":\"کیا یہ اندرونی آبجیکٹ اور ایرے سنبھالتا ہے؟\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"جی ہاں — ہر تہہ تک۔ اندرونی آبجیکٹ سے اندرونی properties بنتا ہے؛ ایرے سے ایک items جو اس کی سب چیزوں سے مل کر بنتا ہے۔ خالی ایرے سے items: {} ملتا ہے، جس میں سب کچھ چلتا ہے۔\"}},{\"@type\":\"Question\",\"name\":\"ایک قدر کی ایک سے زیادہ قسمیں ہوں تو؟\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"قسمیں ایک ساتھ لکھی جاتی ہیں۔ [1, \\\"a\\\", true] سے \\\"type\\\": [\\\"string\\\", \\\"integer\\\", \\\"boolean\\\"] ملتا ہے، اور جو خانہ کبھی null ہو اس سے [\\\"integer\\\", \\\"null\\\"]۔ ٹول anyOf، ‏oneOf یا enum نہیں لکھتا۔\"}},{\"@type\":\"Question\",\"name\":\"کیا اسکیما چلتے وقت کا ہر مسئلہ پکڑ لے گا؟\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"شکل اور قسم کے مسئلے پکڑتا ہے، معنی کی شرطیں نہیں (مثلاً ”یہ عدد مثبت ہو“، ”یہ اسٹرنگ 50 حروف سے زیادہ نہ ہو“)۔ وہ بنانے کے بعد ہاتھ سے لکھیں۔\"}}]}"}</script>
+</head>
+
+## استعمال کے مواقع
+
+### ‏API کے جواب چلتے وقت جانچنے کے لیے اسکیما بنانا
+
+‏API کے جواب کا نمونہ پیسٹ کریں، JSON اسکیما لیں، اور اسے Ajv جیسے جانچنے والے میں لگائیں۔ API کی شکل بدلے تو تین اسکرین بعد کی عجیب خرابی کے بجائے صاف غلطی ملے گی۔
+
+### موجودہ API کی OpenAPI تفصیل بنانا
+
+‏OpenAPI 3.1 درخواست اور جواب کی شکل کے لیے JSON Schema 2020-12 استعمال کرتا ہے۔ نمونے کے پے لوڈ سے اسکیما بنائیں، `$schema` کی سطر ہٹائیں، اور اسے `components` کے نیچے رکھیں۔ OpenAPI 3.0 کا اپنا انداز ہے، وہاں `["string", "null"]` جیسی قسموں کی فہرست کو `nullable: true` لکھنا پڑتا ہے۔
+
+### پیچیدہ JSON فائل کے فارمیٹ کی دستاویز لکھنا
+
+اچھے ناموں والا JSON اسکیما کسی JSON فائل کے فارمیٹ کی سب سے درست دستاویز ہے۔ اصلی مثال سے بنائیں، وضاحتیں سنواریں، اور اپنی تفصیل کے طور پر دیں — لوگ بھی پڑھ سکیں، ٹول بھی۔
+
+### کوڈ بنانا: ہر زبان میں type والے client
+
+‏`quicktype` ‏(TypeScript، ‏Go، ‏Java، ‏C#، ‏Python، ‏Rust، ‏...) ان پٹ میں JSON اسکیما لیتا ہے۔ اسکیما یہاں بنائیں، quicktype چلائیں، اور آپ کی ٹیم کی ہر زبان میں type والا client پائیں۔
+
+## یہ کیسے کام کرتا ہے
+
+1. ‏<strong>‏JSON کا ایک نمونہ پیسٹ کریں</strong> — ایک JSON قدر۔ کئی ریکارڈ دینے ہوں تو ایرے میں رکھیں: اسی سے پتا چلتا ہے کہ کون سے خانے اختیاری ہیں۔ غلطی ہو تو سطر اور کالم دکھتے ہیں۔
+2. ‏<strong>‏draft چنیں</strong> — ‏Draft 7 (شروع سے یہی)، ‏2020-12 (تازہ ترین) یا Draft 4 (پرانا)۔ اس سے `$schema` کی سطر بدلتی ہے؛ کلیدی الفاظ وہی رہتے ہیں، سوائے اس کے کہ Draft 4 میں `examples` نہیں ہوتا اور نہیں لکھا جاتا۔
+3. ‏<strong>آپشن رکھیں</strong> — ”مزید سیٹنگز“ میں: لازمی خانے لکھیں اور اسٹرنگ کے فارمیٹ پہچانیں (دونوں آن)، ‏`additionalProperties: false` سے آبجیکٹ بند کریں، نمونے کی قدریں `examples` میں ڈالیں، یا اسکیما ایک سطر میں لکھیں۔
+4. ‏<strong>اسکیما لکھتے لکھتے پڑھیں</strong> — ٹول پورے JSON سے گزر کر ہر قدر کو قسم دیتا ہے۔ پورے اعداد `integer` بنتے ہیں، باقی `number`۔ ایرے کی چیزیں مل کر ایک `items` اسکیما بنتی ہیں۔
+5. ‏<strong>دیکھیں اور سنواریں</strong> — اسکیما کاپی کریں یا `schema.json` کے نام سے ڈاؤن لوڈ کریں، پھر لوگوں نے پڑھنا ہو تو `title` اور `description` ہاتھ سے لکھیں۔
+
+## مثالیں
+
+<p><strong>ان پٹ:</strong> <bdi lang="en" dir="ltr" translate="no">{"{ \"id\": 1, \"name\": \"Ahsan\", \"email\": \"a@b.com\" }"}</bdi></p>
+
+<p><strong>نتیجہ:</strong> <bdi lang="en" dir="ltr" translate="no">{"{\"$schema\":\"http://json-schema.org/draft-07/schema#\",\"type\":\"object\",\"properties\":{\"id\":{\"type\":\"integer\"},\"name\":{\"type\":\"string\"},\"email\":{\"type\":\"string\",\"format\":\"email\"}},\"required\":[\"id\",\"name\",\"email\"]}"}</bdi></p>
+
+---
+
+<p><strong>ان پٹ:</strong> <bdi lang="en" dir="ltr" translate="no">{"[{\"x\":1,\"y\":2}, {\"x\":3}]"}</bdi></p>
+
+<p><strong>نتیجہ:</strong> <bdi lang="en" dir="ltr" translate="no">{"{\"$schema\":\"http://json-schema.org/draft-07/schema#\",\"type\":\"array\",\"items\":{\"type\":\"object\",\"properties\":{\"x\":{\"type\":\"integer\"},\"y\":{\"type\":\"integer\"}},\"required\":[\"x\"]}}"}</bdi></p>
+
+## اکثر پوچھے جانے والے سوالات
+
+<details>
+<summary><strong>ٹول کیسے طے کرتا ہے کہ کون سے خانے لازمی ہیں؟</strong></summary>
+
+کلید تب لازمی ہے جب ایک ہی ایرے کے ہر آبجیکٹ میں ہو۔ اکیلا آبجیکٹ ہو تو اس کی سب کلیدیں، اس لیے کچھ خانے اختیاری ہوں تو ریکارڈز کی ایرے پیسٹ کریں۔ جس کلید کی قدر `null` ہو وہ بھی موجود گنی جاتی ہے۔
+
+</details>
+
+<details>
+<summary><strong>‏JSON Schema کے draft میں کیا فرق ہے؟</strong></summary>
+
+‏Draft 4 پرانا ہے (2013)؛ ‏Draft 7 ‏(2018) زیادہ تر جانچنے والوں میں چلتا ہے، Ajv سمیت؛ Draft 2020-12 موجودہ ہے اور OpenAPI 3.1 یہی استعمال کرتا ہے۔ یہاں بنے اسکیما میں وہ بنیادی کلیدی الفاظ ہیں جن کا مطلب تینوں میں ایک ہے، اس لیے وہی draft چنیں جو آپ کا جانچنے والا مانگتا ہے۔
+
+</details>
+
+<details>
+<summary><strong>کیا بنے ہوئے اسکیما سے جانچ کر سکتا ہوں؟</strong></summary>
+
+جی ہاں — اسے Ajv ‏(Node.js / براؤزر)، ‏Python ‏`jsonschema`، ‏Go ‏`xeipuuv/gojsonschema` یا کسی بھی JSON Schema جانچنے والے کو دیں۔ Ajv میں `ajv-formats` پیکیج بھی لگائیں تاکہ `format` جانچا جائے۔
+
+</details>
+
+<details>
+<summary><strong>کیا یہ اندرونی آبجیکٹ اور ایرے سنبھالتا ہے؟</strong></summary>
+
+جی ہاں — ہر تہہ تک۔ اندرونی آبجیکٹ سے اندرونی `properties` بنتا ہے؛ ایرے سے ایک `items` جو اس کی سب چیزوں سے مل کر بنتا ہے۔ خالی ایرے سے `items: \{\}` ملتا ہے، جس میں سب کچھ چلتا ہے۔
+
+</details>
+
+<details>
+<summary><strong>ایک قدر کی ایک سے زیادہ قسمیں ہوں تو؟</strong></summary>
+
+قسمیں ایک ساتھ لکھی جاتی ہیں۔ `[1, "a", true]` سے `"type": ["string", "integer", "boolean"]` ملتا ہے، اور جو خانہ کبھی null ہو اس سے `["integer", "null"]`۔ ٹول `anyOf`، ‏`oneOf` یا `enum` نہیں لکھتا۔
+
+</details>
+
+<details>
+<summary><strong>کیا اسکیما چلتے وقت کا ہر مسئلہ پکڑ لے گا؟</strong></summary>
+
+شکل اور قسم کے مسئلے پکڑتا ہے، معنی کی شرطیں نہیں (مثلاً ”یہ عدد مثبت ہو“، ”یہ اسٹرنگ 50 حروف سے زیادہ نہ ہو“)۔ وہ بنانے کے بعد ہاتھ سے لکھیں۔
+
+</details>
+
+## مشورے
+
+- کئی اصلی ریکارڈ ایک ایرے میں رکھیں، تاکہ ٹول لازمی اور اختیاری خانے الگ پہچان سکے۔
+- بنانے کے بعد ہر خانے میں `title` اور `description` لکھیں — اسکیما خود دستاویز بن جاتا ہے۔
+- ‏JavaScript/TypeScript پراجیکٹ میں چلتے وقت کی جانچ کے لیے Ajv کے ساتھ استعمال کریں۔
+- سب سے مضبوط شرطوں کے لیے معنی کی حدیں (minimum، ‏maximum، ‏pattern، ‏enum) ہاتھ سے لکھیں۔ نمونہ یہ نہیں دکھا سکتا۔
+
+## ابھی آزمائیں
+
+ٹول استعمال کرنے کے لیے <strong>[https://ztools.zaions.com/ur/tools/json-schema-generator](https://ztools.zaions.com/ur/tools/json-schema-generator)</strong> پر JSON اسکیما جنریٹر کھولیں۔
+
+[ٹول کھولیں ↗](https://ztools.zaions.com/ur/tools/json-schema-generator)
+
+---
+
+<small>آخری اپ ڈیٹ: 2026-12-27 · تحریر: ‏ZTools کی ٹیم · [اس صفحے میں GitHub پر ترمیم کریں](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/ur/docusaurus-plugin-content-docs/current/tools/data/json-schema-generator.mdx)</small>

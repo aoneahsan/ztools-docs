@@ -1,7 +1,7 @@
 ---
 id: text-trimmer
 title: "Text Trimmer — Remove Leading and Trailing Whitespace"
-description: "Trim leading or trailing spaces, tabs, and newlines from text or every line. Strip empty lines optionally. Spaces inside the text stay as they are."
+description: "Trim leading and trailing spaces, tabs, and blank lines from every line of a text. Collapse double spaces, join lines, or strip all whitespace if you need to."
 sidebar_label: "Text Trimmer"
 keywords:
   - "text trimmer"
@@ -12,15 +12,15 @@ keywords:
   - "trim lines online"
   - "free text trim tool"
 last_update:
-  date: 2026-05-05
-  author: The ZTools team
+  date: 2026-12-26
+  author: "The ZTools team"
 ---
 
 import ToolCTA from '@site/src/components/ToolCTA';
 
 # Text Trimmer
 
-A text trimmer removes leading and trailing whitespace — spaces, tabs, and newlines — from a text block as a whole or from every line individually, optionally stripping completely empty lines. The ZTools Text Trimmer offers four common modes (trim start only, trim end only, trim both, trim per-line), preserves intentional internal whitespace, can collapse empty lines into single empty separators, and works on any size paste — fixing the invisible whitespace bugs that break form validation, cause "Apple" and "Apple " to count as different items, and pollute log analysis.
+A text trimmer removes leading and trailing whitespace — spaces, tabs, and newlines — from every line of a text, and can drop the empty lines too. The ZTools Text Trimmer has four cleanup styles (General clean-up, Trim lines only, Collapse to one line, Remove all whitespace) and eight switches behind them, so you decide whether spaces inside a line are touched. It fixes the invisible whitespace bugs that break form validation, cause "Apple" and "Apple " to count as different items, and pollute log analysis.
 
 <ToolCTA href="https://ztools.zaions.com/remove-whitespace" toolName="Text Trimmer" kind="browser" />
 
@@ -32,73 +32,77 @@ Forms reject "user@example.com " (trailing space) as an invalid email. Trim befo
 
 ### Pre-processing a list before deduplication
 
-"Apple\\n" and "Apple \\n" deduplicate as different items. Trim per-line first, then deduplicate — the right order matters.
+"Apple\\n" and "Apple \\n" count as different items in many tools. Trim each line first, then deduplicate — the right order matters.
 
-### Removing indentation from a code paste
+### Flattening an indented list or quote
 
-Paste indented code, trim per-line to get unindented output. Useful when copying snippets from articles where leading whitespace breaks Python indentation.
+Text copied from an email, a PDF or a nested list arrives with a different indent on every line. Trim lines only brings them all to the left edge. Don't use it on Python or YAML, where the indent carries meaning.
 
 ### Cleaning translation files and config exports
 
-Translators sometimes leave trailing spaces around punctuation. A per-line trim normalizes the file before checking it into version control.
+Translators sometimes leave spaces at the end of a line. Turn off every switch except Trim line ends, and the file loses those and nothing else before it goes into version control.
 
 ## How it works
 
-1. **Paste your text** — Any size. Whitespace inside lines is preserved unless you enable inner-collapse mode.
-2. **Pick the trim mode** — Trim whole text (only the very start and very end of the paste), trim each line (every line's leading + trailing whitespace), trim start only, trim end only.
-3. **Optional: handle empty lines** — Keep empty lines as-is, collapse runs of empty lines to one, or remove all empty lines entirely.
-4. **Copy the output** — Side-by-side preview shows before and after. One-click copy or download.
+1. <strong>Paste your text</strong> — It opens with a messy sample; press Clear or paste over it. The cleaned text appears beside your input as you type.
+2. <strong>Pick a cleanup style</strong> — General clean-up trims every line, collapses repeated spaces and drops empty lines. Trim lines only leaves the inside alone. Collapse to one line joins everything. Remove all whitespace deletes every space, tab and line break.
+3. <strong>Fine-tune it in Advanced settings</strong> — Eight switches: trim line starts, trim line ends, collapse spaces, tabs to spaces, remove empty lines, remove line breaks, normalize special spaces, and remove ALL whitespace.
+4. <strong>Copy the output</strong> — The page tells you how many characters and lines are gone. Copy the result, or download it as cleaned-text.txt.
 
 ## Examples
 
-**Input:** " hello \\n  world  \\n"
+<strong>Input:</strong>
 
-**Output:** "hello\\nworld" (per-line trim, empty lines removed)
+<pre className="typedSample">{"\" hello \\n  world  \\n\""}</pre>
 
----
-
-**Input:** "Apple \\nBanana\\n  Cherry"
-
-**Output:** "Apple\\nBanana\\nCherry" (per-line trim)
+<strong>Output:</strong> "hello\\nworld" (General clean-up)
 
 ---
 
-**Input:** "\\n\\n\\nReal content\\n\\n"
+<strong>Input:</strong>
 
-**Output:** "Real content" (whole-text trim)
+<pre className="typedSample">{"\"Apple \\nBanana\\n  Cherry\""}</pre>
+
+<strong>Output:</strong> "Apple\\nBanana\\nCherry" (Trim lines only)
+
+---
+
+<strong>Input:</strong> "\\n\\n\\nReal content\\n\\n"
+
+<strong>Output:</strong> "Real content" (General clean-up)
 
 ## Frequently asked questions
 
 <details>
-<summary>**What's the difference between "trim text" and "trim lines"?**</summary>
+<summary><strong>What's the difference between "General clean-up" and "Trim lines only"?</strong></summary>
 
-"Trim text" removes whitespace only at the very start and end of the entire paste — useful when removing leading/trailing newlines from a copied block. "Trim lines" trims every individual line — useful for cleaning user-input lists.
-
-</details>
-
-<details>
-<summary>**Does trimming remove tabs and newlines too?**</summary>
-
-Yes — by default, trim removes any Unicode whitespace: space, tab, newline (LF), carriage return (CR), zero-width space, non-breaking space. You can configure which characters count as "whitespace".
+Both trim the start and end of every line. "Trim lines only" stops there. "General clean-up", the style the page opens with, also turns tabs and repeated spaces into one space and removes empty lines.
 
 </details>
 
 <details>
-<summary>**Will it touch whitespace inside lines?**</summary>
+<summary><strong>Does trimming remove tabs and newlines too?</strong></summary>
 
-No — trim only removes whitespace at the start or end. Internal multi-space ("hello   world") stays as-is. To collapse internal whitespace, use the Multiple Whitespace Remover tool.
-
-</details>
-
-<details>
-<summary>**Why are some "spaces" not removed?**</summary>
-
-They might be non-breaking spaces (U+00A0) or zero-width characters (U+200B). The default trim handles Unicode whitespace, but check the option panel if anything looks left over.
+Tabs, yes. Non-breaking spaces at the ends of a line, yes. Line breaks stay unless you remove them, and empty lines go only in General clean-up or with "Remove empty lines" on.
 
 </details>
 
 <details>
-<summary>**Should I trim before or after deduplication?**</summary>
+<summary><strong>Will it touch whitespace inside lines?</strong></summary>
+
+In General clean-up, yes: "hello   world" becomes "hello world". Pick "Trim lines only" to keep the spacing inside a line exactly as it is.
+
+</details>
+
+<details>
+<summary><strong>Why are some "spaces" not removed?</strong></summary>
+
+They are probably zero-width characters (U+200B), which don't count as spaces, or a non-breaking space (U+00A0) inside a line. Turn on "Normalize special spaces": it makes the second a normal space and deletes the first.
+
+</details>
+
+<details>
+<summary><strong>Should I trim before or after deduplication?</strong></summary>
 
 Always before. Trim normalizes the comparison so "Apple " and "Apple" are seen as identical when deduplicating.
 
@@ -106,17 +110,17 @@ Always before. Trim normalizes the comparison so "Apple " and "Apple" are seen a
 
 ## Tips
 
-- Always trim user input before validating, comparing, or storing — invisible whitespace bugs are the #1 form-validation issue.
-- When importing CSVs, trim each cell before parsing to handle the "Excel exported with trailing spaces" problem.
-- For source code, trim trailing whitespace per line (most editors do this on save) but never leading — that breaks indentation.
-- Combine with the "remove empty lines" option for clean list outputs ready to feed into other tools.
+- Trim user input before validating, comparing, or storing it — a trailing space is invisible on screen but still makes two values different.
+- It trims lines, not CSV cells: the space in "Ann , 42" stays. Clean cells in a spreadsheet or a CSV tool.
+- For source code, turn everything off except "Trim line ends" (most editors do this on save) — trimming the starts breaks indentation.
+- General clean-up already removes empty lines, so its output is one item per line, ready for a sorter or a deduplicator.
 
 ## Try it now
 
-Open Text Trimmer at **[https://ztools.zaions.com/remove-whitespace](https://ztools.zaions.com/remove-whitespace)** to use the tool.
+Open Text Trimmer at <strong>[https://ztools.zaions.com/remove-whitespace](https://ztools.zaions.com/remove-whitespace)</strong> to use the tool.
 
 [Open the tool ↗](https://ztools.zaions.com/remove-whitespace)
 
 ---
 
-*Last updated: 2026-05-05 · Author: The ZTools team · [Edit this page on GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/docs/tools/text/text-trimmer.mdx)*
+<small>Last updated: 2026-12-26 · Author: The ZTools team · [Edit this page on GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/docs/tools/text/text-trimmer.mdx)</small>

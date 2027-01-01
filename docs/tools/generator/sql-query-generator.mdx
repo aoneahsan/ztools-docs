@@ -1,7 +1,7 @@
 ---
 id: sql-query-generator
-title: "SQL Query Generator — From Schema to SELECT, Free"
-description: "Generate SQL SELECT, INSERT, UPDATE, DELETE statements from a table schema. Picks correct dialect: MySQL, Postgres, SQLite, MSSQL. Free. Placeholders included."
+title: "SQL Query Generator — SELECT, INSERT, UPDATE, DELETE"
+description: "Fill in a form and get a SELECT, INSERT, UPDATE or DELETE statement. Row limits and quoting for MySQL, PostgreSQL, SQLite and SQL Server. Runs in your browser."
 sidebar_label: "SQL Query Generator"
 keywords:
   - "sql query generator"
@@ -10,124 +10,124 @@ keywords:
   - "select insert update generator"
   - "sql template tool"
 last_update:
-  date: 2026-05-06
-  author: The ZTools team
+  date: 2026-12-27
+  author: "The ZTools team"
 ---
 
 import ToolCTA from '@site/src/components/ToolCTA';
 
 # SQL Query Generator
 
-A SQL query generator turns a table schema and a few clicks into ready-to-run SQL — SELECT with filters, INSERT with values, UPDATE with WHERE, DELETE, JOIN. Useful when the syntax is fuzzy (which dialect quotes identifiers with double-quotes vs backticks?), when the table has many columns and you don't want to type them all, or when you need a quick boilerplate for a stored procedure. The ZTools SQL Query Generator builds queries for MySQL, PostgreSQL, SQLite, MSSQL, and Oracle — handling per-dialect quoting, parameter placeholders, and common gotchas like LIMIT vs TOP.
+A SQL query generator turns a few form fields into a statement you can run. This one writes SELECT, INSERT, UPDATE and DELETE for a single table: you give the table name, the columns, the values and the conditions, and the SQL is rebuilt as you type. It knows five dialects (MySQL, PostgreSQL, SQLite, SQL Server and standard SQL) and changes two things between them: how rows are limited and how names are quoted. Text values are put in quotes for you, with apostrophes escaped. For JOINs and subqueries, use the result as a start and finish by hand.
 
 <ToolCTA href="https://ztools.zaions.com/tools/sql-query-generator" toolName="SQL Query Generator" kind="browser" />
 
 ## Use cases
 
-### Quickly draft INSERT for a wide table
+### Write an INSERT without counting commas
 
-Forty columns; typing INSERT INTO ... by hand is error-prone. Paste schema, get template, fill values.
+Type the columns on one line and the values on the next. The tool quotes the text, leaves numbers alone, and warns you when the two lists have different lengths.
 
-### Switch dialects without learning quirks
+### Move a query to another database
 
-Code worked on PostgreSQL; need to port to MSSQL. Generator emits `TOP N` instead of `LIMIT N` and uses brackets for identifiers.
+Written for PostgreSQL, needed on SQL Server? Change the dialect: LIMIT 10 becomes SELECT TOP (10), and quoted names go from "users" to [users].
 
-### Boilerplate for prepared statements
+### Check an UPDATE before you run it
 
-Generates parameterised queries with the right placeholder syntax: `?` for MySQL, `$1` for PostgreSQL, `@p0` for MSSQL.
+Leave WHERE empty on an UPDATE or DELETE and a warning says that every row will be affected. Cheaper to read it here than after the fact.
 
 ### Teaching SQL
 
-Show a student the same query in five dialects side-by-side — concrete way to teach portability lessons.
+Switch the dialect with a student watching and the same query changes in place. Four examples, one per query type, are a click away.
 
 ## How it works
 
-1. **Define table schema** — Enter table name + columns (name, type, nullable, default). Or paste an existing CREATE TABLE statement and let the tool parse it.
-2. **Pick query type** — SELECT, INSERT, UPDATE, DELETE, UPSERT (per dialect: ON DUPLICATE KEY for MySQL, ON CONFLICT for Postgres).
-3. **Configure** — For SELECT: pick columns, WHERE filters, ORDER BY, LIMIT. For INSERT: column list, parameter style. For UPDATE: SET clauses + WHERE.
-4. **Pick dialect** — MySQL / PostgreSQL / SQLite / MSSQL / Oracle. Output adjusts: identifier quoting, LIMIT/TOP/FETCH, parameter placeholders.
+1. <strong>Choose the query type</strong> — SELECT, INSERT, UPDATE or DELETE. The form shows only the fields that type needs. The example buttons fill it in for you.
+2. <strong>Enter the table, columns and values</strong> — Separate columns and values with commas. Text gets quotes; numbers, NULL, TRUE, FALSE and calls like NOW() are left as they are.
+3. <strong>Add conditions</strong> — Write WHERE the way it should appear, such as age &gt; 18 AND status = 'active'. For SELECT, ORDER BY and LIMIT are under Advanced settings. These go into the query exactly as typed.
+4. <strong>Pick dialect</strong> — MySQL, PostgreSQL, SQLite, SQL Server or standard SQL, under Advanced settings, next to the switches for quoted names and the final semicolon. Then copy the SQL or download it as a .sql file.
 
 ## Examples
 
-**Input:** SELECT all from users WHERE age &gt; 18, ORDER BY name, LIMIT 10 (MySQL)
+<strong>Input:</strong> Table users, WHERE age &gt; 18, ORDER BY name, LIMIT 10, quoted names (MySQL)
 
-**Output:** SELECT * FROM `users` WHERE `age` &gt; 18 ORDER BY `name` LIMIT 10;
-
----
-
-**Input:** Same query (MSSQL)
-
-**Output:** SELECT TOP 10 * FROM [users] WHERE [age] &gt; 18 ORDER BY [name];
+<strong>Output:</strong> SELECT * FROM `users` WHERE age &gt; 18 ORDER BY name LIMIT 10;
 
 ---
 
-**Input:** INSERT for users(name, email) with placeholders (Postgres)
+<strong>Input:</strong> The same query (SQL Server)
 
-**Output:** INSERT INTO "users" ("name", "email") VALUES ($1, $2);
+<strong>Output:</strong> SELECT TOP (10) * FROM [users] WHERE age &gt; 18 ORDER BY name;
 
 ---
 
-**Input:** UPSERT (Postgres ON CONFLICT)
+<strong>Input:</strong> INSERT into users, columns name, email, values O'Brien, a@example.com, quoted names (PostgreSQL)
 
-**Output:** INSERT INTO "users" ("id","name") VALUES ($1,$2) ON CONFLICT ("id") DO UPDATE SET "name" = EXCLUDED."name";
+<strong>Output:</strong> INSERT INTO "users" ("name", "email") VALUES ('O''Brien', 'a@example.com');
+
+---
+
+<strong>Input:</strong> UPDATE orders, columns status, updated_at, values shipped, NOW(), WHERE id = 123
+
+<strong>Output:</strong> UPDATE orders SET status = 'shipped', updated_at = NOW() WHERE id = 123;
 
 ## Frequently asked questions
 
 <details>
-<summary>**Does it execute the query?**</summary>
+<summary><strong>Does it execute the query?</strong></summary>
 
 No — generator only. To run, paste into your database client (DBeaver, psql, MySQL Workbench).
 
 </details>
 
 <details>
-<summary>**Why are identifiers quoted?**</summary>
+<summary><strong>Should I quote table and column names?</strong></summary>
 
-Quoting protects against reserved-word collisions (`order`, `user`) and case-sensitivity quirks. Quoted identifiers are slightly verbose but always safe.
-
-</details>
-
-<details>
-<summary>**Does it handle JOINs?**</summary>
-
-Yes — multi-table SELECT with INNER / LEFT / RIGHT / FULL OUTER JOIN. Generator asks for the join condition and column selection per side.
+Turn it on when a name is a reserved word such as order or user, or contains a space. In PostgreSQL a quoted name is also case-sensitive, so "Users" and users are two different tables. It is off at first, and it never touches the columns of a SELECT.
 
 </details>
 
 <details>
-<summary>**Privacy?**</summary>
+<summary><strong>Does it handle JOINs?</strong></summary>
 
-All generation in the browser. Schemas / values never uploaded.
-
-</details>
-
-<details>
-<summary>**Does it warn about SQL injection risk?**</summary>
-
-When you paste literal values, output uses string concatenation (vulnerable). Toggle "parameterise" to use placeholders — the safe default for app code.
+Not from the form. It works on one table. Copy the SELECT and add the JOIN by hand.
 
 </details>
 
 <details>
-<summary>**Can it generate stored procedures?**</summary>
+<summary><strong>Privacy?</strong></summary>
 
-Basic CREATE PROCEDURE templates per dialect. Complex procedural logic (cursors, control flow) is dialect-specific and out of scope.
+Yes. The query is built in your browser, and table names and values are not uploaded.
+
+</details>
+
+<details>
+<summary><strong>Is the result safe from SQL injection?</strong></summary>
+
+Not for use inside an app. Values have their quotes escaped, but WHERE and ORDER BY go in as you typed them. In code, use prepared statements with placeholders and let the driver pass the values.
+
+</details>
+
+<details>
+<summary><strong>Can it write an upsert or a stored procedure?</strong></summary>
+
+No. It writes SELECT, INSERT, UPDATE and DELETE. For an upsert, make the INSERT here and add ON CONFLICT (PostgreSQL, SQLite) or ON DUPLICATE KEY UPDATE (MySQL) yourself.
 
 </details>
 
 ## Tips
 
-- Always parameterise — generator-output queries with literal values are an injection footgun. Use placeholders in production code.
-- When porting code across dialects, regenerate rather than hand-edit. Misses on identifier quoting / LIMIT syntax cause runtime errors.
-- For UPSERT, pick the right dialect-specific form — MySQL's ON DUPLICATE KEY differs subtly from Postgres ON CONFLICT.
-- Schema-paste mode is the fastest start — no manual column entry.
+- Put a value that contains a comma in single quotes: 'Doe, Jane' stays one value. Without them it is read as two, and the count warning appears.
+- Changing database? Change the dialect here as well as the connection. LIMIT is an error on SQL Server.
+- Before an UPDATE or DELETE, run a SELECT with the same WHERE. You see the rows that will change.
+- An empty value becomes NULL. For an empty string, type two single quotes.
 
 ## Try it now
 
-Open SQL Query Generator at **[https://ztools.zaions.com/tools/sql-query-generator](https://ztools.zaions.com/tools/sql-query-generator)** to use the tool.
+Open SQL Query Generator at <strong>[https://ztools.zaions.com/tools/sql-query-generator](https://ztools.zaions.com/tools/sql-query-generator)</strong> to use the tool.
 
 [Open the tool ↗](https://ztools.zaions.com/tools/sql-query-generator)
 
 ---
 
-*Last updated: 2026-05-06 · Author: The ZTools team · [Edit this page on GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/docs/tools/generator/sql-query-generator.mdx)*
+<small>Last updated: 2026-12-27 · Author: The ZTools team · [Edit this page on GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/docs/tools/generator/sql-query-generator.mdx)</small>

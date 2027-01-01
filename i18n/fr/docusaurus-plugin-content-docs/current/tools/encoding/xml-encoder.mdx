@@ -1,0 +1,136 @@
+---
+id: xml-encoder
+title: "Caractères spéciaux XML : trouvez celui qui n’est pas échappé"
+description: "Cherchez dans un XML les caractères spéciaux (& < > \" ') non échappés en &amp; ou &lt;. L’analyseur donne la ligne et la colonne, puis met en forme ou minifie."
+sidebar_label: "Vérificateur d’échappement XML"
+keywords:
+  - "xml escape"
+  - "xml special characters"
+  - "unescaped ampersand xml"
+  - "xml syntax check"
+  - "rss xml check"
+  - "sitemap xml check"
+last_update:
+  date: 2026-12-27
+  author: "L’équipe ZTools"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# Vérificateur d’échappement XML
+
+Le XML donne à cinq caractères un sens particulier, & &lt; &gt; " ', et les écrit &amp; &lt; &gt; &quot; &apos; quand ils doivent rester du simple texte. Un seul oubli, le plus souvent un & nu, casse tout le document. Cette page est le Formateur XML de ZTools : il lit votre XML pendant la saisie, indique la ligne et la colonne où un caractère non échappé le casse, et montre une copie proprement indentée ou minifiée dès que le document est bien formé. Il ne remplace pas les caractères à votre place ; l’Encodeur d’entités HTML de ce site le fait, et son réglage par défaut, « Seulement les spéciaux », couvre exactement ces cinq-là.
+
+<ToolCTA href="https://ztools.zaions.com/xml-formatter" toolName="Vérificateur d’échappement XML" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"Pourquoi 5 entités nommées et pas plus ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"La spécification XML n’en définit que 5 (& \\u003c > \\\" '). HTML en définit des centaines. S’il vous en faut d’autres, utilisez les références numériques (&#NNNN;), qui marchent pour tout point de code Unicode.\"}},{\"@type\":\"Question\",\"name\":\"Quand faut-il encoder \\\" et ' ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Seulement dans une valeur d’attribut entourée du même guillemet. Dans le contenu d’un élément (entre les balises), ils n’ont rien de spécial.\"}},{\"@type\":\"Question\",\"name\":\"Et les sections CDATA ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Un bloc CDATA (\\u003c![CDATA[ ... ]]>) échappe les caractères littéraux en les enveloppant plutôt qu’en les encodant. Cette page garde les blocs CDATA exactement tels quels et n’en ajoute pas.\"}},{\"@type\":\"Question\",\"name\":\"Les entités nommées HTML (par exemple &nbsp;) sont-elles permises en XML ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Non, seules &amp; &lt; &gt; &quot; &apos; sont prédéfinies en XML. Utilisez la forme numérique (&#160;) pour l’espace insécable ou tout autre caractère Unicode.\"}},{\"@type\":\"Question\",\"name\":\"Pourquoi mon XML casse-t-il sur un « guillemet courbe » ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Les guillemets courbes ne sont pas en ASCII. Déclarez un encodage dans le prologue XML (\\u003c?xml version=\\\"1.0\\\" encoding=\\\"UTF-8\\\"?>) et écrivez-les directement, ou convertissez-les en références numériques.\"}},{\"@type\":\"Question\",\"name\":\"Quelle différence entre l’encodage XML et l’encodage d’URL ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"L’encodage XML produit des entités nommées (&amp;) ; l’encodage d’URL produit des codes en pourcentage (%26). Contextes différents, tables différentes.\"}}]}"}</script>
+</head>
+
+## Cas d’utilisation
+
+### Créer un flux RSS ou Atom
+
+Les éléments d’un flux contiennent des titres saisis par des utilisateurs, avec « & » et « &lt; ». Collez le flux ici avant de le publier ; un & qui n’est pas écrit &amp; est signalé avec sa ligne.
+
+### Générer un sitemap.xml
+
+Les URL avec une chaîne de requête contiennent souvent « & ». Chacun doit s’écrire &amp;. Collez le sitemap : le contrôle s’arrête à la première adresse fautive.
+
+### Corps de requêtes SOAP et API XML
+
+Les vieilles API SOAP utilisent du XML brut. Une saisie d’utilisateur dans un champ comme &lt;name&gt; ou &lt;comment&gt; peut casser l’enveloppe. Collez une requête qui échoue pour voir à quel endroit elle cesse d’être du XML valide.
+
+### Générer des fichiers de configuration
+
+Beaucoup d’outils (Maven, Spring) utilisent une configuration XML. Quand un script écrit le fichier, vérifiez-en un résultat ici : une valeur qui contient &lt; ou & se voit aussitôt.
+
+## Comment ça marche
+
+1. <strong>Collez votre XML</strong> : Le document entier, ou un élément avec tout son contenu. Charger un exemple insère un petit document de librairie.
+2. <strong>Lisez l’état</strong> : L’étiquette indique Valide ou Non valide pendant la saisie. Il n’y a aucun bouton à presser.
+3. <strong>Corrigez le caractère</strong> : Une erreur donne la ligne, la colonne et la raison. À cet endroit, écrivez & sous la forme &amp; et &lt; sous la forme &lt;. L’erreur suivante, s’il y en a une, apparaît alors.
+4. <strong>Mettez en forme ou minifiez</strong> : Mettre en forme indente avec 2 ou 4 espaces ou une tabulation. Minifier retire les vides entre les éléments, mais garde une espace là où elle sépare les mots d’une phrase. Les entités comme &amp; restent exactement comme vous les avez écrites.
+5. <strong>Copiez ou téléchargez</strong> : Copiez le résultat, ou téléchargez-le sous le nom formatted.xml ou minified.xml.
+
+## Exemples
+
+<p><strong>Saisie :</strong> <bdi lang="en" dir="ltr" translate="no">{"<shop>AT&T</shop>"}</bdi></p>
+
+<p><strong>Résultat :</strong> <bdi lang="en" dir="ltr" translate="no">{"Invalid: the & on line 1 has to be written as &amp;"}</bdi></p>
+
+---
+
+<p><strong>Saisie :</strong> <bdi lang="en" dir="ltr" translate="no">{"<shop>AT&amp;T</shop>"}</bdi></p>
+
+<p><strong>Résultat :</strong> <bdi lang="en" dir="ltr" translate="no">{"Valid: <shop>AT&amp;T</shop>, with 1 element, 0 attributes and depth 1"}</bdi></p>
+
+---
+
+<p><strong>Saisie :</strong> <bdi lang="en" dir="ltr" translate="no">{"<a><b>1 &lt; 2</b></a>"}</bdi></p>
+
+<strong>Résultat :</strong>
+
+<pre className="typedSample" lang="en" dir="ltr" translate="no">{"<a>\n  <b>1 &lt; 2</b>\n</a>"}</pre>
+
+## Questions fréquentes
+
+<details>
+<summary><strong>Pourquoi 5 entités nommées et pas plus ?</strong></summary>
+
+La spécification XML n’en définit que 5 (& &lt; &gt; " '). HTML en définit des centaines. S’il vous en faut d’autres, utilisez les références numériques (&#NNNN;), qui marchent pour tout point de code Unicode.
+
+</details>
+
+<details>
+<summary><strong>Quand faut-il encoder " et ' ?</strong></summary>
+
+Seulement dans une valeur d’attribut entourée du même guillemet. Dans le contenu d’un élément (entre les balises), ils n’ont rien de spécial.
+
+</details>
+
+<details>
+<summary><strong>Et les sections CDATA ?</strong></summary>
+
+Un bloc CDATA (`&lt;\![CDATA[ ... ]]&gt;`) échappe les caractères littéraux en les enveloppant plutôt qu’en les encodant. Cette page garde les blocs CDATA exactement tels quels et n’en ajoute pas.
+
+</details>
+
+<details>
+<summary><strong>Les entités nommées HTML (par exemple &nbsp;) sont-elles permises en XML ?</strong></summary>
+
+Non, seules &amp; &lt; &gt; &quot; &apos; sont prédéfinies en XML. Utilisez la forme numérique (&#160;) pour l’espace insécable ou tout autre caractère Unicode.
+
+</details>
+
+<details>
+<summary><strong>Pourquoi mon XML casse-t-il sur un « guillemet courbe » ?</strong></summary>
+
+Les guillemets courbes ne sont pas en ASCII. Déclarez un encodage dans le prologue XML (`&lt;?xml version="1.0" encoding="UTF-8"?&gt;`) et écrivez-les directement, ou convertissez-les en références numériques.
+
+</details>
+
+<details>
+<summary><strong>Quelle différence entre l’encodage XML et l’encodage d’URL ?</strong></summary>
+
+L’encodage XML produit des entités nommées (&amp;) ; l’encodage d’URL produit des codes en pourcentage (%26). Contextes différents, tables différentes.
+
+</details>
+
+## Astuces
+
+- Encodez toujours un contenu fourni par un utilisateur avant de l’insérer dans du XML : même une chaîne d’apparence anodine peut contenir « & ».
+- Dans un attribut, échappez &, &lt; et le guillemet qui entoure la valeur. Entre les balises, & et &lt; suffisent presque toujours.
+- Envelopper dans CDATA est une bonne solution quand le contenu a beaucoup de caractères spéciaux : l’enveloppe les couvre tous d’un coup. Seul ]]&gt; ne peut pas y figurer.
+- Pour un mojibake dans du XML, affichez les octets bruts : une déclaration qui nomme le mauvais encodage est une cause courante.
+- Validez toujours le XML produit dans un analyseur strict ; un caractère non échappé reste caché jusqu’à ce que quelque chose essaie de lire le fichier.
+
+## Essayer maintenant
+
+Ouvrez Vérificateur d’échappement XML sur <strong>[https://ztools.zaions.com/fr/xml-formatter](https://ztools.zaions.com/fr/xml-formatter)</strong> pour utiliser l’outil.
+
+[Ouvrir l’outil ↗](https://ztools.zaions.com/fr/xml-formatter)
+
+---
+
+<small>Dernière mise à jour : 2026-12-27 · Auteur : L’équipe ZTools · [Modifier cette page sur GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/fr/docusaurus-plugin-content-docs/current/tools/encoding/xml-encoder.mdx)</small>

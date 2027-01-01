@@ -1,0 +1,132 @@
+---
+id: json-to-single-line-string
+title: "JSON a cadena de una línea: convertir y escapar"
+description: "Convierte un JSON de varias líneas en una cadena escapada para código, variables de entorno o configuración, con las comillas que elijas. O recupera el JSON."
+sidebar_label: "JSON a cadena de una línea"
+keywords:
+  - "json to single line"
+  - "json stringify online"
+  - "minify json one line"
+  - "json escape string"
+  - "json to env var"
+last_update:
+  date: 2026-12-26
+  author: "El equipo de ZTools"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# JSON a cadena de una línea
+
+Convertir un JSON en una cadena de una línea quita los saltos de línea y escapa las comillas, para que quepa en un literal de JavaScript, un valor de configuración o un campo de otro documento JSON. La herramienta JSON a cadena de una línea de ZTools comprueba el JSON, lo minifica, lo pone entre las comillas que elijas (dobles, simples o acento grave) y escapa solo lo que esas comillas necesitan. También funciona al revés: pega una cadena escapada y recupera un JSON legible.
+
+<ToolCTA href="https://ztools.zaions.com/json-to-single-line-string" toolName="JSON a cadena de una línea" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"¿En qué se diferencia de un minificador de JSON?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Un minificador quita los espacios y nada más. Esta herramienta además escapa el resultado y lo pone entre comillas, para que pueda ir dentro de otro código o de otro documento JSON. Si solo quieres el JSON en una línea, usa el Minificador de JSON.\"}},{\"@type\":\"Question\",\"name\":\"¿Conserva el orden de las claves?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Sí, con una excepción: las claves que son números enteros, como \\\"10\\\" y \\\"2\\\", pasan al principio en orden ascendente, porque así funcionan los objetos de JavaScript.\"}},{\"@type\":\"Question\",\"name\":\"¿Y los caracteres Unicode?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"De forma predeterminada quedan como están. Activa “Escapar caracteres que no son ASCII” si el sistema de destino estropea los acentos o los emojis; é queda entonces como \\\\u00e9.\"}},{\"@type\":\"Question\",\"name\":\"¿Puede con un JSON de 10 MB?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"No hay un límite fijo. El trabajo lo hace tu dispositivo, así que varios megabytes pueden volver lentos los cuadros de texto.\"}},{\"@type\":\"Question\",\"name\":\"¿El resultado sigue siendo JSON válido?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Con comillas dobles, sí: es una cadena JSON. Al analizarla una vez obtienes el texto de tu JSON, y al analizarla otra vez, los datos. Las versiones con comillas simples y con acento grave son JavaScript, no JSON.\"}},{\"@type\":\"Question\",\"name\":\"¿Quita los comentarios?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"El JSON estricto no tiene comentarios, así que una entrada que los lleve da error. Si hace falta, pásala antes por un preprocesador que entienda JSON5.\"}}]}"}</script>
+</head>
+
+## Casos de uso
+
+### Incluir JSON en un archivo .env
+
+Las aplicaciones de doce factores guardan la configuración en variables de entorno. Un JSON de varias líneas tiene que quedar en una sola, y normalmente hay que escapar las comillas para la shell.
+
+### Armar un comando curl
+
+Elige comillas simples y pega el resultado después de curl -d. El comando queda en una sola línea, más fácil de copiar y compartir. Si tus datos contienen un apóstrofo o una barra invertida, guarda el JSON en un archivo y usa -d @file.json.
+
+### Poner JSON en un valor de YAML
+
+Una línea entre comillas es más sencilla que un bloque de varias: config: '\{...\}'. Si el JSON contiene un apóstrofo, escríbelo dos veces, porque YAML no entiende \\' dentro de comillas simples.
+
+### Pegar en una columna TEXT de SQL
+
+Si guardas JSON en una columna TEXT o VARCHAR, una sola línea se ve mejor en los clientes de SQL que muestran cada fila en un renglón.
+
+## Cómo funciona
+
+1. <strong>Pega el JSON con formato</strong>: La herramienta lo comprueba con JSON.parse y quita los espacios y saltos de línea que están fuera de las cadenas.
+2. <strong>Elige una dirección</strong>: “JSON → cadena” crea una cadena escapada. “cadena → JSON” devuelve esa cadena a un JSON legible.
+3. <strong>Elige el estilo de comillas</strong>: Las dobles sirven en JSON y en la mayoría de los lenguajes. Las simples dan un resultado más corto, porque las comillas dobles de dentro no se escapan. El acento grave es para plantillas de JavaScript. Desactiva “Poner el resultado entre comillas” para obtener solo el contenido.
+4. <strong>Copia el resultado</strong>: Se copia con un clic. Tienes la cadena completa, lista para pegar en una variable de entorno, un comando curl o tu código.
+
+## Ejemplos
+
+<strong>Entrada:</strong>
+
+<pre className="typedSample" lang="en" dir="ltr" translate="no">{"{\n  \"name\": \"Alice\",\n  \"tags\": [\"a\", \"b\"]\n}"}</pre>
+
+<p><strong>Resultado:</strong> <bdi lang="en" dir="ltr" translate="no">{"With single quotes: '{\"name\":\"Alice\",\"tags\":[\"a\",\"b\"]}'"}</bdi></p>
+
+---
+
+<p><strong>Entrada:</strong> <bdi lang="en" dir="ltr" translate="no">{"Same input, double quotes"}</bdi></p>
+
+<p><strong>Resultado:</strong> <bdi lang="en" dir="ltr" translate="no">{"\"{\\\"name\\\":\\\"Alice\\\",\\\"tags\\\":[\\\"a\\\",\\\"b\\\"]}\" — fits inside a JS string literal or a JSON string field."}</bdi></p>
+
+---
+
+<p><strong>Entrada:</strong> <bdi lang="en" dir="ltr" translate="no">{"For curl: --data \"{...}\""}</bdi></p>
+
+<p><strong>Resultado:</strong> <bdi lang="en" dir="ltr" translate="no">{"curl -X POST -d '{\"name\":\"Alice\",\"tags\":[\"a\",\"b\"]}' https://api.example.com — single quotes survive the shell unescaped."}</bdi></p>
+
+## Preguntas frecuentes
+
+<details>
+<summary><strong>¿En qué se diferencia de un minificador de JSON?</strong></summary>
+
+Un minificador quita los espacios y nada más. Esta herramienta además escapa el resultado y lo pone entre comillas, para que pueda ir dentro de otro código o de otro documento JSON. Si solo quieres el JSON en una línea, usa el Minificador de JSON.
+
+</details>
+
+<details>
+<summary><strong>¿Conserva el orden de las claves?</strong></summary>
+
+Sí, con una excepción: las claves que son números enteros, como "10" y "2", pasan al principio en orden ascendente, porque así funcionan los objetos de JavaScript.
+
+</details>
+
+<details>
+<summary><strong>¿Y los caracteres Unicode?</strong></summary>
+
+De forma predeterminada quedan como están. Activa “Escapar caracteres que no son ASCII” si el sistema de destino estropea los acentos o los emojis; é queda entonces como \\u00e9.
+
+</details>
+
+<details>
+<summary><strong>¿Puede con un JSON de 10 MB?</strong></summary>
+
+No hay un límite fijo. El trabajo lo hace tu dispositivo, así que varios megabytes pueden volver lentos los cuadros de texto.
+
+</details>
+
+<details>
+<summary><strong>¿El resultado sigue siendo JSON válido?</strong></summary>
+
+Con comillas dobles, sí: es una cadena JSON. Al analizarla una vez obtienes el texto de tu JSON, y al analizarla otra vez, los datos. Las versiones con comillas simples y con acento grave son JavaScript, no JSON.
+
+</details>
+
+<details>
+<summary><strong>¿Quita los comentarios?</strong></summary>
+
+El JSON estricto no tiene comentarios, así que una entrada que los lleve da error. Si hace falta, pásala antes por un preprocesador que entienda JSON5.
+
+</details>
+
+## Consejos
+
+- Para variables de entorno con un JSON muy grande, conviene codificarlo en base64: no se lee, pero no da problemas de escape.
+- Dentro de un comando de shell, las comillas simples (') funcionan mejor que las dobles ("), porque la shell no interpreta nada de lo que llevan dentro.
+- En Postman, pega el JSON tal cual en el cuerpo raw. Solo necesitas una línea para variables de entorno, argumentos de línea de comandos y cadenas en el código.
+
+## Probar ahora
+
+Abre JSON a cadena de una línea en <strong>[https://ztools.zaions.com/es/json-to-single-line-string](https://ztools.zaions.com/es/json-to-single-line-string)</strong> para usar la herramienta.
+
+[Abrir la herramienta ↗](https://ztools.zaions.com/es/json-to-single-line-string)
+
+---
+
+<small>Última actualización: 2026-12-26 · Autor: El equipo de ZTools · [Editar esta página en GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/es/docusaurus-plugin-content-docs/current/tools/data/json-to-single-line-string.mdx)</small>

@@ -1,0 +1,133 @@
+---
+id: json-to-csv
+title: "Conversor de JSON para CSV — objetos em planilha"
+description: "Converta arrays JSON em CSV com cabeçalhos detectados, aspas corretas e objetos aninhados achatados. Cole o JSON e abra o arquivo no Excel ou no Planilhas Google."
+sidebar_label: "JSON para CSV"
+keywords:
+  - "json to csv"
+  - "convert json to csv"
+  - "json to spreadsheet"
+  - "json to excel"
+  - "flatten json to csv"
+  - "json csv converter online"
+  - "free json csv tool"
+  - "json array to csv"
+last_update:
+  date: 2026-12-26
+  author: "Equipe do ZTools"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# JSON para CSV
+
+Um conversor de JSON para CSV pega um array JSON de objetos e produz um arquivo CSV com uma linha por objeto, usando a união de todas as chaves como linha de cabeçalho. A ferramenta JSON para CSV do ZTools segue a RFC 4180 nas aspas (campos com vírgulas, aspas ou quebras de linha vão entre aspas duplas; aspas internas são duplicadas), achata objetos aninhados com chaves em notação de ponto e trata bem as chaves que faltam (célula vazia). O arquivo abre no Excel, Planilhas Google, Apple Numbers e LibreOffice Calc, e carrega em um banco de dados com `COPY FROM` ou `LOAD DATA`.
+
+<ToolCTA href="https://ztools.zaions.com/tools/json-to-csv" toolName="JSON para CSV" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"E se o array tiver objetos com chaves diferentes?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"A linha de cabeçalho é a união de todas as chaves de todos os objetos. As chaves que faltam em uma linha geram células vazias. Nenhuma coluna é descartada.\"}},{\"@type\":\"Question\",\"name\":\"Arrays aninhados são aceitos?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Arrays aninhados entram na célula do CSV como texto JSON, então tags aparecem como [\\\"a\\\",\\\"b\\\"]. Se você precisa de uma linha por item, reorganize o JSON antes de converter.\"}},{\"@type\":\"Question\",\"name\":\"A ferramenta põe aspas em todos os campos ou só quando precisa?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Só quando precisa (o mínimo de aspas da RFC 4180): campos com o delimitador, aspas internas ou quebras de linha. Isso mantém o CSV o menor possível e ainda dentro da especificação.\"}},{\"@type\":\"Question\",\"name\":\"Posso trocar o delimitador por ponto e vírgula ou tabulação?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Sim — o seletor de delimitador aceita vírgula, ponto e vírgula, tabulação e barra vertical. Útil quando o Excel da sua região usa ponto e vírgula por padrão (como em boa parte da Europa continental).\"}},{\"@type\":\"Question\",\"name\":\"Como são tratados valores null e undefined?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Um null, ou uma chave que falta em um objeto, vira uma célula vazia. O próprio JSON não tem undefined.\"}},{\"@type\":\"Question\",\"name\":\"A saída é estável quando converto o mesmo JSON outra vez?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Sim — a ordem das colunas segue a ordem em que as chaves aparecem pela primeira vez, que é determinística para qualquer entrada. Converter de novo produz uma saída idêntica byte a byte.\"}}]}"}</script>
+</head>
+
+## Casos de uso
+
+### Exportar uma resposta de API como planilha para outras áreas
+
+Gerentes de produto, marketing e financeiro vivem em planilhas. Converta seu `/users.json`, `/orders.json` ou exportação de análises em CSV, abra no Planilhas Google e eles podem criar tabelas dinâmicas, filtros e gráficos sem nunca encostar em JSON.
+
+### Importar dados JSON em massa para um banco de dados relacional
+
+No Postgres, `\\copy table FROM 'file.csv' CSV HEADER` carrega um arquivo inteiro de uma vez. Converta antes seu dump JSON em CSV e carregue em massa, o que é muito mais rápido do que um comando INSERT por linha.
+
+### Planejar uma exportação CSV para o seu próprio app
+
+Quando alguém clica em “Baixar CSV” no seu app, o front-end pode buscar o JSON na API e converter no cliente. Cole antes uma resposta real aqui para ver que colunas seus usuários receberiam e quais campos aninhados precisam de um nome melhor.
+
+### Compartilhar dados estruturados com quem não é da área técnica
+
+Mande um arquivo JSON a um colega e ele vai perguntar “como abro isto?”. Mande os mesmos dados em CSV e ele dá dois cliques e lê. Fora da engenharia, o CSV é o formato universal de troca de dados tabulares.
+
+## Como funciona
+
+1. <strong>Cole um array JSON no painel de entrada</strong> — Use um array de objetos: `[\{...\}, \{...\}]`. Um objeto só vira uma linha. Um número ou texto solto dá um erro que diz o que era esperado.
+2. <strong>Configure o achatamento</strong> — Objetos aninhados viram colunas em notação de ponto (`address.city`). Desative “Achatar objetos aninhados” para manter cada um como JSON em uma única coluna.
+3. <strong>O CSV aparece enquanto você digita</strong> — A ferramenta percorre cada objeto, monta a união das chaves para a linha de cabeçalho e emite uma linha de CSV por objeto com as aspas corretas da RFC 4180.
+4. <strong>Revise a saída</strong> — Confira se a linha de cabeçalho tem todas as colunas que você espera. Acima de 200.000 caracteres a caixa mostra só o começo; copiar e baixar ainda entregam tudo.
+5. <strong>Baixe ou copie</strong> — Salve como `converted.csv` e abra na sua planilha. Se o Excel mostrar errado as letras acentuadas, ative “BOM UTF-8” e baixe de novo.
+
+## Exemplos
+
+<p><strong>Entrada:</strong> <bdi lang="en" dir="ltr" translate="no">{"[{\"name\":\"Ahsan\",\"city\":\"Lahore\"},{\"name\":\"Fatima\",\"city\":\"Karachi\"}]"}</bdi></p>
+
+<strong>Saída:</strong>
+
+<pre className="typedSample" lang="en" dir="ltr" translate="no">{"name,city\nAhsan,Lahore\nFatima,Karachi"}</pre>
+
+---
+
+<p><strong>Entrada:</strong> <bdi lang="en" dir="ltr" translate="no">{"[{\"id\":1,\"meta\":{\"tag\":\"a\",\"score\":3}}]"}</bdi></p>
+
+<strong>Saída:</strong>
+
+<pre className="typedSample" lang="en" dir="ltr" translate="no">{"id,meta.tag,meta.score\n1,a,3"}</pre>
+
+## Perguntas frequentes
+
+<details>
+<summary><strong>E se o array tiver objetos com chaves diferentes?</strong></summary>
+
+A linha de cabeçalho é a união de todas as chaves de todos os objetos. As chaves que faltam em uma linha geram células vazias. Nenhuma coluna é descartada.
+
+</details>
+
+<details>
+<summary><strong>Arrays aninhados são aceitos?</strong></summary>
+
+Arrays aninhados entram na célula do CSV como texto JSON, então tags aparecem como ["a","b"]. Se você precisa de uma linha por item, reorganize o JSON antes de converter.
+
+</details>
+
+<details>
+<summary><strong>A ferramenta põe aspas em todos os campos ou só quando precisa?</strong></summary>
+
+Só quando precisa (o mínimo de aspas da RFC 4180): campos com o delimitador, aspas internas ou quebras de linha. Isso mantém o CSV o menor possível e ainda dentro da especificação.
+
+</details>
+
+<details>
+<summary><strong>Posso trocar o delimitador por ponto e vírgula ou tabulação?</strong></summary>
+
+Sim — o seletor de delimitador aceita vírgula, ponto e vírgula, tabulação e barra vertical. Útil quando o Excel da sua região usa ponto e vírgula por padrão (como em boa parte da Europa continental).
+
+</details>
+
+<details>
+<summary><strong>Como são tratados valores null e undefined?</strong></summary>
+
+Um null, ou uma chave que falta em um objeto, vira uma célula vazia. O próprio JSON não tem undefined.
+
+</details>
+
+<details>
+<summary><strong>A saída é estável quando converto o mesmo JSON outra vez?</strong></summary>
+
+Sim — a ordem das colunas segue a ordem em que as chaves aparecem pela primeira vez, que é determinística para qualquer entrada. Converter de novo produz uma saída idêntica byte a byte.
+
+</details>
+
+## Dicas
+
+- Olhe sempre as 3 primeiras linhas da saída para confirmar que o cabeçalho é o que você espera.
+- Para arrays muito grandes, cole antes algumas centenas de linhas para conferir as colunas, porque a página converte de novo a cada mudança.
+- Se o Excel colocar tudo na coluna A, defina o delimitador como ponto e vírgula e baixe de novo. O Excel segue o separador de listas da sua região.
+- No Planilhas Google, cole o CSV em A1 e escolha Dados → Dividir texto em colunas.
+
+## Testar agora
+
+Abra JSON para CSV em <strong>[https://ztools.zaions.com/pt-BR/tools/json-to-csv](https://ztools.zaions.com/pt-BR/tools/json-to-csv)</strong> para usar a ferramenta.
+
+[Abrir a ferramenta ↗](https://ztools.zaions.com/pt-BR/tools/json-to-csv)
+
+---
+
+<small>Última atualização: 2026-12-26 · Autoria: Equipe do ZTools · [Editar esta página no GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/pt-BR/docusaurus-plugin-content-docs/current/tools/conversion/json-to-csv.mdx)</small>

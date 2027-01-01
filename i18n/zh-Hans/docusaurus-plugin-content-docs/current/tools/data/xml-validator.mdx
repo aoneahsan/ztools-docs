@@ -1,0 +1,126 @@
+---
+id: xml-validator
+title: "XML 验证：检查格式是否良好和语法错误（免费）"
+description: "检查 XML 格式是否良好：标签不匹配、字符未转义、属性没加引号。显示第一处错误及其所在的行和列。"
+sidebar_label: "XML 验证"
+keywords:
+  - "xml validator"
+  - "check xml syntax"
+  - "validate xml online"
+  - "xml well-formed checker"
+  - "xml syntax error"
+  - "free xml validator"
+last_update:
+  date: 2026-12-26
+  author: "ZTools 团队"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# XML 验证
+
+XML 验证工具检查文档是否符合 XML 的格式良好规则（每个标签都关闭，属性加了引号，名称有效，特殊字符已转义），让作者在后续的解析器拒绝文件之前改正错误。ZTools XML 验证完全在你的浏览器中运行，使用浏览器自带的 XML 解析器。它边输入边显示“有效”或“无效”，给出第一处错误的行和列；文档没有问题时，还会统计元素数、属性数和深度。
+
+<ToolCTA href="https://ztools.zaions.com/xml-formatter" toolName="XML 验证" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"XML 中的“格式良好”是什么意思？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"格式良好的 XML 文档满足结构规则：只有一个根元素，所有标签都关闭且嵌套正确，属性始终加引号，特殊字符已转义，字符集有效。格式良好只是最低要求；架构验证（DTD/XSD）是更严格的额外检查。\"}},{\"@type\":\"Question\",\"name\":\"格式良好和有效有什么不同？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"“格式良好”= 符合 XML 语法。“有效”= 还符合特定的架构（DTD 或 XSD），由它规定必需的元素、属性和类型。格式良好的文档，按某个架构来看仍可能无效。\"}},{\"@type\":\"Question\",\"name\":\"最常见的 XML 错误有哪些？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"1) & 符号未转义（& 必须写成 &amp;）。2) 结束标签不匹配。3) 缺少根元素（XML 要求恰好一个）。4) 属性没加引号。5) 元素名称中有无效字符（必须以字母或 _ 开头，不能有空格）。\"}},{\"@type\":\"Question\",\"name\":\"支持 XML Schema（XSD）验证吗？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"这个轻量工具不支持：XSD 验证需要架构文件，运算也更重。要做完整的 XSD 验证，请使用 xmllint 之类的服务器端验证工具，或专门的 XML 编辑器。\"}},{\"@type\":\"Question\",\"name\":\"会自动帮我改正错误吗？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"不会。它告诉你哪里错了、错在什么，由你在输入框中修改。每次修改后会自动重新检查。\"}}]}"}</script>
+</head>
+
+## 适用场景
+
+### 向严格的 API 提交 XML 之前先检查
+
+许多银行、政府和 EDI 系统会直接拒绝有错的 XML。先在这里检查；一个转义错误，就可能让你整份重新提交。
+
+### 排查“premature end of file”解析错误
+
+解析器在文档中途停下。验证工具会显示解析失败的行和列，带你找到缺少的结束标签或多余的字符。
+
+### 核对手写的配置文件
+
+Spring、Maven 和老式的 XML 配置很容易写错。在你为误导人的运行时错误浪费时间之前，验证工具就能抓住这些小错。
+
+### 审查手工编辑的 XML 数据文件
+
+团队手工编辑 XML 数据文件。批准之前把更改过的文件粘贴到这里，坏掉的标签在审查时就会发现，而不是合并之后。
+
+## 工作原理
+
+1. <strong>粘贴 XML</strong>：输入或粘贴时就会检查，不需要点任何按钮。“载入示例”会给出一份有效的文档，供你对照。
+2. <strong>浏览器的 XML 解析器读取它</strong>：它只检查格式是否良好。文档中可以有 DOCTYPE，但不会按其 DTD 核对。
+3. <strong>验证工具扫描文档</strong>：开始和结束标签、属性语法、允许的字符、字符转义、处理指令、注释和 CDATA 部分，都必须符合 XML 规则。
+4. <strong>查看结论</strong>：有效的文档会显示“XML 格式良好”，以及元素数、属性数和深度。无效的文档会显示原因及所在的行和列。
+5. <strong>改正后再看一遍</strong>：解析器停在第一处错误，所以改好一处，下一处才会出现，直到标记显示“有效”。需要的话，可以再复制或下载整理好的文档。
+
+## 示例
+
+<p><strong>输入：</strong> <bdi lang="en" dir="ltr" translate="no">{"<root><a></b></root>"}</bdi></p>
+
+<p><strong>输出：</strong> <bdi lang="en" dir="ltr" translate="no">{"Invalid, line 1: the closing tag </b> does not match the open <a>."}</bdi></p>
+
+---
+
+<p><strong>输入：</strong> <bdi lang="en" dir="ltr" translate="no">{"<r attr=\"value with \" inside\">x</r>"}</bdi></p>
+
+<p><strong>输出：</strong> <bdi lang="en" dir="ltr" translate="no">{"Invalid, line 1: the second quote ends the value, so the word after it cannot be read as an attribute. Use &quot; or put single quotes around the value."}</bdi></p>
+
+---
+
+<p><strong>输入：</strong> <bdi lang="en" dir="ltr" translate="no">{"<note>Tom & Jerry</note>"}</bdi></p>
+
+<p><strong>输出：</strong> <bdi lang="en" dir="ltr" translate="no">{"Invalid, line 1: a bare & starts an entity name. Write &amp; instead."}</bdi></p>
+
+## 常见问题
+
+<details>
+<summary><strong>XML 中的“格式良好”是什么意思？</strong></summary>
+
+格式良好的 XML 文档满足结构规则：只有一个根元素，所有标签都关闭且嵌套正确，属性始终加引号，特殊字符已转义，字符集有效。格式良好只是最低要求；架构验证（DTD/XSD）是更严格的额外检查。
+
+</details>
+
+<details>
+<summary><strong>格式良好和有效有什么不同？</strong></summary>
+
+“格式良好”= 符合 XML 语法。“有效”= 还符合特定的架构（DTD 或 XSD），由它规定必需的元素、属性和类型。格式良好的文档，按某个架构来看仍可能无效。
+
+</details>
+
+<details>
+<summary><strong>最常见的 XML 错误有哪些？</strong></summary>
+
+1) & 符号未转义（& 必须写成 &amp;）。2) 结束标签不匹配。3) 缺少根元素（XML 要求恰好一个）。4) 属性没加引号。5) 元素名称中有无效字符（必须以字母或 _ 开头，不能有空格）。
+
+</details>
+
+<details>
+<summary><strong>支持 XML Schema（XSD）验证吗？</strong></summary>
+
+这个轻量工具不支持：XSD 验证需要架构文件，运算也更重。要做完整的 XSD 验证，请使用 xmllint 之类的服务器端验证工具，或专门的 XML 编辑器。
+
+</details>
+
+<details>
+<summary><strong>会自动帮我改正错误吗？</strong></summary>
+
+不会。它告诉你哪里错了、错在什么，由你在输入框中修改。每次修改后会自动重新检查。
+
+</details>
+
+## 技巧
+
+- 发送给第三方 API 之前先验证；文件被拒绝所花的时间，比在这里粘贴一次多得多。
+- 对含有用户内容的 XML，请写一个封装函数，自动转义 & &lt; &gt; "，手工转义容易出错。
+- 如果错误指向的那一行看起来没问题，请检查它上面的几行：前面没有关闭的标签，往往到下一个结束标签才被发现。
+- 做架构验证时，优先选择 XSD 而不是 DTD：XSD 表达能力更强，是现代标准。
+
+## 立即试用
+
+前往 <strong>[https://ztools.zaions.com/zh-Hans/xml-formatter](https://ztools.zaions.com/zh-Hans/xml-formatter)</strong> 打开并使用“XML 验证”。
+
+[打开工具 ↗](https://ztools.zaions.com/zh-Hans/xml-formatter)
+
+---
+
+<small>最近更新：2026-12-26 · 作者：ZTools 团队 · [在 GitHub 上编辑此页](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/zh-Hans/docusaurus-plugin-content-docs/current/tools/data/xml-validator.mdx)</small>

@@ -1,0 +1,133 @@
+---
+id: js-to-typescript
+title: "JavaScript から TypeScript に変換 — 型注釈を自動で追加、無料"
+description: "JavaScript をオンラインで TypeScript に変換。リテラル値から型を付け、引数に any か unknown を加え、require を import に変えます。コミットする前に見直しましょう。"
+sidebar_label: "JavaScript から TypeScript に変換"
+keywords:
+  - "js to typescript"
+  - "javascript to typescript converter"
+  - "auto typescript types"
+  - "require to import converter"
+  - "js typescript migration"
+last_update:
+  date: 2026-12-27
+  author: "ZTools チーム"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# JavaScript から TypeScript に変換
+
+JavaScript から TypeScript への変換ツールは、普通の JavaScript のコードに型注釈を加え、TypeScript として書き直します。このツールの仕事は 3 つです。まず、最初に代入されたリテラルから変数の型を決めます（`const PORT = 3000` には `: number` が付きます）。次に、型のない関数の引数に `any` か `unknown` を加えます。最後に、CommonJS の `require` と `module.exports` を ES の `import` と `export` に変えます。古い JS のコードを少しずつ TS に移すとき、JS が型付きのコードにどう対応するかを見て TS を学ぶとき、ファイルを 1 つだけ変換したいときに便利です。ZTools の変換ツールはテキストを書き換えるもので、TypeScript のコンパイラーではありません。戻り値の型、クラスのメンバー、オブジェクトの形までは判断しないので、出力は必ず見直してください。
+
+<ToolCTA href="https://ztools.zaions.com/js-to-typescript" toolName="JavaScript から TypeScript に変換" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"どんな JS でも変換できますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"普通の JS ならほとんど読めますが、書き換えるのは、認識できる関数、アロー関数、単純な変数、CommonJS のモジュールだけです。クラスのメソッド、this、オブジェクトの形には、自分で型を付けてください。arr.map(x => x.id) のように呼び出しの中にあるコールバックは、TypeScript が型を判断できるので、そのまま残します。\"}},{\"@type\":\"Question\",\"name\":\"出力はそのまま本番で使えますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"いいえ、人による見直しが必ず必要です。引数は any か unknown になるので、User[] のような本当の型に置き換えるまで、型の安全性はほとんど高まりません。\"}},{\"@type\":\"Question\",\"name\":\"JSDoc の型は使われますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"いいえ。JSDoc のコメントは書かれたとおりに残りますが、型がコードに写されることはありません。TypeScript に対応したエディターなら、「Annotate with type from JSDoc」というクイックフィックスでできます。\"}},{\"@type\":\"Question\",\"name\":\"コメントは残りますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"はい。コメント、JSDoc、文字列の中のテキストは、手を加えずに残します。\"}},{\"@type\":\"Question\",\"name\":\"ジェネリクスは付きますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"いいえ。identity(x) のような関数は x: any になります。ジェネリックにするなら（function identity\\u003cT>(x: T): T）、自分で書いてください。\"}},{\"@type\":\"Question\",\"name\":\"React の JSX を TSX にできますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"JSX はそのまま残り、分割代入で受け取るコンポーネントの props には any が付きます。ダウンロードするファイルの名前は converted.ts なので、props の型を自分で定義し、.tsx として保存してください。\"}}]}"}</script>
+</head>
+
+## 使いどころ
+
+### 古い JS から TS への移行
+
+1 万行の JS のコードを移行するとき。ファイルを 1 つずつ貼り付け、繰り返しの作業（import、export、引数の型注釈）はツールに任せ、そのあとで `any` を本当の型に置き換えていきましょう。
+
+### TypeScript を学ぶ
+
+見慣れた JS を貼り付けて、型注釈がどこに付くかを見てみましょう。作られた例題より、自分のコードのほうが身につきます。
+
+### TS しか使えない場所にコードを載せる
+
+StackOverflow やブログの記事では TS が求められるのに、手元のコードは JS。さっと変換して、手で仕上げましょう。
+
+### CommonJS から ES モジュールへ
+
+`require` と `module.exports` を使う古い Node のファイルを、`import` と `export default` に書き換えます。モジュールだけを変えたいときは、型に関する 2 つの設定をオフにしましょう。
+
+## 仕組み
+
+1. <strong>JS を貼り付ける</strong>：サンプル（すべてを含む例、モジュール、関数）を読み込むこともできます。入力に合わせて TypeScript が表示されます。
+2. <strong>代わりに使う型を選ぶ</strong>：「詳細設定」で、`any`（初めの設定）か、より厳しい `unknown` を選びます。適した型がわからない場所に使われます。
+3. <strong>書き換えの内容をオン・オフする</strong>：「ES モジュールに変換」「変数の型を推論」「引数に型を付ける」に、それぞれスイッチがあります。
+4. <strong>見直す</strong>：パネルの上の行に、型を付けた変数と引数、変換したモジュールの数が表示されます。人が見直さないまま、本番に出さないでください。
+5. <strong>コピーするかダウンロードする</strong>：converted.ts という名前でダウンロードし、`tsc` で確かめましょう。
+
+## 例
+
+<p><strong>入力：</strong> <bdi lang="en" dir="ltr" translate="no">{"`function add(a, b) { return a + b; }`"}</bdi></p>
+
+<p><strong>出力：</strong> <bdi lang="en" dir="ltr" translate="no">{"`function add(a: any, b: any) { return a + b; }` — parameters get the fallback type; the return type is left for TypeScript to infer."}</bdi></p>
+
+---
+
+<p><strong>入力：</strong> <bdi lang="en" dir="ltr" translate="no">{"`const retries = 3; const API = '/v1'; const list = [];`"}</bdi></p>
+
+<p><strong>出力：</strong> <bdi lang="en" dir="ltr" translate="no">{"`const retries: number = 3; const API: string = '/v1'; const list: any[] = [];` — typed from the literal values."}</bdi></p>
+
+---
+
+<p><strong>入力：</strong> <bdi lang="en" dir="ltr" translate="no">{"`function wait(ms = 500, ...tags) {}`"}</bdi></p>
+
+<p><strong>出力：</strong> <bdi lang="en" dir="ltr" translate="no">{"`function wait(ms: number = 500, ...tags: any[]) {}` — the default value sets the first type; rest parameters become arrays."}</bdi></p>
+
+## よくある質問
+
+<details>
+<summary><strong>どんな JS でも変換できますか？</strong></summary>
+
+普通の JS ならほとんど読めますが、書き換えるのは、認識できる関数、アロー関数、単純な変数、CommonJS のモジュールだけです。クラスのメソッド、`this`、オブジェクトの形には、自分で型を付けてください。`arr.map(x =&gt; x.id)` のように呼び出しの中にあるコールバックは、TypeScript が型を判断できるので、そのまま残します。
+
+</details>
+
+<details>
+<summary><strong>出力はそのまま本番で使えますか？</strong></summary>
+
+いいえ、人による見直しが必ず必要です。引数は `any` か `unknown` になるので、`User[]` のような本当の型に置き換えるまで、型の安全性はほとんど高まりません。
+
+</details>
+
+<details>
+<summary><strong>JSDoc の型は使われますか？</strong></summary>
+
+いいえ。JSDoc のコメントは書かれたとおりに残りますが、型がコードに写されることはありません。TypeScript に対応したエディターなら、「Annotate with type from JSDoc」というクイックフィックスでできます。
+
+</details>
+
+<details>
+<summary><strong>コメントは残りますか？</strong></summary>
+
+はい。コメント、JSDoc、文字列の中のテキストは、手を加えずに残します。
+
+</details>
+
+<details>
+<summary><strong>ジェネリクスは付きますか？</strong></summary>
+
+いいえ。`identity(x)` のような関数は `x: any` になります。ジェネリックにするなら（`function identity&lt;T&gt;(x: T): T`）、自分で書いてください。
+
+</details>
+
+<details>
+<summary><strong>React の JSX を TSX にできますか？</strong></summary>
+
+JSX はそのまま残り、分割代入で受け取るコンポーネントの props には `any` が付きます。ダウンロードするファイルの名前は converted.ts なので、props の型を自分で定義し、.tsx として保存してください。
+
+</details>
+
+## ヒント
+
+- 変換したら、必ず `tsc --strict` を実行しましょう。ツールが見逃した緩い型が見つかります。
+- 見直すときに、`any` を具体的な型に置き換えましょう。TS の価値はそこから生まれます。
+- 1 ファイルずつ移行するなら、tsconfig で `allowJs: true` を設定し、JS と TS のファイルを共存させましょう。
+- 意味のある場所では、引数に初期値を付けましょう（`retries = 3`）。初期値があると、`any` ではなく本当の型になります。
+- React では、共通のヘルパーと末端の小さなコンポーネントから始め、それを使うページへと進みましょう。
+
+## 今すぐ試す
+
+<strong>[https://ztools.zaions.com/ja/js-to-typescript](https://ztools.zaions.com/ja/js-to-typescript)</strong>でJavaScript から TypeScript に変換を開いて使います。
+
+[ツールを開く ↗](https://ztools.zaions.com/ja/js-to-typescript)
+
+---
+
+<small>最終更新：2026-12-27 · 執筆：ZTools チーム · [このページを GitHub で編集](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/ja/docusaurus-plugin-content-docs/current/tools/conversion/js-to-typescript.mdx)</small>

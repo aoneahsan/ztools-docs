@@ -1,0 +1,131 @@
+---
+id: mock-api
+title: "モック API データの生成 — REST の応答に使える仮の JSON"
+description: "REST の応答用のモック JSON を生成。個人、ユーザー、製品、会社、取引から選び、最大 100 件を JSON でコピーできます。ブラウザー内で動作します。"
+sidebar_label: "モック API データの生成"
+keywords:
+  - "mock api generator"
+  - "fake api data online"
+  - "json mock data"
+  - "mock json response"
+  - "msw mock generator"
+last_update:
+  date: 2026-12-27
+  author: "ZTools チーム"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# モック API データの生成
+
+モック API とは、本物のバックエンドができるまでの間、用意した JSON を返す仮のサーバーです。これがあれば、フロントエンドの開発を早く始められます。ZTools の「モック API データの生成」が作るのはサーバーではなく、返す JSON です。5 種類のレコード（個人、ユーザーアカウント、製品、会社、取引）から 1 つを選び、1〜100 件の件数を決めると、Faker ライブラリによる本物らしい値（名前、メールアドレス、価格、日付、UUID、住所）の入ったオブジェクトの配列ができます。サービスワーカー、msw のハンドラー、json-server のファイル、テストデータに貼り付けて使いましょう。CSV と SQL の INSERT でも出力できます。
+
+<ToolCTA href="https://ztools.zaions.com/dummy-data" toolName="モック API データの生成" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"これはモックサーバーですか、それとも生成ツールですか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"生成ツールです。できるのは JSON の文書です。HTTP で返すには、msw（ブラウザー内）、json-server（Node）、Mockoon のどれかに入れてください。\"}},{\"@type\":\"Question\",\"name\":\"データはどのくらい本物らしいですか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"画面やデモには十分です。名前、番地、電話番号はアメリカ英語の形式ですが、州、郵便番号、国は別々に選ばれます。そのため、ジョージア州の住所の国がグアドループになることもあります。\"}},{\"@type\":\"Question\",\"name\":\"シード値で同じデータを再現できますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"はい。「詳細設定」でシード値に数値を入力してください。日付も固定されます。シード値があると 2020 年 1 月 1 日を基準に計算するので、来月生成してもまったく同じファイルになります。\"}},{\"@type\":\"Question\",\"name\":\"GraphQL に対応していますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"出力は普通の JSON です。GraphQL のリゾルバーから返せますが、スキーマからモックを作るなら、@graphql-tools/mock などのツールを使ってください。\"}},{\"@type\":\"Question\",\"name\":\"プライバシーは守られますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"はい。レコードはブラウザー内で作られ、アップロードも保存もされません。\"}},{\"@type\":\"Question\",\"name\":\"Faker.js を使っていますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"はい、@faker-js/faker を使っています。あとで独自の項目が必要になったら、faker.person.firstName() や faker.commerce.productName() のような同じ関数を、コードから呼び出してください。\"}}]}"}</script>
+</head>
+
+## 使いどころ
+
+### バックエンドができる前のフロントエンド開発
+
+バックエンドの完成は 2 週間後。ユーザーアカウントや製品の一覧を生成して msw のハンドラーから返し、それに合わせて画面を作りましょう。キーの名前は、決めた仕様に合わせて変えてください。
+
+### Storybook のデータ
+
+どのストーリーにもサンプルの props が必要です。シード値を固定して 20 件の製品を生成し、ファイルに保存すれば、誰も手で入力しなくても、すべてのストーリーに同じ一覧が表示されます。
+
+### ユニットテストのデータ
+
+テストには、いつも同じデータが必要です。1 回生成して JSON のテストデータとして保存し、どこからでも読み込みましょう。
+
+### デモや営業のプレゼンテーション
+
+実演には、データの入った画面が必要です。モックデータなら、実在の顧客を見せずに画面を埋められます。
+
+## 仕組み
+
+1. <strong>データの種類を選ぶ</strong>：個人、ユーザーアカウント、製品、会社、取引があります。それぞれの項目は、生成ボタンの下に表示されます。項目は決まっていて、自分で追加することはできません。
+2. <strong>必要ならシード値を決める</strong>：「詳細設定」で、42 のような数値を入力します。シード値、種類、件数が同じなら、いつも同じデータになります。空のままなら、押すたびに新しいデータになります。
+3. <strong>件数を決める</strong>：1〜100 件です。1 件だけでも、結果はいつもオブジェクトの配列になります。
+4. <strong>JSON をコピーする</strong>：結果をコピーするか、.json ファイルでダウンロードします。「詳細設定」の「JSON を圧縮」で、1 行にまとめられます。
+
+## 例
+
+<p><strong>入力：</strong> <bdi lang="en" dir="ltr" translate="no">{"Person, 1 record, seed 42, JSON"}</bdi></p>
+
+<p><strong>出力：</strong> <bdi lang="en" dir="ltr" translate="no">{"[{ \"id\": \"0d9b0fd3-…\", \"firstName\": \"Nikita\", \"lastName\": \"Crist\", \"email\": \"Nikita_Crist44@example.com\", \"phone\": \"292.735.5197 x98590\", … }], then avatar, birthDate and an address object"}</bdi></p>
+
+---
+
+<p><strong>入力：</strong> <bdi lang="en" dir="ltr" translate="no">{"Nested data in a person or company"}</bdi></p>
+
+<p><strong>出力：</strong> <bdi lang="en" dir="ltr" translate="no">{"The address is an object of its own: \"address\": { \"street\": \"83251 Beech Road\", \"city\": \"Salem\", \"state\": \"Georgia\", \"zipCode\": \"87770\", \"country\": \"Guadeloupe\" }. The other three types are flat."}</bdi></p>
+
+---
+
+<p><strong>入力：</strong> <bdi lang="en" dir="ltr" translate="no">{"Record IDs"}</bdi></p>
+
+<p><strong>出力：</strong> <bdi lang="en" dir="ltr" translate="no">{"Every record gets a UUID, such as 5fb9220d-9b0f-4d32-a248-6492457c3890. There are no 1, 2, 3 IDs; number the rows yourself if a test needs them."}</bdi></p>
+
+## よくある質問
+
+<details>
+<summary><strong>これはモックサーバーですか、それとも生成ツールですか？</strong></summary>
+
+生成ツールです。できるのは JSON の文書です。HTTP で返すには、msw（ブラウザー内）、json-server（Node）、Mockoon のどれかに入れてください。
+
+</details>
+
+<details>
+<summary><strong>データはどのくらい本物らしいですか？</strong></summary>
+
+画面やデモには十分です。名前、番地、電話番号はアメリカ英語の形式ですが、州、郵便番号、国は別々に選ばれます。そのため、ジョージア州の住所の国がグアドループになることもあります。
+
+</details>
+
+<details>
+<summary><strong>シード値で同じデータを再現できますか？</strong></summary>
+
+はい。「詳細設定」でシード値に数値を入力してください。日付も固定されます。シード値があると 2020 年 1 月 1 日を基準に計算するので、来月生成してもまったく同じファイルになります。
+
+</details>
+
+<details>
+<summary><strong>GraphQL に対応していますか？</strong></summary>
+
+出力は普通の JSON です。GraphQL のリゾルバーから返せますが、スキーマからモックを作るなら、@graphql-tools/mock などのツールを使ってください。
+
+</details>
+
+<details>
+<summary><strong>プライバシーは守られますか？</strong></summary>
+
+はい。レコードはブラウザー内で作られ、アップロードも保存もされません。
+
+</details>
+
+<details>
+<summary><strong>Faker.js を使っていますか？</strong></summary>
+
+はい、@faker-js/faker を使っています。あとで独自の項目が必要になったら、faker.person.firstName() や faker.commerce.productName() のような同じ関数を、コードから呼び出してください。
+
+</details>
+
+## ヒント
+
+- シード値を、テストデータのそばに書いておきましょう。チームの誰でも、同じファイルをもう一度作れます。
+- メールアドレスは、すべて example.com、example.org、example.net のどれかで終わります。例として使うために確保されたドメインなので、テストで実在の人にメールが届くことはありません。
+- 製品にアメリカ以外のユーザーがいるなら、スクリーンショット用に名前をいくつか手で変えましょう。名前はすべて英語の一覧から選ばれます。
+- msw（Mock Service Worker）と組み合わせましょう。フロントエンドの開発中、Node のサーバーを立てなくてもモックを返せます。
+
+## 今すぐ試す
+
+<strong>[https://ztools.zaions.com/ja/dummy-data](https://ztools.zaions.com/ja/dummy-data)</strong>でモック API データの生成を開いて使います。
+
+[ツールを開く ↗](https://ztools.zaions.com/ja/dummy-data)
+
+---
+
+<small>最終更新：2026-12-27 · 執筆：ZTools チーム · [このページを GitHub で編集](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/ja/docusaurus-plugin-content-docs/current/tools/generator/mock-api.mdx)</small>

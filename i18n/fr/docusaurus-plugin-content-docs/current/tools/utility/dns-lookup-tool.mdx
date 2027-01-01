@@ -1,0 +1,134 @@
+---
+id: dns-lookup-tool
+title: "Outil de recherche DNS : A, AAAA, MX, TXT, NS, CNAME"
+description: "Consultez les enregistrements DNS d’un domaine : A, AAAA, MX, TXT, NS, CNAME, SOA. Voyez le TTL de chacun et comparez les réponses de Google et de Cloudflare."
+sidebar_label: "Outil de recherche DNS"
+keywords:
+  - "dns lookup"
+  - "dns checker"
+  - "dns record lookup"
+  - "mx record lookup"
+  - "txt record lookup"
+  - "spf check"
+  - "dkim check"
+  - "dns propagation check"
+  - "free dns tool"
+last_update:
+  date: 2026-12-26
+  author: "L’équipe ZTools"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# Outil de recherche DNS
+
+Un outil de recherche DNS interroge le système mondial des noms de domaine sur les enregistrements d’un domaine : A (adresse IPv4), AAAA (adresse IPv6), MX (serveur de messagerie), TXT (texte libre comme SPF/DKIM), NS (serveurs de noms), CNAME (alias) et SOA (autorité de zone). Celui de ZTools interroge un résolveur public DNS-over-HTTPS, Google ou Cloudflare, et affiche chaque enregistrement avec son TTL ; vous pouvez ainsi suivre un changement DNS, vérifier l’authentification SPF/DKIM de vos e-mails, contrôler la délégation des serveurs de noms ou voir si un domaine pointe bien où vous le pensez.
+
+<ToolCTA href="https://ztools.zaions.com/tools/dns-lookup-tool" toolName="Outil de recherche DNS" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"Pourquoi mon changement DNS n’apparaît-il pas tout de suite ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Les enregistrements DNS sont mis en cache à chaque étage : votre navigateur, votre système, le résolveur de votre fournisseur d’accès et les résolveurs publics comme celui de Google. Le TTL de l’ancien enregistrement fixe la durée maximale en cache. Baissez-le (par ex. à 300 secondes) avant un changement prévu pour une propagation plus rapide.\"}},{\"@type\":\"Question\",\"name\":\"Quelle est la différence entre les enregistrements A et AAAA ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"A associe un nom d’hôte à une adresse IPv4 (32 bits, par ex. 93.184.216.34). AAAA l’associe à une adresse IPv6 (128 bits). Un site moderne devrait publier les deux pour être joignable par les deux réseaux.\"}},{\"@type\":\"Question\",\"name\":\"Pourquoi les enregistrements MX sont-ils précédés d’un nombre ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Ce nombre est la préférence. Les expéditeurs essaient d’abord le plus petit et passent au suivant en cas d’échec. Les serveurs de même numéro se partagent le courrier.\"}},{\"@type\":\"Question\",\"name\":\"Que signifie TTL ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Time To Live, en secondes : la durée maximale pendant laquelle un résolveur peut garder l’enregistrement avant de redemander. Valeurs courantes : 300 (5 min, mises à jour rapides), 3600 (1 heure), 86400 (24 heures).\"}},{\"@type\":\"Question\",\"name\":\"Puis-je chercher n’importe quel domaine, sous-domaines compris ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Oui, tout domaine public. Les enregistrements internes ou privés (par ex. les hôtes en 10.0.0.1 d’un réseau d’entreprise) ne sont pas accessibles depuis l’internet public.\"}},{\"@type\":\"Question\",\"name\":\"Pourquoi l’utiliser plutôt que `dig` ou `nslookup` ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"C’est rapide, sans terminal ni options à retenir, et les réponses arrivent dans un tableau à copier. Pour des scripts et un contrôle fin de la requête, dig est meilleur ; les deux se complètent.\"}}]}"}</script>
+</head>
+
+## Cas d’utilisation
+
+### Diagnostiquer un site qui « ne charge pas »
+
+Quand un déploiement tourne mal et que les utilisateurs disent « le site est en panne », le DNS est souvent en cause. Cherchez les enregistrements A et AAAA de votre domaine ; s’ils pointent vers la mauvaise IP, c’est une erreur de configuration DNS, pas un bug de l’application.
+
+### Vérifier SPF, DKIM et DMARC pour la délivrabilité des e-mails
+
+Cherchez les enregistrements TXT de votre domaine d’envoi pour voir votre politique SPF (« v=spf1 ... »). Cherchez `_dmarc.example.com` pour la politique DMARC, et `selector._domainkey.example.com` pour les clés DKIM. Une erreur ici envoie vos e-mails dans les spams.
+
+### Contrôler la délégation après un changement de bureau d’enregistrement
+
+Quand vous changez de bureau d’enregistrement ou de fournisseur DNS, les enregistrements NS doivent être modifiés chez le bureau d’enregistrement, qui les transmet à la zone parente. Confirmez avec l’outil que les NS en ligne correspondent au nouveau fournisseur avant de désactiver l’ancien.
+
+### Confirmer la propagation DNS après un changement
+
+Après avoir modifié un enregistrement A, relancez une recherche toutes les quelques minutes pour voir arriver la nouvelle valeur. Le TTL indique combien de secondes encore le résolveur peut garder sa réponse. Passez de Google à Cloudflare pour en vérifier un second.
+
+## Comment ça marche
+
+1. <strong>Saisissez un nom de domaine</strong> : Domaine nu (`example.com`) ou sous-domaine complet (`mail.example.com`). Vous pouvez coller une adresse web entière ; l’outil ne garde que le nom d’hôte. Les noms dans d’autres écritures marchent aussi.
+2. <strong>Choisissez le type d’enregistrement</strong> : A (IPv4), AAAA (IPv6), MX (messagerie), TXT (texte), NS (serveurs de noms), CNAME (alias), SOA (autorité de zone). Ou « Tous les enregistrements courants » pour demander les sept à la fois.
+3. <strong>Cliquez sur Chercher les enregistrements</strong> : Votre navigateur envoie le domaine directement au résolveur de Google, https://dns.google/resolve, ou à celui de Cloudflare si vous le choisissez dans Résolveur. Cette entreprise voit le domaine et votre adresse IP. Vos dernières recherches restent dans votre navigateur jusqu’à ce que vous les effaciez.
+4. <strong>Lisez les résultats</strong> : Chaque enregistrement montre sa valeur et son TTL (en secondes, jusqu’à l’expiration de la copie). Les MX indiquent leur numéro de préférence, et les TXT leur texte entier. Un badge dit si la réponse a été vérifiée avec DNSSEC. Copiez la liste ou téléchargez-la.
+5. <strong>Comparez à la configuration attendue</strong> : Si les enregistrements en ligne diffèrent de ce que vous avez défini, vous savez où chercher.
+
+## Exemples
+
+<p><strong>Saisie :</strong> <bdi lang="en" dir="ltr" translate="no">{"dns.google, type A"}</bdi></p>
+
+<strong>Résultat :</strong>
+
+<pre className="typedSample" lang="en" dir="ltr" translate="no">{"8.8.8.8\n8.8.4.4"}</pre>
+
+---
+
+<p><strong>Saisie :</strong> <bdi lang="en" dir="ltr" translate="no">{"gmail.com, type MX"}</bdi></p>
+
+<strong>Résultat :</strong>
+
+<pre className="typedSample" lang="en" dir="ltr" translate="no">{"5 gmail-smtp-in.l.google.com.\n10 alt1.gmail-smtp-in.l.google.com.\n20 alt2.gmail-smtp-in.l.google.com.\n30 alt3.gmail-smtp-in.l.google.com.\n40 alt4.gmail-smtp-in.l.google.com."}</pre>
+
+## Questions fréquentes
+
+<details>
+<summary><strong>Pourquoi mon changement DNS n’apparaît-il pas tout de suite ?</strong></summary>
+
+Les enregistrements DNS sont mis en cache à chaque étage : votre navigateur, votre système, le résolveur de votre fournisseur d’accès et les résolveurs publics comme celui de Google. Le TTL de l’ancien enregistrement fixe la durée maximale en cache. Baissez-le (par ex. à 300 secondes) avant un changement prévu pour une propagation plus rapide.
+
+</details>
+
+<details>
+<summary><strong>Quelle est la différence entre les enregistrements A et AAAA ?</strong></summary>
+
+A associe un nom d’hôte à une adresse IPv4 (32 bits, par ex. 93.184.216.34). AAAA l’associe à une adresse IPv6 (128 bits). Un site moderne devrait publier les deux pour être joignable par les deux réseaux.
+
+</details>
+
+<details>
+<summary><strong>Pourquoi les enregistrements MX sont-ils précédés d’un nombre ?</strong></summary>
+
+Ce nombre est la préférence. Les expéditeurs essaient d’abord le plus petit et passent au suivant en cas d’échec. Les serveurs de même numéro se partagent le courrier.
+
+</details>
+
+<details>
+<summary><strong>Que signifie TTL ?</strong></summary>
+
+Time To Live, en secondes : la durée maximale pendant laquelle un résolveur peut garder l’enregistrement avant de redemander. Valeurs courantes : 300 (5 min, mises à jour rapides), 3600 (1 heure), 86400 (24 heures).
+
+</details>
+
+<details>
+<summary><strong>Puis-je chercher n’importe quel domaine, sous-domaines compris ?</strong></summary>
+
+Oui, tout domaine public. Les enregistrements internes ou privés (par ex. les hôtes en 10.0.0.1 d’un réseau d’entreprise) ne sont pas accessibles depuis l’internet public.
+
+</details>
+
+<details>
+<summary><strong>Pourquoi l’utiliser plutôt que `dig` ou `nslookup` ?</strong></summary>
+
+C’est rapide, sans terminal ni options à retenir, et les réponses arrivent dans un tableau à copier. Pour des scripts et un contrôle fin de la requête, `dig` est meilleur ; les deux se complètent.
+
+</details>
+
+## Astuces
+
+- Baissez le TTL des enregistrements à modifier au moins une durée de TTL avant le changement.
+- Publiez toujours des enregistrements A et AAAA pour rester joignable en IPv6.
+- Pour la délivrabilité de vos e-mails, configurez SPF, DKIM et DMARC, et vérifiez les trois avec cet outil.
+- Pour la redondance, répartissez vos serveurs de noms chez au moins deux fournisseurs (ou au moins sur des réseaux séparés).
+
+## Essayer maintenant
+
+Ouvrez Outil de recherche DNS sur <strong>[https://ztools.zaions.com/fr/tools/dns-lookup-tool](https://ztools.zaions.com/fr/tools/dns-lookup-tool)</strong> pour utiliser l’outil.
+
+[Ouvrir l’outil ↗](https://ztools.zaions.com/fr/tools/dns-lookup-tool)
+
+---
+
+<small>Dernière mise à jour : 2026-12-26 · Auteur : L’équipe ZTools · [Modifier cette page sur GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/fr/docusaurus-plugin-content-docs/current/tools/utility/dns-lookup-tool.mdx)</small>

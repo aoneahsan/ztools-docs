@@ -1,0 +1,135 @@
+---
+id: quoted-printable-encoder
+title: "‏Quoted-Printable انکوڈر/ڈیکوڈر — ای میل کے لیے محفوظ MIME انکوڈنگ"
+description: "‏Quoted-Printable ‏(RFC 2045) انکوڈ/ڈیکوڈ کریں۔ ای میل کا خام سورس لہجے والے حروف واپس لا کر اور نرم سطر توڑ نکال کر پڑھیں۔ ہمیشہ UTF-8۔"
+sidebar_label: "‏Quoted-Printable انکوڈر"
+keywords:
+  - "quoted printable encoder"
+  - "qp encoder"
+  - "qp decoder"
+  - "mime encoding"
+  - "rfc 2045"
+  - "email encoding"
+  - "free quoted printable tool"
+last_update:
+  date: 2026-12-26
+  author: "‏ZTools کی ٹیم"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# ‏Quoted-Printable انکوڈر
+
+‏Quoted-Printable ‏(QP) ایک MIME انکوڈنگ ہے (RFC 2045) جو 8 بٹ ڈیٹا کو صرف چھپنے والے ASCII حروف میں لکھتی ہے — ان ای میل سسٹمز کے لیے ضروری جہاں راستے کے کچھ سرور اب بھی 8 بٹ مواد بھروسے سے نہیں سنبھالتے — نہ چھپنے والے اور خاص بائٹس کو `=NN` لکھ کر (NN بائٹ کی hex قدر ہے) اور لمبی سطریں توڑ کر۔ ZTools کا Quoted-Printable انکوڈر انکوڈ بھی کرتا ہے اور ڈیکوڈ بھی، نرم سطر توڑ کے اصول مانتا ہے (سطر ⁦≤ 76⁩ حروف، آگے جاری ہو تو `=`)، ‏UTF-8 کے کئی بائٹس والے حروف صحیح رکھتا ہے، اور ای میل کا خام سورس دیکھنے یا ای میل کا محفوظ متن بنانے کے لیے صحیح ٹول ہے۔
+
+<ToolCTA href="https://ztools.zaions.com/tools/quoted-printable-encoder" toolName="‏Quoted-Printable انکوڈر" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"‏QP اور base64 میں کیا فرق ہے؟\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"کسی بھی بائنری کے لیے Base64 زیادہ محفوظ ہے، مگر سائز 33% بڑھاتا ہے اور پڑھا نہیں جاتا۔ زیادہ تر ASCII اور کہیں کہیں دوسرے حروف ہوں تو QP بہتر ہے (صرف خاص بائٹس بڑھتے ہیں)، اور زیادہ تر مواد سیدھا پڑھا جا سکتا ہے۔\"}},{\"@type\":\"Question\",\"name\":\"”نرم سطر توڑ“ کیا ہے؟\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"وہ سطر جو =\\\\r\\\\n ‏(CRLF) یا =\\\\n ‏(LF) پر ختم ہو۔ ڈیکوڈر انہیں نکال کر ایک لمبی سطر بنا دیتا ہے۔ اس سے مواد توڑے بغیر 76 حروف کی حد پوری ہوتی ہے۔\"}},{\"@type\":\"Question\",\"name\":\"کیا ⁦\\\"=\\\"⁩ کو ⁦\\\"=3D\\\"⁩ لکھنا چاہیے؟\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"ہمیشہ۔ انکوڈر یہ خود کر دیتا ہے۔\"}},{\"@type\":\"Question\",\"name\":\"خالی جگہوں کا کیا؟\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"سطر کے آخر کی خالی جگہیں اور ٹیب انکوڈ کرنے ضروری ہیں (⁦=20⁩ / ⁦=09⁩)، کیونکہ راستے کے میل سرور کبھی کبھی آخر کی خالی جگہ کاٹ دیتے ہیں۔ انکوڈر ہر سطر پر یہ کرتا ہے۔\"}},{\"@type\":\"Question\",\"name\":\"کیا UTF-8 برقرار رہتا ہے؟\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"جی ہاں — کئی بائٹس والے UTF-8 حروف بائٹ بائٹ انکوڈ ہوتے ہیں (مثلاً é = ⁦0xC3 0xA9⁩، جو =C3=A9 بنتا ہے)۔\"}},{\"@type\":\"Question\",\"name\":\"ای میل ڈیکوڈ کرتے وقت خرابی کیوں آتی ہے؟\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"یا تو کسی ⁦=⁩ کے بعد دو hex ہندسوں یا نئی سطر کے سوا کچھ اور ہے، اور پیغام اس کی جگہ بتاتا ہے، یا بائٹس UTF-8 نہیں۔ ISO-8859-1 والی پرانی ای میل é کو ⁦=E9⁩ لکھتی ہے، جو اکیلا درست UTF-8 نہیں۔\"}}]}"}</script>
+</head>
+
+## استعمال کے مواقع
+
+### ای میل کا خام سورس پڑھنا
+
+ای میل پروگرام ⁦"Content-Transfer-Encoding: quoted-printable"⁩ دکھاتا ہے اور متن میں جگہ جگہ ⁦=E2=82=AC⁩ ہے۔ اصل یونیکوڈ پیغام پڑھنے کے لیے ڈیکوڈ کریں۔
+
+### پروگرام سے ای میل بنانا
+
+ای میل بھیجنے والے اپنے اسکرپٹ کو ASCII سے باہر کے متن کے لیے QP بنانا ہوتا ہے۔ MIME پیغام جوڑنے سے پہلے متن انکوڈ کریں۔
+
+### ای میل میں بگڑے حروف کی وجہ ڈھونڈنا
+
+پہنچی ہوئی ای میل میں لہجے والے حروف بگڑے ہیں۔ خام متن یہاں ڈیکوڈ کریں: صحیح پڑھا جائے تو انکوڈنگ ٹھیک تھی اور charset غلط لکھا گیا؛ UTF-8 کی خرابی آئے تو ای میل کسی اور charset میں بھیجی گئی تھی۔
+
+### تفتیش میں ای میل کا جائزہ
+
+تفتیش کرنے والے خام `.eml` فائلیں پڑھتے ہیں۔ QP ڈیکوڈ کرنے سے مواد پڑھنے کے قابل ہو جاتا ہے۔
+
+## یہ کیسے کام کرتا ہے
+
+1. ‏<strong>طریقہ چنیں</strong> — انکوڈ (خام متن سے QP) یا ڈیکوڈ (QP سے خام متن)۔
+2. ‏<strong>مواد پیسٹ کریں</strong> — انکوڈ کے لیے عام متن، یا ڈیکوڈ کے لیے ای میل کا quoted-printable متن۔ کیریکٹر انکوڈنگ ہمیشہ UTF-8 ہے۔
+3. ‏<strong>نتیجہ پڑھیں</strong> — انکوڈ: بائٹس 33–60 اور 62–126 ویسے ہی گزرتے ہیں، سطر کے اندر کی خالی جگہیں بھی؛ باقی `=NN` بنتے ہیں۔ سطریں 76 حروف پر نرم `=` کے ساتھ ٹوٹتی ہیں۔ ڈیکوڈ: اس کا الٹ، نرم ٹوٹی سطریں جوڑ کر۔
+4. ‏<strong>سطر توڑنا بدلیں</strong> — ”مزید سیٹنگز“ میں 76، ‏72 یا 64 حروف کی سطریں یا بالکل نہ توڑنا ہے، اور ایک سوئچ جو ہر خالی جگہ اور ٹیب کو انکوڈ کرتا ہے۔
+5. ‏<strong>کاپی یا ڈاؤن لوڈ کریں</strong> — نتیجہ کاپی کریں یا ‎.txt فائل میں محفوظ کریں۔ بدلنے والا تیر اسے واپس ان پٹ میں ڈالتا ہے، یوں آپ جانچ لیتے ہیں۔
+
+## مثالیں
+
+<p><strong>ان پٹ:</strong> <bdi lang="en" dir="ltr" translate="no">{"Hello, world! → encode"}</bdi></p>
+
+<p><strong>نتیجہ:</strong> <bdi lang="en" dir="ltr" translate="no">{"Hello, world! (no special chars; passes through)"}</bdi></p>
+
+---
+
+<p><strong>ان پٹ:</strong> <bdi lang="en" dir="ltr" translate="no">{"café → encode (UTF-8)"}</bdi></p>
+
+<p><strong>نتیجہ:</strong> <bdi lang="en" dir="ltr" translate="no">{"caf=C3=A9"}</bdi></p>
+
+---
+
+<p><strong>ان پٹ:</strong> <bdi lang="en" dir="ltr" translate="no">{"caf=C3=A9 → decode"}</bdi></p>
+
+<p><strong>نتیجہ:</strong> <bdi lang="en" dir="ltr" translate="no">{"café"}</bdi></p>
+
+## اکثر پوچھے جانے والے سوالات
+
+<details>
+<summary><strong>‏QP اور base64 میں کیا فرق ہے؟</strong></summary>
+
+کسی بھی بائنری کے لیے Base64 زیادہ محفوظ ہے، مگر سائز 33% بڑھاتا ہے اور پڑھا نہیں جاتا۔ زیادہ تر ASCII اور کہیں کہیں دوسرے حروف ہوں تو QP بہتر ہے (صرف خاص بائٹس بڑھتے ہیں)، اور زیادہ تر مواد سیدھا پڑھا جا سکتا ہے۔
+
+</details>
+
+<details>
+<summary><strong>”نرم سطر توڑ“ کیا ہے؟</strong></summary>
+
+وہ سطر جو `=\\r\\n` ‏(CRLF) یا `=\\n` ‏(LF) پر ختم ہو۔ ڈیکوڈر انہیں نکال کر ایک لمبی سطر بنا دیتا ہے۔ اس سے مواد توڑے بغیر 76 حروف کی حد پوری ہوتی ہے۔
+
+</details>
+
+<details>
+<summary><strong>کیا ⁦"="⁩ کو ⁦"=3D"⁩ لکھنا چاہیے؟</strong></summary>
+
+ہمیشہ۔ انکوڈر یہ خود کر دیتا ہے۔
+
+</details>
+
+<details>
+<summary><strong>خالی جگہوں کا کیا؟</strong></summary>
+
+سطر کے آخر کی خالی جگہیں اور ٹیب انکوڈ کرنے ضروری ہیں (⁦=20⁩ / ⁦=09⁩)، کیونکہ راستے کے میل سرور کبھی کبھی آخر کی خالی جگہ کاٹ دیتے ہیں۔ انکوڈر ہر سطر پر یہ کرتا ہے۔
+
+</details>
+
+<details>
+<summary><strong>کیا UTF-8 برقرار رہتا ہے؟</strong></summary>
+
+جی ہاں — کئی بائٹس والے UTF-8 حروف بائٹ بائٹ انکوڈ ہوتے ہیں (مثلاً `é` = ⁦0xC3 0xA9⁩، جو `=C3=A9` بنتا ہے)۔
+
+</details>
+
+<details>
+<summary><strong>ای میل ڈیکوڈ کرتے وقت خرابی کیوں آتی ہے؟</strong></summary>
+
+یا تو کسی ⁦=⁩ کے بعد دو hex ہندسوں یا نئی سطر کے سوا کچھ اور ہے، اور پیغام اس کی جگہ بتاتا ہے، یا بائٹس UTF-8 نہیں۔ ISO-8859-1 والی پرانی ای میل é کو ⁦=E9⁩ لکھتی ہے، جو اکیلا درست UTF-8 نہیں۔
+
+</details>
+
+## مشورے
+
+- پروگرام سے ای میل بنانی ہو تو QP ہاتھ سے انکوڈ کرنے کے بجائے اپنی زبان کی MIME لائبریری لیں۔
+- ای میل کے بگڑے حروف میں پہلے QP ڈیکوڈ کریں، پھر charset دیکھیں — ترتیب اہم ہے۔
+- خام سورس سطروں کے ٹوٹنے سمیت کاپی کریں۔ ڈیکوڈر Windows، ‏Unix اور پرانے Mac کے سطر کے اختتام مانتا ہے، اور نرم توڑ کے بعد کی خالی جگہیں بھی۔
+- انکوڈ کے بعد واپس ڈیکوڈ کر کے دیکھ لیں کہ کچھ گم نہیں ہوا۔
+- کسی بھی بائنری کے لیے base64 بہتر ہے — quoted-printable اس متن کے لیے ہے جس میں زیادہ تر سادہ حروف ہوں۔
+
+## ابھی آزمائیں
+
+ٹول استعمال کرنے کے لیے <strong>[https://ztools.zaions.com/ur/tools/quoted-printable-encoder](https://ztools.zaions.com/ur/tools/quoted-printable-encoder)</strong> پر ‏Quoted-Printable انکوڈر کھولیں۔
+
+[ٹول کھولیں ↗](https://ztools.zaions.com/ur/tools/quoted-printable-encoder)
+
+---
+
+<small>آخری اپ ڈیٹ: 2026-12-26 · تحریر: ‏ZTools کی ٹیم · [اس صفحے میں GitHub پر ترمیم کریں](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/ur/docusaurus-plugin-content-docs/current/tools/encoding/quoted-printable-encoder.mdx)</small>

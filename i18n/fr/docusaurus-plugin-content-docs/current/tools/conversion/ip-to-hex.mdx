@@ -1,0 +1,116 @@
+---
+id: ip-to-hex
+title: "Convertir une IP en hex : IPv4 vers hexadécimal, et retour"
+description: "Convertissez une adresse IPv4 comme 192.168.1.1 en sa valeur hex à 8 chiffres, 0xC0A80101, ou revenez de l’hex à la forme pointée. Avec ou sans préfixe 0x."
+sidebar_label: "Convertir une IP en hex"
+keywords:
+  - "ip to hex converter"
+  - "ipv4 hex notation"
+  - "hex to ip address"
+  - "packed ip address"
+  - "ip address byte form"
+last_update:
+  date: 2026-12-26
+  author: "L’équipe ZTools"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# Convertir une IP en hex
+
+Convertir une adresse IP en hex, c’est écrire la même adresse en hexadécimal. On en a besoin en réseau bas niveau, dans les captures de paquets et dans les systèmes embarqués, où une adresse IPv4 est stockée sous forme de 4 octets bruts : 192.168.1.1 devient 0xC0A80101. L’outil Convertir une IP en hex de ZTools traite l’IPv4 dans les deux sens : d’une adresse pointée à une seule valeur hex préfixée par 0x, et de 8 chiffres hex à l’adresse pointée.
+
+<ToolCTA href="https://ztools.zaions.com/ip-to-hex" toolName="Convertir une IP en hex" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"Pourquoi l’hex plutôt que le décimal ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"L’hex correspond exactement aux bits (4 bits par chiffre). Les masques de bits, les règles de pare-feu et l’analyse de paquets à bas niveau y gagnent en clarté. La notation pointée, elle, est plus commode pour les humains qui parcourent un réseau.\"}},{\"@type\":\"Question\",\"name\":\"Convertit-il l’IPv6 ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Non, seulement l’IPv4. Une adresse IPv6 s’écrit déjà en hex : rétablissez les zéros abrégés, retirez les deux-points, et vous avez ses 32 chiffres.\"}},{\"@type\":\"Question\",\"name\":\"Gère-t-il la notation CIDR ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Non. Laissez de côté le /24 et convertissez l’adresse seule ; convertissez ensuite le masque, 255.255.255.0 par exemple, comme une deuxième adresse.\"}},{\"@type\":\"Question\",\"name\":\"Et la confidentialité ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Tout se fait dans le navigateur.\"}}]}"}</script>
+</head>
+
+## Cas d’utilisation
+
+### Décoder une capture de paquets
+
+tcpdump -x affiche les paquets en octets hex. Passez sur « Hex vers IP », collez les 8 chiffres de l’adresse source ou destination, et lisez-la en notation pointée.
+
+### Systèmes embarqués et firmware
+
+Un firmware contient souvent une IP fixe sous forme de quatre octets ou d’une constante de 32 bits. Convertissez l’adresse et collez 0xC0A80101 dans le code source, en vérifiant l’ordre des octets attendu par votre plateforme.
+
+### Stockage en base de données
+
+MySQL accepte un littéral hex pour une colonne VARBINARY(4) ou INT UNSIGNED : 0xC0A80101 peut donc aller tel quel dans une requête.
+
+### Vérifier un calcul de sous-réseau
+
+Le ET logique entre une adresse et son masque se suit mieux en hex qu’en décimal pointé : 255.255.255.0 donne 0xFFFFFF00, donc les deux derniers chiffres sont la partie hôte.
+
+## Comment ça marche
+
+1. <strong>Choisissez un sens</strong> : « IP vers hex » ou « Hex vers IP ». Le bouton « Exemple » remplit un échantillon pour le sens choisi.
+2. <strong>Saisissez la valeur</strong> : Une adresse IPv4 faite de quatre nombres de 0 à 255 sans zéro de tête, ou 8 chiffres hex. En hex, le préfixe 0x et les espaces sont facultatifs.
+3. <strong>Convertissez</strong> : Chaque octet devient 2 chiffres hex, réunis en une seule valeur en majuscules précédée de 0x. Au retour, chaque paire de chiffres redevient un octet.
+4. <strong>Copiez ou basculez</strong> : Copiez le résultat, ou cliquez sur « Basculer » pour le repasser dans l’autre sens et le vérifier.
+
+## Exemples
+
+<p><strong>Saisie :</strong> <bdi lang="en" dir="ltr" translate="no">{"192.168.1.1"}</bdi></p>
+
+<p><strong>Résultat :</strong> <bdi lang="en" dir="ltr" translate="no">{"0xC0A80101 (C0 = 192, A8 = 168, 01 = 1, 01 = 1)."}</bdi></p>
+
+---
+
+<p><strong>Saisie :</strong> <bdi lang="en" dir="ltr" translate="no">{"10.0.0.1"}</bdi></p>
+
+<p><strong>Résultat :</strong> <bdi lang="en" dir="ltr" translate="no">{"0x0A000001. Easy to spot the leading 10 (= 0x0A)."}</bdi></p>
+
+---
+
+<p><strong>Saisie :</strong> <bdi lang="en" dir="ltr" translate="no">{"Hex to IP: 7F 00 00 01"}</bdi></p>
+
+<p><strong>Résultat :</strong> <bdi lang="en" dir="ltr" translate="no">{"127.0.0.1, the localhost address."}</bdi></p>
+
+## Questions fréquentes
+
+<details>
+<summary><strong>Pourquoi l’hex plutôt que le décimal ?</strong></summary>
+
+L’hex correspond exactement aux bits (4 bits par chiffre). Les masques de bits, les règles de pare-feu et l’analyse de paquets à bas niveau y gagnent en clarté. La notation pointée, elle, est plus commode pour les humains qui parcourent un réseau.
+
+</details>
+
+<details>
+<summary><strong>Convertit-il l’IPv6 ?</strong></summary>
+
+Non, seulement l’IPv4. Une adresse IPv6 s’écrit déjà en hex : rétablissez les zéros abrégés, retirez les deux-points, et vous avez ses 32 chiffres.
+
+</details>
+
+<details>
+<summary><strong>Gère-t-il la notation CIDR ?</strong></summary>
+
+Non. Laissez de côté le /24 et convertissez l’adresse seule ; convertissez ensuite le masque, 255.255.255.0 par exemple, comme une deuxième adresse.
+
+</details>
+
+<details>
+<summary><strong>Et la confidentialité ?</strong></summary>
+
+Tout se fait dans le navigateur.
+
+</details>
+
+## Astuces
+
+- Pour déboguer une règle de pare-feu, convertissez en hex l’adresse et le masque : les opérations sur les bits sautent aux yeux.
+- Le résultat commence toujours par 0x. Effacez ces deux caractères si votre base de données ou votre outil ne veut que les 8 chiffres.
+- Pour la lecture humaine, préférez la notation pointée : l’hex est fait pour le code et les captures de paquets.
+
+## Essayer maintenant
+
+Ouvrez Convertir une IP en hex sur <strong>[https://ztools.zaions.com/fr/ip-to-hex](https://ztools.zaions.com/fr/ip-to-hex)</strong> pour utiliser l’outil.
+
+[Ouvrir l’outil ↗](https://ztools.zaions.com/fr/ip-to-hex)
+
+---
+
+<small>Dernière mise à jour : 2026-12-26 · Auteur : L’équipe ZTools · [Modifier cette page sur GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/fr/docusaurus-plugin-content-docs/current/tools/conversion/ip-to-hex.mdx)</small>

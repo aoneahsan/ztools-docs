@@ -1,6 +1,6 @@
 /**
  * Builds the site once per offered language, English first: its build clears `build/`, the others write to
- * `build/<code>/`.
+ * `build/<code>/`. Codes after the command build only those languages, into the site that is there: `build-site.ts hi es`.
  *
  * Each language is a process of its own. The search plugin sets up its language once per process, so one run over all of
  * them would index Chinese with the English rules; and `seo/finish.mjs` reads the page dates Docusaurus left behind for
@@ -21,7 +21,11 @@ function run(args: readonly string[]): void {
   if (status !== 0) process.exit(status ?? 1);
 }
 
-for (const code of OFFERED_LOCALES) {
+const wanted = process.argv.slice(2);
+const unknown = wanted.filter((code) => !OFFERED_LOCALES.some((offered) => offered === code));
+if (unknown.length > 0) throw new Error(`Not an offered language: ${unknown.join(', ')}`);
+
+for (const code of OFFERED_LOCALES.filter((offered) => wanted.length === 0 || wanted.includes(offered))) {
   run([docusaurus, 'build', '--locale', code]);
   run(['seo/finish.mjs', `build${localePrefix(code)}`, 'docs']);
 }

@@ -1,7 +1,7 @@
 ---
 id: json-formatter
 title: "JSON Formatter & Validator — Pretty-print, Minify, Lint"
-description: "Paste JSON, get instant pretty-printing, validation, and minification. Detects syntax errors with line numbers. Opens files up to 50 MB in one go."
+description: "Paste JSON, get instant pretty-printing, validation, and minification. Shows the line and column of a syntax error as you type. Sort keys too."
 sidebar_label: "JSON Formatter"
 keywords:
   - "json formatter"
@@ -14,15 +14,15 @@ keywords:
   - "format json online"
   - "json syntax checker"
 last_update:
-  date: 2026-05-05
-  author: The ZTools team
+  date: 2026-12-26
+  author: "The ZTools team"
 ---
 
 import ToolCTA from '@site/src/components/ToolCTA';
 
 # JSON Formatter
 
-A JSON formatter parses raw JSON text and re-emits it with consistent indentation, sorted keys (optionally), and a syntax-error report when the input is malformed. The ZTools JSON Formatter uses the browser's native `JSON.parse` for validation and a custom indenter for output, handling files up to ~50 MB without freezing the UI. It validates against the strict JSON spec (RFC 8259) — no trailing commas, no comments, no JS-style unquoted keys — and surfaces syntax errors with line and column numbers so you can fix the source immediately. Useful for API debugging, log analysis, config-file cleanup, and prepping payloads for Postman or curl.
+A JSON formatter parses raw JSON text and re-emits it with consistent indentation, optionally sorted keys, and a syntax-error report when the input is malformed. The ZTools JSON Formatter uses the browser's native `JSON.parse` to check the text and `JSON.stringify` to write it back, and it updates as you type. It validates against the strict JSON spec (RFC 8259) — no trailing commas, no comments, no JS-style unquoted keys — and surfaces syntax errors with line and column numbers so you can fix the source immediately. Useful for API debugging, log analysis, config-file cleanup, and prepping payloads for Postman or curl.
 
 <ToolCTA href="https://ztools.zaions.com/json-formatter" toolName="JSON Formatter" kind="browser" />
 
@@ -30,85 +30,83 @@ A JSON formatter parses raw JSON text and re-emits it with consistent indentatio
 
 ### Debugging an API response that "looks wrong"
 
-Copy the response body from your browser DevTools → Network → Response tab and paste it here. The formatter pretty-prints nested objects, surfaces missing commas or trailing-comma errors, and shows the structure at a glance — usually faster than scrolling a single-line minified blob in DevTools.
+Copy the response body from your browser DevTools → Network → Response tab and paste it here. The formatter pretty-prints nested objects, points at missing commas and trailing commas, and shows the structure at a glance, which is easier than scrolling a single-line minified blob in DevTools.
 
 ### Cleaning up a hand-edited config file
 
-Manual edits to `package.json`, `tsconfig.json`, or `.eslintrc.json` often introduce stray trailing commas or missing closing brackets. Paste the file, hit Format, and either get a clean re-emission or a precise error message ("Unexpected token \} at line 43, column 5") that points you to the bug.
+Manual edits to `package.json`, `tsconfig.json`, or `.eslintrc.json` often introduce stray trailing commas or missing closing brackets. Paste the file and you get either clean output or an error with the line and column, the offending line, and a caret under the exact spot. A trailing comma, a comment or a single quote also gets a plain hint on how to fix it.
 
 ### Minifying JSON for production payloads
 
-Switch the mode to Minify and the formatter strips all whitespace, producing the smallest possible JSON suitable for embedding in URLs, query strings, or wire payloads. A 4 KB pretty-printed object often shrinks to 2.4 KB minified — meaningful when sending many requests over a slow mobile connection.
+Switch the mode to Minify and the formatter drops every space and line break that JSON does not need. A badge above the output shows how much smaller the result is, so you can see what the change saves on each request.
 
 ### Comparing two JSON blobs structurally
 
-Paste blob A, format it, copy the output. Paste blob B, format it, copy the output. Diff the two formatted outputs in any text editor or our Diff Tool. Because formatting is deterministic, structural differences become trivial to spot — semantic equality without manual key-walking.
+Paste blob A, format it, copy the output. Paste blob B, format it, copy the output. Diff the two formatted outputs in any text editor or our Diff Checker. Because formatting is deterministic, structural differences become trivial to spot — semantic equality without manual key-walking.
 
 ## How it works
 
-1. **Paste JSON into the input pane** — Drag-drop a `.json` file works too. The textarea handles up to ~50 MB on a modern desktop browser without dropping frames.
-2. **Choose indent size** — 2 spaces is the npm default; 4 is the Python `json.dumps` default. Tab indentation is also available. Pick whichever matches your project's linter.
-3. **Click Format** — `JSON.parse` validates the input. If parsing succeeds, the formatter walks the resulting object tree and emits a pretty-printed string. If parsing fails, the exact error position is highlighted.
-4. **Review the output** — Syntax-highlighted output appears in the right pane. Copy with one click; the original input stays untouched in the left pane so you can re-format with different settings.
-5. **Optionally toggle Minify or Sort Keys** — Minify produces single-line output. Sort Keys recursively alphabetizes object keys — useful for diffs and reproducible builds.
+1. <strong>Paste JSON into the input pane</strong> — The page opens with a small sample. Clear it and paste your own; the output follows every edit.
+2. <strong>Pick Beautify or Minify</strong> — Beautify indents by 2 spaces unless you change it. Under Advanced settings you can switch to 4 spaces or a tab, whichever your project's linter expects.
+3. <strong>Read the status badge</strong> — `JSON.parse` checks the input. If it parses, the badge says Valid. If not, the badge gives the line and column, and the offending line appears below the input with a caret under the problem.
+4. <strong>Copy or download the output</strong> — The result appears in the output pane, ready to copy or save as a .json file. Very long output is trimmed on screen to its first 200,000 characters, but Copy and Download always take all of it.
+5. <strong>Optionally sort the keys</strong> — Sort keys, under Advanced settings, puts the keys of every object in alphabetical order at every level and leaves arrays as they are. Handy before a diff.
 
 ## Examples
 
-**Input:** \{"name":"Ahsan","tools":519,"categories":["text","image","data"]\}
+<strong>Input:</strong> \{"name":"Ahsan","tools":519,"categories":["text","image","data"]\}
 
-**Output:** \{
-  "name": "Ahsan",
-  "tools": 519,
-  "categories": ["text", "image", "data"]
-\}
+<strong>Output:</strong>
+
+<pre className="typedSample">{"{\n  \"name\": \"Ahsan\",\n  \"tools\": 519,\n  \"categories\": [\n    \"text\",\n    \"image\",\n    \"data\"\n  ]\n}"}</pre>
 
 ---
 
-**Input:** \{ "a": 1, "b": 2, \}
+<strong>Input:</strong> \{ "a": 1, "b": 2, \}
 
-**Output:** Error: Unexpected token \} at line 1, column 19
+<strong>Output:</strong> Invalid JSON: Expected double-quoted property name (line 1, column 19). JSON does not allow a trailing comma before "\}". Remove the extra comma.
 
 ## Frequently asked questions
 
 <details>
-<summary>**What is the difference between JSON and JSON5?**</summary>
+<summary><strong>What is the difference between JSON and JSON5?</strong></summary>
 
-JSON5 allows trailing commas, comments, unquoted keys, and single quotes. The formatter validates strict RFC 8259 JSON; if your input is JSON5, it will fail validation. Convert with our JSON5-to-JSON tool first if needed.
-
-</details>
-
-<details>
-<summary>**Will it handle very large JSON files?**</summary>
-
-Up to ~50 MB on desktop. Above that, browser memory becomes the bottleneck. For multi-gigabyte logs, stream-process them with `jq` on the command line instead of pasting into a browser.
+JSON5 allows trailing commas, comments, unquoted keys, and single quotes. The formatter validates strict RFC 8259 JSON; JSON5 input that uses any of these is reported as an error, with the place to fix.
 
 </details>
 
 <details>
-<summary>**Does the tool send my JSON anywhere?**</summary>
+<summary><strong>Will it handle very large JSON files?</strong></summary>
 
-No. The entire formatter is JavaScript running in your browser. Open DevTools → Network and confirm zero requests when you click Format. This is critical for sensitive payloads (API responses with PII, internal config files).
-
-</details>
-
-<details>
-<summary>**Can it handle JSON with comments (JSONC)?**</summary>
-
-Strict JSON does not allow comments. We have a separate JSONC stripper tool that removes `//` and `/* */` comments before formatting. For VS Code-style settings files, run the stripper first.
+There is no set limit, but the whole text is parsed again on every edit, so what your browser and memory can handle decides. The preview shows the first 200,000 characters. For logs of hundreds of megabytes or more, use `jq` on the command line instead of pasting into a browser.
 
 </details>
 
 <details>
-<summary>**Why does sorted-key output look different from my source?**</summary>
+<summary><strong>Does the tool send my JSON anywhere?</strong></summary>
 
-Sort Keys recursively alphabetizes every object's keys. This makes diffs reproducible (two semantically-equal blobs produce byte-identical formatted output) but changes the original ordering. Disable Sort Keys if order matters (e.g. OpenAPI specs where order is conventional).
+No. The entire formatter is JavaScript running in your browser. Your text is not saved or uploaded; open DevTools → Network while you type to check. That matters for sensitive payloads (API responses with PII, internal config files).
 
 </details>
 
 <details>
-<summary>**How does it report errors?**</summary>
+<summary><strong>Can it handle JSON with comments (JSONC)?</strong></summary>
 
-JSON.parse throws a SyntaxError with a message like "Unexpected token \} in JSON at position 156". The formatter computes the line and column from that position so you get "line 8, column 14" — much faster to fix than counting characters.
+No. Strict JSON does not allow comments, so `//` and `/* */` are reported as an error with the line and a hint to remove them. Take the comments out of a VS Code-style settings file before you paste it.
+
+</details>
+
+<details>
+<summary><strong>Why does sorted-key output look different from my source?</strong></summary>
+
+Sort Keys recursively alphabetizes every object's keys. This makes diffs reproducible (two objects with the same content come out identical, as long as their arrays are in the same order) but changes the original ordering. Disable Sort Keys if order matters (e.g. OpenAPI specs where order is conventional).
+
+</details>
+
+<details>
+<summary><strong>How does it report errors?</strong></summary>
+
+JSON.parse stops at the first problem and says where. The formatter turns that into a line and column, prints the line with a caret under the spot, and adds a hint for trailing commas, comments, single quotes and unclosed brackets. Fix the first error and the next one, if any, shows up.
 
 </details>
 
@@ -116,15 +114,15 @@ JSON.parse throws a SyntaxError with a message like "Unexpected token \} in JSON
 
 - Bookmark this page (Ctrl+D / Cmd+D) — you will use it more often than you think.
 - For frequent CLI use, install `jq` and pipe API responses: `curl ... | jq .`
-- When debugging Postman responses, paste them here for a structural view rather than scrolling.
+- When debugging API responses, paste them here for a structural view rather than scrolling.
 - Use Sort Keys before committing JSON config files — it eliminates "key reordering" diffs in code review.
 
 ## Try it now
 
-Open JSON Formatter at **[https://ztools.zaions.com/json-formatter](https://ztools.zaions.com/json-formatter)** to use the tool.
+Open JSON Formatter at <strong>[https://ztools.zaions.com/json-formatter](https://ztools.zaions.com/json-formatter)</strong> to use the tool.
 
 [Open the tool ↗](https://ztools.zaions.com/json-formatter)
 
 ---
 
-*Last updated: 2026-05-05 · Author: The ZTools team · [Edit this page on GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/docs/tools/data/json-formatter.mdx)*
+<small>Last updated: 2026-12-26 · Author: The ZTools team · [Edit this page on GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/docs/tools/data/json-formatter.mdx)</small>

@@ -1,0 +1,132 @@
+---
+id: yaml-validator
+title: "‏YAML کی جانچ — حاشیے اور نحو کی غلطیاں دیکھیں (مفت)"
+description: "‏YAML میں نحو کی غلطیاں، حاشیے کے مسئلے اور دہرائی ہوئی کلیدیں جانچیں۔ غلط سطر اور کالم بتاتا ہے، اور درست YAML کو JSON میں دکھاتا ہے۔ مفت۔"
+sidebar_label: "YAML کی جانچ"
+keywords:
+  - "yaml validator"
+  - "yaml lint"
+  - "check yaml syntax"
+  - "yaml syntax checker"
+  - "kubernetes yaml validator"
+  - "free yaml tool"
+  - "yaml indentation checker"
+last_update:
+  date: 2026-12-27
+  author: "‏ZTools کی ٹیم"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# YAML کی جانچ
+
+‏YAML کی جانچ دستاویز پڑھ کر نحو کی غلطیاں (خراب حاشیہ، حاشیے میں ٹیب، دہرائی ہوئی کلیدیں، بگڑی فہرستیں، کھلی کوٹیشن) سطر نمبر کے ساتھ بتاتی ہے، تاکہ Kubernetes، ‏CI کی سیٹنگز، OpenAPI یا Ansible جیسے ٹول ان پر رکنے سے پہلے وہ ٹھیک ہو جائیں۔ ZTools کا یہ ٹول پورا آپ کے براؤزر میں js-yaml لائبریری پر چلتا ہے، قدریں YAML 1.1 کے اصولوں سے پڑھتا ہے، ⁦---⁩ سے الگ کی ہوئی کئی دستاویزات لیتا ہے، اور درست ان پٹ کو JSON یا نئے سرے سے سنوارے YAML میں دکھاتا ہے، تاکہ آپ دیکھ لیں کہ مطلب وہی ہے جو آپ چاہتے تھے۔
+
+<ToolCTA href="https://ztools.zaions.com/yaml-validator" toolName="YAML کی جانچ" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"‏YAML حاشیے کے بارے میں اتنا سخت کیوں ہے؟\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"‏JSON بریکٹ استعمال کرتا ہے، YAML حاشیے سے بتاتا ہے کہ کیا کس کے اندر ہے۔ یعنی حاشیہ بدلا تو ساخت بدل گئی۔ کچھ غلط حاشیے غلطی ہیں اور یہاں بتائے جاتے ہیں؛ کچھ درست YAML ہیں مگر مطلب اور ہے، اور انہیں پکڑنے کا طریقہ ”JSON پیش منظر“ ہے۔\"}},{\"@type\":\"Question\",\"name\":\"ٹیب لگاؤں یا خالی جگہیں؟\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"خالی جگہیں۔ YAML حاشیے میں ٹیب کی اجازت نہیں دیتا، اور یہ ٹول اسے غلطی بتاتا ہے۔ Kubernetes اور CI کی فائلوں میں ہر سطح پر دو خالی جگہوں کا رواج ہے۔\"}},{\"@type\":\"Question\",\"name\":\"‏”mapping values are not allowed here“ کا کیا مطلب ہے؟\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"بہت سے YAML پارسر یہ پیغام تب دیتے ہیں جب قدر کے اندر دوسری بار :  آ جائے، جیسے title: Notes: part 1 میں۔ قدر کو کوٹیشن میں رکھیں۔ یہ ٹول اسی غلطی کو ”Bad indentation of a mapping entry“ کہتا ہے۔ جس کولن کے بعد خالی جگہ نہ ہو، جیسے url: http://example.com میں، وہ ٹھیک ہے۔\"}},{\"@type\":\"Question\",\"name\":\"دہرائی ہوئی کلیدوں کا کیا ہوتا ہے؟\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"‏YAML کے معیار میں ہر کلید ایک ہی بار ہونی چاہیے، مگر کچھ پارسر چپ چاپ آخری قدر رکھ لیتے ہیں۔ یہ ٹول اسے غلطی مانتا ہے اور سطر دکھاتا ہے، کیونکہ یہ تقریباً ہمیشہ بھول ہی ہوتی ہے۔\"}},{\"@type\":\"Question\",\"name\":\"کیا یہ اسکیما (جیسے Kubernetes API) سے جانچتا ہے؟\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"نہیں — یہ صرف YAML کا نحو دیکھتا ہے۔ Kubernetes، ‏OpenAPI یا JSON Schema کے مطابق جانچنے کو ایسا ٹول لیں جو وہ اسکیما لوڈ کرتا ہو۔\"}}]}"}</script>
+</head>
+
+## استعمال کے مواقع
+
+### ‏kubectl apply سے پہلے Kubernetes کی فائلیں جانچنا
+
+خراب حاشیے والی فائل kubectl رد کر دیتا ہے۔ پہلے یہاں دیکھیں تو cluster کو چھیڑنے سے پہلے ہی وہ سطر مل جاتی ہے جسے ٹھیک کرنا ہے۔ خانوں کے نام نہیں جانچے جاتے، صرف YAML۔
+
+### ‏CI / GitHub Actions کا YAML
+
+‏GitHub Actions کے ورک فلو YAML میں ہوتے ہیں؛ ایک غلط حاشیہ پورا ورک فلو روک سکتا ہے۔ commit سے پہلے جانچ لیں اور ایک ناکام باری سے بچیں۔
+
+### ‏OpenAPI / Swagger کی تفصیل لکھنا
+
+‏OpenAPI کی فائلیں لمبا، تہ در تہ YAML ہوتی ہیں۔ یہ ٹول ٹوٹا حاشیہ یا دہرائی ہوئی کلید پکڑتا ہے، اور ”JSON پیش منظر“ دکھاتا ہے کہ ہر حصہ صحیح جگہ کے نیچے آیا یا نہیں۔
+
+### ‏Docker Compose اور Ansible کی فائلیں
+
+‏docker-compose.yml یا playbook درست YAML ہو کر بھی کوئی سیٹنگ غلط جگہ رکھ سکتی ہے۔ ”JSON پیش منظر“ دیکھیں: بریکٹ عین دکھاتے ہیں کہ کون سی سیٹنگ کس سروس یا کام کی ہے۔
+
+## یہ کیسے کام کرتا ہے
+
+1. ‏<strong>اپنا YAML پیسٹ کریں</strong> — جانچ لکھتے لکھتے ہوتی ہے۔ ایک ساتھ کئی دستاویزات بھی چلتی ہیں، اگر بیچ میں ⁦---⁩ ہو۔
+2. ‏<strong>پارسر دستاویز پڑھتا ہے</strong> — یہ حاشیوں کی سطحیں، فہرستیں اور کلید قدر کے جوڑے، anchor اور alias، اور کوٹیشن دیکھتا ہے۔ پہلی غلطی پر رک جاتا ہے، اس لیے اسے ٹھیک کریں تو اگلی آتی ہے۔
+3. ‏<strong>غلطی پڑھیں</strong> — وجہ، سطر، کالم اور آس پاس کا متن ملتا ہے۔ عام پیغام یہ ہیں: ”Bad indentation of a mapping entry“ (حاشیہ غلط)، ”Duplicated mapping key“ (کلید دو بار) اور ”Tab characters must not be used in indentation“ (حاشیے میں ٹیب)۔
+4. ‏<strong>‏JSON یا صاف YAML میں دیکھیں</strong> — درست ہو جائے تو ”JSON پیش منظر“ اور ”سنوارا ہوا YAML“ کے بیچ بدلیں، حاشیہ چنیں، چاہیں تو کلیدیں A سے Z لگائیں، پھر کاپی یا ڈاؤن لوڈ کریں۔ سنوارے ہوئے YAML میں کمنٹ نہیں آتے اور anchor پورے کھول کر لکھے جاتے ہیں۔
+
+## مثالیں
+
+<strong>ان پٹ:</strong>
+
+<pre className="typedSample" lang="en" dir="ltr" translate="no">{"name: x\n age: 5"}</pre>
+
+<p><strong>نتیجہ:</strong> <bdi lang="en" dir="ltr" translate="no">{"Bad indentation of a mapping entry. Line 2, column 5."}</bdi></p>
+
+---
+
+<strong>ان پٹ:</strong>
+
+<pre className="typedSample" lang="en" dir="ltr" translate="no">{"items:\n  - a\n - b"}</pre>
+
+<p><strong>نتیجہ:</strong> <bdi lang="en" dir="ltr" translate="no">{"Bad indentation of a mapping entry. Line 3, column 2: the second item does not line up with the first."}</bdi></p>
+
+---
+
+<strong>ان پٹ:</strong>
+
+<pre className="typedSample" lang="en" dir="ltr" translate="no">{"a: 1\na: 2"}</pre>
+
+<p><strong>نتیجہ:</strong> <bdi lang="en" dir="ltr" translate="no">{"Duplicated mapping key. Line 2, column 1."}</bdi></p>
+
+## اکثر پوچھے جانے والے سوالات
+
+<details>
+<summary><strong>‏YAML حاشیے کے بارے میں اتنا سخت کیوں ہے؟</strong></summary>
+
+‏JSON بریکٹ استعمال کرتا ہے، YAML حاشیے سے بتاتا ہے کہ کیا کس کے اندر ہے۔ یعنی حاشیہ بدلا تو ساخت بدل گئی۔ کچھ غلط حاشیے غلطی ہیں اور یہاں بتائے جاتے ہیں؛ کچھ درست YAML ہیں مگر مطلب اور ہے، اور انہیں پکڑنے کا طریقہ ”JSON پیش منظر“ ہے۔
+
+</details>
+
+<details>
+<summary><strong>ٹیب لگاؤں یا خالی جگہیں؟</strong></summary>
+
+خالی جگہیں۔ YAML حاشیے میں ٹیب کی اجازت نہیں دیتا، اور یہ ٹول اسے غلطی بتاتا ہے۔ Kubernetes اور CI کی فائلوں میں ہر سطح پر دو خالی جگہوں کا رواج ہے۔
+
+</details>
+
+<details>
+<summary><strong>‏”mapping values are not allowed here“ کا کیا مطلب ہے؟</strong></summary>
+
+بہت سے YAML پارسر یہ پیغام تب دیتے ہیں جب قدر کے اندر دوسری بار `: ` آ جائے، جیسے `title: Notes: part 1` میں۔ قدر کو کوٹیشن میں رکھیں۔ یہ ٹول اسی غلطی کو ”Bad indentation of a mapping entry“ کہتا ہے۔ جس کولن کے بعد خالی جگہ نہ ہو، جیسے `url: http://example.com` میں، وہ ٹھیک ہے۔
+
+</details>
+
+<details>
+<summary><strong>دہرائی ہوئی کلیدوں کا کیا ہوتا ہے؟</strong></summary>
+
+‏YAML کے معیار میں ہر کلید ایک ہی بار ہونی چاہیے، مگر کچھ پارسر چپ چاپ آخری قدر رکھ لیتے ہیں۔ یہ ٹول اسے غلطی مانتا ہے اور سطر دکھاتا ہے، کیونکہ یہ تقریباً ہمیشہ بھول ہی ہوتی ہے۔
+
+</details>
+
+<details>
+<summary><strong>کیا یہ اسکیما (جیسے Kubernetes API) سے جانچتا ہے؟</strong></summary>
+
+نہیں — یہ صرف YAML کا نحو دیکھتا ہے۔ Kubernetes، ‏OpenAPI یا JSON Schema کے مطابق جانچنے کو ایسا ٹول لیں جو وہ اسکیما لوڈ کرتا ہو۔
+
+</details>
+
+## مشورے
+
+- ایڈیٹر میں خالی جگہیں اور ٹیب دکھانا آن کر لیں؛ YAML کی بہت سی غلطیاں اس کے بغیر نظر نہیں آتیں۔
+- ایسی ہر قدر کو کوٹیشن میں رکھیں جس میں کولن کے بعد خالی جگہ ہو، خالی جگہ کے بعد # ہو، یا جو خاص نشان (⁦- ? : @ %⁩ وغیرہ) سے شروع ہو۔
+- کئی سطروں کے متن کے لیے کوٹیشن سے الجھنے کے بجائے | (جوں کا توں) یا &gt; (سطریں جوڑ کر) استعمال کریں۔
+- اعداد ”JSON پیش منظر“ میں دیکھ لیں: YAML 1.1 کے اصولوں سے 010 کو 8 پڑھا جاتا ہے اور 1:30 کو 90۔ متن ہی رکھنا ہو تو کوٹیشن لگائیں۔ yes، ‏no، ‏on اور off یہاں لفظ ہی رہتے ہیں، مگر کچھ پرانے پارسر انہیں true یا false پڑھتے ہیں، اس لیے انہیں بھی کوٹیشن میں رکھیں۔
+
+## ابھی آزمائیں
+
+ٹول استعمال کرنے کے لیے <strong>[https://ztools.zaions.com/ur/yaml-validator](https://ztools.zaions.com/ur/yaml-validator)</strong> پر YAML کی جانچ کھولیں۔
+
+[ٹول کھولیں ↗](https://ztools.zaions.com/ur/yaml-validator)
+
+---
+
+<small>آخری اپ ڈیٹ: 2026-12-27 · تحریر: ‏ZTools کی ٹیم · [اس صفحے میں GitHub پر ترمیم کریں](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/ur/docusaurus-plugin-content-docs/current/tools/data/yaml-validator.mdx)</small>

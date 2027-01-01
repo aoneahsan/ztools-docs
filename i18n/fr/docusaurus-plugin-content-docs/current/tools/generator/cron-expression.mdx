@@ -1,0 +1,130 @@
+---
+id: cron-expression
+title: "Créateur d’expressions cron : créez, décodez, prévisualisez"
+description: "Composez une expression cron visuellement ou traduisez-en une en langage clair. Affiche les 5 prochaines exécutions dans votre fuseau et en UTC. Pour cron à 5 champs."
+sidebar_label: "Créateur d’expressions cron"
+keywords:
+  - "cron expression"
+  - "cron generator"
+  - "cron builder"
+  - "cron decoder"
+  - "cron tester"
+  - "crontab generator"
+  - "kubernetes cron"
+  - "github actions cron"
+  - "free cron tool"
+last_update:
+  date: 2026-12-27
+  author: "L’équipe ZTools"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# Créateur d’expressions cron
+
+Une expression cron est une chaîne de 5 champs qui définit un calendrier récurrent pour le `cron` d’Unix, les CronJobs Kubernetes, GitHub Actions et beaucoup d’autres planificateurs. L’outil de ZTools crée l’expression avec un créateur visuel (minute, heure, jour du mois, mois, jour de la semaine), traduit une expression existante en langage clair (« À 9:00, du lundi au vendredi ») et affiche les 5 prochaines exécutions dans votre fuseau horaire, avec l’heure UTC sous chacune. Il lit la syntaxe standard à 5 champs (cron Linux, Kubernetes), les noms comme MON ou JAN, `L` pour le dernier jour du mois et les raccourcis comme @daily et @hourly. Il ne lit pas les formats avec un champ de secondes ou d’année (Quartz, Spring, AWS EventBridge).
+
+<ToolCTA href="https://ztools.zaions.com/cron-expression" toolName="Créateur d’expressions cron" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"Quelle est la différence entre cron à 5 et à 6 champs ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Cinq champs, c’est le format classique Linux/POSIX : minute, heure, jour du mois, mois, jour de la semaine. Quartz et Spring placent un champ de secondes en tête, et Quartz accepte une année à la fin. AWS EventBridge a six champs parce qu’il ajoute une année, pas des secondes. Cet outil lit le format à 5 champs.\"}},{\"@type\":\"Question\",\"name\":\"Comment lancer une tâche toutes les 15 minutes ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Utilisez */15 * * * *. La syntaxe */N signifie « toutes les N unités » de ce champ. Équivalent à 0,15,30,45 * * * *.\"}},{\"@type\":\"Question\",\"name\":\"Que signifie « @daily » ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"C’est le raccourci de « 0 0 * * * » : une fois par jour à minuit. Autres raccourcis : @hourly, @weekly, @monthly et @yearly, que cet outil lit aussi. @reboot s’exécute une fois au démarrage ; il n’a donc pas d’heures à afficher.\"}},{\"@type\":\"Question\",\"name\":\"Pourquoi ma tâche cron ne se lance-t-elle pas quand je l’attends ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Causes fréquentes : le fuseau du démon cron n’est pas celui que vous pensez (définissez CRON_TZ ou utilisez l’UTC) ; l’environnement shell de l’utilisateur n’est pas chargé (utilisez des chemins complets) ; l’expression contient une faute de frappe. Collez-la ici pour écarter cette dernière cause.\"}},{\"@type\":\"Question\",\"name\":\"Comment lancer une tâche seulement le dernier jour du mois ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Le cron standard ne connaît pas le « dernier jour ». Utilisez 0 0 28-31 * * avec une condition [ \\\"$(date +\\\\%d -d tomorrow)\\\" = \\\"01\\\" ] dans le script. Quartz et quelques autres planificateurs acceptent L pour le dernier jour (0 0 L * * dans cet outil).\"}},{\"@type\":\"Question\",\"name\":\"Quelle est la différence entre jour du mois et jour de la semaine ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Le jour du mois va de 1 à 31 ; le jour de la semaine de 0 à 6 (dimanche = 0) ou de 1 à 7 selon la variante. Quand les deux sont précisés, le cron classique les combine par OU (l’une ou l’autre condition lance la tâche).\"}}]}"}</script>
+</head>
+
+## Cas d’utilisation
+
+### Planifier un CronJob Kubernetes
+
+Une tâche doit tourner chaque dimanche à 03:00 UTC ? Choisissez l’horaire dans le créateur visuel, copiez le `0 3 * * 0` obtenu et collez-le dans le champ `schedule:` de votre CronJob. L’aperçu lit l’horaire dans votre propre fuseau, alors qu’un CronJob utilise celui du cluster, sauf si vous définissez `timeZone`. Prenez donc la première ligne de chaque exécution comme l’heure du cluster.
+
+### Mettre en place un workflow GitHub Actions planifié
+
+GitHub Actions utilise le cron standard à 5 champs dans `schedule.cron`. Composez votre expression, vérifiez la ligne en langage clair et collez-la dans le fichier du workflow. GitHub exécute les horaires en UTC. Pour viser une heure locale, composez-la dans votre fuseau, lisez l’heure UTC sous l’exécution et mettez cette heure-là dans le workflow.
+
+### Décoder une expression cron héritée
+
+Vous héritez d’un serveur avec `*/15 9-17 * * 1-5` dans crontab. Collez-la dans le décodeur : l’outil indique « Minutes : 0, 15, 30 et 45 ; heures : 9 à 17, du lundi au vendredi » et liste les prochaines exécutions ; vous voyez ainsi que la dernière de la journée est à 17:45.
+
+### Vérifier une tâche mensuelle du dernier jour
+
+Prenez le préréglage « Dernier jour du mois » pour obtenir `0 0 L * *` et regardez les prochaines exécutions : 31 décembre, 31 janvier, puis 28 février. Vérifiez que votre planificateur connaît `L` avant de l’utiliser, car le cron Linux ordinaire ne le connaît pas.
+
+## Comment ça marche
+
+1. <strong>Partez d’un préréglage ou de votre propre expression</strong> : Touchez un préréglage comme « Jours ouvrés · 9 h », ou tapez une expression à 5 champs. La page s’ouvre avec `0 9 * * 1-5`.
+2. <strong>Ou réglez chaque champ dans le créateur visuel</strong> : Ouvrez « Créateur visuel des champs » : une liste déroulante pour la minute, l’heure, le jour, le mois et le jour de la semaine. Il suit ce que vous tapez, et une valeur absente d’une liste s’affiche comme Personnalisé.
+3. <strong>Voyez la description en langage clair changer en direct</strong> : Chaque changement met à jour la description : « À 9:00, du lundi au vendredi. » Si quelque chose ne va pas, vous voyez quel champ et pourquoi.
+4. <strong>Vérifiez les 5 prochaines exécutions</strong> : Elles sont calculées dans le fuseau de votre navigateur, nommé sous la liste, et le même instant en UTC s’affiche sous chacune, sauf si votre heure est déjà l’UTC. Si l’horaire ne peut jamais arriver, comme un 30 février, l’outil le dit.
+5. <strong>Copiez l’expression</strong> : Copiez-la dans la configuration de votre planificateur. Vous pouvez aussi copier le résumé, ou le télécharger avec les heures d’exécution dans un fichier texte.
+
+## Exemples
+
+<p><strong>Saisie :</strong> <bdi lang="en" dir="ltr" translate="no">{"Build: every weekday at 9:00 AM"}</bdi></p>
+
+<p><strong>Résultat :</strong> <bdi lang="en" dir="ltr" translate="no">{"0 9 * * 1-5"}</bdi></p>
+
+---
+
+<p><strong>Saisie :</strong> <bdi lang="en" dir="ltr" translate="no">{"Decode: */15 9-17 * * 1-5"}</bdi></p>
+
+<p><strong>Résultat :</strong> <bdi lang="en" dir="ltr" translate="no">{"At minute 0, 15, 30, and 45 past hour 9 through 17, on Monday through Friday."}</bdi></p>
+
+## Questions fréquentes
+
+<details>
+<summary><strong>Quelle est la différence entre cron à 5 et à 6 champs ?</strong></summary>
+
+Cinq champs, c’est le format classique Linux/POSIX : minute, heure, jour du mois, mois, jour de la semaine. Quartz et Spring placent un champ de secondes en tête, et Quartz accepte une année à la fin. AWS EventBridge a six champs parce qu’il ajoute une année, pas des secondes. Cet outil lit le format à 5 champs.
+
+</details>
+
+<details>
+<summary><strong>Comment lancer une tâche toutes les 15 minutes ?</strong></summary>
+
+Utilisez `*/15 * * * *`. La syntaxe `*/N` signifie « toutes les N unités » de ce champ. Équivalent à `0,15,30,45 * * * *`.
+
+</details>
+
+<details>
+<summary><strong>Que signifie « @daily » ?</strong></summary>
+
+C’est le raccourci de « 0 0 * * * » : une fois par jour à minuit. Autres raccourcis : @hourly, @weekly, @monthly et @yearly, que cet outil lit aussi. @reboot s’exécute une fois au démarrage ; il n’a donc pas d’heures à afficher.
+
+</details>
+
+<details>
+<summary><strong>Pourquoi ma tâche cron ne se lance-t-elle pas quand je l’attends ?</strong></summary>
+
+Causes fréquentes : le fuseau du démon cron n’est pas celui que vous pensez (définissez `CRON_TZ` ou utilisez l’UTC) ; l’environnement shell de l’utilisateur n’est pas chargé (utilisez des chemins complets) ; l’expression contient une faute de frappe. Collez-la ici pour écarter cette dernière cause.
+
+</details>
+
+<details>
+<summary><strong>Comment lancer une tâche seulement le dernier jour du mois ?</strong></summary>
+
+Le cron standard ne connaît pas le « dernier jour ». Utilisez `0 0 28-31 * *` avec une condition `[ "$(date +\\%d -d tomorrow)" = "01" ]` dans le script. Quartz et quelques autres planificateurs acceptent `L` pour le dernier jour (`0 0 L * *` dans cet outil).
+
+</details>
+
+<details>
+<summary><strong>Quelle est la différence entre jour du mois et jour de la semaine ?</strong></summary>
+
+Le jour du mois va de 1 à 31 ; le jour de la semaine de 0 à 6 (dimanche = 0) ou de 1 à 7 selon la variante. Quand les deux sont précisés, le cron classique les combine par OU (l’une ou l’autre condition lance la tâche).
+
+</details>
+
+## Astuces
+
+- Regardez toujours les prochaines exécutions ; vous repérerez une faute de frappe avant qu’elle ne vous coûte une tâche nocturne manquée.
+- Utilisez l’UTC en production pour éviter les surprises du changement d’heure ; notez le fuseau en commentaire à côté de la ligne cron.
+- Évitez de lancer beaucoup de tâches pile à la minute 0 ; répartissez la charge sur l’heure pour éviter les pics de processeur.
+- Pour un calendrier complexe (chaque 2e mardi du mois), utilisez un vrai planificateur comme Airflow ou Temporal ; cron est fait pour les cas simples.
+
+## Essayer maintenant
+
+Ouvrez Créateur d’expressions cron sur <strong>[https://ztools.zaions.com/fr/cron-expression](https://ztools.zaions.com/fr/cron-expression)</strong> pour utiliser l’outil.
+
+[Ouvrir l’outil ↗](https://ztools.zaions.com/fr/cron-expression)
+
+---
+
+<small>Dernière mise à jour : 2026-12-27 · Auteur : L’équipe ZTools · [Modifier cette page sur GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/fr/docusaurus-plugin-content-docs/current/tools/generator/cron-expression.mdx)</small>

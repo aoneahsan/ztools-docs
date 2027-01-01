@@ -1,0 +1,135 @@
+---
+id: csv-json
+title: "Conversor de CSV para JSON e de JSON para CSV"
+description: "Converta CSV em JSON ou JSON em CSV no navegador. Detecta delimitadores, trata campos entre aspas e transforma objetos aninhados em colunas. Sem envio."
+sidebar_label: "Conversor de CSV para JSON"
+keywords:
+  - "csv to json"
+  - "json to csv"
+  - "csv json converter"
+  - "convert csv to json online"
+  - "json to csv online"
+  - "csv parser"
+  - "rfc 4180 csv"
+  - "free csv json tool"
+last_update:
+  date: 2026-12-26
+  author: "Equipe do ZTools"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# Conversor de CSV para JSON
+
+Um conversor de CSV para JSON lê valores tabulares separados por vírgula e os transforma em um array JSON de objetos (um objeto por linha, com o cabeçalho como chave); a operação inversa achata um array JSON de volta em um arquivo CSV. A ferramenta CSV ↔ JSON do ZTools detecta o delimitador automaticamente (vírgula, ponto e vírgula, tabulação, barra vertical), aceita campos entre aspas com vírgulas ou quebras de linha conforme a RFC 4180 e arquivos com ou sem linha de cabeçalho. Tudo roda no seu navegador, sem envio. Funciona nos dois sentidos: escolha a direção, cole os dados e o outro formato aparece enquanto você digita.
+
+<ToolCTA href="https://ztools.zaions.com/csv-json" toolName="Conversor de CSV para JSON" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"A ferramenta trata campos entre aspas com vírgulas dentro?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Sim. O parser segue a RFC 4180, então um campo como \\\"Smith, John\\\" é tratado como um único valor que contém uma vírgula literal. Aspas internas são escapadas conforme a especificação (duplicadas, \\\"\\\").\"}},{\"@type\":\"Question\",\"name\":\"E se meu CSV usa ponto e vírgula em vez de vírgula?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Defina o delimitador como ponto e vírgula ou deixe na detecção automática — a ferramenta compara as primeiras linhas e escolhe o delimitador que se encaixa. Valores separados por tabulação (TSV) e por barra vertical também são aceitos.\"}},{\"@type\":\"Question\",\"name\":\"A ferramenta aguenta arquivos grandes?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Não há limite definido, mas você cola o texto e a página converte enquanto você digita, então um arquivo de muitos megabytes vai parecer lento. Para esses, use uma biblioteca como o Papa Parse em um script.\"}},{\"@type\":\"Question\",\"name\":\"Como os objetos JSON aninhados são achatados em CSV?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Objetos aninhados são achatados com chaves em notação de ponto (por exemplo, address.city). Arrays vão para uma célula só, com os itens separados por vírgulas. Desative “Achatar objetos aninhados” para manter os valores aninhados como JSON compacto na célula.\"}},{\"@type\":\"Question\",\"name\":\"As informações de tipo são preservadas?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"CSV só contém texto, então JSON → CSV perde os tipos. No sentido contrário, a ferramenta transforma \\\"32\\\" em número e \\\"true\\\" em booleano por padrão. Desative “Detectar números e booleanos” quando tiver CEPs, telefones ou IDs longos, ou os zeros à esquerda vão sumir.\"}},{\"@type\":\"Question\",\"name\":\"Meus dados são enviados para algum lugar?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Não. A conversão acontece inteiramente no seu navegador. Abra DevTools → Network enquanto cola e confira que seus dados não são enviados.\"}}]}"}</script>
+</head>
+
+## Casos de uso
+
+### Importar dados de planilha para uma aplicação JavaScript
+
+Exporte sua planilha do Google ou do Excel como CSV, cole aqui, converta para JSON e copie o resultado direto para um arquivo de dados `.json` ou um conjunto de teste em memória. Poupa a passagem pelo Papa Parse ou csv-parser no seu pipeline de build em importações de uma vez só.
+
+### Exportar respostas de API para planilhas
+
+Muitas APIs devolvem arrays JSON de objetos (usuários, pedidos, registros de log). Escolha JSON → CSV, cole o JSON e a ferramenta produz uma linha de cabeçalho mais uma linha de dados por objeto — abra direto no Excel, Planilhas Google ou Numbers.
+
+### Limpar um CSV malformado antes de importar em um banco de dados
+
+CSVs de sistemas antigos muitas vezes têm aspas perdidas ou linhas com campos demais ou de menos. Cole o CSV e a ferramenta lista pelo número as primeiras linhas com problema. Corrija-as, clique em Trocar e você recebe o CSV de volta com todos os campos entre aspas e escapados do mesmo jeito.
+
+### Gerar dados de fixture para testes unitários
+
+Mantenha os dados de teste em CSV (fácil de editar em qualquer planilha) e converta para JSON na preparação dos testes, para que as fixtures continuem legíveis para quem não programa (QA, gerentes de produto) e utilizáveis pelo seu executor de testes.
+
+## Como funciona
+
+1. <strong>Cole seu CSV ou JSON no painel de entrada</strong> — Cole o próprio texto; não há envio de arquivo. Carregar exemplo preenche a caixa com um exemplo.
+2. <strong>Escolha a direção da conversão</strong> — A página abre em CSV → JSON. Escolha a outra direção no topo ou clique em Trocar para inverter e levar a saída como nova entrada.
+3. <strong>Configure as opções, se precisar</strong> — Defina o delimitador (automático, vírgula, ponto e vírgula, tabulação, barra vertical), diga se a primeira linha é um cabeçalho e escolha se números e true/false viram valores de verdade ou ficam como texto. Na saída CSV você pode achatar objetos aninhados ou colocar todos os campos entre aspas.
+4. <strong>Revise a saída</strong> — A saída aparece no painel direito, e Prévia mostra as cinco primeiras linhas em uma tabela. A saída CSV usa as aspas da RFC 4180; a saída JSON vem formatada, a menos que você desative isso.
+5. <strong>Copie ou baixe</strong> — Copie com um clique ou baixe como `converted.csv` ou `converted.json`. Sua entrada fica no painel esquerdo, então dá para mudar uma configuração e converter de novo.
+
+## Exemplos
+
+<strong>Entrada:</strong>
+
+<pre className="typedSample" lang="en" dir="ltr" translate="no">{"name,age,city\nAhsan,32,Lahore\nFatima,28,Karachi"}</pre>
+
+<strong>Saída:</strong>
+
+<pre className="typedSample" lang="en" dir="ltr" translate="no">{"[\n  {\n    \"name\": \"Ahsan\",\n    \"age\": 32,\n    \"city\": \"Lahore\"\n  },\n  {\n    \"name\": \"Fatima\",\n    \"age\": 28,\n    \"city\": \"Karachi\"\n  }\n]"}</pre>
+
+---
+
+<p><strong>Entrada:</strong> <bdi lang="en" dir="ltr" translate="no">{"[{\"id\":1,\"label\":\"alpha,beta\"},{\"id\":2,\"label\":\"gamma\"}]"}</bdi></p>
+
+<strong>Saída:</strong>
+
+<pre className="typedSample" lang="en" dir="ltr" translate="no">{"id,label\n1,\"alpha,beta\"\n2,gamma"}</pre>
+
+## Perguntas frequentes
+
+<details>
+<summary><strong>A ferramenta trata campos entre aspas com vírgulas dentro?</strong></summary>
+
+Sim. O parser segue a RFC 4180, então um campo como `"Smith, John"` é tratado como um único valor que contém uma vírgula literal. Aspas internas são escapadas conforme a especificação (duplicadas, `""`).
+
+</details>
+
+<details>
+<summary><strong>E se meu CSV usa ponto e vírgula em vez de vírgula?</strong></summary>
+
+Defina o delimitador como ponto e vírgula ou deixe na detecção automática — a ferramenta compara as primeiras linhas e escolhe o delimitador que se encaixa. Valores separados por tabulação (TSV) e por barra vertical também são aceitos.
+
+</details>
+
+<details>
+<summary><strong>A ferramenta aguenta arquivos grandes?</strong></summary>
+
+Não há limite definido, mas você cola o texto e a página converte enquanto você digita, então um arquivo de muitos megabytes vai parecer lento. Para esses, use uma biblioteca como o Papa Parse em um script.
+
+</details>
+
+<details>
+<summary><strong>Como os objetos JSON aninhados são achatados em CSV?</strong></summary>
+
+Objetos aninhados são achatados com chaves em notação de ponto (por exemplo, `address.city`). Arrays vão para uma célula só, com os itens separados por vírgulas. Desative “Achatar objetos aninhados” para manter os valores aninhados como JSON compacto na célula.
+
+</details>
+
+<details>
+<summary><strong>As informações de tipo são preservadas?</strong></summary>
+
+CSV só contém texto, então JSON → CSV perde os tipos. No sentido contrário, a ferramenta transforma "32" em número e "true" em booleano por padrão. Desative “Detectar números e booleanos” quando tiver CEPs, telefones ou IDs longos, ou os zeros à esquerda vão sumir.
+
+</details>
+
+<details>
+<summary><strong>Meus dados são enviados para algum lugar?</strong></summary>
+
+Não. A conversão acontece inteiramente no seu navegador. Abra DevTools → Network enquanto cola e confira que seus dados não são enviados.
+
+</details>
+
+## Dicas
+
+- Abra a Prévia e olhe as cinco primeiras linhas para confirmar que os cabeçalhos foram detectados corretamente.
+- Desative “Detectar números e booleanos” antes de converter dados com CEPs, telefones ou números de ID longos.
+- Ao fazer o caminho CSV → JSON → CSV, espere pequenas diferenças: os nomes dos cabeçalhos perdem espaços nas pontas, as aspas são reescritas, as linhas em branco somem e "007" vira 7, a menos que você mantenha os valores como texto.
+- Para pipelines de ETL em produção, use Papa Parse (CSV) ou fast-csv (Node) — esta ferramenta é para conversões avulsas, de uma vez só.
+
+## Testar agora
+
+Abra Conversor de CSV para JSON em <strong>[https://ztools.zaions.com/pt-BR/csv-json](https://ztools.zaions.com/pt-BR/csv-json)</strong> para usar a ferramenta.
+
+[Abrir a ferramenta ↗](https://ztools.zaions.com/pt-BR/csv-json)
+
+---
+
+<small>Última atualização: 2026-12-26 · Autoria: Equipe do ZTools · [Editar esta página no GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/pt-BR/docusaurus-plugin-content-docs/current/tools/conversion/csv-json.mdx)</small>

@@ -1,0 +1,130 @@
+---
+id: image-base64
+title: "تحويل الصورة إلى Base64: ضمّن الصور في CSS وHTML وJSON"
+description: "حوّل صورة إلى رابط بيانات base64 لـ CSS أو HTML أو JSON أو Markdown، أو الصق base64 لترى الصورة وتنزّلها. حتى 15 MB، في متصفحك."
+sidebar_label: "الصورة إلى Base64"
+keywords:
+  - "image to base64"
+  - "base64 image encoder"
+  - "data uri converter"
+  - "image base64 decoder"
+  - "inline image css"
+  - "png to base64"
+  - "jpg to base64"
+  - "svg to base64"
+  - "free base64 image tool"
+last_update:
+  date: 2026-12-26
+  author: "فريق ZTools"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# الصورة إلى Base64
+
+يحوّل مرمّز الصور إلى Base64 صورة ثنائية (JPG أو PNG أو WebP أو GIF أو SVG) إلى رابط بيانات مرمّز بالشكل `data:image/png;base64,iVBORw0KG...`. ترمّز أداة الصور وBase64 من ZTools أي صورة حتى 15 MB إلى رابط بيانات تنسخه، ويصلح داخل CSS ‏`background: url(data:...)`، وHTML ‏`&lt;img src="data:..."&gt;`، وحمولات JSON، ومستندات Markdown، وكل موضع تحتاج فيه إلى صورة دون ملف مستقل. وتعمل في الاتجاه الآخر أيضًا: الصق رابط بيانات فيصبح صورة تعاينها وتنزّلها.
+
+<ToolCTA href="https://ztools.zaions.com/image-base64" toolName="الصورة إلى Base64" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"متى أضمّن الصورة كـ base64 ومتى أشير إلى ملف؟\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"ضمّن الصور الأقل من ~5 KB أو الواقعة في مسار العرض الحرج فقط. فوق ~5 KB تصبح كلفة النطاق والتحليل أكبر من توفير طلب HTTP، خصوصًا مع تعدد الطلبات في HTTP/2.\"}},{\"@type\":\"Question\",\"name\":\"كم يزيد حجم الصورة عند ترميزها بـ base64؟\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"نحو 33% (كل 3 بايتات ثنائية تصبح 4 أحرف base64)، مع البادئة data:image/png;base64,. وإذا كان خادمك يضغط الصفحة بـ gzip زال معظم هذه الزيادة.\"}},{\"@type\":\"Question\",\"name\":\"هل يضر التضمين بالتخزين المؤقت في المتصفح؟\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"نعم، لا يمكن تخزين الصور المضمّنة مستقلة عن المستند. وللصور المتكررة في عدة صفحات فضّل ملفًا حقيقيًا بترويسات تخزين مؤقت قوية.\"}},{\"@type\":\"Question\",\"name\":\"هل يمكنني تحويل سلسلة base64 إلى صورة قابلة للتنزيل؟\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"نعم، الصق رابط بيانات كاملًا (بالبادئة data:image/...;base64, أو محتوى base64 وحده)، فتعرضه الأداة وتتيح تنزيله. وإذا تعذرت معرفة النوع من base64 المجرد فاختره من «خيارات فك الترميز».\"}},{\"@type\":\"Question\",\"name\":\"هل ترميز base64 هو نفسه التشفير؟\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"لا، base64 ترميز لا تشفير. يستطيع أي شخص إعادته إلى البايتات الأصلية بسهولة. لا تستخدم base64 أبدًا «لإخفاء» محتوى صورة حساس.\"}},{\"@type\":\"Question\",\"name\":\"هل تُرفع صورتي؟\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"لا. يتولى متصفحك الترميز وفكه، فتبقى الصورة ونص base64 على جهازك.\"}}]}"}</script>
+</head>
+
+## حالات الاستخدام
+
+### تضمين أيقونة صغيرة أو شعار في CSS
+
+يلغي تضمين أيقونة من 1 إلى 2 KB كرابط خلفية base64 طلب HTTP مستقلًا. وللأيقونات الظاهرة في مسار العرض الحرج (الشعار الرئيسي وزر القائمة) يعني ذلك شيئًا أقل ينتظره الاتصال البطيء. اختر «خلفية CSS url()» في «نمط الناتج» لتحصل على القاعدة كاملة.
+
+### إرسال صورة داخل حمولة JSON لواجهة API
+
+تطلب بعض واجهات API (خصوصًا القديمة أو التي لا تدعم multipart) بيانات الصورة داخل حقل نصي في JSON. حوّل الصورة إلى base64 هنا والصقها في JSON وأرسلها، فيفك الخادم المستقبِل ترميزها إلى بايتات.
+
+### تضمين الصور في تقارير HTML مستقلة بذاتها
+
+التقرير المحفوظ ملف HTML واحدًا يحتفظ برسومه وشعاره أينما نُسخ لأن الصور بداخله. لا تعتمد على ذلك في البريد: لا يعرض Gmail وOutlook صور base64، فاستخدم هناك رابطًا لصورة مستضافة.
+
+### تضمين الصور في وثائق Markdown تُعرض دون ملفات خارجية
+
+للمستندات التي تُتداول وحدها أو تُقرأ حيث لا إنترنت، تُبقي صور base64 كل شيء في ملف واحد بلا روابط تنكسر. يكبر الملف، وبعض المواقع ومنها GitHub لا تعرض صور روابط البيانات.
+
+## طريقة العمل
+
+1. <strong>اسحب صورة وأفلتها أو اخترها</strong> — ‏JPG وPNG وWebP وGIF وSVG وBMP، حتى 15 MB. وتعطي الملفات الكبيرة سلاسل أطول من أن تفيد في معظم الاستخدامات.
+2. <strong>يقرأ المتصفح الملف كبيانات ثنائية</strong> — تحمّل `FileReader` في المتصفح الصورة إلى الذاكرة. ولا تُرسل أبدًا إلى خادم.
+3. <strong>تُرمَّز البايتات بـ base64</strong> — تعيد `FileReader` نفسها السلسلة المرمّزة وفي أولها نوع الصورة، مثل image/png.
+4. <strong>الناتج رابط بيانات كامل</strong> — الصيغة: `data:image/png;base64,iVBORw0KG...`. وتعطيك «خيارات الناتج» قاعدة CSS جاهزة، أو وسم HTML ‏`&lt;img&gt;`، أو base64 وحده دون البادئة، أو أسطرًا ملتفة عند 76 حرفًا.
+5. <strong>انسخ بنقرة واحدة</strong> — يمكنك أيضًا تنزيله كملف. وللعودة اختر «Base64 ← صورة» والصق، فترى الصورة وتستطيع تنزيلها.
+
+## أمثلة
+
+<p><strong>الإدخال:</strong> <bdi lang="en" dir="ltr" translate="no">{"64×64 PNG logo (3.2 KB)"}</bdi></p>
+
+<p><strong>الناتج:</strong> <bdi lang="en" dir="ltr" translate="no">{"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAAC..."}</bdi></p>
+
+---
+
+<p><strong>الإدخال:</strong> <bdi lang="en" dir="ltr" translate="no">{"data:image/svg+xml;base64,PHN2Zy..."}</bdi></p>
+
+<p><strong>الناتج:</strong> <bdi lang="en" dir="ltr" translate="no">{"<previewable, downloadable SVG image>"}</bdi></p>
+
+## الأسئلة الشائعة
+
+<details>
+<summary><strong>متى أضمّن الصورة كـ base64 ومتى أشير إلى ملف؟</strong></summary>
+
+ضمّن الصور الأقل من ~5 KB أو الواقعة في مسار العرض الحرج فقط. فوق ~5 KB تصبح كلفة النطاق والتحليل أكبر من توفير طلب HTTP، خصوصًا مع تعدد الطلبات في HTTP/2.
+
+</details>
+
+<details>
+<summary><strong>كم يزيد حجم الصورة عند ترميزها بـ base64؟</strong></summary>
+
+نحو 33% (كل 3 بايتات ثنائية تصبح 4 أحرف base64)، مع البادئة `data:image/png;base64,`. وإذا كان خادمك يضغط الصفحة بـ gzip زال معظم هذه الزيادة.
+
+</details>
+
+<details>
+<summary><strong>هل يضر التضمين بالتخزين المؤقت في المتصفح؟</strong></summary>
+
+نعم، لا يمكن تخزين الصور المضمّنة مستقلة عن المستند. وللصور المتكررة في عدة صفحات فضّل ملفًا حقيقيًا بترويسات تخزين مؤقت قوية.
+
+</details>
+
+<details>
+<summary><strong>هل يمكنني تحويل سلسلة base64 إلى صورة قابلة للتنزيل؟</strong></summary>
+
+نعم، الصق رابط بيانات كاملًا (بالبادئة `data:image/...;base64,` أو محتوى base64 وحده)، فتعرضه الأداة وتتيح تنزيله. وإذا تعذرت معرفة النوع من base64 المجرد فاختره من «خيارات فك الترميز».
+
+</details>
+
+<details>
+<summary><strong>هل ترميز base64 هو نفسه التشفير؟</strong></summary>
+
+لا، base64 ترميز لا تشفير. يستطيع أي شخص إعادته إلى البايتات الأصلية بسهولة. لا تستخدم base64 أبدًا «لإخفاء» محتوى صورة حساس.
+
+</details>
+
+<details>
+<summary><strong>هل تُرفع صورتي؟</strong></summary>
+
+لا. يتولى متصفحك الترميز وفكه، فتبقى الصورة ونص base64 على جهازك.
+
+</details>
+
+## نصائح
+
+- استخدم تضمين base64 للصور الأقل من 5 KB فقط، وفوق ذلك يتفوق الملف المستقل مع التخزين المؤقت.
+- لصور SVG فضّل تضمين وسوم SVG مباشرة (أصغر ويمكن تنسيقها بـ CSS) على ترميزها بـ base64.
+- لمجموعة أيقونات كاملة استخدم ملف SVG sprite. فهو يُخزَّن مرة واحدة ويسهل تغيير ألوانه.
+- استخدم «ضاغط الصور» لدينا لتصغير الملف المصدر قبل الترميز.
+
+## جرّبها الآن
+
+افتح «الصورة إلى Base64» على <strong>[https://ztools.zaions.com/ar/image-base64](https://ztools.zaions.com/ar/image-base64)</strong> لاستخدام الأداة.
+
+[فتح الأداة ↗](https://ztools.zaions.com/ar/image-base64)
+
+---
+
+<small>آخر تحديث: 2026-12-26 · الكاتب: فريق ZTools · [تعديل هذه الصفحة على GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/ar/docusaurus-plugin-content-docs/current/tools/image/image-base64.mdx)</small>

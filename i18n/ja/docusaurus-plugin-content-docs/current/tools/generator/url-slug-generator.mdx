@@ -1,0 +1,129 @@
+---
+id: url-slug-generator
+title: "URL スラッグジェネレーター — タイトルから SEO 向きのスラッグ"
+description: "記事のタイトルをきれいな URL スラッグに変えます。アクセントと記号を取り除き、小文字にし、ハイフンでつなぎます。1 行に 1 つのスラッグ。Café は cafe に。"
+sidebar_label: "URL スラッグジェネレーター"
+keywords:
+  - "url slug generator"
+  - "slugify online"
+  - "seo slug generator"
+  - "permalink generator"
+  - "url friendly text"
+  - "kebab case slug"
+  - "transliterate slug"
+  - "free slug tool"
+last_update:
+  date: 2026-12-26
+  author: "ZTools チーム"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# URL スラッグジェネレーター
+
+URL スラッグジェネレーターは、人が読むタイトル（記事の見出し、商品名、ページのタイトル）を、URL で安全に使えるパスに変えます。小文字、ハイフン区切り、ASCII のみ、記号なしの形です。ZTools の URL スラッグジェネレーターは、多くのブログエンジンが公開時にしていることを行います。アクセント付きの文字を普通の文字にし（`café` → `cafe`）、記号を取り除き、単語をハイフン 1 つでつなぎ、すべて小文字にします。最大の長さを決める、ストップワードを取り除く、ラテン文字以外を残す、といった設定もできます。
+
+<ToolCTA href="https://ztools.zaions.com/url-slug-generator" toolName="URL スラッグジェネレーター" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"URL に ID ではなくスラッグを使うのはなぜですか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"クリックする前に、ページの内容が伝わるからです。検索結果でも共有されたリンクでも、/blog/12345 より /blog/how-to-deploy-vite のほうが多くを語ります。データベースの ID が変わっても、スラッグは変わりません。\"}},{\"@type\":\"Question\",\"name\":\"スラッグに日付を入れるべきですか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"長く読まれる内容なら、ふつうは入れません（日付があると、URL を変えずに内容を新しくできなくなります）。日付に価値のあるニュースなら、年を入れても構いません。\"}},{\"@type\":\"Question\",\"name\":\"スラッグはどれくらいの長さがよいですか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"決まった上限はありませんが、3〜6 語なら読みやすく、共有もしやすくなります。上限を決めるには「詳細設定」の「最大の長さ」を使ってください。単語の切れ目で切ります。\"}},{\"@type\":\"Question\",\"name\":\"ストップワード（a、an、the）は取り除くべきですか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"お好みで構いません。取り除くとスラッグは短くなりますが（「the-10-best...」→「10-best...」）、読みやすさは落ちます。どちらかに決めて、そろえてください。\"}},{\"@type\":\"Question\",\"name\":\"ラテン文字以外（中国語、アラビア語、日本語）はどうなりますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"方法は 2 つあります。(1) ラテン文字に書き換える（中国語ならピンイン、日本語ならローマ字）、(2) 元の文字のまま残し、アドレスではブラウザーにパーセントエンコードさせる。このツールが行うのは 2 つ目で、「文字セット」を Unicode に切り替えます。「ASCII のみ」では、すべて中国語、アラビア語、日本語で書かれたタイトルからはスラッグができません。\"}},{\"@type\":\"Question\",\"name\":\"いつも同じ結果になりますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"はい。同じ入力からは、いつも同じスラッグができます。サイトですでに使っているスラッグはわからないので、重複は自分で確かめてください。\"}}]}"}</script>
+</head>
+
+## 使いどころ
+
+### ブログ記事用に SEO 向きの URL を作る
+
+「Why JSON Beats XML in 2026: A Deep Dive」というタイトルは `why-json-beats-xml-in-2026-a-deep-dive` になります。読みやすく、検索した人の言葉が URL に入っているので、結果の中で目的のページだと気づいてもらいやすくなります。
+
+### ダウンロードやストレージのキーに、安全なファイル名を作る
+
+「My Resume (v2 - Final)」にはスペースと括弧があり、多くの場所で引用符や URL エンコードが必要です。スラッグなら `my-resume-v2-final` です。ドットは記号とみなされ、「report.pdf」は `report-pdf` になってしまうので、拡張子は外しておき、後から付けてください。
+
+### Kubernetes のリソース名や Docker のタグを作る
+
+K8s の名前の多くは、`a-z`、`0-9`、`-` だけで、英数字で始まって終わり、63 文字以内と決まっています。「最大の長さ」を 63 にして、`kubectl apply` に拒否される前にサービス名をスラッグにしておきましょう。
+
+### ショップの商品スラッグを作る
+
+商品名「Côté d'Or — Premium Dark Chocolate (200g)」→ `cote-d-or-premium-dark-chocolate-200g`。名前の一覧を 1 行に 1 つずつ貼り付けると、スラッグも 1 行に 1 つずつ返り、`/products/\{slug\}` という URL のルーティングにそのまま使えます。
+
+## 仕組み
+
+1. <strong>入力欄にタイトルや文字列を貼り付ける</strong>：タイトル 1 つでも、1 行に 1 つずつの一覧でも構いません。アクセント、絵文字、記号、余分なスペースは、すべて処理されます。
+2. <strong>オプションを設定する</strong>：「詳細設定」で、ハイフンかアンダースコアか、ASCII のみか Unicode か、最大の長さ（標準は制限なし）を選び、小文字、数字、アクセント記号、ストップワード（a、an、the、of など約 35 語）の扱いを切り替えます。
+3. <strong>入力に合わせてスラッグができる</strong>：ツールは、(1) アクセント付きの文字を普通の文字に変え（`café` → `cafe`、`ß` → `ss`）、(2) 文字と数字の連なりだけを残し、(3) 小文字にし、(4) 選んだ区切りでつなぎ、(5) 最大の長さに収まる最後の単語で止めます。
+4. <strong>出力を確かめる</strong>：文字数と、例のアドレス `https://example.com/blog/…` に入れたスラッグが表示されます。
+5. <strong>コピーまたはダウンロード</strong>：CMS やルートの定義に貼り付けるか、一覧なら `url-slugs.txt` として保存します。
+
+## 例
+
+<p><strong>入力：</strong> <bdi lang="en" dir="ltr" translate="no">{"The 10 Best JavaScript Frameworks in 2026"}</bdi></p>
+
+<p><strong>出力：</strong> <bdi lang="en" dir="ltr" translate="no">{"the-10-best-javascript-frameworks-in-2026"}</bdi></p>
+
+---
+
+<p><strong>入力：</strong> <bdi lang="en" dir="ltr" translate="no">{"Côté d'Or — Premium Dark Chocolate (200g)"}</bdi></p>
+
+<p><strong>出力：</strong> <bdi lang="en" dir="ltr" translate="no">{"cote-d-or-premium-dark-chocolate-200g"}</bdi></p>
+
+## よくある質問
+
+<details>
+<summary><strong>URL に ID ではなくスラッグを使うのはなぜですか？</strong></summary>
+
+クリックする前に、ページの内容が伝わるからです。検索結果でも共有されたリンクでも、`/blog/12345` より `/blog/how-to-deploy-vite` のほうが多くを語ります。データベースの ID が変わっても、スラッグは変わりません。
+
+</details>
+
+<details>
+<summary><strong>スラッグに日付を入れるべきですか？</strong></summary>
+
+長く読まれる内容なら、ふつうは入れません（日付があると、URL を変えずに内容を新しくできなくなります）。日付に価値のあるニュースなら、年を入れても構いません。
+
+</details>
+
+<details>
+<summary><strong>スラッグはどれくらいの長さがよいですか？</strong></summary>
+
+決まった上限はありませんが、3〜6 語なら読みやすく、共有もしやすくなります。上限を決めるには「詳細設定」の「最大の長さ」を使ってください。単語の切れ目で切ります。
+
+</details>
+
+<details>
+<summary><strong>ストップワード（a、an、the）は取り除くべきですか？</strong></summary>
+
+お好みで構いません。取り除くとスラッグは短くなりますが（「the-10-best...」→「10-best...」）、読みやすさは落ちます。どちらかに決めて、そろえてください。
+
+</details>
+
+<details>
+<summary><strong>ラテン文字以外（中国語、アラビア語、日本語）はどうなりますか？</strong></summary>
+
+方法は 2 つあります。(1) ラテン文字に書き換える（中国語ならピンイン、日本語ならローマ字）、(2) 元の文字のまま残し、アドレスではブラウザーにパーセントエンコードさせる。このツールが行うのは 2 つ目で、「文字セット」を Unicode に切り替えます。「ASCII のみ」では、すべて中国語、アラビア語、日本語で書かれたタイトルからはスラッグができません。
+
+</details>
+
+<details>
+<summary><strong>いつも同じ結果になりますか？</strong></summary>
+
+はい。同じ入力からは、いつも同じスラッグができます。サイトですでに使っているスラッグはわからないので、重複は自分で確かめてください。
+
+</details>
+
+## ヒント
+
+- スラッグは公開するときに決め、その後は変えないようにしましょう。どうしても変えるなら、古い URL から新しい URL にリダイレクトしてください。
+- メインのキーワードはスラッグに 1 回だけ入れ、詰め込まないようにしましょう。
+- アンダースコアではなくハイフンを使いましょう。Google は、ハイフンを単語の区切り、アンダースコアを文字のつなぎとして扱います。
+- 長いタイトルでは、最大の長さを 60 などに設定し、単語の切れ目で切らせましょう。
+
+## 今すぐ試す
+
+<strong>[https://ztools.zaions.com/ja/url-slug-generator](https://ztools.zaions.com/ja/url-slug-generator)</strong>でURL スラッグジェネレーターを開いて使います。
+
+[ツールを開く ↗](https://ztools.zaions.com/ja/url-slug-generator)
+
+---
+
+<small>最終更新：2026-12-26 · 執筆：ZTools チーム · [このページを GitHub で編集](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/ja/docusaurus-plugin-content-docs/current/tools/generator/url-slug-generator.mdx)</small>

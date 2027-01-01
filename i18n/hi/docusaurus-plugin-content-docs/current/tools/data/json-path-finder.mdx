@@ -1,0 +1,127 @@
+---
+id: json-path-finder
+title: "JSON पाथ फ़ाइंडर — अपने JSON पर JSONPath क्वेरी चलाएँ"
+description: "JSONPath एक्सप्रेशन लिखें और अपने JSON में हर मेल खाता मान देखें। wildcard, slice और हर स्तर पर खोज चलते हैं, और हर मेल का सटीक पाथ मिलता है।"
+sidebar_label: "JSON पाथ फ़ाइंडर"
+keywords:
+  - "json path finder"
+  - "jsonpath tester"
+  - "jsonpath expression"
+  - "jsonpath query"
+  - "json path online"
+  - "free json path tool"
+  - "jsonpath wildcard"
+last_update:
+  date: 2026-12-26
+  author: "ZTools टीम"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# JSON पाथ फ़ाइंडर
+
+JSON पाथ फ़ाइंडर $.users[0].name जैसे पाथ एक्सप्रेशन से JSON दस्तावेज़ में से मान निकालता है, ताकि स्क्रोल करने, ऐरे के इंडेक्स गिनने और अंदर की कुंजियाँ खोजने में न उलझना पड़े। ZTools के JSON पाथ फ़ाइंडर में एक ओर JSON पेस्ट करें, उसके ऊपर JSONPath लिखें, और मेल खाते मान लिखते-लिखते दिखते हैं। यह प्रॉपर्टी के नाम, ब्रैकेट वाला तरीक़ा, दोनों सिरों से इंडेक्स, slice, wildcard, union और हर स्तर पर खोज (recursive) समझता है। "मिले हुए पाथ दिखाएँ" चालू करें, तो हर मान के साथ वह सटीक पाथ आता है जो उस तक ले जाता है।
+
+<ToolCTA href="https://ztools.zaions.com/json-path-finder" toolName="JSON पाथ फ़ाइंडर" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"JSONPath और JSON Pointer में क्या फ़र्क़ है?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"JSONPath ($.foo.bar[0]) क्वेरी की भाषा है, जिसमें wildcard, slice और हर स्तर पर खोज हैं, इसलिए एक एक्सप्रेशन से कई मान मिल सकते हैं। JSON Pointer (/foo/bar/0) RFC 6901 है, ठीक एक जगह बताने का सरल तरीक़ा, जो JSON Patch में चलता है। यह टूल सिर्फ़ JSONPath पढ़ता और लिखता है।\"}},{\"@type\":\"Question\",\"name\":\"क्या JSONPath में वह कहा जा सकता है जो JSON Pointer में नहीं?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"हाँ। JSONPath में wildcard ($.users[*].name), हर स्तर पर खोज ($..name) और फ़िल्टर ($.items[?(@.price > 10)]) हैं। यह टूल पहले दो चलाता है, फ़िल्टर नहीं। JSON Pointer सिर्फ़ सटीक पाथ है।\"}},{\"@type\":\"Question\",\"name\":\"डॉट या ख़ास चिह्नों वाली कुंजियों का क्या?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"उद्धरण चिह्नों के साथ ब्रैकेट लगाएँ: $['my.key']। उद्धरण के अंदर के डॉट, स्पेस और बाकी चिह्न नाम का हिस्सा माने जाते हैं। जिस कुंजी को ज़रूरत हो, टूल भी उसका पाथ इसी तरह लिखता है।\"}},{\"@type\":\"Question\",\"name\":\"क्या यह ऐरे के अंदर के ऐरे सँभालता है?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"हाँ — पाथ में हर इंडेक्स होता है। 2D ऐरे में पंक्ति 0, कॉलम 2 के आइटम के लिए $.matrix[0][2]।\"}},{\"@type\":\"Question\",\"name\":\"जो मान न हों या null हों, उनका क्या होता है?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"जो कुंजी मौजूद है और जिसका मान null है, वह मेल गिनी जाती है और null दिखाती है। जो कुंजी दस्तावेज़ में नहीं है, उसका कोई मेल नहीं आता, और पेज $..key जैसा पाथ सुझाता है, कहीं वह किसी और स्तर पर हो।\"}}]}"}</script>
+</head>
+
+## कहाँ काम आता है
+
+### कोड में डालने से पहले JSONPath क्वेरी आज़माना
+
+कई स्तरों वाले API जवाब से user.profile.email चाहिए? असली जवाब पर पाथ लिखें और स्क्रिप्ट में डालने से पहले तुरंत देखें कि वह मान लौटाता है या नहीं।
+
+### कोई कुंजी कहाँ-कहाँ है, ढूँढना
+
+लंबे JSON लॉग पर $..error लिखें। किसी भी गहराई पर उस कुंजी के सारे मान मिलते हैं, और "मिले हुए पाथ दिखाएँ" चालू हो, तो यह भी कि हर एक कहाँ है।
+
+### सूची में से एक फ़ील्ड निकालना
+
+$.customers[*].name ऑब्जेक्ट के ऐरे को नामों के सादे JSON ऐरे में बदल देता है। अगले काम के लिए उसे कॉपी करें या JSON फ़ाइल में डाउनलोड करें।
+
+### कई स्तरों वाले API जवाब का दस्तावेज़ बनाना
+
+API जवाब का दस्तावेज़ बनाने के लिए हर काम के मान का पाथ लिखें। किसी शाखा पर क्वेरी चलाएँ, "पाथ कॉपी करें" दबाएँ, और सूची दस्तावेज़ में पेस्ट करें।
+
+## यह कैसे काम करता है
+
+1. <strong>अपना JSON पेस्ट करें</strong> — JSON पहले जाँचा जाता है, और ग़लत बने JSON पर नतीजों की जगह ग़लती का संदेश आता है। "नमूना लोड करें" किताबों की दुकान का एक छोटा दस्तावेज़ और एक पाथ भर देता है।
+2. <strong>पाथ लिखें</strong> — पूरे दस्तावेज़ के लिए $ से शुरू करें, फिर नाम और इंडेक्स जोड़ें: $.store.books[0].title। $ वैकल्पिक है, और ख़ाली पाथ सब कुछ लौटाता है।
+3. <strong>या तैयार उदाहरण से शुरू करें</strong> — क्वेरी बॉक्स के नीचे ग्यारह उदाहरण पाथ हैं, एक मान से लेकर slice, आख़िरी आइटम और हर स्तर पर खोज तक। चलाने के लिए किसी पर क्लिक करें, फिर उसे अपने डेटा के हिसाब से बदलें।
+4. <strong>मेल देखें</strong> — एक मेल हो, तो मान ख़ुद दिखता है, कई हों, तो JSON ऐरे, और ऊपर मेल की संख्या। कुछ न मिले, तो पेज यह बता देता है।
+5. <strong>पाथ दिखाएँ, फिर कॉपी करें</strong> — "मिले हुए पाथ दिखाएँ" हर मेल को उसके सटीक पाथ के साथ दिखाता है। 2 स्पेस, 4 स्पेस या मिनिफ़ाई किया हुआ चुनें, फिर नतीजा कॉपी करें, सिर्फ़ पाथ कॉपी करें, या JSON डाउनलोड करें।
+
+## उदाहरण
+
+<p><strong>इनपुट:</strong> <bdi lang="en" dir="ltr" translate="no">{"$.users[0].name on {\"users\":[{\"name\":\"Alice\"},{\"name\":\"Bob\"}]}"}</bdi></p>
+
+<p><strong>आउटपुट:</strong> <bdi lang="en" dir="ltr" translate="no">{"\"Alice\""}</bdi></p>
+
+---
+
+<p><strong>इनपुट:</strong> <bdi lang="en" dir="ltr" translate="no">{"$..name on the same document, with \"Show matched paths\" on"}</bdi></p>
+
+<p><strong>आउटपुट:</strong> <bdi lang="en" dir="ltr" translate="no">{"[{\"path\":\"$.users[0].name\",\"value\":\"Alice\"},{\"path\":\"$.users[1].name\",\"value\":\"Bob\"}]"}</bdi></p>
+
+---
+
+<p><strong>इनपुट:</strong> <bdi lang="en" dir="ltr" translate="no">{"$.scores[-2:] on {\"scores\":[7,9,4,8]}"}</bdi></p>
+
+<p><strong>आउटपुट:</strong> <bdi lang="en" dir="ltr" translate="no">{"[4,8], the last two items of the array."}</bdi></p>
+
+## अक्सर पूछे जाने वाले सवाल
+
+<details>
+<summary><strong>JSONPath और JSON Pointer में क्या फ़र्क़ है?</strong></summary>
+
+JSONPath ($.foo.bar[0]) क्वेरी की भाषा है, जिसमें wildcard, slice और हर स्तर पर खोज हैं, इसलिए एक एक्सप्रेशन से कई मान मिल सकते हैं। JSON Pointer (/foo/bar/0) RFC 6901 है, ठीक एक जगह बताने का सरल तरीक़ा, जो JSON Patch में चलता है। यह टूल सिर्फ़ JSONPath पढ़ता और लिखता है।
+
+</details>
+
+<details>
+<summary><strong>क्या JSONPath में वह कहा जा सकता है जो JSON Pointer में नहीं?</strong></summary>
+
+हाँ। JSONPath में wildcard ($.users[*].name), हर स्तर पर खोज ($..name) और फ़िल्टर ($.items[?(@.price &gt; 10)]) हैं। यह टूल पहले दो चलाता है, फ़िल्टर नहीं। JSON Pointer सिर्फ़ सटीक पाथ है।
+
+</details>
+
+<details>
+<summary><strong>डॉट या ख़ास चिह्नों वाली कुंजियों का क्या?</strong></summary>
+
+उद्धरण चिह्नों के साथ ब्रैकेट लगाएँ: $['my.key']। उद्धरण के अंदर के डॉट, स्पेस और बाकी चिह्न नाम का हिस्सा माने जाते हैं। जिस कुंजी को ज़रूरत हो, टूल भी उसका पाथ इसी तरह लिखता है।
+
+</details>
+
+<details>
+<summary><strong>क्या यह ऐरे के अंदर के ऐरे सँभालता है?</strong></summary>
+
+हाँ — पाथ में हर इंडेक्स होता है। 2D ऐरे में पंक्ति 0, कॉलम 2 के आइटम के लिए $.matrix[0][2]।
+
+</details>
+
+<details>
+<summary><strong>जो मान न हों या null हों, उनका क्या होता है?</strong></summary>
+
+जो कुंजी मौजूद है और जिसका मान null है, वह मेल गिनी जाती है और null दिखाती है। जो कुंजी दस्तावेज़ में नहीं है, उसका कोई मेल नहीं आता, और पेज $..key जैसा पाथ सुझाता है, कहीं वह किसी और स्तर पर हो।
+
+</details>
+
+## सुझाव
+
+- jq के पाथ लिखने का ढंग अपना है: JSONPath का $.users[0].name, jq में .users[0].name है। वहाँ कोई सीधा पाथ पेस्ट करने से पहले $ हटा दें।
+- दस्तावेज़ को क्लिक करके देखना हो और किसी भी पंक्ति का पाथ कॉपी करना हो, तो JSON ट्री व्यूअर लें।
+- अनजान API जवाब देखते समय सबसे ऊपर के मान देखने के लिए $.* से शुरू करें, फिर एक-एक स्तर नीचे जाएँ।
+- API के जवाब जाँचने वाले टेस्ट में पाथ का अंदाज़ा लगाने की जगह हर मान का पाथ पहले यहाँ आज़माएँ।
+
+## अभी आज़माएँ
+
+टूल इस्तेमाल करने के लिए "JSON पाथ फ़ाइंडर" को <strong>[https://ztools.zaions.com/hi/json-path-finder](https://ztools.zaions.com/hi/json-path-finder)</strong> पर खोलें।
+
+[टूल खोलें ↗](https://ztools.zaions.com/hi/json-path-finder)
+
+---
+
+<small>पिछला अपडेट: 2026-12-26 · लेखक: ZTools टीम · [इस पेज को GitHub पर बदलें](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/hi/docusaurus-plugin-content-docs/current/tools/data/json-path-finder.mdx)</small>

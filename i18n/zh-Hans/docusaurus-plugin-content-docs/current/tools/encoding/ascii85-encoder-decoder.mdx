@@ -1,0 +1,128 @@
+---
+id: ascii85-encoder-decoder
+title: "ASCII85 编码与解码：比 Base64 更紧凑"
+description: "把文本编码为 ASCII85（Base85），也能解码还原。比 Base64 短约 6%。支持用于 PDF 和 PostScript 的 Adobe ASCII85，以及 btoa 和 Z85 变体。"
+sidebar_label: "ASCII85 编码/解码"
+keywords:
+  - "ascii85 encoder"
+  - "base85 encoder"
+  - "ascii85 decoder"
+  - "base85 decoder"
+  - "z85 encoder"
+  - "postscript ascii85"
+  - "free ascii85 tool"
+last_update:
+  date: 2026-12-26
+  author: "ZTools 团队"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# ASCII85 编码/解码
+
+ASCII85（也叫 Base85）是一种二进制转文本的编码，使用 85 个可打印的 ASCII 字符，每 4 个字节用 5 个输出字符表示，所以体积增加 25%，而 Base64 增加 33%。ZTools ASCII85 编码与解码工具有三种变体：Adobe（用于 PDF 和 PostScript，两端是 `&lt;~` 和 `~&gt;`）、最初的 btoa，以及 ZeroMQ 的 Z85。它读写的都是文本，并当作 UTF-8 字节处理。
+
+<ToolCTA href="https://ztools.zaions.com/tools/ascii85-encoder-decoder" toolName="ASCII85 编码/解码" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"ASCII85 与 Base64 有什么不同？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"ASCII85 使用 85 个可打印字符（Base64 是 64 个），每 4 个字节编码为 5 个字符（Base64 是每 3 个字节 4 个字符）。结果是 ASCII85 体积增加 25%，Base64 增加 33%，因此短约 6%；但它用了更多“特殊”字符，在某些场合（URL、JSON 字符串）可能需要额外转义。\"}},{\"@type\":\"Question\",\"name\":\"什么时候该用 ASCII85，而不是 Base64？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"处理 PDF 或 PostScript 时（它是其中的标准过滤器之一），或者对方系统本来就要求它时。HTTP 传输和大多数 JSON API 请继续用 Base64，它的字符集更简单。\"}},{\"@type\":\"Question\",\"name\":\"Adobe、btoa 和 Z85 变体有什么区别？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Adobe 和 btoa 共用一套字母表，从 ! 到 u。Adobe 在输出两端加上 \\u003c~ 和 ~>；btoa 不加，并把四个空格缩写为 y。两者都把四个零字节缩写为 z。Z85 是 ZeroMQ 的版本，所选的字母表可安全用于源代码和 JSON 字符串。\"}},{\"@type\":\"Question\",\"name\":\"ASCII85 和 Base85 是一回事吗？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"差不多。Base85 是这一类编码的统称，ASCII85 是其中 Adobe 使用的那种。其他变体（RFC 1924、Z85）使用不同的字符集，但同样是以 85 为基数的编码方式。\"}},{\"@type\":\"Question\",\"name\":\"能编码任意二进制数据吗？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"不能。它接收文本，编码其 UTF-8 字节，解码后的字节也显示为文本。图片或其他二进制文件，请用命令行工具或库。\"}},{\"@type\":\"Question\",\"name\":\"我的文本会上传吗？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"不会。所有编码和解码都在你的浏览器中进行。\"}}]}"}</script>
+</head>
+
+## 适用场景
+
+### 读取 PDF 文件中的文本流
+
+PDF 可以用 ASCII85Decode 过滤器存储流，数据以 `~&gt;` 结尾。粘贴到这里就能阅读。前提是流中存的是纯文本，例如未压缩的页面指令或元数据。如果流还经过压缩（FlateDecode），或者是图片，输出就无法阅读，因为工具会把解码后的字节当作文本显示。
+
+### 读取或编写 PostScript 字符串
+
+PostScript 第 2 级及以后接受 `&lt;~` 和 `~&gt;` 之间的 ASCII85 字符串。在这里编码一行文本，粘贴到你手写的文件中；或解码一段，看看写的是什么。
+
+### 检查你自己的 Base85 代码
+
+正在写编码器？用同一段文本在这个页面上跑一遍，再比较结果。三种变体的字母表和简写不同，请选择你要实现的那一种。Git 补丁和 Python 的 `b85encode` 使用第四种字母表，这个页面没有。
+
+### 把文本放进有长度限制的纯文本字段
+
+字段只接受可打印字符、又要精打细算每个字节时，ASCII85 比 Base64 短约 6%。代价是它会用到 `&lt;`、`&gt;`、`&`、`"` 和 `\\`，在 HTML 和 JSON 中需要转义。Z85 不含引号和反斜杠，所以放在 JSON 字符串中是安全的。
+
+## 工作原理
+
+1. <strong>把文本粘贴到输入框</strong>：编码时可输入任意文本，包括表情符号。解码时输入 ASCII85 字符串，有没有 `&lt;~` 和 `~&gt;` 标记都行。空格和换行会忽略。
+2. <strong>选择方向和变体</strong>：顶部选择“编码”或“解码”，变体在“高级设置”中。Adobe 会加上 `&lt;~` `~&gt;`，并把四个零字节写成 `z`。btoa 没有标记，还会把四个空格写成 `y`。Z85 有自己的字母表，没有简写。
+3. <strong>边输入边看结果</strong>：编码：每 4 个字节变成 5 个 ASCII85 字符。解码：每 5 个字符变成 4 个字节；在 Adobe 和 btoa 中，最后一块可以更短。Z85 要求正好是整数个 4 字节块，不符合时会告诉你。
+4. <strong>核对数量</strong>：输出下方有一行显示输入的字节数和输出的字符数。如果某处无法解码，消息会指出是哪个字符、在什么位置。
+5. <strong>复制或下载</strong>：复制输出，或保存为文本文件。编码后的输出还可以按任意行宽换行，“交换”会把输出送回去反向处理。
+
+## 示例
+
+<p><strong>输入：</strong> <bdi lang="en" dir="ltr" translate="no">{"Encode: \"Hello\""}</bdi></p>
+
+<p><strong>输出：</strong> <bdi lang="en" dir="ltr" translate="no">{"<~87cURDZ~>"}</bdi></p>
+
+---
+
+<p><strong>输入：</strong> <bdi lang="en" dir="ltr" translate="no">{"Decode: <~87cURDZ~>"}</bdi></p>
+
+<p><strong>输出：</strong> <bdi lang="en" dir="ltr" translate="no">{"Hello"}</bdi></p>
+
+## 常见问题
+
+<details>
+<summary><strong>ASCII85 与 Base64 有什么不同？</strong></summary>
+
+ASCII85 使用 85 个可打印字符（Base64 是 64 个），每 4 个字节编码为 5 个字符（Base64 是每 3 个字节 4 个字符）。结果是 ASCII85 体积增加 25%，Base64 增加 33%，因此短约 6%；但它用了更多“特殊”字符，在某些场合（URL、JSON 字符串）可能需要额外转义。
+
+</details>
+
+<details>
+<summary><strong>什么时候该用 ASCII85，而不是 Base64？</strong></summary>
+
+处理 PDF 或 PostScript 时（它是其中的标准过滤器之一），或者对方系统本来就要求它时。HTTP 传输和大多数 JSON API 请继续用 Base64，它的字符集更简单。
+
+</details>
+
+<details>
+<summary><strong>Adobe、btoa 和 Z85 变体有什么区别？</strong></summary>
+
+Adobe 和 btoa 共用一套字母表，从 `!` 到 `u`。Adobe 在输出两端加上 `&lt;~` 和 `~&gt;`；btoa 不加，并把四个空格缩写为 `y`。两者都把四个零字节缩写为 `z`。Z85 是 ZeroMQ 的版本，所选的字母表可安全用于源代码和 JSON 字符串。
+
+</details>
+
+<details>
+<summary><strong>ASCII85 和 Base85 是一回事吗？</strong></summary>
+
+差不多。Base85 是这一类编码的统称，ASCII85 是其中 Adobe 使用的那种。其他变体（RFC 1924、Z85）使用不同的字符集，但同样是以 85 为基数的编码方式。
+
+</details>
+
+<details>
+<summary><strong>能编码任意二进制数据吗？</strong></summary>
+
+不能。它接收文本，编码其 UTF-8 字节，解码后的字节也显示为文本。图片或其他二进制文件，请用命令行工具或库。
+
+</details>
+
+<details>
+<summary><strong>我的文本会上传吗？</strong></summary>
+
+不会。所有编码和解码都在你的浏览器中进行。
+
+</details>
+
+## 技巧
+
+- 处理 PDF/PostScript 时用 Adobe 变体，两种格式要求的都是这套字母表。在 PDF 流中，请去掉开头的 `&lt;~`。
+- 需要 URL 安全的编码时，请优先用 Base64URL。ASCII85 和 Z85 都含有 `?`、`#` 和 `%` 等在 URL 中有特殊含义的字符。
+- 数据中有连续的零时，带 `z` 简写的 ASCII85（Adobe）还能多省一些字节。
+- 追求最高密度可以考虑 Base91，不过支持它的工具很少。
+
+## 立即试用
+
+前往 <strong>[https://ztools.zaions.com/zh-Hans/tools/ascii85-encoder-decoder](https://ztools.zaions.com/zh-Hans/tools/ascii85-encoder-decoder)</strong> 打开并使用“ASCII85 编码/解码”。
+
+[打开工具 ↗](https://ztools.zaions.com/zh-Hans/tools/ascii85-encoder-decoder)
+
+---
+
+<small>最近更新：2026-12-26 · 作者：ZTools 团队 · [在 GitHub 上编辑此页](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/zh-Hans/docusaurus-plugin-content-docs/current/tools/encoding/ascii85-encoder-decoder.mdx)</small>

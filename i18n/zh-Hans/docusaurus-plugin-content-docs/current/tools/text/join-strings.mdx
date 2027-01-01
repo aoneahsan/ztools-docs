@@ -1,0 +1,139 @@
+---
+id: join-strings
+title: "合并字符串：用自定义分隔符合并多行（免费）"
+description: "用任意分隔符（逗号、竖线、自定义）把多行文本合并为一个字符串。可加引号、前缀和后缀，把一列数据变成 SQL 或 CSV 列表。"
+sidebar_label: "合并字符串"
+keywords:
+  - "join strings"
+  - "concatenate lines"
+  - "lines to csv"
+  - "sql in clause builder"
+  - "string joiner"
+  - "merge lines"
+last_update:
+  date: 2026-12-27
+  author: "ZTools 团队"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# 合并字符串
+
+合并字符串工具把多行内容连成一个字符串，各项之间放上你选的分隔符，与拆分字符串正好相反。日常用途有：SQL `IN (...)` 子句的值列表、逗号分隔的配置字符串、简单的 CSV 行、JSON 数组的内容和项目符号列表。ZTools 合并字符串支持任意分隔符（单个字符、多个字符，以及 `\\n`、`\\t` 这样的转义序列），可以用引号、反引号或括号包裹每项，为每项添加前缀和后缀，还能去除首尾空白并跳过空行。
+
+<ToolCTA href="https://ztools.zaions.com/join-strings" toolName="合并字符串" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"这和自己手动输入有什么不同？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"5 项的话，手动就行。50、500 或 5000 项，手动就容易出错。工具绝不会漏掉逗号，还会替你跳过空行和多余的空格。\"}},{\"@type\":\"Question\",\"name\":\"分隔符可以是制表符或换行符吗？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"可以。制表符用 \\\\t，换行符用 \\\\n。合并之前，工具会把它们转换为真正的控制字符。\"}},{\"@type\":\"Question\",\"name\":\"某一项里含有分隔符怎么办？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"用双引号包裹每项，项内的逗号就不会把它拆开。项内原有的引号会自动写成两个，符合 CSV 的要求。\"}},{\"@type\":\"Question\",\"name\":\"能正确处理末尾的换行吗？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"能。空行默认会去掉（想保留就关闭“移除空行”），避免了输出中多出一个空项的常见错误。\"}},{\"@type\":\"Question\",\"name\":\"为什么我的 SQL 输出直接执行不安全？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"字符串拼接不能防止 SQL 注入。工具用来生成静态的 IN 子句；处理用户提供的数据时，请使用参数化查询。\"}},{\"@type\":\"Question\",\"name\":\"可以转义内嵌的引号吗？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"会自动处理。用引号包裹各项时，项内的引号会写成两个：O'Brien 变成 'O''Brien'，SQL 和 CSV 都能正确读取。\"}}]}"}</script>
+</head>
+
+## 适用场景
+
+### 生成 SQL IN 子句
+
+粘贴用户 ID 列表，在“包裹每项”中选择单引号，就会得到 `'id1', 'id2', 'id3'`，放进 `IN (...)` 的括号里即可。
+
+### 重组 CSV
+
+用逗号作分隔符，把各个值合并回一行 CSV。值中含有逗号时，用双引号包裹每项。
+
+### 逗号分隔的配置字符串
+
+像 `ALLOWED_HOSTS=a.com,b.com,c.com` 这样的环境变量。每行粘贴一个主机名，用逗号合并，再粘贴到 .env。
+
+### JSON 数组的各项
+
+用双引号和逗号，把名称列表变成 `"item1", "item2", "item3"`，再在两边输入方括号。
+
+### Markdown 项目符号列表
+
+把前缀设为“- ”，分隔符设为换行符，每一行就变成一个列表项。用同样的方式设置后缀，可以让每行以分号结尾。
+
+## 工作原理
+
+1. <strong>粘贴各行</strong>：每行一项。里面已有一个水果示例列表。
+2. <strong>选择分隔符</strong>：快捷按钮有逗号、逗号 + 空格、分号、竖线、空格、换行符和制表符，也可以输入任何文本，包括 `\\n`、`\\t` 和 `\\u2022` 这样的转义。
+3. <strong>可选的包裹</strong>：在“高级设置”中，用双引号、单引号、反引号、方括号、圆括号或花括号包裹每项。
+4. <strong>可选的前缀/后缀</strong>：加在每一项上，而不是整个结果上：前缀“(”和后缀“)”，加上逗号和空格，就得到 `(alice), (bob), (carol)`。
+5. <strong>预处理</strong>：“去除每行首尾空白”和“移除空行”默认打开。“末尾分隔符”会在最后一项之后也加上分隔符。
+6. <strong>复制结果</strong>：结果随输入更新。可以复制，或下载 joined-strings.txt。
+
+## 示例
+
+<p><strong>输入：</strong> <bdi lang="en" dir="ltr" translate="no">{"Lines: alice, bob, carol. Separator: comma + space, wrap in single quotes"}</bdi></p>
+
+<p><strong>输出：</strong> <bdi lang="en" dir="ltr" translate="no">{"'alice', 'bob', 'carol' — ready to go inside SQL `IN (...)`."}</bdi></p>
+
+---
+
+<p><strong>输入：</strong> <bdi lang="en" dir="ltr" translate="no">{"Lines: 192.168.0.1, 192.168.0.2. Sep: \",\", no quote"}</bdi></p>
+
+<p><strong>输出：</strong> <bdi lang="en" dir="ltr" translate="no">{"192.168.0.1,192.168.0.2 — ready for env var."}</bdi></p>
+
+---
+
+<p><strong>输入：</strong> <bdi lang="en" dir="ltr" translate="no">{"Lines: red, green, blue. Prefix \"- \", separator: Newline"}</bdi></p>
+
+<p><strong>输出：</strong> <bdi lang="en" dir="ltr" translate="no">{"\"- red\", \"- green\" and \"- blue\" on three lines — a Markdown list."}</bdi></p>
+
+## 常见问题
+
+<details>
+<summary><strong>这和自己手动输入有什么不同？</strong></summary>
+
+5 项的话，手动就行。50、500 或 5000 项，手动就容易出错。工具绝不会漏掉逗号，还会替你跳过空行和多余的空格。
+
+</details>
+
+<details>
+<summary><strong>分隔符可以是制表符或换行符吗？</strong></summary>
+
+可以。制表符用 `\\t`，换行符用 `\\n`。合并之前，工具会把它们转换为真正的控制字符。
+
+</details>
+
+<details>
+<summary><strong>某一项里含有分隔符怎么办？</strong></summary>
+
+用双引号包裹每项，项内的逗号就不会把它拆开。项内原有的引号会自动写成两个，符合 CSV 的要求。
+
+</details>
+
+<details>
+<summary><strong>能正确处理末尾的换行吗？</strong></summary>
+
+能。空行默认会去掉（想保留就关闭“移除空行”），避免了输出中多出一个空项的常见错误。
+
+</details>
+
+<details>
+<summary><strong>为什么我的 SQL 输出直接执行不安全？</strong></summary>
+
+字符串拼接不能防止 SQL 注入。工具用来生成静态的 IN 子句；处理用户提供的数据时，请使用参数化查询。
+
+</details>
+
+<details>
+<summary><strong>可以转义内嵌的引号吗？</strong></summary>
+
+会自动处理。用引号包裹各项时，项内的引号会写成两个：`O'Brien` 变成 `'O''Brien'`，SQL 和 CSV 都能正确读取。
+
+</details>
+
+## 技巧
+
+- SQL IN 子句用单引号 + 逗号，再自己加上括号，并核对你的数据库引擎的引号规则。
+- CSV 按 RFC 4180 用双引号包裹，值中的引号会自动写成两个。
+- JSON 数组最好对真正的数组使用 JSON.stringify。只是快速把文本变成 JSON 时，只要各项都不含引号或反斜杠，用双引号包裹就可以。
+- 想得到“red, green, and blue”这样的句子，请用逗号加空格合并，再自己输入“and”。
+- 与拆分字符串（反向工具）一起使用，可以来回转换。
+
+## 立即试用
+
+前往 <strong>[https://ztools.zaions.com/zh-Hans/join-strings](https://ztools.zaions.com/zh-Hans/join-strings)</strong> 打开并使用“合并字符串”。
+
+[打开工具 ↗](https://ztools.zaions.com/zh-Hans/join-strings)
+
+---
+
+<small>最近更新：2026-12-27 · 作者：ZTools 团队 · [在 GitHub 上编辑此页](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/zh-Hans/docusaurus-plugin-content-docs/current/tools/text/join-strings.mdx)</small>

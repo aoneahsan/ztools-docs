@@ -1,0 +1,132 @@
+---
+id: yaml-validator
+title: "YAML 验证：检查缩进和语法错误（免费）"
+description: "检查 YAML 的语法错误、缩进问题和重复的键。指出出错的行和列，并把有效的 YAML 预览为 JSON。免费。"
+sidebar_label: "YAML 验证"
+keywords:
+  - "yaml validator"
+  - "yaml lint"
+  - "check yaml syntax"
+  - "yaml syntax checker"
+  - "kubernetes yaml validator"
+  - "free yaml tool"
+  - "yaml indentation checker"
+last_update:
+  date: 2026-12-27
+  author: "ZTools 团队"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# YAML 验证
+
+YAML 验证工具解析 YAML 文档，连同行号报告语法错误（缩进有误、用制表符缩进、映射中有重复的键、流式序列写错、引号未关闭），让作者在 Kubernetes、CI 配置、OpenAPI 规范或 Ansible playbook 等依赖 YAML 的工具出错之前改好。ZTools YAML 验证完全在你的浏览器中运行，使用 js-yaml 库，按 YAML 1.1 的规则读取值，接受用 --- 分隔的多个文档，并把有效的输入显示为 JSON 或重新格式化的 YAML，让你核对它的含义是否与你想的一致。
+
+<ToolCTA href="https://ztools.zaions.com/yaml-validator" toolName="YAML 验证" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"为什么 YAML 对缩进这么挑剔？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"JSON 使用花括号，YAML 则用缩进表示嵌套，所以缩进不同会直接改变结构。有些错误的缩进算语法错误，会在这里报告；另一些仍是有效的 YAML，但含义不同，要靠 JSON 预览才能发现。\"}},{\"@type\":\"Question\",\"name\":\"应该用制表符还是空格？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"空格。YAML 不允许用制表符缩进，这个验证工具会把它报告为错误。每级两个空格，是 Kubernetes 和 CI 配置的通常惯例。\"}},{\"@type\":\"Question\",\"name\":\"“mapping values are not allowed here”是什么意思？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"当一个值里出现第二个 :  时，许多 YAML 解析器就会给出这条信息，例如 title: Notes: part 1。请给这个值加上引号。这个验证工具把同样的错误报告为“Bad indentation of a mapping entry”。冒号后没有空格则没有问题，例如 url: http://example.com。\"}},{\"@type\":\"Question\",\"name\":\"重复的键怎样处理？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"YAML 规范要求键必须唯一，但有些解析器会不声不响地保留最后一个值。这个验证工具把重复当作错误，并显示所在的行，因为这几乎总是写错了。\"}},{\"@type\":\"Question\",\"name\":\"会按照架构（例如 Kubernetes API）验证吗？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"不会，这个工具只检查 YAML 语法。要按 Kubernetes、OpenAPI 或 JSON Schema 做架构验证，请使用能载入相应架构定义的专门工具。\"}}]}"}</script>
+</head>
+
+## 适用场景
+
+### 运行 kubectl apply 之前验证 Kubernetes 清单
+
+缩进有误的清单会被 kubectl 拒绝。先在这里检查，动集群之前就知道该改哪一行。不检查字段名称，只检查 YAML 本身。
+
+### CI / GitHub Actions 的 YAML
+
+GitHub Actions 工作流是 YAML，一处缩进错误就可能让整个工作流无法运行。提交前先验证，省去一次失败的运行。
+
+### 编写 OpenAPI / Swagger 规范
+
+OpenAPI 规范是嵌套很深的大型 YAML。验证工具会抓住错误的缩进或重复的键，JSON 预览则显示每个块是否落在正确的父级下。
+
+### Docker Compose 和 Ansible playbook
+
+docker-compose.yml 或 playbook 可以是有效的 YAML，某个设置却嵌套在错误的位置。请看 JSON 预览：花括号准确显示每个设置属于哪个服务或任务。
+
+## 工作原理
+
+1. <strong>粘贴 YAML</strong>：边输入边检查。一次可以粘贴多个文档，只要用 --- 分隔。
+2. <strong>解析器读取文档</strong>：它跟踪缩进层级、列表和映射、锚点和别名，以及引号。它停在第一处错误，所以改好一处，下一处才会出现。
+3. <strong>阅读错误信息</strong>：你会看到原因、行、列，以及附近的一小段文本。常见的有“Bad indentation of a mapping entry”（映射条目缩进有误）、“Duplicated mapping key”（映射键重复）和“Tab characters must not be used in indentation”（缩进中不得使用制表符）。
+4. <strong>以 JSON 或整洁的 YAML 查看</strong>：通过之后，可以在 JSON 预览和格式化后的 YAML 之间切换，选择缩进，需要时把键按 A 到 Z 排序，然后复制或下载。格式化后的 YAML 不含注释，锚点会完整展开写出。
+
+## 示例
+
+<strong>输入：</strong>
+
+<pre className="typedSample" lang="en" dir="ltr" translate="no">{"name: x\n age: 5"}</pre>
+
+<p><strong>输出：</strong> <bdi lang="en" dir="ltr" translate="no">{"Bad indentation of a mapping entry. Line 2, column 5."}</bdi></p>
+
+---
+
+<strong>输入：</strong>
+
+<pre className="typedSample" lang="en" dir="ltr" translate="no">{"items:\n  - a\n - b"}</pre>
+
+<p><strong>输出：</strong> <bdi lang="en" dir="ltr" translate="no">{"Bad indentation of a mapping entry. Line 3, column 2: the second item does not line up with the first."}</bdi></p>
+
+---
+
+<strong>输入：</strong>
+
+<pre className="typedSample" lang="en" dir="ltr" translate="no">{"a: 1\na: 2"}</pre>
+
+<p><strong>输出：</strong> <bdi lang="en" dir="ltr" translate="no">{"Duplicated mapping key. Line 2, column 1."}</bdi></p>
+
+## 常见问题
+
+<details>
+<summary><strong>为什么 YAML 对缩进这么挑剔？</strong></summary>
+
+JSON 使用花括号，YAML 则用缩进表示嵌套，所以缩进不同会直接改变结构。有些错误的缩进算语法错误，会在这里报告；另一些仍是有效的 YAML，但含义不同，要靠 JSON 预览才能发现。
+
+</details>
+
+<details>
+<summary><strong>应该用制表符还是空格？</strong></summary>
+
+空格。YAML 不允许用制表符缩进，这个验证工具会把它报告为错误。每级两个空格，是 Kubernetes 和 CI 配置的通常惯例。
+
+</details>
+
+<details>
+<summary><strong>“mapping values are not allowed here”是什么意思？</strong></summary>
+
+当一个值里出现第二个 `: ` 时，许多 YAML 解析器就会给出这条信息，例如 `title: Notes: part 1`。请给这个值加上引号。这个验证工具把同样的错误报告为“Bad indentation of a mapping entry”。冒号后没有空格则没有问题，例如 `url: http://example.com`。
+
+</details>
+
+<details>
+<summary><strong>重复的键怎样处理？</strong></summary>
+
+YAML 规范要求键必须唯一，但有些解析器会不声不响地保留最后一个值。这个验证工具把重复当作错误，并显示所在的行，因为这几乎总是写错了。
+
+</details>
+
+<details>
+<summary><strong>会按照架构（例如 Kubernetes API）验证吗？</strong></summary>
+
+不会，这个工具只检查 YAML 语法。要按 Kubernetes、OpenAPI 或 JSON Schema 做架构验证，请使用能载入相应架构定义的专门工具。
+
+</details>
+
+## 技巧
+
+- 让编辑器显示空白和制表符；否则许多 YAML 错误根本看不见。
+- 值里含有冒号加空格、空格加 #，或以特殊字符（- ? : @ % 等）开头时，请加引号。
+- 多行字符串请用 |（原样保留）或 &gt;（折行）运算符，不要跟引号转义较劲。
+- 在 JSON 预览中检查数字：按 YAML 1.1 的规则，010 会变成 8，1:30 会变成 90。如果你要的是文本，请加上引号。yes、no、on 和 off 在这里仍是单词，但有些较旧的解析器会把它们读作 true 或 false，所以也请加引号。
+
+## 立即试用
+
+前往 <strong>[https://ztools.zaions.com/zh-Hans/yaml-validator](https://ztools.zaions.com/zh-Hans/yaml-validator)</strong> 打开并使用“YAML 验证”。
+
+[打开工具 ↗](https://ztools.zaions.com/zh-Hans/yaml-validator)
+
+---
+
+<small>最近更新：2026-12-27 · 作者：ZTools 团队 · [在 GitHub 上编辑此页](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/zh-Hans/docusaurus-plugin-content-docs/current/tools/data/yaml-validator.mdx)</small>

@@ -1,0 +1,134 @@
+---
+id: typescript-to-js
+title: "TypeScript→JavaScript 変換 — 型をオンラインで取り除く、無料"
+description: "TypeScript の型を取り除き、きれいな JavaScript をブラウザー内で作ります。入力に合わせて変換し、書式、コメント、JSX はそのままの位置に残します。"
+sidebar_label: "TypeScript→JavaScript 変換"
+keywords:
+  - "typescript to js"
+  - "typescript to javascript"
+  - "strip typescript types"
+  - "tsx to jsx"
+  - "ts to js online"
+  - "remove typescript types"
+last_update:
+  date: 2026-12-26
+  author: "ZTools チーム"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# TypeScript→JavaScript 変換
+
+TypeScript から JavaScript への変換ツールは、型注釈を取り除き、普通の JS にします。TS のコードを JS しか使わない人に見せるとき、TS に対応していない場所にコードを埋め込むとき、TS が JS に何を加えているかを学ぶとき、JS しか動かない環境で試作するときに役立ちます。ZTools の変換ツールは、型を消すことに徹しています。TypeScript を理解する Babel のパーサーでコードを解析し、TypeScript の構文だけを取り除くので、書式、コメント、JSX は書いたとおりに残ります。新しい JavaScript を古いブラウザー向けに書き換えることはありません。列挙型（enum）や名前空間のように、消すだけでは済まないものには印を付けて知らせます。
+
+<ToolCTA href="https://ztools.zaions.com/typescript-to-js" toolName="TypeScript→JavaScript 変換" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"ES5 などのターゲットを選べますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"いいえ。型を取り除くだけで、JavaScript は書いたとおりに残します。async/await やオプショナルチェーンもそのままです。古いブラウザーに対応するには、結果を Babel、esbuild、tsc のどれかに通してください。\"}},{\"@type\":\"Question\",\"name\":\"デコレーターは残りますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"はい、そのまま残ります。ブラウザーはまだデコレーターを実行できないので、そのコードにはコンパイラーが必要です。\"}},{\"@type\":\"Question\",\"name\":\"JSX はそのまま動きますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"TSX は型が取り除かれて JSX になり、JSX そのものは残ります。JSX を React.createElement の呼び出しに変換するには、JSX に対応したバンドラー（Vite、Webpack）を使ってください。\"}},{\"@type\":\"Question\",\"name\":\"型だけの import はどうなりますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"取り除かれます。import type { User } は消えます。型と値が混ざった import では、type の付いた名前だけが消えます。このキーワードなしで読み込んだ型は import の行に残るので、自分で消してください。\"}},{\"@type\":\"Question\",\"name\":\"JS の動作は元とまったく同じですか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"型しか使っていないコードなら、同じです。型は実行時に何もしないからです。列挙型、名前空間、コンストラクターのパラメータープロパティは、TypeScript では実際のコードになります。警告を読んで、その部分を書き直してください。\"}},{\"@type\":\"Question\",\"name\":\"`tsc` とはどう違いますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"tsc は型を検査し、古いターゲット向けにコードを書き換えることもできます。このツールはどちらもせず、型を消すだけです。プロジェクトには tsc、esbuild、swc を、短いコードにはこのツールを使ってください。\"}}]}"}</script>
+</head>
+
+## 使いどころ
+
+### TS が歓迎されない StackOverflow やブログ
+
+質問も回答も、読むのは JS の人です。手で型を消す代わりに、ここで取り除きましょう。
+
+### JS のサンドボックスで手早く試す
+
+ブラウザーのコンソールや普通の script タグでは、TS は動きません。型を取り除いて、貼り付けて、実行しましょう。
+
+### TypeScript を学ぶ
+
+サンプルを読み込んで、左右を比べてみましょう。インターフェイスと型注釈は完全に消えます。列挙型には、ただの型ではないため警告が付きます。
+
+### 型の多いコードを読む
+
+複雑なジェネリクスは、単純な処理を見えにくくします。型を取り除いて、関数が実際に何をしているかを読みましょう。
+
+## 仕組み
+
+1. <strong>TypeScript を貼り付ける</strong>：関数、モジュール、クラス、JSX/TSX を使えます。「サンプルを読み込む」を押すと、典型的なファイルが表示されます。
+2. <strong>JavaScript を読む</strong>：入力に合わせて、コードの横に表示されます。TypeScript を解析できないときは、問題のある行と列が示されます。
+3. <strong>警告を確かめる</strong>：列挙型と名前空間は取り除かれ、警告が付きます。`constructor(private x)` のようなコンストラクターの省略記法にも警告が付きます。普通の JS では、フィールドに値が代入されないためです。
+4. <strong>「出力を整える」（任意）</strong>：初めはオンです。型を取り除いたあとに残る空行を詰めます。オフにするには「詳細設定」を開きます。
+5. <strong>コピーするかダウンロードする</strong>：クリップボードにコピーするか、converted.js というファイルでダウンロードします。
+
+## 例
+
+<p><strong>入力：</strong> <bdi lang="en" dir="ltr" translate="no">{"`function add(a: number, b: number): number { return a + b; }`"}</bdi></p>
+
+<p><strong>出力：</strong> <bdi lang="en" dir="ltr" translate="no">{"`function add(a, b) { return a + b; }` — types removed."}</bdi></p>
+
+---
+
+<p><strong>入力：</strong> <bdi lang="en" dir="ltr" translate="no">{"TSX: `const Btn = (props: { label: string }) => <button>{props.label}</button>`"}</bdi></p>
+
+<p><strong>出力：</strong> <bdi lang="en" dir="ltr" translate="no">{"JSX: `const Btn = (props) => <button>{props.label}</button>` — types stripped, JSX preserved."}</bdi></p>
+
+---
+
+<p><strong>入力：</strong> <bdi lang="en" dir="ltr" translate="no">{"`import { type User, load } from './api';`"}</bdi></p>
+
+<p><strong>出力：</strong> <bdi lang="en" dir="ltr" translate="no">{"`import { load } from './api';` — the type goes, the function stays."}</bdi></p>
+
+## よくある質問
+
+<details>
+<summary><strong>ES5 などのターゲットを選べますか？</strong></summary>
+
+いいえ。型を取り除くだけで、JavaScript は書いたとおりに残します。async/await やオプショナルチェーンもそのままです。古いブラウザーに対応するには、結果を Babel、esbuild、`tsc` のどれかに通してください。
+
+</details>
+
+<details>
+<summary><strong>デコレーターは残りますか？</strong></summary>
+
+はい、そのまま残ります。ブラウザーはまだデコレーターを実行できないので、そのコードにはコンパイラーが必要です。
+
+</details>
+
+<details>
+<summary><strong>JSX はそのまま動きますか？</strong></summary>
+
+TSX は型が取り除かれて JSX になり、JSX そのものは残ります。JSX を React.createElement の呼び出しに変換するには、JSX に対応したバンドラー（Vite、Webpack）を使ってください。
+
+</details>
+
+<details>
+<summary><strong>型だけの import はどうなりますか？</strong></summary>
+
+取り除かれます。`import type \{ User \}` は消えます。型と値が混ざった import では、`type` の付いた名前だけが消えます。このキーワードなしで読み込んだ型は import の行に残るので、自分で消してください。
+
+</details>
+
+<details>
+<summary><strong>JS の動作は元とまったく同じですか？</strong></summary>
+
+型しか使っていないコードなら、同じです。型は実行時に何もしないからです。列挙型、名前空間、コンストラクターのパラメータープロパティは、TypeScript では実際のコードになります。警告を読んで、その部分を書き直してください。
+
+</details>
+
+<details>
+<summary><strong>`tsc` とはどう違いますか？</strong></summary>
+
+`tsc` は型を検査し、古いターゲット向けにコードを書き換えることもできます。このツールはどちらもせず、型を消すだけです。プロジェクトには `tsc`、esbuild、swc を、短いコードにはこのツールを使ってください。
+
+</details>
+
+## ヒント
+
+- 変換する前に、型の import を `import type` にしておきましょう。きれいに取り除かれます。
+- 列挙型は取り除かれるので、先に普通のオブジェクト（`const Role = \{ Admin: 'admin' \}`）に置き換えておきましょう。
+- JSX は残るので、結果を動かすには、Vite のような JSX に対応したバンドラーが必要です。
+- ライブラリでは、`.ts` のソースと、コンパイルした `.js` と `.d.ts` の宣言の両方を配布しましょう。
+- 実行時の型の検査に、TS は役立ちません。Zod や io-ts などを使いましょう。
+
+## 今すぐ試す
+
+<strong>[https://ztools.zaions.com/ja/typescript-to-js](https://ztools.zaions.com/ja/typescript-to-js)</strong>でTypeScript→JavaScript 変換を開いて使います。
+
+[ツールを開く ↗](https://ztools.zaions.com/ja/typescript-to-js)
+
+---
+
+<small>最終更新：2026-12-26 · 執筆：ZTools チーム · [このページを GitHub で編集](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/ja/docusaurus-plugin-content-docs/current/tools/conversion/typescript-to-js.mdx)</small>

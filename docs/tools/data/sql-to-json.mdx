@@ -1,25 +1,25 @@
 ---
 id: sql-to-json
-title: "SQL to JSON Converter — INSERT Statements and Result Sets"
-description: "Convert SQL INSERT statements or result sets to JSON arrays. Supports MySQL, Postgres, SQL Server, SQLite. Reads column names from CREATE TABLE as well."
+title: "SQL to JSON Converter — Turn Query Results into JSON"
+description: "Convert the result of a SQL query to JSON. Paste the table your MySQL, Postgres or SQLite client prints and get objects, columns or rows, ready to copy."
 sidebar_label: "SQL to JSON"
 keywords:
   - "sql to json"
-  - "sql insert to json"
+  - "sql query result to json"
   - "mysql to json"
   - "postgres to json"
   - "sql result to json"
   - "free sql json converter"
 last_update:
-  date: 2026-05-05
-  author: The ZTools team
+  date: 2026-12-27
+  author: "The ZTools team"
 ---
 
 import ToolCTA from '@site/src/components/ToolCTA';
 
 # SQL to JSON
 
-A SQL to JSON converter parses SQL INSERT statements or query result sets and emits a JSON array of objects with column names as keys, making it straightforward to migrate sample data, build test fixtures from a database snapshot, and feed SQL output into JSON-based tools without re-querying. The ZTools SQL to JSON Converter handles INSERT statements (single-row and multi-row), CREATE TABLE statements (to extract column names), pipe-delimited query result tables, and copy-pasted result sets from MySQL, Postgres, SQL Server, and SQLite — handling NULL, dates, numeric and string types, and quoted identifiers.
+A SQL to JSON converter takes the rows a query returned and turns them into JSON with the column names as keys, so you can build test fixtures, share a result, or feed it into JSON-based tools without writing a script. The ZTools SQL to JSON Converter reads the result table, not SQL statements: the boxed tables printed by the MySQL and Postgres command lines, tab-separated output, columns lined up with spaces, or simple comma-separated rows. It drops the border lines, detects the separator, and can turn numbers, true, false and NULL into real JSON values.
 
 <ToolCTA href="https://ztools.zaions.com/sql-to-json" toolName="SQL to JSON" kind="browser" />
 
@@ -27,15 +27,15 @@ A SQL to JSON converter parses SQL INSERT statements or query result sets and em
 
 ### Building a JSON test fixture from existing SQL data
 
-You have INSERT statements seeding a test DB. Convert to JSON, save as a fixture file, use in JS/TS tests without spinning up the DB.
+Run a SELECT on your test database, paste the printed rows here, and save the JSON as a fixture file. Your JS or TS tests can then use the data without starting the database.
 
 ### Migrating sample data into a NoSQL store
 
-Take a relational seed, convert to a JSON array, import into MongoDB or Firestore as documents. Quick prototyping without a heavy ETL pipeline.
+Query a few rows from the relational database, convert them to a JSON array, and import them into MongoDB or Firestore as documents. Enough for a prototype, with no pipeline to build.
 
 ### Sharing query results as structured data
 
-Copy result rows from your SQL client, paste as a delimited table, get a JSON array. Easy to attach to a Slack message or paste into a notebook.
+Copy result rows from your SQL client, paste them here, and get a JSON array. Easy to attach to a Slack message or paste into a notebook.
 
 ### Generating mock-API responses from SQL data
 
@@ -43,81 +43,86 @@ For frontend prototyping, take a few rows of SQL, convert to JSON, save as `mock
 
 ## How it works
 
-1. **Pick the input format** — INSERT statements, CREATE TABLE + INSERT, or pipe/tab-delimited result set.
-2. **Paste the SQL** — Multiple statements OK. Different dialects (MySQL, Postgres, SQL Server, SQLite) auto-detected from quoting and keywords.
-3. **Parser extracts columns and rows** — For INSERT: column list from `INSERT INTO table (col1, col2)` or implicit position. For results: header row provides column names.
-4. **Type inference per column** — Numeric columns become numbers, NULL becomes null, dates stay strings (ISO format if recognizable). Quoted strings stay strings.
-5. **Read the JSON output** — An array of objects, one per row. Pretty-printed (2-space indent) by default; toggle for minified.
+1. <strong>Run your query and copy the result</strong> — Copy the table that your SQL client prints, header row included. A last line such as "(2 rows)" can stay; it is skipped.
+2. <strong>Paste the table</strong> — Border lines like +----+ and ---+--- are skipped. The separator (pipe, tab, aligned spaces or comma) is detected; set it yourself under the settings if it guesses wrong.
+3. <strong>Columns and rows are read</strong> — The first row gives the column names. Switch "First row is the column header" off and the names are column_1, column_2 and so on. Rows of a different width are counted as ragged.
+4. <strong>Decide on types</strong> — Every value is a string to begin with. Turn on "Infer types" and numbers, true, false and NULL become real JSON values. IDs like 007, amounts like 1.50 and dates stay strings.
+5. <strong>Pick a shape and copy the JSON</strong> — Objects gives one object per row, Columns one array per column, Rows the column names plus arrays of values. Copy it or download data.json, indented with 2 spaces.
 
 ## Examples
 
-**Input:** INSERT INTO users (id, name) VALUES (1, 'Alice'), (2, 'Bob');
+<strong>Input:</strong>
 
-**Output:** [\{"id":1,"name":"Alice"\},\{"id":2,"name":"Bob"\}]
+<pre className="typedSample">{"id\tname\n007\tBob"}</pre>
 
----
-
-**Input:** | id | name | age |
-| 1 | Alice | 30 |
-
-**Output:** [\{"id":1,"name":"Alice","age":30\}]
+<strong>Output:</strong> [\{"id":"007","name":"Bob"\}]
 
 ---
 
-**Input:** INSERT INTO logs VALUES (1, NULL, '2026-05-05');
+<strong>Input:</strong>
 
-**Output:** [\{"col_1":1,"col_2":null,"col_3":"2026-05-05"\}]
+<pre className="typedSample">{"| id | name | age |\n| 1 | Alice | 30 |"}</pre>
+
+<strong>Output:</strong> [\{"id":1,"name":"Alice","age":30\}]
+
+---
+
+<strong>Input:</strong>
+
+<pre className="typedSample">{"1\tAlice\tNULL"}</pre>
+
+<strong>Output:</strong> [\{"column_1":1,"column_2":"Alice","column_3":null\}]
 
 ## Frequently asked questions
 
 <details>
-<summary>**Does it handle different SQL dialects?**</summary>
+<summary><strong>Which database clients does it work with?</strong></summary>
 
-Yes — the parser is dialect-tolerant. Backticks (MySQL), double-quotes (Postgres/SQLite), and brackets (SQL Server) for identifiers all work. Some advanced syntax (CTE, lateral joins, dialect-specific functions) is best simplified before pasting.
-
-</details>
-
-<details>
-<summary>**How does it handle NULL?**</summary>
-
-SQL NULL becomes JSON null. Empty strings stay as "". Be careful: some SQL dialects treat empty string and NULL identically; the converter keeps them distinct.
+Any client whose result you can copy as text. It reads the boxed tables of the mysql and psql command lines, mysql -B tab output, columns aligned with spaces, and grids copied from a desktop client, which usually arrive tab-separated.
 
 </details>
 
 <details>
-<summary>**What about DATE and TIMESTAMP columns?**</summary>
+<summary><strong>How does it handle NULL?</strong></summary>
+
+With "Infer types" on, the word NULL becomes JSON null. With it off, it stays the text "NULL". Empty cells stay "" unless you also turn on "Empty cells become null".
+
+</details>
+
+<details>
+<summary><strong>What about DATE and TIMESTAMP columns?</strong></summary>
 
 Dates are kept as strings in their source format. ISO 8601 format ("2026-05-05") is recommended for downstream tools. The converter doesn't reformat them.
 
 </details>
 
 <details>
-<summary>**Can it handle multi-row INSERT statements?**</summary>
+<summary><strong>Can it read INSERT or CREATE TABLE statements?</strong></summary>
 
-Yes — `INSERT INTO ... VALUES (...), (...), (...);` is parsed as multiple rows producing one JSON object per row.
+No. It reads the output of a query, not SQL code, and says so when you paste a statement. Run a SELECT on the table and paste the rows it prints.
 
 </details>
 
 <details>
-<summary>**Will it run any SQL or just parse it?**</summary>
+<summary><strong>Will it run my query?</strong></summary>
 
-It only parses. No database connection, no execution. The tool is for converting already-known data, not running queries.
+No. There is no database connection. You run the query in your own client and paste the result here to be converted in your browser.
 
 </details>
 
 ## Tips
 
-- For best results, include a CREATE TABLE statement above your INSERTs — column types help the converter infer JSON types correctly.
+- Turn on "Infer types" when the JSON goes into code; leave it off when every value should stay exactly as printed.
 - For NULL handling, prefer JSON null over the string "NULL" — semantically meaningful and easier to query.
-- After conversion, validate the JSON in a separate parser to catch any edge cases the converter missed.
-- For very large result sets, export to CSV from the SQL client first, then use the CSV-to-JSON tool — better suited for bulk data.
+- Check the row count under the heading against the count your SQL client reported, and look for a "ragged" badge.
+- If values contain commas or quotes, export a proper CSV from the SQL client and use the CSV Parser, which understands quoted fields.
 
 ## Try it now
 
-Open SQL to JSON at **[https://ztools.zaions.com/sql-to-json](https://ztools.zaions.com/sql-to-json)** to use the tool.
+Open SQL to JSON at <strong>[https://ztools.zaions.com/sql-to-json](https://ztools.zaions.com/sql-to-json)</strong> to use the tool.
 
 [Open the tool ↗](https://ztools.zaions.com/sql-to-json)
 
 ---
 
-*Last updated: 2026-05-05 · Author: The ZTools team · [Edit this page on GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/docs/tools/data/sql-to-json.mdx)*
+<small>Last updated: 2026-12-27 · Author: The ZTools team · [Edit this page on GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/docs/tools/data/sql-to-json.mdx)</small>

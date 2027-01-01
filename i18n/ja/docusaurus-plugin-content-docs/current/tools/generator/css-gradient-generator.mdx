@@ -1,0 +1,128 @@
+---
+id: css-gradient-generator
+title: "CSS グラデーション生成 — 線形、放射状、円錐状をその場で"
+description: "線形、放射状、円錐状の CSS グラデーションを、目で見ながら作れます。色の分岐点は最大 12、角度は自由、繰り返しモードと 8 つのプリセット付き。プレビューどおりの CSS をコピーできます。"
+sidebar_label: "CSS グラデーション生成"
+keywords:
+  - "css gradient generator"
+  - "linear gradient css"
+  - "radial gradient css"
+  - "conic gradient css"
+  - "css gradient builder"
+  - "gradient maker"
+  - "free gradient tool"
+last_update:
+  date: 2026-12-27
+  author: "ZTools チーム"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# CSS グラデーション生成
+
+CSS グラデーション生成は、`linear-gradient`、`radial-gradient`、`conic-gradient` の CSS を、プレビューを見ながら組み立て、そのまま使える形でコピーするためのツールです。ZTools の CSS グラデーション生成では、位置を決められる色の分岐点を 2〜12 個、線形と円錐状には角度を、放射状には形と位置を設定できます。8 つのプリセット（夕焼け、海、森、オーロラなど）と「ランダムにする」ボタンが、最初の手がかりになります。
+
+<ToolCTA href="https://ztools.zaions.com/css-gradient-generator" toolName="CSS グラデーション生成" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"線形、放射状、円錐状のグラデーションは、何が違いますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"線形は、選んだ角度でまっすぐ色が変わります。放射状は、中心から外へ同心円状に広がります。円錐状は、円グラフのように中心のまわりを回るので、スピナーや色相環に向いています。\"}},{\"@type\":\"Question\",\"name\":\"似た 2 色の間を、なめらかなグラデーションにするには？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"自然に補間される色空間を使います。今の CSS では linear-gradient(in oklch, ...) が使え、sRGB で反対色をつないだときに中間が灰色になるのを避けられます。このツールは普通の形で書くので、コピーした後に in oklch を手で加えてください。\"}},{\"@type\":\"Question\",\"name\":\"グラデーションがなめらかにならず、縞が見えるのはなぜですか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"近い 2 色の間を長くつなぐと、段階が足りなくなります。各チャンネルは 256 段階しかないので、広い面では境目が見えます。もっと離れた色を使う、面を小さくする、薄いノイズの画像を重ねる、のどれかで改善します。\"}},{\"@type\":\"Question\",\"name\":\"CSS グラデーションを動かせますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"直接は動かせません。あるグラデーションから別のものへの transition は、一瞬で切り替わります。@property で独自プロパティ（角度や色）を登録して動かす、大きめのグラデーションの background-position を動かす、2 枚目の層を opacity で浮かび上がらせる、といった方法があります。\"}},{\"@type\":\"Question\",\"name\":\"円錐状のグラデーションは、すべてのブラウザーで使えますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"自動更新されるブラウザーなら、2021 年以降はすべて使えます。それより古いもののために、前の行に単色の background-color を書いておきましょう。\"}},{\"@type\":\"Question\",\"name\":\"すりガラスのようなパネルの後ろにグラデーションを置くには？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"分岐点に #ffffff80 のような半透明の色を使い、同じ要素に自分で backdrop-filter: blur(20px) を加えてください。このツールが作るのは色の層だけです。\"}}]}"}</script>
+</head>
+
+## 使いどころ
+
+### ヒーローセクションの背景をデザインする
+
+ブランドカラーを 2、3 色入れ、角度のスライダーを動かして、プレビューの変化を見ます。生成された `background: linear-gradient(135deg, #...)` を CSS にコピーすれば完成です。画像の書き出しは要りません。
+
+### ブランドカラーのボタンや CTA を作る
+
+メインの色とアクセントの色を組み合わせたグラデーションを、ボタンの背景にします。色の分岐点ごとに、カラーピッカーと、ブラウザーが知っている CSS の色（HEX、`rgb()`、`hsl()`、`oklch()`、色の名前）を受け付ける入力欄があるので、デザイントークンの値をそのまま貼り付けられます。
+
+### ブランドの配色を試す
+
+ブランドカラーが互いにどう溶け合うかを、グラデーションの角度を変えて試します。同じ 2 色でも、線形の 90°、135°、180° では印象がまったく違います。
+
+### 飾りの区切りや背景を作る
+
+円錐状のグラデーションは、中心のまわりを一周するように色が変わるので、読み込み中のスピナー、進捗のリング、アバターの枠に向いています。放射状のグラデーションを `at top right` に置くと、その角から柔らかい光が差しているように見えます。
+
+## 仕組み
+
+1. <strong>グラデーションの種類を選ぶ</strong>：線形（まっすぐ色が変わる）、放射状（1 点から同心円状に広がる）、円錐状（円グラフのように 1 点のまわりを回る）。
+2. <strong>色の分岐点を追加して配置する</strong>：「色を追加」を押すと、最大 12 個まで増やせます。色はカラーピッカーか入力で、位置はパーセントで決めます。分岐点は必ず 2 つ残ります。
+3. <strong>角度、形、位置を調整する</strong>：線形：角度のスライダー（0〜360°）。放射状：円かだ円と、`top right` など 9 つの位置。円錐状：開始角度と位置。形、位置、繰り返しのスイッチは「詳細設定」にあります。
+4. <strong>その場でプレビューする</strong>：大きなプレビューが、変更のたびに更新されます。後ろの市松模様で、色が透明な部分がわかります。
+5. <strong>CSS をコピーする</strong>：ベンダー接頭辞のない `background:` の 1 行が得られます。「詳細設定」で、代わりに `background-image` を書くことも、セレクターで囲むこともできます。`gradient.css` としてダウンロードもできます。
+
+## 例
+
+<p><strong>入力：</strong> <bdi lang="en" dir="ltr" translate="no">{"2 stops: #ff7e5f at 0% → #feb47b at 100%, angle 135°"}</bdi></p>
+
+<p><strong>出力：</strong> <bdi lang="en" dir="ltr" translate="no">{"background: linear-gradient(135deg, #ff7e5f 0%, #feb47b 100%);"}</bdi></p>
+
+---
+
+<p><strong>入力：</strong> <bdi lang="en" dir="ltr" translate="no">{"Radial gradient: ellipse at top, #4facfe → #00f2fe"}</bdi></p>
+
+<p><strong>出力：</strong> <bdi lang="en" dir="ltr" translate="no">{"background: radial-gradient(ellipse at top, #4facfe 0%, #00f2fe 100%);"}</bdi></p>
+
+## よくある質問
+
+<details>
+<summary><strong>線形、放射状、円錐状のグラデーションは、何が違いますか？</strong></summary>
+
+線形は、選んだ角度でまっすぐ色が変わります。放射状は、中心から外へ同心円状に広がります。円錐状は、円グラフのように中心のまわりを回るので、スピナーや色相環に向いています。
+
+</details>
+
+<details>
+<summary><strong>似た 2 色の間を、なめらかなグラデーションにするには？</strong></summary>
+
+自然に補間される色空間を使います。今の CSS では `linear-gradient(in oklch, ...)` が使え、sRGB で反対色をつないだときに中間が灰色になるのを避けられます。このツールは普通の形で書くので、コピーした後に `in oklch` を手で加えてください。
+
+</details>
+
+<details>
+<summary><strong>グラデーションがなめらかにならず、縞が見えるのはなぜですか？</strong></summary>
+
+近い 2 色の間を長くつなぐと、段階が足りなくなります。各チャンネルは 256 段階しかないので、広い面では境目が見えます。もっと離れた色を使う、面を小さくする、薄いノイズの画像を重ねる、のどれかで改善します。
+
+</details>
+
+<details>
+<summary><strong>CSS グラデーションを動かせますか？</strong></summary>
+
+直接は動かせません。あるグラデーションから別のものへの transition は、一瞬で切り替わります。`@property` で独自プロパティ（角度や色）を登録して動かす、大きめのグラデーションの `background-position` を動かす、2 枚目の層を `opacity` で浮かび上がらせる、といった方法があります。
+
+</details>
+
+<details>
+<summary><strong>円錐状のグラデーションは、すべてのブラウザーで使えますか？</strong></summary>
+
+自動更新されるブラウザーなら、2021 年以降はすべて使えます。それより古いもののために、前の行に単色の `background-color` を書いておきましょう。
+
+</details>
+
+<details>
+<summary><strong>すりガラスのようなパネルの後ろにグラデーションを置くには？</strong></summary>
+
+分岐点に `#ffffff80` のような半透明の色を使い、同じ要素に自分で `backdrop-filter: blur(20px)` を加えてください。このツールが作るのは色の層だけです。
+
+</details>
+
+## ヒント
+
+- ブランドの統一感を保つため、グラデーションの色は目分量で決めず、デザイントークンの配色から選びましょう。
+- 色相の大きく違う色をつなぐときは、コピーした CSS の角度の後に `in oklch` を加えましょう（最新のブラウザー向け）。
+- グラデーションは背景と飾りだけに使いましょう。読みやすさのため、文字には使わないでください。
+- 性能の低い画面でも試しましょう。安価なモニターや古いスマートフォンでは、縞が見えることがあります。
+
+## 今すぐ試す
+
+<strong>[https://ztools.zaions.com/ja/css-gradient-generator](https://ztools.zaions.com/ja/css-gradient-generator)</strong>でCSS グラデーション生成を開いて使います。
+
+[ツールを開く ↗](https://ztools.zaions.com/ja/css-gradient-generator)
+
+---
+
+<small>最終更新：2026-12-27 · 執筆：ZTools チーム · [このページを GitHub で編集](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/ja/docusaurus-plugin-content-docs/current/tools/generator/css-gradient-generator.mdx)</small>

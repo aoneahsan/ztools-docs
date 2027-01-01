@@ -1,0 +1,127 @@
+---
+id: json-path-finder
+title: "Explorateur de chemins JSON : requêtes JSONPath sur du JSON"
+description: "Tapez une expression JSONPath et voyez chaque valeur trouvée dans votre JSON. Jokers, tranches, recherche récursive et chemin exact de chaque correspondance."
+sidebar_label: "Explorateur de chemins JSON"
+keywords:
+  - "json path finder"
+  - "jsonpath tester"
+  - "jsonpath expression"
+  - "jsonpath query"
+  - "json path online"
+  - "free json path tool"
+  - "jsonpath wildcard"
+last_update:
+  date: 2026-12-26
+  author: "L’équipe ZTools"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# Explorateur de chemins JSON
+
+Un explorateur de chemins JSON extrait des valeurs d’un document JSON avec une expression de chemin comme $.users[0].name, au lieu de vous laisser faire défiler, compter les index et suivre des clés imbriquées. Dans l’Explorateur de chemins JSON de ZTools, vous collez le JSON d’un côté, tapez un JSONPath au-dessus, et les valeurs trouvées apparaissent pendant la saisie. Il comprend les noms de propriété, la notation entre crochets, les index depuis l’un ou l’autre bout, les tranches, les jokers, les unions et la descente récursive. Activez « Afficher les chemins trouvés », et chaque valeur vient avec le chemin exact qui y mène.
+
+<ToolCTA href="https://ztools.zaions.com/json-path-finder" toolName="Explorateur de chemins JSON" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"Quelle est la différence entre JSONPath et JSON Pointer ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"JSONPath ($.foo.bar[0]) est un langage de requête avec jokers, tranches et récursion ; une seule expression peut donc trouver plusieurs valeurs. JSON Pointer (/foo/bar/0), défini par la RFC 6901, est une façon plus simple de nommer exactement un endroit ; JSON Patch l’utilise. Cet outil ne lit et n’écrit que du JSONPath.\"}},{\"@type\":\"Question\",\"name\":\"JSONPath peut-il exprimer des choses que JSON Pointer ne peut pas ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Oui. JSONPath a des jokers ($.users[*].name), la descente récursive ($..name) et des filtres ($.items[?(@.price > 10)]). Cet outil exécute les deux premiers, mais pas les filtres. JSON Pointer ne connaît que les chemins exacts.\"}},{\"@type\":\"Question\",\"name\":\"Comment traite-t-il les clés avec des points ou des caractères spéciaux ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Utilisez la notation entre crochets avec des guillemets : $['my.key’]. Les points, espaces et autres caractères entre les guillemets font partie du nom. L’outil écrit ainsi les chemins qu’il liste chaque fois qu’une clé le demande.\"}},{\"@type\":\"Question\",\"name\":\"Gère-t-il les tableaux imbriqués ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Oui, le chemin comprend chaque index. $.matrix[0][2] pour l’élément de la ligne 0, colonne 2 d’un tableau à deux dimensions.\"}},{\"@type\":\"Question\",\"name\":\"Que se passe-t-il avec des valeurs manquantes ou null ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Une clé qui existe avec la valeur null est une correspondance et affiche null. Une clé absente du document ne donne aucune correspondance, et la page suggère un chemin récursif comme $..key au cas où elle se trouverait à un autre niveau.\"}}]}"}</script>
+</head>
+
+## Cas d’utilisation
+
+### Essayer une requête JSONPath avant de la mettre dans le code
+
+Il vous faut user.profile.email dans une réponse d’API très imbriquée ? Tapez le chemin sur une vraie réponse et voyez aussitôt s’il renvoie la valeur, avant de le coller dans votre script.
+
+### Trouver tous les endroits où une clé apparaît
+
+Tapez $..error sur un long journal JSON. Vous obtenez toutes les valeurs rangées sous cette clé, à toute profondeur, et, avec « Afficher les chemins trouvés », l’endroit où se trouve chacune.
+
+### Extraire un seul champ d’une liste
+
+$.customers[*].name change un tableau d’objets en simple tableau JSON de noms. Copiez-le ou téléchargez-le en fichier JSON pour l’étape suivante.
+
+### Documenter des réponses d’API imbriquées
+
+Documentez une réponse d’API en listant le chemin de chaque valeur utile. Interrogez une branche, utilisez « Copier les chemins » et collez la liste dans la documentation.
+
+## Comment ça marche
+
+1. <strong>Collez votre JSON</strong> : Le JSON est d’abord vérifié ; un JSON mal formé donne un message d’erreur au lieu de résultats. « Charger un exemple » place un petit document de librairie et un chemin.
+2. <strong>Tapez un chemin</strong> : Commencez par $ pour le document entier, puis ajoutez des noms et des index : $.store.books[0].title. Le $ est facultatif, et un chemin vide renvoie tout.
+3. <strong>Ou partez d’un exemple rapide</strong> : Onze chemins d’exemple se trouvent sous le champ de requête, d’une valeur seule à une tranche, un dernier élément et une recherche récursive. Cliquez sur l’un d’eux pour le lancer, puis adaptez-le à vos données.
+4. <strong>Lisez les correspondances</strong> : Une seule correspondance s’affiche comme la valeur elle-même, plusieurs comme un tableau JSON, avec leur nombre au-dessus. Si rien ne correspond, la page le dit.
+5. <strong>Affichez les chemins, puis copiez</strong> : « Afficher les chemins trouvés » liste chaque correspondance avec son chemin exact. Choisissez 2 espaces, 4 espaces ou minifié, puis copiez le résultat, copiez seulement les chemins ou téléchargez le JSON.
+
+## Exemples
+
+<p><strong>Saisie :</strong> <bdi lang="en" dir="ltr" translate="no">{"$.users[0].name on {\"users\":[{\"name\":\"Alice\"},{\"name\":\"Bob\"}]}"}</bdi></p>
+
+<p><strong>Résultat :</strong> <bdi lang="en" dir="ltr" translate="no">{"\"Alice\""}</bdi></p>
+
+---
+
+<p><strong>Saisie :</strong> <bdi lang="en" dir="ltr" translate="no">{"$..name on the same document, with \"Show matched paths\" on"}</bdi></p>
+
+<p><strong>Résultat :</strong> <bdi lang="en" dir="ltr" translate="no">{"[{\"path\":\"$.users[0].name\",\"value\":\"Alice\"},{\"path\":\"$.users[1].name\",\"value\":\"Bob\"}]"}</bdi></p>
+
+---
+
+<p><strong>Saisie :</strong> <bdi lang="en" dir="ltr" translate="no">{"$.scores[-2:] on {\"scores\":[7,9,4,8]}"}</bdi></p>
+
+<p><strong>Résultat :</strong> <bdi lang="en" dir="ltr" translate="no">{"[4,8], the last two items of the array."}</bdi></p>
+
+## Questions fréquentes
+
+<details>
+<summary><strong>Quelle est la différence entre JSONPath et JSON Pointer ?</strong></summary>
+
+JSONPath ($.foo.bar[0]) est un langage de requête avec jokers, tranches et récursion ; une seule expression peut donc trouver plusieurs valeurs. JSON Pointer (/foo/bar/0), défini par la RFC 6901, est une façon plus simple de nommer exactement un endroit ; JSON Patch l’utilise. Cet outil ne lit et n’écrit que du JSONPath.
+
+</details>
+
+<details>
+<summary><strong>JSONPath peut-il exprimer des choses que JSON Pointer ne peut pas ?</strong></summary>
+
+Oui. JSONPath a des jokers ($.users[*].name), la descente récursive ($..name) et des filtres ($.items[?(@.price &gt; 10)]). Cet outil exécute les deux premiers, mais pas les filtres. JSON Pointer ne connaît que les chemins exacts.
+
+</details>
+
+<details>
+<summary><strong>Comment traite-t-il les clés avec des points ou des caractères spéciaux ?</strong></summary>
+
+Utilisez la notation entre crochets avec des guillemets : $['my.key’]. Les points, espaces et autres caractères entre les guillemets font partie du nom. L’outil écrit ainsi les chemins qu’il liste chaque fois qu’une clé le demande.
+
+</details>
+
+<details>
+<summary><strong>Gère-t-il les tableaux imbriqués ?</strong></summary>
+
+Oui, le chemin comprend chaque index. $.matrix[0][2] pour l’élément de la ligne 0, colonne 2 d’un tableau à deux dimensions.
+
+</details>
+
+<details>
+<summary><strong>Que se passe-t-il avec des valeurs manquantes ou null ?</strong></summary>
+
+Une clé qui existe avec la valeur null est une correspondance et affiche null. Une clé absente du document ne donne aucune correspondance, et la page suggère un chemin récursif comme $..key au cas où elle se trouverait à un autre niveau.
+
+</details>
+
+## Astuces
+
+- jq a sa propre syntaxe de chemin : $.users[0].name en JSONPath s’écrit .users[0].name dans jq. Retirez le $ avant d’y coller un chemin simple.
+- Pour cliquer dans un document et copier le chemin de n’importe quelle ligne, utilisez la Visionneuse d’arbre JSON.
+- Devant une réponse d’API inconnue, commencez par $.* pour voir les valeurs du premier niveau, puis descendez d’un niveau à la fois.
+- Pour des tests qui contrôlent des réponses d’API, essayez ici le chemin de chaque valeur plutôt que de le deviner dans le fichier de test.
+
+## Essayer maintenant
+
+Ouvrez Explorateur de chemins JSON sur <strong>[https://ztools.zaions.com/fr/json-path-finder](https://ztools.zaions.com/fr/json-path-finder)</strong> pour utiliser l’outil.
+
+[Ouvrir l’outil ↗](https://ztools.zaions.com/fr/json-path-finder)
+
+---
+
+<small>Dernière mise à jour : 2026-12-26 · Auteur : L’équipe ZTools · [Modifier cette page sur GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/fr/docusaurus-plugin-content-docs/current/tools/data/json-path-finder.mdx)</small>

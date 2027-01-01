@@ -1,0 +1,135 @@
+---
+id: hex-to-utf8
+title: "十六进制转 UTF-8 转换器：把字节解码为可读文本"
+description: "把一串十六进制字节转换回 UTF-8 文本。分隔符和前缀都没关系。在宽松模式下，损坏的字节会变成标记，而不是报错。"
+sidebar_label: "十六进制转 UTF-8 转换器"
+keywords:
+  - "hex to utf-8"
+  - "hex to text"
+  - "decode hex utf8"
+  - "unicode hex decoder"
+  - "free hex decoder"
+  - "byte stream to text"
+  - "utf8 hex round-trip"
+last_update:
+  date: 2026-12-26
+  author: "ZTools 团队"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# 十六进制转 UTF-8 转换器
+
+十六进制转 UTF-8 转换器读取一串十六进制字节值，按 UTF-8 解码为文本，正好是 UTF-8 转十六进制的逆过程。你从十六进制编辑器、抓包、日志或堆栈跟踪中复制了字节值，想看原来的字符串，就用它。ZTools 十六进制转 UTF-8 工具对输入格式很宽容，空格、逗号、0x 前缀和换行都可以。遇到不是有效 UTF-8 的字节，默认放上 U+FFFD（替换字符），你仍能看到可读的部分。也可以设为严格，改为报错。
+
+<ToolCTA href="https://ztools.zaions.com/hex-to-utf8" toolName="十六进制转 UTF-8 转换器" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"我的十六进制解码出来是乱码\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"这些字节可能不是 UTF-8。旧的 Windows 文件常用 Windows-1252，其中 é 是单个字节 e9。这个工具只解码 UTF-8，请使用支持那种编码的转换器。\"}},{\"@type\":\"Question\",\"name\":\"输出中的“U+FFFD”是什么意思？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"这是 Unicode 替换字符，解码器把它放在字节不是有效 UTF-8 的地方。看它两侧的文本，就大致知道该检查十六进制的哪一段。\"}},{\"@type\":\"Question\",\"name\":\"能解码大小写混用的十六进制吗？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"能，大写、小写、混用都可以。\"}},{\"@type\":\"Question\",\"name\":\"输入带有 0x 前缀怎么办？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"会自动去掉。0x48 0x65 0x6c 能正确解码。\"}},{\"@type\":\"Question\",\"name\":\"为什么解码后的长度与字节数不同？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"UTF-8 用多个字节编码某些字符。6 个字节可能是 2 个汉字（各 3 个字节），也可能是 6 个普通英文字母。\"}},{\"@type\":\"Question\",\"name\":\"对二进制数据有用吗？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"只有其中含有 UTF-8 文本时才有用。纯二进制（图片、可执行文件）解码出来是乱码，非文本数据请用十六进制查看器。\"}}]}"}</script>
+</head>
+
+## 适用场景
+
+### 读取日志中的十六进制
+
+日志有时会输出一段十六进制（“48 65 6c 6c 6f”）。解码为“Hello”，确认系统实际看到了什么。
+
+### 用十六进制编辑器查看
+
+在十六进制编辑器中打开二进制文件，复制一段像字符串的内容，解码看看写的是什么。
+
+### 分析网络数据包
+
+Wireshark 显示载荷的字节。解码后，看看是 JSON、SOAP 信封还是可读的文本。
+
+### 往返验证
+
+文本 → 十六进制 → 文本，往返一趟应该毫无损失。不一致就说明编码有错误。
+
+## 工作原理
+
+1. <strong>粘贴十六进制</strong>：空格分隔、不分隔、带 0x 前缀、逗号分隔或每行一个都行。空格、0x 和 \\x 前缀，以及 , ; : | . _ - 这些符号都会忽略。
+2. <strong>按提示修正</strong>：每个字节需要两位数字。位数为奇数，或出现 A 到 F 以外的字母，都会有提示说明哪里不对。
+3. <strong>解码 UTF-8</strong>：文本边输入边显示。不是有效 UTF-8 的字节会变成 �，除非打开“严格 UTF-8”，那样会显示错误。
+4. <strong>更改标记</strong>：在“高级设置”中，可以把 � 换成最多 8 个字符的任意文本，或留空，直接去掉损坏的字节。
+5. <strong>复制或下载</strong>：复制文本，或下载为 .txt 文件。
+
+## 示例
+
+<p><strong>输入：</strong> <bdi lang="en" dir="ltr" translate="no">{"48 65 6c 6c 6f"}</bdi></p>
+
+<p><strong>输出：</strong> <bdi lang="en" dir="ltr" translate="no">{"Hello"}</bdi></p>
+
+---
+
+<p><strong>输入：</strong> <bdi lang="en" dir="ltr" translate="no">{"e2 82 ac"}</bdi></p>
+
+<p><strong>输出：</strong> <bdi lang="en" dir="ltr" translate="no">{"€"}</bdi></p>
+
+---
+
+<p><strong>输入：</strong> <bdi lang="en" dir="ltr" translate="no">{"f0 9f 9a 80"}</bdi></p>
+
+<p><strong>输出：</strong> <bdi lang="en" dir="ltr" translate="no">{"🚀"}</bdi></p>
+
+## 常见问题
+
+<details>
+<summary><strong>我的十六进制解码出来是乱码</strong></summary>
+
+这些字节可能不是 UTF-8。旧的 Windows 文件常用 Windows-1252，其中 é 是单个字节 e9。这个工具只解码 UTF-8，请使用支持那种编码的转换器。
+
+</details>
+
+<details>
+<summary><strong>输出中的“U+FFFD”是什么意思？</strong></summary>
+
+这是 Unicode 替换字符，解码器把它放在字节不是有效 UTF-8 的地方。看它两侧的文本，就大致知道该检查十六进制的哪一段。
+
+</details>
+
+<details>
+<summary><strong>能解码大小写混用的十六进制吗？</strong></summary>
+
+能，大写、小写、混用都可以。
+
+</details>
+
+<details>
+<summary><strong>输入带有 0x 前缀怎么办？</strong></summary>
+
+会自动去掉。`0x48 0x65 0x6c` 能正确解码。
+
+</details>
+
+<details>
+<summary><strong>为什么解码后的长度与字节数不同？</strong></summary>
+
+UTF-8 用多个字节编码某些字符。6 个字节可能是 2 个汉字（各 3 个字节），也可能是 6 个普通英文字母。
+
+</details>
+
+<details>
+<summary><strong>对二进制数据有用吗？</strong></summary>
+
+只有其中含有 UTF-8 文本时才有用。纯二进制（图片、可执行文件）解码出来是乱码，非文本数据请用十六进制查看器。
+
+</details>
+
+## 技巧
+
+- 文本看起来是乱码时，来源可能是 Windows-1252、Latin-1 或 UTF-16。每个字母后都有 00，说明是 UTF-16。
+- 做往返检查时，先在“UTF-8 转十六进制转换器”中编码，再把结果粘贴到这里比较。
+- 文本中间出现一个奇怪的字节时，� 会标出从哪里断开。
+- 只想知道一组字节是否干净时，打开“严格 UTF-8”。
+- 开头的字节顺序标记（ef bb bf）会从文本中去掉，所以看起来少了三个字节也不奇怪。
+
+## 立即试用
+
+前往 <strong>[https://ztools.zaions.com/zh-Hans/hex-to-utf8](https://ztools.zaions.com/zh-Hans/hex-to-utf8)</strong> 打开并使用“十六进制转 UTF-8 转换器”。
+
+[打开工具 ↗](https://ztools.zaions.com/zh-Hans/hex-to-utf8)
+
+---
+
+<small>最近更新：2026-12-26 · 作者：ZTools 团队 · [在 GitHub 上编辑此页](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/zh-Hans/docusaurus-plugin-content-docs/current/tools/encoding/hex-to-utf8.mdx)</small>

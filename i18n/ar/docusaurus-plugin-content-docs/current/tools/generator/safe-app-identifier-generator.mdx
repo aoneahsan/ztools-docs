@@ -1,0 +1,117 @@
+---
+id: safe-app-identifier-generator
+title: "منشئ معرّفات التطبيقات الآمنة: بصيغة DNS المعكوسة مجانًا"
+description: "حوّل اسم تطبيق ونطاقًا إلى اسم حزمة Android ومعرّف حزمة iOS صالحين، مثل com.acmecorp.mycoolapp. ويفحص قواعد الصيغة في النظامين."
+sidebar_label: "منشئ معرّفات التطبيقات الآمنة"
+keywords:
+  - "app identifier generator"
+  - "bundle id generator"
+  - "android package name generator"
+  - "reverse dns app id"
+  - "capacitor app id"
+last_update:
+  date: 2026-12-27
+  author: "فريق ZTools"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# منشئ معرّفات التطبيقات الآمنة
+
+معرّفات التطبيقات، وتسمى أيضًا أسماء الحزم، نصوص بأسلوب DNS المعكوس تميّز كل تطبيق عن غيره، مثل `com.company.appname`. يستخدم Android وiOS هذه الصيغة بقواعد مختلفة. ففي Android يجب أن يبدأ كل جزء بحرف، ولا تُسمح الشرطات ولا كلمات Java مثل `class`. وفي iOS تُقبل الشرطات ولا تُقبل الشرطات السفلية. يأخذ منشئ معرّفات التطبيقات الآمنة من ZTools اسم تطبيقك ونطاقًا، ويكتب معرّفًا لكل نظام، ويفحص الاثنين بهذه القواعد. وهو يفحص الصيغة فقط، لا هل الاسم محجوز.
+
+<ToolCTA href="https://ztools.zaions.com/safe-app-identifier-generator" toolName="منشئ معرّفات التطبيقات الآمنة" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"هل أستطيع تغيير المعرّف بعد النشر؟\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"لا. متى صدر التطبيق بالمعرّف com.x.y جعله أي معرّف آخر تطبيقًا مختلفًا: لا يصل إلى المستخدمين الحاليين تحديثًا، وتبدأ تقييماته وتثبيتاته من الصفر.\"}},{\"@type\":\"Question\",\"name\":\"ماذا عن الشرطات؟\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"لا يسمح بها Android في اسم الحزمة، ويسمح بها iOS. لذلك تحذفها الأداة من اسم Android وتستخدمها بين الكلمات في معرّف iOS.\"}},{\"@type\":\"Question\",\"name\":\"كيف أحجز اسمًا؟\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"في Google Play يحتفظ بالاسم أول تطبيق يُرفع به. ولدى Apple تسجّل معرّف الحزمة في حساب المطوّر. وابدأ من نطاق تملكه، فلا يكون لأحد غيرك سبب لاختيار المعرّف نفسه.\"}},{\"@type\":\"Question\",\"name\":\"ماذا عن الخصوصية؟\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"كل شيء في المتصفح.\"}}]}"}</script>
+</head>
+
+## حالات الاستخدام
+
+### اختيار معرّف لمشروع جديد
+
+تحتاج مشاريع Capacitor وFlutter وReact Native كلها إلى معرّف تطبيق. اكتب اسم التطبيق ونطاقك، وانسخ معرّفًا بالشكل الصحيح من البداية.
+
+### إصلاح اسم فيه أحرف صعبة
+
+يصبح "Café Finder" هكذا: `cafefinder`، ويصبح "2048 Game" في Android هكذا: `a2048game`، لأن الجزء لا يبدأ برقم هناك.
+
+### تثبيت المعرّف قبل الإطلاق
+
+بعد نشر التطبيق لا يمكنك تغيير معرّفه، فالمعرّف الجديد تطبيق جديد. وتعطيك قائمة البدائل بضعة أشكال أخرى لتقارن بينها أولًا.
+
+### توحيد Android وiOS
+
+يأتي المعرّفان من الاسم والنطاق نفسيهما، جنبًا إلى جنب، فلا ينتهي التطبيقان بمعرّفين لا علاقة بينهما.
+
+## طريقة العمل
+
+1. <strong>اكتب اسم التطبيق والنطاق</strong> — أي اسم تطبيق يصلح، ونطاق تملكه مثل acmecorp.com. وتستطيع لصق عنوان ويب كامل، فيُزال منه ‎https://‎ وwww والمسار.
+2. <strong>اقرأ المعرّفين</strong> — يُعكس النطاق (يصبح acmecorp.com هكذا: com.acmecorp) ويُضاف اسم التطبيق بأحرف صغيرة. وتُعلَّم كل نتيجة بأنها صالحة أو غير صالحة مع السبب.
+3. <strong>عدّل الشكل</strong> — تستطيع الإعدادات المتقدمة وضع شرطات سفلية بين الكلمات في Android، أو إضافة "app" في النهاية، أو عرض نظام واحد فقط.
+4. <strong>انسخ أو نزّل</strong> — انسخ أيًا من المعرّفين، أو اضغط بديلًا لنسخه، أو نزّل الاثنين باسم app-identifiers.txt.
+
+## أمثلة
+
+<p><strong>الإدخال:</strong> <bdi lang="en" dir="ltr" translate="no">{"app \"My Cool App\", domain \"acmecorp.com\""}</bdi></p>
+
+<p><strong>الناتج:</strong> <bdi lang="en" dir="ltr" translate="no">{"Android: com.acmecorp.mycoolapp. iOS: com.acmecorp.my-cool-app."}</bdi></p>
+
+---
+
+<p><strong>الإدخال:</strong> <bdi lang="en" dir="ltr" translate="no">{"app \"Privacy Tool 2\", domain \"z-tools.io\""}</bdi></p>
+
+<p><strong>الناتج:</strong> <bdi lang="en" dir="ltr" translate="no">{"Android: io.ztools.privacytool2, with the hyphen dropped. iOS: io.z-tools.privacy-tool-2, with it kept."}</bdi></p>
+
+---
+
+<p><strong>الإدخال:</strong> <bdi lang="en" dir="ltr" translate="no">{"app \"Class\", domain \"acmecorp.com\""}</bdi></p>
+
+<p><strong>الناتج:</strong> <bdi lang="en" dir="ltr" translate="no">{"Android: com.acmecorp.class_app, because class is a Java reserved word. iOS: com.acmecorp.class."}</bdi></p>
+
+## الأسئلة الشائعة
+
+<details>
+<summary><strong>هل أستطيع تغيير المعرّف بعد النشر؟</strong></summary>
+
+لا. متى صدر التطبيق بالمعرّف com.x.y جعله أي معرّف آخر تطبيقًا مختلفًا: لا يصل إلى المستخدمين الحاليين تحديثًا، وتبدأ تقييماته وتثبيتاته من الصفر.
+
+</details>
+
+<details>
+<summary><strong>ماذا عن الشرطات؟</strong></summary>
+
+لا يسمح بها Android في اسم الحزمة، ويسمح بها iOS. لذلك تحذفها الأداة من اسم Android وتستخدمها بين الكلمات في معرّف iOS.
+
+</details>
+
+<details>
+<summary><strong>كيف أحجز اسمًا؟</strong></summary>
+
+في Google Play يحتفظ بالاسم أول تطبيق يُرفع به. ولدى Apple تسجّل معرّف الحزمة في حساب المطوّر. وابدأ من نطاق تملكه، فلا يكون لأحد غيرك سبب لاختيار المعرّف نفسه.
+
+</details>
+
+<details>
+<summary><strong>ماذا عن الخصوصية؟</strong></summary>
+
+كل شيء في المتصفح.
+
+</details>
+
+## نصائح
+
+- استخدم نطاقًا تملكه بادئة. فهذه أبسط طريقة لتجنب التعارض.
+- اجعله قصيرًا. ستكتبه في لوحات التحكم وملفات الإعداد والأوامر سنوات.
+- إذا تركت النطاق فارغًا وضعت الأداة com.example. وعندها يُعلَّم اسم Android بأنه غير صالح، لأن Google Play يرفضه، فأدخل نطاقك.
+- تحتاج إلى المعرّف نفسه في النظامين؟ استخدم صيغة Android بلا شرطات سفلية، فهي صالحة في iOS أيضًا.
+
+## جرّبها الآن
+
+افتح «منشئ معرّفات التطبيقات الآمنة» على <strong>[https://ztools.zaions.com/ar/safe-app-identifier-generator](https://ztools.zaions.com/ar/safe-app-identifier-generator)</strong> لاستخدام الأداة.
+
+[فتح الأداة ↗](https://ztools.zaions.com/ar/safe-app-identifier-generator)
+
+---
+
+<small>آخر تحديث: 2026-12-27 · الكاتب: فريق ZTools · [تعديل هذه الصفحة على GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/ar/docusaurus-plugin-content-docs/current/tools/generator/safe-app-identifier-generator.mdx)</small>

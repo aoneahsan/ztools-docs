@@ -1,7 +1,7 @@
 ---
 id: qr-code-scanner
 title: "QR Code Scanner — Decode QR Codes from Camera or Image"
-description: "Scan QR codes via webcam or upload image. Decode URL, text, Wi-Fi, vCard. Shows what a code holds before you open the link, and reads saved images too."
+description: "Scan QR codes with your camera, or from a saved, pasted or linked image. Reads links, text, Wi-Fi and contacts, and shows what a code holds before you open it."
 sidebar_label: "QR Code Scanner"
 keywords:
   - "qr code scanner"
@@ -12,15 +12,15 @@ keywords:
   - "qr code decoder"
   - "webcam qr scanner"
 last_update:
-  date: 2026-05-05
-  author: The ZTools team
+  date: 2026-12-26
+  author: "The ZTools team"
 ---
 
 import ToolCTA from '@site/src/components/ToolCTA';
 
 # QR Code Scanner
 
-A QR code scanner reads QR (Quick Response) codes — square 2D barcodes that encode URLs, plain text, Wi-Fi credentials, vCard contacts, payment instructions, and more — using either a live camera feed or an uploaded image, decoding the embedded data in milliseconds. The ZTools QR Code Scanner runs entirely in the browser using a WebAssembly QR decoder and getUserMedia for live camera access, supports both modes, identifies the data type (URL, text, Wi-Fi, vCard, etc.) and offers context-aware actions like "open URL" or "copy text".
+A QR code scanner reads QR (Quick Response) codes — square 2D barcodes that encode URLs, plain text, Wi-Fi credentials, vCard contacts, payment instructions, and more — using either a live camera feed or an uploaded image, decoding the embedded data in milliseconds. The ZTools QR Code Scanner runs entirely in the browser using the browser's own barcode detector where it has one and the ZXing library everywhere else. It reads from the camera, an uploaded or pasted image, or an image address, identifies the data type (link, text, Wi-Fi, contact, etc.) and offers a matching action such as "Open link" or "Copy text".
 
 <ToolCTA href="https://ztools.zaions.com/qr-code-scanner" toolName="QR Code Scanner" kind="browser" />
 
@@ -32,83 +32,83 @@ Posters, packaging, or print ads with QR codes. Scan; visit the URL on your phon
 
 ### Wi-Fi credential transfer
 
-Guest at a friend's house. Scan their Wi-Fi QR (generated from network name + password); device joins automatically. No verbal password sharing.
+Guest at a friend's house. Scan their Wi-Fi QR and the tool shows the network name, security type and password, ready to type into your device. It is handy on a laptop that cannot join from a code by itself.
 
 ### Contact card import
 
-Conference networking. Scan a vCard QR from a business card; phone offers to add the contact directly to address book.
+Conference networking. Scan a vCard QR from a business card, check the name, phone and email, and save the contact as a .vcf file your address book can import.
 
 ### Payment / Bitcoin address
 
-Scan a payment QR (Venmo, PayPal, crypto wallet) instead of typing a long address — eliminates typo risk on irreversible transactions.
+Scan a QR that holds a payment link or crypto address instead of typing a long string — eliminates typo risk on irreversible transactions. The tool shows the decoded text to copy; it does not make the payment.
 
 ## How it works
 
-1. **Pick mode** — Camera (live scan) or upload (still image). Camera mode requests webcam permission once.
-2. **Camera mode** — Point camera at the QR; the decoder samples frames continuously. As soon as a code is in focus and stable, it decodes — usually within 1-2 seconds.
-3. **Upload mode** — Drop or pick an image (JPG / PNG / WebP). Decoder scans the image once. Useful when the QR is on screen elsewhere or in a saved photo.
-4. **Identify data type** — Decoded payload classified: URL (http/https), text, Wi-Fi (WIFI:T:WPA;S:…;P:…), vCard (BEGIN:VCARD), email (mailto:), phone (tel:), geo location (geo:).
-5. **Take action** — For URLs: open. For text: copy. For Wi-Fi: copy SSID + password. For vCard: download as .vcf for import.
+1. <strong>Pick mode</strong> — Four tabs: Camera (live scan), Upload (a saved image), URL (the address of an image) or Paste (an image from the clipboard). The browser asks for camera access when you press "Start camera".
+2. <strong>Camera mode</strong> — Point the camera at the QR; the decoder samples frames continuously and usually reads a sharp, steady code within a second or two. Each scan is added to a history of the last 50, kept until you leave the page.
+3. <strong>Image modes</strong> — Drop, pick or paste an image of up to 10 MB (PNG, JPG, GIF, WebP, BMP), or give the address of one online. The tool looks for every code in the picture, which is useful when the QR is in a screenshot or a saved photo.
+4. <strong>Identify data type</strong> — The decoded text is sorted into types: link, text, Wi-Fi (WIFI:T:WPA;S:…;P:…;;), contact (BEGIN:VCARD), email (mailto:), phone (tel:), SMS, map location (geo:) or calendar event.
+5. <strong>Take action</strong> — Link: open it. Contact: save a .vcf file. Calendar event: save an .ics file. Email, phone, SMS and map locations open in the matching app or site. "Copy text" works for everything, Wi-Fi details included.
 
 ## Examples
 
-**Input:** QR encoding "https://ztools.zaions.com"
+<strong>Input:</strong> QR encoding "https://ztools.zaions.com"
 
-**Output:** Type: URL. Action: Open URL.
-
----
-
-**Input:** Wi-Fi QR encoding network "HomeNet" with WPA password
-
-**Output:** Type: Wi-Fi. Display: SSID + password (masked); copy to clipboard.
+<strong>Output:</strong> Type: URI. Action: Open link.
 
 ---
 
-**Input:** vCard QR for "John Smith / Acme / john@acme.com"
+<strong>Input:</strong> Wi-Fi QR encoding network "HomeNet" with WPA password
 
-**Output:** Type: Contact. Action: Download .vcf for address-book import.
+<strong>Output:</strong> Type: Wi-Fi network. Shows the SSID, security and password in full; copy the decoded text.
+
+---
+
+<strong>Input:</strong> vCard QR for "John Smith / Acme / john@acme.com"
+
+<strong>Output:</strong> Type: Contact (vCard). Action: save the .vcf for address-book import.
 
 ## Frequently asked questions
 
 <details>
-<summary>**What types of QR data does it decode?**</summary>
+<summary><strong>What types of QR data does it decode?</strong></summary>
 
-All standard payloads: plain text, URL, email, phone, SMS, Wi-Fi credentials, vCard contacts, geo coordinates, calendar events, Bitcoin / payment URIs. The decoder reads any standard QR; classification afterward.
-
-</details>
-
-<details>
-<summary>**Is the camera feed uploaded?**</summary>
-
-No — entirely client-side. Frames are processed by the decoder in browser memory; nothing transmitted to any server.
+Any standard QR code. The tool recognises links, email, phone, SMS, Wi-Fi credentials, vCard and MECARD contacts, map coordinates and calendar events; anything else, such as a Bitcoin address, is shown as plain text to copy.
 
 </details>
 
 <details>
-<summary>**Why does it sometimes fail to scan?**</summary>
+<summary><strong>Is the camera feed uploaded?</strong></summary>
+
+No — camera frames and images are decoded in browser memory and sent nowhere. In the URL tab your browser fetches the picture from the site that hosts it.
+
+</details>
+
+<details>
+<summary><strong>Why does it sometimes fail to scan?</strong></summary>
 
 Common causes: QR is too small / blurry / damaged; insufficient lighting; reflective surface; partial occlusion. Move closer, improve light, hold steady.
 
 </details>
 
 <details>
-<summary>**Can it scan barcodes (EAN / UPC)?**</summary>
+<summary><strong>Can it scan barcodes (EAN / UPC)?</strong></summary>
 
-No — this tool reads QR codes only. Linear barcodes (1D) require a different decoder. Use the barcode-scanner tool for those.
+Yes. Leave the camera filter on "All codes" or pick "1D barcodes", and it reads EAN, UPC, Code 128, Code 39, ITF and Codabar, plus Data Matrix, Aztec and PDF417. A product code comes with a link to look it up.
 
 </details>
 
 <details>
-<summary>**Are scanned QRs safe to open?**</summary>
+<summary><strong>Are scanned QRs safe to open?</strong></summary>
 
 Read the URL before opening. Malicious QRs can lead to phishing pages, malware downloads, or auto-payment scams. The tool decodes and shows the destination so you can verify.
 
 </details>
 
 <details>
-<summary>**Does it work on phones?**</summary>
+<summary><strong>Does it work on phones?</strong></summary>
 
-Yes — webcam permission grants rear-camera access on mobile browsers. Scanning works on iOS Safari, Chrome on Android, etc.
+Yes — on a phone it asks for the rear camera, and works in current mobile browsers such as Safari and Chrome. You can switch cameras, and turn on the torch where the phone supports it.
 
 </details>
 
@@ -117,15 +117,15 @@ Yes — webcam permission grants rear-camera access on mobile browsers. Scanning
 - Hold the camera 4-8 inches from the QR; closer or farther blurs the image.
 - Make sure the entire QR is in the frame — partial scans fail.
 - Even lighting matters more than bright lighting. Avoid direct flash that creates glare.
-- For damaged QRs, try cropping the image and uploading rather than live-camera scan; the decoder has more time to retry.
+- For damaged or light-on-dark QRs, take a photo, crop it to the code and upload it; "Advanced settings" there can also scan inverted colours.
 - Always preview the decoded URL before clicking — QRs are a phishing vector.
 
 ## Try it now
 
-Open QR Code Scanner at **[https://ztools.zaions.com/qr-code-scanner](https://ztools.zaions.com/qr-code-scanner)** to use the tool.
+Open QR Code Scanner at <strong>[https://ztools.zaions.com/qr-code-scanner](https://ztools.zaions.com/qr-code-scanner)</strong> to use the tool.
 
 [Open the tool ↗](https://ztools.zaions.com/qr-code-scanner)
 
 ---
 
-*Last updated: 2026-05-05 · Author: The ZTools team · [Edit this page on GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/docs/tools/media/qr-code-scanner.mdx)*
+<small>Last updated: 2026-12-26 · Author: The ZTools team · [Edit this page on GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/docs/tools/media/qr-code-scanner.mdx)</small>

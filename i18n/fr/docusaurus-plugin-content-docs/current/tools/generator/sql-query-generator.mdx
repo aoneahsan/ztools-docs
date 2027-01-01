@@ -1,0 +1,137 @@
+---
+id: sql-query-generator
+title: "Générateur de requêtes SQL : SELECT, INSERT, UPDATE, DELETE"
+description: "Remplissez un formulaire et obtenez un SELECT, INSERT, UPDATE ou DELETE. Limites et guillemets adaptés à MySQL, PostgreSQL, SQLite et SQL Server, dans votre navigateur."
+sidebar_label: "Générateur de requêtes SQL"
+keywords:
+  - "sql query generator"
+  - "sql builder online"
+  - "mysql postgres query generator"
+  - "select insert update generator"
+  - "sql template tool"
+last_update:
+  date: 2026-12-27
+  author: "L’équipe ZTools"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# Générateur de requêtes SQL
+
+Un générateur de requêtes SQL transforme quelques champs de formulaire en une instruction prête à lancer. Celui-ci écrit SELECT, INSERT, UPDATE et DELETE pour une seule table : donnez le nom de la table, les colonnes, les valeurs et les conditions, et le SQL se réécrit pendant la frappe. Il connaît cinq dialectes (MySQL, PostgreSQL, SQLite, SQL Server et SQL standard) et adapte deux choses de l’un à l’autre : la limite du nombre de lignes et la façon de mettre les noms entre guillemets. Les textes sont entourés de guillemets pour vous, apostrophes échappées. Pour des JOIN ou des sous-requêtes, partez du résultat et finissez à la main.
+
+<ToolCTA href="https://ztools.zaions.com/tools/sql-query-generator" toolName="Générateur de requêtes SQL" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"Exécute-t-il la requête ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Non, il l’écrit seulement. Pour la lancer, collez-la dans votre client de base de données (DBeaver, psql, MySQL Workbench).\"}},{\"@type\":\"Question\",\"name\":\"Faut-il mettre les noms de tables et de colonnes entre guillemets ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Activez ce réglage quand un nom est un mot réservé, comme order ou user, ou contient une espace. Dans PostgreSQL, un nom entre guillemets devient aussi sensible à la casse : \\\"Users\\\" et users sont deux tables différentes. Le réglage est désactivé au départ, et il ne touche jamais les colonnes d’un SELECT.\"}},{\"@type\":\"Question\",\"name\":\"Gère-t-il les JOIN ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Pas depuis le formulaire, qui travaille sur une seule table. Copiez le SELECT et ajoutez le JOIN à la main.\"}},{\"@type\":\"Question\",\"name\":\"Et la confidentialité ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Rien ne sort. La requête est composée dans votre navigateur, et les noms de tables et les valeurs ne sont pas envoyés.\"}},{\"@type\":\"Question\",\"name\":\"Le résultat protège-t-il de l’injection SQL ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Pas pour un usage dans une application. Les guillemets des valeurs sont échappés, mais WHERE et ORDER BY entrent tels que vous les tapez. Dans votre code, utilisez des requêtes préparées avec des paramètres, et laissez le pilote transmettre les valeurs.\"}},{\"@type\":\"Question\",\"name\":\"Peut-il écrire un upsert ou une procédure stockée ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Non. Il écrit SELECT, INSERT, UPDATE et DELETE. Pour un upsert, faites l’INSERT ici et ajoutez vous-même ON CONFLICT (PostgreSQL, SQLite) ou ON DUPLICATE KEY UPDATE (MySQL).\"}}]}"}</script>
+</head>
+
+## Cas d’utilisation
+
+### Écrire un INSERT sans compter les virgules
+
+Tapez les colonnes sur une ligne et les valeurs sur la suivante. L’outil met le texte entre guillemets, laisse les nombres tels quels et vous avertit quand les deux listes n’ont pas la même longueur.
+
+### Porter une requête vers une autre base
+
+Écrite pour PostgreSQL, attendue sur SQL Server ? Changez de dialecte : LIMIT 10 devient SELECT TOP (10), et les noms entre guillemets passent de "users" à [users].
+
+### Vérifier un UPDATE avant de le lancer
+
+Laissez WHERE vide sur un UPDATE ou un DELETE : un avertissement dit que toutes les lignes seront touchées. Mieux vaut le lire ici qu’après coup.
+
+### Enseigner SQL
+
+Changez de dialecte sous les yeux d’un élève : la même requête se transforme sur place. Quatre exemples, un par type de requête, sont à un clic.
+
+## Comment ça marche
+
+1. <strong>Choisissez le type de requête</strong> : SELECT, INSERT, UPDATE ou DELETE. Le formulaire ne montre que les champs utiles à ce type. Les boutons d’exemple le remplissent pour vous.
+2. <strong>Entrez la table, les colonnes et les valeurs</strong> : Séparez colonnes et valeurs par des virgules. Le texte reçoit des guillemets ; les nombres, NULL, TRUE, FALSE et les appels comme NOW() restent tels quels.
+3. <strong>Ajoutez des conditions</strong> : Écrivez WHERE comme il doit apparaître, par exemple age &gt; 18 AND status = 'active’. Pour un SELECT, ORDER BY et LIMIT sont sous « Paramètres avancés ». Tout cela entre dans la requête exactement comme vous l’avez tapé.
+4. <strong>Choisissez le dialecte</strong> : MySQL, PostgreSQL, SQLite, SQL Server ou SQL standard, sous « Paramètres avancés », à côté des réglages pour les identifiants entre guillemets et le point-virgule final. Copiez ensuite le SQL ou téléchargez-le en fichier .sql.
+
+## Exemples
+
+<p><strong>Saisie :</strong> <bdi lang="en" dir="ltr" translate="no">{"Table users, WHERE age > 18, ORDER BY name, LIMIT 10, quoted names (MySQL)"}</bdi></p>
+
+<p><strong>Résultat :</strong> <bdi lang="en" dir="ltr" translate="no">{"SELECT * FROM `users` WHERE age > 18 ORDER BY name LIMIT 10;"}</bdi></p>
+
+---
+
+<p><strong>Saisie :</strong> <bdi lang="en" dir="ltr" translate="no">{"The same query (SQL Server)"}</bdi></p>
+
+<p><strong>Résultat :</strong> <bdi lang="en" dir="ltr" translate="no">{"SELECT TOP (10) * FROM [users] WHERE age > 18 ORDER BY name;"}</bdi></p>
+
+---
+
+<p><strong>Saisie :</strong> <bdi lang="en" dir="ltr" translate="no">{"INSERT into users, columns name, email, values O'Brien, a@example.com, quoted names (PostgreSQL)"}</bdi></p>
+
+<p><strong>Résultat :</strong> <bdi lang="en" dir="ltr" translate="no">{"INSERT INTO \"users\" (\"name\", \"email\") VALUES ('O''Brien', 'a@example.com');"}</bdi></p>
+
+---
+
+<p><strong>Saisie :</strong> <bdi lang="en" dir="ltr" translate="no">{"UPDATE orders, columns status, updated_at, values shipped, NOW(), WHERE id = 123"}</bdi></p>
+
+<p><strong>Résultat :</strong> <bdi lang="en" dir="ltr" translate="no">{"UPDATE orders SET status = 'shipped', updated_at = NOW() WHERE id = 123;"}</bdi></p>
+
+## Questions fréquentes
+
+<details>
+<summary><strong>Exécute-t-il la requête ?</strong></summary>
+
+Non, il l’écrit seulement. Pour la lancer, collez-la dans votre client de base de données (DBeaver, psql, MySQL Workbench).
+
+</details>
+
+<details>
+<summary><strong>Faut-il mettre les noms de tables et de colonnes entre guillemets ?</strong></summary>
+
+Activez ce réglage quand un nom est un mot réservé, comme order ou user, ou contient une espace. Dans PostgreSQL, un nom entre guillemets devient aussi sensible à la casse : "Users" et users sont deux tables différentes. Le réglage est désactivé au départ, et il ne touche jamais les colonnes d’un SELECT.
+
+</details>
+
+<details>
+<summary><strong>Gère-t-il les JOIN ?</strong></summary>
+
+Pas depuis le formulaire, qui travaille sur une seule table. Copiez le SELECT et ajoutez le JOIN à la main.
+
+</details>
+
+<details>
+<summary><strong>Et la confidentialité ?</strong></summary>
+
+Rien ne sort. La requête est composée dans votre navigateur, et les noms de tables et les valeurs ne sont pas envoyés.
+
+</details>
+
+<details>
+<summary><strong>Le résultat protège-t-il de l’injection SQL ?</strong></summary>
+
+Pas pour un usage dans une application. Les guillemets des valeurs sont échappés, mais WHERE et ORDER BY entrent tels que vous les tapez. Dans votre code, utilisez des requêtes préparées avec des paramètres, et laissez le pilote transmettre les valeurs.
+
+</details>
+
+<details>
+<summary><strong>Peut-il écrire un upsert ou une procédure stockée ?</strong></summary>
+
+Non. Il écrit SELECT, INSERT, UPDATE et DELETE. Pour un upsert, faites l’INSERT ici et ajoutez vous-même ON CONFLICT (PostgreSQL, SQLite) ou ON DUPLICATE KEY UPDATE (MySQL).
+
+</details>
+
+## Astuces
+
+- Mettez entre guillemets simples une valeur qui contient une virgule : 'Doe, Jane’ reste une seule valeur. Sinon, elle est lue comme deux, et l’avertissement sur le nombre apparaît.
+- Vous changez de base ? Changez ici le dialecte autant que la connexion. LIMIT est une erreur sur SQL Server.
+- Avant un UPDATE ou un DELETE, lancez un SELECT avec le même WHERE. Vous voyez les lignes qui vont changer.
+- Une valeur vide devient NULL. Pour une chaîne vide, tapez deux guillemets simples.
+
+## Essayer maintenant
+
+Ouvrez Générateur de requêtes SQL sur <strong>[https://ztools.zaions.com/fr/tools/sql-query-generator](https://ztools.zaions.com/fr/tools/sql-query-generator)</strong> pour utiliser l’outil.
+
+[Ouvrir l’outil ↗](https://ztools.zaions.com/fr/tools/sql-query-generator)
+
+---
+
+<small>Dernière mise à jour : 2026-12-27 · Auteur : L’équipe ZTools · [Modifier cette page sur GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/fr/docusaurus-plugin-content-docs/current/tools/generator/sql-query-generator.mdx)</small>

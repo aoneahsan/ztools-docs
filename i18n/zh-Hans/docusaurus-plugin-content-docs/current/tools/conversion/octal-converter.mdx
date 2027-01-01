@@ -1,0 +1,133 @@
+---
+id: octal-converter
+title: "八进制转换器：免费在文本和八进制之间转换"
+description: "按 UTF-8 逐字节把文本转换为八进制，也能把八进制还原为文本，带重音的字母和表情符号都不会丢。分隔符可选空格、逗号、换行或无。"
+sidebar_label: "八进制转换器"
+keywords:
+  - "octal converter"
+  - "text to octal"
+  - "octal to text"
+  - "octal decoder"
+  - "octal encoder"
+  - "octal to utf-8"
+last_update:
+  date: 2026-12-26
+  author: "ZTools 团队"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# 八进制转换器
+
+八进制转换器在文本和八进制之间转换。八进制只用 0–7 这几个数字，早期计算机（PDP-11）曾经使用，如今还留在 Unix 文件权限中，也留在 shell 和编程语言表示字节的反斜杠转义中。ZTools 八进制转换器处理的是文本：每个 UTF-8 字节变成一个三位八进制值，从 000 到 377，同样的值也能还原为原来的文本。“Hi”变成 110 151。要在八进制、十进制、二进制和十六进制之间转换普通数字，请使用进制转换器。适合系统管理员、嵌入式开发者和计算机专业的学生。
+
+<ToolCTA href="https://ztools.zaions.com/octal-converter" toolName="八进制转换器" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"为什么八进制还在使用？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"主要是因为 Unix 文件权限：每位数字正好对应 3 个权限位（rwx）。除此之外，现代计算中八进制大多已被十六进制取代。\"}},{\"@type\":\"Question\",\"name\":\"权限为什么不直接用二进制？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"111101101（9 个二进制位）很难读，755（3 个八进制数字）一眼就能认出。对 9 位的权限来说，3 位八进制正合适。\"}},{\"@type\":\"Question\",\"name\":\"Unix 权限的每个数字是什么意思？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"每个八进制数字都是几个数之和：4（读取）+ 2（写入）+ 1（执行）。7 = 全部（4+2+1），6 = 读取 + 写入，5 = 读取 + 执行，4 = 只读。\"}},{\"@type\":\"Question\",\"name\":\"C 语言的八进制有什么陷阱？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"在 C 中，以 0 开头表示八进制：int x = 0755; 等于十进制的 493，不是 755。这很容易误写。Python 3 和严格模式的 JavaScript 取消了这种写法，改用 0o755 前缀。\"}},{\"@type\":\"Question\",\"name\":\"为什么在这里输入 755 会报错？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"因为每个值都当作一个字节读取，而一个字节最大是八进制的 377（十进制 255）。755 是文件权限或普通数字，不是字节。转换数字请使用进制转换器。\"}},{\"@type\":\"Question\",\"name\":\"需要选择编码吗？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"不需要。文本始终按 UTF-8 读写。不是有效 UTF-8 的字节会显示为 � 字符，这通常说明八进制来自 Latin-1 等较早的编码。\"}}]}"}</script>
+</head>
+
+## 适用场景
+
+### 读懂八进制转义
+
+Git 和一些 shell 会用八进制显示非英文文件名：`caf\\303\\251.txt`。切换到“八进制 → 文本”，输入 303 251，就能看到 é。
+
+### shell 和 C 字符串中的字节
+
+`printf` 和 C 字符串用反斜杠加最多三位八进制数字表示一个字节。在这里转换文本，再在每个值前面加上反斜杠：110 151 变成 `\\110\\151`，打印出来就是 Hi。
+
+### 计算机课程作业
+
+字符编码作业：先查 ASCII 表手工编码一个单词，再用工具核对你算出的八进制值。
+
+### 查看字符串里到底有什么
+
+两个字符串看起来一样，却不匹配。换成八进制就能看出差别：普通空格是 040，不换行空格是 302 240。
+
+## 工作原理
+
+1. <strong>选择方向</strong>：“文本 → 八进制”或“八进制 → 文本”。“交换”会切换方向，并把结果移到输入框。
+2. <strong>输入或粘贴</strong>：八进制值之间可以用空格、逗号、分号、冒号或换行分隔。没有分隔符时，每个值必须正好是 3 位数字。
+3. <strong>查看结果</strong>：结果边输入边更新。出现数字 8 或 9，或者值超过 377 时，会有提示指出是哪个值有问题。
+4. <strong>选择分隔符</strong>：输出八进制时，可在“高级设置”中选择空格、无、逗号或换行。然后复制，或下载 .txt 文件。
+
+## 示例
+
+<p><strong>输入：</strong> <bdi lang="en" dir="ltr" translate="no">{"Hello (text → octal)"}</bdi></p>
+
+<p><strong>输出：</strong> <bdi lang="en" dir="ltr" translate="no">{"110 145 154 154 157"}</bdi></p>
+
+---
+
+<p><strong>输入：</strong> <bdi lang="en" dir="ltr" translate="no">{"é (text → octal)"}</bdi></p>
+
+<p><strong>输出：</strong> <bdi lang="en" dir="ltr" translate="no">{"303 251. (Two values, because é takes two bytes in UTF-8.)"}</bdi></p>
+
+---
+
+<p><strong>输入：</strong> <bdi lang="en" dir="ltr" translate="no">{"360 237 221 213 (octal → text)"}</bdi></p>
+
+<p><strong>输出：</strong> <bdi lang="en" dir="ltr" translate="no">{"👋. (Four bytes, one emoji.)"}</bdi></p>
+
+## 常见问题
+
+<details>
+<summary><strong>为什么八进制还在使用？</strong></summary>
+
+主要是因为 Unix 文件权限：每位数字正好对应 3 个权限位（rwx）。除此之外，现代计算中八进制大多已被十六进制取代。
+
+</details>
+
+<details>
+<summary><strong>权限为什么不直接用二进制？</strong></summary>
+
+111101101（9 个二进制位）很难读，755（3 个八进制数字）一眼就能认出。对 9 位的权限来说，3 位八进制正合适。
+
+</details>
+
+<details>
+<summary><strong>Unix 权限的每个数字是什么意思？</strong></summary>
+
+每个八进制数字都是几个数之和：4（读取）+ 2（写入）+ 1（执行）。7 = 全部（4+2+1），6 = 读取 + 写入，5 = 读取 + 执行，4 = 只读。
+
+</details>
+
+<details>
+<summary><strong>C 语言的八进制有什么陷阱？</strong></summary>
+
+在 C 中，以 0 开头表示八进制：`int x = 0755;` 等于十进制的 493，不是 755。这很容易误写。Python 3 和严格模式的 JavaScript 取消了这种写法，改用 0o755 前缀。
+
+</details>
+
+<details>
+<summary><strong>为什么在这里输入 755 会报错？</strong></summary>
+
+因为每个值都当作一个字节读取，而一个字节最大是八进制的 377（十进制 255）。755 是文件权限或普通数字，不是字节。转换数字请使用进制转换器。
+
+</details>
+
+<details>
+<summary><strong>需要选择编码吗？</strong></summary>
+
+不需要。文本始终按 UTF-8 读写。不是有效 UTF-8 的字节会显示为 � 字符，这通常说明八进制来自 Latin-1 等较早的编码。
+
+</details>
+
+## 技巧
+
+- 记住：7=rwx，6=rw-，5=r-x，4=r--，0=---。chmod 95% 的用法都在里面了。
+- 常用文件权限：文档用 644（rw-r--r--），脚本和目录用 755（rwxr-xr-x），SSH 密钥用 600（rw-------）。
+- 在代码中，写 0o755 比写 0755 好。清楚比简短更重要。
+- 在新项目中，十六进制比八进制更常见，因为它与 8 位字节的边界更吻合。
+- 规划权限时，画出 9 位的格子：所有者 rwx | 组 rwx | 其他人 rwx，再填入 4/2/1 求和。
+
+## 立即试用
+
+前往 <strong>[https://ztools.zaions.com/zh-Hans/octal-converter](https://ztools.zaions.com/zh-Hans/octal-converter)</strong> 打开并使用“八进制转换器”。
+
+[打开工具 ↗](https://ztools.zaions.com/zh-Hans/octal-converter)
+
+---
+
+<small>最近更新：2026-12-26 · 作者：ZTools 团队 · [在 GitHub 上编辑此页](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/zh-Hans/docusaurus-plugin-content-docs/current/tools/conversion/octal-converter.mdx)</small>

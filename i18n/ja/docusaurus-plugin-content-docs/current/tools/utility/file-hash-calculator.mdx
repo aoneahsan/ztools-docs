@@ -1,0 +1,134 @@
+---
+id: file-hash-calculator
+title: "ファイルハッシュ計算 — MD5、SHA-1、SHA-256、SHA-512"
+description: "ファイルの MD5、SHA-1、SHA-256、SHA-512 のハッシュを、アップロードなしでブラウザー内で計算。公開されたチェックサムを貼り付けると、ダウンロードしたファイルと一致するかがわかります。"
+sidebar_label: "ファイルハッシュ計算"
+keywords:
+  - "file hash calculator"
+  - "md5 calculator"
+  - "sha-256 calculator"
+  - "sha-512 calculator"
+  - "file checksum"
+  - "verify file hash"
+last_update:
+  date: 2026-12-26
+  author: "ZTools チーム"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# ファイルハッシュ計算
+
+ファイルハッシュは、ファイルの中身全体から計算される、決まった長さのコードです。1 ビットでも変わるとコードはまったく別のものになるので、ハッシュを比べれば、ダウンロードしたファイルが、配布元の公開したものとまったく同じかがわかります。ZTools のファイルハッシュ計算は、ファイルをブラウザーの中で読み取り、アップロードは一切しません。古いチェックサム用の MD5 と SHA-1、セキュリティ用の SHA-256、SHA-384、SHA-512 に加え、Ethereum が使う Keccak-256 と Keccak-512 に対応しています。一度に扱えるファイルは 1 つです。
+
+<ToolCTA href="https://ztools.zaions.com/tools/file-hash-calculator" toolName="ファイルハッシュ計算" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"破られている MD5 が、ここにあるのはなぜですか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"古いダウンロードの多くが、今も MD5 のチェックサムしか公開していないからです。壊れたファイルを見つけるには十分ですが、同じ MD5 を持つ 2 つの違うファイルを作ることができるので、セキュリティの目的では頼らないでください。\"}},{\"@type\":\"Question\",\"name\":\"SHA-256 と SHA-512 では、どちらがよいですか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"配布元が載せているほうを使ってください。どちらも安全です。SHA-256 のほうがよく使われ、SHA-512 のほうがハッシュが長くなります。\"}},{\"@type\":\"Question\",\"name\":\"ファイルではなく、文章のハッシュを計算できますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"ここではできません。文章には、ZTools のハッシュ生成を使ってください。\"}},{\"@type\":\"Question\",\"name\":\"ファイルはアップロードされますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"いいえ。ブラウザーがファイルを読み取り、デバイスの中でハッシュを計算します。何も送られません。\"}},{\"@type\":\"Question\",\"name\":\"どのくらいの大きさのファイルまで使えますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"MD5 と Keccak はファイルを少しずつ読むので、大きさはほとんど影響しません。SHA のアルゴリズムではファイル全体をメモリーに入れる必要があり、数ギガバイトのファイルでは失敗することがあります。その場合は、Linux では sha256sum、macOS では shasum -a 256、PowerShell では Get-FileHash を使ってください。\"}},{\"@type\":\"Question\",\"name\":\"大文字と小文字の違いは関係ありますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"いいえ。5E38B55D と 5e38b55d は同じ値で、比べるときに大文字と小文字は区別されません。大文字が必要なら、「大文字で出力」をオンにしてください。\"}}]}"}</script>
+</head>
+
+## 使いどころ
+
+### ダウンロードしたインストーラーや ISO を確かめる
+
+Ubuntu、Debian、Fedora は、すべての ISO の SHA-256 チェックサムを公開しています。インストールの前にファイルと比べれば、壊れたものや書き換えられたものに気づけます。
+
+### ソフトウェアのリリースを確かめる
+
+多くのオープンソースプロジェクトは、リリースのそばに SHA-256 か SHA-512 のチェックサムを載せています。違っていたら、ファイルを削除してダウンロードし直してください。
+
+### 2 つのファイルが同じかを調べる
+
+最初のファイルのハッシュを計算し、それをチェックサムの欄に貼り付けてから、2 つ目のファイルを選びます。一致すれば、名前が違っていても中身は同じです。
+
+### ファイルが変わっていないことを示す
+
+契約書、ログ、証拠を受け取ったときに、ハッシュを控えておきましょう。あとで同じハッシュになれば、ファイルの中身に手が加えられていないことがわかります。
+
+## 仕組み
+
+1. <strong>ファイルを選ぶ</strong>：どんな種類でも、ファイルを 1 つ枠にドロップするか、クリックして選びます。すぐに SHA-256 のハッシュが計算されます。
+2. <strong>アルゴリズムを選ぶ</strong>：初めは SHA-256 です。MD5、SHA-1、SHA-384、SHA-512、Keccak-256、Keccak-512 に変えると、新しいハッシュがすぐに計算されます。
+3. <strong>大きなファイルでは待つ</strong>：進み具合のバーで、どこまで読み取ったかがわかります。いつでも中止できます。
+4. <strong>比べる</strong>：ダウンロードのページからチェックサムを貼り付けます。長さに合うアルゴリズムに切り替わり、一致するかどうかが表示されます。
+5. <strong>コピーまたはダウンロードする</strong>：ハッシュをコピーするか、`sha256sum` と同じ書き方でハッシュとファイル名を並べた、小さなテキストファイルをダウンロードします。
+
+## 例
+
+<p><strong>入力：</strong> <bdi lang="en" dir="ltr" translate="no">{"A Linux ISO and the SHA-256 checksum from its download page"}</bdi></p>
+
+<p><strong>出力：</strong> <bdi lang="en" dir="ltr" translate="no">{"\"Match\" in green: your copy is exactly the published file."}</bdi></p>
+
+---
+
+<p><strong>入力：</strong> <bdi lang="en" dir="ltr" translate="no">{"The same ISO, but the download stopped early"}</bdi></p>
+
+<p><strong>出力：</strong> <bdi lang="en" dir="ltr" translate="no">{"\"No match\" in red. Download it again before you use it."}</bdi></p>
+
+---
+
+<p><strong>入力：</strong> <bdi lang="en" dir="ltr" translate="no">{"A program you don't trust, with SHA-256"}</bdi></p>
+
+<p><strong>出力：</strong> <bdi lang="en" dir="ltr" translate="no">{"Copy the hash and search for it on VirusTotal. You see what is known about the file without sending it to anyone."}</bdi></p>
+
+## よくある質問
+
+<details>
+<summary><strong>破られている MD5 が、ここにあるのはなぜですか？</strong></summary>
+
+古いダウンロードの多くが、今も MD5 のチェックサムしか公開していないからです。壊れたファイルを見つけるには十分ですが、同じ MD5 を持つ 2 つの違うファイルを作ることができるので、セキュリティの目的では頼らないでください。
+
+</details>
+
+<details>
+<summary><strong>SHA-256 と SHA-512 では、どちらがよいですか？</strong></summary>
+
+配布元が載せているほうを使ってください。どちらも安全です。SHA-256 のほうがよく使われ、SHA-512 のほうがハッシュが長くなります。
+
+</details>
+
+<details>
+<summary><strong>ファイルではなく、文章のハッシュを計算できますか？</strong></summary>
+
+ここではできません。文章には、ZTools のハッシュ生成を使ってください。
+
+</details>
+
+<details>
+<summary><strong>ファイルはアップロードされますか？</strong></summary>
+
+いいえ。ブラウザーがファイルを読み取り、デバイスの中でハッシュを計算します。何も送られません。
+
+</details>
+
+<details>
+<summary><strong>どのくらいの大きさのファイルまで使えますか？</strong></summary>
+
+MD5 と Keccak はファイルを少しずつ読むので、大きさはほとんど影響しません。SHA のアルゴリズムではファイル全体をメモリーに入れる必要があり、数ギガバイトのファイルでは失敗することがあります。その場合は、Linux では `sha256sum`、macOS では `shasum -a 256`、PowerShell では `Get-FileHash` を使ってください。
+
+</details>
+
+<details>
+<summary><strong>大文字と小文字の違いは関係ありますか？</strong></summary>
+
+いいえ。`5E38B55D` と `5e38b55d` は同じ値で、比べるときに大文字と小文字は区別されません。大文字が必要なら、「大文字で出力」をオンにしてください。
+
+</details>
+
+## ヒント
+
+- 配布元が別のものを載せていないかぎり、SHA-256 を使いましょう。
+- ファイルと同じページにあるチェックサムは、そのページが乗っ取られていたら、ほとんど証明になりません。プロジェクト自身のリポジトリや署名付きのファイルなど、別の場所でも確かめましょう。
+- チェックサムのファイルから、名前も含めた 1 行をそのまま貼り付けられます。ハッシュの部分だけが読み取られます。
+- パスワードを、SHA-256 だけで保存しないでください。bcrypt、scrypt、Argon2 を使いましょう。
+- SHA-256 と Keccak-256 のハッシュは、同じ長さです。64 文字のチェックサムが一致しなければ、もう一方を試しましょう。
+
+## 今すぐ試す
+
+<strong>[https://ztools.zaions.com/ja/tools/file-hash-calculator](https://ztools.zaions.com/ja/tools/file-hash-calculator)</strong>でファイルハッシュ計算を開いて使います。
+
+[ツールを開く ↗](https://ztools.zaions.com/ja/tools/file-hash-calculator)
+
+---
+
+<small>最終更新：2026-12-26 · 執筆：ZTools チーム · [このページを GitHub で編集](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/ja/docusaurus-plugin-content-docs/current/tools/utility/file-hash-calculator.mdx)</small>

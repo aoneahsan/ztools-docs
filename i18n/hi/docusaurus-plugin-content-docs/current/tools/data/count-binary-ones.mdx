@@ -1,0 +1,116 @@
+---
+id: count-binary-ones
+title: "बाइनरी में 1 गिनें — Hamming weight कैलकुलेटर, मुफ़्त"
+description: "बाइनरी स्ट्रिंग में 1 वाली बिट गिनें (population count, Hamming weight)। शून्य, सबसे लंबे सिलसिले, बिट के बदलाव और 1 की पैरिटी भी दिखती है।"
+sidebar_label: "बाइनरी में 1 गिनें"
+keywords:
+  - "count binary ones online"
+  - "hamming weight calculator"
+  - "popcount tool"
+  - "count set bits"
+  - "binary 1s counter"
+last_update:
+  date: 2026-12-27
+  author: "ZTools टीम"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# बाइनरी में 1 गिनें
+
+किसी संख्या में 1 वाली बिट गिनना, जिसे popcount, population count या Hamming weight भी कहते हैं, एक आम काम है: क्रिप्टोग्राफ़ी, त्रुटि सुधारने वाले कोड (Hamming दूरी), निचले स्तर के ऑप्टिमाइज़ेशन और बिटमैप पर टिके डेटा स्ट्रक्चर, सब में पड़ता है। ZTools का "बाइनरी में 1 गिनें" टूल 0 और 1 की स्ट्रिंग लेता है, जैसे 10110001, और लिखते-लिखते 1 वाली बिट गिनता है। शून्य, कुल बिट, दोनों का सबसे लंबा सिलसिला, बिट कितनी बार बदलीं और पैरिटी भी दिखाता है। यह सिर्फ़ बाइनरी पढ़ता है: hex या दशमलव संख्या को पहले बाइनरी में बदलें। बिट वाला कोड जाँचने, बिट ऑपरेशन सीखने और Hamming दूरी निकालने में काम आता है।
+
+<ToolCTA href="https://ztools.zaions.com/count-binary-ones" toolName="बाइनरी में 1 गिनें" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"popcount इतना अहम क्यों है?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"प्रोसेसर में इसके लिए अलग निर्देश होता है (POPCNT, Intel में Nehalem से, 2008)। शतरंज के इंजन, bloom filter, त्रुटि सुधार और क्रिप्टोग्राफ़ी में यह काम आता है।\"}},{\"@type\":\"Question\",\"name\":\"संख्या कितनी बड़ी हो सकती है?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"जितनी लंबी पेस्ट कर सकें: अंक टेक्स्ट की तरह गिने जाते हैं, इसलिए 32-bit या 64-bit की सीमा नहीं है। रंगीन प्रीव्यू पहली 256 बिट दिखाता है, और साफ़ की हुई बिट कॉपी करना 1,00,000 पर रुकता है।\"}},{\"@type\":\"Question\",\"name\":\"Brian Kernighan की तरकीब क्या है?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"n & (n-1) सबसे नीचे वाली 1 बिट को 0 कर देता है। n के 0 होने तक दोहराएँ; जितनी बार दोहराया, वही popcount है। यह हर बिट पर नहीं, सिर्फ़ हर 1 बिट पर एक बार चलता है। इस टूल को इसकी ज़रूरत नहीं, क्योंकि यह पेस्ट किए अंक गिनता है।\"}},{\"@type\":\"Question\",\"name\":\"निजता?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"सब ब्राउज़र में।\"}}]}"}</script>
+</head>
+
+## कहाँ काम आता है
+
+### बिट वाला कोड जाँचना
+
+किसी C फ़ंक्शन में Brian Kernighan का एल्गोरिदम या __builtin_popcount है। वही मान बाइनरी में पेस्ट करें और दोनों गिनतियाँ मिलाएँ।
+
+### Hamming दूरी निकालना
+
+दो संख्याओं का XOR अपने कोड में या काग़ज़ पर करें, नतीजा पेस्ट करें और 1 वाली बिट गिनें — यही Hamming दूरी है (कितनी जगहों पर बिट अलग हैं)।
+
+### कुंजी की एंट्रॉपी परखना
+
+सचमुच बेतरतीब 64-bit कुंजी में करीब 32 एक होते हैं, आम तौर पर 24 से 40 के बीच। कुंजी-दर-कुंजी गिनती इससे बहुत बाहर निकले, तो जनरेटर कमज़ोर है।
+
+### बाइनरी सिखाना
+
+बिट के प्रीव्यू में हर 1 रंगा होता है, इसलिए कक्षा पहले आँखों से गिन सकती है और फिर कुल मिला सकती है।
+
+## यह कैसे काम करता है
+
+1. <strong>बाइनरी अंक पेस्ट करें</strong> — सिर्फ़ 0 और 1 गिने जाते हैं। स्पेस और लाइन ब्रेक विभाजक हैं; बाकी अक्षर छोड़ दिए जाते हैं और बताया जाता है कि ऐसे कितने थे।
+2. <strong>गिनती पढ़ें</strong> — बड़ी संख्या 1 वाली बिट की गिनती है, पेस्ट की गई कुल बिट में से। पट्टी एक और शून्य का हिस्सा दिखाती है।
+3. <strong>ब्योरा देखें</strong> — नीचे शून्य, 1 का प्रतिशत, लगातार 1 और लगातार 0 का सबसे लंबा सिलसिला, बिट के बदलाव, और यह कि 1 की गिनती सम है या विषम।
+4. <strong>कॉपी या डाउनलोड करें</strong> — रिपोर्ट टेक्स्ट में लें, या साफ़ की हुई बिट 4 या 8 के समूहों में कॉपी करें। समूह का आकार उन्नत सेटिंग में है।
+
+## उदाहरण
+
+<p><strong>इनपुट:</strong> <bdi lang="en" dir="ltr" translate="no">{"10110001 (decimal 177)"}</bdi></p>
+
+<p><strong>आउटपुट:</strong> <bdi lang="en" dir="ltr" translate="no">{"1-bits: 4. 0-bits: 4. Total: 8. Parity of the ones: even."}</bdi></p>
+
+---
+
+<p><strong>इनपुट:</strong> <bdi lang="en" dir="ltr" translate="no">{"11111111 (hex 0xFF)"}</bdi></p>
+
+<p><strong>आउटपुट:</strong> <bdi lang="en" dir="ltr" translate="no">{"1-bits: 8 (all set). Longest run of 1s: 8. No transitions."}</bdi></p>
+
+---
+
+<p><strong>इनपुट:</strong> <bdi lang="en" dir="ltr" translate="no">{"Hamming distance: 0b1010 ^ 0b1100 = 0b0110"}</bdi></p>
+
+<p><strong>आउटपुट:</strong> <bdi lang="en" dir="ltr" translate="no">{"Work out the XOR first, then paste 0110. It has 2 ones → Hamming distance is 2."}</bdi></p>
+
+## अक्सर पूछे जाने वाले सवाल
+
+<details>
+<summary><strong>popcount इतना अहम क्यों है?</strong></summary>
+
+प्रोसेसर में इसके लिए अलग निर्देश होता है (POPCNT, Intel में Nehalem से, 2008)। शतरंज के इंजन, bloom filter, त्रुटि सुधार और क्रिप्टोग्राफ़ी में यह काम आता है।
+
+</details>
+
+<details>
+<summary><strong>संख्या कितनी बड़ी हो सकती है?</strong></summary>
+
+जितनी लंबी पेस्ट कर सकें: अंक टेक्स्ट की तरह गिने जाते हैं, इसलिए 32-bit या 64-bit की सीमा नहीं है। रंगीन प्रीव्यू पहली 256 बिट दिखाता है, और साफ़ की हुई बिट कॉपी करना 1,00,000 पर रुकता है।
+
+</details>
+
+<details>
+<summary><strong>Brian Kernighan की तरकीब क्या है?</strong></summary>
+
+n & (n-1) सबसे नीचे वाली 1 बिट को 0 कर देता है। n के 0 होने तक दोहराएँ; जितनी बार दोहराया, वही popcount है। यह हर बिट पर नहीं, सिर्फ़ हर 1 बिट पर एक बार चलता है। इस टूल को इसकी ज़रूरत नहीं, क्योंकि यह पेस्ट किए अंक गिनता है।
+
+</details>
+
+<details>
+<summary><strong>निजता?</strong></summary>
+
+सब ब्राउज़र में।
+
+</details>
+
+## सुझाव
+
+- आगे लगा 0b नहीं गिना जाता: 0b1011 में 4 बिट हैं। 177 जैसी दशमलव संख्या में एक ही 1 गिना जाएगा, इसलिए उसे पहले बाइनरी में बदलें।
+- साथ पेस्ट किए कई मान एक ही लंबी स्ट्रिंग की तरह गिने जाते हैं। हर एक की अलग गिनती चाहिए, तो एक-एक करके पेस्ट करें।
+- बिटमास्क और डायनैमिक प्रोग्रामिंग के अभ्यास में पहले popcount हाथ से निकालें, फिर मास्क पेस्ट करके मिलाएँ।
+
+## अभी आज़माएँ
+
+टूल इस्तेमाल करने के लिए "बाइनरी में 1 गिनें" को <strong>[https://ztools.zaions.com/hi/count-binary-ones](https://ztools.zaions.com/hi/count-binary-ones)</strong> पर खोलें।
+
+[टूल खोलें ↗](https://ztools.zaions.com/hi/count-binary-ones)
+
+---
+
+<small>पिछला अपडेट: 2026-12-27 · लेखक: ZTools टीम · [इस पेज को GitHub पर बदलें](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/hi/docusaurus-plugin-content-docs/current/tools/data/count-binary-ones.mdx)</small>

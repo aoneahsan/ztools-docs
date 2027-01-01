@@ -1,0 +1,128 @@
+---
+id: find-replace
+title: "查找和替换文本：用正则和大小写批量编辑"
+description: "查找和替换文本，可区分大小写、匹配全词或使用正则。边输入边实时统计匹配数，并在源文本中标出。"
+sidebar_label: "查找和替换"
+keywords:
+  - "find and replace"
+  - "bulk text replace"
+  - "regex replace"
+  - "replace text online"
+  - "text editor find replace"
+  - "free find replace tool"
+last_update:
+  date: 2026-12-26
+  author: "ZTools 团队"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# 查找和替换
+
+查找和替换工具在一段文本中搜索目标字符串或模式，换成替换文本，支持区分大小写、全词边界，以及用于复杂模式的正则表达式。ZTools 查找和替换边输入边更新结果，显示找到多少处匹配，并在源文本的副本中标出。在正则模式下支持反向引用（$1、$2），所以你可以重新排列匹配到的内容，而不只是替换固定的字符串。适合重命名变量、修正不统一的格式和清理导出的数据。
+
+<ToolCTA href="https://ztools.zaions.com/find-replace" toolName="查找和替换" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"纯文本查找和正则查找有什么区别？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"纯文本按你输入的字符串原样匹配。正则把输入当作模式，其中 . * ? + [ ] ^ $ 等字符有特殊含义。正则更强大，但需要懂得语法。\"}},{\"@type\":\"Question\",\"name\":\"怎样用正则匹配特殊字符本身？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"用反斜杠转义：\\\\. 匹配句点本身，\\\\* 匹配星号本身，\\\\\\\\ 匹配反斜杠本身。如果只需要原样匹配，请关闭“使用正则”，直接输入这些字符。\"}},{\"@type\":\"Question\",\"name\":\"为什么我的替换不起作用？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"常见原因：“区分大小写”打开着而大小写不同，“全词”排除了部分匹配，或正则有语法错误（页面会说明哪里不对）。只有打开“使用正则”时，$1 才作为分组使用；在纯文本中会原样插入。如果匹配数为零，问题就在查找的文本。\"}},{\"@type\":\"Question\",\"name\":\"能一次做多组查找和替换吗？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"不能一次完成，每次只有一个查找内容和一个替换内容。把结果复制回源文本框，再处理下一组。顺序很重要（先替换“AB”再替换“B”，与先“B”后“AB”不同）。几个固定的词要换成同一个词时，一条正则就够了：(client|customer)。\"}},{\"@type\":\"Question\",\"name\":\"工具会把我的文本发送到服务器吗？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"不会。查找和替换在你的浏览器中运行，文本不会发送到任何地方。对敏感文档、源代码和专有数据来说，这一点很重要。\"}}]}"}</script>
+</head>
+
+## 适用场景
+
+### 在粘贴的代码中重命名变量
+
+从代码库粘贴一个函数，查找每个 `userId`，替换为 `accountId`。打开“全词”，`userIdValue` 就不会受影响；打开“区分大小写”，`userID` 也不会。
+
+### 统一文档中的用语
+
+草稿中“client”“customer”和“user”混着用。逐个替换，统一为一个词。替换文本会原样写入，所以打开“区分大小写”时，“Customer”和“customer”要分两次处理。
+
+### 清理分隔符有误的 CSV 导出
+
+供应商导出的 CSV 用分号而不是逗号，列之间有双空格，行尾还有空白。三次简短的替换就能修好：`;` 换成 `,`，再把 ` \{2,\}` 换成一个空格，然后打开“多行”，把 `\\s+$` 换成空。请先确认没有任何值本身就含有逗号。
+
+### 批量更新日期或版本号
+
+把文档中几百处“v2.3”更新为“v2.4”。正则 \\bv2\\.3\\.(\\d+)\\b 配合替换文本 v2.4.$1，一次就能处理从“v2.3.0”到“v2.3.99”的所有版本号。
+
+## 工作原理
+
+1. <strong>粘贴源文本</strong>：打开时带有一小段示例，点击“清除”或直接粘贴覆盖。文本留在你的浏览器中，所以唯一的大小限制是浏览器的内存。超过 20,000 个字符时会关闭匹配标记，以保持替换的速度。
+2. <strong>输入要查找的模式</strong>：默认是纯文本。打开“使用正则”，就能用 \\d、\\w、^、$、[...] 等元字符和捕获组 (...) 进行模式匹配。
+3. <strong>设置匹配选项</strong>：“区分大小写”（默认关闭），“全词”（仅限纯文本），“全部替换”（关闭时只改第一处匹配），还有两个正则选项：“多行”，让 ^ 和 $ 匹配每一行；“点匹配换行”。
+4. <strong>输入替换文本</strong>：纯文本；启用正则时，也可以用 $1、$2 等反向引用来重组匹配到的分组。替换文本为空时会删除匹配的内容。
+5. <strong>检查并复制</strong>：结果边输入边更新，匹配数显示在“查找”框旁边，每处匹配都在源文本的副本中标出。复制结果，或下载为 find-replace-result.txt。
+
+## 示例
+
+<p><strong>输入：</strong> <bdi lang="en" dir="ltr" translate="no">{"\"color, Color, colorful\" · Find: color → Replace: colour (Case sensitive on)"}</bdi></p>
+
+<p><strong>输出：</strong> <bdi lang="en" dir="ltr" translate="no">{"\"colour, Color, colourful\". 2 matches replaced; \"Color\" stays, and Whole word would have spared \"colorful\" too."}</bdi></p>
+
+---
+
+<p><strong>输入：</strong> <bdi lang="en" dir="ltr" translate="no">{"Regex find: \\b(\\d{3})-(\\d{4})\\b → Replace: $1.$2"}</bdi></p>
+
+<p><strong>输出：</strong> <bdi lang="en" dir="ltr" translate="no">{"Phone numbers like \"555-1234\" become \"555.1234\". Whole-word boundary prevents matching inside longer numbers."}</bdi></p>
+
+---
+
+<p><strong>输入：</strong> <bdi lang="en" dir="ltr" translate="no">{"Regex find: \" {2,}\" (two or more spaces) → Replace: \" \" (one space)"}</bdi></p>
+
+<strong>输出：</strong>
+
+<pre className="typedSample" lang="en" dir="ltr" translate="no">{"\"a    b  c\" becomes \"a b c\". Useful for cleaning copy-pasted text."}</pre>
+
+## 常见问题
+
+<details>
+<summary><strong>纯文本查找和正则查找有什么区别？</strong></summary>
+
+纯文本按你输入的字符串原样匹配。正则把输入当作模式，其中 . * ? + [ ] ^ $ 等字符有特殊含义。正则更强大，但需要懂得语法。
+
+</details>
+
+<details>
+<summary><strong>怎样用正则匹配特殊字符本身？</strong></summary>
+
+用反斜杠转义：\\. 匹配句点本身，\\* 匹配星号本身，\\\\ 匹配反斜杠本身。如果只需要原样匹配，请关闭“使用正则”，直接输入这些字符。
+
+</details>
+
+<details>
+<summary><strong>为什么我的替换不起作用？</strong></summary>
+
+常见原因：“区分大小写”打开着而大小写不同，“全词”排除了部分匹配，或正则有语法错误（页面会说明哪里不对）。只有打开“使用正则”时，$1 才作为分组使用；在纯文本中会原样插入。如果匹配数为零，问题就在查找的文本。
+
+</details>
+
+<details>
+<summary><strong>能一次做多组查找和替换吗？</strong></summary>
+
+不能一次完成，每次只有一个查找内容和一个替换内容。把结果复制回源文本框，再处理下一组。顺序很重要（先替换“AB”再替换“B”，与先“B”后“AB”不同）。几个固定的词要换成同一个词时，一条正则就够了：(client|customer)。
+
+</details>
+
+<details>
+<summary><strong>工具会把我的文本发送到服务器吗？</strong></summary>
+
+不会。查找和替换在你的浏览器中运行，文本不会发送到任何地方。对敏感文档、源代码和专有数据来说，这一点很重要。
+
+</details>
+
+## 技巧
+
+- 复制前看一下匹配数，数字出乎意料，通常说明模式匹配到的比你预期的多。
+- 使用单词边界（正则中用 \\b，纯文本中用“全词”开关），避免部分匹配造成的灾难。
+- 逐行匹配的模式请打开“多行”，让 ^ 和 $ 匹配每一行，而不只是整段文本的开头和结尾。
+- 常用的正则请自己记在笔记里，离开页面后不会保留。
+
+## 立即试用
+
+前往 <strong>[https://ztools.zaions.com/zh-Hans/find-replace](https://ztools.zaions.com/zh-Hans/find-replace)</strong> 打开并使用“查找和替换”。
+
+[打开工具 ↗](https://ztools.zaions.com/zh-Hans/find-replace)
+
+---
+
+<small>最近更新：2026-12-26 · 作者：ZTools 团队 · [在 GitHub 上编辑此页](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/zh-Hans/docusaurus-plugin-content-docs/current/tools/text/find-replace.mdx)</small>

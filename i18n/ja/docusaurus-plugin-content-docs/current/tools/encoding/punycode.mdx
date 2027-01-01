@@ -1,0 +1,133 @@
+---
+id: punycode
+title: "Punycode 変換 — Unicode のドメイン名（IDN）↔ ASCII（xn--）"
+description: "国際化ドメイン名（IDN）を Punycode（xn--）に、またはその逆に変換。ドメインにも URL 全体にも対応。ラベルごとの結果を見て、よく似た別の文字を見つけられます。"
+sidebar_label: "Punycode 変換"
+keywords:
+  - "punycode converter"
+  - "idn converter"
+  - "xn-- domain"
+  - "unicode domain"
+  - "free punycode tool"
+last_update:
+  date: 2026-12-27
+  author: "ZTools チーム"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# Punycode 変換
+
+Punycode は、Unicode のドメイン名を ASCII だけで表すための符号化（RFC 3492）です。ブラウザーと DNS リゾルバーは、`bücher.de` のような IDN を `xn--bcher-kva.de` に直してやり取りします。両者の変換は、海外のウェブの通信を扱うとき、IDN のドメインを登録するとき、メールの DNS を調べるとき、そして攻撃者が気づかれないことを狙って `аррle.com`（а と р はキリル文字、l と e はラテン文字）を登録するようなホモグラフのフィッシングを見破るときに欠かせません。ZTools の Punycode 変換は、ドメイン、URL 全体、単一のラベルに対応し、ラベルごとの変換結果を表示します。ブラウザー内で動作し、名前をサーバーに送信することはありません。
+
+<ToolCTA href="https://ztools.zaions.com/punycode" toolName="Punycode 変換" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"ブラウザーでは Unicode なのに、サーバーでは Punycode なのはなぜですか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"DNS が扱えるのは ASCII だけだからです。ブラウザーは、アドレスバーに表示した IDN を、名前解決の前に Punycode に直します。利用者に見えるのは bücher.de、リゾルバーが受け取るのは xn--bcher-kva.de です。\"}},{\"@type\":\"Question\",\"name\":\"Unicode の表示は、どのブラウザーでも同じですか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"いいえ。ホモグラフの攻撃を防ぐため、文字の種類が混ざった怪しいドメインは、Punycode で表示されることがあります。Chrome、Firefox、Safari のどれにも、そうした決まりがあります。\"}},{\"@type\":\"Question\",\"name\":\"ドメインがホモグラフの攻撃かどうかは、どうすればわかりますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"ここでエンコードしてください。普通の ASCII の英字だけの名前は変わりませんが、よく似た別の文字が入っていると xn-- が付きます。そのうえで、Punycode を本物のアドレスと比べてください。ツールは判断しません。正当な外国語のドメインにも、xn-- の形があります。\"}},{\"@type\":\"Question\",\"name\":\"絵文字のドメインは使えますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"いくつかの TLD（.ws、.to）は絵文字を受け付けますが、ほとんどは受け付けません。Punycode で表すことはできても、登録機関が認めている必要があります。\"}},{\"@type\":\"Question\",\"name\":\"変換できないのはなぜですか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"デコードでは、xn-- のあとが有効な Punycode ではありません。たいていは、文字が足りないか多いかです。エンコードでは、入力の種類が合っているか確かめてください。ウェブのアドレス全体なら「URL 全体」にします。\"}},{\"@type\":\"Question\",\"name\":\"サブドメインは別々に変換されますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"はい、ラベルごとに変換します。Unicode と ASCII のラベルが混ざっていてもかまいません（ASCII のドメインに Unicode のサブドメインなど）。\"}}]}"}</script>
+</head>
+
+## 使いどころ
+
+### 国際化ドメインを登録する
+
+ドイツの書店が `bücher.de` を登録するとき。登録業者や DNS のフォームには、Punycode の形しか受け付けないものがあります。一度変換して、そのまま送信しましょう。
+
+### メールの DNS の調査
+
+`测试.中国` 宛てのメールが戻ってくるとき。Punycode（`xn--0zwm56d.xn--fiqs8s`）に変換すれば、普通の DNS ツールで MX レコードを調べられます。
+
+### フィッシングとホモグラフの発見
+
+メールのリンクが、正しく見えるのにどこか怪しいとき。「エンコード」にして「URL 全体」を選び、貼り付けましょう。知っているブランドのアドレスが xn-- で始まるものに変わったら、少なくとも 1 文字は、見た目とは違う文字です。
+
+### ログとレポート
+
+ログには Punycode が出ることがありますが、人が読みたいのは Unicode です。レポートやダッシュボードのために変換しましょう。
+
+## 仕組み
+
+1. <strong>方向を選んで貼り付ける</strong>：「エンコード」は Unicode（`bücher.de`）を Punycode に、「デコード」は `xn--bcher-kva.de` を元に戻します。「入れ替え」を押すと、方向が反対になり、結果が入力に入ります。
+2. <strong>変換する</strong>：入力するそばから結果が出ます。ラベルは 1 つずつ変換され、"com" のような ASCII だけのラベルはそのままです。
+3. <strong>ラベルごとの内訳を読む</strong>：名前のすべての部分が変換後の形とともに並び、「変換済み」か「変更なし」と表示されます。普通と違う文字がどこにあるかがわかります。
+4. <strong>入力の種類を選ぶ</strong>：「詳細設定」に、ドメイン、URL 全体（変わるのはホストだけで、パスとクエリは残ります）、単一ラベル（raw）があります。最後のものは、xn-- の接頭辞を付けません。
+5. <strong>コピーする</strong>：結果をコピーするか、テキストファイルでダウンロードします。
+
+## 例
+
+<p><strong>入力：</strong> <bdi lang="en" dir="ltr" translate="no">{"bücher.de"}</bdi></p>
+
+<p><strong>出力：</strong> <bdi lang="en" dir="ltr" translate="no">{"xn--bcher-kva.de"}</bdi></p>
+
+---
+
+<p><strong>入力：</strong> <bdi lang="en" dir="ltr" translate="no">{"xn--0zwm56d.xn--fiqs8s"}</bdi></p>
+
+<p><strong>出力：</strong> <bdi lang="en" dir="ltr" translate="no">{"测试.中国"}</bdi></p>
+
+---
+
+<p><strong>入力：</strong> <bdi lang="en" dir="ltr" translate="no">{"аррle.com (Cyrillic а, р, р)"}</bdi></p>
+
+<p><strong>出力：</strong> <bdi lang="en" dir="ltr" translate="no">{"xn--le-6kc8da.com (the real apple.com would stay apple.com)"}</bdi></p>
+
+## よくある質問
+
+<details>
+<summary><strong>ブラウザーでは Unicode なのに、サーバーでは Punycode なのはなぜですか？</strong></summary>
+
+DNS が扱えるのは ASCII だけだからです。ブラウザーは、アドレスバーに表示した IDN を、名前解決の前に Punycode に直します。利用者に見えるのは `bücher.de`、リゾルバーが受け取るのは `xn--bcher-kva.de` です。
+
+</details>
+
+<details>
+<summary><strong>Unicode の表示は、どのブラウザーでも同じですか？</strong></summary>
+
+いいえ。ホモグラフの攻撃を防ぐため、文字の種類が混ざった怪しいドメインは、Punycode で表示されることがあります。Chrome、Firefox、Safari のどれにも、そうした決まりがあります。
+
+</details>
+
+<details>
+<summary><strong>ドメインがホモグラフの攻撃かどうかは、どうすればわかりますか？</strong></summary>
+
+ここでエンコードしてください。普通の ASCII の英字だけの名前は変わりませんが、よく似た別の文字が入っていると xn-- が付きます。そのうえで、Punycode を本物のアドレスと比べてください。ツールは判断しません。正当な外国語のドメインにも、xn-- の形があります。
+
+</details>
+
+<details>
+<summary><strong>絵文字のドメインは使えますか？</strong></summary>
+
+いくつかの TLD（.ws、.to）は絵文字を受け付けますが、ほとんどは受け付けません。Punycode で表すことはできても、登録機関が認めている必要があります。
+
+</details>
+
+<details>
+<summary><strong>変換できないのはなぜですか？</strong></summary>
+
+デコードでは、xn-- のあとが有効な Punycode ではありません。たいていは、文字が足りないか多いかです。エンコードでは、入力の種類が合っているか確かめてください。ウェブのアドレス全体なら「URL 全体」にします。
+
+</details>
+
+<details>
+<summary><strong>サブドメインは別々に変換されますか？</strong></summary>
+
+はい、ラベルごとに変換します。Unicode と ASCII のラベルが混ざっていてもかまいません（ASCII のドメインに Unicode のサブドメインなど）。
+
+</details>
+
+## ヒント
+
+- 安全を確かめるときは、怪しいアドレスをクリックする前にエンコードしましょう。普通の英字のはずが xn-- になったら、そこでやめるべきです。
+- 大文字でも違いはありません。`BÜCHER.de` も `bücher.de` も、ブラウザーと同じく `xn--bcher-kva.de` になります。
+- ログには、たいてい xn-- の形が残ります。レポートに名前を書く前に、デコードしましょう。
+- DNS に保存されているのは Punycode の形です。MX、SPF、DKIM のレコードは、xn-- の名前で調べましょう。
+- このページでは、登録できる名前か、長すぎないかは確かめません。DNS では、1 つのラベルは 63 文字までです。
+
+## 今すぐ試す
+
+<strong>[https://ztools.zaions.com/ja/punycode](https://ztools.zaions.com/ja/punycode)</strong>でPunycode 変換を開いて使います。
+
+[ツールを開く ↗](https://ztools.zaions.com/ja/punycode)
+
+---
+
+<small>最終更新：2026-12-27 · 執筆：ZTools チーム · [このページを GitHub で編集](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/ja/docusaurus-plugin-content-docs/current/tools/encoding/punycode.mdx)</small>

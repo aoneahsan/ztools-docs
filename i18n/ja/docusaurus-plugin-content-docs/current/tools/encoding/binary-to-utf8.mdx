@@ -1,0 +1,105 @@
+---
+id: binary-to-utf8
+title: "2 進数から UTF-8 への変換 — 無料、ブラウザー内で完結"
+description: "2 進数（0 と 1）を UTF-8 テキストに変換します。ビットの間はスペースでもカンマでも、何もなくてもかまいません。バイトの区切りを確かめ、アクセント付きの文字や絵文字もデコードします。"
+sidebar_label: "2 進数から UTF-8 への変換"
+keywords:
+  - "binary to utf-8 converter"
+  - "binary text decoder"
+  - "binary to text online"
+  - "decode binary characters"
+  - "binary string converter"
+last_update:
+  date: 2026-12-26
+  author: "ZTools チーム"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# 2 進数から UTF-8 への変換
+
+2 進数から UTF-8 への変換では、ビットの並び（"01001000 01101001"）をバイトに分け、UTF-8 のテキスト（"Hi"）としてデコードします。低レベルのエンコーディング処理、2 進数で書かれたメッセージの読み取り、コンピューターが文字を保存する仕組みの学習、CTF や暗号のパズルで役立ちます。ZTools の「2 進数から UTF-8 への変換」は、スペース、カンマ、0b の接頭辞が入っていても、区切りがなくても受け付けます。バイトの区切り（8 ビットの倍数）を確かめてから、UTF-8 の規則でデコードします。
+
+<ToolCTA href="https://ztools.zaions.com/binary-to-utf8" toolName="2 進数から UTF-8 への変換" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"うまくいかないのはどんなときですか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"0 と 1 以外の文字がある、長さが 8 ビットの倍数でない、バイトが UTF-8 として正しくない、のどれかです。最初の 2 つは必ずエラーになります。3 つ目は、「厳密」ではエラーになり、「寛容」では正しくないバイトを � に置き換えて、そのことを知らせます。\"}},{\"@type\":\"Question\",\"name\":\"純粋な ASCII と UTF-8 はどう違いますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"ASCII は 1 文字が 1 バイトです。UTF-8 は 1〜4 バイトで、ASCII の範囲（0〜127）は 1 バイトになり、ASCII とまったく同じです。\"}},{\"@type\":\"Question\",\"name\":\"プライバシーは守られますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"すべてブラウザー内で動作します。\"}}]}"}</script>
+</head>
+
+## 使いどころ
+
+### 2 進数で書かれたメッセージを読む
+
+パズルや CTF の "01001000 01101001" は "Hi" です。
+
+### 文字エンコーディングを確かめる
+
+「UTF-8→2 進数変換」でテキストを 2 進数にし、ここに貼り付けて、同じテキストに戻ることを確かめましょう。
+
+### 2 進数での表し方を教える
+
+1 文字が 8 ビット（ASCII）から、最大 32 ビット（UTF-8 の複数バイト）になることを、生徒に見せましょう。
+
+## 仕組み
+
+1. <strong>2 進数を貼り付ける</strong>：スペース、改行、カンマ、0b の接頭辞は無視されます。それ以外の文字があると、どの文字かを示すエラーになります。
+2. <strong>長さを確かめる</strong>：ビット数は 8 の倍数でなければなりません。違う場合は、ビット数を示すエラーが出ます。
+3. <strong>バイトに分ける</strong>：8 ビットごとに 1 バイトになります。
+4. <strong>UTF-8 としてデコードする</strong>：バイトを UTF-8 として読みます。「寛容」では正しくないバイトが記号 � になり、「厳密」ではエラーで止まります。
+
+## 例
+
+<p><strong>入力：</strong> <bdi lang="en" dir="ltr" translate="no">{"\"01001000 01101001\""}</bdi></p>
+
+<p><strong>出力：</strong> <bdi lang="en" dir="ltr" translate="no">{"\"Hi\" (H = 0x48 = 01001000, i = 0x69 = 01101001)."}</bdi></p>
+
+---
+
+<p><strong>入力：</strong> <bdi lang="en" dir="ltr" translate="no">{"\"11000011 10101001\""}</bdi></p>
+
+<p><strong>出力：</strong> <bdi lang="en" dir="ltr" translate="no">{"\"é\" — UTF-8 multi-byte sequence."}</bdi></p>
+
+---
+
+<p><strong>入力：</strong> <bdi lang="en" dir="ltr" translate="no">{"Misaligned (15 bits)"}</bdi></p>
+
+<p><strong>出力：</strong> <bdi lang="en" dir="ltr" translate="no">{"Error: 15 bits is not a whole number of bytes. No text is shown until you fix it."}</bdi></p>
+
+## よくある質問
+
+<details>
+<summary><strong>うまくいかないのはどんなときですか？</strong></summary>
+
+0 と 1 以外の文字がある、長さが 8 ビットの倍数でない、バイトが UTF-8 として正しくない、のどれかです。最初の 2 つは必ずエラーになります。3 つ目は、「厳密」ではエラーになり、「寛容」では正しくないバイトを � に置き換えて、そのことを知らせます。
+
+</details>
+
+<details>
+<summary><strong>純粋な ASCII と UTF-8 はどう違いますか？</strong></summary>
+
+ASCII は 1 文字が 1 バイトです。UTF-8 は 1〜4 バイトで、ASCII の範囲（0〜127）は 1 バイトになり、ASCII とまったく同じです。
+
+</details>
+
+<details>
+<summary><strong>プライバシーは守られますか？</strong></summary>
+
+すべてブラウザー内で動作します。
+
+</details>
+
+## ヒント
+
+- ASCII だけのテキストでは、どの文字もちょうど 8 ビットです。ビット数を 8 で割れば、文字数がわかります。
+- 複数バイトの文字（絵文字やラテン文字以外の文字）では、ビット数が増えます。ほとんどの絵文字は 32 ビット以上で、その何倍にもなるものもあります。
+- 2 進数が正しいかを確かめるには、「UTF-8→2 進数変換」と組み合わせて往復させましょう。
+
+## 今すぐ試す
+
+<strong>[https://ztools.zaions.com/ja/binary-to-utf8](https://ztools.zaions.com/ja/binary-to-utf8)</strong>で2 進数から UTF-8 への変換を開いて使います。
+
+[ツールを開く ↗](https://ztools.zaions.com/ja/binary-to-utf8)
+
+---
+
+<small>最終更新：2026-12-26 · 執筆：ZTools チーム · [このページを GitHub で編集](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/ja/docusaurus-plugin-content-docs/current/tools/encoding/binary-to-utf8.mdx)</small>

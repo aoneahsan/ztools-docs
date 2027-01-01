@@ -1,0 +1,133 @@
+---
+id: ip-address-converter
+title: "IP 地址转换器：IPv4、IPv6、十进制、十六进制、二进制"
+description: "把 IPv4 转换为整数、十六进制、二进制和八进制，把 IPv6 在压缩、展开和 128 位整数形式之间转换。粘贴一种，复制你需要的那种。"
+sidebar_label: "IP 地址转换器"
+keywords:
+  - "ip address converter"
+  - "ipv4 to integer"
+  - "ipv6 expander"
+  - "ip to hex"
+  - "ip to binary"
+  - "ipv4 ipv6 converter"
+last_update:
+  date: 2026-12-26
+  author: "ZTools 团队"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# IP 地址转换器
+
+IP 地址转换器把 IP 地址换成不同的写法。IPv4 有点分十进制（192.168.1.1）、32 位十进制整数（3232235777）、十六进制（0xc0a80101）和二进制（11000000.10101000.00000001.00000001）；IPv6 有压缩形式（2001:db8::1）、展开形式（2001:0db8:0000:0000:0000:0000:0000:0001）、128 位整数和十六进制。它的用途有：在数据库中高效存储 IP（整数只占 4 字节，字符串要 15 个字符），阅读用整数记录 IP 的服务器日志，配置网络设备，学习 IP 编码。ZTools IP 地址转换器会判断你输入的是什么（IPv4、IPv6、普通数字或 0x 十六进制值），然后列出每种格式，各有复制按钮，还会给出反向 DNS 名称和地址类型，例如私有或环回。
+
+<ToolCTA href="https://ztools.zaions.com/ip-address-converter" toolName="IP 地址转换器" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"为什么要把 IP 存成整数？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"占用空间小（4 字节，字符串约 15 个字符），可以按范围查询，索引查找更快。MySQL 用 INET_ATON() / INET_NTOA() 做这种转换。\"}},{\"@type\":\"Question\",\"name\":\"用 IPv4 还是 IPv6？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"新部署应同时支持两者（双栈）。IPv6 是未来（IPv4 在大多数地区已经耗尽）。大多数现代操作系统和路由器都能透明地同时支持两者。\"}},{\"@type\":\"Question\",\"name\":\"为什么 `::1` 是有效的 IPv6？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\":: 代表连续的一段全零组。所以 ::1 = 0:0:0:0:0:0:0:1 = IPv6 环回地址（相当于 IPv4 的 127.0.0.1）。\"}},{\"@type\":\"Question\",\"name\":\"IPv4 怎样映射到 IPv6 中？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"::ffff:192.168.1.1 是“IPv4 映射的 IPv6 地址”：把 IPv4 地址嵌入 IPv6 空间，供双栈 API 使用。工具会显示任何 IPv4 地址的映射形式，也能从映射地址中取出 IPv4 地址。\"}},{\"@type\":\"Question\",\"name\":\"128 位整数是什么？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"把整个 IPv6 地址读作一个数，最大为 2^128 − 1，约 3.4 × 10^38。普通的 JavaScript 数字无法精确保存这么大的数，所以工具使用 BigInt，每一位都准确。\"}},{\"@type\":\"Question\",\"name\":\"0.0.0.0 有效吗？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"有效，它表示“任意地址”（通常用于把套接字绑定到所有接口），不是真正能访问的地址。\"}}]}"}</script>
+</head>
+
+## 适用场景
+
+### 数据库存储
+
+把 IP 存成 32 位整数，既省空间，又能按范围查询（`WHERE ip BETWEEN x AND y`）。在这里转换范围的首尾两个地址，把两个数字粘贴到查询中。
+
+### 阅读用整数记录 IP 的日志
+
+有些系统用 32 位数字记录 IP。粘贴 3232235777，就能看到 192.168.1.1。
+
+### 反向 DNS 记录
+
+PTR 记录需要倒过来的地址：192.168.1.1 是 1.1.168.192.in-addr.arpa。对 IPv6 来说，就是 32 个倒序的数字，谁也不想手工输入。从列表最后几行复制就行。
+
+### IPv6 展开和压缩
+
+压缩形式 `::1` 和展开形式 `0000:0000:...:0001`。ACL 配置可能只接受其中一种，这个工具两个方向都能转换。
+
+## 工作原理
+
+1. <strong>输入 IP</strong>：IPv4 点分十进制、IPv6 压缩或展开形式、十进制整数，或以 0x 开头的十六进制值。不用说明是哪一种。
+2. <strong>查看标记</strong>：“识别为 IPv4”或“识别为 IPv6”。其他内容会报错，并说明哪里不对，例如某个八位组大于 255。
+3. <strong>复制某种格式</strong>：IPv4：十进制、二进制、十六进制、八进制、32 位整数和 PTR。IPv6：压缩、展开、用于 URL 的带方括号形式、128 位整数、十六进制和 PTR。可以全部复制，或下载文本文件。
+4. <strong>查看地址类型</strong>：显示在列表上方：私有、环回、链路本地（fe80::/10）、唯一本地（fc00::/7）、组播、公共等，IPv4 还会显示类别（A–E）。
+
+## 示例
+
+<p><strong>输入：</strong> <bdi lang="en" dir="ltr" translate="no">{"192.168.1.1"}</bdi></p>
+
+<p><strong>输出：</strong> <bdi lang="en" dir="ltr" translate="no">{"Integer: 3232235777. Hex: 0xc0a80101. Binary: 11000000.10101000.00000001.00000001."}</bdi></p>
+
+---
+
+<p><strong>输入：</strong> <bdi lang="en" dir="ltr" translate="no">{"2001:db8::1"}</bdi></p>
+
+<p><strong>输出：</strong> <bdi lang="en" dir="ltr" translate="no">{"Expanded: 2001:0db8:0000:0000:0000:0000:0000:0001. Hex: 0x20010db8000000000000000000000001."}</bdi></p>
+
+---
+
+<p><strong>输入：</strong> <bdi lang="en" dir="ltr" translate="no">{"167772161"}</bdi></p>
+
+<p><strong>输出：</strong> <bdi lang="en" dir="ltr" translate="no">{"IPv4 10.0.0.1. Type: Private — RFC 1918 (10.0.0.0/8) · Class A."}</bdi></p>
+
+## 常见问题
+
+<details>
+<summary><strong>为什么要把 IP 存成整数？</strong></summary>
+
+占用空间小（4 字节，字符串约 15 个字符），可以按范围查询，索引查找更快。MySQL 用 `INET_ATON()` / `INET_NTOA()` 做这种转换。
+
+</details>
+
+<details>
+<summary><strong>用 IPv4 还是 IPv6？</strong></summary>
+
+新部署应同时支持两者（双栈）。IPv6 是未来（IPv4 在大多数地区已经耗尽）。大多数现代操作系统和路由器都能透明地同时支持两者。
+
+</details>
+
+<details>
+<summary><strong>为什么 `::1` 是有效的 IPv6？</strong></summary>
+
+`::` 代表连续的一段全零组。所以 `::1` = `0:0:0:0:0:0:0:1` = IPv6 环回地址（相当于 IPv4 的 `127.0.0.1`）。
+
+</details>
+
+<details>
+<summary><strong>IPv4 怎样映射到 IPv6 中？</strong></summary>
+
+`::ffff:192.168.1.1` 是“IPv4 映射的 IPv6 地址”：把 IPv4 地址嵌入 IPv6 空间，供双栈 API 使用。工具会显示任何 IPv4 地址的映射形式，也能从映射地址中取出 IPv4 地址。
+
+</details>
+
+<details>
+<summary><strong>128 位整数是什么？</strong></summary>
+
+把整个 IPv6 地址读作一个数，最大为 2^128 − 1，约 3.4 × 10^38。普通的 JavaScript 数字无法精确保存这么大的数，所以工具使用 BigInt，每一位都准确。
+
+</details>
+
+<details>
+<summary><strong>0.0.0.0 有效吗？</strong></summary>
+
+有效，它表示“任意地址”（通常用于把套接字绑定到所有接口），不是真正能访问的地址。
+
+</details>
+
+## 技巧
+
+- 在数据库中，IPv4 存为 INT，IPv6 存为 BINARY(16)，并使用内置的转换函数。
+- 对于日志，在显示时再把整数 IP 转为点分十进制，不要在存储时转。
+- IPv6 缩写：每组的前导零可以省略，`::` 代替一段连续的全零组，只能用一次。
+- 做网络编程时，IPv4 和 IPv6 两条路径都要测试，双栈环境中这很重要。
+- 应该记住的保留范围：10/8、172.16/12、192.168/16（IPv4 私有）；fc00::/7（IPv6 唯一本地）；fe80::/10（链路本地）。
+
+## 立即试用
+
+前往 <strong>[https://ztools.zaions.com/zh-Hans/ip-address-converter](https://ztools.zaions.com/zh-Hans/ip-address-converter)</strong> 打开并使用“IP 地址转换器”。
+
+[打开工具 ↗](https://ztools.zaions.com/zh-Hans/ip-address-converter)
+
+---
+
+<small>最近更新：2026-12-26 · 作者：ZTools 团队 · [在 GitHub 上编辑此页](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/zh-Hans/docusaurus-plugin-content-docs/current/tools/conversion/ip-address-converter.mdx)</small>

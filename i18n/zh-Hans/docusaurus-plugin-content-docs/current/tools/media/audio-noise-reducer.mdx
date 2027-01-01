@@ -1,0 +1,134 @@
+---
+id: audio-noise-reducer
+title: "音频降噪：去除背景中的嘶声和嗡嗡声"
+description: "减少音频中持续的背景噪声（嘶声、嗡嗡声、风扇声）：在你的浏览器中用滤波器加噪声门，或在我们的服务器上用更强的 FFT 降噪（免费登录）。"
+sidebar_label: "音频降噪"
+keywords:
+  - "audio noise reducer"
+  - "remove background noise"
+  - "noise gate audio"
+  - "audio cleanup tool"
+  - "free noise reduction"
+  - "audio denoiser"
+last_update:
+  date: 2026-12-26
+  author: "ZTools 团队"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# 音频降噪
+
+音频降噪工具用来压低录音中持续的背景噪声，例如风扇声、电脑的嗡嗡声、车流声和嘶声，让播客、视频旁白和要分享的录音人声更干净。ZTools 音频降噪有两种模式。在此设备上：用 Web Audio API 运行高通滤波器和平滑的噪声门，由一个强度控制（各个滤波器在高级设置中），可以并排对比原始音频和结果，并导出 16 位 WAV，不会上传任何内容。在我们的服务器上：ffmpeg 的 FFT 降噪逐个频率去除噪声，可选轻度、中或强，默认开启低频隆隆声滤波，可存为 WAV、MP3、M4A 或 FLAC。服务器模式接受不超过 100 MB 和 30 分钟的文件，需要用 Google 免费登录，处理后会立即删除你的文件。
+
+<ToolCTA href="https://ztools.zaions.com/tools/audio-noise-reducer" toolName="音频降噪" kind="server" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"它能去除哪些噪声？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"持续的噪声：嗡嗡声、嘶声、风扇、空调、远处的车流。不断变化的噪声（人声、音乐、碰撞声）难处理得多，还会残留一部分。\"}},{\"@type\":\"Question\",\"name\":\"什么是“音乐噪声”？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"这是降噪过猛的副作用：残留的噪声变成一阵阵有音高的声音，听起来像水声或金属声，原因是对频率压制过度。轻度设置可以避免，强设置则有这个风险。\"}},{\"@type\":\"Question\",\"name\":\"可以去除背景里的人声吗？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"不可以。人声的频谱复杂，随时间变化，和前景的人声很相似。分离两个人的声音需要 AI 声源分离，这个工具不做这件事。\"}},{\"@type\":\"Question\",\"name\":\"哪种模式去除的噪声更多？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"服务器模式：它的 FFT 降噪逐个频率处理，而设备上的模式只过滤低频隆隆声，并压低安静的段落。\"}},{\"@type\":\"Question\",\"name\":\"音频会上传吗？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"只有“在我们的服务器上”模式会上传，它通过 HTTPS 把音频发送到我们自己的处理服务器；处理完成后，服务器会立即删除文件和结果。“在此设备上”模式从不上传任何内容。\"}},{\"@type\":\"Question\",\"name\":\"为什么降噪后我的声音变薄了？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"强度太高时，与噪声重叠的人声频率也被去掉了。降低强度再试一次。\"}}]}"}</script>
+</head>
+
+## 适用场景
+
+### 整理播客/采访录音
+
+在有空调嗡嗡声或笔记本风扇声的房间里录的音。去掉持续的背景声，长节目里的人声听起来更轻松。
+
+### 整理现场录音
+
+有风声或车流声的户外录音。降噪能找回一些被持续环境噪声盖住的清晰度（但有限度，噪声太重，底下的声音已经毁了）。
+
+### 润色语音备忘
+
+在嘈杂的电器旁录的语音备忘。轻度降噪能压低嗡嗡声，又不会让人声发空。
+
+### 转写前的清理
+
+背景噪声会降低语音转文字的准确率。先清理嘈杂的录音，文字稿会更好，对持续的嗡嗡声和嘶声尤其有效。
+
+## 工作原理
+
+1. <strong>添加音频文件</strong>：MP3、WAV、OGG、Opus、FLAC、AAC 或 M4A。服务器模式也接受有声音的视频。
+2. <strong>选择在哪里处理</strong>：“在此设备上”会在你的浏览器中清理，不上传。“在我们的服务器上”使用更强的 FFT 降噪，需要用 Google 免费登录。
+3. <strong>选择强度</strong>：在此设备上，从 50% 开始，再移动滑块调整。在我们的服务器上，从“中”开始；“强”能去除更多噪声，但可能让人声变薄或像泡在水里。
+4. <strong>预览</strong>：在此设备上，原始音频和结果并排显示；服务器模式播放结果。如果人声听起来有处理过的痕迹，就调低强度。
+5. <strong>导出</strong>：在此设备上：16 位 WAV。在我们的服务器上：WAV、MP3、M4A 或 FLAC。原文件绝不会改动。
+
+## 示例
+
+<p><strong>输入：</strong> <bdi lang="en" dir="ltr" translate="no">{"5-min podcast with HVAC hum"}</bdi></p>
+
+<p><strong>输出：</strong> <bdi lang="en" dir="ltr" translate="no">{"Hum much lower; voice intact at medium strength."}</bdi></p>
+
+---
+
+<p><strong>输入：</strong> <bdi lang="en" dir="ltr" translate="no">{"Interview with laptop fan whirr"}</bdi></p>
+
+<p><strong>输出：</strong> <bdi lang="en" dir="ltr" translate="no">{"Fan noise reduced; the voice stands out more clearly."}</bdi></p>
+
+---
+
+<p><strong>输入：</strong> <bdi lang="en" dir="ltr" translate="no">{"Outdoor recording with wind gusts"}</bdi></p>
+
+<p><strong>输出：</strong> <bdi lang="en" dir="ltr" translate="no">{"Steady wind reduced; sudden gusts are harder to remove. Use a wind muff in the field for best results."}</bdi></p>
+
+## 常见问题
+
+<details>
+<summary><strong>它能去除哪些噪声？</strong></summary>
+
+持续的噪声：嗡嗡声、嘶声、风扇、空调、远处的车流。不断变化的噪声（人声、音乐、碰撞声）难处理得多，还会残留一部分。
+
+</details>
+
+<details>
+<summary><strong>什么是“音乐噪声”？</strong></summary>
+
+这是降噪过猛的副作用：残留的噪声变成一阵阵有音高的声音，听起来像水声或金属声，原因是对频率压制过度。轻度设置可以避免，强设置则有这个风险。
+
+</details>
+
+<details>
+<summary><strong>可以去除背景里的人声吗？</strong></summary>
+
+不可以。人声的频谱复杂，随时间变化，和前景的人声很相似。分离两个人的声音需要 AI 声源分离，这个工具不做这件事。
+
+</details>
+
+<details>
+<summary><strong>哪种模式去除的噪声更多？</strong></summary>
+
+服务器模式：它的 FFT 降噪逐个频率处理，而设备上的模式只过滤低频隆隆声，并压低安静的段落。
+
+</details>
+
+<details>
+<summary><strong>音频会上传吗？</strong></summary>
+
+只有“在我们的服务器上”模式会上传，它通过 HTTPS 把音频发送到我们自己的处理服务器；处理完成后，服务器会立即删除文件和结果。“在此设备上”模式从不上传任何内容。
+
+</details>
+
+<details>
+<summary><strong>为什么降噪后我的声音变薄了？</strong></summary>
+
+强度太高时，与噪声重叠的人声频率也被去掉了。降低强度再试一次。
+
+</details>
+
+## 技巧
+
+- 先把录音录干净，再指望后期清理。降噪能找回一些质量，但永远恢复不了被盖住的声音。
+- 从轻度或中等降噪开始，确有需要再加强。强设置带来的瑕疵，比轻微的噪声更难听。
+- 有车流声或空调声这类低于人声范围的噪声时，保持隆隆声滤波开启（默认去除 80 Hz 以下的声音）。
+- 想达到广播级效果，降噪之后再用均衡（EQ）加压缩恢复音色平衡。
+- 保留原文件，清理后的版本无法还原。
+
+## 立即试用
+
+前往 <strong>[https://ztools.zaions.com/zh-Hans/tools/audio-noise-reducer](https://ztools.zaions.com/zh-Hans/tools/audio-noise-reducer)</strong> 打开“音频降噪”。此工具可能会把你输入的内容发送到服务器处理。
+
+[打开工具 ↗](https://ztools.zaions.com/zh-Hans/tools/audio-noise-reducer)
+
+---
+
+<small>最近更新：2026-12-26 · 作者：ZTools 团队 · [在 GitHub 上编辑此页](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/zh-Hans/docusaurus-plugin-content-docs/current/tools/media/audio-noise-reducer.mdx)</small>

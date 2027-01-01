@@ -1,0 +1,123 @@
+---
+id: css-specificity
+title: "Calculadora de especificidade CSS — grátis, no navegador"
+description: "Calcule a especificidade (a, b, c) de qualquer seletor CSS e compare qual regra vence. Digite dois ou mais, com vírgulas, e veja por que um estilo falha."
+sidebar_label: "Calculadora de especificidade CSS"
+keywords:
+  - "css specificity calculator"
+  - "compare css selectors specificity"
+  - "css cascade tool"
+  - "css selector weight"
+  - "css specificity tuple"
+last_update:
+  date: 2026-12-26
+  author: "Equipe do ZTools"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# Calculadora de especificidade CSS
+
+A especificidade CSS decide qual regra vence quando vários seletores apontam para o mesmo elemento. Ela é um trio (a, b, c): a conta os seletores de ID, b conta os de classe, atributo e pseudoclasse, e c conta os de elemento e pseudoelemento. Os trios são comparados a partir da esquerda, e o empate se resolve pela ordem no código. Estilos inline, muitas vezes escritos como (1, 0, 0, 0), vencem qualquer seletor, e !important vence as declarações normais. A Calculadora de especificidade CSS do ZTools analisa qualquer seletor e mostra o trio dele. Digite vários, separados por vírgulas, e ela marca o mais específico.
+
+<ToolCTA href="https://ztools.zaions.com/css-specificity-calculator" toolName="Calculadora de especificidade CSS" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"Onde entra o !important?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"!important promove uma declaração a um nível mais alto da cascata. Dentro desse nível, a especificidade continua valendo. A calculadora só pontua seletores, então pese você o !important e os estilos inline.\"}},{\"@type\":\"Question\",\"name\":\"E :is() e :where()?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\":is(), :not() e :has() assumem a maior especificidade entre os seus argumentos. :where() é sempre (0, 0, 0): foi criado para isso.\"}},{\"@type\":\"Question\",\"name\":\"Pseudoelementos ou pseudoclasses?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Pseudoclasses (:hover, :focus) contam como classes (b). Pseudoelementos (::before, ::after) contam como elementos (c).\"}},{\"@type\":\"Question\",\"name\":\"E a privacidade?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Tudo no navegador.\"}}]}"}</script>
+</head>
+
+## Casos de uso
+
+### Descobrir por que uma regra CSS não se aplica
+
+“Minha regra color: red não funciona.” Cole o seu seletor e o que aparece no painel de estilos do navegador, separados por uma vírgula. Se o outro for marcado como mais específico, é por isso.
+
+### Simplificar um seletor específico demais
+
+#main .nav .item.active a tem (1, 3, 1). Refatorado para .nav__link--active, fica com (0, 1, 0). É mais fácil de sobrescrever depois.
+
+### Ensinar a cascata do CSS
+
+Mostre aos alunos os números por trás das “guerras de especificidade”. Trios concretos explicam melhor do que gestos no ar.
+
+### Evitar um !important desnecessário
+
+Antes de pôr !important, compare o seu seletor com o que o vence. Uma classe a mais muitas vezes basta.
+
+## Como funciona
+
+1. <strong>Digite um seletor</strong> — Qualquer seletor CSS válido: .foo, #bar, div, .a .b &gt; .c, [data-x], :hover, ::before.
+2. <strong>Análise</strong> — O analisador css-tree lê o seletor e conta IDs (a), classes, atributos e pseudoclasses (b) e elementos e pseudoelementos (c).
+3. <strong>O trio na tela</strong> — No formato (a, b, c), comparado da esquerda para a direita. Com um só seletor, cores mostram que parte alimenta qual número.
+4. <strong>Compare vários seletores</strong> — Separe-os com vírgulas. Cada um ganha a sua linha, e o vencedor é marcado como “Mais específico”. Um empate é mostrado como empate; aí vence a regra que vem depois no seu CSS.
+
+## Exemplos
+
+<p><strong>Entrada:</strong> <bdi lang="en" dir="ltr" translate="no">{".button"}</bdi></p>
+
+<p><strong>Saída:</strong> <bdi lang="en" dir="ltr" translate="no">{"Specificity: (0, 1, 0)."}</bdi></p>
+
+---
+
+<p><strong>Entrada:</strong> <bdi lang="en" dir="ltr" translate="no">{"#main .nav .item.active a"}</bdi></p>
+
+<p><strong>Saída:</strong> <bdi lang="en" dir="ltr" translate="no">{"(1, 3, 1) — 1 ID, 3 classes, 1 element."}</bdi></p>
+
+---
+
+<p><strong>Entrada:</strong> <bdi lang="en" dir="ltr" translate="no">{"a.link, .button"}</bdi></p>
+
+<p><strong>Saída:</strong> <bdi lang="en" dir="ltr" translate="no">{"a.link is (0, 1, 1). .button is (0, 1, 0). The first two numbers tie, so the extra element makes a.link the most specific."}</bdi></p>
+
+---
+
+<p><strong>Entrada:</strong> <bdi lang="en" dir="ltr" translate="no">{":is(#main, .sidebar) .btn"}</bdi></p>
+
+<p><strong>Saída:</strong> <bdi lang="en" dir="ltr" translate="no">{"(1, 1, 0). :is() counts as its strongest argument, here the ID, even when the element matched through .sidebar."}</bdi></p>
+
+## Perguntas frequentes
+
+<details>
+<summary><strong>Onde entra o !important?</strong></summary>
+
+!important promove uma declaração a um nível mais alto da cascata. Dentro desse nível, a especificidade continua valendo. A calculadora só pontua seletores, então pese você o !important e os estilos inline.
+
+</details>
+
+<details>
+<summary><strong>E :is() e :where()?</strong></summary>
+
+:is(), :not() e :has() assumem a maior especificidade entre os seus argumentos. :where() é sempre (0, 0, 0): foi criado para isso.
+
+</details>
+
+<details>
+<summary><strong>Pseudoelementos ou pseudoclasses?</strong></summary>
+
+Pseudoclasses (:hover, :focus) contam como classes (b). Pseudoelementos (::before, ::after) contam como elementos (c).
+
+</details>
+
+<details>
+<summary><strong>E a privacidade?</strong></summary>
+
+Tudo no navegador.
+
+</details>
+
+## Dicas
+
+- Mire em (0, 1, 0), ou seja, só seletores de classe. Reserve os IDs para elementos realmente únicos.
+- Quando a sua regra perde, acrescente uma classe a ela ou simplifique o outro seletor. Deixe o !important para o último caso.
+- Em CSS de utilitários (Tailwind), a maioria das classes é (0, 1, 0), e variantes como hover: acrescentam mais um. Entre iguais, decide a ordem na folha de estilos.
+- Para blocos externos que não devem somar especificidade, :where() é o seu aliado.
+
+## Testar agora
+
+Abra Calculadora de especificidade CSS em <strong>[https://ztools.zaions.com/pt-BR/css-specificity-calculator](https://ztools.zaions.com/pt-BR/css-specificity-calculator)</strong> para usar a ferramenta.
+
+[Abrir a ferramenta ↗](https://ztools.zaions.com/pt-BR/css-specificity-calculator)
+
+---
+
+<small>Última atualização: 2026-12-26 · Autoria: Equipe do ZTools · [Editar esta página no GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/pt-BR/docusaurus-plugin-content-docs/current/tools/data/css-specificity.mdx)</small>

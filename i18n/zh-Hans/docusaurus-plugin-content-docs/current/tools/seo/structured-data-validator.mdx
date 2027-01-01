@@ -1,0 +1,128 @@
+---
+id: structured-data-validator
+title: "结构化数据验证：检查 JSON-LD 和 Schema.org"
+description: "粘贴 JSON-LD，边输入边检查：JSON 是否有效、@context、@type，以及 16 种 Schema.org 类型的必需和推荐字段。免费，在你的浏览器中运行。"
+sidebar_label: "结构化数据验证"
+keywords:
+  - "structured data validator"
+  - "json-ld validator"
+  - "schema.org validator"
+  - "rich results test"
+  - "json-ld syntax checker"
+  - "free schema tester"
+  - "json ld checker"
+last_update:
+  date: 2026-12-27
+  author: "ZTools 团队"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# 结构化数据验证
+
+结构化数据验证工具在搜索引擎读取之前，先检查页面的机器可读描述。ZTools 结构化数据验证处理的是 JSON-LD，也就是 Google 推荐的格式：粘贴代码或整个 `&lt;script&gt;` 标签，它会检查 JSON 语法、`@context`、`@type`、嵌套对象和空值。对 16 种常见类型（Article、NewsArticle、BlogPosting、Product、Offer、Organization、LocalBusiness、Person、WebSite、WebPage、FAQPage、BreadcrumbList、Event、Recipe、VideoObject、SoftwareApplication），它还会列出缺少哪些必需字段和推荐字段。不读取 Microdata 和 RDFa。
+
+<ToolCTA href="https://ztools.zaions.com/structured-data-validator" toolName="结构化数据验证" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"JSON-LD、Microdata 和 RDFa，该用哪一种？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"JSON-LD 是 Google 推荐的格式，也最容易维护（放在 \\u003chead> 中的一个 \\u003cscript> 块里）。Microdata 和 RDFa 把属性夹在 HTML 中，更难管理。新网站用 JSON-LD；重构时把旧的 Microdata 转换过来。\"}},{\"@type\":\"Question\",\"name\":\"符合富媒体搜索结果的条件，就等于能得到它吗？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"不等于。符合条件是必要的，但还不够。Google 会根据其他质量信号（E-E-A-T、内容深度、网站声誉）决定何时显示。页面可能 100% 有效，却从来不触发富媒体搜索结果。\"}},{\"@type\":\"Question\",\"name\":\"一个页面可以有多个 JSON-LD 块吗？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"可以，而且当页面确实代表多个实体时就应该这样做（例如带有 BreadcrumbList 的文章，或带有 Organization 的产品页面）。在这里可以一次粘贴所有 script 标签，每个实体都有自己的报告。\"}},{\"@type\":\"Question\",\"name\":\"这与 Google 的 Rich Results Test 有什么不同？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"这个验证工具在你的浏览器中运行，边输入边更新，还会检查没有富媒体搜索结果的类型，例如 Person 和 WebSite。Google 的测试能抓取线上页面，并采用 Google 完整的最新规则。写代码时用这个，发布前用 Google 的。\"}},{\"@type\":\"Question\",\"name\":\"FAQPage 被滥用怎么办，它还会被索引吗？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"2023 年 8 月，Google 把 FAQ 富媒体搜索结果限制在知名的政府和健康网站。其他网站仍可发布 FAQPage 标记，它仍然能描述页面，但不要指望搜索结果中出现可展开的问题。\"}},{\"@type\":\"Question\",\"name\":\"能发现重复或冲突的 schema 吗？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"不能。每个实体单独检查，所以两个 @id 相同的块，或同一产品的不同价格，都会通过。请在报告中自己比较。\"}}]}"}</script>
+</head>
+
+## 适用场景
+
+### 新 JSON-LD 发布前的检查
+
+你给博客模板加上了 Article schema。粘贴进来，马上就能看到标题、作者和日期在不在，以及还缺哪些推荐字段，例如图片和发布者。
+
+### 排查 GSC 为什么报告 schema 错误
+
+GSC 说缺少某个字段。从页面源代码复制 JSON-LD 块粘贴进来，验证工具会指出是哪个实体、缺哪个字段；你可以在输入框中直接修改代码，直到警告消失。
+
+### 从 Microdata 迁移到 JSON-LD
+
+先写好旧 Microdata 的 JSON-LD 版本，在这里验证后再替换。工具只读取新的 JSON-LD，所以请自己对照旧标记核对字段。
+
+### 上线前检查 Product 和 Offer 标记
+
+对 Product，验证工具要求有 name，并推荐 image、brand、offers、sku 和评分。单独粘贴 Offer 时，要求有 price 和 priceCurrency。Google 对商家结果的要求更多，所以最后请再用 Rich Results Test 检查。
+
+## 工作原理
+
+1. <strong>粘贴你的 JSON-LD</strong>：可以只粘贴 JSON，也可以连同 `&lt;script type="application/ld+json"&gt;` 标签一起粘贴。如果粘贴几个 script 标签，其中所有的 JSON-LD 块会一起读取和检查。没有网址输入框。
+2. <strong>用 @type 识别每个实体</strong>：单个对象、数组和 `@graph` 都可以，其中每个实体都有自己的报告。这 16 种以外的类型会得到警告，只做一般检查。
+3. <strong>对照内置列表检查字段</strong>：每种已知类型都有必需字段和推荐字段。工具检查它们是否存在、是否为空，不检查日期或价格是否合理。
+4. <strong>查看通过、未通过和警告</strong>：未通过：JSON 损坏，缺少 `@context` 或 `@type`，缺少必需字段。警告：缺少推荐字段，嵌套对象没有类型，空字符串。“隐藏已通过的检查”只留下有问题的项。
+5. <strong>复制或下载报告</strong>：报告是纯文本文件，列出每个实体的每项检查。
+
+## 示例
+
+<p><strong>输入：</strong> <bdi lang="en" dir="ltr" translate="no">{"JSON-LD Article with @context, @type, headline, author, datePublished"}</bdi></p>
+
+<p><strong>输出：</strong> <bdi lang="en" dir="ltr" translate="no">{"0 failed, 5 warnings: recommended fields image, dateModified, publisher, description and mainEntityOfPage are missing."}</bdi></p>
+
+---
+
+<p><strong>输入：</strong> <bdi lang="en" dir="ltr" translate="no">{"JSON-LD FAQPage with 3 questions"}</bdi></p>
+
+<p><strong>输出：</strong> <bdi lang="en" dir="ltr" translate="no">{"0 failed, 0 warnings. mainEntity is present, and the nested Question and Answer objects are noted as typed. Whether each answer has text is not checked."}</bdi></p>
+
+## 常见问题
+
+<details>
+<summary><strong>JSON-LD、Microdata 和 RDFa，该用哪一种？</strong></summary>
+
+JSON-LD 是 Google 推荐的格式，也最容易维护（放在 `&lt;head&gt;` 中的一个 `&lt;script&gt;` 块里）。Microdata 和 RDFa 把属性夹在 HTML 中，更难管理。新网站用 JSON-LD；重构时把旧的 Microdata 转换过来。
+
+</details>
+
+<details>
+<summary><strong>符合富媒体搜索结果的条件，就等于能得到它吗？</strong></summary>
+
+不等于。符合条件是必要的，但还不够。Google 会根据其他质量信号（E-E-A-T、内容深度、网站声誉）决定何时显示。页面可能 100% 有效，却从来不触发富媒体搜索结果。
+
+</details>
+
+<details>
+<summary><strong>一个页面可以有多个 JSON-LD 块吗？</strong></summary>
+
+可以，而且当页面确实代表多个实体时就应该这样做（例如带有 BreadcrumbList 的文章，或带有 Organization 的产品页面）。在这里可以一次粘贴所有 script 标签，每个实体都有自己的报告。
+
+</details>
+
+<details>
+<summary><strong>这与 Google 的 Rich Results Test 有什么不同？</strong></summary>
+
+这个验证工具在你的浏览器中运行，边输入边更新，还会检查没有富媒体搜索结果的类型，例如 Person 和 WebSite。Google 的测试能抓取线上页面，并采用 Google 完整的最新规则。写代码时用这个，发布前用 Google 的。
+
+</details>
+
+<details>
+<summary><strong>FAQPage 被滥用怎么办，它还会被索引吗？</strong></summary>
+
+2023 年 8 月，Google 把 FAQ 富媒体搜索结果限制在知名的政府和健康网站。其他网站仍可发布 FAQPage 标记，它仍然能描述页面，但不要指望搜索结果中出现可展开的问题。
+
+</details>
+
+<details>
+<summary><strong>能发现重复或冲突的 schema 吗？</strong></summary>
+
+不能。每个实体单独检查，所以两个 `@id` 相同的块，或同一产品的不同价格，都会通过。请在报告中自己比较。
+
+</details>
+
+## 技巧
+
+- 统一使用 JSON-LD，重构时逐步淘汰 Microdata。
+- 对 Article/BlogPosting，始终同时包含 `datePublished` 和 `dateModified`；`dateModified` 是内容新鲜度的信号。
+- 对 Product schema，从一开始就在 offers 中填写 price 和 priceCurrency；没有它们，产品无法在搜索中显示价格。
+- 每次更改 CMS 模板后都重新验证；一个模板错误会在使用它的每个页面上重复。
+
+## 立即试用
+
+前往 <strong>[https://ztools.zaions.com/zh-Hans/structured-data-validator](https://ztools.zaions.com/zh-Hans/structured-data-validator)</strong> 打开并使用“结构化数据验证”。
+
+[打开工具 ↗](https://ztools.zaions.com/zh-Hans/structured-data-validator)
+
+---
+
+<small>最近更新：2026-12-27 · 作者：ZTools 团队 · [在 GitHub 上编辑此页](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/zh-Hans/docusaurus-plugin-content-docs/current/tools/seo/structured-data-validator.mdx)</small>

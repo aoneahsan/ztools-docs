@@ -1,0 +1,131 @@
+---
+id: json-viewer
+title: "JSON 查看器：在线树形浏览，可折叠、可搜索，免费"
+description: "用树形结构查看、展开、折叠和搜索 JSON。点击任意键或值，就能看到它的路径，例如 $.data.users[3]，并复制到你自己的代码中。"
+sidebar_label: "JSON 查看器"
+keywords:
+  - "json viewer online"
+  - "json tree viewer"
+  - "view json file"
+  - "json explorer"
+  - "json browser"
+last_update:
+  date: 2026-12-27
+  author: "ZTools 团队"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# JSON 查看器
+
+JSON 查看器把 JSON 显示为一棵树：对象和数组可以展开和折叠，值按类型上色，数组会标明有多少项，搜索会标出匹配的键和值。普通的代码编辑器把所有内容都摊在眼前，查看器则能藏起无关的部分，让你专注于深层对象的某一个分支。ZTools JSON 查看器在浏览器中运行。粘贴 JSON，可以一次全部展开或折叠，搜索键和值，点击任意节点还能查看并复制它的路径，例如 $.data.users[3]。原始视图把同样的数据显示为格式化的文本。调试 API 响应、浏览导出的配置、研究第三方架构时，不用写代码就能看明白。
+
+<ToolCTA href="https://ztools.zaions.com/json-viewer" toolName="JSON 查看器" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"能处理多大的文件？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"没有固定限制，取决于你设备的内存。超过 500 项的列表，在树中显示前 500 项，以及后面含有搜索匹配的项；原始视图显示全部内容。文件特别大时，请在命令行中使用 jq。\"}},{\"@type\":\"Question\",\"name\":\"我的数据会上传到什么地方吗？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"不会。解析和显示都在你的浏览器中完成，数据绝不会离开你的设备。\"}},{\"@type\":\"Question\",\"name\":\"支持 JSON5 / JSONC（带注释）吗？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"只支持严格的 JSON，有注释或尾随逗号就无法解析。请先用支持 JSON5 的工具转换。\"}},{\"@type\":\"Question\",\"name\":\"可以编辑 JSON 吗？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"可以，在输入框中编辑，树会随着输入更新。树本身是只读的。想把文本整理整齐，请使用 JSON 格式化。\"}},{\"@type\":\"Question\",\"name\":\"它和 JSON 格式化有什么不同？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"JSON 格式化美化文本；查看器显示一棵可以点击浏览的树。数据相同，界面不同，各有各的用处。\"}},{\"@type\":\"Question\",\"name\":\"可以分享树的链接吗？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"不可以，粘贴的 JSON 只留在本地。要分享，请使用 Gist 或你们团队的代码审查工具。\"}}]}"}</script>
+</head>
+
+## 适用场景
+
+### 调试 API 响应
+
+Postman 或 curl 返回了 200 KB 的 JSON。粘贴到树形查看器中，几秒就能看出哪些字段缺失或为 null，比滚动原始文本快得多。
+
+### 浏览配置文件
+
+package.json、composer.json、导出的应用设置，都会越写越深。查看器可以折叠你不需要的部分，让你专心看正在检查的那一段。
+
+### 查看第三方架构
+
+OpenAPI、JSON Schema 和 GraphQL 内省的结果都很庞大。先全部折叠，再展开要看的地方，5 MB 的一大团数据也能理出头绪。
+
+### 肉眼对比两个响应
+
+并排打开两个查看器标签页，在两边展开同一路径，缺了哪个字段立刻就能发现。
+
+## 工作原理
+
+1. <strong>粘贴 JSON</strong>：粘贴文本，或点击“示例”。工具用原生的 JSON.parse 解析。JSON 无效时会显示错误所在的行和列，通常还会提示怎样修正。
+2. <strong>显示树形结构</strong>：对象和数组带有标记，注明有多少个键或多少项。值按类型上色（字符串、数字、布尔值、null）。很长的整数会保留每一位数字。
+3. <strong>展开或折叠</strong>：点击节点旁的箭头来展开或折叠，也可以用“全部展开”和“全部折叠”。节点超过 4,000 个的文档，打开时嵌套部分是折叠的。
+4. <strong>搜索和复制</strong>：搜索框会标出匹配的键和值，并展开它们所在的分支。点击任意节点查看路径，再点击“复制路径”。
+
+## 示例
+
+<p><strong>输入：</strong> <bdi lang="en" dir="ltr" translate="no">{"{\"users\":[{\"id\":1,\"name\":\"Alice\"},{\"id\":2,\"name\":\"Bob\"}]}"}</bdi></p>
+
+<p><strong>输出：</strong> <bdi lang="en" dir="ltr" translate="no">{"A tree with \"users\" (2 items), then 0 and 1, each with an \"id\" and a \"name\". Click the arrow beside \"users\" to close the whole array."}</bdi></p>
+
+---
+
+<p><strong>输入：</strong> <bdi lang="en" dir="ltr" translate="no">{"Search \"Alice\""}</bdi></p>
+
+<p><strong>输出：</strong> <bdi lang="en" dir="ltr" translate="no">{"One match, marked at users → 0 → name. Click it, and \"Copy path\" gives $.users[0].name."}</bdi></p>
+
+---
+
+<p><strong>输入：</strong> <bdi lang="en" dir="ltr" translate="no">{"{\"a\":1,}"}</bdi></p>
+
+<p><strong>输出：</strong> <bdi lang="en" dir="ltr" translate="no">{"An error at line 1, column 8, with a hint: JSON does not allow a trailing comma before \"}\"."}</bdi></p>
+
+## 常见问题
+
+<details>
+<summary><strong>能处理多大的文件？</strong></summary>
+
+没有固定限制，取决于你设备的内存。超过 500 项的列表，在树中显示前 500 项，以及后面含有搜索匹配的项；原始视图显示全部内容。文件特别大时，请在命令行中使用 jq。
+
+</details>
+
+<details>
+<summary><strong>我的数据会上传到什么地方吗？</strong></summary>
+
+不会。解析和显示都在你的浏览器中完成，数据绝不会离开你的设备。
+
+</details>
+
+<details>
+<summary><strong>支持 JSON5 / JSONC（带注释）吗？</strong></summary>
+
+只支持严格的 JSON，有注释或尾随逗号就无法解析。请先用支持 JSON5 的工具转换。
+
+</details>
+
+<details>
+<summary><strong>可以编辑 JSON 吗？</strong></summary>
+
+可以，在输入框中编辑，树会随着输入更新。树本身是只读的。想把文本整理整齐，请使用 JSON 格式化。
+
+</details>
+
+<details>
+<summary><strong>它和 JSON 格式化有什么不同？</strong></summary>
+
+JSON 格式化美化文本；查看器显示一棵可以点击浏览的树。数据相同，界面不同，各有各的用处。
+
+</details>
+
+<details>
+<summary><strong>可以分享树的链接吗？</strong></summary>
+
+不可以，粘贴的 JSON 只留在本地。要分享，请使用 Gist 或你们团队的代码审查工具。
+
+</details>
+
+## 技巧
+
+- 先全部折叠，再逐层展开，比滚动 10,000 行原始文本强多了。
+- 编写测试脚本或 jq 查询时，用“复制路径”，长路径就不会输错。用于 jq 时，去掉开头的 $。
+- 打开两个查看器标签页对比两个响应，把展开的路径对齐，差异就看得出来。
+- 要浏览对象数组，点击“全部折叠”，再展开根节点和数组。每个元素保持折叠，并显示它有多少个键。
+
+## 立即试用
+
+前往 <strong>[https://ztools.zaions.com/zh-Hans/json-viewer](https://ztools.zaions.com/zh-Hans/json-viewer)</strong> 打开并使用“JSON 查看器”。
+
+[打开工具 ↗](https://ztools.zaions.com/zh-Hans/json-viewer)
+
+---
+
+<small>最近更新：2026-12-27 · 作者：ZTools 团队 · [在 GitHub 上编辑此页](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/zh-Hans/docusaurus-plugin-content-docs/current/tools/data/json-viewer.mdx)</small>

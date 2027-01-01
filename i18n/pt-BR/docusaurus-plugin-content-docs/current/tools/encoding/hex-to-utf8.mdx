@@ -1,0 +1,135 @@
+---
+id: hex-to-utf8
+title: "Conversor de hex para UTF-8 — decodifique bytes hex em texto"
+description: "Converta uma sequência de bytes hex de volta em texto UTF-8. Aceita separadores e prefixos. No modo tolerante, um byte quebrado vira um marcador, não um erro."
+sidebar_label: "Conversor de hex para UTF-8"
+keywords:
+  - "hex to utf-8"
+  - "hex to text"
+  - "decode hex utf8"
+  - "unicode hex decoder"
+  - "free hex decoder"
+  - "byte stream to text"
+  - "utf8 hex round-trip"
+last_update:
+  date: 2026-12-26
+  author: "Equipe do ZTools"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# Conversor de hex para UTF-8
+
+Um conversor de hex para UTF-8 lê uma sequência de bytes em hex e os decodifica como texto UTF-8: o inverso do UTF-8 para hex. Ele ajuda quando você copia bytes de um editor hex, de uma captura de pacotes, de um log ou de um stack trace e precisa ver o texto original. O Conversor de hex para UTF-8 do ZTools aceita qualquer formatação: espaços, vírgulas, prefixos 0x, quebras de linha. Por padrão, ele põe U+FFFD (o caractere de substituição) onde os bytes não são UTF-8 válido, então você ainda vê a parte legível. Uma opção rígida mostra um erro no lugar.
+
+<ToolCTA href="https://ztools.zaions.com/hex-to-utf8" toolName="Conversor de hex para UTF-8" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"Meu hex decodifica em lixo\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Os bytes provavelmente não são UTF-8. Arquivos antigos do Windows costumam usar Windows-1252, em que é é o byte único e9. Esta ferramenta decodifica só UTF-8, então use um conversor para aquela codificação.\"}},{\"@type\":\"Question\",\"name\":\"O que quer dizer \\\"U+FFFD\\\" na saída?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"É o caractere de substituição do Unicode — o decodificador o põe onde os bytes não são UTF-8 válido. O texto dos dois lados mostra mais ou menos onde olhar no hex.\"}},{\"@type\":\"Question\",\"name\":\"Posso decodificar hex com maiúsculas e minúsculas misturadas?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Sim — maiúsculas, minúsculas ou misturadas, tudo é aceito.\"}},{\"@type\":\"Question\",\"name\":\"E se minha entrada tiver prefixos 0x?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"São removidos sozinhos. 0x48 0x65 0x6c decodifica certo.\"}},{\"@type\":\"Question\",\"name\":\"Por que o tamanho do texto é diferente do número de bytes?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"O UTF-8 usa vários bytes em alguns caracteres. 6 bytes podem ser 2 caracteres chineses (3 bytes cada) ou 6 letras simples, sem acento.\"}},{\"@type\":\"Question\",\"name\":\"Serve para dados binários?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Só quando o binário tem texto UTF-8. Binário puro (imagens, executáveis) vira lixo; para o que não é texto, use um visualizador hex.\"}}]}"}</script>
+</head>
+
+## Casos de uso
+
+### Ler hex em logs
+
+Os logs às vezes trazem um bloco em hex ("48 65 6c 6c 6f"). Decodifique para "Hello" e confirme o que o sistema realmente viu.
+
+### Inspecionar no editor hex
+
+Abra um arquivo binário em um editor hex, copie um trecho que pareça texto e decodifique para ver o que diz.
+
+### Analisar pacotes de rede
+
+O Wireshark mostra os bytes do conteúdo. Decodifique para ver se é JSON, um envelope SOAP ou texto legível.
+
+### Conferir a ida e a volta
+
+Texto → hex → texto não pode perder nada. Uma diferença revela um erro de codificação.
+
+## Como funciona
+
+1. <strong>Cole o hex</strong> — Pode ser separado por espaços, sem separador, com prefixo 0x, separado por vírgulas ou um por linha. Espaços, os prefixos 0x e \\x e os sinais , ; : | . _ - são ignorados.
+2. <strong>Corrija o que o aviso apontar</strong> — Cada byte precisa de dois dígitos. Um número ímpar de dígitos ou uma letra fora de A a F gera um aviso que diz o que está errado.
+3. <strong>Decodifique o UTF-8</strong> — O texto aparece enquanto você digita. Bytes que não são UTF-8 válido viram �, a menos que você ative “UTF-8 estrito”, que mostra um erro no lugar.
+4. <strong>Troque o marcador</strong> — Em Configurações avançadas você pode trocar o � por qualquer texto de até 8 caracteres ou deixar o campo vazio para descartar os bytes quebrados.
+5. <strong>Copie ou baixe</strong> — Copie o texto ou baixe em um arquivo .txt.
+
+## Exemplos
+
+<p><strong>Entrada:</strong> <bdi lang="en" dir="ltr" translate="no">{"48 65 6c 6c 6f"}</bdi></p>
+
+<p><strong>Saída:</strong> <bdi lang="en" dir="ltr" translate="no">{"Hello"}</bdi></p>
+
+---
+
+<p><strong>Entrada:</strong> <bdi lang="en" dir="ltr" translate="no">{"e2 82 ac"}</bdi></p>
+
+<p><strong>Saída:</strong> <bdi lang="en" dir="ltr" translate="no">{"€"}</bdi></p>
+
+---
+
+<p><strong>Entrada:</strong> <bdi lang="en" dir="ltr" translate="no">{"f0 9f 9a 80"}</bdi></p>
+
+<p><strong>Saída:</strong> <bdi lang="en" dir="ltr" translate="no">{"🚀"}</bdi></p>
+
+## Perguntas frequentes
+
+<details>
+<summary><strong>Meu hex decodifica em lixo</strong></summary>
+
+Os bytes provavelmente não são UTF-8. Arquivos antigos do Windows costumam usar Windows-1252, em que é é o byte único e9. Esta ferramenta decodifica só UTF-8, então use um conversor para aquela codificação.
+
+</details>
+
+<details>
+<summary><strong>O que quer dizer "U+FFFD" na saída?</strong></summary>
+
+É o caractere de substituição do Unicode — o decodificador o põe onde os bytes não são UTF-8 válido. O texto dos dois lados mostra mais ou menos onde olhar no hex.
+
+</details>
+
+<details>
+<summary><strong>Posso decodificar hex com maiúsculas e minúsculas misturadas?</strong></summary>
+
+Sim — maiúsculas, minúsculas ou misturadas, tudo é aceito.
+
+</details>
+
+<details>
+<summary><strong>E se minha entrada tiver prefixos 0x?</strong></summary>
+
+São removidos sozinhos. `0x48 0x65 0x6c` decodifica certo.
+
+</details>
+
+<details>
+<summary><strong>Por que o tamanho do texto é diferente do número de bytes?</strong></summary>
+
+O UTF-8 usa vários bytes em alguns caracteres. 6 bytes podem ser 2 caracteres chineses (3 bytes cada) ou 6 letras simples, sem acento.
+
+</details>
+
+<details>
+<summary><strong>Serve para dados binários?</strong></summary>
+
+Só quando o binário tem texto UTF-8. Binário puro (imagens, executáveis) vira lixo; para o que não é texto, use um visualizador hex.
+
+</details>
+
+## Dicas
+
+- Se o texto sair embaralhado, a origem pode ser Windows-1252, Latin-1 ou UTF-16. Um 00 depois de cada letra é sinal de UTF-16.
+- Para conferir a ida e a volta, codifique o texto no Conversor de UTF-8 para hex, cole o resultado aqui e compare.
+- Quando aparece um byte estranho no meio do texto, o � mostra onde ele quebrou.
+- Ative “UTF-8 estrito” quando você só quer saber se um conjunto de bytes está limpo.
+- Uma marca de ordem de bytes (ef bb bf) no começo é retirada do texto, então não estranhe se parecer que faltam três bytes.
+
+## Testar agora
+
+Abra Conversor de hex para UTF-8 em <strong>[https://ztools.zaions.com/pt-BR/hex-to-utf8](https://ztools.zaions.com/pt-BR/hex-to-utf8)</strong> para usar a ferramenta.
+
+[Abrir a ferramenta ↗](https://ztools.zaions.com/pt-BR/hex-to-utf8)
+
+---
+
+<small>Última atualização: 2026-12-26 · Autoria: Equipe do ZTools · [Editar esta página no GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/pt-BR/docusaurus-plugin-content-docs/current/tools/encoding/hex-to-utf8.mdx)</small>

@@ -1,0 +1,134 @@
+---
+id: date-time-extractor
+title: "日期和时间提取：从文本中取出日期，转为 ISO 格式"
+description: "从文本中提取多种格式的日期和时间，并得到 ISO 8601 形式。能识别美国和英国的顺序、英文月份名，以及 yesterday、3 days ago 这样的说法。"
+sidebar_label: "日期和时间提取"
+keywords:
+  - "date extractor"
+  - "extract dates from text"
+  - "time extractor"
+  - "iso 8601 normaliser"
+  - "date parser"
+  - "free date extractor"
+last_update:
+  date: 2026-12-26
+  author: "ZTools 团队"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# 日期和时间提取
+
+日期和时间提取工具扫描随意书写的文本，取出它能识别的每个日期，例如“Jan 5, 2024”、“5/1/2024”、“2024-01-05”、“yesterday”、“3 days ago”，并统一为 ISO 8601（2024-01-05），方便后续排序、筛选或交给程序使用。ZTools 日期和时间提取完全在浏览器中运行，支持美国（MM/DD）和英国/欧盟（DD/MM）的顺序、ISO 日期时间、Unix 时间戳和简单的相对日期，会标出不可能存在的日期，并同时输出原文和 ISO 形式。
+
+<ToolCTA href="https://ztools.zaions.com/date-time-extractor" toolName="日期和时间提取" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"含义不明的日期怎么处理？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"按你选择的顺序解读。“5/1/2024”= 5 月 1 日（美国）或 1 月 5 日（英国/欧盟），该行会标明顺序为推测。如果文本中两种都有，用不同设置各跑一遍再对比。\"}},{\"@type\":\"Question\",\"name\":\"时区怎么处理？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"带时差的 ISO 日期时间会换算为 UTC：2024-01-05T15:00:00-05:00 变成 20:00 UTC。没有时差的，时间保持原样。“EST”这样的时区名称不会识别。\"}},{\"@type\":\"Question\",\"name\":\"能解析“3 days ago”吗？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"能。它识别 today、yesterday、tomorrow，以及带数字的“N days ago”和“in N days”，都从今天算起。周、月和星期名称（“next Friday”）不会识别。\"}},{\"@type\":\"Question\",\"name\":\"会提取不完整的日期吗？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"不会。日期必须有日、月和四位数的年份，所以“January 2024”和“5/1/24”会跳过。\"}},{\"@type\":\"Question\",\"name\":\"输入会上传吗？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"不会，只在你的设备上处理。\"}},{\"@type\":\"Question\",\"name\":\"支持哪些语言？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"月份名和相对说法只识别英文。数字日期和 ISO 日期在任何语言的文本中都能识别。\"}}]}"}</script>
+</head>
+
+## 适用场景
+
+### 从邮件/聊天记录整理时间线
+
+粘贴夹有日期的长邮件往来，工具会找出提到的每个日期，方便还原事件的时间线。
+
+### 跟踪文档版本
+
+旧文档中提到多个修订日期。结果按日期先后排列，各次修订自然排好。
+
+### 检查合同
+
+粘贴合同文本，列出其中每个完整的日期：签署、开始、续约、结束。2 月 30 日这种不可能的日期会标为无效。
+
+### 日志和导出文件的时间戳
+
+日志或导出的数据中有 1700000000 这样的 Unix 时间戳。工具会把每个时间戳转成看得懂的 UTC 日期和时间（2023-11-14 22:13:20）。
+
+## 工作原理
+
+1. <strong>粘贴源文本</strong>：随意书写的英文文本，或最大 15 MB 的文本文件。支持多个段落。
+2. <strong>选择日期顺序</strong>：月在前（美国）还是日在前，决定了 03/04/2024 怎么读。选“自动”时，斜杠表示月在前，点或短横线表示日在前。某一部分大于 12 时，顺序就能确定。
+3. <strong>设置开关</strong>：去除重复项和按时间排序默认开启。可以排除相对日期；保留时，“yesterday”从今天算起。
+4. <strong>提取</strong>：依次尝试每种模式：ISO 日期和时间、数字日期、带月份名的日期、Unix 时间戳和相对说法。两者重叠时，取较长的那个。
+5. <strong>统一格式并导出</strong>：以 ISO 8601 输出。CSV 包含原文、ISO 值、星期、时间和格式；也可以导出 JSON 或纯文本。
+
+## 示例
+
+<p><strong>输入：</strong> <bdi lang="en" dir="ltr" translate="no">{"\"Meeting on Jan 5, 2024 at 3pm UK time\""}</bdi></p>
+
+<p><strong>输出：</strong> <bdi lang="en" dir="ltr" translate="no">{"2024-01-05, a Friday. The time \"3pm\" is not read: times are picked up only in ISO date-times such as 2024-01-05T15:00."}</bdi></p>
+
+---
+
+<p><strong>输入：</strong> <bdi lang="en" dir="ltr" translate="no">{"\"Shipped 3 days ago, invoice due in 5 days\""}</bdi></p>
+
+<p><strong>输出：</strong> <bdi lang="en" dir="ltr" translate="no">{"If today is 2026-05-05: 2026-05-02 and 2026-05-10."}</bdi></p>
+
+---
+
+<p><strong>输入：</strong> <bdi lang="en" dir="ltr" translate="no">{"\"5/1/2024\" read as month first, then as day first"}</bdi></p>
+
+<p><strong>输出：</strong> <bdi lang="en" dir="ltr" translate="no">{"2024-05-01 with month first, 2024-01-05 with day first. Both carry a \"guessed order\" label."}</bdi></p>
+
+## 常见问题
+
+<details>
+<summary><strong>含义不明的日期怎么处理？</strong></summary>
+
+按你选择的顺序解读。“5/1/2024”= 5 月 1 日（美国）或 1 月 5 日（英国/欧盟），该行会标明顺序为推测。如果文本中两种都有，用不同设置各跑一遍再对比。
+
+</details>
+
+<details>
+<summary><strong>时区怎么处理？</strong></summary>
+
+带时差的 ISO 日期时间会换算为 UTC：2024-01-05T15:00:00-05:00 变成 20:00 UTC。没有时差的，时间保持原样。“EST”这样的时区名称不会识别。
+
+</details>
+
+<details>
+<summary><strong>能解析“3 days ago”吗？</strong></summary>
+
+能。它识别 today、yesterday、tomorrow，以及带数字的“N days ago”和“in N days”，都从今天算起。周、月和星期名称（“next Friday”）不会识别。
+
+</details>
+
+<details>
+<summary><strong>会提取不完整的日期吗？</strong></summary>
+
+不会。日期必须有日、月和四位数的年份，所以“January 2024”和“5/1/24”会跳过。
+
+</details>
+
+<details>
+<summary><strong>输入会上传吗？</strong></summary>
+
+不会，只在你的设备上处理。
+
+</details>
+
+<details>
+<summary><strong>支持哪些语言？</strong></summary>
+
+月份名和相对说法只识别英文。数字日期和 ISO 日期在任何语言的文本中都能识别。
+
+</details>
+
+## 技巧
+
+- 相信含义不明的日期之前，先设好日期顺序。顺序错了，得到的错误日期看上去仍然像对的。
+- 处理旧文档时打开“排除相对日期”，因为“yesterday”是从今天算起，不是从写下它的那天算起。
+- 做审计时，把原文和解析出的 ISO 值放在一起保留，来源的原意才不会丢。
+- 先看标着“顺序为推测”或无效的行，其余的很少需要再看一遍。
+- 需要对提取出的日期做加减，可以接着用日期计算器。
+
+## 立即试用
+
+前往 <strong>[https://ztools.zaions.com/zh-Hans/date-time-extractor](https://ztools.zaions.com/zh-Hans/date-time-extractor)</strong> 打开并使用“日期和时间提取”。
+
+[打开工具 ↗](https://ztools.zaions.com/zh-Hans/date-time-extractor)
+
+---
+
+<small>最近更新：2026-12-26 · 作者：ZTools 团队 · [在 GitHub 上编辑此页](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/zh-Hans/docusaurus-plugin-content-docs/current/tools/extractor/date-time-extractor.mdx)</small>

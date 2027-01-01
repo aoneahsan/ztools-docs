@@ -1,124 +1,124 @@
 ---
 id: base32-encoder
-title: "Base32 Encoder & Decoder — RFC 4648 Compliant, Online"
-description: "Encode binary or text to Base32 (RFC 4648) and decode back. Case-insensitive, no ambiguous characters. Used in TOTP, S3 keys, DNS. Also writes Base32hex."
+title: "Base32 Encoder & Decoder — RFC 4648 and Base32hex, Online"
+description: "Encode text to Base32 (RFC 4648) and decode it back. Case-insensitive, with no 0, 1, 8 or 9 to misread. Used for authenticator keys. Also writes Base32hex."
 sidebar_label: "Base32 Encoder/Decoder"
 keywords:
   - "base32 encoder"
   - "base32 decoder"
   - "rfc 4648 base32"
-  - "totp secret decoder"
+  - "base32 decode online"
   - "base32hex"
-  - "crockford base32"
+  - "base32 to text"
   - "free base32 tool"
 last_update:
-  date: 2026-05-05
-  author: The ZTools team
+  date: 2026-12-26
+  author: "The ZTools team"
 ---
 
 import ToolCTA from '@site/src/components/ToolCTA';
 
 # Base32 Encoder/Decoder
 
-Base32 is a binary-to-text encoding that uses 32 characters (A-Z and 2-7) to represent 5 bytes per 8 characters of output. The ZTools Base32 Encoder & Decoder follows RFC 4648, supporting standard Base32 (A-Z, 2-7) and Base32hex (0-9, A-V) variants. Base32 is used in TOTP authenticator apps (the QR codes contain a Base32-encoded secret), S3 access keys, DNS responses, and case-insensitive identifiers because its alphabet excludes ambiguous characters (no 0/O, no 1/I) and is case-insensitive.
+Base32 is a binary-to-text encoding that uses 32 characters (A-Z and 2-7) to represent 5 bytes per 8 characters of output. The ZTools Base32 Encoder & Decoder follows RFC 4648, supporting standard Base32 (A-Z, 2-7) and Base32hex (0-9, A-V) variants. Base32 is used in TOTP authenticator apps (the setup key is a Base32 string), Tor onion addresses, and other identifiers that people read or type, because capitals do not matter and the digits 0 and 1 are never used, so nobody takes them for O and I.
 
 <ToolCTA href="https://ztools.zaions.com/base32-encoder" toolName="Base32 Encoder/Decoder" kind="browser" />
 
 ## Use cases
 
-### Decoding a TOTP secret from an authenticator QR code
+### Checking a setup key from an authenticator app
 
-Two-factor authentication apps store the shared secret as a Base32 string. When migrating between apps or backing up secrets, decode the Base32 here, save the raw bytes, and re-encode when registering with a new device.
+When you add an account by hand, the site shows a Base32 key. Paste it here in Decode mode: if a character is wrong, such as a 0 or a 1, the message names it. The decoded text itself will look like nonsense, because these keys are random bytes. Treat the key like a password.
 
-### Generating case-insensitive identifiers for shared URLs
+### Making codes people can read aloud
 
-Base32 strings can be spoken aloud and typed without case sensitivity issues — useful for short URL codes, redemption codes, or anything users have to read or type.
+Base32 strings can be read out and typed without worrying about capitals, which suits redemption codes and reference numbers. Turn on Lowercase output if you want them in small letters.
 
-### Encoding binary data for DNS TXT records
+### Putting data into a DNS name or a filename
 
-DNS TXT record content has limited charset support. Base32 fits cleanly without escaping, unlike Base64 which uses `+`, `/`, `=`. Useful for email auth (DKIM) or telemetry payloads.
+DNS names ignore case, and so do many file systems, so Base64 can get mangled there. Base32 survives. Switch off the `=` padding first, since `=` is not allowed in a host name.
 
-### Working with Z-Base-32 or Crockford's Base32 (with mode switching)
+### Comparing Base32 and Base32hex
 
-Different Base32 variants exist (Z-Base-32 for human-friendly encoding, Crockford's for short identifiers). The tool supports the standard variants and translates between them when needed.
+The two RFC 4648 alphabets look alike but do not mix. Encode the same text with each to see the difference. If a string will not decode, try the other alphabet. Crockford's Base32 and z-base-32 are not included.
 
 ## How it works
 
-1. **Paste text or hex into the input pane** — For encoding: raw text or hex bytes (`0xDEADBEEF`). For decoding: Base32 string (case-insensitive, padding optional).
-2. **Choose the variant** — Standard Base32 (RFC 4648, A-Z + 2-7), Base32hex (RFC 4648, 0-9 + A-V), or Crockford's Base32.
-3. **Click Convert** — Encoding: each 5-byte block becomes 8 Base32 chars (with `=` padding for partial blocks). Decoding: 8 chars become 5 bytes (padding stripped automatically).
-4. **Review the output** — Output shown with byte count and character count. Decoded binary is shown as hex + UTF-8 attempt for readability.
-5. **Copy or download** — One-click copy or save decoded binary as `.bin`.
+1. <strong>Choose Encode or Decode, then paste</strong> — To encode, any text; it is read as UTF-8. To decode, a Base32 string: capitals, spaces, line breaks, and missing padding do not matter.
+2. <strong>Choose the variant</strong> — Standard Base32 (RFC 4648, A-Z + 2-7), or Base32hex (RFC 4648, 0-9 + A-V). The choice is in Advanced settings.
+3. <strong>Read the result as you type</strong> — Encoding: each 5-byte block becomes 8 Base32 chars (with `=` padding for partial blocks). Decoding: 8 chars become 5 bytes (padding is ignored).
+4. <strong>Set the output format</strong> — For encoded text you can switch padding off, use lowercase, or wrap lines at 64, 76, or 80 characters.
+5. <strong>Copy or download</strong> — Copy the output or save it as a text file. Swap sends the output back through the other way.
 
 ## Examples
 
-**Input:** Encode: "Hello"
+<strong>Input:</strong> Encode: "Hello"
 
-**Output:** JBSWY3DPEB3W64TMMQ======
+<strong>Output:</strong> JBSWY3DP
 
 ---
 
-**Input:** Decode: JBSWY3DPEB3W64TMMQ======
+<strong>Input:</strong> Decode: jbsw y3dp
 
-**Output:** Hello
+<strong>Output:</strong> Hello
 
 ## Frequently asked questions
 
 <details>
-<summary>**How does Base32 differ from Base64?**</summary>
+<summary><strong>How does Base32 differ from Base64?</strong></summary>
 
-Base64 uses 64 characters (A-Z, a-z, 0-9, `+`, `/`) and encodes 3 bytes per 4 characters. Base32 uses 32 characters (A-Z, 2-7) and encodes 5 bytes per 8 characters. Base32 is ~20% larger but case-insensitive and avoids URL/filename-unsafe chars.
-
-</details>
-
-<details>
-<summary>**Why does Base32 skip 0, 1, 8, 9?**</summary>
-
-To avoid ambiguity — `0` looks like `O`, `1` looks like `I` and `l`, `8` and `9` aren't needed in the 32-char alphabet. The omission makes Base32 strings safer to dictate or transcribe by hand.
+Base64 uses 64 characters (A-Z, a-z, 0-9, `+`, `/`) and encodes 3 bytes per 4 characters. Base32 uses 32 characters (A-Z, 2-7) and encodes 5 bytes per 8 characters. Base32 output is about 20% longer, but it ignores case and has no `+` or `/`.
 
 </details>
 
 <details>
-<summary>**Is the padding (`=`) required?**</summary>
+<summary><strong>Why does Base32 skip 0, 1, 8, 9?</strong></summary>
 
-RFC 4648 requires it for unambiguous decoding of streams. For self-contained strings, padding is often optional and decoders accept both. The tool emits padding by default but accepts unpadded input.
+The alphabet needs only 32 characters: 26 letters and 6 digits. RFC 4648 leaves out 0 and 1 because they look like O and I or l. It keeps 2 to 7, so 8 and 9 are not needed; 8 also looks like B.
 
 </details>
 
 <details>
-<summary>**What is Base32hex?**</summary>
+<summary><strong>Is the padding (`=`) required?</strong></summary>
+
+RFC 4648 asks for it unless the format that uses Base32 says otherwise, and many decoders accept both. The tool emits padding by default but accepts unpadded input.
+
+</details>
+
+<details>
+<summary><strong>What is Base32hex?</strong></summary>
 
 A variant using 0-9 + A-V (instead of A-Z + 2-7). Order is preserved with binary, so sorted Base32hex strings sort the same as their decoded bytes — useful for sortable identifiers.
 
 </details>
 
 <details>
-<summary>**Why do TOTP secrets use Base32?**</summary>
+<summary><strong>Why do TOTP secrets use Base32?</strong></summary>
 
-TOTP authenticator apps need users to type the secret on tiny phone keyboards in some setup flows. Base32's case-insensitive, ambiguity-free alphabet is the safest choice for human transcription.
+When the QR code cannot be scanned, people type the key on a phone keyboard. With Base32 the case does not matter and there is no 0 or 1 to confuse with a letter.
 
 </details>
 
 <details>
-<summary>**Is the encoding offline?**</summary>
+<summary><strong>Is my text uploaded?</strong></summary>
 
-Yes. The tool runs entirely in your browser and never uploads input.
+No. The tool runs entirely in your browser and never uploads input.
 
 </details>
 
 ## Tips
 
-- For TOTP, always use standard Base32 — that's what RFC 6238 specifies.
+- For TOTP, always use standard Base32 — that's what authenticator apps expect in the setup key.
 - For sortable identifiers, prefer Base32hex (sorts the same as the decoded bytes).
-- For human-friendly short codes, Crockford's Base32 (`23456789ABCDEFGHJKMNPQRSTVWXYZ`) is even safer to dictate.
-- Padding is optional in many decoders but always emit it for max compatibility.
+- If a decode fails on a 0, 1, 8, or 9, the string is probably Base32hex, or someone misread an O, I, or B.
+- Padding is optional in many decoders but leave it on unless you know the other side does not want it.
 
 ## Try it now
 
-Open Base32 Encoder/Decoder at **[https://ztools.zaions.com/base32-encoder](https://ztools.zaions.com/base32-encoder)** to use the tool.
+Open Base32 Encoder/Decoder at <strong>[https://ztools.zaions.com/base32-encoder](https://ztools.zaions.com/base32-encoder)</strong> to use the tool.
 
 [Open the tool ↗](https://ztools.zaions.com/base32-encoder)
 
 ---
 
-*Last updated: 2026-05-05 · Author: The ZTools team · [Edit this page on GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/docs/tools/encoding/base32-encoder.mdx)*
+<small>Last updated: 2026-12-26 · Author: The ZTools team · [Edit this page on GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/docs/tools/encoding/base32-encoder.mdx)</small>

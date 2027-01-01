@@ -1,0 +1,130 @@
+---
+id: html-encoder
+title: "Codificador y decodificador HTML: escapa caracteres especiales"
+description: "Codifica los caracteres especiales de HTML como entidades (& → &amp;) o vuelve a decodificarlas. Ayuda a frenar XSS y corrige errores de pantalla, en tu navegador."
+sidebar_label: "Codificador / decodificador HTML"
+keywords:
+  - "html encoder"
+  - "html decoder"
+  - "html entity converter"
+  - "escape html"
+  - "unescape html"
+  - "html entities online"
+  - "xss prevention"
+  - "html character encoder"
+  - "free html encoder"
+last_update:
+  date: 2026-12-26
+  author: "El equipo de ZTools"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# Codificador / decodificador HTML
+
+Un codificador HTML convierte los caracteres con significado especial en HTML (`&lt;`, `&gt;`, `&`, `"`, `'`) en sus entidades con nombre o numéricas (`&lt;`, `&gt;`, `&amp;`, `&quot;`, `&apos;`), para que se muestren como texto y no se interpreten como marcado. El Codificador HTML de ZTools funciona en los dos sentidos: ponlo en Codificar para texto normal o en Decodificar para volver de las entidades a los caracteres. Codificar es la primera línea de defensa contra el cross-site scripting (XSS) cuando pones en HTML datos que envía el usuario, y hace falta para mostrar ejemplos de código, fragmentos JSON o sintaxis de plantillas dentro de un artículo.
+
+<ToolCTA href="https://ztools.zaions.com/html-entities" toolName="Codificador / decodificador HTML" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"¿Por qué hay que codificar el HTML?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Sin codificar, el navegador lee \\u003cimg onerror=…>, \\u003cscript> y etiquetas parecidas como elementos reales, lo que abre la puerta al cross-site scripting (XSS). Codificarlas las convierte en texto inofensivo.\"}},{\"@type\":\"Question\",\"name\":\"¿Qué diferencia hay entre las entidades con nombre y las numéricas?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Las entidades con nombre, como &amp;, se leen bien, pero son un conjunto limitado. Las numéricas, como &#38; o &#x26;, sirven para cualquier punto de código Unicode. En documentos UTF-8 actuales, las entidades con nombre bastan para los caracteres especiales de HTML; todo lo demás puede quedarse como UTF-8.\"}},{\"@type\":\"Question\",\"name\":\"¿Debo codificar todos los caracteres?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"No: en documentos UTF-8 actuales solo hay que codificar los cinco caracteres especiales de HTML (\\u003c, >, &, \\\", '). Codificar de más infla tu HTML y puede estropear el copiar y pegar para quien no programa.\"}},{\"@type\":\"Question\",\"name\":\"¿Cómo evito la doble codificación?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Codifica exactamente una vez, en el punto donde el texto no confiable entra en el HTML. Si tu framework escapa automáticamente (Jinja, Mustache, React JSX, plantillas de Vue), no codifiques otra vez.\"}},{\"@type\":\"Question\",\"name\":\"¿Codificar HTML es lo mismo que codificar una URL?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"No. La codificación de URL (porcentual) es para cadenas de consulta y rutas (p. ej., %20 para el espacio). La codificación HTML es para texto HTML y valores de atributos. Usa cada una en su contexto: mezclarlas da resultados rotos.\"}},{\"@type\":\"Question\",\"name\":\"¿Puede con caracteres que no son ASCII?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Sí. Elige “Todos los caracteres que no son ASCII” y cada uno se convierte en una entidad: con nombre si la herramienta lo conoce (© → &copy;) y con número si no (é → &#233;). Con “Solo los especiales”, lo que no es ASCII se queda como UTF-8, que es lo recomendado hoy.\"}}]}"}</script>
+</head>
+
+## Casos de uso
+
+### Mostrar ejemplos de código en un blog o una documentación
+
+¿Quieres que tus lectores vean `&lt;script&gt;alert("xss")&lt;/script&gt;` como texto? Codifícalo antes como `&lt;script&gt;alert(&quot;xss&quot;)&lt;/script&gt;` y el navegador mostrará los caracteres en vez de ejecutar el script.
+
+### Comprobar cómo debe quedar escapado el contenido de un usuario
+
+Los comentarios, las biografías y las reseñas suelen aceptar texto libre. Tu propio código tiene que escapar ese texto antes de que llegue a `innerHTML`; pega aquí un comentario sospechoso para ver exactamente cómo debería quedar escapado y compáralo con lo que imprime tu página. Un solo `&lt;` sin codificar puede bastar para dejar entrar un script.
+
+### Poner un fragmento HTML dentro de un atributo XML o HTML
+
+Un fragmento HTML dentro de un atributo, como `srcdoc` o `data-content`, se rompe en la primera comilla. Codifícalo con los cinco caracteres especiales y el atributo se mantiene entero; el analizador lo vuelve a convertir en HTML cuando lee el valor.
+
+### Resolver un “¿por qué mi HTML se ve como texto?”
+
+Cuando ves `&lt;div&gt;` en lugar de un div de verdad, pega el código en el decodificador. Decodifica un nivel cada vez, así que si después de la primera pasada siguen quedando entidades, los datos se codificaron dos veces en algún punto del proceso (un error común cuando un framework escapa automáticamente valores que ya estaban escapados).
+
+## Cómo funciona
+
+1. <strong>Elige Codificar o Decodificar</strong>: El interruptor de arriba define la dirección. Intercambiar la cambia y pasa el resultado a la entrada, una forma rápida de comprobar la ida y la vuelta.
+2. <strong>Pega tu texto a la izquierda</strong>: Codificar reemplaza `&lt;`, `&gt;`, `&`, `"`, `'` por entidades. Decodificar reemplaza las entidades decimales y hexadecimales, además de unas 75 comunes con nombre, como `&copy;` y `&rarr;`. Si no conoce un nombre, lo deja como estaba.
+3. <strong>Elige qué se codifica</strong>: En Configuración avanzada, elige solo los cinco caracteres especiales o también todos los que no son ASCII. Lo primero sirve para HTML en general; lo segundo, para sistemas antiguos que manejan mal UTF-8. También puedes elegir entidades con nombre, decimales o hexadecimales.
+4. <strong>Lee el resultado mientras escribes</strong>: No hay botón de convertir. El panel derecho cambia con cada edición y una insignia cuenta las entidades.
+5. <strong>Copia o descarga</strong>: Copia el resultado o guárdalo como archivo de texto. Tu entrada se queda donde está, así que puedes cambiar los ajustes y comparar.
+
+## Ejemplos
+
+<p><strong>Entrada:</strong> <bdi lang="en" dir="ltr" translate="no">{"<div class=\"alert\">Hello & welcome!</div>"}</bdi></p>
+
+<p><strong>Resultado:</strong> <bdi lang="en" dir="ltr" translate="no">{"&lt;div class=&quot;alert&quot;&gt;Hello &amp; welcome!&lt;/div&gt;"}</bdi></p>
+
+---
+
+<p><strong>Entrada:</strong> <bdi lang="en" dir="ltr" translate="no">{"&copy; 2026 ZTools &mdash; Free &amp; Open"}</bdi></p>
+
+<p><strong>Resultado:</strong> <bdi lang="en" dir="ltr" translate="no">{"© 2026 ZTools — Free & Open"}</bdi></p>
+
+## Preguntas frecuentes
+
+<details>
+<summary><strong>¿Por qué hay que codificar el HTML?</strong></summary>
+
+Sin codificar, el navegador lee `&lt;img onerror=…&gt;`, `&lt;script&gt;` y etiquetas parecidas como elementos reales, lo que abre la puerta al cross-site scripting (XSS). Codificarlas las convierte en texto inofensivo.
+
+</details>
+
+<details>
+<summary><strong>¿Qué diferencia hay entre las entidades con nombre y las numéricas?</strong></summary>
+
+Las entidades con nombre, como `&amp;`, se leen bien, pero son un conjunto limitado. Las numéricas, como `&#38;` o `&#x26;`, sirven para cualquier punto de código Unicode. En documentos UTF-8 actuales, las entidades con nombre bastan para los caracteres especiales de HTML; todo lo demás puede quedarse como UTF-8.
+
+</details>
+
+<details>
+<summary><strong>¿Debo codificar todos los caracteres?</strong></summary>
+
+No: en documentos UTF-8 actuales solo hay que codificar los cinco caracteres especiales de HTML (`&lt;`, `&gt;`, `&`, `"`, `'`). Codificar de más infla tu HTML y puede estropear el copiar y pegar para quien no programa.
+
+</details>
+
+<details>
+<summary><strong>¿Cómo evito la doble codificación?</strong></summary>
+
+Codifica exactamente una vez, en el punto donde el texto no confiable entra en el HTML. Si tu framework escapa automáticamente (Jinja, Mustache, React JSX, plantillas de Vue), no codifiques otra vez.
+
+</details>
+
+<details>
+<summary><strong>¿Codificar HTML es lo mismo que codificar una URL?</strong></summary>
+
+No. La codificación de URL (porcentual) es para cadenas de consulta y rutas (p. ej., `%20` para el espacio). La codificación HTML es para texto HTML y valores de atributos. Usa cada una en su contexto: mezclarlas da resultados rotos.
+
+</details>
+
+<details>
+<summary><strong>¿Puede con caracteres que no son ASCII?</strong></summary>
+
+Sí. Elige “Todos los caracteres que no son ASCII” y cada uno se convierte en una entidad: con nombre si la herramienta lo conoce (`©` → `&copy;`) y con número si no (`é` → `&#233;`). Con “Solo los especiales”, lo que no es ASCII se queda como UTF-8, que es lo recomendado hoy.
+
+</details>
+
+## Consejos
+
+- Codifica en la frontera: una vez, cuando los datos no confiables entran en el HTML. Nunca dos veces.
+- Confía en el escape automático de tu motor de plantillas (Jinja, Mustache, JSX) y no codifiques a mano el mismo valor.
+- Dentro de cadenas de JavaScript, usa `JSON.stringify()` en vez de codificación HTML: se aplican otras reglas de escape.
+- Cuando investigues por qué el HTML se ve como texto, comprueba si los datos se codificaron dos veces en un paso anterior.
+
+## Probar ahora
+
+Abre Codificador / decodificador HTML en <strong>[https://ztools.zaions.com/es/html-entities](https://ztools.zaions.com/es/html-entities)</strong> para usar la herramienta.
+
+[Abrir la herramienta ↗](https://ztools.zaions.com/es/html-entities)
+
+---
+
+<small>Última actualización: 2026-12-26 · Autor: El equipo de ZTools · [Editar esta página en GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/es/docusaurus-plugin-content-docs/current/tools/encoding/html-encoder.mdx)</small>

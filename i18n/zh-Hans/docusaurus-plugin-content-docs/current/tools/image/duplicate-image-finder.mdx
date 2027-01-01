@@ -1,0 +1,134 @@
+---
+id: duplicate-image-finder
+title: "重复图片查找：找出完全相同和相似的照片"
+description: "在最多 500 张图片中找出重复和近似重复的照片。感知哈希能认出调整过大小和重新压缩的副本。在浏览器中运行，无需上传。"
+sidebar_label: "重复图片查找"
+keywords:
+  - "duplicate image finder"
+  - "find duplicate photos"
+  - "similar image finder"
+  - "phash photo deduplicator"
+  - "free duplicate finder"
+  - "photo library cleanup"
+last_update:
+  date: 2026-12-26
+  author: "ZTools 团队"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# 重复图片查找
+
+重复图片查找工具扫描一组图片，把完全相同和看起来相似的归到一起。它使用感知哈希，比较的是画面而不是字节，所以调整过大小、重新压缩过的副本也能找出来。你可以借此腾出磁盘空间，清理照片库，或在上传到 CMS 和电商平台之前检查素材文件夹。ZTools 重复图片查找完全在浏览器中运行，最多接受 500 张图片，为每张生成 64 位指纹（pHash、dHash 或 aHash），并按组显示近似重复的图片和相似度，由你决定保留哪些副本。
+
+<ToolCTA href="https://ztools.zaions.com/tools/duplicate-image-finder" toolName="重复图片查找" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"怎样识别调整过大小的重复图片？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"感知哈希把每张图片缩成小的灰度网格，再对图案计算哈希。调整大小和重新压缩不会改变图案，所以哈希仍然接近。旋转 90° 的副本图案不同，匹配不到。\"}},{\"@type\":\"Question\",\"name\":\"相似度阈值该设多少？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"大多数情况用默认的 90%：64 位中允许 6 位不同。只想要几乎确定的副本，就提高到 95% 或以上。低于约 80% 时，仅仅看着相像的图片也会混进来。\"}},{\"@type\":\"Question\",\"name\":\"能识别镜像副本吗？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"不能。镜像图片的指纹不同。想检查某一张，请用“图片旋转与翻转”把它翻转，再添加翻转后的副本。\"}},{\"@type\":\"Question\",\"name\":\"它真的会删除文件吗？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"不会，工具只标出重复的图片，并让你标记要删除的。文件由你在自己的文件夹中删除。\"}},{\"@type\":\"Question\",\"name\":\"能处理多大的文件夹？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"一次最多 500 张图片，每张最大 30 MB。更大的照片库请分批检查，例如每次一个月或一个文件夹。\"}},{\"@type\":\"Question\",\"name\":\"支持 RAW 文件吗？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"不支持。浏览器打不开 CR2、NEF 或 ARW 文件，请先导出 JPG 副本。在大多数浏览器中，HEIC 照片也要先转换为 JPG。\"}}]}"}</script>
+</head>
+
+## 适用场景
+
+### 清理手机照片备份
+
+多年的手机备份里，堆满了连拍照片和 WhatsApp 转发来的同一张图。找出这些分组，每组只留一张。
+
+### 上架电商平台前检查商品目录
+
+卖家有时会不小心把同一张商品照上传两次，或以另一种尺寸再传一次。目录上线前先查一遍重复。
+
+### 腾出磁盘空间
+
+设计师会保留同一张大图的多个版本。摘要会显示，每组只保留最大的一份能省下多少空间。
+
+### 检查抄袭和重复使用
+
+把投稿和你的参考图片一起添加（总共最多 500 张），找出照搬或稍加修改的图片。
+
+## 工作原理
+
+1. <strong>添加图片</strong>：打开文件夹，选中文件并拖进来：JPG、PNG、GIF 或 WebP，最多 500 张，每张最大 30 MB。浏览器在本地读取，不会上传任何内容。
+2. <strong>计算哈希</strong>：每张图片缩成很小的灰度网格，再变成 64 位指纹。默认使用 pHash，dHash 和 aHash 在“高级设置”中。
+3. <strong>按相似度分组</strong>：指纹只差几位的图片归为一组。相似度滑块范围是 50 到 100%，初始为 90%；也可以打开“仅完全重复”。
+4. <strong>查看分组</strong>：每组显示缩略图、文件大小、尺寸和相似度。最大的文件标为保留。“两两对比”会列出每一对匹配的图片。
+5. <strong>做好标记，再自己删除</strong>：在不需要的副本上点击“标记删除”，然后到你自己的文件夹中删掉这些文件。标记只是页面上的提醒。
+
+## 示例
+
+<p><strong>输入：</strong> <bdi lang="en" dir="ltr" translate="no">{"photo.jpg (4 MB) and photo-copy.jpg, the same file twice"}</bdi></p>
+
+<p><strong>输出：</strong> <bdi lang="en" dir="ltr" translate="no">{"One group of 2 at 100% match, with 4 MB to save"}</bdi></p>
+
+---
+
+<p><strong>输入：</strong> <bdi lang="en" dir="ltr" translate="no">{"Two images whose fingerprints differ in 6 of 64 bits"}</bdi></p>
+
+<p><strong>输出：</strong> <bdi lang="en" dir="ltr" translate="no">{"91% match: grouped at the default 90%, separate at 91% or higher"}</bdi></p>
+
+---
+
+<p><strong>输入：</strong> <bdi lang="en" dir="ltr" translate="no">{"Original + resized + recompressed copy"}</bdi></p>
+
+<p><strong>输出：</strong> <bdi lang="en" dir="ltr" translate="no">{"Usually one group of three, because size and compression barely change the fingerprint"}</bdi></p>
+
+## 常见问题
+
+<details>
+<summary><strong>怎样识别调整过大小的重复图片？</strong></summary>
+
+感知哈希把每张图片缩成小的灰度网格，再对图案计算哈希。调整大小和重新压缩不会改变图案，所以哈希仍然接近。旋转 90° 的副本图案不同，匹配不到。
+
+</details>
+
+<details>
+<summary><strong>相似度阈值该设多少？</strong></summary>
+
+大多数情况用默认的 90%：64 位中允许 6 位不同。只想要几乎确定的副本，就提高到 95% 或以上。低于约 80% 时，仅仅看着相像的图片也会混进来。
+
+</details>
+
+<details>
+<summary><strong>能识别镜像副本吗？</strong></summary>
+
+不能。镜像图片的指纹不同。想检查某一张，请用“图片旋转与翻转”把它翻转，再添加翻转后的副本。
+
+</details>
+
+<details>
+<summary><strong>它真的会删除文件吗？</strong></summary>
+
+不会，工具只标出重复的图片，并让你标记要删除的。文件由你在自己的文件夹中删除。
+
+</details>
+
+<details>
+<summary><strong>能处理多大的文件夹？</strong></summary>
+
+一次最多 500 张图片，每张最大 30 MB。更大的照片库请分批检查，例如每次一个月或一个文件夹。
+
+</details>
+
+<details>
+<summary><strong>支持 RAW 文件吗？</strong></summary>
+
+不支持。浏览器打不开 CR2、NEF 或 ARW 文件，请先导出 JPG 副本。在大多数浏览器中，HEIC 照片也要先转换为 JPG。
+
+</details>
+
+## 技巧
+
+- 这个工具绝不会改动你的文件，可以放心直接用原图。
+- 删除前先比较像素尺寸：最大的文件标为保留，但它不一定分辨率最高。
+- 想要稳妥的匹配，把相似度提高到 95% 或以上；只有想找出修改过的版本时才调低。
+- 检查商品目录时，删除前请以原尺寸逐组查看，误删很让人头疼。
+- 定期再查一遍，重复的图片会不知不觉越积越多。
+
+## 立即试用
+
+前往 <strong>[https://ztools.zaions.com/zh-Hans/tools/duplicate-image-finder](https://ztools.zaions.com/zh-Hans/tools/duplicate-image-finder)</strong> 打开并使用“重复图片查找”。
+
+[打开工具 ↗](https://ztools.zaions.com/zh-Hans/tools/duplicate-image-finder)
+
+---
+
+<small>最近更新：2026-12-26 · 作者：ZTools 团队 · [在 GitHub 上编辑此页](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/zh-Hans/docusaurus-plugin-content-docs/current/tools/image/duplicate-image-finder.mdx)</small>

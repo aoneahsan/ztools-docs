@@ -1,0 +1,117 @@
+---
+id: cron-job-generator
+title: "Cron 任务生成器：免费在线，附带校验"
+description: "直观地生成 cron 表达式。从列表中选择分钟、小时和日期，或从预设开始，用通俗的文字查看计划和接下来的运行时间。"
+sidebar_label: "Cron 任务生成器"
+keywords:
+  - "cron job generator"
+  - "cron expression builder"
+  - "crontab generator online"
+  - "cron schedule tool"
+  - "cron validator"
+last_update:
+  date: 2026-12-27
+  author: "ZTools 团队"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# Cron 任务生成器
+
+Cron 表达式是由 5 个字段组成的字符串（"0 0 * * *"），用来安排重复执行的任务：分钟、小时、日、月、星期。它很容易记错：把 "0 0 * * *" 写成 "* 0 * * *"，原本零点运行一次的任务，就会在零点到凌晨 1 点之间运行 60 次。ZTools Cron 任务生成器让你直观地生成表达式：从 12 个预设中选一个，或逐个字段从列表中选择，就能得到 5 字段表达式、通俗的说明和接下来的运行时间。粘贴现有的表达式，也能得到解释。crontab、GitHub Actions 和 GitLab CI 用的都是这 5 个字段，所以都适用。
+
+<ToolCTA href="https://ztools.zaions.com/cron-job-generator" toolName="Cron 任务生成器" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"“日”和“星期”是什么关系？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"两者都设置时，大多数 cron 版本只要满足其一就运行：0 0 13 * 5 会在每月 13 日运行，也会在每个星期五运行。如果其中一个以 * 开头，例如 */2，则两者都要满足。其他情况下要两者都满足，请在 cron 中设置一个，在脚本里判断另一个。\"}},{\"@type\":\"Question\",\"name\":\"6 个字段和 5 个字段有什么区别？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"有些系统（Quartz、Spring）在最前面多一个“秒”字段，AWS EventBridge 在最后加上年份。这个工具只生成和检查标准的 5 个字段。\"}},{\"@type\":\"Question\",\"name\":\"时区怎么算？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"cron 使用系统的本地时区；GitHub Actions 除非另外指定，否则使用 UTC。这里显示的运行时间按你浏览器的时区计算，服务器在别的时区时，请把时差算进去。\"}},{\"@type\":\"Question\",\"name\":\"隐私方面呢？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"全部在浏览器中完成。\"}}]}"}</script>
+</head>
+
+## 适用场景
+
+### 安排每天备份
+
+“每天凌晨 2 点” → 0 2 * * *。工具会显示表达式和通俗的说明。
+
+### 安排每周报告
+
+“每周一上午 9 点” → 0 9 * * 1。
+
+### 工作日每小时执行
+
+“工作日每小时” → 0 * * * 1-5。
+
+### 复杂的自定义计划
+
+“工作日上午 9 点到下午 4:45，每 15 分钟” → */15 9-16 * * 1-5。如果写 9-17，最后一次会在下午 5:45 运行。
+
+## 工作原理
+
+1. <strong>从预设开始</strong>：每分钟、每小时、每天、工作日、每月、每季度等。也可以不用预设，自己设置。
+2. <strong>设置五个字段</strong>：分钟、小时、日、月、星期各有一个列表。列表里没有的，可以在设置中直接输入表达式。
+3. <strong>改正错误</strong>：数值超出范围或缺少字段时，提示会指明是哪一个。如果“日”和“星期”都设置了，说明会写清任务是满足其一就运行，还是两者都满足才运行。
+4. <strong>核对并复制</strong>：阅读说明和接下来 5 次（最多 25 次）的运行时间，按你所在的时区显示。复制表达式，或下载 crontab.txt。
+
+## 示例
+
+<p><strong>输入：</strong> <bdi lang="en" dir="ltr" translate="no">{"\"Every day at 2 AM\""}</bdi></p>
+
+<p><strong>输出：</strong> <bdi lang="en" dir="ltr" translate="no">{"0 2 * * * — \"At 02:00\". Next runs: 2 AM on each of the coming days."}</bdi></p>
+
+---
+
+<p><strong>输入：</strong> <bdi lang="en" dir="ltr" translate="no">{"\"Every Monday at 9 AM\""}</bdi></p>
+
+<p><strong>输出：</strong> <bdi lang="en" dir="ltr" translate="no">{"0 9 * * 1 — \"At 09:00 on Monday\". Next runs: the next 5 Mondays at 9 AM."}</bdi></p>
+
+---
+
+<p><strong>输入：</strong> <bdi lang="en" dir="ltr" translate="no">{"\"Every 15 min on weekdays, 9 AM to 4:45 PM\""}</bdi></p>
+
+<p><strong>输出：</strong> <bdi lang="en" dir="ltr" translate="no">{"*/15 9-16 * * 1-5."}</bdi></p>
+
+## 常见问题
+
+<details>
+<summary><strong>“日”和“星期”是什么关系？</strong></summary>
+
+两者都设置时，大多数 cron 版本只要满足其一就运行：0 0 13 * 5 会在每月 13 日运行，也会在每个星期五运行。如果其中一个以 * 开头，例如 */2，则两者都要满足。其他情况下要两者都满足，请在 cron 中设置一个，在脚本里判断另一个。
+
+</details>
+
+<details>
+<summary><strong>6 个字段和 5 个字段有什么区别？</strong></summary>
+
+有些系统（Quartz、Spring）在最前面多一个“秒”字段，AWS EventBridge 在最后加上年份。这个工具只生成和检查标准的 5 个字段。
+
+</details>
+
+<details>
+<summary><strong>时区怎么算？</strong></summary>
+
+cron 使用系统的本地时区；GitHub Actions 除非另外指定，否则使用 UTC。这里显示的运行时间按你浏览器的时区计算，服务器在别的时区时，请把时差算进去。
+
+</details>
+
+<details>
+<summary><strong>隐私方面呢？</strong></summary>
+
+全部在浏览器中完成。
+
+</details>
+
+## 技巧
+
+- 新写的 cron 表达式一定要对照接下来的运行时间，确认计划符合预期。
+- 在使用 cronie 的 Linux 系统上，例如 Fedora 和 RHEL，crontab 中的一行 CRON_TZ=UTC 可以设定其下任务的时区。其他系统请查阅 cron 的手册。
+- 非常频繁的任务（每分钟一次），请想想 cron 是不是合适的工具，消息队列或事件驱动的系统往往更好用。
+- “最后一天”会在日字段写入 L。普通的 Linux cron 不接受 L，所以只有调度程序的文档中写明支持时才能使用。
+
+## 立即试用
+
+前往 <strong>[https://ztools.zaions.com/zh-Hans/cron-job-generator](https://ztools.zaions.com/zh-Hans/cron-job-generator)</strong> 打开并使用“Cron 任务生成器”。
+
+[打开工具 ↗](https://ztools.zaions.com/zh-Hans/cron-job-generator)
+
+---
+
+<small>最近更新：2026-12-27 · 作者：ZTools 团队 · [在 GitHub 上编辑此页](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/zh-Hans/docusaurus-plugin-content-docs/current/tools/developer/cron-job-generator.mdx)</small>

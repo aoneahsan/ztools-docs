@@ -1,0 +1,126 @@
+---
+id: prime-checker
+title: "质数检查：检验质数，分解合数"
+description: "检验一个数是不是质数；如果不是，查看它的质因数分解。用 Miller-Rabin 处理最多 24 位的数字，并显示相邻质数和约数。"
+sidebar_label: "质数检查"
+keywords:
+  - "prime checker"
+  - "prime number test"
+  - "primality test"
+  - "prime factorization"
+  - "miller-rabin"
+  - "is prime calculator"
+  - "free prime tool"
+last_update:
+  date: 2026-12-26
+  author: "ZTools 团队"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# 质数检查
+
+质数检查工具检验一个整数是不是质数，也就是只能被 1 和自身整除；对合数则给出质因数分解。ZTools 质数检查使用确定性的 Miller-Rabin 检验，边输入边对最多 24 位的每个数字给出准确答案。对 10¹³ 以内的合数，还会列出质因数和约数。另有两个工具，可以找出范围内的所有质数，以及第 N 个质数。
+
+<ToolCTA href="https://ztools.zaions.com/prime-checker" toolName="质数检查" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"质数的定义是什么？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"大于 1、恰好有两个约数（1 和自身）的自然数。所以 2、3、5、7、11、13……是质数。按惯例 1 不是质数；按定义 0 和负数也不是质数。\"}},{\"@type\":\"Question\",\"name\":\"Miller-Rabin 检验是怎样运作的？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"它取一个“见证数”，检查一条所有质数都遵守的规则。对大多数见证数，合数都会违反这条规则。使用随机见证数时，答案极有可能正确；使用这里的固定见证数时，已证明对大约 3.3 × 10²⁴ 以内的每个数都正确。\"}},{\"@type\":\"Question\",\"name\":\"为什么 1 不是质数？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"唯一分解定理指出，每个大于 1 的整数都有唯一的质因数分解。如果 1 是质数，就可以在分解中加入任意多个 1，唯一性就不成立了。所以数学家规定 1 既不是质数，也不是合数。\"}},{\"@type\":\"Question\",\"name\":\"检验质数能有多快？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"对这里接受的 24 位数字，只要几毫秒。对 1024 位（bit）的数（RSA 密钥的规模），Miller-Rabin 仍远不到一秒，正确的概率极高。\"}},{\"@type\":\"Question\",\"name\":\"质数有无穷多个吗？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"有，欧几里得在公元前 300 年左右证明了这一点。证明用的是反证法：假设质数的列表是有限的，把它们全部相乘再加 1，结果就有一个不在列表中的质因数。质数定理进一步估算了质数的密度。\"}}]}"}</script>
+</head>
+
+## 适用场景
+
+### 学习密码学和数论
+
+RSA 依赖于分解两个大质数的乘积有多难。把两个质数相乘，再检查结果：小的乘积马上就被分解，看着数字变大，就能明白为什么真正的密钥使用 2048 位（bit）的乘积。
+
+### 数学作业：质因数分解
+
+学生输入 360，看到 2^3 × 3^2 × 5，以及它的 24 个约数。请先手算短除，再用结果核对。
+
+### 验证编程练习
+
+算法练习题常常涉及质数。不用自己写质数检验，就能验证“982451653 是质数吗？”
+
+### 生成大质数测试用例
+
+需要一个 10¹² 左右的质数？输入该数字，再点击“下一个”，就能跳到比它大的最近的质数。适合用作单元测试数据和基准测试的输入。
+
+## 工作原理
+
+1. <strong>输入一个整数</strong>：最多 24 位。也接受 0、1 和负数，并会说明它们为什么不是质数。
+2. <strong>运行 Miller-Rabin 检验</strong>：它以前十三个质数（2 到 41）作为固定的见证数，这一组已被证明对大约 3.3 × 10²⁴ 以内的每个数都能给出正确答案。
+3. <strong>查看结论</strong>：“质数”或“不是质数”。对 10¹³ 以内的合数，接着显示质因数分解（例如 360 = 2^3 × 3^2 × 5）；超过时不列出因数。
+4. <strong>查看相邻质数</strong>：每个数字都会显示前一个和后一个质数，点按钮即可检查它们。在“更多质数工具”中，可以列出范围内的质数，或查找第 N 个质数，最多到第 10,000 个。
+
+## 示例
+
+<p><strong>输入：</strong> <bdi lang="en" dir="ltr" translate="no">{"17"}</bdi></p>
+
+<p><strong>输出：</strong> <bdi lang="en" dir="ltr" translate="no">{"Prime"}</bdi></p>
+
+---
+
+<p><strong>输入：</strong> <bdi lang="en" dir="ltr" translate="no">{"360"}</bdi></p>
+
+<p><strong>输出：</strong> <bdi lang="en" dir="ltr" translate="no">{"NOT PRIME — 2^3 × 3^2 × 5"}</bdi></p>
+
+---
+
+<p><strong>输入：</strong> <bdi lang="en" dir="ltr" translate="no">{"982451653"}</bdi></p>
+
+<p><strong>输出：</strong> <bdi lang="en" dir="ltr" translate="no">{"Prime"}</bdi></p>
+
+## 常见问题
+
+<details>
+<summary><strong>质数的定义是什么？</strong></summary>
+
+大于 1、恰好有两个约数（1 和自身）的自然数。所以 2、3、5、7、11、13……是质数。按惯例 1 不是质数；按定义 0 和负数也不是质数。
+
+</details>
+
+<details>
+<summary><strong>Miller-Rabin 检验是怎样运作的？</strong></summary>
+
+它取一个“见证数”，检查一条所有质数都遵守的规则。对大多数见证数，合数都会违反这条规则。使用随机见证数时，答案极有可能正确；使用这里的固定见证数时，已证明对大约 3.3 × 10²⁴ 以内的每个数都正确。
+
+</details>
+
+<details>
+<summary><strong>为什么 1 不是质数？</strong></summary>
+
+唯一分解定理指出，每个大于 1 的整数都有唯一的质因数分解。如果 1 是质数，就可以在分解中加入任意多个 1，唯一性就不成立了。所以数学家规定 1 既不是质数，也不是合数。
+
+</details>
+
+<details>
+<summary><strong>检验质数能有多快？</strong></summary>
+
+对这里接受的 24 位数字，只要几毫秒。对 1024 位（bit）的数（RSA 密钥的规模），Miller-Rabin 仍远不到一秒，正确的概率极高。
+
+</details>
+
+<details>
+<summary><strong>质数有无穷多个吗？</strong></summary>
+
+有，欧几里得在公元前 300 年左右证明了这一点。证明用的是反证法：假设质数的列表是有限的，把它们全部相乘再加 1，结果就有一个不在列表中的质因数。质数定理进一步估算了质数的密度。
+
+</details>
+
+## 技巧
+
+- 检验 10⁹ 以内的数是不是质数，用试除法除到 √n 就够了。
+- 以 0、2、4、5、6 或 8 结尾的数（2 和 5 除外）绝不是质数。
+- 各位数字之和能被 3 整除 → 该数能被 3 整除 → 不是质数（3 本身除外）。
+- 密码学用的质数（256 位（bit）及以上），请使用经过审查的库，绝不要自己编写。
+
+## 立即试用
+
+前往 <strong>[https://ztools.zaions.com/zh-Hans/prime-checker](https://ztools.zaions.com/zh-Hans/prime-checker)</strong> 打开并使用“质数检查”。
+
+[打开工具 ↗](https://ztools.zaions.com/zh-Hans/prime-checker)
+
+---
+
+<small>最近更新：2026-12-26 · 作者：ZTools 团队 · [在 GitHub 上编辑此页](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/zh-Hans/docusaurus-plugin-content-docs/current/tools/math/prime-checker.mdx)</small>

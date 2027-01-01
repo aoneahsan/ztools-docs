@@ -1,0 +1,130 @@
+---
+id: split-pdf
+title: "拆分 PDF：提取页面，或把一个文件拆成几个"
+description: "按页码范围、每 N 页或每页一个文件，把 PDF 拆分为多个文件。在你的浏览器中运行：不上传，无水印，无需邮箱。"
+sidebar_label: "拆分 PDF"
+keywords:
+  - "split pdf"
+  - "pdf splitter"
+  - "split pdf into multiple files"
+  - "extract pdf pages"
+  - "break pdf"
+  - "divide pdf"
+  - "separate pdf pages"
+  - "free pdf splitter"
+  - "pdf splitter no upload"
+last_update:
+  date: 2026-12-27
+  author: "ZTools 团队"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# 拆分 PDF
+
+PDF 拆分工具按页码范围或固定页数，把一个 PDF 分成两个或更多较小的 PDF。ZTools 拆分 PDF 使用 `pdf-lib`，完全在你的浏览器中运行：不上传，无水印，文件最大 100 MB。可以按页码范围拆分（例如“1-5, 7, 10-12”），按每 N 页拆分（适合把长文件切成均匀的几份），也可以“每页一个 PDF”，把多页扫描件存成单独的文件。
+
+<ToolCTA href="https://ztools.zaions.com/split-pdf" toolName="拆分 PDF" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"我的 PDF 会上传到你们的服务器吗？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"不会。拆分通过 pdf-lib 完全在你的浏览器中进行。拆分时打开 DevTools → Network，就能看到 PDF 没有发送到任何地方。\"}},{\"@type\":\"Question\",\"name\":\"文件大小有限制吗？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"有，每个 PDF 100 MB。很大的文件还需要浏览器有足够的可用内存，所以电脑能处理的文件，手机可能会吃力。\"}},{\"@type\":\"Question\",\"name\":\"拆分后的文件会比原文件小吗？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"通常会，因为每个输出只包含自己的页面。但加起来可能比原文件大，因为几页共用的字体和图片会复制到每个需要它们的文件中。想进一步缩小，请对输出使用“高级 PDF 压缩”。\"}},{\"@type\":\"Question\",\"name\":\"会保留表单字段、书签和批注吗？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"页面上的评论、链接和其他批注会复制，书签不会。表单框仍会显示，但新文件中的表单无法再使用，所以请先填好再拆分。\"}},{\"@type\":\"Question\",\"name\":\"能拆分有密码保护的 PDF 吗？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"必须先用我们的“解锁 PDF”解锁（你需要知道密码）。仍处于加密状态的 PDF 会被拒绝，并显示说明。\"}},{\"@type\":\"Question\",\"name\":\"输出文件怎样命名？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"用“输出文件名前缀”中的前缀加数字：split-1.pdf、split-2.pdf，整套则是 split.zip。下载前可以把“split”改成任何合适的名称。\"}}]}"}</script>
+</head>
+
+## 适用场景
+
+### 只分享长报告中相关的章节
+
+一份 200 页的董事会报告，每位董事对应一章。每章输入一个页码范围，拆分后只把相关部分发给每位董事。审阅更快，邮件更小，也不用再写“请翻到第 87 页”。
+
+### 把多页扫描件存档为单页文档
+
+扫描仪常把一叠 30 张收据扫成一个 PDF。拆分为 30 个单独的文件，每张收据就能归到各自的账目、报销单或供应商文件夹。
+
+### 对外分享前去掉机密部分
+
+合同附录的第 28-35 页含有内部定价。拆分为“第 1-27 页”（发给对方的版本）和“第 28-35 页”（内部保留的版本）。切掉的页面及其文字不会进入新文件，即使可点击的目录曾指向它们；只在这些页面上使用的图片也不会保留。少数旧的或损坏的 PDF 无法拆得这么彻底，所以发送真正机密的材料之前，请打开新文件检查。
+
+### 准备试卷或成批的发票
+
+把全班 30 份不同的试卷生成一个合并的 PDF，再按每页拆分，每位学生就有自己的文件，可以用邮件发送或上传到学习管理系统。成批的发票也是同样的做法。
+
+## 工作原理
+
+1. <strong>拖入或选择 PDF</strong>：文件通过 File API 载入浏览器内存，不上传任何内容。上限为 100 MB。
+2. <strong>选择拆分方式</strong>：“范围”（例如“1-5, 7, 10-12”），“每 N 页”用于均匀分块，或“每页”用于每页一个 PDF。
+3. <strong>查看预览</strong>：页面缩略图按所属的输出文件着色，并会提示有多少页不在任何范围内。预览只绘制前 240 页，其余页面仍会拆分。
+4. <strong>点击“拆分并下载”</strong>：`pdf-lib` 把每个范围的页面复制到新文档中，存为单独的 PDF，文字、字体和图片保持原样。
+5. <strong>保存文件</strong>：只有一个文件时直接下载。多个文件会打包成一个 ZIP 下载，列表中还会列出每个文件的大小，并各有一个“下载”按钮。
+
+## 示例
+
+<p><strong>输入：</strong> <bdi lang="en" dir="ltr" translate="no">{"120-page user manual, \"Every N\" set to 30, file name prefix \"manual\""}</bdi></p>
+
+<p><strong>输出：</strong> <bdi lang="en" dir="ltr" translate="no">{"`manual.zip` with 4 PDFs: `manual-1.pdf` (pages 1-30), `manual-2.pdf` (31-60), `manual-3.pdf` (61-90), `manual-4.pdf` (91-120)"}</bdi></p>
+
+---
+
+<p><strong>输入：</strong> <bdi lang="en" dir="ltr" translate="no">{"50-page invoice batch, \"Each page\""}</bdi></p>
+
+<p><strong>输出：</strong> <bdi lang="en" dir="ltr" translate="no">{"50 single-page PDFs in a ZIP — ready to file or email individually"}</bdi></p>
+
+## 常见问题
+
+<details>
+<summary><strong>我的 PDF 会上传到你们的服务器吗？</strong></summary>
+
+不会。拆分通过 `pdf-lib` 完全在你的浏览器中进行。拆分时打开 DevTools → Network，就能看到 PDF 没有发送到任何地方。
+
+</details>
+
+<details>
+<summary><strong>文件大小有限制吗？</strong></summary>
+
+有，每个 PDF 100 MB。很大的文件还需要浏览器有足够的可用内存，所以电脑能处理的文件，手机可能会吃力。
+
+</details>
+
+<details>
+<summary><strong>拆分后的文件会比原文件小吗？</strong></summary>
+
+通常会，因为每个输出只包含自己的页面。但加起来可能比原文件大，因为几页共用的字体和图片会复制到每个需要它们的文件中。想进一步缩小，请对输出使用“高级 PDF 压缩”。
+
+</details>
+
+<details>
+<summary><strong>会保留表单字段、书签和批注吗？</strong></summary>
+
+页面上的评论、链接和其他批注会复制，书签不会。表单框仍会显示，但新文件中的表单无法再使用，所以请先填好再拆分。
+
+</details>
+
+<details>
+<summary><strong>能拆分有密码保护的 PDF 吗？</strong></summary>
+
+必须先用我们的“解锁 PDF”解锁（你需要知道密码）。仍处于加密状态的 PDF 会被拒绝，并显示说明。
+
+</details>
+
+<details>
+<summary><strong>输出文件怎样命名？</strong></summary>
+
+用“输出文件名前缀”中的前缀加数字：`split-1.pdf`、`split-2.pdf`，整套则是 `split.zip`。下载前可以把“split”改成任何合适的名称。
+
+</details>
+
+## 技巧
+
+- 在范围方式中，每个逗号都会开始一个新文件：“1-5, 7, 10”得到三个 PDF。想把这些页面放进同一个 PDF，请用“提取 PDF 页面”。
+- 成批的单页文档（收据、发票、试卷）用“每页”。
+- 如果用邮件发送，需要每个输出尽可能小，拆分后再用“高级 PDF 压缩”。
+- 每个月都要重复的拆分，把范围文字存在笔记里，用时粘贴即可，工具不会记住它。
+
+## 立即试用
+
+前往 <strong>[https://ztools.zaions.com/zh-Hans/split-pdf](https://ztools.zaions.com/zh-Hans/split-pdf)</strong> 打开并使用“拆分 PDF”。
+
+[打开工具 ↗](https://ztools.zaions.com/zh-Hans/split-pdf)
+
+---
+
+<small>最近更新：2026-12-27 · 作者：ZTools 团队 · [在 GitHub 上编辑此页](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/zh-Hans/docusaurus-plugin-content-docs/current/tools/pdf/split-pdf.mdx)</small>

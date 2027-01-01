@@ -1,0 +1,132 @@
+---
+id: yaml-validator
+title: "مدقق YAML: افحص المسافات البادئة وأخطاء الصياغة (مجانًا)"
+description: "افحص YAML بحثًا عن أخطاء الصياغة والمسافات البادئة والمفاتيح المكررة. يشير إلى السطر والعمود المعطوبين، ويعرض YAML الصالح بصيغة JSON. مجانًا."
+sidebar_label: "مدقق YAML"
+keywords:
+  - "yaml validator"
+  - "yaml lint"
+  - "check yaml syntax"
+  - "yaml syntax checker"
+  - "kubernetes yaml validator"
+  - "free yaml tool"
+  - "yaml indentation checker"
+last_update:
+  date: 2026-12-27
+  author: "فريق ZTools"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# مدقق YAML
+
+يحلل مدقق YAML المستند ويبلّغ عن أخطاء الصياغة (مسافة بادئة خاطئة، أو علامات جدولة مستخدمة مسافةً بادئة، أو مفاتيح مكررة، أو قوائم بين أقواس مشوّهة، أو علامات اقتباس غير مغلقة) مع رقم السطر، ليصلحها الكاتب قبل أن تفشل عندها أدوات تعتمد على YAML مثل Kubernetes وإعدادات CI ومواصفات OpenAPI وملفات Ansible. يعمل مدقق YAML من ZTools بالكامل في متصفحك بمكتبة js-yaml، ويقرأ القيم وفق قواعد YAML 1.1، ويقبل عدة مستندات يفصل بينها ---، ويعرض الإدخال الصالح بصيغة JSON أو YAML معاد التنسيق، فتتأكد من أنه يعني ما قصدته.
+
+<ToolCTA href="https://ztools.zaions.com/yaml-validator" toolName="مدقق YAML" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"لماذا يدقق YAML كثيرًا في المسافات البادئة؟\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"يستخدم JSON الأقواس، أما YAML فيستخدم المسافة البادئة للدلالة على التداخل. فأي اختلاف فيها يغيّر البنية مباشرة. بعض المسافات الخاطئة أخطاء يُبلَّغ عنها هنا، وبعضها YAML صالح بمعنى آخر، ومعاينة JSON هي وسيلة كشفها.\"}},{\"@type\":\"Question\",\"name\":\"هل أستخدم علامات الجدولة أم المسافات؟\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"المسافات. لا يسمح YAML بعلامات الجدولة مسافةً بادئة، ويبلّغ هذا المدقق عنها كخطأ. والمعتاد في Kubernetes وإعدادات CI مسافتان لكل مستوى.\"}},{\"@type\":\"Question\",\"name\":\"ما معنى \\\"mapping values are not allowed here\\\"؟\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"هي الرسالة التي تعطيها محللات YAML كثيرة حين تظهر :  ثانية داخل قيمة، كما في title: Notes: part 1. ضع القيمة بين علامتي اقتباس. ويبلّغ هذا المدقق عن الخطأ نفسه بعبارة \\\"Bad indentation of a mapping entry\\\". أما النقطتان بلا مسافة بعدهما، كما في url: http://example.com، فلا بأس بهما.\"}},{\"@type\":\"Question\",\"name\":\"كيف تُعالج المفاتيح المكررة؟\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"تنص مواصفة YAML على أن المفاتيح يجب أن تكون فريدة، لكن بعض المحللات تحتفظ بصمت بالقيمة الأخيرة. ويعامل هذا المدقق المكرر كخطأ ويعرض سطره، لأنه خطأ فعلًا في كل الحالات تقريبًا.\"}},{\"@type\":\"Question\",\"name\":\"هل يتحقق وفق مخطط (مثل Kubernetes API)؟\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"لا. تفحص هذه الأداة صياغة YAML فقط. للتحقق وفق مخطط Kubernetes أو OpenAPI أو JSON Schema استخدم أداة متخصصة تحمّل تعريف المخطط المعني.\"}}]}"}</script>
+</head>
+
+## حالات الاستخدام
+
+### فحص ملفات Kubernetes قبل kubectl apply
+
+يرفض kubectl ملفًا فيه مسافة بادئة معطوبة. فحصه هنا أولًا يعطيك السطر الذي تصلحه قبل أن تلمس العنقود. ولا تُفحص أسماء الحقول، بل YAML نفسه فقط.
+
+### ملفات YAML لـ CI وGitHub Actions
+
+ملفات GitHub Actions مكتوبة بـ YAML، ومسافة بادئة واحدة خاطئة قد توقف سير العمل كله. افحص قبل الإيداع ووفّر على نفسك تشغيلًا فاشلًا.
+
+### كتابة مواصفات OpenAPI / Swagger
+
+مواصفات OpenAPI ملفات YAML كبيرة متداخلة. يكشف المدقق مسافة بادئة معطوبة أو مفتاحًا مكررًا، وتبيّن معاينة JSON هل وقعت كل كتلة تحت الأصل الصحيح.
+
+### ملفات Docker Compose وAnsible
+
+قد يكون docker-compose.yml أو ملف Ansible صالحًا في YAML وفيه إعداد متداخل في المكان الخطأ. انظر إلى معاينة JSON، فالأقواس تبيّن بالضبط لأي خدمة أو مهمة ينتمي كل إعداد.
+
+## طريقة العمل
+
+1. <strong>الصق YAML لديك</strong> — يعمل الفحص أثناء الكتابة. ولا بأس بعدة مستندات في لصقة واحدة إذا فصل بينها ---.
+2. <strong>يقرأ المحلل المستند</strong> — يتتبع مستويات المسافة البادئة والقوائم والمفاتيح وقيمها والمراسي والأسماء المستعارة وعلامات الاقتباس. ويتوقف عند أول خطأ، فأصلحه يظهر التالي.
+3. <strong>اقرأ الخطأ</strong> — تحصل على السبب والسطر والعمود ومقتطف من النص حوله. ومن الشائع "Bad indentation of a mapping entry" ‏(مسافة بادئة خاطئة) و"Duplicated mapping key" ‏(مفتاح مكرر) و"Tab characters must not be used in indentation" ‏(علامات جدولة في المسافة البادئة).
+4. <strong>اعرضه بصيغة JSON أو YAML مرتب</strong> — حين يصبح صالحًا بدّل بين «معاينة JSON» و«YAML منسّق»، واختر المسافة البادئة، ورتّب المفاتيح من A إلى Z إن شئت، ثم انسخ أو نزّل. ويحذف «YAML منسّق» التعليقات ويكتب محتوى المراسي كاملًا.
+
+## أمثلة
+
+<strong>الإدخال:</strong>
+
+<pre className="typedSample" lang="en" dir="ltr" translate="no">{"name: x\n age: 5"}</pre>
+
+<p><strong>الناتج:</strong> <bdi lang="en" dir="ltr" translate="no">{"Bad indentation of a mapping entry. Line 2, column 5."}</bdi></p>
+
+---
+
+<strong>الإدخال:</strong>
+
+<pre className="typedSample" lang="en" dir="ltr" translate="no">{"items:\n  - a\n - b"}</pre>
+
+<p><strong>الناتج:</strong> <bdi lang="en" dir="ltr" translate="no">{"Bad indentation of a mapping entry. Line 3, column 2: the second item does not line up with the first."}</bdi></p>
+
+---
+
+<strong>الإدخال:</strong>
+
+<pre className="typedSample" lang="en" dir="ltr" translate="no">{"a: 1\na: 2"}</pre>
+
+<p><strong>الناتج:</strong> <bdi lang="en" dir="ltr" translate="no">{"Duplicated mapping key. Line 2, column 1."}</bdi></p>
+
+## الأسئلة الشائعة
+
+<details>
+<summary><strong>لماذا يدقق YAML كثيرًا في المسافات البادئة؟</strong></summary>
+
+يستخدم JSON الأقواس، أما YAML فيستخدم المسافة البادئة للدلالة على التداخل. فأي اختلاف فيها يغيّر البنية مباشرة. بعض المسافات الخاطئة أخطاء يُبلَّغ عنها هنا، وبعضها YAML صالح بمعنى آخر، ومعاينة JSON هي وسيلة كشفها.
+
+</details>
+
+<details>
+<summary><strong>هل أستخدم علامات الجدولة أم المسافات؟</strong></summary>
+
+المسافات. لا يسمح YAML بعلامات الجدولة مسافةً بادئة، ويبلّغ هذا المدقق عنها كخطأ. والمعتاد في Kubernetes وإعدادات CI مسافتان لكل مستوى.
+
+</details>
+
+<details>
+<summary><strong>ما معنى "mapping values are not allowed here"؟</strong></summary>
+
+هي الرسالة التي تعطيها محللات YAML كثيرة حين تظهر `: ` ثانية داخل قيمة، كما في `title: Notes: part 1`. ضع القيمة بين علامتي اقتباس. ويبلّغ هذا المدقق عن الخطأ نفسه بعبارة "Bad indentation of a mapping entry". أما النقطتان بلا مسافة بعدهما، كما في `url: http://example.com`، فلا بأس بهما.
+
+</details>
+
+<details>
+<summary><strong>كيف تُعالج المفاتيح المكررة؟</strong></summary>
+
+تنص مواصفة YAML على أن المفاتيح يجب أن تكون فريدة، لكن بعض المحللات تحتفظ بصمت بالقيمة الأخيرة. ويعامل هذا المدقق المكرر كخطأ ويعرض سطره، لأنه خطأ فعلًا في كل الحالات تقريبًا.
+
+</details>
+
+<details>
+<summary><strong>هل يتحقق وفق مخطط (مثل Kubernetes API)؟</strong></summary>
+
+لا. تفحص هذه الأداة صياغة YAML فقط. للتحقق وفق مخطط Kubernetes أو OpenAPI أو JSON Schema استخدم أداة متخصصة تحمّل تعريف المخطط المعني.
+
+</details>
+
+## نصائح
+
+- اضبط محررك ليعرض المسافات وعلامات الجدولة، فكثير من أخطاء YAML لا يُرى دون ذلك.
+- ضع بين علامتي اقتباس كل قيمة فيها نقطتان تتبعهما مسافة، أو مسافة يتبعها #، أو تبدأ برمز خاص (‎- ? : @ %‎ وما يشبهها).
+- للسلاسل المتعددة الأسطر استخدم | ‏(حرفي) أو &gt; ‏(مطوي) بدل العراك مع تهريب علامات الاقتباس.
+- راجع الأرقام في معاينة JSON: وفق قواعد YAML 1.1 تصبح 010 ‏8 وتصبح 1:30 ‏90. ضعها بين علامتي اقتباس إذا قصدت النص. وتبقى الكلمات yes وno وon وoff كلمات هنا، لكن بعض المحللات الأقدم تقرؤها true أو false، فضعها أيضًا بين علامتي اقتباس.
+
+## جرّبها الآن
+
+افتح «مدقق YAML» على <strong>[https://ztools.zaions.com/ar/yaml-validator](https://ztools.zaions.com/ar/yaml-validator)</strong> لاستخدام الأداة.
+
+[فتح الأداة ↗](https://ztools.zaions.com/ar/yaml-validator)
+
+---
+
+<small>آخر تحديث: 2026-12-27 · الكاتب: فريق ZTools · [تعديل هذه الصفحة على GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/ar/docusaurus-plugin-content-docs/current/tools/data/yaml-validator.mdx)</small>

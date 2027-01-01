@@ -1,0 +1,134 @@
+---
+id: htaccess-generator
+title: "Generador de .htaccess: redirecciones, HTTPS y caché"
+description: "Genera un .htaccess de Apache: HTTPS, www, redirecciones, GZIP, caché, encabezados de seguridad, hotlinking y páginas de error. Activa lo que necesites y copia."
+sidebar_label: "Generador de .htaccess"
+keywords:
+  - "htaccess generator"
+  - "apache redirect generator"
+  - "force https htaccess"
+  - "htaccess rules online"
+  - "apache config generator"
+last_update:
+  date: 2026-12-26
+  author: "El equipo de ZTools"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# Generador de .htaccess
+
+.htaccess es el archivo de configuración por directorio de Apache. Controla las redirecciones, HTTPS, la duración de la caché, la compresión, los encabezados de seguridad, el bloqueo de hotlinking y las páginas de error. La sintaxis no perdona: una palabra equivocada y el sitio devuelve un error 500. El Generador de .htaccess de ZTools tiene interruptores para las reglas habituales y escribe el archivo a medida que los cambias, con un breve comentario sobre cada bloque. Usa la sintaxis de Apache 2.4. No puede probar el archivo en tu servidor, así que guarda una copia del anterior.
+
+<ToolCTA href="https://ztools.zaions.com/htaccess-generator" toolName="Generador de .htaccess" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"¿Funciona en Nginx?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"No: Nginx usa una sintaxis de configuración totalmente distinta. .htaccess es propio de Apache. En Nginx, usa los bloques location y server equivalentes.\"}},{\"@type\":\"Question\",\"name\":\"¿Mi hosting admite .htaccess?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"La mayoría de los hostings compartidos con Apache o LiteSpeed, sí. El ajuste AllowOverride del servidor decide qué reglas se aceptan, así que pregunta a tu proveedor si una regla no hace nada.\"}},{\"@type\":\"Question\",\"name\":\"¿Cómo vuelvo atrás si algo falla?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Pon de nuevo la copia que guardaste del archivo anterior. Apache lee .htaccess en cada solicitud, así que el cambio surte efecto enseguida.\"}},{\"@type\":\"Question\",\"name\":\"¿Siempre está disponible mod_rewrite?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Casi siempre. Las reglas de aquí van dentro de una comprobación IfModule, así que en un servidor sin mod_rewrite se omiten sin dar error. Si una redirección no hace nada, pregunta a tu proveedor por ese módulo.\"}},{\"@type\":\"Question\",\"name\":\"¿Y la privacidad?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"El archivo se genera en tu navegador y no se sube nada de lo que escribes. No se pide ningún acceso a tu hosting.\"}}]}"}</script>
+</head>
+
+## Casos de uso
+
+### Forzar HTTPS en todo el sitio
+
+Un interruptor agrega la regla de mod_rewrite que envía todas las direcciones http a https con un 301. HSTS se puede sumar cuando HTTPS funcione en todas partes.
+
+### Redirigir un dominio antiguo a uno nuevo
+
+¿Mudas un sitio? Agrega una redirección 301 de / a https://newdomain.com/ en el archivo del sitio antiguo. Apache conserva el resto de la ruta, así que /about llega a newdomain.com/about.
+
+### Caché del navegador
+
+Elige cuánto tiempo pueden guardar los navegadores el HTML, el CSS, el JavaScript, las imágenes y las fuentes, de 1 hora a 1 año. Así, quien vuelve descarga menos.
+
+### Cerrar el paso a archivos privados
+
+Proteger archivos delicados rechaza las solicitudes de archivos .env, .htpasswd, .log, .sql y .bak. El listado de carpetas viene desactivado desde el principio.
+
+### Impedir el hotlinking de imágenes
+
+Evita que otros sitios muestren tus imágenes con tu ancho de banda. Escribe tu dominio; solo él y las visitas directas podrán cargarlas.
+
+## Cómo funciona
+
+1. <strong>Activa las reglas habituales</strong>: Forzar HTTPS, GZIP, caché del navegador, sin listado de carpetas, y con o sin www.
+2. <strong>Abre la Configuración avanzada para el resto</strong>: Duración de la caché por tipo de archivo, encabezados de seguridad, protección de archivos, protección contra hotlinking, redirecciones (301 o 302) y tus propias páginas para los errores 403, 404 y 500.
+3. <strong>Copia o descarga el archivo</strong>: El archivo se rehace con cada cambio, con su número de líneas y su tamaño. Cópialo en tu .htaccess actual o descarga uno nuevo.
+4. <strong>Pruébalo antes de publicarlo</strong>: Un error en .htaccess se nota enseguida como un error 500. Pruébalo antes en un sitio de pruebas o en una subcarpeta.
+
+## Ejemplos
+
+<p><strong>Entrada:</strong> <bdi lang="en" dir="ltr" translate="no">{"Force HTTPS"}</bdi></p>
+
+<strong>Resultado:</strong>
+
+<pre className="typedSample" lang="en" dir="ltr" translate="no">{"<IfModule mod_rewrite.c>\n  RewriteEngine On\n  RewriteCond %{HTTPS} off\n  RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]\n</IfModule>"}</pre>
+
+---
+
+<p><strong>Entrada:</strong> <bdi lang="en" dir="ltr" translate="no">{"Browser caching, CSS and JavaScript set to 1 year"}</bdi></p>
+
+<strong>Resultado:</strong>
+
+<pre className="typedSample" lang="en" dir="ltr" translate="no">{"<IfModule mod_expires.c>\n  ExpiresActive On\n  ExpiresByType text/css \"access plus 31536000 seconds\"\n  ExpiresByType application/javascript \"access plus 31536000 seconds\"\n</IfModule>, with lines for HTML, images and fonts too"}</pre>
+
+---
+
+<p><strong>Entrada:</strong> <bdi lang="en" dir="ltr" translate="no">{"Image hotlinking blocked for example.com"}</bdi></p>
+
+<strong>Resultado:</strong>
+
+<pre className="typedSample" lang="en" dir="ltr" translate="no">{"RewriteCond %{HTTP_REFERER} !^$\nRewriteCond %{HTTP_REFERER} !^https?://(www\\.)?example\\.com/ [NC]\nRewriteRule \\.(jpe?g|png|gif|webp|svg|bmp)$ - [F,NC,L]"}</pre>
+
+## Preguntas frecuentes
+
+<details>
+<summary><strong>¿Funciona en Nginx?</strong></summary>
+
+No: Nginx usa una sintaxis de configuración totalmente distinta. .htaccess es propio de Apache. En Nginx, usa los bloques location y server equivalentes.
+
+</details>
+
+<details>
+<summary><strong>¿Mi hosting admite .htaccess?</strong></summary>
+
+La mayoría de los hostings compartidos con Apache o LiteSpeed, sí. El ajuste AllowOverride del servidor decide qué reglas se aceptan, así que pregunta a tu proveedor si una regla no hace nada.
+
+</details>
+
+<details>
+<summary><strong>¿Cómo vuelvo atrás si algo falla?</strong></summary>
+
+Pon de nuevo la copia que guardaste del archivo anterior. Apache lee .htaccess en cada solicitud, así que el cambio surte efecto enseguida.
+
+</details>
+
+<details>
+<summary><strong>¿Siempre está disponible mod_rewrite?</strong></summary>
+
+Casi siempre. Las reglas de aquí van dentro de una comprobación IfModule, así que en un servidor sin mod_rewrite se omiten sin dar error. Si una redirección no hace nada, pregunta a tu proveedor por ese módulo.
+
+</details>
+
+<details>
+<summary><strong>¿Y la privacidad?</strong></summary>
+
+El archivo se genera en tu navegador y no se sube nada de lo que escribes. No se pide ningún acceso a tu hosting.
+
+</details>
+
+## Consejos
+
+- Guarda antes una copia del .htaccess actual. WordPress tiene ahí sus propias reglas, así que agrega las tuyas a ese archivo en vez de reemplazarlo.
+- Usa 301 para una mudanza definitiva y 302 para una temporal. Los navegadores recuerdan un 301 durante mucho tiempo, así que haz las pruebas con 302.
+- ¿Aparece un error 500? Desactiva primero Desactivar listado de directorios. Algunos hostings no permiten la línea Options que necesita.
+- Activa HSTS al final. Los navegadores lo recuerdan durante un año, para todos los subdominios, y cuesta dar marcha atrás.
+
+## Probar ahora
+
+Abre Generador de .htaccess en <strong>[https://ztools.zaions.com/es/htaccess-generator](https://ztools.zaions.com/es/htaccess-generator)</strong> para usar la herramienta.
+
+[Abrir la herramienta ↗](https://ztools.zaions.com/es/htaccess-generator)
+
+---
+
+<small>Última actualización: 2026-12-26 · Autor: El equipo de ZTools · [Editar esta página en GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/es/docusaurus-plugin-content-docs/current/tools/generator/htaccess-generator.mdx)</small>

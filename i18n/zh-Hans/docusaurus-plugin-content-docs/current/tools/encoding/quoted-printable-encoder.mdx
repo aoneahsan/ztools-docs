@@ -1,0 +1,135 @@
+---
+id: quoted-printable-encoder
+title: "Quoted-Printable 编码/解码：适合邮件的 MIME 编码"
+description: "编码/解码 quoted-printable（RFC 2045）。读取邮件原始源码，恢复重音字母，去掉软换行。始终使用 UTF-8。"
+sidebar_label: "Quoted-Printable 编码"
+keywords:
+  - "quoted printable encoder"
+  - "qp encoder"
+  - "qp decoder"
+  - "mime encoding"
+  - "rfc 2045"
+  - "email encoding"
+  - "free quoted printable tool"
+last_update:
+  date: 2026-12-26
+  author: "ZTools 团队"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# Quoted-Printable 编码
+
+Quoted-printable（QP）是一种 MIME 编码（RFC 2045），只用可打印的 ASCII 表示 8 位数据。邮件系统中的某些中转环节至今仍不能可靠处理 8 位内容，所以需要它。它把不可打印的字节和特殊字节转义为 `=NN`（NN 是该字节的十六进制值），并把长行折断。ZTools Quoted-Printable 编码工具既能编码也能解码，支持软换行规则（每行 ≤ 76 个字符，用 `=` 接续），能正确保留 UTF-8 多字节字符。查看邮件原始源码，或制作可以安全放进邮件正文的内容，用它正合适。
+
+<ToolCTA href="https://ztools.zaions.com/tools/quoted-printable-encoder" toolName="Quoted-Printable 编码" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"QP 和 base64 有什么不同？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Base64 处理任意二进制更稳妥，但体积增加 33%，也不便于阅读。对以 ASCII 为主、偶尔含非 ASCII 的文本，QP 更省空间（只有特殊字节变长），大部分内容还能直接读懂。\"}},{\"@type\":\"Question\",\"name\":\"什么是“软换行”？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"就是以 =\\\\r\\\\n（CRLF）或 =\\\\n（LF）结尾的行。解码器会去掉它们，还原成逻辑上的一长行。这样既满足每行 76 个字符的规则，又不破坏内容。\"}},{\"@type\":\"Question\",\"name\":\"“=”要编码成“=3D”吗？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"要，始终如此。编码器会替你完成。\"}},{\"@type\":\"Question\",\"name\":\"空白怎么处理？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"行尾的空格和制表符必须编码（=20 / =09），因为邮件中继有时会去掉行尾空白。编码器对每一行都会这样做。\"}},{\"@type\":\"Question\",\"name\":\"会保留 UTF-8 吗？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"会，多字节的 UTF-8 序列逐字节编码（例如 é = 0xC3 0xA9 → =C3=A9）。\"}},{\"@type\":\"Question\",\"name\":\"为什么解码邮件时报错？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"一种可能是 = 后面不是两位十六进制数字，也不是换行，提示会给出位置；另一种可能是字节不是 UTF-8。字符集为 ISO-8859-1 的旧邮件把 é 写成 =E9，它单独出现时不是有效的 UTF-8。\"}}]}"}</script>
+</head>
+
+## 适用场景
+
+### 阅读邮件原始源码
+
+邮件客户端显示“Content-Transfer-Encoding: quoted-printable”，正文中散布着 =E2=82=AC。解码后就能读到原来的 Unicode 消息。
+
+### 用程序撰写邮件
+
+自定义的发信脚本遇到非 ASCII 内容时，必须输出 QP。拼装 MIME 消息之前，先把正文编码。
+
+### 排查邮件乱码
+
+收到的邮件中，重音字母成了乱码。在这里解码原始文本：读得通，说明编码没问题，只是声明了错误的字符集；出现 UTF-8 错误，则说明邮件是用别的字符集发送的。
+
+### 邮件取证分析
+
+调查人员阅读原始的 `.eml` 文件。QP 解码让内容变得可读。
+
+## 工作原理
+
+1. <strong>选择模式</strong>：编码（原始文本 → QP）或解码（QP → 原始文本）。
+2. <strong>粘贴内容</strong>：要编码的普通文本，或要解码的 quoted-printable 邮件正文。字符编码始终是 UTF-8。
+3. <strong>查看结果</strong>：编码：字节 33–60 和 62–126 原样通过，行内空格也是；其他字节变成 `=NN`。每行到 76 个字符就用软换行 `=` 折断。解码：反过来，并把软换行折断的行接起来。
+4. <strong>更改换行方式</strong>：“高级设置”可以把每行设为 76、72 或 64 个字符，或完全不换行，还有一个编码所有空格和制表符的开关。
+5. <strong>复制或下载</strong>：复制结果，或保存为 .txt 文件。交换箭头会把结果放回输入框，方便核对。
+
+## 示例
+
+<p><strong>输入：</strong> <bdi lang="en" dir="ltr" translate="no">{"Hello, world! → encode"}</bdi></p>
+
+<p><strong>输出：</strong> <bdi lang="en" dir="ltr" translate="no">{"Hello, world! (no special chars; passes through)"}</bdi></p>
+
+---
+
+<p><strong>输入：</strong> <bdi lang="en" dir="ltr" translate="no">{"café → encode (UTF-8)"}</bdi></p>
+
+<p><strong>输出：</strong> <bdi lang="en" dir="ltr" translate="no">{"caf=C3=A9"}</bdi></p>
+
+---
+
+<p><strong>输入：</strong> <bdi lang="en" dir="ltr" translate="no">{"caf=C3=A9 → decode"}</bdi></p>
+
+<p><strong>输出：</strong> <bdi lang="en" dir="ltr" translate="no">{"café"}</bdi></p>
+
+## 常见问题
+
+<details>
+<summary><strong>QP 和 base64 有什么不同？</strong></summary>
+
+Base64 处理任意二进制更稳妥，但体积增加 33%，也不便于阅读。对以 ASCII 为主、偶尔含非 ASCII 的文本，QP 更省空间（只有特殊字节变长），大部分内容还能直接读懂。
+
+</details>
+
+<details>
+<summary><strong>什么是“软换行”？</strong></summary>
+
+就是以 `=\\r\\n`（CRLF）或 `=\\n`（LF）结尾的行。解码器会去掉它们，还原成逻辑上的一长行。这样既满足每行 76 个字符的规则，又不破坏内容。
+
+</details>
+
+<details>
+<summary><strong>“=”要编码成“=3D”吗？</strong></summary>
+
+要，始终如此。编码器会替你完成。
+
+</details>
+
+<details>
+<summary><strong>空白怎么处理？</strong></summary>
+
+行尾的空格和制表符必须编码（=20 / =09），因为邮件中继有时会去掉行尾空白。编码器对每一行都会这样做。
+
+</details>
+
+<details>
+<summary><strong>会保留 UTF-8 吗？</strong></summary>
+
+会，多字节的 UTF-8 序列逐字节编码（例如 `é` = 0xC3 0xA9 → `=C3=A9`）。
+
+</details>
+
+<details>
+<summary><strong>为什么解码邮件时报错？</strong></summary>
+
+一种可能是 = 后面不是两位十六进制数字，也不是换行，提示会给出位置；另一种可能是字节不是 UTF-8。字符集为 ISO-8859-1 的旧邮件把 é 写成 =E9，它单独出现时不是有效的 UTF-8。
+
+</details>
+
+## 技巧
+
+- 用程序发邮件时，请使用所用语言的 MIME 库，不要手动编码 QP。
+- 排查邮件乱码时，先解码 QP，*再*检查字符集，顺序很重要。
+- 复制原始源码时保留换行。解码器接受 Windows、Unix 和旧 Mac 的换行，也接受软换行后面的空格。
+- 编码后再解码一次，确认没有丢失内容。
+- 任意二进制请优先用 base64，quoted-printable 适合以普通字母为主的文本。
+
+## 立即试用
+
+前往 <strong>[https://ztools.zaions.com/zh-Hans/tools/quoted-printable-encoder](https://ztools.zaions.com/zh-Hans/tools/quoted-printable-encoder)</strong> 打开并使用“Quoted-Printable 编码”。
+
+[打开工具 ↗](https://ztools.zaions.com/zh-Hans/tools/quoted-printable-encoder)
+
+---
+
+<small>最近更新：2026-12-26 · 作者：ZTools 团队 · [在 GitHub 上编辑此页](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/zh-Hans/docusaurus-plugin-content-docs/current/tools/encoding/quoted-printable-encoder.mdx)</small>

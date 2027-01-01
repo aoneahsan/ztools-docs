@@ -1,112 +1,114 @@
 ---
 id: sql-encoder
-title: "SQL String Escaper — Escape Quotes and Special Characters"
-description: "Escape single and double quotes and special characters for safe SQL string literals in MySQL, PostgreSQL and SQLite. Paste a value and copy it ready to quote."
-sidebar_label: "SQL Encoder/Decoder"
+title: "SQL String Escaping: Find an Unescaped Quote in a Query"
+description: "Find an unescaped quote in a SQL string for MySQL, PostgreSQL or SQLite. Paste the query: an unclosed string gives a warning, and the layout shows where."
+sidebar_label: "SQL Escape Checker"
 keywords:
-  - "sql encoder"
   - "sql escape"
-  - "sql string escaper"
+  - "sql unescaped quote"
+  - "sql unclosed string"
   - "mysql escape"
   - "postgresql escape"
-  - "sql injection prevention"
   - "sql literal escape"
+  - "sql query check"
 last_update:
-  date: 2026-05-05
-  author: The ZTools team
+  date: 2026-12-27
+  author: "The ZTools team"
 ---
 
 import ToolCTA from '@site/src/components/ToolCTA';
 
-# SQL Encoder/Decoder
+# SQL Escape Checker
 
-A SQL string escaper produces a safely-quotable string literal for inclusion in a SQL statement — replacing single quotes with the dialect-correct doubled or backslashed form, handling backslashes, NUL bytes, newlines, and other special characters that vary by database (MySQL backslash escapes, PostgreSQL standard-conforming strings, SQLite quote-doubling). The ZTools SQL Encoder is for generating safe ad-hoc query strings for migrations, debugging, or one-off tooling. **It is NOT a substitute for parameterised queries in production code — always use prepared statements with bind parameters as the primary defence against SQL injection.**
+Escaping a SQL string means writing a quote inside it so that the database does not take it for the end of the string: doubled (`''`) in every common database, or with a backslash (`\\'`) in MySQL. This page is the ZTools SQL Formatter. It does not escape values for you, but it reads quotes the way the chosen database does, warns when a string never closes, and lays the query out so the broken place stands out. **For values that come from users, always use parameterised queries: prepared statements with bind parameters are the primary defence against SQL injection.**
 
-<ToolCTA href="https://ztools.zaions.com/sql-formatter" toolName="SQL Encoder/Decoder" kind="browser" />
+<ToolCTA href="https://ztools.zaions.com/sql-formatter" toolName="SQL Escape Checker" kind="browser" />
 
 ## Use cases
 
 ### Ad-hoc data migrations
 
-A one-off CSV-to-SQL conversion. Escape each value before composing INSERT statements; load via psql / mysql client.
+A one-off CSV-to-SQL conversion. Paste a few of the INSERT statements here before you load the file; a name like O'Reilly with one quote brings up a warning.
 
 ### Debugging by hand-crafted query
 
-Reproducing an issue with specific input that contains apostrophes or backslashes. Escape correctly so the manual query runs without a syntax error.
+Reproducing an issue with specific input that contains apostrophes or backslashes. Double the quote, paste the query, and check that no warning appears before you run it.
 
 ### Generating seed scripts
 
-Test fixtures with multilingual content (apostrophes, accented characters, smart quotes). Escape into safe SQL literals.
+Test fixtures with multilingual content (apostrophes, accented characters, smart quotes). Accents and smart quotes need no escaping; only the straight ' does. The formatter never changes text inside a string.
 
 ### Reporting tools that emit SQL
 
-A reporting harness builds queries dynamically. Escape input values rather than concatenating raw strings.
+A report builds its queries in code and one of them fails. Copy it from the log, paste it here, and see where a string ends too early.
 
 ## How it works
 
-1. **Pick the dialect** — MySQL, PostgreSQL, SQLite, MSSQL, Oracle. Each escapes slightly differently.
-2. **Paste the raw string** — Whatever you want to embed inside single-quoted SQL literals.
-3. **Encode** — Apply dialect-specific rules: PostgreSQL doubles single quotes (`''`); MySQL with backslash mode replaces with `\\'`; SQLite always doubles.
-4. **Wrap in quotes** — Optionally produce the full quoted literal `'...'` ready to paste into a query.
-5. **Copy** — Output to clipboard. Always paste into a query you control — never use generated SQL with untrusted input in production.
+1. <strong>Pick the dialect</strong> — Standard SQL, MySQL, PostgreSQL, SQLite, MS SQL Server or Oracle. MySQL treats a backslash as an escape; PostgreSQL does so only in strings written E'…'.
+2. <strong>Paste the query</strong> — The whole statement, with its strings already in quotes. The result appears as you type.
+3. <strong>Look for a warning</strong> — "An unclosed string literal" means the number of quotes does not add up. The tool also warns when the parentheses do not match.
+4. <strong>Double the quote</strong> — Write `''` for every `'` that belongs to the text. The warning goes away once the string closes in the right place.
+5. <strong>Copy or download</strong> — Take the formatted or minified query with you. Never build production SQL out of text that users type.
 
 ## Examples
 
-**Input:** O'Reilly (PostgreSQL)
+<strong>Input:</strong> INSERT INTO authors (name) VALUES ('O'Reilly');
 
-**Output:** O''Reilly
-
----
-
-**Input:** Hello\\nWorld (MySQL)
-
-**Output:** Hello\\\\nWorld
+<strong>Output:</strong> Warning: an unclosed string literal. The string ends after O, and the last quote opens a new one.
 
 ---
 
-**Input:** Standard-conforming PostgreSQL with E'\\\\'
+<strong>Input:</strong> SELECT * FROM authors WHERE name = 'O''Reilly'
 
-**Output:** E'\\\\\\\\' literal
+<strong>Output:</strong>
+
+<pre className="typedSample">{"SELECT *\nFROM\n  authors\nWHERE\n  name = 'O''Reilly'"}</pre>
+
+---
+
+<strong>Input:</strong> SELECT * FROM t WHERE name = 'It\\'s'
+
+<strong>Output:</strong> No warning with MySQL. With PostgreSQL the string counts as unclosed, because a backslash is an ordinary character there.
 
 ## Frequently asked questions
 
 <details>
-<summary>**Should I use this in production?**</summary>
+<summary><strong>Does this page escape a value for me?</strong></summary>
 
-No. Production code MUST use parameterised queries (prepared statements with bind parameters). The escaper is for one-off scripts and debugging; even slightly wrong escapes lead to SQL injection.
-
-</details>
-
-<details>
-<summary>**Why do dialects escape differently?**</summary>
-
-Historical accident. PostgreSQL's standard-conforming strings double the quote (`''`). MySQL added backslash escapes for C-style strings. SQLite doubles. Dialect-specific encoding is the only safe default.
+No. It checks and formats a query you already have. For a one-off script, replace every ' in the value with '' in your editor. Production code must use parameterised queries (prepared statements with bind parameters); escaping by hand sooner or later leads to SQL injection.
 
 </details>
 
 <details>
-<summary>**Does it handle NUL bytes?**</summary>
+<summary><strong>Why do dialects escape differently?</strong></summary>
 
-PostgreSQL forbids NUL in TEXT columns; MySQL escapes as `\\0`. The encoder warns when NUL bytes are present.
-
-</details>
-
-<details>
-<summary>**What about Unicode / emoji?**</summary>
-
-Most modern databases store Unicode natively as UTF-8. Pass through as-is unless the database encoding is non-UTF-8.
+Standard SQL doubles the quote (`''`), and PostgreSQL, SQLite, SQL Server and Oracle follow it. MySQL accepts that too and adds C-style backslash escapes, so a backslash in a MySQL string has to be doubled as well.
 
 </details>
 
 <details>
-<summary>**How do I generate parameterised queries?**</summary>
+<summary><strong>Does it handle NUL bytes?</strong></summary>
 
-Outside this tool — your language's database driver provides bind-parameter APIs (e.g. `?` placeholders + array of values). The escaper is only for direct-string-injection contexts.
+It does not look for them. PostgreSQL does not allow a NUL byte in text; MySQL writes it as `\\0`.
 
 </details>
 
 <details>
-<summary>**Are stored-procedure call arguments different?**</summary>
+<summary><strong>What about Unicode / emoji?</strong></summary>
+
+Most modern databases store Unicode natively as UTF-8. Leave them as they are; they need no escaping, and the formatter does not touch them.
+
+</details>
+
+<details>
+<summary><strong>How do I generate parameterised queries?</strong></summary>
+
+Outside this tool — your language's database driver provides bind-parameter APIs (e.g. `?` placeholders + array of values). The formatter recognises placeholders such as `?`, `$1`, `:name` and `@var` and leaves them alone.
+
+</details>
+
+<details>
+<summary><strong>Are stored-procedure call arguments different?</strong></summary>
 
 They use the same string-literal rules. Bind parameters are still preferred where supported.
 
@@ -114,18 +116,18 @@ They use the same string-literal rules. Bind parameters are still preferred wher
 
 ## Tips
 
-- Default to parameterised queries — the escaper is for ad-hoc tooling only.
-- Pick the right dialect. MySQL escapes are wrong on PostgreSQL and vice-versa.
-- For multi-line strings, use the dialect's string literal escapes (`\\n` MySQL, `chr(10)` PostgreSQL's standard mode).
-- After generating, paste into a SQL editor first and run EXPLAIN — verify the syntax is right before running on real data.
+- Default to parameterised queries — escaping by hand is for one-off scripts.
+- Pick the right dialect. A backslash before a quote is right in MySQL and wrong in standard PostgreSQL strings.
+- For multi-line strings, use the dialect's string literal escapes (`\\n` in MySQL, `E'\\n'` in PostgreSQL) or simply break the line inside the quotes.
+- No warning here does not prove the query is right: two stray quotes cancel each other out. Try it on a test database before real data.
 - Document any generated SQL clearly — readers may not realise values came from a templating step.
 
 ## Try it now
 
-Open SQL Encoder/Decoder at **[https://ztools.zaions.com/sql-formatter](https://ztools.zaions.com/sql-formatter)** to use the tool.
+Open SQL Escape Checker at <strong>[https://ztools.zaions.com/sql-formatter](https://ztools.zaions.com/sql-formatter)</strong> to use the tool.
 
 [Open the tool ↗](https://ztools.zaions.com/sql-formatter)
 
 ---
 
-*Last updated: 2026-05-05 · Author: The ZTools team · [Edit this page on GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/docs/tools/encoding/sql-encoder.mdx)*
+<small>Last updated: 2026-12-27 · Author: The ZTools team · [Edit this page on GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/docs/tools/encoding/sql-encoder.mdx)</small>

@@ -1,0 +1,135 @@
+---
+id: binary-text
+title: "二进制翻译器：文本与二进制互转（8 位 ASCII/UTF-8）"
+description: "用 UTF-8 字节或 Unicode 码点，把文本转为二进制，或把二进制转为文本。选择字节的分隔方式，再复制 0 和 1 或文本。"
+sidebar_label: "二进制转文本转换器"
+keywords:
+  - "binary translator"
+  - "text to binary"
+  - "binary to text"
+  - "ascii to binary"
+  - "utf-8 binary"
+  - "free binary decoder"
+  - "binary converter"
+last_update:
+  date: 2026-12-26
+  author: "ZTools 团队"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# 二进制转文本转换器
+
+二进制翻译器把文本转换成二进制（每个字符写成一组或多组 8 位的 0 和 1），也能转换回来。讲解计算机怎样存储字符、在纯文本中藏一段二进制内容、在字节层面查找编码问题，都用得上。ZTools 二进制翻译器使用 UTF-8，普通英文字母占 8 位，表情符号和带重音的字母也能处理。它还可以为每个 Unicode 码点写一组，分隔符由你选择。它在你的浏览器中运行，文本不会发送到任何地方。
+
+<ToolCTA href="https://ztools.zaions.com/binary-text" toolName="二进制转文本转换器" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"为什么“€”会得到 3 个字节？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"UTF-8 用 1–4 个字节编码 Unicode 码点。U+007F 以内用 1 个字节，U+07FF 以内用 2 个，U+FFFF 以内用 3 个（€ = U+20AC 就在这里），U+10FFFF 以内用 4 个。\"}},{\"@type\":\"Question\",\"name\":\"7 位 ASCII 和 8 位 ASCII 有什么区别？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"7 位 ASCII 涵盖 128 个字符（码点 0–127）。8 位的“扩展 ASCII”/Latin-1/Windows-1252 涵盖 256 个，不同的代码页给 128–255 分配不同的字符。\"}},{\"@type\":\"Question\",\"name\":\"我的二进制解码出来是乱码\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"那么原文可能不是 UTF-8，或少了一位数字。这个工具要求总位数是 8 的倍数，字节不是有效的 UTF-8 时会报错。如果每组有 16 位或 32 位，请把编码切换为“Unicode 码点”。\"}},{\"@type\":\"Question\",\"name\":\"解码时怎样处理无效的 UTF-8 序列？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"它会停下来，提示这些字节不是有效的 UTF-8 文本，不显示解码到一半的内容。请检查是否少了或改动了某位数字，或试试码点设置。\"}},{\"@type\":\"Question\",\"name\":\"支持表情符号吗？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"支持。许多表情符号在 UTF-8 中占 4 个字节，由几部分组成的（例如旗帜和家庭）占得更多。两个方向都能处理。\"}},{\"@type\":\"Question\",\"name\":\"对密码学有用吗？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"没有直接用处，二进制只是一种表示方式。密码运算针对原始字节，二进制视图只用于查看和调试。\"}}]}"}</script>
+</head>
+
+## 适用场景
+
+### 计算机科学教学
+
+让学生看到“A”在内存中其实是 01000001，用具体的例子讲清字符怎样按位存储。
+
+### 谜题和密室提示
+
+谜题线索印成二进制，在浏览器中解码，就能读出隐藏的消息。
+
+### 排查编码问题
+
+弯撇号变成了“â€™”？转换一个真正的 ’，会得到 11100010 10000000 10011001：三个 UTF-8 字节。把这三个字节当作 Windows-1252 读取的软件，会显示三个字符，而不是一个。
+
+### 制作二进制艺术图
+
+把一条短消息写成 0 和 1，就是一张极客风海报：转换文本，再粘贴到设计好的版式中。
+
+## 工作原理
+
+1. <strong>选择方向</strong>：“文本 → 二进制”或“二进制 → 文本”。箭头按钮会切换方向，并把结果移到输入框。
+2. <strong>选择编码</strong>：在“高级设置”中：UTF-8 字节（默认），或 Unicode 码点，后者每个字符给出一组 16 位或 32 位。
+3. <strong>选择分隔符</strong>：用空格分隔字节（最易读）、不分隔（紧凑）、每行一个字节（方便标注），或使用你自己的字符。还有一个开关，可在每组前加 0b。
+4. <strong>查看结果</strong>：输出边输入边更新。使用 UTF-8 时，字符的每个字节变成 8 位，所以 é 有两组，表情符号有四组或更多。
+5. <strong>复制或下载</strong>：复制结果，或下载为 .txt 文件。两侧都有计数，显示字符数和字节数。
+
+## 示例
+
+<p><strong>输入：</strong> <bdi lang="en" dir="ltr" translate="no">{"Hi (UTF-8, space-separated)"}</bdi></p>
+
+<p><strong>输出：</strong> <bdi lang="en" dir="ltr" translate="no">{"01001000 01101001"}</bdi></p>
+
+---
+
+<p><strong>输入：</strong> <bdi lang="en" dir="ltr" translate="no">{"€ (UTF-8)"}</bdi></p>
+
+<p><strong>输出：</strong> <bdi lang="en" dir="ltr" translate="no">{"11100010 10000010 10101100 (3-byte UTF-8 for U+20AC)"}</bdi></p>
+
+---
+
+<p><strong>输入：</strong> <bdi lang="en" dir="ltr" translate="no">{"01001000 01101001 → text"}</bdi></p>
+
+<p><strong>输出：</strong> <bdi lang="en" dir="ltr" translate="no">{"Hi"}</bdi></p>
+
+## 常见问题
+
+<details>
+<summary><strong>为什么“€”会得到 3 个字节？</strong></summary>
+
+UTF-8 用 1–4 个字节编码 Unicode 码点。U+007F 以内用 1 个字节，U+07FF 以内用 2 个，U+FFFF 以内用 3 个（€ = U+20AC 就在这里），U+10FFFF 以内用 4 个。
+
+</details>
+
+<details>
+<summary><strong>7 位 ASCII 和 8 位 ASCII 有什么区别？</strong></summary>
+
+7 位 ASCII 涵盖 128 个字符（码点 0–127）。8 位的“扩展 ASCII”/Latin-1/Windows-1252 涵盖 256 个，不同的代码页给 128–255 分配不同的字符。
+
+</details>
+
+<details>
+<summary><strong>我的二进制解码出来是乱码</strong></summary>
+
+那么原文可能不是 UTF-8，或少了一位数字。这个工具要求总位数是 8 的倍数，字节不是有效的 UTF-8 时会报错。如果每组有 16 位或 32 位，请把编码切换为“Unicode 码点”。
+
+</details>
+
+<details>
+<summary><strong>解码时怎样处理无效的 UTF-8 序列？</strong></summary>
+
+它会停下来，提示这些字节不是有效的 UTF-8 文本，不显示解码到一半的内容。请检查是否少了或改动了某位数字，或试试码点设置。
+
+</details>
+
+<details>
+<summary><strong>支持表情符号吗？</strong></summary>
+
+支持。许多表情符号在 UTF-8 中占 4 个字节，由几部分组成的（例如旗帜和家庭）占得更多。两个方向都能处理。
+
+</details>
+
+<details>
+<summary><strong>对密码学有用吗？</strong></summary>
+
+没有直接用处，二进制只是一种表示方式。密码运算针对原始字节，二进制视图只用于查看和调试。
+
+</details>
+
+## 技巧
+
+- 给人看时，字节之间加空格更易读；想节省空间，就不加分隔符。
+- 排查乱码时，把同一段文本也放到“UTF-8 转十六进制转换器”中看看。十六进制更短，字节对照表通常也用十六进制。
+- 用于谜题时，告诉大家每个字符 8 位，并只用普通英文字母，这样任何解码器得到的答案都一样。
+- 很长的二进制串不好读，“UTF-8 转二进制转换器”可以按每行 4、8 或 16 个字节换行。
+- 表情符号和非拉丁文字请使用 UTF-8。码点模式的 16 位设置不接受大多数表情符号，会要求你选择更大的宽度。
+
+## 立即试用
+
+前往 <strong>[https://ztools.zaions.com/zh-Hans/binary-text](https://ztools.zaions.com/zh-Hans/binary-text)</strong> 打开并使用“二进制转文本转换器”。
+
+[打开工具 ↗](https://ztools.zaions.com/zh-Hans/binary-text)
+
+---
+
+<small>最近更新：2026-12-26 · 作者：ZTools 团队 · [在 GitHub 上编辑此页](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/zh-Hans/docusaurus-plugin-content-docs/current/tools/encoding/binary-text.mdx)</small>

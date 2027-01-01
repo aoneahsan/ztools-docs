@@ -1,0 +1,134 @@
+---
+id: user-agent
+title: "ユーザーエージェント解析 — ブラウザー、OS、デバイスを確認"
+description: "自分のユーザーエージェント文字列や、貼り付けたほかの文字列から、ブラウザー、バージョン、エンジン、OS、デバイスを読み取り。検索ボットや AI クローラーも見分けます。"
+sidebar_label: "ユーザーエージェント解析"
+keywords:
+  - "user agent"
+  - "user agent detector"
+  - "browser detector"
+  - "my user agent"
+  - "ua string"
+  - "user agent parser"
+last_update:
+  date: 2026-12-27
+  author: "ZTools チーム"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# ユーザーエージェント解析
+
+ユーザーエージェントは、ブラウザーがリクエストのたびに送る、自分が何かを伝える 1 行の文字列です。名前とバージョン、エンジン、OS、ときにはデバイスも入っています。Web サイトは、統計、ボットの発見、特定の種類のデバイスで起きる問題の調査に使います。ZTools のユーザーエージェント解析は、ページを開くとすぐに自分のものを表示し、貼り付けたほかの文字列も読み取ります。それぞれの部分を表に並べ、検索ボット、AI クローラー、AI アシスタントに印を付け、結果を JSON でコピーまたはダウンロードできます。
+
+<ToolCTA href="https://ztools.zaions.com/user-agent" toolName="ユーザーエージェント解析" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"ユーザーエージェントが、どれも「Mozilla/5.0」で始まるのはなぜですか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"1990 年代の名残です。当時のサイトは、良いほうのページを、コードネームが Mozilla だった Netscape だけに送っていました。そこで、ほかのブラウザーもこの名前を使うようになりました。今なくすと、古いサイトが動かなくなります。\"}},{\"@type\":\"Question\",\"name\":\"Client Hints は表示されますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"いいえ、ユーザーエージェント文字列だけです。Client Hints は、Chrome などの Chromium 系のブラウザーが、ブランド、バージョン、プラットフォームを伝えるために送る、別のヘッダーです。ブラウザーの開発者ツールの「ネットワーク」パネルで見られます。\"}},{\"@type\":\"Question\",\"name\":\"ユーザーエージェントを変えられますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"はい。Chrome では、開発者ツールを開き、「その他のツール」、「ネットワークの状態」と進んで、別のものを選ぶか入力します。開発者ツールを開いている間だけ有効です。\"}},{\"@type\":\"Question\",\"name\":\"iPad が Mac と表示されるのはなぜですか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"iPadOS 13 から、iPad の Safari はパソコン用のサイトを要求し、Mac と同じユーザーエージェントを送るからです。文字列だけでは、見分けられません。\"}},{\"@type\":\"Question\",\"name\":\"サイトは、ユーザーエージェントで自分を特定できますか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"それだけではできません。同じものを使う人が大勢いるからです。画面の大きさ、フォント、タイムゾーンと組み合わせると、ほかのブラウザーと見分ける手がかりになります。最近のブラウザーが細かい情報を減らしている理由の 1 つです。\"}},{\"@type\":\"Question\",\"name\":\"自分のコードで UA を判定すべきですか？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"どうしても必要な場合だけにしてください。ブラウザーの名前から推測するより、'serviceWorker' in navigator のように、機能があるかどうかを確かめるほうが確実です。ユーザーエージェントは、統計とログに使いましょう。\"}}]}"}</script>
+</head>
+
+## 使いどころ
+
+### 自分の判定処理を試す
+
+iPhone、iPad、Android のスマートフォンの文字列を貼り付け、ここでの答えと、自分のコードの答えを比べましょう。
+
+### より良い不具合の報告
+
+問題の起きた人にこのページを開いてもらい、JSON を送ってもらいましょう。聞き直さなくても、ブラウザーとシステムがわかります。
+
+### サーバーのログを読む
+
+ログに見慣れない訪問者がいるときに。ユーザーエージェントを貼り付けると、Googlebot、GPTBot、普通のブラウザーのどれを名乗っているかがわかります。こうした文字列は誰でも写せるので、信用する前に IP アドレスを確かめてください。
+
+### 古いブラウザー
+
+対応を続けるかどうかを決める前に、利用者が実際に使っているバージョンを確かめましょう。
+
+## 仕組み
+
+1. <strong>自分のものから始める</strong>：ページを開くと、自分のブラウザーのユーザーエージェントが入っています。「このブラウザーを使う」を押すと、いつでも戻せます。
+2. <strong>ほかの文字列を貼り付ける</strong>：好きな文字列を貼り付けるか、「Safari · iPhone」「Firefox · Linux」「Googlebot」「ChatGPT · GPTBot」など、8 種類のサンプルのどれかを押します。
+3. <strong>結果を見る</strong>：4 枚のカードに、ブラウザー、エンジン、OS、デバイスが表示されます。下の表には、文字列に含まれていれば、バージョン、メーカー、機種、プロセッサーの種類も加わります。
+4. <strong>コピーする</strong>：文字列そのものをコピーするか、すべての詳細を JSON でコピーまたはダウンロードします。
+5. <strong>前のものに戻る</strong>：「保存」を押すと、文字列が残ります。直近の 12 件が、消去するまで、このブラウザーの「解析履歴」に残ります。
+
+## 例
+
+<p><strong>入力：</strong> <bdi lang="en" dir="ltr" translate="no">{"The Safari on iPhone sample"}</bdi></p>
+
+<p><strong>出力：</strong> <bdi lang="en" dir="ltr" translate="no">{"Mobile Safari 17.0, WebKit, iOS 17.0, Mobile, iPhone."}</bdi></p>
+
+---
+
+<p><strong>入力：</strong> <bdi lang="en" dir="ltr" translate="no">{"The Chrome on Windows 11 sample"}</bdi></p>
+
+<p><strong>出力：</strong> <bdi lang="en" dir="ltr" translate="no">{"Chrome 120, Blink, Windows 10, Desktop. Windows 11 browsers still say \"Windows NT 10.0\", so the string can't tell the two apart."}</bdi></p>
+
+---
+
+<p><strong>入力：</strong> <bdi lang="en" dir="ltr" translate="no">{"The Googlebot sample"}</bdi></p>
+
+<p><strong>出力：</strong> <bdi lang="en" dir="ltr" translate="no">{"Marked \"Bot / crawler\", and the Device card says the same. The string names no browser or system, so the other cards say Unknown."}</bdi></p>
+
+## よくある質問
+
+<details>
+<summary><strong>ユーザーエージェントが、どれも「Mozilla/5.0」で始まるのはなぜですか？</strong></summary>
+
+1990 年代の名残です。当時のサイトは、良いほうのページを、コードネームが Mozilla だった Netscape だけに送っていました。そこで、ほかのブラウザーもこの名前を使うようになりました。今なくすと、古いサイトが動かなくなります。
+
+</details>
+
+<details>
+<summary><strong>Client Hints は表示されますか？</strong></summary>
+
+いいえ、ユーザーエージェント文字列だけです。Client Hints は、Chrome などの Chromium 系のブラウザーが、ブランド、バージョン、プラットフォームを伝えるために送る、別のヘッダーです。ブラウザーの開発者ツールの「ネットワーク」パネルで見られます。
+
+</details>
+
+<details>
+<summary><strong>ユーザーエージェントを変えられますか？</strong></summary>
+
+はい。Chrome では、開発者ツールを開き、「その他のツール」、「ネットワークの状態」と進んで、別のものを選ぶか入力します。開発者ツールを開いている間だけ有効です。
+
+</details>
+
+<details>
+<summary><strong>iPad が Mac と表示されるのはなぜですか？</strong></summary>
+
+iPadOS 13 から、iPad の Safari はパソコン用のサイトを要求し、Mac と同じユーザーエージェントを送るからです。文字列だけでは、見分けられません。
+
+</details>
+
+<details>
+<summary><strong>サイトは、ユーザーエージェントで自分を特定できますか？</strong></summary>
+
+それだけではできません。同じものを使う人が大勢いるからです。画面の大きさ、フォント、タイムゾーンと組み合わせると、ほかのブラウザーと見分ける手がかりになります。最近のブラウザーが細かい情報を減らしている理由の 1 つです。
+
+</details>
+
+<details>
+<summary><strong>自分のコードで UA を判定すべきですか？</strong></summary>
+
+どうしても必要な場合だけにしてください。ブラウザーの名前から推測するより、`'serviceWorker' in navigator` のように、機能があるかどうかを確かめるほうが確実です。ユーザーエージェントは、統計とログに使いましょう。
+
+</details>
+
+## ヒント
+
+- 不具合の報告には、「Chrome」だけではなく、文字列全体を書きましょう。バージョンで原因がわかることがよくあります。
+- 自分のコードでは、ブラウザーの名前ではなく、必要な機能があるかを確かめましょう。
+- ユーザーエージェントを変えても、変わるのは文字列だけです。スマートフォン用のレイアウトを試すには、開発者ツールのデバイス表示か、本物のスマートフォンを使いましょう。
+- ユーザーエージェントだけで iPad の数を数えないでください。多くは Mac として記録されます。
+- バージョン番号は丸められていることがあります。Chrome は完全なバージョンの代わりに 120.0.0.0 を送り、macOS は、新しいシステムでも 10.15.7 と示されることがよくあります。
+
+## 今すぐ試す
+
+<strong>[https://ztools.zaions.com/ja/user-agent](https://ztools.zaions.com/ja/user-agent)</strong>でユーザーエージェント解析を開いて使います。
+
+[ツールを開く ↗](https://ztools.zaions.com/ja/user-agent)
+
+---
+
+<small>最終更新：2026-12-27 · 執筆：ZTools チーム · [このページを GitHub で編集](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/ja/docusaurus-plugin-content-docs/current/tools/utility/user-agent.mdx)</small>

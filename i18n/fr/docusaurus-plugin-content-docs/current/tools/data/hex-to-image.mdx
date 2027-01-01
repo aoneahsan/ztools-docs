@@ -1,0 +1,116 @@
+---
+id: hex-to-image
+title: "Convertir un hex en image : dessiner des octets en pixels"
+description: "Changez une suite d’octets hex en image, un pixel par octet ou par couleur. Choisissez la largeur et le mode de couleur, puis enregistrez en PNG, JPG ou WebP."
+sidebar_label: "Convertir un hex en image"
+keywords:
+  - "hex to image online"
+  - "hex to pixels"
+  - "hex to png converter"
+  - "binary data visualizer"
+  - "hex dump to image"
+last_update:
+  date: 2026-12-27
+  author: "L’équipe ZTools"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# Convertir un hex en image
+
+N’importe quelle suite d’octets peut se dessiner en pixels, et cela révèle souvent une structure que les chiffres hex cachent. L’outil Convertir un hex en image de ZTools prend une chaîne hex et la peint de gauche à droite et de haut en bas, à la largeur choisie. Chaque octet est un pixel gris, ou bien trois octets donnent rouge, vert et bleu, ou bien quatre ajoutent la transparence. Il ne décode pas les fichiers image : collez les octets d’un PNG ou d’un JPG et vous voyez ces octets en points, pas la photo. Utile pour regarder des pixels bruts, des vidages de mémoire, des en-têtes de fichier et des motifs faits à la main.
+
+<ToolCTA href="https://ztools.zaions.com/hex-to-image" toolName="Convertir un hex en image" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"Et si mon hex contient des virgules ou d’autres caractères ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Tout ce qui n’est pas 0–9 ou A–F est retiré avant le décodage. Mais les adresses et la colonne de texte d’un listing hexdump ou xxd contiennent aussi des chiffres : ne copiez que les colonnes d’octets.\"}},{\"@type\":\"Question\",\"name\":\"Quelle est la taille maximale ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"L’outil dessine jusqu’à 4 194 304 pixels, soit une image de 2048 × 2048. Ce qui dépasse est laissé de côté, et une note le dit.\"}},{\"@type\":\"Question\",\"name\":\"Peut-il ouvrir un PNG ou un JPG donné en hex ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Non. Il dessine les octets eux-mêmes : un fichier compressé ressemble à du bruit. Pour retrouver un tel fichier, prenez un outil qui écrit de l’hex dans un fichier binaire, par exemple xxd -r -p dans un terminal.\"}},{\"@type\":\"Question\",\"name\":\"Et la confidentialité ?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Tout se fait dans le navigateur.\"}}]}"}</script>
+</head>
+
+## Cas d’utilisation
+
+### Voir le motif d’un vidage hex
+
+Texte, remplissage, tables et données compressées n’ont pas la même allure en pixels. Collez un vidage en niveaux de gris et cherchez des bandes, des vides et du bruit.
+
+### Voir des pixels bruts
+
+Un appareil ou un shader vous donne un tampon sans en-tête. Collez-le, mettez la largeur d’origine, prenez RGB ou RGBA, et voyez l’image.
+
+### Trouver la longueur de ligne de données inconnues
+
+Déplacez le curseur de largeur. Quand les lignes s’alignent en colonnes droites, vous avez trouvé la longueur d’enregistrement ou de ligne, en octets.
+
+### Dessiner un petit motif à la main
+
+Tapez FF pour du blanc et 00 pour du noir, réglez la largeur, et téléchargez un petit motif à un pixel par octet.
+
+## Comment ça marche
+
+1. <strong>Collez une chaîne hex</strong> : Espaces, virgules, sauts de ligne et préfixes 0x sont ignorés. Chaque paire de chiffres hex donne un octet.
+2. <strong>Réglez la largeur et le mode de couleur</strong> : La largeur va de 1 à 512 pixels, et la hauteur découle des données. Le mode de couleur est « Niveaux de gris » (1 octet par pixel), RGB (3) ou RGBA (4).
+3. <strong>Regardez l’aperçu</strong> : L’image suit la frappe, avec le nombre d’octets, de pixels et les dimensions en dessous. « Zoom de l’aperçu », sous « Paramètres avancés », l’agrandit à l’écran seulement.
+4. <strong>Téléchargez</strong> : Enregistrez en PNG, JPG ou WebP, à un pixel par groupe d’octets. JPG et WebP ont un curseur de qualité.
+
+## Exemples
+
+<p><strong>Saisie :</strong> <bdi lang="en" dir="ltr" translate="no">{"FF0000 00FF00 0000FF, RGB, width 3"}</bdi></p>
+
+<p><strong>Résultat :</strong> <bdi lang="en" dir="ltr" translate="no">{"A 3 × 1 image: one red, one green and one blue pixel."}</bdi></p>
+
+---
+
+<p><strong>Saisie :</strong> <bdi lang="en" dir="ltr" translate="no">{"00 55 AA FF, Grayscale, width 2"}</bdi></p>
+
+<p><strong>Résultat :</strong> <bdi lang="en" dir="ltr" translate="no">{"A 2 × 2 image: black and dark grey above, light grey and white below."}</bdi></p>
+
+---
+
+<p><strong>Saisie :</strong> <bdi lang="en" dir="ltr" translate="no">{"Load sample"}</bdi></p>
+
+<p><strong>Résultat :</strong> <bdi lang="en" dir="ltr" translate="no">{"3,072 bytes in RGB at width 32: a 32 × 32 colour gradient with 1,024 pixels."}</bdi></p>
+
+## Questions fréquentes
+
+<details>
+<summary><strong>Et si mon hex contient des virgules ou d’autres caractères ?</strong></summary>
+
+Tout ce qui n’est pas 0–9 ou A–F est retiré avant le décodage. Mais les adresses et la colonne de texte d’un listing hexdump ou xxd contiennent aussi des chiffres : ne copiez que les colonnes d’octets.
+
+</details>
+
+<details>
+<summary><strong>Quelle est la taille maximale ?</strong></summary>
+
+L’outil dessine jusqu’à 4 194 304 pixels, soit une image de 2048 × 2048. Ce qui dépasse est laissé de côté, et une note le dit.
+
+</details>
+
+<details>
+<summary><strong>Peut-il ouvrir un PNG ou un JPG donné en hex ?</strong></summary>
+
+Non. Il dessine les octets eux-mêmes : un fichier compressé ressemble à du bruit. Pour retrouver un tel fichier, prenez un outil qui écrit de l’hex dans un fichier binaire, par exemple xxd -r -p dans un terminal.
+
+</details>
+
+<details>
+<summary><strong>Et la confidentialité ?</strong></summary>
+
+Tout se fait dans le navigateur.
+
+</details>
+
+## Astuces
+
+- Si l’image penche, la largeur est un peu fausse. Changez-la d’un pixel à la fois jusqu’à ce que les bords soient droits.
+- Si les couleurs RGB paraissent décalées, les données commencent peut-être par un en-tête. Retirez quelques octets au début et regardez de nouveau.
+- Enregistrez en PNG quand les valeurs exactes comptent. Le JPG change un peu les couleurs et n’a pas de transparence.
+
+## Essayer maintenant
+
+Ouvrez Convertir un hex en image sur <strong>[https://ztools.zaions.com/fr/hex-to-image](https://ztools.zaions.com/fr/hex-to-image)</strong> pour utiliser l’outil.
+
+[Ouvrir l’outil ↗](https://ztools.zaions.com/fr/hex-to-image)
+
+---
+
+<small>Dernière mise à jour : 2026-12-27 · Auteur : L’équipe ZTools · [Modifier cette page sur GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/fr/docusaurus-plugin-content-docs/current/tools/data/hex-to-image.mdx)</small>

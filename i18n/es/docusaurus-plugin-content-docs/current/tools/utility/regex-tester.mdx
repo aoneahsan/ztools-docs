@@ -1,0 +1,130 @@
+---
+id: regex-tester
+title: "Probador de regex: coincidencias en vivo, grupos y reemplazo"
+description: "Prueba expresiones regulares de JavaScript en vivo. Resalta coincidencias, muestra grupos de captura y reemplazos, admite los flags gimsuy. En tu navegador."
+sidebar_label: "Probador de regex"
+keywords:
+  - "regex tester"
+  - "regular expression tester"
+  - "regex builder"
+  - "javascript regex"
+  - "regex online"
+  - "regex match"
+  - "regex replace"
+last_update:
+  date: 2026-12-26
+  author: "El equipo de ZTools"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# Probador de regex
+
+Un probador de regex evalúa una expresión regular con un texto de ejemplo y muestra en tiempo real las coincidencias, los grupos de captura y los grupos con nombre, para que afines el patrón sin saltar entre el editor y la ejecución. El Probador de regex de ZTools ejecuta la variante de JavaScript (el mismo motor que usan tus llamadas a `String.match`), admite los flags `g`, `i`, `m`, `s`, `u` y `y`, resalta cada coincidencia en el texto y presenta en una tabla los grupos numerados y con nombre. Siete patrones comunes se cargan con un clic, una vista previa del reemplazo muestra el resultado de una sustitución y una referencia rápida de una línea cubre lo básico.
+
+<ToolCTA href="https://ztools.zaions.com/regex-tester" toolName="Probador de regex" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"¿Qué variante de regex usa?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"JavaScript, tal como la ejecuta tu propio navegador. Node.js usa la misma sintaxis. Los flags más nuevos, d y v, no se ofrecen aquí. Para la sintaxis propia de Python (módulo re), Java, .NET o PCRE, usa un probador específico: la mayoría de los patrones sirve en todas partes, pero cambian lookbehind, los grupos con nombre y los escapes de propiedades Unicode.\"}},{\"@type\":\"Question\",\"name\":\"¿Por qué no funciona mi regex con referencias hacia atrás?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"JavaScript usa \\\\1, \\\\2 para las referencias hacia atrás dentro del patrón (coinciden con un texto ya capturado) y $1, $2 en la cadena de reemplazo. Confundirlas ($1 en el patrón o \\\\1 en el reemplazo) es el error de regex más común.\"}},{\"@type\":\"Question\",\"name\":\"¿Cómo hago coincidir los saltos de línea?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"De forma predeterminada, . no coincide con \\\\n. Agrega el flag s (dotall) y . coincide con todo, incluidos los saltos de línea. O usa [\\\\s\\\\S], que siempre coincide con cualquier carácter sin importar los flags.\"}},{\"@type\":\"Question\",\"name\":\"¿Qué diferencia hay entre los cuantificadores codiciosos y los perezosos?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"* y + son codiciosos: toman todo lo posible y después retroceden. *? y +? son perezosos: toman lo mínimo posible y después se amplían. Con \\u003c.*> sobre \\u003ca>\\u003cb>, el codicioso coincide con la cadena entera; \\u003c.*?> coincide solo con \\u003ca>.\"}},{\"@type\":\"Question\",\"name\":\"¿Sirve para escrituras no latinas?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Sí, con el flag u. Entonces \\\\p{L} coincide con cualquier letra, \\\\p{N} con cualquier número, \\\\p{Script=Arabic} con letras árabes, etc. Sin u, \\\\w solo reconoce ASCII y falla con texto en cirílico o CJK.\"}},{\"@type\":\"Question\",\"name\":\"¿Una regex es la herramienta adecuada para analizar HTML?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Casi nunca: HTML no es un lenguaje regular y los casos raros te van a devorar. Usa un analizador de DOM (DOMParser en el navegador, cheerio o jsdom en Node). Una regex sirve para extraer patrones simples y estables de un HTML limpio, pero analizarlo entero es otro problema.\"}}]}"}</script>
+</head>
+
+## Casos de uso
+
+### Validar el formato de lo que escribe el usuario (correo, teléfono, código postal)
+
+Escribe tu patrón, pega 20 entradas de ejemplo (buenas y malas) y mira en el resaltado qué coincide exactamente. Este ciclo descubre los casos límite, como el correo `+plus@aliases` que rechazó tu primer patrón, antes de que la regex llegue al validador de un formulario.
+
+### Extraer datos de archivos de log o de texto sin estructura
+
+Pega un log de 1000 líneas, escribe un patrón con grupos de captura para la marca de tiempo, la gravedad y el mensaje, y el probador lista las coincidencias en una tabla con todos sus grupos. Copiar coincidencias pone en tu portapapeles todas las coincidencias completas, una por línea, listas para pegar en una hoja de cálculo. Para revisar logs de vez en cuando, es más rápido que escribir un script de Python de un solo uso.
+
+### Preparar patrones de buscar y reemplazar para refactorizar
+
+Prueba tu patrón y tu reemplazo con código representativo antes de pasarlos por todo el proyecto. Activa Reemplazar en Grupos de coincidencias y reemplazo para ver el resultado. Así descubres la confusión entre `\\1` y `$1` (JS usa `$1`) antes de que destroce 500 archivos.
+
+### Aprender regex con patrones que funcionan
+
+Patrones comunes tiene botones para correo, URL, teléfono de EE. UU., IPv4, fecha, color hexadecimal y grupos con nombre. Haz clic en uno para cargarlo, cambia un carácter a la vez y observa cómo se mueve el resaltado. La mejor forma de entender la diferencia entre el `*` codicioso y el `*?` perezoso es verlos coincidir de forma distinta con la misma entrada.
+
+## Cómo funciona
+
+1. <strong>Escribe tu regex en el campo del patrón</strong>: No hace falta poner ni escapar las barras exteriores: la herramienta ya delimita el patrón. Si la regex no es válida, el error aparece ahí mismo.
+2. <strong>Activa los flags</strong>: g (global), i (sin distinguir mayúsculas), m (multilínea), s (dotall), u (unicode), y (sticky). La mayoría de los patrones usa g + i.
+3. <strong>Pega un texto de ejemplo</strong>: Las coincidencias se resaltan mientras escribes. En un texto muy largo se busca en los primeros 500,000 caracteres, y la herramienta se detiene al llegar a 10,000 coincidencias.
+4. <strong>Revisa coincidencias y grupos</strong>: Abre Grupos de coincidencias y reemplazo para ver una tabla con la posición, el texto completo y los grupos numerados y con nombre de cada coincidencia, para las primeras 300.
+5. <strong>Prueba un reemplazo</strong>: Activa Reemplazar en la misma sección y escribe el reemplazo. De `$1` a `$9` insertan grupos numerados, `$&lt;name&gt;` un grupo con nombre y `$&` la coincidencia completa. La vista previa tiene su propio botón para copiar. Sin el flag `g`, solo se reemplaza la primera coincidencia.
+
+## Ejemplos
+
+<strong>Entrada:</strong>
+
+<pre className="typedSample" lang="en" dir="ltr" translate="no">{"Pattern: `(\\w+)@(\\w+\\.\\w+)` flags: gi  Text: \"alice@example.com bob@test.org\""}</pre>
+
+<p><strong>Resultado:</strong> <bdi lang="en" dir="ltr" translate="no">{"2 matches. Match 1: \"alice@example.com\" — Groups: alice / example.com. Match 2: \"bob@test.org\" — Groups: bob / test.org."}</bdi></p>
+
+---
+
+<p><strong>Entrada:</strong> <bdi lang="en" dir="ltr" translate="no">{"Pattern: `\\d{3}-\\d{4}` Text: \"Call 555-1234 or 800-9999.\""}</bdi></p>
+
+<p><strong>Resultado:</strong> <bdi lang="en" dir="ltr" translate="no">{"2 matches: \"555-1234\", \"800-9999\"."}</bdi></p>
+
+## Preguntas frecuentes
+
+<details>
+<summary><strong>¿Qué variante de regex usa?</strong></summary>
+
+JavaScript, tal como la ejecuta tu propio navegador. Node.js usa la misma sintaxis. Los flags más nuevos, `d` y `v`, no se ofrecen aquí. Para la sintaxis propia de Python (módulo re), Java, .NET o PCRE, usa un probador específico: la mayoría de los patrones sirve en todas partes, pero cambian lookbehind, los grupos con nombre y los escapes de propiedades Unicode.
+
+</details>
+
+<details>
+<summary><strong>¿Por qué no funciona mi regex con referencias hacia atrás?</strong></summary>
+
+JavaScript usa `\\1`, `\\2` para las referencias hacia atrás dentro del patrón (coinciden con un texto ya capturado) y `$1`, `$2` en la cadena de reemplazo. Confundirlas (`$1` en el patrón o `\\1` en el reemplazo) es el error de regex más común.
+
+</details>
+
+<details>
+<summary><strong>¿Cómo hago coincidir los saltos de línea?</strong></summary>
+
+De forma predeterminada, `.` no coincide con `\\n`. Agrega el flag `s` (dotall) y `.` coincide con todo, incluidos los saltos de línea. O usa `[\\s\\S]`, que siempre coincide con cualquier carácter sin importar los flags.
+
+</details>
+
+<details>
+<summary><strong>¿Qué diferencia hay entre los cuantificadores codiciosos y los perezosos?</strong></summary>
+
+`*` y `+` son codiciosos: toman todo lo posible y después retroceden. `*?` y `+?` son perezosos: toman lo mínimo posible y después se amplían. Con `&lt;.*&gt;` sobre `&lt;a&gt;&lt;b&gt;`, el codicioso coincide con la cadena entera; `&lt;.*?&gt;` coincide solo con `&lt;a&gt;`.
+
+</details>
+
+<details>
+<summary><strong>¿Sirve para escrituras no latinas?</strong></summary>
+
+Sí, con el flag `u`. Entonces `\\p\{L\}` coincide con cualquier letra, `\\p\{N\}` con cualquier número, `\\p\{Script=Arabic\}` con letras árabes, etc. Sin `u`, `\\w` solo reconoce ASCII y falla con texto en cirílico o CJK.
+
+</details>
+
+<details>
+<summary><strong>¿Una regex es la herramienta adecuada para analizar HTML?</strong></summary>
+
+Casi nunca: HTML no es un lenguaje regular y los casos raros te van a devorar. Usa un analizador de DOM (`DOMParser` en el navegador, `cheerio` o `jsdom` en Node). Una regex sirve para extraer patrones simples y estables de un HTML limpio, pero analizarlo entero es otro problema.
+
+</details>
+
+## Consejos
+
+- Empieza con algo específico y generaliza según haga falta. `\\d\{3\}-\\d\{4\}` es más fácil de depurar que `\\d+\\W\\d+`, aunque los dos coincidan. Cuando un patrón funcione, guárdalo con tu texto de prueba para abrirlo más tarde; los patrones guardados se sincronizan si inicias sesión.
+- Usa grupos con nombre `(?&lt;year&gt;\\d\{4\})` en cuanto tu patrón tenga más de 2 capturas: te lo vas a agradecer.
+- Cuando una regex parece larga, probablemente lo es. Dos regex sencillas, una detrás de otra, se mantienen mejor que un patrón monstruoso.
+- Prueba siempre con al menos 5 ejemplos negativos (entradas que NO deben coincidir): la mayoría de los errores de regex viene de coincidir de más, no de menos.
+
+## Probar ahora
+
+Abre Probador de regex en <strong>[https://ztools.zaions.com/es/regex-tester](https://ztools.zaions.com/es/regex-tester)</strong> para usar la herramienta.
+
+[Abrir la herramienta ↗](https://ztools.zaions.com/es/regex-tester)
+
+---
+
+<small>Última actualización: 2026-12-26 · Autor: El equipo de ZTools · [Editar esta página en GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/es/docusaurus-plugin-content-docs/current/tools/utility/regex-tester.mdx)</small>

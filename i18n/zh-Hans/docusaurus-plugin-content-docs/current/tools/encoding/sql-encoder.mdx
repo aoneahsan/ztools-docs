@@ -1,0 +1,137 @@
+---
+id: sql-encoder
+title: "SQL 字符串转义：找出查询中未转义的引号"
+description: "找出 MySQL、PostgreSQL 或 SQLite 的 SQL 字符串中未转义的引号。粘贴查询：字符串未闭合时会给出警告，排版会显示位置。"
+sidebar_label: "SQL 转义检查"
+keywords:
+  - "sql escape"
+  - "sql unescaped quote"
+  - "sql unclosed string"
+  - "mysql escape"
+  - "postgresql escape"
+  - "sql literal escape"
+  - "sql query check"
+last_update:
+  date: 2026-12-27
+  author: "ZTools 团队"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# SQL 转义检查
+
+转义 SQL 字符串，就是用特定写法表示字符串中的引号，让数据库不把它当作字符串的结尾：所有常见数据库都可以双写（`''`），MySQL 还可以用反斜杠（`\\'`）。本页就是 ZTools SQL 格式化工具。它不会替你转义值，但会按所选数据库的规则读取引号，字符串始终没有闭合时会警告，并把查询排好版，让出错的地方一眼可见。**来自用户的值，一定要使用参数化查询：带绑定参数的预处理语句是防范 SQL 注入的首要手段。**
+
+<ToolCTA href="https://ztools.zaions.com/sql-formatter" toolName="SQL 转义检查" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"本页会替我转义值吗？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"不会。它检查并格式化你已有的查询。写一次性脚本时，在编辑器中把值里的每个 ' 替换为 ''。正式环境的代码必须使用参数化查询（带绑定参数的预处理语句），手动转义迟早会导致 SQL 注入。\"}},{\"@type\":\"Question\",\"name\":\"为什么各种方言的转义方式不同？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"标准 SQL 双写引号（''），PostgreSQL、SQLite、SQL Server 和 Oracle 都遵循它。MySQL 也接受这种写法，还增加了 C 式的反斜杠转义，所以 MySQL 字符串中的反斜杠也必须双写。\"}},{\"@type\":\"Question\",\"name\":\"能处理 NUL 字节吗？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"它不检查 NUL 字节。PostgreSQL 不允许文本中有 NUL 字节，MySQL 把它写作 \\\\0。\"}},{\"@type\":\"Question\",\"name\":\"Unicode/表情符号怎么办？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"大多数现代数据库原生以 UTF-8 存储 Unicode。保持原样即可，不需要转义，格式化也不会改动它们。\"}},{\"@type\":\"Question\",\"name\":\"怎样生成参数化查询？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"这要在工具之外完成，你所用语言的数据库驱动提供绑定参数的 API（例如 ? 占位符 + 值数组）。格式化工具认识 ?、$1、:name 和 @var 这样的占位符，不会改动它们。\"}},{\"@type\":\"Question\",\"name\":\"调用存储过程的参数有什么不同吗？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"它们遵循同样的字符串字面量规则。只要支持，仍应优先使用绑定参数。\"}}]}"}</script>
+</head>
+
+## 适用场景
+
+### 临时数据迁移
+
+一次性的 CSV 转 SQL。载入文件之前，先把几条 INSERT 语句粘贴到这里；像 O'Reilly 这样只写了一个引号的名字，会触发警告。
+
+### 手写查询排查问题
+
+用含有撇号或反斜杠的特定输入重现问题。双写引号，粘贴查询，确认没有警告后再运行。
+
+### 生成数据填充脚本
+
+测试数据含有多种语言（撇号、重音字母、弯引号）。重音字母和弯引号不用转义，只有直引号 ' 需要。格式化绝不会改动字符串内的文本。
+
+### 输出 SQL 的报表工具
+
+报表用代码拼接查询，其中一条失败了。从日志中复制出来，粘贴到这里，看看哪个字符串提前结束了。
+
+## 工作原理
+
+1. <strong>选择方言</strong>：标准 SQL、MySQL、PostgreSQL、SQLite、MS SQL Server 或 Oracle。MySQL 把反斜杠当作转义符，PostgreSQL 只在写成 E'…' 的字符串中才这样。
+2. <strong>粘贴查询</strong>：整条语句，其中的字符串已经带引号。结果边输入边显示。
+3. <strong>查看警告</strong>：“未闭合的字符串字面量”表示引号数量对不上。括号不匹配时，工具也会警告。
+4. <strong>双写引号</strong>：属于文本的每个 `'` 都写成 `''`。字符串在正确的位置闭合后，警告就会消失。
+5. <strong>复制或下载</strong>：取走格式化或压缩后的查询。绝不要用用户输入的文本拼接正式环境的 SQL。
+
+## 示例
+
+<p><strong>输入：</strong> <bdi lang="en" dir="ltr" translate="no">{"INSERT INTO authors (name) VALUES ('O'Reilly');"}</bdi></p>
+
+<p><strong>输出：</strong> <bdi lang="en" dir="ltr" translate="no">{"Warning: an unclosed string literal. The string ends after O, and the last quote opens a new one."}</bdi></p>
+
+---
+
+<p><strong>输入：</strong> <bdi lang="en" dir="ltr" translate="no">{"SELECT * FROM authors WHERE name = 'O''Reilly'"}</bdi></p>
+
+<strong>输出：</strong>
+
+<pre className="typedSample" lang="en" dir="ltr" translate="no">{"SELECT *\nFROM\n  authors\nWHERE\n  name = 'O''Reilly'"}</pre>
+
+---
+
+<p><strong>输入：</strong> <bdi lang="en" dir="ltr" translate="no">{"SELECT * FROM t WHERE name = 'It\\'s'"}</bdi></p>
+
+<p><strong>输出：</strong> <bdi lang="en" dir="ltr" translate="no">{"No warning with MySQL. With PostgreSQL the string counts as unclosed, because a backslash is an ordinary character there."}</bdi></p>
+
+## 常见问题
+
+<details>
+<summary><strong>本页会替我转义值吗？</strong></summary>
+
+不会。它检查并格式化你已有的查询。写一次性脚本时，在编辑器中把值里的每个 ' 替换为 ''。正式环境的代码必须使用参数化查询（带绑定参数的预处理语句），手动转义迟早会导致 SQL 注入。
+
+</details>
+
+<details>
+<summary><strong>为什么各种方言的转义方式不同？</strong></summary>
+
+标准 SQL 双写引号（`''`），PostgreSQL、SQLite、SQL Server 和 Oracle 都遵循它。MySQL 也接受这种写法，还增加了 C 式的反斜杠转义，所以 MySQL 字符串中的反斜杠也必须双写。
+
+</details>
+
+<details>
+<summary><strong>能处理 NUL 字节吗？</strong></summary>
+
+它不检查 NUL 字节。PostgreSQL 不允许文本中有 NUL 字节，MySQL 把它写作 `\\0`。
+
+</details>
+
+<details>
+<summary><strong>Unicode/表情符号怎么办？</strong></summary>
+
+大多数现代数据库原生以 UTF-8 存储 Unicode。保持原样即可，不需要转义，格式化也不会改动它们。
+
+</details>
+
+<details>
+<summary><strong>怎样生成参数化查询？</strong></summary>
+
+这要在工具之外完成，你所用语言的数据库驱动提供绑定参数的 API（例如 `?` 占位符 + 值数组）。格式化工具认识 `?`、`$1`、`:name` 和 `@var` 这样的占位符，不会改动它们。
+
+</details>
+
+<details>
+<summary><strong>调用存储过程的参数有什么不同吗？</strong></summary>
+
+它们遵循同样的字符串字面量规则。只要支持，仍应优先使用绑定参数。
+
+</details>
+
+## 技巧
+
+- 默认使用参数化查询，手动转义只用于一次性脚本。
+- 选对方言。引号前加反斜杠，在 MySQL 中是对的，在标准的 PostgreSQL 字符串中则是错的。
+- 多行字符串请使用该方言的字符串转义（MySQL 用 `\\n`，PostgreSQL 用 `E'\\n'`），或直接在引号内换行。
+- 这里没有警告，不代表查询是对的：两个多余的引号会相互抵消。用于真实数据之前，请先在测试数据库上试一试。
+- 给生成的 SQL 写清说明，读的人可能不知道其中的值来自模板。
+
+## 立即试用
+
+前往 <strong>[https://ztools.zaions.com/zh-Hans/sql-formatter](https://ztools.zaions.com/zh-Hans/sql-formatter)</strong> 打开并使用“SQL 转义检查”。
+
+[打开工具 ↗](https://ztools.zaions.com/zh-Hans/sql-formatter)
+
+---
+
+<small>最近更新：2026-12-27 · 作者：ZTools 团队 · [在 GitHub 上编辑此页](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/zh-Hans/docusaurus-plugin-content-docs/current/tools/encoding/sql-encoder.mdx)</small>

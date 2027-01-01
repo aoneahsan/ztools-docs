@@ -1,0 +1,134 @@
+---
+id: sql-formatter
+title: "SQL 格式化：为 PostgreSQL、MySQL 和 T-SQL 整理缩进"
+description: "把凌乱的 SQL 整理成干净、有缩进、易读的查询。支持 PostgreSQL、MySQL、SQL Server、SQLite 和 Oracle，也能把查询压缩为一行。"
+sidebar_label: "SQL 格式化"
+keywords:
+  - "sql formatter"
+  - "sql beautifier"
+  - "pretty print sql"
+  - "format sql online"
+  - "postgresql formatter"
+  - "mysql formatter"
+  - "tsql formatter"
+  - "sql indent"
+  - "free sql tool"
+last_update:
+  date: 2026-12-27
+  author: "ZTools 团队"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# SQL 格式化
+
+SQL 格式化工具会以统一的缩进、关键字大小写和换行重写查询。ZTools SQL 格式化支持多种方言：PostgreSQL、MySQL、T-SQL（SQL Server）、SQLite、Oracle 和标准 SQL。方言决定哪些单词算关键字，以及怎样读取引号和注释。适合整理从日志中复制的查询、为代码审查排版多行 WHERE 子句，以及在粘贴到存储过程或迁移之前整理查询。
+
+<ToolCTA href="https://ztools.zaions.com/sql-formatter" toolName="SQL 格式化" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"格式化会改变 SQL 的含义吗？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"“美化”只改变空格、换行和关键字的大小写。带引号的名称和文本绝不会动。未加引号、又与关键字同名的列，例如 date，大小写也会改变，如果有影响，请选择“保留原样”。“压缩”还会移除注释，其中包括写作 /*+ ... */ 的优化器提示。\"}},{\"@type\":\"Question\",\"name\":\"支持哪些方言？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"标准 SQL、MySQL、PostgreSQL、SQLite、SQL Server（T-SQL）和 Oracle。其他的请选最接近的：MariaDB 选 MySQL，Redshift 选 PostgreSQL，其余选标准 SQL。\"}},{\"@type\":\"Question\",\"name\":\"能格式化带占位符的动态 SQL 吗？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"能。?、$1、:name、@var 和 ?N 占位符都能识别，并保持原样。\"}},{\"@type\":\"Question\",\"name\":\"注释怎样处理？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"美化时，-- single line 和 /* block */ 注释都会留在原来的单词之间。压缩时会移除。\"}},{\"@type\":\"Question\",\"name\":\"我的 SQL 会上传吗？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"不会。格式化用 JavaScript 完全在你的浏览器中运行，查询不会发送到任何地方。\"}},{\"@type\":\"Question\",\"name\":\"为什么格式化后的查询看起来很奇怪？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"先看看有没有关于引号或括号的警告。再检查方言：# 注释需要 MySQL，[names] 需要 SQL Server。\"}}]}"}</script>
+</head>
+
+## 适用场景
+
+### 整理从应用日志中复制的查询
+
+ORM 生成的 SQL 常常是 500 个字符挤在一行。粘贴到这里，就能得到带缩进的版本，每个子句、列和 join 各占一行。
+
+### 为代码审查或 pull request 准备查询
+
+嵌在代码（Python、Java、Go）中的长查询，值得和周围的代码一样用心。先在外面格式化，再以多行字符串粘贴回去，审查者不用横向滚动就能发现逻辑错误。
+
+### 统一团队的 SQL 风格
+
+在工具中选定一种方言和一种缩进，提交前先让查询过一遍。“SELECT”还是“select”的争论就此结束。
+
+### 格式化生成的迁移文件
+
+ORM 迁移生成器（Alembic、Knex、Prisma migrate）可能产生很长的 SQL。格式化对其中的查询最有帮助：SELECT、INSERT 和 UPDATE。CREATE TABLE 语句在这里会保持一行，各列请手动换行。
+
+## 工作原理
+
+1. <strong>把 SQL 粘贴到输入框</strong>：单条语句，或以分号分隔的多条语句。“载入示例”会填入一个例子。
+2. <strong>选择 SQL 方言</strong>：选择标准 SQL、MySQL、PostgreSQL、SQLite、MS SQL Server 或 Oracle。每种都会加上自己的关键字，例如 SQL Server 的 `TOP` 或 PostgreSQL 的 `ILIKE`。
+3. <strong>设置缩进大小和关键字大小写</strong>：“高级设置”中，缩进可以是 2、4 或 8 个空格或一个制表符，关键字可以大写、小写或保留原样。逗号留在行尾。
+4. <strong>选择“美化”或“压缩”</strong>：结果边输入边显示。工具把查询拆成单词、字符串和符号，再重新排版。它不检查语法，但会提醒你括号不匹配，以及未闭合的引号或注释。
+5. <strong>检查并复制</strong>：原始查询和格式化后的输出并排显示。一键复制，或下载为 `formatted.sql`；原始查询仍在，可以换个设置再格式化。
+
+## 示例
+
+<p><strong>输入：</strong> <bdi lang="en" dir="ltr" translate="no">{"select id,name,email from users where active=true and created_at > '2024-01-01' order by created_at desc limit 10;"}</bdi></p>
+
+<strong>输出：</strong>
+
+<pre className="typedSample" lang="en" dir="ltr" translate="no">{"SELECT\n  id,\n  name,\n  email\nFROM\n  users\nWHERE\n  active = true\n  AND created_at > '2024-01-01'\nORDER BY\n  created_at DESC\nLIMIT 10;"}</pre>
+
+---
+
+<p><strong>输入：</strong> <bdi lang="en" dir="ltr" translate="no">{"WITH active_users AS (SELECT id FROM users WHERE active=true) SELECT count(*) FROM orders o JOIN active_users a ON o.user_id=a.id;"}</bdi></p>
+
+<strong>输出：</strong>
+
+<pre className="typedSample" lang="en" dir="ltr" translate="no">{"WITH active_users AS (\n  SELECT\n    id\n  FROM\n    users\n  WHERE\n    active = true\n)\nSELECT\n  COUNT(*)\nFROM\n  orders o\n  JOIN active_users a ON o.user_id = a.id;"}</pre>
+
+## 常见问题
+
+<details>
+<summary><strong>格式化会改变 SQL 的含义吗？</strong></summary>
+
+“美化”只改变空格、换行和关键字的大小写。带引号的名称和文本绝不会动。未加引号、又与关键字同名的列，例如 date，大小写也会改变，如果有影响，请选择“保留原样”。“压缩”还会移除注释，其中包括写作 `/*+ ... */` 的优化器提示。
+
+</details>
+
+<details>
+<summary><strong>支持哪些方言？</strong></summary>
+
+标准 SQL、MySQL、PostgreSQL、SQLite、SQL Server（T-SQL）和 Oracle。其他的请选最接近的：MariaDB 选 MySQL，Redshift 选 PostgreSQL，其余选标准 SQL。
+
+</details>
+
+<details>
+<summary><strong>能格式化带占位符的动态 SQL 吗？</strong></summary>
+
+能。`?`、`$1`、`:name`、`@var` 和 `?N` 占位符都能识别，并保持原样。
+
+</details>
+
+<details>
+<summary><strong>注释怎样处理？</strong></summary>
+
+美化时，`-- single line` 和 `/* block */` 注释都会留在原来的单词之间。压缩时会移除。
+
+</details>
+
+<details>
+<summary><strong>我的 SQL 会上传吗？</strong></summary>
+
+不会。格式化用 JavaScript 完全在你的浏览器中运行，查询不会发送到任何地方。
+
+</details>
+
+<details>
+<summary><strong>为什么格式化后的查询看起来很奇怪？</strong></summary>
+
+先看看有没有关于引号或括号的警告。再检查方言：`#` 注释需要 MySQL，`[names]` 需要 SQL Server。
+
+</details>
+
+## 技巧
+
+- 为团队选定一种方言和一种风格并坚持下去，统一比个人喜好更重要。
+- 提交迁移前先格式化 SQL，审查者就能在差异中看懂。
+- 很长的查询请拆成 CTE，更易读，往往也更容易优化。
+- 配合 sqlfluff 之类的 linter，在 CI 中执行更严格的风格。
+
+## 立即试用
+
+前往 <strong>[https://ztools.zaions.com/zh-Hans/sql-formatter](https://ztools.zaions.com/zh-Hans/sql-formatter)</strong> 打开并使用“SQL 格式化”。
+
+[打开工具 ↗](https://ztools.zaions.com/zh-Hans/sql-formatter)
+
+---
+
+<small>最近更新：2026-12-27 · 作者：ZTools 团队 · [在 GitHub 上编辑此页](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/zh-Hans/docusaurus-plugin-content-docs/current/tools/data/sql-formatter.mdx)</small>

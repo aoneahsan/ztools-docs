@@ -1,7 +1,7 @@
 ---
 id: json-to-typescript
 title: "JSON to TypeScript — Generate Interfaces in One Click"
-description: "Generate TypeScript interfaces from any JSON object. Detects nested types, optional fields, arrays, unions. Saves hours of manual typing. Paste an API reply."
+description: "Generate TypeScript interfaces from any JSON object. Detects nested types, optional fields, arrays, and unions. Paste an API reply."
 sidebar_label: "JSON to TypeScript"
 keywords:
   - "json to typescript"
@@ -12,15 +12,15 @@ keywords:
   - "json types"
   - "free typescript generator"
 last_update:
-  date: 2026-05-05
-  author: The ZTools team
+  date: 2026-12-26
+  author: "The ZTools team"
 ---
 
 import ToolCTA from '@site/src/components/ToolCTA';
 
 # JSON to TypeScript
 
-A JSON-to-TypeScript converter analyzes a JSON sample (typically an API response) and emits matching TypeScript `interface` definitions, automatically inferring types for primitives, arrays, nested objects, and union types from sibling examples. The ZTools JSON-to-TypeScript tool handles deeply nested structures, optional fields (when keys appear in some objects but not others within an array), and union types (when array elements have different shapes), producing clean, idiomatic TypeScript code ready to paste into a `.d.ts` or `.ts` file.
+A JSON-to-TypeScript converter analyzes a JSON sample (typically an API response) and emits matching TypeScript `interface` definitions, automatically inferring types for primitives, arrays, nested objects, and union types from sibling examples. The ZTools JSON-to-TypeScript tool handles deeply nested structures, optional fields (when keys appear in some objects but not others within an array), and union types (when a value is sometimes a string and sometimes a number). The result can go straight into a `.ts` file.
 
 <ToolCTA href="https://ztools.zaions.com/json-to-typescript" toolName="JSON to TypeScript" kind="browser" />
 
@@ -28,15 +28,15 @@ A JSON-to-TypeScript converter analyzes a JSON sample (typically an API response
 
 ### Adding type safety to a third-party API integration
 
-You're calling a REST API that has no TypeScript SDK. Paste a sample response, generate interfaces, and your code is now type-safe — no more `response: any` and runtime KeyError surprises. Saves an hour of manual interface authoring per endpoint.
+You're calling a REST API that has no TypeScript SDK. Paste a sample response, generate interfaces, and the compiler and your editor know the fields — no more `response: any`.
 
-### Generating types from a JSON schema or fixture file
+### Generating types from a JSON fixture file
 
-Your test fixtures are JSON files. Convert them to TypeScript interfaces, then your test code can import the same types your production code uses — single source of truth for the data shape.
+Your test fixtures are JSON files. Convert them to TypeScript interfaces, then import the same types in your tests and your production code.
 
 ### Migrating a JavaScript codebase to TypeScript
 
-During incremental migration, convert sample data shapes to TypeScript interfaces and use them to type the previously-untyped JS code. Dramatically reduces the manual typing effort during conversion.
+During incremental migration, convert sample data shapes to TypeScript interfaces and use them to type the previously-untyped JS code.
 
 ### Documenting a data structure for new team members
 
@@ -44,71 +44,67 @@ A TypeScript interface is the most precise documentation for a data shape. Gener
 
 ## How it works
 
-1. **Paste a JSON sample into the input pane** — Single object or array of objects. The tool walks the structure recursively to infer all nested types.
-2. **Configure naming** — Root interface name (default `RootObject`). Nested interfaces are named after their parent key (e.g., `address` → `Address` interface).
-3. **Click Generate** — The tool builds an AST of the JSON, infers a TypeScript type for every leaf and node, and emits `interface` declarations in dependency order.
-4. **Review the output** — Generated TypeScript appears in the right pane with syntax highlighting. Optional fields are marked with `?`; union types appear as `string | number`.
-5. **Copy or download** — Save as `.ts` or paste into your project. The output is idiomatic TypeScript ready to be consumed by `tsc` without modification.
+1. <strong>Paste a JSON sample into the input pane</strong> — An object, an array, or even a single value. It has to be valid JSON; if it is not, you see the parser's message. The tool walks the structure recursively to infer all nested types.
+2. <strong>Configure naming</strong> — Set the root type name (default `Root`). Nested types are named after their key (`address` → `Address`), and items of a list get the singular (`projects` → `Project`).
+3. <strong>Choose Interface or Type alias</strong> — The output updates as you type. Advanced settings can drop the `export` keyword or make every property optional or readonly. Nested types are written before the ones that use them.
+4. <strong>Review the output</strong> — The types appear in the right pane. Fields missing from some items are marked with `?`; mixed values appear as `string | number`.
+5. <strong>Copy or download</strong> — Paste it into your project or download it as `types.ts`.
 
 ## Examples
 
-**Input:** \{ "name": "Ahsan", "age": 32, "tags": ["admin", "user"] \}
+<strong>Input:</strong> \{ "name": "Ahsan", "age": 32, "tags": ["admin", "user"] \}
 
-**Output:** interface RootObject \{
-  name: string;
-  age: number;
-  tags: string[];
-\}
+<strong>Output:</strong>
+
+<pre className="typedSample">{"export interface Root {\n  name: string;\n  age: number;\n  tags: string[];\n}"}</pre>
 
 ---
 
-**Input:** [\{ "id": 1, "label": "a" \}, \{ "id": 2, "label": "b", "extra": true \}]
+<strong>Input:</strong> [\{ "id": 1, "label": "a" \}, \{ "id": 2, "label": "b", "extra": true \}]
 
-**Output:** interface RootObject \{
-  id: number;
-  label: string;
-  extra?: boolean;
-\}
+<strong>Output:</strong>
+
+<pre className="typedSample">{"export interface RootItem {\n  id: number;\n  label: string;\n  extra?: boolean;\n}\n\nexport type Root = RootItem[];"}</pre>
 
 ## Frequently asked questions
 
 <details>
-<summary>**How does the tool handle null values?**</summary>
+<summary><strong>How does the tool handle null values?</strong></summary>
 
-A field that is sometimes null produces `T | null`. A field that is always null produces just `null` (and a warning suggests providing a richer sample).
-
-</details>
-
-<details>
-<summary>**What about union types in arrays?**</summary>
-
-When array elements have different shapes (e.g., `[\{type: "a", x: 1\}, \{type: "b", y: 2\}]`), the tool generates a union type and emits both interfaces. Discriminated unions work especially well.
+A field that is sometimes null produces `T | null`. A field that is always null produces just `null`, so use a sample where it has a value.
 
 </details>
 
 <details>
-<summary>**Can I generate types from a JSON Schema directly?**</summary>
+<summary><strong>What about union types in arrays?</strong></summary>
 
-This tool infers types from sample data. For JSON Schema input, use `json-schema-to-typescript` (npm package) or our JSON Schema Generator tool to produce a schema first.
-
-</details>
-
-<details>
-<summary>**Are dates auto-detected?**</summary>
-
-JSON has no native date type — dates appear as strings. The tool defaults to `string`. If you want stricter typing, manually replace with `Date` or a branded type after generation.
+Objects in the same array are merged into one type. `[\{type: "a", x: 1\}, \{type: "b", y: 2\}]` gives `type: string` with `x` and `y` optional, not a discriminated union; write that by hand if you need it. Mixed plain values do become a union, so `[1, "a"]` gives `(number | string)[]`.
 
 </details>
 
 <details>
-<summary>**Does the output use `interface` or `type`?**</summary>
+<summary><strong>Can I generate types from a JSON Schema directly?</strong></summary>
 
-Default is `interface` (better for object shapes, supports declaration merging). A toggle switches to `type` aliases if you prefer.
+This tool infers types from sample data. For JSON Schema input, use the npm package `json-schema-to-typescript`.
 
 </details>
 
 <details>
-<summary>**Will the generated types catch every runtime mismatch?**</summary>
+<summary><strong>Are dates auto-detected?</strong></summary>
+
+JSON has no native date type — dates appear as strings. The tool defaults to `string`. `JSON.parse` gives you a string too, so use `Date` only if your code converts the value first.
+
+</details>
+
+<details>
+<summary><strong>Does the output use `interface` or `type`?</strong></summary>
+
+Default is `interface` (better for object shapes, supports declaration merging). Switch Output style to Type alias if you prefer `type`. A root that is an array is always a `type`.
+
+</details>
+
+<details>
+<summary><strong>Will the generated types catch every runtime mismatch?</strong></summary>
 
 They're inferred from one sample, so edge cases not in your sample (different shapes, unexpected nulls) won't be caught. Always validate at the boundary with `zod` or `io-ts` for production code.
 
@@ -116,17 +112,17 @@ They're inferred from one sample, so edge cases not in your sample (different sh
 
 ## Tips
 
-- Provide a representative sample — include both the common case and an edge case (e.g., a record with optional fields populated).
-- After generating, replace `string` with `Date`, branded types, or enums where the JSON `string` actually represents a richer type.
+- Provide a representative sample — an array with a few different records is best, because fields missing from some of them come out as optional.
+- After generating, replace `string` with branded types or literal unions where the JSON `string` actually represents a richer type.
 - For runtime validation, pair generated types with a `zod` schema — types alone don't protect against malformed input at runtime.
 - Re-generate when the API changes; diff the new output against the old to spot breaking changes.
 
 ## Try it now
 
-Open JSON to TypeScript at **[https://ztools.zaions.com/json-to-typescript](https://ztools.zaions.com/json-to-typescript)** to use the tool.
+Open JSON to TypeScript at <strong>[https://ztools.zaions.com/json-to-typescript](https://ztools.zaions.com/json-to-typescript)</strong> to use the tool.
 
 [Open the tool ↗](https://ztools.zaions.com/json-to-typescript)
 
 ---
 
-*Last updated: 2026-05-05 · Author: The ZTools team · [Edit this page on GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/docs/tools/developer/json-to-typescript.mdx)*
+<small>Last updated: 2026-12-26 · Author: The ZTools team · [Edit this page on GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/docs/tools/developer/json-to-typescript.mdx)</small>

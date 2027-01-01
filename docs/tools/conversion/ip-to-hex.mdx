@@ -1,24 +1,24 @@
 ---
 id: ip-to-hex
-title: "IP to Hex Converter — IPv4 / IPv6 to Hexadecimal, Free"
-description: "Convert any IPv4 or IPv6 address to hex, with decimal, octet and packed forms. Accepts CIDR notation; you choose the byte spacing and the 0x prefix."
+title: "IP to Hex Converter — IPv4 to Hexadecimal and Back, Free"
+description: "Convert an IPv4 address such as 192.168.1.1 to its 8-digit hex value, 0xC0A80101, or turn hex back into dotted form. Accepts hex with or without the 0x prefix."
 sidebar_label: "Convert IP to Hex"
 keywords:
   - "ip to hex converter"
   - "ipv4 hex notation"
-  - "ipv6 hex form"
+  - "hex to ip address"
   - "packed ip address"
   - "ip address byte form"
 last_update:
-  date: 2026-05-06
-  author: The ZTools team
+  date: 2026-12-26
+  author: "The ZTools team"
 ---
 
 import ToolCTA from '@site/src/components/ToolCTA';
 
 # Convert IP to Hex
 
-Converting an IP address to hex represents the same address in hexadecimal — useful for low-level networking, IPv6 already-hex notation, packet captures, and embedded systems where addresses are stored as 4 / 16 raw bytes. IPv4 dotted-quad 192.168.1.1 becomes 0xC0A80101 in hex; IPv6 stays close to its native colon-hex form. The ZTools IP to Hex Converter handles both versions, supports CIDR notation, and outputs in multiple formats (packed, byte-spaced, with / without 0x prefix).
+Converting an IP address to hex writes the same address in hexadecimal — useful for low-level networking, packet captures, and embedded systems where an IPv4 address is stored as 4 raw bytes. The dotted-quad 192.168.1.1 becomes 0xC0A80101. The ZTools IP to Hex Converter works with IPv4 in both directions: a dotted address to one 0x-prefixed hex value, and 8 hex digits back to a dotted address.
 
 <ToolCTA href="https://ztools.zaions.com/ip-to-hex" toolName="Convert IP to Hex" kind="browser" />
 
@@ -26,70 +26,70 @@ Converting an IP address to hex represents the same address in hexadecimal — u
 
 ### Decode a packet capture
 
-tcpdump shows hex addresses; convert back to dotted-quad for human reading.
+tcpdump -x prints packets as hex bytes. Switch to "Hex to IP", paste the 8 digits of the source or destination address, and read it as a dotted-quad.
 
 ### Embedded systems / firmware
 
-Static IP addresses stored as 4-byte arrays. Hex form is the canonical representation.
+Firmware often holds a static IP as four bytes or one 32-bit constant. Convert the address and paste 0xC0A80101 into the source, checking the byte order your platform expects.
 
 ### Database storage
 
-Some databases (PostgreSQL inet, MySQL VARBINARY) store IPs as bytes. Hex form is portable across systems.
+MySQL takes a hex literal for a VARBINARY(4) or INT UNSIGNED column, so 0xC0A80101 can go straight into a query.
 
 ### Verify subnet math
 
-AND-ing an address with its netmask is easier visualised in hex than dotted-decimal.
+AND-ing an address with its netmask is easier to follow in hex than in dotted-decimal: 255.255.255.0 is 0xFFFFFF00, so the last two digits are the host part.
 
 ## How it works
 
-1. **Paste IP** — IPv4 (192.168.1.1) or IPv6 (2001:db8::1). Tool detects version automatically.
-2. **Convert** — IPv4: each octet → 2 hex digits → concatenated. IPv6: already hex, just normalised.
-3. **Pick format** — Packed (C0A80101), byte-spaced (C0 A8 01 01), 0x-prefixed (0xC0A80101), array of bytes ([192,168,1,1]).
-4. **Reverse direction** — Toggle to convert hex back to IP.
+1. <strong>Pick a direction</strong> — "IP to Hex" or "Hex to IP". The Example button fills in a sample for the one you picked.
+2. <strong>Enter the value</strong> — An IPv4 address with four numbers from 0 to 255 and no leading zeros, or 8 hex digits. The 0x prefix and spaces are optional in hex.
+3. <strong>Convert</strong> — Each octet becomes 2 hex digits, joined into one uppercase value with a 0x prefix. Going back, each pair of digits becomes one octet.
+4. <strong>Copy or switch</strong> — Copy the result, or press Switch to send it back through the other direction and check it.
 
 ## Examples
 
-**Input:** 192.168.1.1
+<strong>Input:</strong> 192.168.1.1
 
-**Output:** Hex packed: C0A80101. Bytes: C0 A8 01 01. 0x form: 0xC0A80101.
-
----
-
-**Input:** 10.0.0.1
-
-**Output:** Hex: 0A000001. Easy to spot the leading 10 (= 0x0A).
+<strong>Output:</strong> 0xC0A80101 (C0 = 192, A8 = 168, 01 = 1, 01 = 1).
 
 ---
 
-**Input:** 2001:db8::1
+<strong>Input:</strong> 10.0.0.1
 
-**Output:** Already hex; full form 2001:0DB8:0000:0000:0000:0000:0000:0001.
+<strong>Output:</strong> 0x0A000001. Easy to spot the leading 10 (= 0x0A).
+
+---
+
+<strong>Input:</strong> Hex to IP: 7F 00 00 01
+
+<strong>Output:</strong> 127.0.0.1, the localhost address.
 
 ## Frequently asked questions
 
 <details>
-<summary>**Why hex instead of decimal?**</summary>
+<summary><strong>Why hex instead of decimal?</strong></summary>
 
 Hex maps cleanly to bits (4 bits per hex digit). Easier for bitmask math, firewall rules, low-level packet work. Dotted-quad is friendlier for humans navigating networks.
 
 </details>
 
 <details>
-<summary>**IPv6 already shows hex — why convert?**</summary>
+<summary><strong>Does it convert IPv6?</strong></summary>
 
-IPv6 in zero-compressed form (::1) hides leading zeros. Packed hex shows all 16 bytes for byte-level work.
-
-</details>
-
-<details>
-<summary>**CIDR support?**</summary>
-
-Yes — 192.168.0.0/24 converts the address; the prefix length stays as-is.
+No, only IPv4. An IPv6 address is already written in hex: remove the colons after filling in the shortened zeros and you have its 32 digits.
 
 </details>
 
 <details>
-<summary>**Privacy?**</summary>
+<summary><strong>CIDR support?</strong></summary>
+
+No. Leave out the /24 and convert the address alone; convert the netmask, such as 255.255.255.0, as a second address.
+
+</details>
+
+<details>
+<summary><strong>Privacy?</strong></summary>
 
 All in browser.
 
@@ -98,15 +98,15 @@ All in browser.
 ## Tips
 
 - For firewall rule debugging, convert both address and netmask to hex — bit operations become obvious.
-- For database storage, packed bytes (no separators) is the most portable.
+- The result always starts with 0x. Delete those two characters if your database or tool wants only the 8 digits.
 - For human reading, prefer dotted-quad — hex is for code and packet captures.
 
 ## Try it now
 
-Open Convert IP to Hex at **[https://ztools.zaions.com/ip-to-hex](https://ztools.zaions.com/ip-to-hex)** to use the tool.
+Open Convert IP to Hex at <strong>[https://ztools.zaions.com/ip-to-hex](https://ztools.zaions.com/ip-to-hex)</strong> to use the tool.
 
 [Open the tool ↗](https://ztools.zaions.com/ip-to-hex)
 
 ---
 
-*Last updated: 2026-05-06 · Author: The ZTools team · [Edit this page on GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/docs/tools/conversion/ip-to-hex.mdx)*
+<small>Last updated: 2026-12-26 · Author: The ZTools team · [Edit this page on GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/docs/tools/conversion/ip-to-hex.mdx)</small>

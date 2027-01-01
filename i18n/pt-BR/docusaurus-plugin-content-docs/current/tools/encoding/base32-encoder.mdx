@@ -1,0 +1,128 @@
+---
+id: base32-encoder
+title: "Codificador/decodificador Base32 — RFC 4648 e Base32hex"
+description: "Codifique texto em Base32 (RFC 4648) e decodifique de volta. Não diferencia maiúsculas e não tem 0, 1, 8 nem 9 para confundir. Usado em chaves de autenticador. Também Base32hex."
+sidebar_label: "Codificador/decodificador Base32"
+keywords:
+  - "base32 encoder"
+  - "base32 decoder"
+  - "rfc 4648 base32"
+  - "base32 decode online"
+  - "base32hex"
+  - "base32 to text"
+  - "free base32 tool"
+last_update:
+  date: 2026-12-26
+  author: "Equipe do ZTools"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# Codificador/decodificador Base32
+
+Base32 é uma codificação de binário para texto que usa 32 caracteres (A-Z e 2-7) para representar 5 bytes a cada 8 caracteres de saída. O Codificador/decodificador Base32 do ZTools segue a RFC 4648 e aceita as variantes Base32 padrão (A-Z, 2-7) e Base32hex (0-9, A-V). O Base32 é usado em apps autenticadores TOTP (a chave de configuração é uma string Base32), endereços onion do Tor e outros identificadores que as pessoas leem ou digitam, porque maiúsculas não importam e os dígitos 0 e 1 nunca são usados, então ninguém os confunde com O e I.
+
+<ToolCTA href="https://ztools.zaions.com/base32-encoder" toolName="Codificador/decodificador Base32" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"Em que o Base32 difere do Base64?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"O Base64 usa 64 caracteres (A-Z, a-z, 0-9, +, /) e codifica 3 bytes em 4 caracteres. O Base32 usa 32 caracteres (A-Z, 2-7) e codifica 5 bytes em 8 caracteres. A saída Base32 é cerca de 20% mais longa, mas ignora maiúsculas e não tem + nem /.\"}},{\"@type\":\"Question\",\"name\":\"Por que o Base32 pula 0, 1, 8 e 9?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"O alfabeto só precisa de 32 caracteres: 26 letras e 6 dígitos. A RFC 4648 deixa 0 e 1 de fora porque parecem O e I ou l. Fica com 2 a 7, então 8 e 9 não são necessários; além disso, 8 parece B.\"}},{\"@type\":\"Question\",\"name\":\"O preenchimento (`=`) é obrigatório?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"A RFC 4648 o pede, a menos que o formato que usa Base32 diga o contrário, e muitos decodificadores aceitam os dois. A ferramenta emite o preenchimento por padrão, mas aceita entrada sem ele.\"}},{\"@type\":\"Question\",\"name\":\"O que é Base32hex?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Uma variante que usa 0-9 + A-V (em vez de A-Z + 2-7). A ordem do binário é preservada, então strings Base32hex ordenadas seguem a mesma ordem dos bytes decodificados — útil para identificadores ordenáveis.\"}},{\"@type\":\"Question\",\"name\":\"Por que os segredos TOTP usam Base32?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Quando não dá para ler o QR Code, as pessoas digitam a chave no teclado do celular. Com Base32, maiúsculas não importam e não há 0 nem 1 para confundir com uma letra.\"}},{\"@type\":\"Question\",\"name\":\"Meu texto é enviado?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Não. A ferramenta roda inteiramente no seu navegador e nunca envia a entrada.\"}}]}"}</script>
+</head>
+
+## Casos de uso
+
+### Verificar a chave de configuração de um app autenticador
+
+Quando você adiciona uma conta à mão, o site mostra uma chave Base32. Cole-a aqui no modo Decodificar: se um caractere estiver errado, como um 0 ou um 1, a mensagem diz qual é. O texto decodificado em si não vai fazer sentido, porque essas chaves são bytes aleatórios. Trate a chave como uma senha.
+
+### Criar códigos que dá para ler em voz alta
+
+Strings Base32 podem ser ditadas e digitadas sem preocupação com maiúsculas, o que serve bem a códigos de resgate e números de referência. Ative Saída em minúsculas se as quiser em letras pequenas.
+
+### Colocar dados em um nome DNS ou de arquivo
+
+Nomes DNS ignoram maiúsculas, e muitos sistemas de arquivos também, então o Base64 pode ser estragado ali. O Base32 resiste. Desative antes o preenchimento `=`, já que `=` não é permitido em um nome de host.
+
+### Comparar Base32 e Base32hex
+
+Os dois alfabetos da RFC 4648 são parecidos, mas não se misturam. Codifique o mesmo texto com cada um para ver a diferença. Se uma string não decodificar, tente o outro alfabeto. O Base32 de Crockford e o z-base-32 não estão incluídos.
+
+## Como funciona
+
+1. <strong>Escolha Codificar ou Decodificar e cole</strong> — Para codificar, qualquer texto; ele é lido como UTF-8. Para decodificar, uma string Base32: maiúsculas, espaços, quebras de linha e preenchimento faltando não importam.
+2. <strong>Escolha a variante</strong> — Base32 padrão (RFC 4648, A-Z + 2-7) ou Base32hex (RFC 4648, 0-9 + A-V). A escolha fica em Configurações avançadas.
+3. <strong>Leia o resultado enquanto digita</strong> — Codificação: cada bloco de 5 bytes vira 8 caracteres Base32 (com preenchimento `=` nos blocos parciais). Decodificação: 8 caracteres viram 5 bytes (o preenchimento é ignorado).
+4. <strong>Defina o formato da saída</strong> — Para o texto codificado, você pode desativar o preenchimento, usar minúsculas ou quebrar as linhas em 64, 76 ou 80 caracteres.
+5. <strong>Copie ou baixe</strong> — Copie a saída ou salve como arquivo de texto. Trocar manda a saída de volta no sentido contrário.
+
+## Exemplos
+
+<p><strong>Entrada:</strong> <bdi lang="en" dir="ltr" translate="no">{"Encode: \"Hello\""}</bdi></p>
+
+<p><strong>Saída:</strong> <bdi lang="en" dir="ltr" translate="no">{"JBSWY3DP"}</bdi></p>
+
+---
+
+<p><strong>Entrada:</strong> <bdi lang="en" dir="ltr" translate="no">{"Decode: jbsw y3dp"}</bdi></p>
+
+<p><strong>Saída:</strong> <bdi lang="en" dir="ltr" translate="no">{"Hello"}</bdi></p>
+
+## Perguntas frequentes
+
+<details>
+<summary><strong>Em que o Base32 difere do Base64?</strong></summary>
+
+O Base64 usa 64 caracteres (A-Z, a-z, 0-9, `+`, `/`) e codifica 3 bytes em 4 caracteres. O Base32 usa 32 caracteres (A-Z, 2-7) e codifica 5 bytes em 8 caracteres. A saída Base32 é cerca de 20% mais longa, mas ignora maiúsculas e não tem `+` nem `/`.
+
+</details>
+
+<details>
+<summary><strong>Por que o Base32 pula 0, 1, 8 e 9?</strong></summary>
+
+O alfabeto só precisa de 32 caracteres: 26 letras e 6 dígitos. A RFC 4648 deixa 0 e 1 de fora porque parecem O e I ou l. Fica com 2 a 7, então 8 e 9 não são necessários; além disso, 8 parece B.
+
+</details>
+
+<details>
+<summary><strong>O preenchimento (`=`) é obrigatório?</strong></summary>
+
+A RFC 4648 o pede, a menos que o formato que usa Base32 diga o contrário, e muitos decodificadores aceitam os dois. A ferramenta emite o preenchimento por padrão, mas aceita entrada sem ele.
+
+</details>
+
+<details>
+<summary><strong>O que é Base32hex?</strong></summary>
+
+Uma variante que usa 0-9 + A-V (em vez de A-Z + 2-7). A ordem do binário é preservada, então strings Base32hex ordenadas seguem a mesma ordem dos bytes decodificados — útil para identificadores ordenáveis.
+
+</details>
+
+<details>
+<summary><strong>Por que os segredos TOTP usam Base32?</strong></summary>
+
+Quando não dá para ler o QR Code, as pessoas digitam a chave no teclado do celular. Com Base32, maiúsculas não importam e não há 0 nem 1 para confundir com uma letra.
+
+</details>
+
+<details>
+<summary><strong>Meu texto é enviado?</strong></summary>
+
+Não. A ferramenta roda inteiramente no seu navegador e nunca envia a entrada.
+
+</details>
+
+## Dicas
+
+- Para TOTP, use sempre o Base32 padrão — é o que os apps autenticadores esperam na chave de configuração.
+- Para identificadores ordenáveis, prefira Base32hex (segue a mesma ordem dos bytes decodificados).
+- Se a decodificação falhar em um 0, 1, 8 ou 9, a string provavelmente é Base32hex, ou alguém leu errado um O, I ou B.
+- O preenchimento é opcional em muitos decodificadores, mas deixe-o ativado, a menos que saiba que o outro lado não o quer.
+
+## Testar agora
+
+Abra Codificador/decodificador Base32 em <strong>[https://ztools.zaions.com/pt-BR/base32-encoder](https://ztools.zaions.com/pt-BR/base32-encoder)</strong> para usar a ferramenta.
+
+[Abrir a ferramenta ↗](https://ztools.zaions.com/pt-BR/base32-encoder)
+
+---
+
+<small>Última atualização: 2026-12-26 · Autoria: Equipe do ZTools · [Editar esta página no GitHub](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/pt-BR/docusaurus-plugin-content-docs/current/tools/encoding/base32-encoder.mdx)</small>

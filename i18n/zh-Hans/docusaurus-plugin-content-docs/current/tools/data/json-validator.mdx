@@ -1,0 +1,129 @@
+---
+id: json-validator
+title: "JSON 验证器：检查 JSON 语法，按行找出错误"
+description: "粘贴 JSON，马上知道是否有效。无效时会显示行号、列号，并用 ^ 指出语法错误的位置。在你的浏览器中运行，不会上传。"
+sidebar_label: "JSON 验证器"
+keywords:
+  - "json validator"
+  - "validate json online"
+  - "check json syntax"
+  - "json syntax checker"
+  - "json error line number"
+  - "is my json valid"
+  - "json lint"
+  - "rfc 8259 validator"
+last_update:
+  date: 2026-12-27
+  author: "ZTools 团队"
+---
+
+import ToolCTA from '@site/src/components/ToolCTA';
+
+# JSON 验证器
+
+JSON 验证器检查一段文本是不是格式良好的 JSON，如果不是，就准确告诉你哪里出错、为什么。ZTools 的 JSON 验证器用浏览器自带的 `JSON.parse` 解析，所以执行严格的 JSON 规范（RFC 8259）：不允许尾随逗号、注释、单引号和不带引号的键。有效的 JSON 会得到绿色的“有效”标记；无效时会显示浏览器的错误信息和行号、列号，重新列出出错的那一行，在出错字符下方标出 ^，并对常见错误给出通俗的提示。它全部在你的浏览器中运行，绝不上传你的数据。JSON 格式化是让有效的 JSON 更好读，验证器回答的则是更前面的问题：这段 JSON 到底有没有效，如果没有，该改哪里？
+
+<ToolCTA href="https://ztools.zaions.com/json-formatter" toolName="JSON 验证器" kind="browser" />
+
+<head>
+  <script type="application/ld+json">{"{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"它和 JSON 格式化有什么不同？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"它们是同一个页面。它既回答“是否有效，错误在哪里？”，也会在输出框中美化或压缩有效的 JSON，所以无论从哪个名称进来，验证都一样。\"}},{\"@type\":\"Question\",\"name\":\"它执行哪个 JSON 标准？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"严格的 JSON 规范（RFC 8259），因为它用的是浏览器自带的 JSON.parse。也就是说，不允许尾随逗号、注释、单引号字符串和不带引号的键，和后端真正的 JSON 解析器规则相同。\"}},{\"@type\":\"Question\",\"name\":\"它会显示错误在哪里吗？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"会。你会看到第一个语法错误的行号和列号、出错的那一行和字符下方的 ^，以及对常见错误的提示。如果浏览器的解析器没有给出位置，工具会自己读取文本来找，最多 200,000 个字符。\"}},{\"@type\":\"Question\",\"name\":\"我的 JSON 会发送到服务器吗？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"不会。验证全部在你的浏览器中进行，JSON 不会上传，所以敏感的载荷也留在你的设备上。\"}},{\"@type\":\"Question\",\"name\":\"它能按 JSON Schema 验证，而不只是检查语法吗？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"不能，只检查语法，也就是文本是不是格式良好的 JSON。它不会按 JSON Schema 定义检查文档（类型、必填字段、模式），那是另一种验证。\"}},{\"@type\":\"Question\",\"name\":\"能处理很大的 JSON 文件吗？\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"没有固定的限制，但每次修改都会重新解析全部文本，所以很大的文件要看你的浏览器和内存。超过 200,000 个字符时，不再显示带 ^ 的那一行；如果浏览器没有给出位置，也不会显示位置。\"}}]}"}</script>
+</head>
+
+## 适用场景
+
+### 找出 API 载荷中的语法错误
+
+API 只用一句含糊的“invalid JSON”拒绝你的请求体时，把它粘贴到这里，就能得到出错的行号和列号。有了 ^ 标记和提示，“这 200 行里的某个地方”就变成了“第 47 行前面有一个尾随逗号”。
+
+### 发布之前验证配置
+
+粘贴 `package.json` 或任何严格的 JSON 配置，在提交或部署之前确认它能解析。允许注释的文件，例如 `tsconfig.json`，会在第一条注释处报错。在本地发现多余的注释或重复的括号，代价远远小于构建失败或服务起不来。
+
+### 检查从日志或聊天中复制的 JSON
+
+从终端、日志或聊天消息里复制的 JSON，常常带有弯引号，或者断在一半。验证器会指出它停在哪个字符，或提示 JSON 看起来不完整，你可以直接清理，不用猜解析器卡在哪里。
+
+### 教或学 JSON 语法
+
+它执行严格的 RFC 8259，并对尾随逗号、注释和单引号给出通俗的提示，所以很快就能看出，JavaScript 风格的写法（尾随逗号、注释、不带引号的键）为什么会被拒绝，该怎么改。
+
+## 工作原理
+
+1. <strong>粘贴 JSON</strong>：页面打开时有一小段示例，清空它，再粘贴你自己的文本。输入时就会验证，没有另外的“验证”按钮要点。
+2. <strong>查看状态</strong>：绿色的“有效”标记表示输入是格式良好的 JSON。红色的“无效”标记表示有语法错误要改。
+3. <strong>直接找到错误</strong>：JSON 无效时，标记会显示第一个语法错误的行号和列号，都从 1 开始数，可以直接去源文本里找。如果浏览器报错时没有给出位置，工具会自己算出来。
+4. <strong>查看 ^ 标记和提示</strong>：出错的那一行会重新列出，在准确的字符下方标出 ^，并对常见原因给出通俗提示：尾随逗号、注释、单引号或弯引号、不带引号的键，或没有闭合的括号或引号。
+5. <strong>修改后再检查</strong>：在输入框里改正，标记会随之更新。每次只报告第一个错误，所以重复操作，直到显示“有效”。
+
+## 示例
+
+<p><strong>输入：</strong> <bdi lang="en" dir="ltr" translate="no">{"{ \"name\": \"ztools\", \"tools\": 575, }"}</bdi></p>
+
+<p><strong>输出：</strong> <bdi lang="en" dir="ltr" translate="no">{"Invalid · line 1, col 35. The caret points at the closing brace, and the hint says to remove the extra comma before it."}</bdi></p>
+
+---
+
+<p><strong>输入：</strong> <bdi lang="en" dir="ltr" translate="no">{"{ \"enabled\": true, \"count\": 3 }"}</bdi></p>
+
+<p><strong>输出：</strong> <bdi lang="en" dir="ltr" translate="no">{"Green Valid badge, no errors."}</bdi></p>
+
+## 常见问题
+
+<details>
+<summary><strong>它和 JSON 格式化有什么不同？</strong></summary>
+
+它们是同一个页面。它既回答“是否有效，错误在哪里？”，也会在输出框中美化或压缩有效的 JSON，所以无论从哪个名称进来，验证都一样。
+
+</details>
+
+<details>
+<summary><strong>它执行哪个 JSON 标准？</strong></summary>
+
+严格的 JSON 规范（RFC 8259），因为它用的是浏览器自带的 `JSON.parse`。也就是说，不允许尾随逗号、注释、单引号字符串和不带引号的键，和后端真正的 JSON 解析器规则相同。
+
+</details>
+
+<details>
+<summary><strong>它会显示错误在哪里吗？</strong></summary>
+
+会。你会看到第一个语法错误的行号和列号、出错的那一行和字符下方的 ^，以及对常见错误的提示。如果浏览器的解析器没有给出位置，工具会自己读取文本来找，最多 200,000 个字符。
+
+</details>
+
+<details>
+<summary><strong>我的 JSON 会发送到服务器吗？</strong></summary>
+
+不会。验证全部在你的浏览器中进行，JSON 不会上传，所以敏感的载荷也留在你的设备上。
+
+</details>
+
+<details>
+<summary><strong>它能按 JSON Schema 验证，而不只是检查语法吗？</strong></summary>
+
+不能，只检查语法，也就是文本是不是格式良好的 JSON。它不会按 JSON Schema 定义检查文档（类型、必填字段、模式），那是另一种验证。
+
+</details>
+
+<details>
+<summary><strong>能处理很大的 JSON 文件吗？</strong></summary>
+
+没有固定的限制，但每次修改都会重新解析全部文本，所以很大的文件要看你的浏览器和内存。超过 200,000 个字符时，不再显示带 ^ 的那一行；如果浏览器没有给出位置，也不会显示位置。
+
+</details>
+
+## 技巧
+
+- 如果解析器指向的那一行看起来没问题，就查看它前面一行：缺少的逗号或括号，往往在下一个标记处才报错。
+- 尾随逗号和 `//` 注释，是看似正常的 JSON 无法通过的常见原因，提示会指明这两种情况。
+- 把失败的 API 请求体直接粘贴进来，找出后端拒绝的准确字符。
+- 通过验证后，从输出框复制整理好的版本，或把模式切换到“压缩”，得到单行结果。
+
+## 立即试用
+
+前往 <strong>[https://ztools.zaions.com/zh-Hans/json-formatter](https://ztools.zaions.com/zh-Hans/json-formatter)</strong> 打开并使用“JSON 验证器”。
+
+[打开工具 ↗](https://ztools.zaions.com/zh-Hans/json-formatter)
+
+---
+
+<small>最近更新：2026-12-27 · 作者：ZTools 团队 · [在 GitHub 上编辑此页](https://github.com/aoneahsan/ztools-docs/edit/main/i18n/zh-Hans/docusaurus-plugin-content-docs/current/tools/data/json-validator.mdx)</small>
