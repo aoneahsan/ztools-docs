@@ -127,7 +127,7 @@ export function pageProblems(english: string, translated: string, code: LocaleCo
   }
   if ((english.match(FENCE) ?? []).length !== (translated.match(FENCE) ?? []).length) problems.push('it has another number of code samples');
   const prose = (page: string): string[] => page.replace(FENCE, '').split('\n').map((line) => line.trim());
-  const source = new Set(prose(english).filter((line) => latinWords(withoutKept(line, kept)).length >= ENGLISH_RUN && !/^(?:import|<|keywords:|- ")/.test(line)));
+  const source = new Set(prose(english).filter((line) => latinWords(withoutKept(line, kept)).length >= ENGLISH_RUN && !/^(?:import|<|keywords:|topics:|id:|- ")/.test(line)));
   const left = prose(translated).filter((line) => source.has(line));
   if (left.length > 0) problems.push(`${left.length} line(s) are English still, the first: ${left[0]?.slice(0, 80)}`);
   const script = SCRIPT[code];
