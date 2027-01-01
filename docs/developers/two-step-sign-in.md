@@ -37,7 +37,7 @@ After Google, type the code from your authenticator app. Codes change every 30 s
 
 Under the code there's **Remember this browser for 30 days**, off unless you tick it. Tick it only on a computer you don't share. That browser then signs in with Google alone until the date on **Security**. A visit doesn't extend it.
 
-A remembered browser still asks for a code to show a key or a webhook secret, connect an assistant, change two-step sign-in, or open the admin.
+A remembered browser still asks for a code to show a key or a webhook secret, connect an assistant, or change two-step sign-in.
 
 **Security** lists every remembered browser, with **Forget** on each and **Forget every browser** for all of them. Signing out forgets the browser you sign out of. The Android app doesn't remember a browser, so it asks for the code at each sign-in.
 
@@ -57,7 +57,7 @@ Support can't:
 - turn two-step sign-in on for you, or sign in as you;
 - reset an account without a reason that names its ticket.
 
-Everyone on the ZTools team signs in with a code on every admin visit, and no one on the team can reset their own two-step sign-in or another admin's.
+Everyone on the ZTools team needs two-step sign-in to open the admin, and no one on the team can reset their own two-step sign-in or another admin's.
 
 ## A new phone, or turning it off {#a-new-phone-or-turning-it-off}
 

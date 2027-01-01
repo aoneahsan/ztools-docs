@@ -37,7 +37,7 @@ Après Google, saisissez le code de votre application d’authentification. Les 
 
 Sous le code se trouve **Mémoriser ce navigateur pendant 30 jours**, décoché tant que vous ne le cochez pas. Ne le cochez que sur un ordinateur que vous ne partagez pas. Ce navigateur se connecte ensuite avec Google seul jusqu’à la date indiquée dans **Sécurité**. Une visite ne prolonge pas ce délai.
 
-Un navigateur mémorisé demande quand même un code pour afficher une clé ou un secret de webhook, connecter un assistant, modifier la connexion en deux étapes ou ouvrir l’admin.
+Un navigateur mémorisé demande quand même un code pour afficher une clé ou un secret de webhook, connecter un assistant ou modifier la connexion en deux étapes.
 
 **Sécurité** liste tous les navigateurs mémorisés, avec **Oublier** pour chacun et **Oublier tous les navigateurs** pour l’ensemble. Se déconnecter oublie le navigateur où vous vous déconnectez. L’application Android ne mémorise pas de navigateur : elle demande donc le code à chaque connexion.
 
@@ -57,7 +57,7 @@ L’assistance ne peut pas :
 - activer la connexion en deux étapes à votre place, ni se connecter en votre nom ;
 - réinitialiser un compte sans un motif qui cite son ticket.
 
-Toute l’équipe ZTools se connecte avec un code à chaque visite de l’admin, et personne dans l’équipe ne peut réinitialiser sa propre connexion en deux étapes ni celle d’un autre admin.
+Toute l’équipe ZTools a besoin de la connexion en deux étapes pour ouvrir l’admin, et personne dans l’équipe ne peut réinitialiser sa propre connexion en deux étapes ni celle d’un autre admin.
 
 ## Changer de téléphone, ou désactiver {#a-new-phone-or-turning-it-off}
 

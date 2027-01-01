@@ -37,7 +37,7 @@ Depois do Google, digite o código do seu aplicativo autenticador. Os códigos m
 
 Abaixo do código há **Lembrar este navegador por 30 dias**, desligado até você marcar. Marque só em um computador que você não divide com ninguém. Esse navegador então entra só com o Google até a data mostrada em **Segurança**. Uma visita não estende esse prazo.
 
-Um navegador lembrado continua pedindo um código para mostrar uma chave ou um segredo de webhook, conectar um assistente, alterar o login em duas etapas ou abrir a administração.
+Um navegador lembrado continua pedindo um código para mostrar uma chave ou um segredo de webhook, conectar um assistente ou alterar o login em duas etapas.
 
 **Segurança** lista todos os navegadores lembrados, com **Esquecer** em cada um e **Esquecer todos os navegadores** para todos. Sair da conta esquece o navegador de onde você sai. O aplicativo Android não lembra um navegador, então pede o código a cada login.
 
@@ -57,7 +57,7 @@ O suporte não pode:
 - ativar o login em duas etapas por você nem entrar como você;
 - redefinir uma conta sem um motivo que indique o pedido correspondente.
 
-Todos na equipe do ZTools entram com um código em cada visita à administração, e ninguém na equipe pode redefinir o próprio login em duas etapas nem o de outro administrador.
+Todos na equipe do ZTools precisam do login em duas etapas para abrir a administração, e ninguém na equipe pode redefinir o próprio login em duas etapas nem o de outro administrador.
 
 ## Um novo celular ou a desativação {#a-new-phone-or-turning-it-off}
 
