@@ -1,0 +1,1 @@
+"use strict";(Array.isArray(globalThis.webpackChunkztools_docs)?globalThis.webpackChunkztools_docs:globalThis.webpackChunkztools_docs=[]).push([[57717],{4780(a){a.exports=JSON.parse('{"id":"tilawah","name":"Tilawah","mainOrder":17,"url":"https://tilawah.aoneahsan.com","platforms":["Web"],"logo":"/ecosystem/tilawah.svg","questions":3}')}}]);

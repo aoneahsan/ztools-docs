@@ -1,0 +1,1 @@
+"use strict";(Array.isArray(globalThis.webpackChunkztools_docs)?globalThis.webpackChunkztools_docs:globalThis.webpackChunkztools_docs=[]).push([[85206],{28690(l){l.exports=JSON.parse('{"id":"lifewell","name":"LifeWell","mainOrder":2,"url":"https://lifewellapp.com","platforms":["Web","Android"],"logo":"/ecosystem/lifewell.svg","questions":3}')}}]);

@@ -1,0 +1,1 @@
+"use strict";(Array.isArray(globalThis.webpackChunkztools_docs)?globalThis.webpackChunkztools_docs:globalThis.webpackChunkztools_docs=[]).push([[73329],{46573(o){o.exports=JSON.parse('{"id":"habitforge","name":"HabitForge","mainOrder":12,"url":"https://habitforge.aoneahsan.com","platforms":["Web","Android"],"logo":"/ecosystem/habitforge.svg","questions":3}')}}]);

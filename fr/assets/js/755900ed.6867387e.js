@@ -1,0 +1,1 @@
+"use strict";(Array.isArray(globalThis.webpackChunkztools_docs)?globalThis.webpackChunkztools_docs:globalThis.webpackChunkztools_docs=[]).push([[54666],{92465(s){s.exports=JSON.parse('{"id":"strata-storage","name":"Strata Storage","url":"https://stratastorage.aoneahsan.com","platforms":["npm package"],"logo":"/ecosystem/strata-storage.svg","questions":3}')}}]);

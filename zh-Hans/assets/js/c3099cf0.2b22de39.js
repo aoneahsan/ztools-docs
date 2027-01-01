@@ -1,0 +1,1 @@
+"use strict";(Array.isArray(globalThis.webpackChunkztools_docs)?globalThis.webpackChunkztools_docs:globalThis.webpackChunkztools_docs=[]).push([[41914],{51764(l){l.exports=JSON.parse('{"id":"callvault","name":"CallVault","mainOrder":15,"url":"https://callvault.aoneahsan.com","platforms":["Android"],"logo":"/ecosystem/callvault.svg","questions":3}')}}]);

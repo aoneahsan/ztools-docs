@@ -1,0 +1,1 @@
+"use strict";(Array.isArray(globalThis.webpackChunkztools_docs)?globalThis.webpackChunkztools_docs:globalThis.webpackChunkztools_docs=[]).push([[58354],{3512(a){a.exports=JSON.parse('{"id":"native-update","name":"Native Update","mainOrder":3,"url":"https://nativeupdate.com","platforms":["npm package"],"logo":"/ecosystem/native-update.svg","questions":3}')}}]);

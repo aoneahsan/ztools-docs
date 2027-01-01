@@ -1,0 +1,1 @@
+"use strict";(Array.isArray(globalThis.webpackChunkztools_docs)?globalThis.webpackChunkztools_docs:globalThis.webpackChunkztools_docs=[]).push([[94642],{7432(o){o.exports=JSON.parse('{"id":"waylock","name":"Waylock","mainOrder":20,"url":"https://waylock.aoneahsan.com","platforms":["Android"],"logo":"/ecosystem/waylock.svg","questions":3}')}}]);

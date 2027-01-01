@@ -1,0 +1,1 @@
+"use strict";(Array.isArray(globalThis.webpackChunkztools_docs)?globalThis.webpackChunkztools_docs:globalThis.webpackChunkztools_docs=[]).push([[81903],{1912(o){o.exports=JSON.parse('{"blogBasePath":"/ur/blog","blogTitle":"\u200fZTools \u0628\u0644\u0627\u06af","authorsListPath":"/ur/blog/authors"}')}}]);

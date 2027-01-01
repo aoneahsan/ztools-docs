@@ -1,0 +1,1 @@
+"use strict";(Array.isArray(globalThis.webpackChunkztools_docs)?globalThis.webpackChunkztools_docs:globalThis.webpackChunkztools_docs=[]).push([[56276],{41185(a){a.exports=JSON.parse('{"id":"macleanup","name":"macleanup","mainOrder":18,"url":"https://macleanup.aoneahsan.com","platforms":["macOS"],"logo":"/ecosystem/macleanup.svg","questions":3}')}}]);

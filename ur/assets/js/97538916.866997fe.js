@@ -1,0 +1,1 @@
+"use strict";(Array.isArray(globalThis.webpackChunkztools_docs)?globalThis.webpackChunkztools_docs:globalThis.webpackChunkztools_docs=[]).push([[41983],{59201(s){s.exports=JSON.parse('{"id":"trizlink","name":"Trizlink","mainOrder":14,"url":"https://trizlink.com","platforms":["Web","Android"],"logo":"/ecosystem/trizlink.svg","questions":3}')}}]);

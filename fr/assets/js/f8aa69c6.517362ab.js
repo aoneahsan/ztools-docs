@@ -1,0 +1,1 @@
+"use strict";(Array.isArray(globalThis.webpackChunkztools_docs)?globalThis.webpackChunkztools_docs:globalThis.webpackChunkztools_docs=[]).push([[65943],{15239(s){s.exports=JSON.parse('{"id":"slackvault","name":"SlackVault","url":"https://slackvault.aoneahsan.com","platforms":["Web"],"logo":"/ecosystem/slackvault.svg","questions":3}')}}]);

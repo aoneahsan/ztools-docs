@@ -1,0 +1,1 @@
+"use strict";(Array.isArray(globalThis.webpackChunkztools_docs)?globalThis.webpackChunkztools_docs:globalThis.webpackChunkztools_docs=[]).push([[53601],{28700(a){a.exports=JSON.parse('{"id":"pregnancypal","name":"PregnancyPal","mainOrder":16,"url":"https://pregnancypal.aoneahsan.com","platforms":["Web","Android"],"logo":"/ecosystem/pregnancypal.svg","questions":3}')}}]);
