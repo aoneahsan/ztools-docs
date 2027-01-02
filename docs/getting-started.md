@@ -1,7 +1,7 @@
 ---
 id: getting-started
 title: Getting Started with ZTools
-description: Find a ZTools tool, check how it processes your work, and start in the web or Android app.
+description: Find the ZTools tool for your job, check whether it works in your browser or on a server, and start in the web app or the Android app, with no sign-in for most.
 sidebar_label: Getting started
 sidebar_position: 2
 ---

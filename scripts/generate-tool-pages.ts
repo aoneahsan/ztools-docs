@@ -204,14 +204,18 @@ const listed = (tools: Tool[], {frame, say}: Page): string =>
 /** What stands between the names of a list, where it is not a comma and a space. */
 const COMMA: Partial<Record<LocaleCode, string>> = {'zh-Hans': '、', ja: '、', ar: '، ', ur: '، '};
 
-/** A category's meta description: as many tool names as leave it at 160 characters or fewer. */
+/**
+ * A category's meta description: tool names in their order until it is 140 characters long, passing over a name that
+ * would take it past 160.
+ */
 function categoryDescription(category: string, tools: Tool[], {code, frame, say}: Page): string {
-  const names = tools.map((tool) => say(tool.title));
-  const line = (count: number): string =>
-    frame('category.description', {category, tools: names.slice(0, count).join(COMMA[code] ?? ', ')});
-  let count = 1;
-  while (count < names.length - 1 && line(count + 1).length <= 160) count += 1;
-  return line(count);
+  const line = (names: string[]): string => frame('category.description', {category, tools: names.join(COMMA[code] ?? ', ')});
+  const named: string[] = [];
+  for (const name of tools.map((tool) => say(tool.title))) {
+    if (named.length > 0 && line(named).length >= 140) break;
+    if (named.length === 0 || line([...named, name]).length <= 160) named.push(name);
+  }
+  return line(named);
 }
 
 function categoryPage(id: string, tools: Tool[], page: Page): string {
