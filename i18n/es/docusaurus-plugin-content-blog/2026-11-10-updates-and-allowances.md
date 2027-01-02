@@ -1,6 +1,6 @@
 ---
 slug: updates-and-allowances-2026-11
-title: "ZTools se actualiza solo, y las herramientas del navegador no tienen límite"
+title: "ZTools se actualiza solo y el navegador no tiene límite"
 description: "Las pestañas abiertas ya cargan solas una versión nueva de ZTools, las herramientas del navegador no necesitan cuenta ni tienen límite de uso, y hay una promoción pequeña de otra de nuestras aplicaciones."
 authors:
   - name: "The ZTools team"
@@ -8,7 +8,7 @@ authors:
 
 ---
 
-# ZTools se actualiza solo, y las herramientas del navegador no tienen límite
+# ZTools se actualiza solo y el navegador no tiene límite
 
 Tuviste ZTools abierto en una pestaña durante una semana. Hasta ahora, esa pestaña podía seguir con la versión de la semana pasada. Eso cambia hoy.
 

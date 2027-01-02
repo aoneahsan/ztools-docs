@@ -1,6 +1,6 @@
 ---
 id: assistants
-title: "‏Claude، ‏ChatGPT، ‏Claude Code یا Cursor کو ZTools سے منسلک کریں"
+title: "‏Claude، ‏ChatGPT یا Cursor کو ZTools سے منسلک کریں"
 description: "‏Claude، ‏ChatGPT، ‏Claude Code یا Cursor کو MCP کے ذریعے ZTools سے منسلک کریں، چنیں کہ وہ کیا پڑھ اور بدل سکے، جو چیزیں وہ ہٹانا چاہے ان کی تصدیق کریں، اور اسے الگ کریں۔"
 sidebar_label: "معاون"
 sidebar_position: 3

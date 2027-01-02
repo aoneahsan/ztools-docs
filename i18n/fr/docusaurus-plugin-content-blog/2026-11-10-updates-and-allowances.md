@@ -1,6 +1,6 @@
 ---
 slug: updates-and-allowances-2026-11
-title: "ZTools se met à jour tout seul, et les outils du navigateur n’ont pas de limite"
+title: "ZTools se met à jour seul, et le navigateur est sans limite"
 description: "Les onglets ouverts chargent d’eux-mêmes une nouvelle version de ZTools, les outils du navigateur n’ont ni compte obligatoire ni limite d’utilisation, et une petite promotion présente une autre de nos applications."
 authors:
   - name: "The ZTools team"
@@ -8,7 +8,7 @@ authors:
 
 ---
 
-# ZTools se met à jour tout seul, et les outils du navigateur n’ont pas de limite
+# ZTools se met à jour seul, et le navigateur est sans limite
 
 ZTools est resté ouvert dans un onglet pendant une semaine. Jusqu’ici, cet onglet pouvait encore tourner avec la version de la semaine précédente. Cela change aujourd’hui.
 

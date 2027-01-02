@@ -19,7 +19,7 @@ ID du paquet : `com.zaions.ztools`.
 ## Ce que vous obtenez {#what-you-get}
 
 - Tous les outils ZTools, dans une vraie présentation d’application, avec une icône sur l’écran d’accueil.
-- Le même traitement dans le navigateur uniquement : avec les outils gratuits, vos données restent sur l’appareil.
+- Le même traitement que sur le web : avec les outils qui travaillent dans le navigateur, vos données restent sur l’appareil. L’IA, Speak et certains autres outils les envoient à un serveur.
 - Une connexion Google facultative pour les favoris, l’historique et la synchronisation entre appareils.
 
 ## iOS {#ios}

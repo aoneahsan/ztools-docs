@@ -23,7 +23,7 @@ A small worker notices when a new release is out. It caches nothing; its only jo
 
 ## What the update screen means
 
-Most releases need nothing from you. When a release is required, ZTools shows an update screen that says why, with one Update button. Tap it and carry on where you were.
+Most releases need nothing from you. When a release is required, ZTools shows an update screen that says why, with one **Update now** button. Tap it and carry on where you were.
 
 ## Is my work safe?
 

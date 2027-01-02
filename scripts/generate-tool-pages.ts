@@ -137,6 +137,23 @@ function questionData(questions: {name: string; text: string}[]): string {
 const pagesDir = (code: LocaleCode): string =>
   code === DEFAULT_LOCALE ? 'docs/tools' : `i18n/${code}/docusaurus-plugin-content-docs/current/tools`;
 
+/** Search results cut a longer title; `plugins/seo-contract.ts` holds every page to it. */
+const TITLE_LIMIT = 60;
+
+/**
+ * A page title that fits. A translation often runs longer than its English, so what comes last goes first: a closing
+ * bracket, a single last word after a comma, then everything after the last colon or dash. A title none of that
+ * shortens enough gives way to the tool's name.
+ */
+function fittingTitle(title: string, name: string): string {
+  let fitted = title;
+  for (const tail of [/\s*[(（][^()（）]*[)）]$/u, /\s*[,،、，]\s*[^\s,،、，]+$/u, /\s*(?:[:：]|\s[–—|])\s[^:：–—|]*$/u]) {
+    if (fitted.length <= TITLE_LIMIT) break;
+    fitted = fitted.replace(tail, '').trim();
+  }
+  return fitted.length <= TITLE_LIMIT ? fitted : name;
+}
+
 function toolPage(tool: Tool, content: ToolContent, sayText: Say, page: Page): string {
   const {code, frame, say} = page;
   const text = (english: string): string => escapeMdx(sayText(english));
@@ -155,7 +172,7 @@ function toolPage(tool: Tool, content: ToolContent, sayText: Say, page: Page): s
   const edit = `[${frame('edit')}](${GITHUB}/edit/main/${pagesDir(code)}/${tool.category}/${tool.id}.mdx)`;
   return `---
 id: ${tool.id}
-title: ${yaml(sayText(content.distinctTitle))}
+title: ${yaml(fittingTitle(sayText(content.distinctTitle), name))}
 description: ${yaml(sayText(content.distinctDescription))}
 sidebar_label: ${yaml(name)}
 keywords:

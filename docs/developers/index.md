@@ -77,7 +77,7 @@ Every key you make, every assistant you connect and every webhook you add sends 
 ## In this section {#in-this-section}
 
 - [Access keys](./access-keys.md): making, showing, replacing and removing one.
-- [The API](./api.md): signing requests, errors, pages of results, and every resource with an example.
+- [The API](./api.md): sending your key, errors, pages of results, and every resource with an example.
 - [Assistants](./assistants.md): Claude, ChatGPT, Claude Code and Cursor, step by step.
 - [Webhooks](./webhooks.md): every event, what a delivery carries, and checking its signature.
 - [Two-step sign-in](./two-step-sign-in.md): the code from your phone, recovery codes and remembered browsers.

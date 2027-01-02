@@ -77,7 +77,7 @@ Chaque clé créée, chaque assistant connecté et chaque webhook ajouté vous v
 ## Dans cette section {#in-this-section}
 
 - [Clés d’accès](./access-keys.md) : en créer, en afficher, en remplacer et en supprimer une.
-- [L’API](./api.md) : authentifier les requêtes, les erreurs, les pages de résultats, et chaque ressource avec un exemple.
+- [L’API](./api.md) : envoyer votre clé, les erreurs, les pages de résultats, et chaque ressource avec un exemple.
 - [Assistants](./assistants.md) : Claude, ChatGPT, Claude Code et Cursor, étape par étape.
 - [Webhooks](./webhooks.md) : chaque événement, ce que contient un envoi et comment vérifier sa signature.
 - [Connexion en deux étapes](./two-step-sign-in.md) : le code de votre téléphone, les codes de secours et les navigateurs mémorisés.

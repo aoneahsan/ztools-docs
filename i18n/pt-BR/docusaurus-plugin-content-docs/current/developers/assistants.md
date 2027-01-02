@@ -1,6 +1,6 @@
 ---
 id: assistants
-title: "Conectar o Claude, o ChatGPT, o Claude Code ou o Cursor ao ZTools"
+title: "Conectar Claude, ChatGPT, Claude Code ou Cursor ao ZTools"
 description: "Conecte o Claude, o ChatGPT, o Claude Code ou o Cursor ao ZTools por MCP, escolha o que pode ler e alterar, confirme as remoções que pedir e desconecte."
 sidebar_label: "Assistentes"
 sidebar_position: 3

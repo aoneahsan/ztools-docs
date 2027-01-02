@@ -1,6 +1,6 @@
 ---
 slug: other-apps-2026-11
-title: "Seus dados do ZTools, a partir de um script, um assistente ou o seu servidor"
+title: "Seus dados do ZTools, em um script ou um assistente"
 description: "Chaves de acesso, conexões com o Claude e o ChatGPT, webhooks assinados e login em duas etapas chegam ao ZTools, cada um só com as partes dos dados que você marcar."
 authors:
   - name: "The ZTools team"
@@ -10,7 +10,7 @@ last_update:
   author: The ZTools team
 ---
 
-# Seus dados do ZTools, a partir de um script, um assistente ou o seu servidor
+# Seus dados do ZTools, em um script ou um assistente
 
 Você tem um QR Code em um cardápio impresso, e o cardápio muda a cada estação. Até agora, apontá-lo para outro lugar exigia abrir o ZTools. Hoje, um script, um assistente ou o seu próprio servidor pode fazer isso por você.
 

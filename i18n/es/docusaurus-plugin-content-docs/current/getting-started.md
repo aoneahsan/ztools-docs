@@ -50,7 +50,7 @@ El inicio de sesión con Google usa Supabase Auth en la web y en Android. Inicia
 El icono de la paleta, en el encabezado superior, abre un personalizador de tema con:
 
 - **Apariencia**: claro, oscuro, sistema.
-- **Color de acento**: 26 paletas incluidas.
+- **Color de acento**: 28 colores incluidos.
 - **Tamaño de fuente, escala y radio de los bordes**: controles deslizantes pensados para la accesibilidad.
 - **Fondo de los paneles**: sólido o translúcido.
 

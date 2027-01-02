@@ -19,7 +19,7 @@ Package id: `com.zaions.ztools`.
 ## What you get
 
 - The full ZTools tool set in an app-like experience, with a home-screen icon.
-- The same browser-only processing — for the free tools, your input stays on the device.
+- The same processing as on the web: browser tools keep your input on the device. AI, Speak and some other tools send it to a server.
 - Optional Google sign-in for favorites, history, and cross-device sync.
 
 ## iOS

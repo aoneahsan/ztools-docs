@@ -19,7 +19,7 @@ Id del paquete: `com.zaions.ztools`.
 ## Qué obtienes {#what-you-get}
 
 - El conjunto completo de herramientas de ZTools con aspecto de aplicación y un icono en la pantalla de inicio.
-- El mismo procesamiento solo en el navegador: con las herramientas gratis, lo que les das se queda en el dispositivo.
+- El mismo procesamiento que en la web: con las herramientas que trabajan en el navegador, lo que les das se queda en el dispositivo. La IA, Speak y algunas otras lo envían a un servidor.
 - Inicio de sesión con Google opcional para favoritos, historial y sincronización entre dispositivos.
 
 ## iOS {#ios}

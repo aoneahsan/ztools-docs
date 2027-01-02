@@ -29,7 +29,7 @@ Uma build para Firefox é mantida junto com a do Chrome. Se ela ainda não estiv
 
 ## Privacidade {#privacy}
 
-A extensão abre páginas de ferramentas do ZTools. O processamento depende da ferramenta que você escolher: muitas tarefas são feitas no seu navegador, enquanto a IA e algumas outras ferramentas enviam a entrada a um servidor ou provedor. Leia a [política de privacidade](https://ztools.zaions.com/privacy-policy) do aplicativo antes de enviar algo confidencial.
+Algumas ferramentas funcionam dentro da extensão. As outras abrem no site do ZTools. O processamento depende da ferramenta que você escolher: muitas tarefas são feitas no seu navegador, enquanto a IA e algumas outras ferramentas enviam a entrada a um servidor ou provedor. Leia a [política de privacidade](https://ztools.zaions.com/privacy-policy) do aplicativo antes de enviar algo confidencial.
 
 ## A seguir {#next}
 

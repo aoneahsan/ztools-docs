@@ -1,6 +1,6 @@
 ---
 slug: other-apps-2026-11
-title: "Tus datos de ZTools, desde un script, un asistente o tu servidor"
+title: "Tus datos de ZTools, desde un script o un asistente"
 description: "Llegan a ZTools las claves de acceso, las conexiones con Claude y ChatGPT, los webhooks firmados y el inicio de sesión en dos pasos; cada uno llega solo a las partes de tus datos que marques."
 authors:
   - name: "The ZTools team"
@@ -10,7 +10,7 @@ last_update:
   author: The ZTools team
 ---
 
-# Tus datos de ZTools, desde un script, un asistente o tu servidor
+# Tus datos de ZTools, desde un script o un asistente
 
 Tienes un código QR en un menú impreso, y el menú cambia cada temporada. Hasta ahora, apuntarlo a otro lugar significaba abrir ZTools. Desde hoy, un script, un asistente o tu propio servidor pueden hacerlo por ti.
 

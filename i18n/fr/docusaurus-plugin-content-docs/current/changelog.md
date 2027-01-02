@@ -33,9 +33,9 @@ Du plus récent au plus ancien. Les versions Android sont listées quand elles s
 
 - [Les pages de comparatifs](https://ztools.zaions.com/alternatives) dans l’application, et les guides [Passer à ZTools](/docs/compare) ici. Chaque guide compare un autre site d’outils, avec des faits datés et sourcés.
 
-## Android 2.31.0 : novembre 2026 (prochain envoi sur Play) {#android-2310--november-2026-next-play-upload}
+## Android 2.31.0 : novembre 2026 {#android-2310--november-2026-next-play-upload}
 
-Google Play distribue la 2.29.0. La version 2.31.0 est compilée et attend son envoi ; elle contient aussi tout ce qui est listé pour la 2.30.0, qui n’a jamais été envoyée.
+Disponible sur Google Play. Elle contient aussi tout ce qui est listé pour la 2.30.0, qui n’a jamais été envoyée.
 
 - Les mises à jour web s’installent à distance, sans demande. Un nouveau build Android arrive par la mise à jour immédiate de Play dans l’application.
 - Quand une version plus récente est obligatoire, l’application le dit et propose un seul bouton, Mettre à jour.

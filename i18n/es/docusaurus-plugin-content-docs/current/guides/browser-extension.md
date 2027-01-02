@@ -29,7 +29,7 @@ Junto a la de Chrome se mantiene una versión para Firefox. Si todavía no apare
 
 ## Privacidad {#privacy}
 
-La extensión abre páginas de herramientas de ZTools. El procesamiento depende de la herramienta que elijas: muchas tareas se hacen en tu navegador, mientras que la IA y algunas otras herramientas envían lo que les das a un servidor o a un proveedor. Lee la [política de privacidad](https://ztools.zaions.com/privacy-policy) de la aplicación antes de enviar datos delicados.
+Algunas herramientas funcionan dentro de la extensión. Las demás se abren en el sitio de ZTools. El procesamiento depende de la herramienta que elijas: muchas tareas se hacen en tu navegador, mientras que la IA y algunas otras herramientas envían lo que les das a un servidor o a un proveedor. Lee la [política de privacidad](https://ztools.zaions.com/privacy-policy) de la aplicación antes de enviar datos delicados.
 
 ## Qué sigue {#next}
 

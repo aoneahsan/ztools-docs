@@ -77,7 +77,7 @@ OpenAPI ドキュメントは、API が提供するものと同じフィール�
 ## このセクションの内容 {#in-this-section}
 
 - [アクセスキー](./access-keys.md)：作成、表示、置き換え、削除。
-- [API](./api.md)：リクエストの認証、エラー、結果のページ分け、すべてのリソースと例。
+- [API](./api.md)：キーの送り方、エラー、結果のページ分け、すべてのリソースと例。
 - [アシスタント](./assistants.md)：Claude、ChatGPT、Claude Code、Cursor の手順。
 - [Webhook](./webhooks.md)：すべてのイベント、送信される内容、署名の確認。
 - [2 段階ログイン](./two-step-sign-in.md)：スマートフォンのコード、リカバリーコード、記憶したブラウザー。

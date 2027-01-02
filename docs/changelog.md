@@ -24,7 +24,7 @@ Newest first. Android versions are listed when they are built; the Play Store li
 
 ## 2026-11-10 — Updates, allowances and promotions
 
-- **Updates reach open tabs by themselves.** A small worker that caches nothing notices a new release, and the page loads it at a safe moment. When a release is required, an update screen says why and offers one Update button. See [How ZTools stays up to date](/docs/guides/updates).
+- **Updates reach open tabs by themselves.** A small worker that caches nothing notices a new release, and the page loads it at a safe moment. When a release is required, an update screen says why and offers one **Update now** button. See [How ZTools stays up to date](/docs/guides/updates).
 - **Browser tools have no usage limit and need no account.** Daily or monthly allowances apply only to the AI assistant, Speak, and tools that process files on our server. Each one is shown beside the feature and depends on your plan. Plans are on the [Plans page](https://ztools.zaions.com/growth/pricing).
 - **One small promotion.** The dashboard and tool pages show one clearly marked ad for another product made by the ZTools team, never for ZTools itself. Plans that remove promotions don't show it.
 - New guide: [How ZTools stays up to date](/docs/guides/updates).
@@ -33,12 +33,12 @@ Newest first. Android versions are listed when they are built; the Play Store li
 
 - [Alternatives pages](https://ztools.zaions.com/alternatives) in the app, and [Moving to ZTools](/docs/compare) guides here. Each guide compares one other tool site with dated, sourced facts.
 
-## Android 2.31.0 — November 2026 (next Play upload)
+## Android 2.31.0 — November 2026 {#android-2310--november-2026-next-play-upload}
 
-Google Play serves 2.29.0. Version 2.31.0 is built and waiting for upload; it also carries everything listed for 2.30.0, which was never uploaded.
+On Google Play. It also carries everything listed for 2.30.0, which was never uploaded.
 
 - Web updates install over the air without a prompt. A new Android build arrives through Play's immediate in-app update.
-- When a newer version is required, the app says so and offers one Update button.
+- When a newer version is required, the app says so and offers one **Update now** button.
 - The review prompt appears after something worked for you, such as a copied result or a finished tool run, not when the app opens.
 - Bottom sheets stay clear of the navigation bar.
 

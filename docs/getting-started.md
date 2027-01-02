@@ -50,7 +50,7 @@ Google sign-in uses Supabase Auth on web and Android. Signing in doesn't change 
 The Palette icon in the top header opens a theme customizer with:
 
 - **Appearance** — light, dark, system.
-- **Accent color** — 26 built-in palettes.
+- **Accent color** — 28 built-in colors.
 - **Font size, scaling, border radius** — accessibility-first sliders.
 - **Panel background** — solid or translucent.
 

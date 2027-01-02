@@ -156,7 +156,7 @@ export function homeProblems(html: string, code: LocaleCode): string[] {
     .map(([, json]) => JSON.parse(json ?? '') as {'@type'?: string; mainEntity?: {name: string}[]})
     .find((block) => block['@type'] === 'FAQPage');
   if (!faq?.mainEntity?.length) problems.push('home: no FAQPage');
-  for (const question of faq?.mainEntity ?? []) if (!shown.includes(question.name)) problems.push(`home: "${question.name}" is not on the page`);
+  for (const question of faq?.mainEntity ?? []) if (!shown.includes(question.name.replace(/\s+/g, ' ').trim())) problems.push(`home: "${question.name}" is not on the page`);
   return problems;
 }
 

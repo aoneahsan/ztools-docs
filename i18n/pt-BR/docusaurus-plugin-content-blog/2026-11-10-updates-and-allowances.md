@@ -1,6 +1,6 @@
 ---
 slug: updates-and-allowances-2026-11
-title: "O ZTools se atualiza sozinho, e as ferramentas de navegador não têm limite"
+title: "O ZTools se atualiza sozinho, e o navegador não tem limite"
 description: "As abas abertas agora carregam sozinhas uma nova versão do ZTools, as ferramentas de navegador não têm limite nem pedem conta, e há uma pequena promoção nossa."
 authors:
   - name: "The ZTools team"
@@ -8,7 +8,7 @@ authors:
 
 ---
 
-# O ZTools se atualiza sozinho, e as ferramentas de navegador não têm limite
+# O ZTools se atualiza sozinho, e o navegador não tem limite
 
 Você deixou o ZTools aberto em uma aba por uma semana. Até agora, essa aba ainda podia estar na versão da semana passada. Isso muda hoje.
 

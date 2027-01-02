@@ -77,7 +77,7 @@ OpenAPI 文档由 API 所用的同一份字段列表生成，因此绝不会描�
 ## 本节内容 {#in-this-section}
 
 - [访问密钥](./access-keys.md)：创建、显示、替换和删除。
-- [API](./api.md)：为请求授权、错误、结果分页，以及每种资源的示例。
+- [API](./api.md)：随请求发送密钥、错误、结果分页，以及每种资源的示例。
 - [助手](./assistants.md)：Claude、ChatGPT、Claude Code 和 Cursor 的分步说明。
 - [Webhook](./webhooks.md)：每种事件、发送的内容，以及如何验证签名。
 - [两步登录](./two-step-sign-in.md)：手机上的验证码、恢复码和记住的浏览器。

@@ -50,7 +50,7 @@ O login do Google usa o Supabase Auth na web e no Android. Entrar não muda o ca
 O ícone de paleta no cabeçalho abre um personalizador de tema com:
 
 - **Aparência** — claro, escuro, sistema.
-- **Cor de destaque** — 26 paletas prontas.
+- **Cor de destaque** — 28 cores prontas.
 - **Tamanho da fonte, tamanho da interface e raio das bordas** — controles deslizantes pensados para a acessibilidade.
 - **Fundo dos painéis** — sólido ou translúcido.
 

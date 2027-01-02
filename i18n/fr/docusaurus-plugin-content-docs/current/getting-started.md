@@ -50,7 +50,7 @@ La connexion Google utilise Supabase Auth sur le web et sur Android. Se connecte
 L’icône de palette dans l’en-tête ouvre un panneau de thème avec :
 
 - **Apparence** : clair, sombre, système.
-- **Couleur d’accent** : 26 palettes intégrées.
+- **Couleur d’accent** : 28 couleurs intégrées.
 - **Taille de police, échelle, arrondi des bordures** : des curseurs pensés d’abord pour l’accessibilité.
 - **Fond des panneaux** : opaque ou translucide.
 
