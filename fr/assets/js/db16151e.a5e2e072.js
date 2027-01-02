@@ -1,0 +1,1 @@
+"use strict";(Array.isArray(globalThis.webpackChunkztools_docs)?globalThis.webpackChunkztools_docs:globalThis.webpackChunkztools_docs=[]).push([[44188],{20224(s){s.exports=JSON.parse('{"id":"learnquest","name":"LearnQuest","url":"https://learnqai.aoneahsan.com","platforms":["Web"],"logo":"/ecosystem/learnquest.svg","questions":3}')}}]);
