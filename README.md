@@ -1,6 +1,6 @@
 # ZTools Documentation
 
-Public documentation for [ZTools](https://ztools.zaions.com), covering 580 tools in 20 categories. The site
+Public documentation for [ZTools](https://ztools.zaions.com), covering 583 tools in 20 categories. The site
 uses Docusaurus 3 and publishes at [ztools-docs.zaions.com](https://ztools-docs.zaions.com).
 
 The 2026-10-21 maintenance pass regenerated all 579 tool pages, passed typecheck/build and controlled desktop/mobile Chrome. The workspace fleet tracker records the deployment run.

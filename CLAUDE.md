@@ -16,7 +16,7 @@ No secrets or private repository links belong here.
 
 The private app is the sibling `../ztools/`. Its fresh build emits `../ztools/dist/tools-registry.json`.
 The docs generator combines that registry with the app's rich tool content and commits the generated MDX.
-Current verified registry: 579 tools in 20 categories.
+Current verified registry: 583 tools in 20 categories.
 
 ## Commands
 
